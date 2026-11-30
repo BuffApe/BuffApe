@@ -110,11 +110,15 @@ async function tables(root: string, key: string, drop: boolean, owner?: string) 
   }
 }
 
-/** Keep the synchronous step shared with remove, while a child streams and captures pnpm's output. */
+/**
+ * Keep the synchronous step shared with remove, while a child streams and captures pnpm's output.
+ * Add and remove change package.json, so the lockfile must change too, also where CI is set and pnpm
+ * would otherwise refuse (frozen lockfile).
+ */
 const INSTALL = `
   const { spawn } = require('node:child_process');
   const { writeSync } = require('node:fs');
-  const child = spawn('pnpm install', { shell: true, stdio: ['inherit', 'pipe', 'pipe'] });
+  const child = spawn('pnpm install --no-frozen-lockfile', { shell: true, stdio: ['inherit', 'pipe', 'pipe'] });
   let tail = Buffer.alloc(0);
   const keep = (chunk) => { tail = Buffer.concat([tail, Buffer.from(chunk)]).subarray(-65536); };
   for (const [source, target] of [[child.stdout, process.stdout], [child.stderr, process.stderr]]) {

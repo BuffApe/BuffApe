@@ -71,8 +71,8 @@ function fakePnpm(script: string) {
   writeFileSync(
     join(dir, windows ? 'pnpm.cmd' : 'pnpm'),
     windows
-      ? `@"${process.execPath}" "%~dp0pnpm.cjs"\r\n`
-      : `#!/bin/sh\nexec "${process.execPath}" "$(dirname "$0")/pnpm.cjs"\n`,
+      ? `@"${process.execPath}" "%~dp0pnpm.cjs" %*\r\n`
+      : `#!/bin/sh\nexec "${process.execPath}" "$(dirname "$0")/pnpm.cjs" "$@"\n`,
     { mode: 0o755 },
   );
   return dir;
@@ -183,6 +183,13 @@ describe('pnpm install output', () => {
     else expect(() => realSteps.install(dir)).not.toThrow();
     expect(readFileSync(join(dir, 'stdout'), 'utf8')).toBe('Progress\nLast line\n');
     expect(readFileSync(join(dir, 'stderr'), 'utf8')).toContain(integrity);
+  });
+
+  it('updates the lockfile even where CI is set, since add and remove change package.json', () => {
+    const dir = fakePnpm(`process.stdout.write(process.argv.slice(2).join(' '));`);
+    captureInstall(dir);
+    expect(() => realSteps.install(dir)).not.toThrow();
+    expect(readFileSync(join(dir, 'stdout'), 'utf8')).toBe('install --no-frozen-lockfile');
   });
 
   it('succeeds when pnpm prints more than 1 MiB and captures only a bounded tail', () => {

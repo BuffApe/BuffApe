@@ -581,6 +581,12 @@ describe('the product home inside the actual studio frame, across two real origi
         await expect.poll(() => sourceReads).toBe(3);
         expect(await iframe.getAttribute('src')).toBe(fallback.href);
         confirmSource.resolve();
+        // The fallback's picker is already shown, so wait for the frame itself to move back.
+        await expect
+          .poll(async () => (await iframe.getAttribute('src')) !== fallback.href, {
+            timeout: 15_000,
+          })
+          .toBe(true);
         await readyPicker(page).first().waitFor();
         const restored = new URL((await iframe.getAttribute('src')) ?? '');
         expect(restored.origin).toBe(previous.origin);
