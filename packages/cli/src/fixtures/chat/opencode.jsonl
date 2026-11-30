@@ -1,0 +1,6 @@
+{"fixture":"Documented run --format json: https://opencode.ai/docs/cli/#run ; event envelopes: https://github.com/anomalyco/opencode/issues/26855 ; a person re-records this fixture from one real turn and confirms opencode run --help before rollout. Not a live recording."}
+{"type":"step_start","timestamp":1793740000000,"sessionID":"ses_example003","part":{"type":"step-start"}}
+{"type":"tool_use","timestamp":1793740000001,"sessionID":"ses_example003","part":{"type":"tool","tool":"edit","state":{"status":"completed","input":{"filePath":"src/example.ts"},"output":"Updated"}}}
+{"type":"step_finish","timestamp":1793740000002,"sessionID":"ses_example003","part":{"type":"step-finish","reason":"tool-calls"}}
+{"type":"text","timestamp":1793740000003,"sessionID":"ses_example003","part":{"type":"text","text":"Updated the example.","time":{"start":1793740000002,"end":1793740000003}}}
+{"type":"step_finish","timestamp":1793740000004,"sessionID":"ses_example003","part":{"type":"step-finish","reason":"stop","cost":0,"tokens":{"input":100,"output":10,"reasoning":0,"cache":{"read":0,"write":0}}}}

@@ -1,0 +1,134 @@
+{
+  "name": "@buffcore/app-shell",
+  "version": "0.8.39",
+  "description": "The Expo app shell for a BuffCore product: sign-in, settings, themes, live sessions and push.",
+  "license": "Apache-2.0",
+  "author": "BuffApe",
+  "homepage": "https://buffape.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/buffape/buffape.git",
+    "directory": "packages/app-shell"
+  },
+  "bugs": {
+    "url": "https://github.com/buffape/buffape/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./themes": "./src/themes.ts",
+    "./prototype": "./src/prototype/index.ts",
+    "./push": "./src/push/index.ts",
+    "./showcase": "./src/showcase/index.ts"
+  },
+  "files": [
+    "dist",
+    "web",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": "./dist/index.js",
+      "./themes": "./dist/themes.js",
+      "./prototype": "./dist/prototype/index.js",
+      "./push": "./dist/push/index.js",
+      "./showcase": "./dist/showcase/index.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@buffcore/config": "workspace:*",
+    "@buffcore/contracts": "workspace:*",
+    "@buffcore/i18n": "workspace:*",
+    "@buffcore/sdk": "workspace:*",
+    "@buffcore/tokens": "workspace:*",
+    "@buffcore/ui": "workspace:*",
+    "@noble/hashes": "2.4.0",
+    "firebase": "12.19.0"
+  },
+  "peerDependencies": {
+    "@react-native-firebase/app": ">=26",
+    "@react-native-firebase/messaging": ">=26",
+    "expo": ">=57",
+    "expo-font": ">=57",
+    "expo-localization": "*",
+    "expo-secure-store": "*",
+    "expo-web-browser": ">=57",
+    "react": ">=19",
+    "react-native": ">=0.86",
+    "react-native-get-random-values": "*",
+    "react-native-unistyles": ">=3.5",
+    "react-native-webview": ">=13"
+  },
+  "peerDependenciesMeta": {
+    "@react-native-firebase/app": {
+      "optional": true
+    },
+    "@react-native-firebase/messaging": {
+      "optional": true
+    },
+    "expo": {
+      "optional": true
+    },
+    "expo-font": {
+      "optional": true
+    },
+    "expo-localization": {
+      "optional": true
+    },
+    "expo-secure-store": {
+      "optional": true
+    },
+    "expo-web-browser": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-native": {
+      "optional": true
+    },
+    "react-native-get-random-values": {
+      "optional": true
+    },
+    "react-native-unistyles": {
+      "optional": true
+    },
+    "react-native-webview": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@buffcore/modules": "workspace:*",
+    "@buffcore/server": "workspace:*",
+    "@react-native-firebase/app": "26.4.0",
+    "@react-native-firebase/messaging": "26.4.0",
+    "@react-native/normalize-colors": "0.86.3",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "expo": "57.0.27",
+    "expo-font": "57.0.4",
+    "expo-localization": "57.0.2",
+    "expo-secure-store": "57.0.4",
+    "expo-web-browser": "57.0.3",
+    "jsdom": "30.1.2",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-get-random-values": "1.11.0",
+    "react-native-nitro-modules": "0.37.1",
+    "react-native-svg": "15.15.4",
+    "react-native-unistyles": "3.5.2",
+    "react-native-web": "0.21.4",
+    "react-native-webview": "13.16.1",
+    "zod": "4.6.5"
+  }
+}

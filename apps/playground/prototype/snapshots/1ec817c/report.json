@@ -1,0 +1,2437 @@
+{
+  "commit": "1ec817c",
+  "createdAt": "2026-10-13T17:07:19.216Z",
+  "themes": [
+    "neutral",
+    "soft"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "sign-in",
+      "title": "Sign-in",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/sign-in.neutral.png",
+        "neutral.dark": "1ec817c/sign-in.neutral.dark.png",
+        "soft": "1ec817c/sign-in.soft.png"
+      }
+    },
+    {
+      "key": "notes-empty",
+      "title": "Notes · empty",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/notes-empty.neutral.png",
+        "neutral.dark": "1ec817c/notes-empty.neutral.dark.png",
+        "soft": "1ec817c/notes-empty.soft.png"
+      }
+    },
+    {
+      "key": "notes",
+      "title": "Notes · with notes",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/notes.neutral.png",
+        "neutral.dark": "1ec817c/notes.neutral.dark.png",
+        "soft": "1ec817c/notes.soft.png"
+      }
+    },
+    {
+      "key": "notes-scaled",
+      "title": "Notes · scale 1.3",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/notes-scaled.neutral.png",
+        "neutral.dark": "1ec817c/notes-scaled.neutral.dark.png",
+        "soft": "1ec817c/notes-scaled.soft.png"
+      }
+    },
+    {
+      "key": "notes-tablet",
+      "title": "Notes · tablet",
+      "surface": "app",
+      "frame": "tablet",
+      "screenshots": {
+        "neutral": "1ec817c/notes-tablet.neutral.png",
+        "neutral.dark": "1ec817c/notes-tablet.neutral.dark.png",
+        "soft": "1ec817c/notes-tablet.soft.png"
+      }
+    },
+    {
+      "key": "settings",
+      "title": "Settings",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/settings.neutral.png",
+        "neutral.dark": "1ec817c/settings.neutral.dark.png",
+        "soft": "1ec817c/settings.soft.png"
+      }
+    },
+    {
+      "key": "admin-notes",
+      "title": "Notes · every account",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/admin-notes.neutral.png",
+        "neutral.dark": "1ec817c/admin-notes.neutral.dark.png",
+        "soft": "1ec817c/admin-notes.soft.png"
+      }
+    },
+    {
+      "key": "content-items",
+      "title": "Content · items",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/content-items.neutral.png",
+        "neutral.dark": "1ec817c/content-items.neutral.dark.png",
+        "soft": "1ec817c/content-items.soft.png"
+      }
+    },
+    {
+      "key": "content-item",
+      "title": "Content · an item: draft, languages, history",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/content-item.neutral.png",
+        "neutral.dark": "1ec817c/content-item.neutral.dark.png",
+        "soft": "1ec817c/content-item.soft.png"
+      }
+    },
+    {
+      "key": "content-item-outdated",
+      "title": "Content · an outdated translation",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/content-item-outdated.neutral.png",
+        "neutral.dark": "1ec817c/content-item-outdated.neutral.dark.png",
+        "soft": "1ec817c/content-item-outdated.soft.png"
+      }
+    },
+    {
+      "key": "content-item-add-language",
+      "title": "Content · add a language",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/content-item-add-language.neutral.png",
+        "neutral.dark": "1ec817c/content-item-add-language.neutral.dark.png",
+        "soft": "1ec817c/content-item-add-language.soft.png"
+      }
+    },
+    {
+      "key": "content-compare",
+      "title": "Content · compare two versions",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/content-compare.neutral.png",
+        "neutral.dark": "1ec817c/content-compare.neutral.dark.png",
+        "soft": "1ec817c/content-compare.soft.png"
+      }
+    },
+    {
+      "key": "content-edit",
+      "title": "Content · edit a draft",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/content-edit.neutral.png",
+        "neutral.dark": "1ec817c/content-edit.neutral.dark.png",
+        "soft": "1ec817c/content-edit.soft.png"
+      }
+    },
+    {
+      "key": "content-edit-refused",
+      "title": "Content · edit a draft, refused",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/content-edit-refused.neutral.png",
+        "neutral.dark": "1ec817c/content-edit-refused.neutral.dark.png",
+        "soft": "1ec817c/content-edit-refused.soft.png"
+      }
+    },
+    {
+      "key": "content-sets",
+      "title": "Content · sets",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/content-sets.neutral.png",
+        "neutral.dark": "1ec817c/content-sets.neutral.dark.png",
+        "soft": "1ec817c/content-sets.soft.png"
+      }
+    },
+    {
+      "key": "content-sets-new",
+      "title": "Content · new set",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/content-sets-new.neutral.png",
+        "neutral.dark": "1ec817c/content-sets-new.neutral.dark.png",
+        "soft": "1ec817c/content-sets-new.soft.png"
+      }
+    },
+    {
+      "key": "content-set-add-drafts",
+      "title": "Content · a new set: add drafts",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/content-set-add-drafts.neutral.png",
+        "neutral.dark": "1ec817c/content-set-add-drafts.neutral.dark.png",
+        "soft": "1ec817c/content-set-add-drafts.soft.png"
+      }
+    },
+    {
+      "key": "content-set-drafting",
+      "title": "Content · a set being drafted (sent back once)",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/content-set-drafting.neutral.png",
+        "neutral.dark": "1ec817c/content-set-drafting.neutral.dark.png",
+        "soft": "1ec817c/content-set-drafting.soft.png"
+      }
+    },
+    {
+      "key": "content-set-submit",
+      "title": "Content · submit a set for review",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/content-set-submit.neutral.png",
+        "neutral.dark": "1ec817c/content-set-submit.neutral.dark.png",
+        "soft": "1ec817c/content-set-submit.soft.png"
+      }
+    },
+    {
+      "key": "content-set-in-review",
+      "title": "Content · a set in review",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/content-set-in-review.neutral.png",
+        "neutral.dark": "1ec817c/content-set-in-review.neutral.dark.png",
+        "soft": "1ec817c/content-set-in-review.soft.png"
+      }
+    },
+    {
+      "key": "content-set-live",
+      "title": "Content · a live set",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/content-set-live.neutral.png",
+        "neutral.dark": "1ec817c/content-set-live.neutral.dark.png",
+        "soft": "1ec817c/content-set-live.soft.png"
+      }
+    },
+    {
+      "key": "content-set-roll-back",
+      "title": "Content · roll back a set",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/content-set-roll-back.neutral.png",
+        "neutral.dark": "1ec817c/content-set-roll-back.neutral.dark.png",
+        "soft": "1ec817c/content-set-roll-back.soft.png"
+      }
+    },
+    {
+      "key": "content-set-rolled-back",
+      "title": "Content · a rolled-back set",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/content-set-rolled-back.neutral.png",
+        "neutral.dark": "1ec817c/content-set-rolled-back.neutral.dark.png",
+        "soft": "1ec817c/content-set-rolled-back.soft.png"
+      }
+    },
+    {
+      "key": "runs",
+      "title": "Runs · every status",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/runs.neutral.png",
+        "neutral.dark": "1ec817c/runs.neutral.dark.png",
+        "soft": "1ec817c/runs.soft.png"
+      }
+    },
+    {
+      "key": "runs-empty",
+      "title": "Runs · none yet",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/runs-empty.neutral.png",
+        "neutral.dark": "1ec817c/runs-empty.neutral.dark.png",
+        "soft": "1ec817c/runs-empty.soft.png"
+      }
+    },
+    {
+      "key": "runs-start",
+      "title": "Runs · start a run, with its estimate",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/runs-start.neutral.png",
+        "neutral.dark": "1ec817c/runs-start.neutral.dark.png",
+        "soft": "1ec817c/runs-start.soft.png"
+      }
+    },
+    {
+      "key": "runs-start-no-estimate",
+      "title": "Runs · start a run, no estimate yet",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/runs-start-no-estimate.neutral.png",
+        "neutral.dark": "1ec817c/runs-start-no-estimate.neutral.dark.png",
+        "soft": "1ec817c/runs-start-no-estimate.soft.png"
+      }
+    },
+    {
+      "key": "runs-start-refused",
+      "title": "Runs · start a run, input refused",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/runs-start-refused.neutral.png",
+        "neutral.dark": "1ec817c/runs-start-refused.neutral.dark.png",
+        "soft": "1ec817c/runs-start-refused.soft.png"
+      }
+    },
+    {
+      "key": "run-working",
+      "title": "Run · working",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/run-working.neutral.png",
+        "neutral.dark": "1ec817c/run-working.neutral.dark.png",
+        "soft": "1ec817c/run-working.soft.png"
+      }
+    },
+    {
+      "key": "run-cancel",
+      "title": "Run · cancelling asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/run-cancel.neutral.png",
+        "neutral.dark": "1ec817c/run-cancel.neutral.dark.png",
+        "soft": "1ec817c/run-cancel.soft.png"
+      }
+    },
+    {
+      "key": "run-done",
+      "title": "Run · done: items with checks, QA and cost",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/run-done.neutral.png",
+        "neutral.dark": "1ec817c/run-done.neutral.dark.png",
+        "soft": "1ec817c/run-done.soft.png"
+      }
+    },
+    {
+      "key": "run-failed",
+      "title": "Run · failed",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/run-failed.neutral.png",
+        "neutral.dark": "1ec817c/run-failed.neutral.dark.png",
+        "soft": "1ec817c/run-failed.soft.png"
+      }
+    },
+    {
+      "key": "qa-review",
+      "title": "Set review · QA report, one item flagged",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/qa-review.neutral.png",
+        "neutral.dark": "1ec817c/qa-review.neutral.dark.png",
+        "soft": "1ec817c/qa-review.soft.png"
+      }
+    },
+    {
+      "key": "qa-send-back-item",
+      "title": "Set review · send one item back",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/qa-send-back-item.neutral.png",
+        "neutral.dark": "1ec817c/qa-send-back-item.neutral.dark.png",
+        "soft": "1ec817c/qa-send-back-item.soft.png"
+      }
+    },
+    {
+      "key": "qa-regenerating",
+      "title": "Set review · one item regenerating",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/qa-regenerating.neutral.png",
+        "neutral.dark": "1ec817c/qa-regenerating.neutral.dark.png",
+        "soft": "1ec817c/qa-regenerating.soft.png"
+      }
+    },
+    {
+      "key": "qa-approve-flagged",
+      "title": "Set review · approve with a flagged item",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/qa-approve-flagged.neutral.png",
+        "neutral.dark": "1ec817c/qa-approve-flagged.neutral.dark.png",
+        "soft": "1ec817c/qa-approve-flagged.soft.png"
+      }
+    },
+    {
+      "key": "provenance",
+      "title": "Provenance · a generated tip, approved flagged",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/provenance.neutral.png",
+        "neutral.dark": "1ec817c/provenance.neutral.dark.png",
+        "soft": "1ec817c/provenance.soft.png"
+      }
+    },
+    {
+      "key": "provenance-by-hand",
+      "title": "Provenance · a tip a person wrote",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/provenance-by-hand.neutral.png",
+        "neutral.dark": "1ec817c/provenance-by-hand.neutral.dark.png",
+        "soft": "1ec817c/provenance-by-hand.soft.png"
+      }
+    },
+    {
+      "key": "ops-switches",
+      "title": "Kill switches · all on",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/ops-switches.neutral.png",
+        "neutral.dark": "1ec817c/ops-switches.neutral.dark.png",
+        "soft": "1ec817c/ops-switches.soft.png"
+      }
+    },
+    {
+      "key": "ops-switch-off-asking",
+      "title": "Kill switches · switching one off asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/ops-switch-off-asking.neutral.png",
+        "neutral.dark": "1ec817c/ops-switch-off-asking.neutral.dark.png",
+        "soft": "1ec817c/ops-switch-off-asking.soft.png"
+      }
+    },
+    {
+      "key": "ops-switches-one-off",
+      "title": "Kill switches · one off, with the console’s banner",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/ops-switches-one-off.neutral.png",
+        "neutral.dark": "1ec817c/ops-switches-one-off.neutral.dark.png",
+        "soft": "1ec817c/ops-switches-one-off.soft.png"
+      }
+    },
+    {
+      "key": "ops-switch-on-asking",
+      "title": "Kill switches · switching it back on asks too",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/ops-switch-on-asking.neutral.png",
+        "neutral.dark": "1ec817c/ops-switch-on-asking.neutral.dark.png",
+        "soft": "1ec817c/ops-switch-on-asking.soft.png"
+      }
+    },
+    {
+      "key": "ai-calls",
+      "title": "AI › Calls · totals, streamed calls, a fallback pair",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/ai-calls.neutral.png",
+        "neutral.dark": "1ec817c/ai-calls.neutral.dark.png",
+        "soft": "1ec817c/ai-calls.soft.png"
+      }
+    },
+    {
+      "key": "ai-calls-session",
+      "title": "AI › Calls · one session, while a switch is off",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/ai-calls-session.neutral.png",
+        "neutral.dark": "1ec817c/ai-calls-session.neutral.dark.png",
+        "soft": "1ec817c/ai-calls-session.soft.png"
+      }
+    },
+    {
+      "key": "ai-call-streamed",
+      "title": "AI › a streamed call: steps, tool calls and the product’s checks (audited)",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/ai-call-streamed.neutral.png",
+        "neutral.dark": "1ec817c/ai-call-streamed.neutral.dark.png",
+        "soft": "1ec817c/ai-call-streamed.soft.png"
+      }
+    },
+    {
+      "key": "ai-call-switched-off",
+      "title": "AI › a call while its switch was off",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/ai-call-switched-off.neutral.png",
+        "neutral.dark": "1ec817c/ai-call-switched-off.neutral.dark.png",
+        "soft": "1ec817c/ai-call-switched-off.soft.png"
+      }
+    },
+    {
+      "key": "ai-profiles",
+      "title": "AI › Profiles · every purpose, two with a draft",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/ai-profiles.neutral.png",
+        "neutral.dark": "1ec817c/ai-profiles.neutral.dark.png",
+        "soft": "1ec817c/ai-profiles.soft.png"
+      }
+    },
+    {
+      "key": "ai-profile-history",
+      "title": "AI › Profiles · a purpose’s history, with its draft",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/ai-profile-history.neutral.png",
+        "neutral.dark": "1ec817c/ai-profile-history.neutral.dark.png",
+        "soft": "1ec817c/ai-profile-history.soft.png"
+      }
+    },
+    {
+      "key": "ai-profile-draft",
+      "title": "AI › Profiles · a draft: models, choice and limits; OpenAI not cleared",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/ai-profile-draft.neutral.png",
+        "neutral.dark": "1ec817c/ai-profile-draft.neutral.dark.png",
+        "soft": "1ec817c/ai-profile-draft.soft.png"
+      }
+    },
+    {
+      "key": "ai-profile-replay-running",
+      "title": "AI › Profiles · a comparison running on the test set (personal data)",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/ai-profile-replay-running.neutral.png",
+        "neutral.dark": "1ec817c/ai-profile-replay-running.neutral.dark.png",
+        "soft": "1ec817c/ai-profile-replay-running.soft.png"
+      }
+    },
+    {
+      "key": "ai-profile-replay",
+      "title": "AI › Profiles · a replay comparison side by side",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/ai-profile-replay.neutral.png",
+        "neutral.dark": "1ec817c/ai-profile-replay.neutral.dark.png",
+        "soft": "1ec817c/ai-profile-replay.soft.png"
+      }
+    },
+    {
+      "key": "ai-profile-draft-compared",
+      "title": "AI › Profiles · a compared draft, ready to publish",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/ai-profile-draft-compared.neutral.png",
+        "neutral.dark": "1ec817c/ai-profile-draft-compared.neutral.dark.png",
+        "soft": "1ec817c/ai-profile-draft-compared.soft.png"
+      }
+    },
+    {
+      "key": "ai-profile-publish-asking",
+      "title": "AI › Profiles · publishing asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/ai-profile-publish-asking.neutral.png",
+        "neutral.dark": "1ec817c/ai-profile-publish-asking.neutral.dark.png",
+        "soft": "1ec817c/ai-profile-publish-asking.soft.png"
+      }
+    },
+    {
+      "key": "ai-profile-rollback-asking",
+      "title": "AI › Profiles · rolling back asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/ai-profile-rollback-asking.neutral.png",
+        "neutral.dark": "1ec817c/ai-profile-rollback-asking.neutral.dark.png",
+        "soft": "1ec817c/ai-profile-rollback-asking.soft.png"
+      }
+    },
+    {
+      "key": "ai-usage",
+      "title": "AI › Usage and costs · by purpose, one at its daily cap",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/ai-usage.neutral.png",
+        "neutral.dark": "1ec817c/ai-usage.neutral.dark.png",
+        "soft": "1ec817c/ai-usage.soft.png"
+      }
+    },
+    {
+      "key": "ai-usage-by-model",
+      "title": "AI › Usage and costs · by model",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/ai-usage-by-model.neutral.png",
+        "neutral.dark": "1ec817c/ai-usage-by-model.neutral.dark.png",
+        "soft": "1ec817c/ai-usage-by-model.soft.png"
+      }
+    },
+    {
+      "key": "notes-suggest-typed",
+      "title": "Notes · suggest a title, the title streamed back",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/notes-suggest-typed.neutral.png",
+        "neutral.dark": "1ec817c/notes-suggest-typed.neutral.dark.png",
+        "soft": "1ec817c/notes-suggest-typed.soft.png"
+      }
+    },
+    {
+      "key": "notes-suggest-ai-off",
+      "title": "Notes · suggest a title, AI switched off",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/notes-suggest-ai-off.neutral.png",
+        "neutral.dark": "1ec817c/notes-suggest-ai-off.neutral.dark.png",
+        "soft": "1ec817c/notes-suggest-ai-off.soft.png"
+      }
+    },
+    {
+      "key": "services",
+      "title": "Services · every status: passed, not tested, failed, off",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/services.neutral.png",
+        "neutral.dark": "1ec817c/services.neutral.dark.png",
+        "soft": "1ec817c/services.soft.png"
+      }
+    },
+    {
+      "key": "services-nothing-on",
+      "title": "Services · a new product in development: nothing set, nothing on",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/services-nothing-on.neutral.png",
+        "neutral.dark": "1ec817c/services-nothing-on.neutral.dark.png",
+        "soft": "1ec817c/services-nothing-on.soft.png"
+      }
+    },
+    {
+      "key": "services-production-push-off",
+      "title": "Services · production with no push service on: its messages fail",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/services-production-push-off.neutral.png",
+        "neutral.dark": "1ec817c/services-production-push-off.neutral.dark.png",
+        "soft": "1ec817c/services-production-push-off.soft.png"
+      }
+    },
+    {
+      "key": "service-resend",
+      "title": "Services › Resend · test passed; the API key set, the webhook secret not",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/service-resend.neutral.png",
+        "neutral.dark": "1ec817c/service-resend.neutral.dark.png",
+        "soft": "1ec817c/service-resend.soft.png"
+      }
+    },
+    {
+      "key": "service-resend-replacing",
+      "title": "Services › Resend · replacing the API key, unsaved",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/service-resend-replacing.neutral.png",
+        "neutral.dark": "1ec817c/service-resend-replacing.neutral.dark.png",
+        "soft": "1ec817c/service-resend-replacing.soft.png"
+      }
+    },
+    {
+      "key": "service-fcm",
+      "title": "Services › FCM · on, not tested yet",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/service-fcm.neutral.png",
+        "neutral.dark": "1ec817c/service-fcm.neutral.dark.png",
+        "soft": "1ec817c/service-fcm.soft.png"
+      }
+    },
+    {
+      "key": "service-fcm-testing",
+      "title": "Services › FCM · a test running",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/service-fcm-testing.neutral.png",
+        "neutral.dark": "1ec817c/service-fcm-testing.neutral.dark.png",
+        "soft": "1ec817c/service-fcm-testing.soft.png"
+      }
+    },
+    {
+      "key": "service-apns-failed",
+      "title": "Services › APNs · test failed, with what Apple said",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/service-apns-failed.neutral.png",
+        "neutral.dark": "1ec817c/service-apns-failed.neutral.dark.png",
+        "soft": "1ec817c/service-apns-failed.soft.png"
+      }
+    },
+    {
+      "key": "service-turn-on-asking",
+      "title": "Services › FCM · turning on asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/service-turn-on-asking.neutral.png",
+        "neutral.dark": "1ec817c/service-turn-on-asking.neutral.dark.png",
+        "soft": "1ec817c/service-turn-on-asking.soft.png"
+      }
+    },
+    {
+      "key": "service-turn-off-asking",
+      "title": "Services › Resend · turning off the only email service in production asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/service-turn-off-asking.neutral.png",
+        "neutral.dark": "1ec817c/service-turn-off-asking.neutral.dark.png",
+        "soft": "1ec817c/service-turn-off-asking.soft.png"
+      }
+    },
+    {
+      "key": "account-devices",
+      "title": "People › Account › Devices · three devices, one not used yet",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/account-devices.neutral.png",
+        "neutral.dark": "1ec817c/account-devices.neutral.dark.png",
+        "soft": "1ec817c/account-devices.soft.png"
+      }
+    },
+    {
+      "key": "account-devices-empty",
+      "title": "People › Account › Devices · none in profile mode",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/account-devices-empty.neutral.png",
+        "neutral.dark": "1ec817c/account-devices-empty.neutral.dark.png",
+        "soft": "1ec817c/account-devices-empty.soft.png"
+      }
+    },
+    {
+      "key": "account-devices-remove-asking",
+      "title": "People › Account › Devices · removing one asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/account-devices-remove-asking.neutral.png",
+        "neutral.dark": "1ec817c/account-devices-remove-asking.neutral.dark.png",
+        "soft": "1ec817c/account-devices-remove-asking.soft.png"
+      }
+    },
+    {
+      "key": "account-devices-remove-failed",
+      "title": "People › Account › Devices · removing one failed: why, and try again",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/account-devices-remove-failed.neutral.png",
+        "neutral.dark": "1ec817c/account-devices-remove-failed.neutral.dark.png",
+        "soft": "1ec817c/account-devices-remove-failed.soft.png"
+      }
+    },
+    {
+      "key": "account-consent",
+      "title": "People › Account › Consent · given for the account and each profile, one withdrawn",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/account-consent.neutral.png",
+        "neutral.dark": "1ec817c/account-consent.neutral.dark.png",
+        "soft": "1ec817c/account-consent.soft.png"
+      }
+    },
+    {
+      "key": "account-consent-empty",
+      "title": "People › Account › Consent · none recorded yet",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/account-consent-empty.neutral.png",
+        "neutral.dark": "1ec817c/account-consent-empty.neutral.dark.png",
+        "soft": "1ec817c/account-consent-empty.soft.png"
+      }
+    },
+    {
+      "key": "account-consent-unreadable",
+      "title": "People › Account › Consent · the list couldn’t be read",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/account-consent-unreadable.neutral.png",
+        "neutral.dark": "1ec817c/account-consent-unreadable.neutral.dark.png",
+        "soft": "1ec817c/account-consent-unreadable.soft.png"
+      }
+    },
+    {
+      "key": "account-privacy-empty",
+      "title": "People › Account › Privacy · nothing asked yet",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/account-privacy-empty.neutral.png",
+        "neutral.dark": "1ec817c/account-privacy-empty.neutral.dark.png",
+        "soft": "1ec817c/account-privacy-empty.soft.png"
+      }
+    },
+    {
+      "key": "account-privacy-export-asking",
+      "title": "People › Account › Privacy · exporting asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/account-privacy-export-asking.neutral.png",
+        "neutral.dark": "1ec817c/account-privacy-export-asking.neutral.dark.png",
+        "soft": "1ec817c/account-privacy-export-asking.soft.png"
+      }
+    },
+    {
+      "key": "account-privacy-export-running",
+      "title": "People › Account › Privacy · an export being made",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/account-privacy-export-running.neutral.png",
+        "neutral.dark": "1ec817c/account-privacy-export-running.neutral.dark.png",
+        "soft": "1ec817c/account-privacy-export-running.soft.png"
+      }
+    },
+    {
+      "key": "account-privacy-export-ready",
+      "title": "People › Account › Privacy · an export ready to download (a recorded read)",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/account-privacy-export-ready.neutral.png",
+        "neutral.dark": "1ec817c/account-privacy-export-ready.neutral.dark.png",
+        "soft": "1ec817c/account-privacy-export-ready.soft.png"
+      }
+    },
+    {
+      "key": "account-privacy-export-failed",
+      "title": "People › Account › Privacy · an export that couldn’t be made",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/account-privacy-export-failed.neutral.png",
+        "neutral.dark": "1ec817c/account-privacy-export-failed.neutral.dark.png",
+        "soft": "1ec817c/account-privacy-export-failed.soft.png"
+      }
+    },
+    {
+      "key": "account-privacy-delete-asking",
+      "title": "People › Account › Privacy · deleting the account asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/account-privacy-delete-asking.neutral.png",
+        "neutral.dark": "1ec817c/account-privacy-delete-asking.neutral.dark.png",
+        "soft": "1ec817c/account-privacy-delete-asking.soft.png"
+      }
+    },
+    {
+      "key": "account-privacy-delete-held",
+      "title": "People › Account › Privacy · the account’s deletion held until its date",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/account-privacy-delete-held.neutral.png",
+        "neutral.dark": "1ec817c/account-privacy-delete-held.neutral.dark.png",
+        "soft": "1ec817c/account-privacy-delete-held.soft.png"
+      }
+    },
+    {
+      "key": "account-privacy-cancel-asking",
+      "title": "People › Account › Privacy · cancelling the deletion asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/account-privacy-cancel-asking.neutral.png",
+        "neutral.dark": "1ec817c/account-privacy-cancel-asking.neutral.dark.png",
+        "soft": "1ec817c/account-privacy-cancel-asking.soft.png"
+      }
+    },
+    {
+      "key": "account-privacy-profiles",
+      "title": "People › Account › Privacy · a profile deleted, another’s deletion cancelled",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/account-privacy-profiles.neutral.png",
+        "neutral.dark": "1ec817c/account-privacy-profiles.neutral.dark.png",
+        "soft": "1ec817c/account-privacy-profiles.soft.png"
+      }
+    },
+    {
+      "key": "account-messages",
+      "title": "People › Account › Messages · every outcome on every channel",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/account-messages.neutral.png",
+        "neutral.dark": "1ec817c/account-messages.neutral.dark.png",
+        "soft": "1ec817c/account-messages.soft.png"
+      }
+    },
+    {
+      "key": "account-messages-empty",
+      "title": "People › Account › Messages · nothing sent yet",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/account-messages-empty.neutral.png",
+        "neutral.dark": "1ec817c/account-messages-empty.neutral.dark.png",
+        "soft": "1ec817c/account-messages-empty.soft.png"
+      }
+    },
+    {
+      "key": "account-messages-unreadable",
+      "title": "People › Account › Messages · the log couldn’t be read",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/account-messages-unreadable.neutral.png",
+        "neutral.dark": "1ec817c/account-messages-unreadable.neutral.dark.png",
+        "soft": "1ec817c/account-messages-unreadable.soft.png"
+      }
+    },
+    {
+      "key": "member-consent",
+      "title": "Account · consent, the test method (development)",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/member-consent.neutral.png",
+        "neutral.dark": "1ec817c/member-consent.neutral.dark.png",
+        "soft": "1ec817c/member-consent.soft.png"
+      }
+    },
+    {
+      "key": "member-consent-es",
+      "title": "Account · consent, read in Spanish",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/member-consent-es.neutral.png",
+        "neutral.dark": "1ec817c/member-consent-es.neutral.dark.png",
+        "soft": "1ec817c/member-consent-es.soft.png"
+      }
+    },
+    {
+      "key": "member-consent-product",
+      "title": "Account · consent, the product's own check",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/member-consent-product.neutral.png",
+        "neutral.dark": "1ec817c/member-consent-product.neutral.dark.png",
+        "soft": "1ec817c/member-consent-product.soft.png"
+      }
+    },
+    {
+      "key": "member-consent-not-verified",
+      "title": "Account · consent, the check didn't pass",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/member-consent-not-verified.neutral.png",
+        "neutral.dark": "1ec817c/member-consent-not-verified.neutral.dark.png",
+        "soft": "1ec817c/member-consent-not-verified.soft.png"
+      }
+    },
+    {
+      "key": "member-consents",
+      "title": "Account · consents given, one withdrawn",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/member-consents.neutral.png",
+        "neutral.dark": "1ec817c/member-consents.neutral.dark.png",
+        "soft": "1ec817c/member-consents.soft.png"
+      }
+    },
+    {
+      "key": "member-consents-withdraw",
+      "title": "Account · withdrawing asks first",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/member-consents-withdraw.neutral.png",
+        "neutral.dark": "1ec817c/member-consents-withdraw.neutral.dark.png",
+        "soft": "1ec817c/member-consents-withdraw.soft.png"
+      }
+    },
+    {
+      "key": "member-consents-empty",
+      "title": "Account · no consent yet",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/member-consents-empty.neutral.png",
+        "neutral.dark": "1ec817c/member-consents-empty.neutral.dark.png",
+        "soft": "1ec817c/member-consents-empty.soft.png"
+      }
+    },
+    {
+      "key": "member-devices",
+      "title": "Account · devices in profile mode",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/member-devices.neutral.png",
+        "neutral.dark": "1ec817c/member-devices.neutral.dark.png",
+        "soft": "1ec817c/member-devices.soft.png"
+      }
+    },
+    {
+      "key": "member-devices-remove",
+      "title": "Account · removing one asks first",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/member-devices-remove.neutral.png",
+        "neutral.dark": "1ec817c/member-devices-remove.neutral.dark.png",
+        "soft": "1ec817c/member-devices-remove.soft.png"
+      }
+    },
+    {
+      "key": "member-devices-remove-failed",
+      "title": "Account · removing one didn't work",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/member-devices-remove-failed.neutral.png",
+        "neutral.dark": "1ec817c/member-devices-remove-failed.neutral.dark.png",
+        "soft": "1ec817c/member-devices-remove-failed.soft.png"
+      }
+    },
+    {
+      "key": "member-devices-empty",
+      "title": "Account · no devices yet",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/member-devices-empty.neutral.png",
+        "neutral.dark": "1ec817c/member-devices-empty.neutral.dark.png",
+        "soft": "1ec817c/member-devices-empty.soft.png"
+      }
+    },
+    {
+      "key": "member-settings",
+      "title": "Account · notification settings with quiet hours",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/member-settings.neutral.png",
+        "neutral.dark": "1ec817c/member-settings.neutral.dark.png",
+        "soft": "1ec817c/member-settings.soft.png"
+      }
+    },
+    {
+      "key": "member-settings-saved",
+      "title": "Account · notification settings saved, no quiet hours",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/member-settings-saved.neutral.png",
+        "neutral.dark": "1ec817c/member-settings-saved.neutral.dark.png",
+        "soft": "1ec817c/member-settings-saved.soft.png"
+      }
+    },
+    {
+      "key": "member-notifications",
+      "title": "Account · the list, unread and read",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/member-notifications.neutral.png",
+        "neutral.dark": "1ec817c/member-notifications.neutral.dark.png",
+        "soft": "1ec817c/member-notifications.soft.png"
+      }
+    },
+    {
+      "key": "member-notifications-empty",
+      "title": "Account · the list, empty",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/member-notifications-empty.neutral.png",
+        "neutral.dark": "1ec817c/member-notifications-empty.neutral.dark.png",
+        "soft": "1ec817c/member-notifications-empty.soft.png"
+      }
+    },
+    {
+      "key": "member-privacy",
+      "title": "Account · privacy, nothing asked yet",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/member-privacy.neutral.png",
+        "neutral.dark": "1ec817c/member-privacy.neutral.dark.png",
+        "soft": "1ec817c/member-privacy.soft.png"
+      }
+    },
+    {
+      "key": "member-privacy-export-waiting",
+      "title": "Account · a copy being made",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/member-privacy-export-waiting.neutral.png",
+        "neutral.dark": "1ec817c/member-privacy-export-waiting.neutral.dark.png",
+        "soft": "1ec817c/member-privacy-export-waiting.soft.png"
+      }
+    },
+    {
+      "key": "member-privacy-export-ready",
+      "title": "Account · a copy ready to download",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/member-privacy-export-ready.neutral.png",
+        "neutral.dark": "1ec817c/member-privacy-export-ready.neutral.dark.png",
+        "soft": "1ec817c/member-privacy-export-ready.soft.png"
+      }
+    },
+    {
+      "key": "member-privacy-export-expired",
+      "title": "Account · the last copy expired",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/member-privacy-export-expired.neutral.png",
+        "neutral.dark": "1ec817c/member-privacy-export-expired.neutral.dark.png",
+        "soft": "1ec817c/member-privacy-export-expired.soft.png"
+      }
+    },
+    {
+      "key": "member-privacy-delete",
+      "title": "Account · deleting asks first, with the hold",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/member-privacy-delete.neutral.png",
+        "neutral.dark": "1ec817c/member-privacy-delete.neutral.dark.png",
+        "soft": "1ec817c/member-privacy-delete.soft.png"
+      }
+    },
+    {
+      "key": "member-privacy-held",
+      "title": "Account · deletion held, with its date and cancel",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/member-privacy-held.neutral.png",
+        "neutral.dark": "1ec817c/member-privacy-held.neutral.dark.png",
+        "soft": "1ec817c/member-privacy-held.soft.png"
+      }
+    },
+    {
+      "key": "member-privacy-sign-in",
+      "title": "Account · a recent sign-in needed",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/member-privacy-sign-in.neutral.png",
+        "neutral.dark": "1ec817c/member-privacy-sign-in.neutral.dark.png",
+        "soft": "1ec817c/member-privacy-sign-in.soft.png"
+      }
+    },
+    {
+      "key": "devices-welcome",
+      "title": "Devices · this device isn't set up",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/devices-welcome.neutral.png",
+        "neutral.dark": "1ec817c/devices-welcome.neutral.dark.png",
+        "soft": "1ec817c/devices-welcome.soft.png"
+      }
+    },
+    {
+      "key": "devices-enter-code",
+      "title": "Devices · enter a code",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/devices-enter-code.neutral.png",
+        "neutral.dark": "1ec817c/devices-enter-code.neutral.dark.png",
+        "soft": "1ec817c/devices-enter-code.soft.png"
+      }
+    },
+    {
+      "key": "devices-enter-code-wrong",
+      "title": "Devices · enter a code, it didn't work",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/devices-enter-code-wrong.neutral.png",
+        "neutral.dark": "1ec817c/devices-enter-code-wrong.neutral.dark.png",
+        "soft": "1ec817c/devices-enter-code-wrong.soft.png"
+      }
+    },
+    {
+      "key": "devices-show-code",
+      "title": "Devices · show a code",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/devices-show-code.neutral.png",
+        "neutral.dark": "1ec817c/devices-show-code.neutral.dark.png",
+        "soft": "1ec817c/devices-show-code.soft.png"
+      }
+    },
+    {
+      "key": "devices-show-code-expired",
+      "title": "Devices · show a code, expired",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/devices-show-code-expired.neutral.png",
+        "neutral.dark": "1ec817c/devices-show-code-expired.neutral.dark.png",
+        "soft": "1ec817c/devices-show-code-expired.soft.png"
+      }
+    },
+    {
+      "key": "devices-this-device",
+      "title": "Devices · this device into profile mode",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/devices-this-device.neutral.png",
+        "neutral.dark": "1ec817c/devices-this-device.neutral.dark.png",
+        "soft": "1ec817c/devices-this-device.soft.png"
+      }
+    },
+    {
+      "key": "devices-this-device-no-pin",
+      "title": "Devices · this device, a PIN first",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/devices-this-device-no-pin.neutral.png",
+        "neutral.dark": "1ec817c/devices-this-device-no-pin.neutral.dark.png",
+        "soft": "1ec817c/devices-this-device-no-pin.soft.png"
+      }
+    },
+    {
+      "key": "devices-picker",
+      "title": "Devices · who’s using this device",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/devices-picker.neutral.png",
+        "neutral.dark": "1ec817c/devices-picker.neutral.dark.png",
+        "soft": "1ec817c/devices-picker.soft.png"
+      }
+    },
+    {
+      "key": "devices-picker-tablet",
+      "title": "Devices · who’s using this device, tablet",
+      "surface": "app",
+      "frame": "tablet",
+      "screenshots": {
+        "neutral": "1ec817c/devices-picker-tablet.neutral.png",
+        "neutral.dark": "1ec817c/devices-picker-tablet.neutral.dark.png",
+        "soft": "1ec817c/devices-picker-tablet.soft.png"
+      }
+    },
+    {
+      "key": "devices-gate",
+      "title": "Devices · the gate",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/devices-gate.neutral.png",
+        "neutral.dark": "1ec817c/devices-gate.neutral.dark.png",
+        "soft": "1ec817c/devices-gate.soft.png"
+      }
+    },
+    {
+      "key": "devices-gate-wrong",
+      "title": "Devices · the gate, a wrong PIN",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/devices-gate-wrong.neutral.png",
+        "neutral.dark": "1ec817c/devices-gate-wrong.neutral.dark.png",
+        "soft": "1ec817c/devices-gate-wrong.soft.png"
+      }
+    },
+    {
+      "key": "devices-gate-locked",
+      "title": "Devices · the gate, locked",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/devices-gate-locked.neutral.png",
+        "neutral.dark": "1ec817c/devices-gate-locked.neutral.dark.png",
+        "soft": "1ec817c/devices-gate-locked.soft.png"
+      }
+    },
+    {
+      "key": "devices-gate-choices",
+      "title": "Devices · the gate on a paired device",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/devices-gate-choices.neutral.png",
+        "neutral.dark": "1ec817c/devices-gate-choices.neutral.dark.png",
+        "soft": "1ec817c/devices-gate-choices.soft.png"
+      }
+    },
+    {
+      "key": "devices-gate-choices-remove",
+      "title": "Devices · remove this device, asking first",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/devices-gate-choices-remove.neutral.png",
+        "neutral.dark": "1ec817c/devices-gate-choices-remove.neutral.dark.png",
+        "soft": "1ec817c/devices-gate-choices-remove.soft.png"
+      }
+    },
+    {
+      "key": "devices-set-pin",
+      "title": "Devices · set a PIN",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/devices-set-pin.neutral.png",
+        "neutral.dark": "1ec817c/devices-set-pin.neutral.dark.png",
+        "soft": "1ec817c/devices-set-pin.soft.png"
+      }
+    },
+    {
+      "key": "devices-set-pin-mismatch",
+      "title": "Devices · set a PIN, the two differ",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/devices-set-pin-mismatch.neutral.png",
+        "neutral.dark": "1ec817c/devices-set-pin-mismatch.neutral.dark.png",
+        "soft": "1ec817c/devices-set-pin-mismatch.soft.png"
+      }
+    },
+    {
+      "key": "devices-change-pin-sign-in",
+      "title": "Devices · change the PIN, sign in first",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/devices-change-pin-sign-in.neutral.png",
+        "neutral.dark": "1ec817c/devices-change-pin-sign-in.neutral.dark.png",
+        "soft": "1ec817c/devices-change-pin-sign-in.soft.png"
+      }
+    },
+    {
+      "key": "overview",
+      "title": "Overview · a high flag pinned, what waits, AI spend, status and the week",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/overview.neutral.png",
+        "neutral.dark": "1ec817c/overview.neutral.dark.png",
+        "soft": "1ec817c/overview.soft.png"
+      }
+    },
+    {
+      "key": "overview-quiet",
+      "title": "Overview · nothing waiting, no AI, the first week not over yet",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/overview-quiet.neutral.png",
+        "neutral.dark": "1ec817c/overview-quiet.neutral.dark.png",
+        "soft": "1ec817c/overview-quiet.soft.png"
+      }
+    },
+    {
+      "key": "overview-numbers-only",
+      "title": "Overview · the week as numbers alone (writing the summary is off)",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/overview-numbers-only.neutral.png",
+        "neutral.dark": "1ec817c/overview-numbers-only.neutral.dark.png",
+        "soft": "1ec817c/overview-numbers-only.soft.png"
+      }
+    },
+    {
+      "key": "safety",
+      "title": "Inbox › Safety · open flags, by severity then oldest",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/safety.neutral.png",
+        "neutral.dark": "1ec817c/safety.neutral.dark.png",
+        "soft": "1ec817c/safety.soft.png"
+      }
+    },
+    {
+      "key": "safety-empty",
+      "title": "Inbox › Safety · nothing waiting",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/safety-empty.neutral.png",
+        "neutral.dark": "1ec817c/safety-empty.neutral.dark.png",
+        "soft": "1ec817c/safety-empty.soft.png"
+      }
+    },
+    {
+      "key": "safety-decided",
+      "title": "Inbox › Safety › Decided · each with its decision",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/safety-decided.neutral.png",
+        "neutral.dark": "1ec817c/safety-decided.neutral.dark.png",
+        "soft": "1ec817c/safety-decided.soft.png"
+      }
+    },
+    {
+      "key": "flag",
+      "title": "Inbox › Safety › a high flag · paged, the product’s panel, the decision (audited)",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/flag.neutral.png",
+        "neutral.dark": "1ec817c/flag.neutral.dark.png",
+        "soft": "1ec817c/flag.soft.png"
+      }
+    },
+    {
+      "key": "flag-deciding",
+      "title": "Inbox › Safety › a high flag · decision and note written",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/flag-deciding.neutral.png",
+        "neutral.dark": "1ec817c/flag-deciding.neutral.dark.png",
+        "soft": "1ec817c/flag-deciding.soft.png"
+      }
+    },
+    {
+      "key": "flag-asking",
+      "title": "Inbox › Safety › a high flag · closing it asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/flag-asking.neutral.png",
+        "neutral.dark": "1ec817c/flag-asking.neutral.dark.png",
+        "soft": "1ec817c/flag-asking.soft.png"
+      }
+    },
+    {
+      "key": "flag-not-a-concern-asking",
+      "title": "Inbox › Safety › a flag with no panel · Not a concern asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/flag-not-a-concern-asking.neutral.png",
+        "neutral.dark": "1ec817c/flag-not-a-concern-asking.neutral.dark.png",
+        "soft": "1ec817c/flag-not-a-concern-asking.soft.png"
+      }
+    },
+    {
+      "key": "flag-resolved",
+      "title": "Inbox › Safety › a resolved flag · who decided, when, and the note",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/flag-resolved.neutral.png",
+        "neutral.dark": "1ec817c/flag-resolved.neutral.dark.png",
+        "soft": "1ec817c/flag-resolved.soft.png"
+      }
+    },
+    {
+      "key": "support",
+      "title": "Inbox › Support · open reports and where each reply stands",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/support.neutral.png",
+        "neutral.dark": "1ec817c/support.neutral.dark.png",
+        "soft": "1ec817c/support.soft.png"
+      }
+    },
+    {
+      "key": "support-closed",
+      "title": "Inbox › Support › Closed · replied",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/support-closed.neutral.png",
+        "neutral.dark": "1ec817c/support-closed.neutral.dark.png",
+        "soft": "1ec817c/support-closed.soft.png"
+      }
+    },
+    {
+      "key": "report",
+      "title": "Inbox › Support › a report · its text and the drafted reply (audited)",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/report.neutral.png",
+        "neutral.dark": "1ec817c/report.neutral.dark.png",
+        "soft": "1ec817c/report.soft.png"
+      }
+    },
+    {
+      "key": "report-no-draft",
+      "title": "Inbox › Support › a report from a child’s profile · drafting is off, write a reply",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/report-no-draft.neutral.png",
+        "neutral.dark": "1ec817c/report-no-draft.neutral.dark.png",
+        "soft": "1ec817c/report-no-draft.soft.png"
+      }
+    },
+    {
+      "key": "report-kept",
+      "title": "Inbox › Support › a report · reports are kept from AI, so no draft: write a reply",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/report-kept.neutral.png",
+        "neutral.dark": "1ec817c/report-kept.neutral.dark.png",
+        "soft": "1ec817c/report-kept.soft.png"
+      }
+    },
+    {
+      "key": "report-declined",
+      "title": "Inbox › Support › a report · AI left it to a person",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/report-declined.neutral.png",
+        "neutral.dark": "1ec817c/report-declined.neutral.dark.png",
+        "soft": "1ec817c/report-declined.soft.png"
+      }
+    },
+    {
+      "key": "report-writing",
+      "title": "Inbox › Support › a report · a reply written in Spanish, the language the member wrote in",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/report-writing.neutral.png",
+        "neutral.dark": "1ec817c/report-writing.neutral.dark.png",
+        "soft": "1ec817c/report-writing.soft.png"
+      }
+    },
+    {
+      "key": "report-reply-asking",
+      "title": "Inbox › Support › a report · sending the reply asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/report-reply-asking.neutral.png",
+        "neutral.dark": "1ec817c/report-reply-asking.neutral.dark.png",
+        "soft": "1ec817c/report-reply-asking.soft.png"
+      }
+    },
+    {
+      "key": "report-reply-sending",
+      "title": "Inbox › Support › a report · sending",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/report-reply-sending.neutral.png",
+        "neutral.dark": "1ec817c/report-reply-sending.neutral.dark.png",
+        "soft": "1ec817c/report-reply-sending.soft.png"
+      }
+    },
+    {
+      "key": "report-replied",
+      "title": "Inbox › Support › a report · the reply sent, the report closed",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/report-replied.neutral.png",
+        "neutral.dark": "1ec817c/report-replied.neutral.dark.png",
+        "soft": "1ec817c/report-replied.soft.png"
+      }
+    },
+    {
+      "key": "report-profile-writing",
+      "title": "Inbox › Support › a report from a child’s profile · the draft was rejected; the members get the reply",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/report-profile-writing.neutral.png",
+        "neutral.dark": "1ec817c/report-profile-writing.neutral.dark.png",
+        "soft": "1ec817c/report-profile-writing.soft.png"
+      }
+    },
+    {
+      "key": "report-reply-unreachable",
+      "title": "Inbox › Support › a report from a child’s profile · refused: nobody left to email",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/report-reply-unreachable.neutral.png",
+        "neutral.dark": "1ec817c/report-reply-unreachable.neutral.dark.png",
+        "soft": "1ec817c/report-reply-unreachable.soft.png"
+      }
+    },
+    {
+      "key": "report-closing",
+      "title": "Inbox › Support › a report · closing it without a reply, with a note",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/report-closing.neutral.png",
+        "neutral.dark": "1ec817c/report-closing.neutral.dark.png",
+        "soft": "1ec817c/report-closing.soft.png"
+      }
+    },
+    {
+      "key": "report-closed",
+      "title": "Inbox › Support › a report closed without a reply · who, when, and the note",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/report-closed.neutral.png",
+        "neutral.dark": "1ec817c/report-closed.neutral.dark.png",
+        "soft": "1ec817c/report-closed.soft.png"
+      }
+    },
+    {
+      "key": "drafts",
+      "title": "Inbox › AI drafts · waiting, with who asked and the dial",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/drafts.neutral.png",
+        "neutral.dark": "1ec817c/drafts.neutral.dark.png",
+        "soft": "1ec817c/drafts.soft.png"
+      }
+    },
+    {
+      "key": "drafts-finished",
+      "title": "Inbox › AI drafts › Finished · sent with edits, rejected",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/drafts-finished.neutral.png",
+        "neutral.dark": "1ec817c/drafts-finished.neutral.dark.png",
+        "soft": "1ec817c/drafts-finished.soft.png"
+      }
+    },
+    {
+      "key": "draft-reply",
+      "title": "Inbox › AI drafts › a reply (Draft) · the rule it cites, the text to edit (audited)",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/draft-reply.neutral.png",
+        "neutral.dark": "1ec817c/draft-reply.neutral.dark.png",
+        "soft": "1ec817c/draft-reply.soft.png"
+      }
+    },
+    {
+      "key": "draft-reply-sending",
+      "title": "Inbox › AI drafts › a reply · edited, sending asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/draft-reply-sending.neutral.png",
+        "neutral.dark": "1ec817c/draft-reply-sending.neutral.dark.png",
+        "soft": "1ec817c/draft-reply-sending.soft.png"
+      }
+    },
+    {
+      "key": "draft-ask-first-approving",
+      "title": "Inbox › AI drafts › pause a profile (Ask first, from MCP) · approving asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/draft-ask-first-approving.neutral.png",
+        "neutral.dark": "1ec817c/draft-ask-first-approving.neutral.dark.png",
+        "soft": "1ec817c/draft-ask-first-approving.soft.png"
+      }
+    },
+    {
+      "key": "draft-rejecting",
+      "title": "Inbox › AI drafts › pause a profile · rejecting asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/draft-rejecting.neutral.png",
+        "neutral.dark": "1ec817c/draft-rejecting.neutral.dark.png",
+        "soft": "1ec817c/draft-rejecting.soft.png"
+      }
+    },
+    {
+      "key": "draft-finished",
+      "title": "Inbox › AI drafts › a reply sent with edits",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/draft-finished.neutral.png",
+        "neutral.dark": "1ec817c/draft-finished.neutral.dark.png",
+        "soft": "1ec817c/draft-finished.soft.png"
+      }
+    },
+    {
+      "key": "alerts",
+      "title": "Inbox › Alerts · a daily cap reached",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/alerts.neutral.png",
+        "neutral.dark": "1ec817c/alerts.neutral.dark.png",
+        "soft": "1ec817c/alerts.soft.png"
+      }
+    },
+    {
+      "key": "alerts-empty",
+      "title": "Inbox › Alerts · none",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/alerts-empty.neutral.png",
+        "neutral.dark": "1ec817c/alerts-empty.neutral.dark.png",
+        "soft": "1ec817c/alerts-empty.soft.png"
+      }
+    },
+    {
+      "key": "alerts-closed",
+      "title": "Inbox › Alerts › Closed · by itself, and by a person",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/alerts-closed.neutral.png",
+        "neutral.dark": "1ec817c/alerts-closed.neutral.dark.png",
+        "soft": "1ec817c/alerts-closed.soft.png"
+      }
+    },
+    {
+      "key": "status",
+      "title": "Operations › Status · the worker down, a provider degraded, push unknown",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/status.neutral.png",
+        "neutral.dark": "1ec817c/status.neutral.dark.png",
+        "soft": "1ec817c/status.soft.png"
+      }
+    },
+    {
+      "key": "status-fresh",
+      "title": "Operations › Status · just started: never heard from is Unknown, a backup failed",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/status-fresh.neutral.png",
+        "neutral.dark": "1ec817c/status-fresh.neutral.dark.png",
+        "soft": "1ec817c/status-fresh.soft.png"
+      }
+    },
+    {
+      "key": "apps-switch-asking",
+      "title": "Kill switches · switching the apps off asks first, with “back by”",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/apps-switch-asking.neutral.png",
+        "neutral.dark": "1ec817c/apps-switch-asking.neutral.dark.png",
+        "soft": "1ec817c/apps-switch-asking.soft.png"
+      }
+    },
+    {
+      "key": "apps-off",
+      "title": "Kill switches · the apps off (maintenance), back by 15:30, with the banner",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/apps-off.neutral.png",
+        "neutral.dark": "1ec817c/apps-off.neutral.dark.png",
+        "soft": "1ec817c/apps-off.soft.png"
+      }
+    },
+    {
+      "key": "dials",
+      "title": "Automation › Dials · each action, its risk, its dial and its record",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/dials.neutral.png",
+        "neutral.dark": "1ec817c/dials.neutral.dark.png",
+        "soft": "1ec817c/dials.soft.png"
+      }
+    },
+    {
+      "key": "dials-changing",
+      "title": "Automation › Dials · a dial’s sheet, Draft picked",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/dials-changing.neutral.png",
+        "neutral.dark": "1ec817c/dials-changing.neutral.dark.png",
+        "soft": "1ec817c/dials-changing.soft.png"
+      }
+    },
+    {
+      "key": "dials-asking",
+      "title": "Automation › Dials · changing a dial asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/dials-asking.neutral.png",
+        "neutral.dark": "1ec817c/dials-asking.neutral.dark.png",
+        "soft": "1ec817c/dials-asking.soft.png"
+      }
+    },
+    {
+      "key": "playbooks",
+      "title": "Automation › Playbooks · the product’s playbooks",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/playbooks.neutral.png",
+        "neutral.dark": "1ec817c/playbooks.neutral.dark.png",
+        "soft": "1ec817c/playbooks.soft.png"
+      }
+    },
+    {
+      "key": "playbooks-empty",
+      "title": "Automation › Playbooks · none yet",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/playbooks-empty.neutral.png",
+        "neutral.dark": "1ec817c/playbooks-empty.neutral.dark.png",
+        "soft": "1ec817c/playbooks-empty.soft.png"
+      }
+    },
+    {
+      "key": "playbook",
+      "title": "Automation › Playbooks › Support · read-only",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/playbook.neutral.png",
+        "neutral.dark": "1ec817c/playbook.neutral.dark.png",
+        "soft": "1ec817c/playbook.soft.png"
+      }
+    },
+    {
+      "key": "analytics",
+      "title": "Analytics · people active, live sessions, languages",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/analytics.neutral.png",
+        "neutral.dark": "1ec817c/analytics.neutral.dark.png",
+        "soft": "1ec817c/analytics.soft.png"
+      }
+    },
+    {
+      "key": "analytics-no-realtime",
+      "title": "Analytics · without live sessions or AI",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/analytics-no-realtime.neutral.png",
+        "neutral.dark": "1ec817c/analytics-no-realtime.neutral.dark.png",
+        "soft": "1ec817c/analytics-no-realtime.soft.png"
+      }
+    },
+    {
+      "key": "translations",
+      "title": "Content › Translations · coverage per language",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/translations.neutral.png",
+        "neutral.dark": "1ec817c/translations.neutral.dark.png",
+        "soft": "1ec817c/translations.soft.png"
+      }
+    },
+    {
+      "key": "translations-es",
+      "title": "Content › Translations › Spanish · words not translated, content behind",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/translations-es.neutral.png",
+        "neutral.dark": "1ec817c/translations-es.neutral.dark.png",
+        "soft": "1ec817c/translations-es.soft.png"
+      }
+    },
+    {
+      "key": "api-keys",
+      "title": "Admin › API keys · working, stopped, revoked (by a former operator) and expired",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/api-keys.neutral.png",
+        "neutral.dark": "1ec817c/api-keys.neutral.dark.png",
+        "soft": "1ec817c/api-keys.soft.png"
+      }
+    },
+    {
+      "key": "api-key-new",
+      "title": "Admin › API keys · a new key, with roles the Owner holds",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/api-key-new.neutral.png",
+        "neutral.dark": "1ec817c/api-key-new.neutral.dark.png",
+        "soft": "1ec817c/api-key-new.soft.png"
+      }
+    },
+    {
+      "key": "api-key-creating",
+      "title": "Admin › API keys · making it asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/api-key-creating.neutral.png",
+        "neutral.dark": "1ec817c/api-key-creating.neutral.dark.png",
+        "soft": "1ec817c/api-key-creating.soft.png"
+      }
+    },
+    {
+      "key": "api-key-created",
+      "title": "Admin › API keys · the key, shown once",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/api-key-created.neutral.png",
+        "neutral.dark": "1ec817c/api-key-created.neutral.dark.png",
+        "soft": "1ec817c/api-key-created.soft.png"
+      }
+    },
+    {
+      "key": "api-key-revoking",
+      "title": "Admin › API keys · revoking asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/api-key-revoking.neutral.png",
+        "neutral.dark": "1ec817c/api-key-revoking.neutral.dark.png",
+        "soft": "1ec817c/api-key-revoking.soft.png"
+      }
+    },
+    {
+      "key": "gateway-keys",
+      "title": "Admin › API keys › Gateway keys · with this month’s spend",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/gateway-keys.neutral.png",
+        "neutral.dark": "1ec817c/gateway-keys.neutral.dark.png",
+        "soft": "1ec817c/gateway-keys.soft.png"
+      }
+    },
+    {
+      "key": "gateway-key-created",
+      "title": "Admin › API keys › Gateway keys · a new key, shown once, with the base URL",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/gateway-key-created.neutral.png",
+        "neutral.dark": "1ec817c/gateway-key-created.neutral.dark.png",
+        "soft": "1ec817c/gateway-key-created.soft.png"
+      }
+    },
+    {
+      "key": "gateway-key-new",
+      "title": "Admin › API keys › Gateway keys · a new key: a name and how long",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/gateway-key-new.neutral.png",
+        "neutral.dark": "1ec817c/gateway-key-new.neutral.dark.png",
+        "soft": "1ec817c/gateway-key-new.soft.png"
+      }
+    },
+    {
+      "key": "mcp-clients",
+      "title": "Admin › API keys › MCP clients · registered, one revoked",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/mcp-clients.neutral.png",
+        "neutral.dark": "1ec817c/mcp-clients.neutral.dark.png",
+        "soft": "1ec817c/mcp-clients.soft.png"
+      }
+    },
+    {
+      "key": "mcp-client-register",
+      "title": "Admin › API keys › MCP clients · registering a client",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/mcp-client-register.neutral.png",
+        "neutral.dark": "1ec817c/mcp-client-register.neutral.dark.png",
+        "soft": "1ec817c/mcp-client-register.soft.png"
+      }
+    },
+    {
+      "key": "mcp-client-created",
+      "title": "Admin › API keys › MCP clients · its client ID, and the secret shown once",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/mcp-client-created.neutral.png",
+        "neutral.dark": "1ec817c/mcp-client-created.neutral.dark.png",
+        "soft": "1ec817c/mcp-client-created.soft.png"
+      }
+    },
+    {
+      "key": "mcp-client-revoking",
+      "title": "Admin › API keys › MCP clients · revoking asks first, and says who loses it",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/mcp-client-revoking.neutral.png",
+        "neutral.dark": "1ec817c/mcp-client-revoking.neutral.dark.png",
+        "soft": "1ec817c/mcp-client-revoking.soft.png"
+      }
+    },
+    {
+      "key": "api-keys-only",
+      "title": "Admin › API keys · without the gateway or MCP: no tabs",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/api-keys-only.neutral.png",
+        "neutral.dark": "1ec817c/api-keys-only.neutral.dark.png",
+        "soft": "1ec817c/api-keys-only.soft.png"
+      }
+    },
+    {
+      "key": "oauth-consent",
+      "title": "OAuth consent · Claude asks to act as the Owner",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/oauth-consent.neutral.png",
+        "neutral.dark": "1ec817c/oauth-consent.neutral.dark.png",
+        "soft": "1ec817c/oauth-consent.soft.png"
+      }
+    },
+    {
+      "key": "oauth-consent-broken",
+      "title": "OAuth consent · a link that names no registered client",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/oauth-consent-broken.neutral.png",
+        "neutral.dark": "1ec817c/oauth-consent-broken.neutral.dark.png",
+        "soft": "1ec817c/oauth-consent-broken.soft.png"
+      }
+    },
+    {
+      "key": "password-sign-in",
+      "title": "Sign-in · with “Forgot your password?”",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/password-sign-in.neutral.png",
+        "neutral.dark": "1ec817c/password-sign-in.neutral.dark.png",
+        "soft": "1ec817c/password-sign-in.soft.png"
+      }
+    },
+    {
+      "key": "password-email",
+      "title": "Forgot password · ask for a code",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/password-email.neutral.png",
+        "neutral.dark": "1ec817c/password-email.neutral.dark.png",
+        "soft": "1ec817c/password-email.soft.png"
+      }
+    },
+    {
+      "key": "password-too-many",
+      "title": "Forgot password · too many codes",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/password-too-many.neutral.png",
+        "neutral.dark": "1ec817c/password-too-many.neutral.dark.png",
+        "soft": "1ec817c/password-too-many.soft.png"
+      }
+    },
+    {
+      "key": "password-code",
+      "title": "Forgot password · code and new password",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/password-code.neutral.png",
+        "neutral.dark": "1ec817c/password-code.neutral.dark.png",
+        "soft": "1ec817c/password-code.soft.png"
+      }
+    },
+    {
+      "key": "password-wrong",
+      "title": "Forgot password · the code didn’t work",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/password-wrong.neutral.png",
+        "neutral.dark": "1ec817c/password-wrong.neutral.dark.png",
+        "soft": "1ec817c/password-wrong.soft.png"
+      }
+    },
+    {
+      "key": "password-short",
+      "title": "Forgot password · too short",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/password-short.neutral.png",
+        "neutral.dark": "1ec817c/password-short.neutral.dark.png",
+        "soft": "1ec817c/password-short.soft.png"
+      }
+    },
+    {
+      "key": "password-done",
+      "title": "Forgot password · changed",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/password-done.neutral.png",
+        "neutral.dark": "1ec817c/password-done.neutral.dark.png",
+        "soft": "1ec817c/password-done.soft.png"
+      }
+    },
+    {
+      "key": "report-settings",
+      "title": "Settings · with “Report a problem”",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/report-settings.neutral.png",
+        "neutral.dark": "1ec817c/report-settings.neutral.dark.png",
+        "soft": "1ec817c/report-settings.soft.png"
+      }
+    },
+    {
+      "key": "report-problem",
+      "title": "Report a problem · BuffCore’s one category",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/report-problem.neutral.png",
+        "neutral.dark": "1ec817c/report-problem.neutral.dark.png",
+        "soft": "1ec817c/report-problem.soft.png"
+      }
+    },
+    {
+      "key": "report-categories",
+      "title": "Report a problem · the product’s categories",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/report-categories.neutral.png",
+        "neutral.dark": "1ec817c/report-categories.neutral.dark.png",
+        "soft": "1ec817c/report-categories.soft.png"
+      }
+    },
+    {
+      "key": "report-sending",
+      "title": "Report a problem · sending",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/report-sending.neutral.png",
+        "neutral.dark": "1ec817c/report-sending.neutral.dark.png",
+        "soft": "1ec817c/report-sending.soft.png"
+      }
+    },
+    {
+      "key": "report-too-many",
+      "title": "Report a problem · five this hour",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/report-too-many.neutral.png",
+        "neutral.dark": "1ec817c/report-too-many.neutral.dark.png",
+        "soft": "1ec817c/report-too-many.soft.png"
+      }
+    },
+    {
+      "key": "report-failed",
+      "title": "Report a problem · it didn’t send",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/report-failed.neutral.png",
+        "neutral.dark": "1ec817c/report-failed.neutral.dark.png",
+        "soft": "1ec817c/report-failed.soft.png"
+      }
+    },
+    {
+      "key": "report-sent",
+      "title": "Report a problem · thanks",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/report-sent.neutral.png",
+        "neutral.dark": "1ec817c/report-sent.neutral.dark.png",
+        "soft": "1ec817c/report-sent.soft.png"
+      }
+    },
+    {
+      "key": "report-tablet",
+      "title": "Report a problem · tablet",
+      "surface": "app",
+      "frame": "tablet",
+      "screenshots": {
+        "neutral": "1ec817c/report-tablet.neutral.png",
+        "neutral.dark": "1ec817c/report-tablet.neutral.dark.png",
+        "soft": "1ec817c/report-tablet.soft.png"
+      }
+    },
+    {
+      "key": "maintenance",
+      "title": "Maintenance · back by a time",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/maintenance.neutral.png",
+        "neutral.dark": "1ec817c/maintenance.neutral.dark.png",
+        "soft": "1ec817c/maintenance.soft.png"
+      }
+    },
+    {
+      "key": "maintenance-soon",
+      "title": "Maintenance · no time given",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/maintenance-soon.neutral.png",
+        "neutral.dark": "1ec817c/maintenance-soon.neutral.dark.png",
+        "soft": "1ec817c/maintenance-soon.soft.png"
+      }
+    },
+    {
+      "key": "maintenance-tablet",
+      "title": "Maintenance · tablet",
+      "surface": "app",
+      "frame": "tablet",
+      "screenshots": {
+        "neutral": "1ec817c/maintenance-tablet.neutral.png",
+        "neutral.dark": "1ec817c/maintenance-tablet.neutral.dark.png",
+        "soft": "1ec817c/maintenance-tablet.soft.png"
+      }
+    },
+    {
+      "key": "paused",
+      "title": "A paused profile",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "1ec817c/paused.neutral.png",
+        "neutral.dark": "1ec817c/paused.neutral.dark.png",
+        "soft": "1ec817c/paused.soft.png"
+      }
+    },
+    {
+      "key": "admin-password-sign-in",
+      "title": "Console sign-in · with “Forgot your password?”",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/admin-password-sign-in.neutral.png",
+        "neutral.dark": "1ec817c/admin-password-sign-in.neutral.dark.png",
+        "soft": "1ec817c/admin-password-sign-in.soft.png"
+      }
+    },
+    {
+      "key": "admin-password-email",
+      "title": "Console · forgot password",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/admin-password-email.neutral.png",
+        "neutral.dark": "1ec817c/admin-password-email.neutral.dark.png",
+        "soft": "1ec817c/admin-password-email.soft.png"
+      }
+    },
+    {
+      "key": "admin-password-code",
+      "title": "Console · forgot password, a new code sent",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/admin-password-code.neutral.png",
+        "neutral.dark": "1ec817c/admin-password-code.neutral.dark.png",
+        "soft": "1ec817c/admin-password-code.soft.png"
+      }
+    },
+    {
+      "key": "admin-password-wrong",
+      "title": "Console · forgot password, wrong code",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/admin-password-wrong.neutral.png",
+        "neutral.dark": "1ec817c/admin-password-wrong.neutral.dark.png",
+        "soft": "1ec817c/admin-password-wrong.soft.png"
+      }
+    },
+    {
+      "key": "admin-password-done",
+      "title": "Console · password changed",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/admin-password-done.neutral.png",
+        "neutral.dark": "1ec817c/admin-password-done.neutral.dark.png",
+        "soft": "1ec817c/admin-password-done.soft.png"
+      }
+    },
+    {
+      "key": "people-account-unconfirmed",
+      "title": "People › Account · an unconfirmed address",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/people-account-unconfirmed.neutral.png",
+        "neutral.dark": "1ec817c/people-account-unconfirmed.neutral.dark.png",
+        "soft": "1ec817c/people-account-unconfirmed.soft.png"
+      }
+    },
+    {
+      "key": "people-account-resend",
+      "title": "People › Account · resending asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/people-account-resend.neutral.png",
+        "neutral.dark": "1ec817c/people-account-resend.neutral.dark.png",
+        "soft": "1ec817c/people-account-resend.soft.png"
+      }
+    },
+    {
+      "key": "people-profile-active",
+      "title": "People › Profile · active, with Pause",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/people-profile-active.neutral.png",
+        "neutral.dark": "1ec817c/people-profile-active.neutral.dark.png",
+        "soft": "1ec817c/people-profile-active.soft.png"
+      }
+    },
+    {
+      "key": "people-profile-pause",
+      "title": "People › Profile · pausing asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/people-profile-pause.neutral.png",
+        "neutral.dark": "1ec817c/people-profile-pause.neutral.dark.png",
+        "soft": "1ec817c/people-profile-pause.soft.png"
+      }
+    },
+    {
+      "key": "people-profile-paused",
+      "title": "People › Profile · paused, with Resume",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/people-profile-paused.neutral.png",
+        "neutral.dark": "1ec817c/people-profile-paused.neutral.dark.png",
+        "soft": "1ec817c/people-profile-paused.soft.png"
+      }
+    },
+    {
+      "key": "people-profile-resume",
+      "title": "People › Profile · resuming asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1ec817c/people-profile-resume.neutral.png",
+        "neutral.dark": "1ec817c/people-profile-resume.neutral.dark.png",
+        "soft": "1ec817c/people-profile-resume.soft.png"
+      }
+    }
+  ],
+  "problems": []
+}

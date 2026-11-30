@@ -1,0 +1,5 @@
+{
+  "emails.pinChanged.subject": "Se cambió tu PIN de {product}",
+  "emails.pinChanged.intro": "El PIN que protege el modo de perfiles en tus dispositivos se cambió el {when}.",
+  "emails.pinChanged.notYou": "Si no lo cambiaste tú, inicia sesión en {product} y crea un PIN nuevo; luego cambia tu contraseña."
+}

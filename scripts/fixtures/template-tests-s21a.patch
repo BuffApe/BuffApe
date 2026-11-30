@@ -1,0 +1,19 @@
+In a scratch checkout, apply with `git apply scripts/fixtures/template-tests-s21a.patch`,
+then run `pnpm verify:template`. The `apps/app/src/prototype/ActivityView.test.tsx`
+suite must fail with `Unexpected token 'typeof'`.
+
+diff --git a/packages/ui/src/vitest/index.ts b/packages/ui/src/vitest/index.ts
+--- a/packages/ui/src/vitest/index.ts
++++ b/packages/ui/src/vitest/index.ts
+@@ -28,11 +28,6 @@ export function viewTests(test: TestOptions = {}): ViteUserConfig {
+         { find: /^react-native$/, replacement: web },
+         { find: /^react-native-unistyles$/, replacement: here('unistyles') },
+         { find: /^react-native-svg$/, replacement: here('svg') },
+-        // The polyfill's CommonJS require would bypass the React Native Web alias.
+-        { find: /^react-native-get-random-values$/, replacement: here('native-random') },
+-        { find: /^expo-font$/, replacement: here('expo-font') },
+-        { find: /^expo-localization$/, replacement: here('expo-localization') },
+-        { find: /^expo-secure-store$/, replacement: here('expo-secure-store') },
+         // One React: shared packages reach it through their own copies of its libraries.
+         { find: /^react$/, replacement: `${react}/index.js` },
+         { find: /^react\/(.*)$/, replacement: `${react}/$1` },

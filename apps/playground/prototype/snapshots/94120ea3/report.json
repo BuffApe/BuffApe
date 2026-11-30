@@ -1,0 +1,128 @@
+{
+  "commit": "94120ea3",
+  "createdAt": "2026-11-04T00:24:13.252Z",
+  "scene": "assistant-*",
+  "design": "2a9ff87dd477dc24bc34ce197321035f0aef791d3ca1c6a7e0c2979c3a3549ea",
+  "themes": [
+    "playground"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "assistant-empty",
+      "title": "Assistant · first visit: what it can do, and examples",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "94120ea3/assistant-empty.playground.png",
+        "playground.dark": "94120ea3/assistant-empty.playground.dark.png"
+      }
+    },
+    {
+      "key": "assistant-asking",
+      "title": "Assistant · asked; it looks things up, each read named",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "94120ea3/assistant-asking.playground.png",
+        "playground.dark": "94120ea3/assistant-asking.playground.dark.png"
+      }
+    },
+    {
+      "key": "assistant-answer",
+      "title": "Assistant · its answer, the ways to reach people and who agreed",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "94120ea3/assistant-answer.playground.png",
+        "playground.dark": "94120ea3/assistant-answer.playground.dark.png"
+      }
+    },
+    {
+      "key": "assistant-plan",
+      "title": "Assistant · a plan proposed: each step’s who, cost and when",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "94120ea3/assistant-plan.playground.png",
+        "playground.dark": "94120ea3/assistant-plan.playground.dark.png"
+      }
+    },
+    {
+      "key": "assistant-plan-edit",
+      "title": "Assistant · editing one step before approving",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "94120ea3/assistant-plan-edit.playground.png",
+        "playground.dark": "94120ea3/assistant-plan-edit.playground.dark.png"
+      }
+    },
+    {
+      "key": "assistant-plan-refused",
+      "title": "Assistant · a step the AI’s data class refuses, said plainly",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "94120ea3/assistant-plan-refused.playground.png",
+        "playground.dark": "94120ea3/assistant-plan-refused.playground.dark.png"
+      }
+    },
+    {
+      "key": "assistant-running",
+      "title": "Assistant · approved once and running: done, running, next",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "94120ea3/assistant-running.playground.png",
+        "playground.dark": "94120ea3/assistant-running.playground.dark.png"
+      }
+    },
+    {
+      "key": "assistant-stopped",
+      "title": "Assistant · stopped at a failure: nothing after it ran",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "94120ea3/assistant-stopped.playground.png",
+        "playground.dark": "94120ea3/assistant-stopped.playground.dark.png"
+      }
+    },
+    {
+      "key": "assistant-waiting",
+      "title": "Assistant · an always-human step asks on its own, inside an approved plan",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "94120ea3/assistant-waiting.playground.png",
+        "playground.dark": "94120ea3/assistant-waiting.playground.dark.png"
+      }
+    },
+    {
+      "key": "assistant-done",
+      "title": "Assistant · done: every step in the audit",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "94120ea3/assistant-done.playground.png",
+        "playground.dark": "94120ea3/assistant-done.playground.dark.png"
+      }
+    },
+    {
+      "key": "assistant-plan-phone",
+      "title": "Assistant · the plan at 390 px",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "94120ea3/assistant-plan-phone.playground.png",
+        "playground.dark": "94120ea3/assistant-plan-phone.playground.dark.png"
+      }
+    }
+  ],
+  "problems": []
+}

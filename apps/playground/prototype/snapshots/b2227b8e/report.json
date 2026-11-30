@@ -1,0 +1,173 @@
+{
+  "commit": "b2227b8e",
+  "createdAt": "2026-10-27T00:57:38.221Z",
+  "scene": "workbench-simple*",
+  "design": "ea47d06c43cf6f1fe3ef9248044b96be23f24a4b99788a483b326babbbb6e2ca",
+  "themes": [
+    "neutral",
+    "soft"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "workbench-simple-home",
+      "title": "Workbench › Simple · your product, one decision, one ask",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "b2227b8e/workbench-simple-home.neutral.png",
+        "neutral.dark": "b2227b8e/workbench-simple-home.neutral.dark.png",
+        "soft": "b2227b8e/workbench-simple-home.soft.png"
+      }
+    },
+    {
+      "key": "workbench-simple-onboarding",
+      "title": "Workbench › Simple · a new product: one sentence",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "b2227b8e/workbench-simple-onboarding.neutral.png",
+        "neutral.dark": "b2227b8e/workbench-simple-onboarding.neutral.dark.png",
+        "soft": "b2227b8e/workbench-simple-onboarding.soft.png"
+      }
+    },
+    {
+      "key": "workbench-simple-drafting",
+      "title": "Workbench › Simple · the first version being made",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "b2227b8e/workbench-simple-drafting.neutral.png",
+        "neutral.dark": "b2227b8e/workbench-simple-drafting.neutral.dark.png",
+        "soft": "b2227b8e/workbench-simple-drafting.soft.png"
+      }
+    },
+    {
+      "key": "workbench-simple-first-ready",
+      "title": "Workbench › Simple · version 1 ready to approve",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "b2227b8e/workbench-simple-first-ready.neutral.png",
+        "neutral.dark": "b2227b8e/workbench-simple-first-ready.neutral.dark.png",
+        "soft": "b2227b8e/workbench-simple-first-ready.soft.png"
+      }
+    },
+    {
+      "key": "workbench-simple-plan",
+      "title": "Workbench › Simple · the plan to approve",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "b2227b8e/workbench-simple-plan.neutral.png",
+        "neutral.dark": "b2227b8e/workbench-simple-plan.neutral.dark.png",
+        "soft": "b2227b8e/workbench-simple-plan.soft.png"
+      }
+    },
+    {
+      "key": "workbench-simple-building",
+      "title": "Workbench › Simple · building, with the checks",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "b2227b8e/workbench-simple-building.neutral.png",
+        "neutral.dark": "b2227b8e/workbench-simple-building.neutral.dark.png",
+        "soft": "b2227b8e/workbench-simple-building.soft.png"
+      }
+    },
+    {
+      "key": "workbench-simple-preview",
+      "title": "Workbench › Simple · the preview is ready",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "b2227b8e/workbench-simple-preview.neutral.png",
+        "neutral.dark": "b2227b8e/workbench-simple-preview.neutral.dark.png",
+        "soft": "b2227b8e/workbench-simple-preview.soft.png"
+      }
+    },
+    {
+      "key": "workbench-simple-launch",
+      "title": "Workbench › Simple · ready to launch, the gate locked",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "b2227b8e/workbench-simple-launch.neutral.png",
+        "neutral.dark": "b2227b8e/workbench-simple-launch.neutral.dark.png",
+        "soft": "b2227b8e/workbench-simple-launch.soft.png"
+      }
+    },
+    {
+      "key": "workbench-simple-live",
+      "title": "Workbench › Simple · version 4 is live",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "b2227b8e/workbench-simple-live.neutral.png",
+        "neutral.dark": "b2227b8e/workbench-simple-live.neutral.dark.png",
+        "soft": "b2227b8e/workbench-simple-live.soft.png"
+      }
+    },
+    {
+      "key": "workbench-simple-approved",
+      "title": "Workbench › Simple · a version approved by you",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "b2227b8e/workbench-simple-approved.neutral.png",
+        "neutral.dark": "b2227b8e/workbench-simple-approved.neutral.dark.png",
+        "soft": "b2227b8e/workbench-simple-approved.soft.png"
+      }
+    },
+    {
+      "key": "workbench-simple-auto",
+      "title": "Workbench › Simple · auto-approved at Auto, with the audit",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "b2227b8e/workbench-simple-auto.neutral.png",
+        "neutral.dark": "b2227b8e/workbench-simple-auto.neutral.dark.png",
+        "soft": "b2227b8e/workbench-simple-auto.soft.png"
+      }
+    },
+    {
+      "key": "workbench-simple-cloud",
+      "title": "Workbench › Simple · on BuffApe Cloud, with its extensions",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "b2227b8e/workbench-simple-cloud.neutral.png",
+        "neutral.dark": "b2227b8e/workbench-simple-cloud.neutral.dark.png",
+        "soft": "b2227b8e/workbench-simple-cloud.soft.png"
+      }
+    },
+    {
+      "key": "workbench-simple-proof",
+      "title": "Workbench › Simple · the proof open, for a tech reader",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "b2227b8e/workbench-simple-proof.neutral.png",
+        "neutral.dark": "b2227b8e/workbench-simple-proof.neutral.dark.png",
+        "soft": "b2227b8e/workbench-simple-proof.soft.png"
+      }
+    },
+    {
+      "key": "workbench-simple-narrow",
+      "title": "Workbench › Simple at phone width · the product, the decision, the ask",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "b2227b8e/workbench-simple-narrow.neutral.png",
+        "neutral.dark": "b2227b8e/workbench-simple-narrow.neutral.dark.png",
+        "soft": "b2227b8e/workbench-simple-narrow.soft.png"
+      }
+    }
+  ],
+  "problems": []
+}

@@ -1,0 +1,9 @@
+{
+  "safety.errors.flagDecided": "Alguien ya decidió sobre este aviso. Ábrelo de nuevo para ver qué se decidió.",
+  "safety.actions.decide_flag": "Decidir un aviso de seguridad",
+  "safety.notifications.page": "Avisos de seguridad urgentes",
+  "safety.page.title": "Aviso de seguridad {displayId}",
+  "safety.page.body": "Gravedad {severity, select, high {alta} medium {media} other {baja}}. Ábrelo en la consola.",
+  "safety.page.againTitle": "Sigue abierto: {displayId}",
+  "safety.page.againBody": "Nadie lo ha abierto en {minutes, plural, one {# minuto} other {# minutos}}."
+}

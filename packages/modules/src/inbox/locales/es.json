@@ -1,0 +1,14 @@
+{
+  "inbox.errors.assigneeInvalid": "Esa persona no es un operador activo, así que no se le puede asignar.",
+  "inbox.errors.reportClosed": "Alguien ya cerró este informe. Ábrelo de nuevo para ver cómo.",
+  "inbox.errors.reporterUnreachable": "Ya no se puede escribir a nadie que reciba esta respuesta. Cierra el informe sin responder.",
+  "inbox.errors.tooManyReports": "Ya enviaste {max, plural, one {# informe} other {# informes}} en esta hora. Vuelve a intentarlo más tarde.",
+  "inbox.reports.subject": "Informe: {category}",
+  "inbox.actions.assign_item": "Asignar un elemento de la bandeja",
+  "inbox.actions.close_report": "Cerrar un informe sin responder",
+  "inbox.actions.reply_to_report": "Responder a un informe",
+  "inbox.reply.toMember": "Envía la respuesta, en {language}, por correo al miembro que envió el informe.",
+  "inbox.reply.toMembers": "Envía la respuesta, en {language}, por correo a los miembros de la cuenta del perfil que envió el informe, nombrando el perfil.",
+  "inbox.reply.closes": "Cierra el informe {displayId}.",
+  "inbox.notifications.reply": "Respuestas a tus informes"
+}

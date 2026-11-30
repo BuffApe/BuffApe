@@ -1,0 +1,5 @@
+{
+  "{{key}}.actions.create_item": "Crear un elemento",
+  "{{key}}.actions.list_items": "Leer elementos",
+  "{{key}}.effects.create": "Crear un elemento en esta cuenta."
+}

@@ -1,0 +1,41 @@
+{
+  "commit": "cb264001",
+  "createdAt": "2026-10-27T01:41:26.041Z",
+  "scene": "workbench-simple-editorial*",
+  "design": "ea47d06c43cf6f1fe3ef9248044b96be23f24a4b99788a483b326babbbb6e2ca",
+  "themes": [
+    "neutral",
+    "soft"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "workbench-simple-editorial",
+      "title": "Workbench › Simple · the editorial direction, home and decision",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "cb264001/workbench-simple-editorial.neutral.png",
+        "neutral.dark": "cb264001/workbench-simple-editorial.neutral.dark.png",
+        "soft": "cb264001/workbench-simple-editorial.soft.png"
+      }
+    },
+    {
+      "key": "workbench-simple-editorial-narrow",
+      "title": "Workbench › Simple · the editorial direction at phone width",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "cb264001/workbench-simple-editorial-narrow.neutral.png",
+        "neutral.dark": "cb264001/workbench-simple-editorial-narrow.neutral.dark.png",
+        "soft": "cb264001/workbench-simple-editorial-narrow.soft.png"
+      }
+    }
+  ],
+  "problems": []
+}

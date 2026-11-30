@@ -1,0 +1,33 @@
+{
+  "name": "playground-admin",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@buffcore/admin-shell": "workspace:*",
+    "@buffcore/contracts": "workspace:*",
+    "@buffcore/feedback": "workspace:*",
+    "@buffcore/i18n": "workspace:*",
+    "@buffcore/payments": "workspace:*",
+    "@buffcore/sdk": "workspace:*",
+    "@buffcore/tokens": "workspace:*",
+    "@buffcore/waitlist": "workspace:*",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/nunito": "5.3.0",
+    "@fontsource/public-sans": "5.3.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "zod": "4.6.5"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "@vitejs/plugin-react": "6.1.2",
+    "vite": "8.3.4"
+  }
+}

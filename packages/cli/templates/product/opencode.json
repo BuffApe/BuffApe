@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.env.example": "allow",
+      "*.secrets/*": "deny",
+      "**.pem": "deny",
+      "**.key": "deny",
+      "**.p12": "deny",
+      "**.pfx": "deny",
+      "*id_rsa": "deny",
+      "*id_ed25519": "deny",
+      "**.dump": "deny",
+      "**.db": "deny",
+      "**.sqlite": "deny"
+    }
+  },
+  "mcp": {
+    "ape": {
+      "type": "local",
+      "command": ["node", "node_modules/@buffcore/cli/bin/ape.mjs", "mcp"]
+    }
+  }
+}

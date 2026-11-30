@@ -1,0 +1,40 @@
+# Local services for BuffCore development: only Postgres, Redis and RustFS.
+# Ports sit in BuffCore's own block (43xx) so other projects on this machine keep theirs.
+name: buffcore
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: buffcore
+      POSTGRES_PASSWORD: buffcore-dev
+      POSTGRES_DB: buffcore
+    ports: ['127.0.0.1:${APE_PG_PORT:-4332}:5432']
+    volumes: ['postgres:/var/lib/postgresql']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U buffcore -d buffcore']
+      interval: 2s
+      retries: 30
+
+  redis:
+    image: redis:8.8.3-alpine
+    restart: unless-stopped
+    ports: ['127.0.0.1:${APE_REDIS_PORT:-4379}:6379']
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 2s
+      retries: 30
+
+  rustfs:
+    image: rustfs/rustfs:1.0.1
+    restart: unless-stopped
+    environment:
+      RUSTFS_ACCESS_KEY: buffcore-dev
+      RUSTFS_SECRET_KEY: buffcore-dev-secret
+    ports: ['127.0.0.1:${APE_S3_PORT:-4390}:9000']
+    volumes: ['rustfs:/data']
+
+volumes:
+  postgres:
+  rustfs:

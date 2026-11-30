@@ -1,0 +1,3394 @@
+{
+  "packages/cli/src/commands/change-merge.ts": [
+    {
+      "keys": [
+        "commit",
+        "detail",
+        "head",
+        "message",
+        "ok",
+        "receipt",
+        "revert",
+        "revertUnknown",
+        "snapshotRequired"
+      ],
+      "children": []
+    },
+    {
+      "keys": ["code", "commit", "failure", "head", "message", "ok", "reason", "receipt", "status"],
+      "children": []
+    },
+    {
+      "keys": ["detail", "diagnostics"],
+      "children": []
+    },
+    {
+      "keys": ["detail", "diagnostics"],
+      "children": []
+    },
+    {
+      "keys": [
+        "approval",
+        "approved",
+        "beforeDelegate",
+        "beforeLock",
+        "check",
+        "delegate",
+        "expectedHead",
+        "git",
+        "level",
+        "localAutomatic",
+        "onDirtyMain",
+        "signal"
+      ],
+      "children": [
+        {
+          "keys": ["beforePublish", "publish", "subject"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["check", "git"],
+      "children": [
+        {
+          "keys": ["input", "maxBuffer"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["detail", "diagnostics", "ok"],
+      "children": []
+    },
+    {
+      "keys": ["detail", "ok", "reason"],
+      "children": []
+    },
+    {
+      "keys": ["branch", "path"],
+      "children": []
+    },
+    {
+      "keys": ["main", "offset", "tree"],
+      "children": []
+    },
+    {
+      "keys": ["...worktrees", "old", "tip"],
+      "children": []
+    },
+    {
+      "keys": ["detail", "ok", "reason"],
+      "children": []
+    },
+    {
+      "keys": ["...refusal", "detail", "reason"],
+      "children": []
+    },
+    {
+      "keys": ["commands", "message", "title"],
+      "children": []
+    },
+    {
+      "keys": ["code"],
+      "children": []
+    },
+    {
+      "keys": ["git", "ref"],
+      "children": []
+    },
+    {
+      "keys": ["...sourceFailure", "message"],
+      "children": []
+    },
+    {
+      "keys": ["approval", "branch", "main", "offset", "old", "rule", "studio", "tip"],
+      "children": []
+    },
+    {
+      "keys": ["...result", "message", "snapshotRequired"],
+      "children": []
+    },
+    {
+      "keys": ["...result", "message"],
+      "children": []
+    },
+    {
+      "keys": ["...tools", "approval"],
+      "children": []
+    },
+    {
+      "keys": ["...tools", "level"],
+      "children": []
+    },
+    {
+      "keys": ["detail", "ok", "reason"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/change-merge-serial.ts": [
+    {
+      "keys": ["ok"],
+      "children": []
+    },
+    {
+      "keys": ["flag"],
+      "children": []
+    },
+    {
+      "keys": ["flag"],
+      "children": []
+    },
+    {
+      "keys": ["diagnostics", "ok", "reason"],
+      "children": [
+        {
+          "keys": ["sentence"],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "packages/cli/src/commands/change-merge-command.ts": [
+    {
+      "keys": ["json"],
+      "children": []
+    },
+    {
+      "keys": ["change", "commit"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/change-merge-after.ts": [
+    {
+      "keys": ["kind", "tail"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/change-merge-failure.ts": [
+    {
+      "keys": ["exitCode", "kind", "name", "seconds", "signal", "tail", "tasks"],
+      "children": []
+    },
+    {
+      "keys": ["tasks"],
+      "children": []
+    },
+    {
+      "keys": [],
+      "children": []
+    },
+    {
+      "keys": ["tasks"],
+      "children": []
+    },
+    {
+      "keys": [],
+      "children": []
+    },
+    {
+      "keys": [],
+      "children": []
+    },
+    {
+      "keys": ["keep", "seconds", "signal"],
+      "children": []
+    },
+    {
+      "keys": [
+        "...(signal\n        ? {\n            signal,\n            seconds: Number.isFinite(check.seconds) ? Math.round(check.seconds as number) : 0,\n          }\n        : {})",
+        "...ended?.keep?.(checkSection(stderr, checks, index) ?? printed)",
+        "...failedTasks(check.output, tailRedact)",
+        "exitCode",
+        "kind",
+        "name",
+        "tail"
+      ],
+      "children": [
+        {
+          "keys": ["seconds", "signal"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": [
+        "...ended?.keep?.(typeof proof.detail === 'string' ? proof.detail : undefined)",
+        "exitCode",
+        "kind",
+        "name",
+        "tail"
+      ],
+      "children": []
+    },
+    {
+      "keys": ["...ended?.keep?.(stderr)", "kind", "seconds", "signal", "tail"],
+      "children": []
+    },
+    {
+      "keys": ["...ended?.keep?.([error, stderr].filter(Boolean).join('\\n'))", "kind", "tail"],
+      "children": []
+    },
+    {
+      "keys": ["link", "manifest", "package", "patch", "setting"],
+      "children": []
+    },
+    {
+      "keys": ["code", "name"],
+      "children": []
+    },
+    {
+      "keys": ["seconds"],
+      "children": []
+    },
+    {
+      "keys": ["seconds"],
+      "children": []
+    },
+    {
+      "keys": ["count"],
+      "children": []
+    },
+    {
+      "keys": ["tasks"],
+      "children": []
+    },
+    {
+      "keys": ["path"],
+      "children": []
+    },
+    {
+      "keys": ["detail", "diagnostics", "ok"],
+      "children": []
+    },
+    {
+      "keys": ["detail", "ok", "reason"],
+      "children": []
+    },
+    {
+      "keys": ["detail", "failure", "ok", "reason"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/merge-install.ts": [
+    {
+      "keys": ["kind", "name", "seconds", "tail"],
+      "children": []
+    },
+    {
+      "keys": ["installed", "ok"],
+      "children": []
+    },
+    {
+      "keys": ["failure", "ok"],
+      "children": []
+    },
+    {
+      "keys": ["failure", "ok"],
+      "children": []
+    },
+    {
+      "keys": ["before", "git", "limit", "root", "signal", "source"],
+      "children": []
+    },
+    {
+      "keys": ["dir", "env"],
+      "children": [
+        {
+          "keys": ["NPM_CONFIG_WORKSPACE_DIR"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["args", "dir"],
+      "children": []
+    },
+    {
+      "keys": ["refused"],
+      "children": []
+    },
+    {
+      "keys": ["dir", "lock", "manifest"],
+      "children": []
+    },
+    {
+      "keys": ["refused"],
+      "children": []
+    },
+    {
+      "keys": ["kind", "tail"],
+      "children": []
+    },
+    {
+      "keys": ["installed", "ok"],
+      "children": []
+    },
+    {
+      "keys": ["installed", "ok"],
+      "children": []
+    },
+    {
+      "keys": ["kind", "tail"],
+      "children": []
+    },
+    {
+      "keys": ["kind", "name", "tail"],
+      "children": []
+    },
+    {
+      "keys": ["kind", "seconds", "tail"],
+      "children": []
+    },
+    {
+      "keys": ["kind", "tail"],
+      "children": []
+    },
+    {
+      "keys": ["installed", "ok"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/merge-check.ts": [
+    {
+      "keys": ["cwd", "env", "stdio", "windowsHide"],
+      "children": []
+    },
+    {
+      "keys": ["args", "json", "program"],
+      "children": []
+    },
+    {
+      "keys": ["state"],
+      "children": []
+    },
+    {
+      "keys": ["kind", "tail"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/change-merge-remove.ts": [
+    {
+      "keys": ["ok"],
+      "children": []
+    },
+    {
+      "keys": ["ok", "reason"],
+      "children": []
+    },
+    {
+      "keys": ["detail", "diagnostics"],
+      "children": []
+    },
+    {
+      "keys": ["detail", "diagnostics"],
+      "children": []
+    },
+    {
+      "keys": ["detail", "ok", "reason"],
+      "children": []
+    },
+    {
+      "keys": ["ok"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/prototype/snapshot-command.ts": [
+    {
+      "keys": ["json", "pages", "remake", "scene", "sceneTimeout"],
+      "children": []
+    },
+    {
+      "keys": [],
+      "children": []
+    },
+    {
+      "keys": ["...options", "commit", "report"],
+      "children": []
+    },
+    {
+      "keys": ["commit", "folder", "remade", "scene"],
+      "children": []
+    },
+    {
+      "keys": [
+        "...(made.loadFailures?.length ? { loadFailures: made.loadFailures } : {})",
+        "...(made.renderRetried?.length ? { renderRetried: made.renderRetried } : {})",
+        "...(made.retried?.length ? { retried: made.retried } : {})",
+        "...(made.scriptErrors?.length ? { scriptErrors: made.scriptErrors } : {})",
+        "...base",
+        "cut",
+        "ok",
+        "problems",
+        "screenshots",
+        "seconds"
+      ],
+      "children": [
+        {
+          "keys": ["retried"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["renderRetried"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["loadFailures"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["scriptErrors"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": [
+        "...run.options",
+        "api",
+        "artifacts",
+        "beforeReport",
+        "checkCheckout",
+        "commit",
+        "design",
+        "dirty",
+        "environment",
+        "prepare",
+        "progress",
+        "runId",
+        "serverExit"
+      ],
+      "children": [
+        {
+          "keys": ["prepare"],
+          "children": []
+        },
+        {
+          "keys": ["'data.json'", "...(design ? { 'design.json': design } : {})"],
+          "children": [
+            {
+              "keys": ["'design.json'"],
+              "children": []
+            },
+            {
+              "keys": [],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "...(renderRetried.length ? { renderRetried } : {})",
+        "...(report.partialReason ? { partialReason: report.partialReason } : {})",
+        "...(retried.length ? { retried } : {})",
+        "commit",
+        "cut",
+        "folder",
+        "keptProblems",
+        "loadFailures",
+        "ok",
+        "problems",
+        "remade",
+        "scene",
+        "screenshots",
+        "scriptErrors",
+        "seconds"
+      ],
+      "children": [
+        {
+          "keys": ["partialReason"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["retried"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["renderRetried"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["...loadFailure", "scene"],
+          "children": []
+        },
+        {
+          "keys": ["...scriptError", "scene"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["kind"],
+      "children": []
+    },
+    {
+      "keys": ["scenes"],
+      "children": []
+    },
+    {
+      "keys": ["error", "scene"],
+      "children": []
+    },
+    {
+      "keys": [],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/prototype/version-commands.ts": [
+    {
+      "keys": ["json", "version", "why"],
+      "children": []
+    },
+    {
+      "keys": ["error", "ok"],
+      "children": []
+    },
+    {
+      "keys": ["approved", "change", "commit", "version", "why"],
+      "children": []
+    },
+    {
+      "keys": [],
+      "children": []
+    },
+    {
+      "keys": ["input", "output"],
+      "children": []
+    },
+    {
+      "keys": ["change", "version"],
+      "children": []
+    },
+    {
+      "keys": ["ok", "record"],
+      "children": []
+    },
+    {
+      "keys": ["change", "version"],
+      "children": []
+    },
+    {
+      "keys": ["change", "version"],
+      "children": []
+    },
+    {
+      "keys": ["...result.design", "changed"],
+      "children": []
+    },
+    {
+      "keys": ["added", "removed"],
+      "children": []
+    },
+    {
+      "keys": ["changes", "ok"],
+      "children": []
+    },
+    {
+      "keys": ["ok", "record", "records"],
+      "children": []
+    },
+    {
+      "keys": ["ok", "record"],
+      "children": []
+    },
+    {
+      "keys": ["ok", "records"],
+      "children": []
+    },
+    {
+      "keys": ["change", "version"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/ui/post-merge.ts": [
+    {
+      "keys": ["command", "commit", "cwd", "json"],
+      "children": []
+    },
+    {
+      "keys": ["command", "commit", "cwd"],
+      "children": []
+    },
+    {
+      "keys": ["...(ordinary ? {} : { commit: target.commit })", "cwd"],
+      "children": [
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["commit"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["at", "commit", "diagnostics", "result"],
+      "children": []
+    },
+    {
+      "keys": ["diagnostics", "state"],
+      "children": []
+    },
+    {
+      "keys": ["diagnostics", "state"],
+      "children": []
+    },
+    {
+      "keys": ["diagnostics", "state"],
+      "children": [
+        {
+          "keys": ["sentence"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["diagnostics", "state"],
+      "children": []
+    },
+    {
+      "keys": ["sentence"],
+      "children": []
+    },
+    {
+      "keys": ["sentence"],
+      "children": []
+    },
+    {
+      "keys": ["...(!passed ? { diagnostics } : {})", "at", "commit", "result"],
+      "children": [
+        {
+          "keys": ["diagnostics"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["diagnostics", "state"],
+      "children": []
+    },
+    {
+      "keys": ["commit", "diagnostics", "ok", "reason"],
+      "children": []
+    },
+    {
+      "keys": ["diagnostics", "state"],
+      "children": []
+    },
+    {
+      "keys": ["commit", "ok"],
+      "children": []
+    },
+    {
+      "keys": ["commit", "diagnostics", "ok", "reason"],
+      "children": []
+    },
+    {
+      "keys": ["sentence"],
+      "children": []
+    },
+    {
+      "keys": ["ok"],
+      "children": []
+    },
+    {
+      "keys": ["...merged", "detail", "diagnostics", "ok", "reason"],
+      "children": []
+    },
+    {
+      "keys": ["...merged", "detail", "diagnostics", "ok", "reason"],
+      "children": [
+        {
+          "keys": ["sentence"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": [
+        "...(change ? { commit: merged.commit } : {})",
+        "...(merged.head ? { head: merged.head, receipt: merged.receipt } : {})",
+        "diagnostics",
+        "ok",
+        "reason"
+      ],
+      "children": [
+        {
+          "keys": ["head", "receipt"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["commit"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["...checkedResult", "...merged"],
+      "children": []
+    },
+    {
+      "keys": ["...checkedResult", "...merged", "detail"],
+      "children": []
+    },
+    {
+      "keys": ["diagnostics"],
+      "children": []
+    },
+    {
+      "keys": ["commit", "ok"],
+      "children": []
+    },
+    {
+      "keys": ["diagnostics"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/ui/release-fact.ts": [
+    {
+      "keys": ["problem", "saved", "target"],
+      "children": []
+    },
+    {
+      "keys": ["unread"],
+      "children": []
+    },
+    {
+      "keys": ["redact"],
+      "children": []
+    },
+    {
+      "keys": ["...(problem ? { problem, saved } : {})", "target"],
+      "children": [
+        {
+          "keys": ["problem", "saved"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["target"],
+      "children": []
+    },
+    {
+      "keys": ["unread"],
+      "children": []
+    },
+    {
+      "keys": ["target"],
+      "children": []
+    },
+    {
+      "keys": ["unread"],
+      "children": []
+    },
+    {
+      "keys": ["release", "run"],
+      "children": []
+    },
+    {
+      "keys": ["run"],
+      "children": [
+        {
+          "keys": ["diagnostics", "state"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["commit", "required"],
+      "children": []
+    },
+    {
+      "keys": ["release"],
+      "children": [
+        {
+          "keys": ["...base", "state"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["release", "run"],
+      "children": [
+        {
+          "keys": ["diagnostics", "state"],
+          "children": []
+        },
+        {
+          "keys": ["...base", "state"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["release", "run"],
+      "children": [
+        {
+          "keys": ["diagnostics", "state"],
+          "children": []
+        },
+        {
+          "keys": ["diagnostics", "state"],
+          "children": []
+        },
+        {
+          "keys": ["...base", "state"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["release", "run"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/ui/prototype-snapshot.ts": [
+    {
+      "keys": ["change", "checkout", "commit"],
+      "children": []
+    },
+    {
+      "keys": ["action", "change", "scenes", "source"],
+      "children": []
+    },
+    {
+      "keys": ["record"],
+      "children": []
+    },
+    {
+      "keys": ["handle", "method", "origin", "own", "path", "record", "right"],
+      "children": []
+    },
+    {
+      "keys": ["body", "status"],
+      "children": [
+        {
+          "keys": ["error"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["body", "status"],
+      "children": [
+        {
+          "keys": ["change", "status"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["body", "status"],
+      "children": [
+        {
+          "keys": ["change", "reason", "status"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["body", "status"],
+      "children": [
+        {
+          "keys": ["error"],
+          "children": [
+            {
+              "keys": ["id"],
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "packages/cli/src/commands/ui/prototype-snapshot-session.ts": [
+    {
+      "keys": ["diagnostics", "progress", "proof", "result", "run", "status"],
+      "children": [
+        {
+          "keys": ["reused", "scenes", "withoutApi"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["controller", "linked"],
+      "children": []
+    },
+    {
+      "keys": ["change", "head", "result"],
+      "children": []
+    },
+    {
+      "keys": ["once"],
+      "children": []
+    },
+    {
+      "keys": ["status"],
+      "children": []
+    },
+    {
+      "keys": ["change", "head", "result"],
+      "children": []
+    },
+    {
+      "keys": [
+        "...(place?.coding ? { coding: true } : {})",
+        "...(place?.here ? { here: true } : {})",
+        "linked"
+      ],
+      "children": [
+        {
+          "keys": ["here"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["coding"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["body", "head", "status"],
+      "children": [
+        {
+          "keys": [
+            "...(result ? { result } : {})",
+            "...(session.diagnostics ? diagnosticsView(session.diagnostics) : {})",
+            "...linked",
+            "...session",
+            "output",
+            "recordable",
+            "source"
+          ],
+          "children": [
+            {
+              "keys": [],
+              "children": []
+            },
+            {
+              "keys": ["result"],
+              "children": []
+            },
+            {
+              "keys": [],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": ["status"],
+      "children": []
+    },
+    {
+      "keys": ["sentence"],
+      "children": []
+    },
+    {
+      "keys": ["diagnostics", "run", "status"],
+      "children": []
+    },
+    {
+      "keys": ["diagnostics", "state"],
+      "children": []
+    },
+    {
+      "keys": ["change", "reason"],
+      "children": []
+    },
+    {
+      "keys": ["...(proof ? { proof } : {})", "result", "status"],
+      "children": [
+        {
+          "keys": ["proof"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["controller", "linked"],
+      "children": []
+    },
+    {
+      "keys": ["progress", "run", "status"],
+      "children": [
+        {
+          "keys": ["done"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["once"],
+      "children": []
+    },
+    {
+      "keys": [
+        "...(scenes === undefined ? {} : { scenes })",
+        "cwd",
+        "limits",
+        "listedOnly",
+        "onSnapshotProgress",
+        "snapshotRunId"
+      ],
+      "children": [
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["scenes"],
+          "children": []
+        },
+        {
+          "keys": ["maxOutputBytes", "timeoutMs"],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "packages/cli/src/commands/ui/server.ts": [
+    {
+      "keys": ["changes", "prototypeHome", "seeds"],
+      "children": []
+    },
+    {
+      "keys": [
+        "approval",
+        "code",
+        "contained",
+        "hostParts",
+        "level",
+        "merge",
+        "mergeTimeoutMs",
+        "plan",
+        "product",
+        "refreshPlan",
+        "routes",
+        "runner",
+        "script",
+        "signIn",
+        "snapshotLimits",
+        "stack",
+        "token",
+        "turnMigrations"
+      ],
+      "children": []
+    },
+    {
+      "keys": ["'content-security-policy'", "'referrer-policy'", "'x-frame-options'"],
+      "children": []
+    },
+    {
+      "keys": [
+        "command",
+        "commit",
+        "cwd",
+        "json",
+        "limits",
+        "listedOnly",
+        "onSnapshotProgress",
+        "scenes",
+        "snapshotRunId"
+      ],
+      "children": []
+    },
+    {
+      "keys": ["args", "json", "program"],
+      "children": []
+    },
+    {
+      "keys": ["changes", "scenes", "seeds"],
+      "children": []
+    },
+    {
+      "keys": [
+        "...(options.snapshotRunId ? { snapshotRunId: options.snapshotRunId } : {})",
+        "...spec",
+        "cwd",
+        "limits",
+        "onSnapshotProgress",
+        "validationCommit"
+      ],
+      "children": [
+        {
+          "keys": ["snapshotRunId"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": [],
+      "children": []
+    },
+    {
+      "keys": ["'cache-control'", "'content-type'", "'x-content-type-options'", "...extra"],
+      "children": []
+    },
+    {
+      "keys": ["error"],
+      "children": []
+    },
+    {
+      "keys": ["error"],
+      "children": []
+    },
+    {
+      "keys": ["error"],
+      "children": []
+    },
+    {
+      "keys": [],
+      "children": []
+    },
+    {
+      "keys": ["...headers", "location"],
+      "children": []
+    },
+    {
+      "keys": ["error"],
+      "children": []
+    },
+    {
+      "keys": ["error"],
+      "children": []
+    },
+    {
+      "keys": ["error", "reason"],
+      "children": []
+    },
+    {
+      "keys": ["error"],
+      "children": []
+    },
+    {
+      "keys": ["error"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/ui/server-options.ts": [
+    {
+      "keys": ["...input", "contained", "hostParts", "outside"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/ui/server-core.ts": [
+    {
+      "keys": ["action"],
+      "children": []
+    },
+    {
+      "keys": [
+        "changes",
+        "machine",
+        "product",
+        "prototypeHome",
+        "runs",
+        "seeds",
+        "stack",
+        "viewer"
+      ],
+      "children": []
+    },
+    {
+      "keys": [
+        "...(identity ? { viewer: identity.viewer } : {})",
+        "...(identity?.machine ? { machine: identity.machine } : {})",
+        "changes",
+        "product",
+        "prototypeHome",
+        "runs",
+        "seeds",
+        "stack"
+      ],
+      "children": [
+        {
+          "keys": ["viewer"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["machine"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["body", "status"],
+      "children": [
+        {
+          "keys": ["ok"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["handle", "method", "path", "readable"],
+      "children": [
+        {
+          "keys": ["body", "status"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["handle", "method", "path", "right"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/ui/server-request.ts": [
+    {
+      "keys": [
+        "...(options.approval ? { approval: options.approval } : {})",
+        "...(options.level?.where.trim() ? { level: options.level } : {})",
+        "body",
+        "contained",
+        "hosted",
+        "identity",
+        "merge",
+        "mergeServer",
+        "mergeTimeoutMs",
+        "outside",
+        "params",
+        "req",
+        "save",
+        "saveTimeoutMs",
+        "signal",
+        "stop"
+      ],
+      "children": [
+        {
+          "keys": ["approval"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["level"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "packages/cli/src/commands/ui/studio-state.ts": [
+    {
+      "keys": ["cwd", "timeout"],
+      "children": []
+    },
+    {
+      "keys": ["plan", "work"],
+      "children": []
+    },
+    {
+      "keys": ["plan", "work"],
+      "children": []
+    },
+    {
+      "keys": ["facts", "stale"],
+      "children": [
+        {
+          "keys": ["levels", "release", "unsaved", "work"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["work"],
+      "children": []
+    },
+    {
+      "keys": ["release", "run"],
+      "children": []
+    },
+    {
+      "keys": ["...(postMerge ? { 'post-merge': postMerge } : {})", "...runs"],
+      "children": [
+        {
+          "keys": ["'post-merge'"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": [
+        "...(cached\n        ? slow.facts.chats && {\n            chats: slow.facts.chats.map(({ id, summary, stored, live }) => {\n              const turn = held(id) ? stored : live;\n              return turn ? { ...summary, turn } : summary;\n            }),\n          }\n        : {\n            chats: await Promise.all(\n              store\n                .all()\n                .map(async (chat) =>\n                  chatSummary(\n                    chat,\n                    held(chat.id) ? turnFact(chat) : await liveTurnFact(store, root, chat),\n                  ),\n                ),\n            ),\n          })",
+        "...(levels\n        ? {\n            committedLevel: levels.committed,\n            effectiveLevel: levels.effective,\n            ...(levels.commit ? { levelCommit: levels.commit } : {}),\n          }\n        : {})",
+        "...(release ? { release } : {})",
+        "...(slow.stale.length ? { stale: slow.stale } : {})",
+        "...(tree ? { plan: { ...tree.plan, ...(unsaved ? { unsaved } : {}) } } : {})",
+        "agents",
+        "appIcon",
+        "appUrl",
+        "platforms",
+        "product",
+        "runs",
+        "seeds",
+        "stack",
+        "versions",
+        "work"
+      ],
+      "children": [
+        {
+          "keys": ["branch", "name"],
+          "children": []
+        },
+        {
+          "keys": ["file", "found"],
+          "children": []
+        },
+        {
+          "keys": ["plan"],
+          "children": [
+            {
+              "keys": ["...(unsaved ? { unsaved } : {})", "...tree.plan"],
+              "children": [
+                {
+                  "keys": ["unsaved"],
+                  "children": []
+                },
+                {
+                  "keys": [],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["chats"],
+          "children": [
+            {
+              "keys": ["...summary", "turn"],
+              "children": []
+            }
+          ]
+        },
+        {
+          "keys": ["chats"],
+          "children": []
+        },
+        {
+          "keys": ["release"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": [
+            "...(levels.commit ? { levelCommit: levels.commit } : {})",
+            "committedLevel",
+            "effectiveLevel"
+          ],
+          "children": [
+            {
+              "keys": ["levelCommit"],
+              "children": []
+            },
+            {
+              "keys": [],
+              "children": []
+            }
+          ]
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["stale"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "packages/cli/src/commands/ui/studio-slow.ts": [
+    {
+      "keys": ["branch", "chats", "levels", "release", "unsaved", "work"],
+      "children": [
+        {
+          "keys": ["plan", "work"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["branch", "chats", "levels", "release", "unsaved", "work"],
+      "children": [
+        {
+          "keys": ["hosted", "viewer"],
+          "children": []
+        },
+        {
+          "keys": ["plan", "work"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["fact"],
+      "children": []
+    },
+    {
+      "keys": ["...facts"],
+      "children": []
+    },
+    {
+      "keys": ["plan", "work"],
+      "children": [
+        {
+          "keys": ["...plan", "changes"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["unread"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/ui/places-change.ts": [
+    {
+      "keys": ["env", "timeout"],
+      "children": []
+    },
+    {
+      "keys": ["head", "rule"],
+      "children": []
+    },
+    {
+      "keys": ["code"],
+      "children": []
+    },
+    {
+      "keys": ["head", "path", "ref"],
+      "children": []
+    },
+    {
+      "keys": ["pending", "places", "target"],
+      "children": []
+    },
+    {
+      "keys": ["...place", "approved", "package", "reads"],
+      "children": []
+    },
+    {
+      "keys": ["committed", "pending", "places", "record", "revision", "target"],
+      "children": []
+    },
+    {
+      "keys": [],
+      "children": []
+    },
+    {
+      "keys": ["grants", "revision", "signerAllowed"],
+      "children": []
+    },
+    {
+      "keys": ["...snapshot", "current", "rule"],
+      "children": []
+    },
+    {
+      "keys": ["hosted", "viewer"],
+      "children": []
+    },
+    {
+      "keys": ["...plan", "changes"],
+      "children": [
+        {
+          "keys": ["...entry", "places"],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "packages/cli/src/commands/ui/places-change-approval.ts": [
+    {
+      "keys": ["body", "status"],
+      "children": [
+        {
+          "keys": ["error"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["method", "origin", "own", "path", "right"],
+      "children": []
+    },
+    {
+      "keys": ["body", "status"],
+      "children": [
+        {
+          "keys": ["error"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["body", "status"],
+      "children": []
+    },
+    {
+      "keys": ["commit", "fingerprint", "kind", "version"],
+      "children": []
+    },
+    {
+      "keys": ["body", "status"],
+      "children": []
+    },
+    {
+      "keys": ["body", "status"],
+      "children": [
+        {
+          "keys": ["error"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["commit", "role", "rule", "signer"],
+      "children": []
+    },
+    {
+      "keys": [
+        "assertCurrent",
+        "before",
+        "change",
+        "root",
+        "signer",
+        "source",
+        "target",
+        "text",
+        "viewer"
+      ],
+      "children": []
+    },
+    {
+      "keys": ["body", "status"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/ui/studio-routes.ts": [
+    {
+      "keys": ["contained"],
+      "children": []
+    },
+    {
+      "keys": [
+        "agents",
+        "appIcon",
+        "appUrl",
+        "chats",
+        "committedLevel",
+        "contained",
+        "effectiveLevel",
+        "level",
+        "levelCommit",
+        "machine",
+        "outside",
+        "plan",
+        "platforms",
+        "product",
+        "release",
+        "runs",
+        "seeds",
+        "stack",
+        "stale",
+        "versions",
+        "viewer",
+        "work"
+      ],
+      "children": []
+    },
+    {
+      "keys": ["...plan", "changes"],
+      "children": []
+    },
+    {
+      "keys": ["...current", "work"],
+      "children": []
+    },
+    {
+      "keys": ["...current", "work"],
+      "children": []
+    },
+    {
+      "keys": ["handle", "method", "path", "readable"],
+      "children": [
+        {
+          "keys": ["approval", "hosted", "identity", "level"],
+          "children": []
+        },
+        {
+          "keys": ["approval", "identity"],
+          "children": []
+        },
+        {
+          "keys": ["...(await authorityStudio(root, current, context))", "...current"],
+          "children": []
+        },
+        {
+          "keys": ["body", "status"],
+          "children": [
+            {
+              "keys": ["...checked", "contained", "level", "machine", "outside", "plan", "viewer"],
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "packages/cli/src/commands/ui/prototype-main.ts": [
+    {
+      "keys": ["env", "timeout"],
+      "children": []
+    },
+    {
+      "keys": ["code"],
+      "children": []
+    },
+    {
+      "keys": ["approved", "commit"],
+      "children": []
+    },
+    {
+      "keys": ["...plan", "changes"],
+      "children": [
+        {
+          "keys": ["...change", "latestPrototypeOnMain"],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "packages/cli/src/commands/ui/run-route.ts": [
+    {
+      "keys": ["id", "server"],
+      "children": [
+        {
+          "keys": ["address", "addressKind", "destination"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["body", "status"],
+      "children": [
+        {
+          "keys": ["ok"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["handle", "method", "path", "right"],
+      "children": [
+        {
+          "keys": ["changes", "seeds", "server"],
+          "children": []
+        },
+        {
+          "keys": ["body", "status"],
+          "children": [
+            {
+              "keys": ["error"],
+              "children": [
+                {
+                  "keys": ["id"],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "keys": ["body", "status"],
+          "children": [
+            {
+              "keys": ["error"],
+              "children": []
+            }
+          ]
+        },
+        {
+          "keys": ["approval", "identity"],
+          "children": []
+        },
+        {
+          "keys": ["body", "status"],
+          "children": [
+            {
+              "keys": ["error"],
+              "children": [
+                {
+                  "keys": ["id"],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": ["body", "status"],
+      "children": [
+        {
+          "keys": ["error"],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "packages/cli/src/commands/ui/merge-route.ts": [
+    {
+      "keys": ["change"],
+      "children": []
+    },
+    {
+      "keys": ["action"],
+      "children": []
+    },
+    {
+      "keys": ["check", "git"],
+      "children": [
+        {
+          "keys": ["env", "input", "maxBuffer"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["handle", "method", "path", "right"],
+      "children": [
+        {
+          "keys": ["body", "status"],
+          "children": [
+            {
+              "keys": ["error"],
+              "children": []
+            }
+          ]
+        },
+        {
+          "keys": ["body", "status"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["handle", "method", "path", "right"],
+      "children": [
+        {
+          "keys": ["body", "status"],
+          "children": [
+            {
+              "keys": ["error"],
+              "children": []
+            }
+          ]
+        },
+        {
+          "keys": ["body", "status"],
+          "children": [
+            {
+              "keys": ["detail", "ok", "reason"],
+              "children": []
+            }
+          ]
+        },
+        {
+          "keys": ["hosted", "identity", "merge", "mergeTimeoutMs"],
+          "children": []
+        },
+        {
+          "keys": ["body", "status"],
+          "children": []
+        },
+        {
+          "keys": ["body", "status"],
+          "children": [
+            {
+              "keys": ["detail", "ok", "reason"],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "...(hosted && identity ? viewerMergeTools(identity.viewer) : defaultMergeTools)",
+        "beforeLock",
+        "signal"
+      ],
+      "children": []
+    },
+    {
+      "keys": ["approval", "identity"],
+      "children": []
+    },
+    {
+      "keys": ["body", "status"],
+      "children": [
+        {
+          "keys": ["...result", "code", "detail"],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "packages/cli/src/commands/ui/merge-preview-route.ts": [
+    {
+      "keys": ["handle", "method", "path", "right"],
+      "children": [
+        {
+          "keys": ["body", "status"],
+          "children": [
+            {
+              "keys": ["error"],
+              "children": []
+            }
+          ]
+        },
+        {
+          "keys": ["body", "status"],
+          "children": []
+        },
+        {
+          "keys": ["body", "status"],
+          "children": [
+            {
+              "keys": ["error"],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": ["handle", "method", "origin", "own", "path", "right"],
+      "children": [
+        {
+          "keys": ["body", "status"],
+          "children": [
+            {
+              "keys": ["error"],
+              "children": []
+            }
+          ]
+        },
+        {
+          "keys": ["body", "status"],
+          "children": [
+            {
+              "keys": ["held"],
+              "children": []
+            }
+          ]
+        },
+        {
+          "keys": ["body", "status"],
+          "children": [
+            {
+              "keys": ["error"],
+              "children": []
+            }
+          ]
+        },
+        {
+          "keys": ["body", "status"],
+          "children": [
+            {
+              "keys": ["error"],
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "packages/cli/src/commands/ui/merge-preview.ts": [
+    {
+      "keys": ["env", "maxBuffer", "timeout"],
+      "children": []
+    },
+    {
+      "keys": ["commands", "more"],
+      "children": []
+    },
+    {
+      "keys": ["after", "before"],
+      "children": []
+    },
+    {
+      "keys": ["throwIfNoEntry"],
+      "children": []
+    },
+    {
+      "keys": [
+        "...(checks === 'limited' || mergingNow === 'limited' ? { limited: true } : {})",
+        "behind",
+        "busy",
+        "change",
+        "checks",
+        "filesChanged",
+        "held",
+        "merge"
+      ],
+      "children": [
+        {
+          "keys": ["limited"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "packages/cli/src/commands/ui/merge-hold.ts": [
+    {
+      "keys": ["code", "detail", "head", "ok", "reason"],
+      "children": []
+    },
+    {
+      "keys": ["detail", "ok", "reason"],
+      "children": []
+    },
+    {
+      "keys": ["env", "timeout"],
+      "children": []
+    },
+    {
+      "keys": ["env", "timeout"],
+      "children": []
+    },
+    {
+      "keys": ["throwIfNoEntry"],
+      "children": []
+    },
+    {
+      "keys": ["force"],
+      "children": []
+    },
+    {
+      "keys": ["flag", "mode"],
+      "children": []
+    },
+    {
+      "keys": ["flag", "mode"],
+      "children": []
+    },
+    {
+      "keys": ["force"],
+      "children": []
+    },
+    {
+      "keys": ["ref", "signal"],
+      "children": []
+    },
+    {
+      "keys": ["throwIfNoEntry"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/ui/merge-check.ts": [
+    {
+      "keys": ["state"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/ui/autopilot.ts": [
+    {
+      "keys": ["checkout", "until"],
+      "children": []
+    },
+    {
+      "keys": ["observeDirty"],
+      "children": []
+    },
+    {
+      "keys": ["change", "command"],
+      "children": []
+    },
+    {
+      "keys": ["step"],
+      "children": []
+    },
+    {
+      "keys": ["agent", "detail"],
+      "children": []
+    },
+    {
+      "keys": ["checkout", "until"],
+      "children": []
+    },
+    {
+      "keys": ["reason"],
+      "children": []
+    },
+    {
+      "keys": ["change"],
+      "children": []
+    },
+    {
+      "keys": ["agent", "at", "by", "change", "commit", "revert", "step"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/ui/autopilot-loop.ts": [
+    {
+      "keys": ["change", "step"],
+      "children": []
+    },
+    {
+      "keys": ["allowed", "chat"],
+      "children": []
+    },
+    {
+      "keys": ["source"],
+      "children": [
+        {
+          "keys": ["...person", "signal"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["step"],
+      "children": []
+    },
+    {
+      "keys": ["allowed", "chat"],
+      "children": []
+    },
+    {
+      "keys": ["source"],
+      "children": []
+    },
+    {
+      "keys": [
+        "...('preview' in result && saveFiles(result.preview) ? { files: result.preview } : {})",
+        "fingerprint",
+        "step"
+      ],
+      "children": [
+        {
+          "keys": ["files"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["allowed", "chat"],
+      "children": []
+    },
+    {
+      "keys": ["source"],
+      "children": []
+    },
+    {
+      "keys": ["direction"],
+      "children": []
+    },
+    {
+      "keys": ["agent"],
+      "children": []
+    },
+    {
+      "keys": ["change", "version"],
+      "children": []
+    },
+    {
+      "keys": ["...(screen ? { screen } : {})", "change", "version"],
+      "children": [
+        {
+          "keys": ["screen"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": [],
+      "children": []
+    },
+    {
+      "keys": ["...detail", "agent", "at", "by", "commit", "step"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/ui/autopilot-merge.ts": [
+    {
+      "keys": ["mainDirty"],
+      "children": []
+    },
+    {
+      "keys": [],
+      "children": []
+    },
+    {
+      "keys": [],
+      "children": []
+    },
+    {
+      "keys": ["...tools", "expectedHead"],
+      "children": []
+    },
+    {
+      "keys": ["...result", "detail", "diagnostics", "mainDirty"],
+      "children": []
+    },
+    {
+      "keys": ["...plain", "detail", "diagnostics"],
+      "children": []
+    },
+    {
+      "keys": ["diagnostics", "mainDirty", "refusal"],
+      "children": []
+    },
+    {
+      "keys": [
+        "...(delegated\n      ? { beforeDelegate }\n      : {\n          localAutomatic: {\n            subject: mergeSubject,\n            beforePublish,\n            publish: async (head, action) =>\n              (await publishAutomatic(holdFile, head, canPublish, action)) ?? undefined,\n          },\n        })",
+        "check",
+        "git",
+        "onDirtyMain",
+        "signal"
+      ],
+      "children": [
+        {
+          "keys": ["head", "offset", "path", "paths"],
+          "children": []
+        },
+        {
+          "keys": ["beforeDelegate"],
+          "children": []
+        },
+        {
+          "keys": ["localAutomatic"],
+          "children": [
+            {
+              "keys": ["beforePublish", "publish", "subject"],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": ["change"],
+      "children": []
+    },
+    {
+      "keys": ["change", "title"],
+      "children": []
+    },
+    {
+      "keys": ["count"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/ui/snapshot-lock.ts": [
+    {
+      "keys": ["host", "id", "process"],
+      "children": []
+    },
+    {
+      "keys": ["own", "read"],
+      "children": []
+    },
+    {
+      "keys": ["cause"],
+      "children": []
+    },
+    {
+      "keys": ["flag", "mode"],
+      "children": []
+    },
+    {
+      "keys": ["cause"],
+      "children": []
+    },
+    {
+      "keys": ["own", "read"],
+      "children": []
+    },
+    {
+      "keys": ["release"],
+      "children": []
+    },
+    {
+      "keys": ["host", "id", "process"],
+      "children": []
+    },
+    {
+      "keys": ["release"],
+      "children": []
+    },
+    {
+      "keys": ["cause"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/ui/snapshot-refusal.ts": [
+    {
+      "keys": ["sentence"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/ui/snapshot-progress.ts": [
+    {
+      "keys": ["done", "total"],
+      "children": []
+    },
+    {
+      "keys": ["...(total === undefined ? {} : { total })", "done"],
+      "children": [
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["total"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["...(total === undefined ? {} : { total })", "done"],
+      "children": [
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["total"],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "packages/cli/src/commands/ui/snapshot-view.ts": [
+    {
+      "keys": ["after", "before"],
+      "children": []
+    },
+    {
+      "keys": ["path", "scene"],
+      "children": []
+    },
+    {
+      "keys": ["path"],
+      "children": []
+    },
+    {
+      "keys": ["version"],
+      "children": []
+    },
+    {
+      "keys": ["output", "problemCount", "problems"],
+      "children": [
+        {
+          "keys": ["...finding", "line"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["count"],
+      "children": []
+    },
+    {
+      "keys": [
+        "...(checkOutput ? { output: checkOutput } : {})",
+        "...(rest.state === 'failed' ? diagnosticsView(diagnostics) : {})",
+        "...rest"
+      ],
+      "children": [
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["output"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["...(comparison ? { output: JSON.stringify(comparison) } : {})", "...rest"],
+      "children": [
+        {
+          "keys": ["output"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["...diagnosticsView(diagnostics)", "...rest"],
+      "children": []
+    },
+    {
+      "keys": ["commit", "detail", "diagnostics", "failure", "ok", "reason"],
+      "children": []
+    },
+    {
+      "keys": ["...result", "detail"],
+      "children": []
+    },
+    {
+      "keys": ["...rest", "detail"],
+      "children": []
+    },
+    {
+      "keys": ["commit", "detail", "diagnostics", "failure", "reason"],
+      "children": []
+    },
+    {
+      "keys": ["commit", "reason"],
+      "children": []
+    },
+    {
+      "keys": ["commit", "reason"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/ui/snapshot-diagnostics.ts": [
+    {
+      "keys": [
+        "comparison",
+        "diagnostics",
+        "durationMs",
+        "files",
+        "output",
+        "problemCount",
+        "problems",
+        "state",
+        "summary"
+      ],
+      "children": []
+    },
+    {
+      "keys": ["output"],
+      "children": []
+    },
+    {
+      "keys": ["...spec", "environment"],
+      "children": []
+    },
+    {
+      "keys": ["diagnostics", "state"],
+      "children": [
+        {
+          "keys": ["compare", "sentence"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": [
+        "...(compared ? { comparison: compared } : {})",
+        "...(files ? { files } : {})",
+        "...(result?.summary ? { summary: result.summary } : {})",
+        "diagnostics",
+        "state"
+      ],
+      "children": [
+        {
+          "keys": ["summary"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["files"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["comparison"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["complete", "end", "kill", "progress"],
+      "children": []
+    },
+    {
+      "keys": [
+        "...(comparison?.success ? { comparison: comparison.data } : {})",
+        "...(run.durationMs === undefined ? {} : { durationMs: run.durationMs })",
+        "...(run.state === 'passed' && run.files ? { files: run.files } : {})",
+        "...(run.summary ? { summary: run.summary } : {})",
+        "diagnostics",
+        "state"
+      ],
+      "children": [
+        {
+          "keys": ["summary"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["comparison"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["durationMs"],
+          "children": []
+        },
+        {
+          "keys": ["compare", "redact", "total"],
+          "children": []
+        },
+        {
+          "keys": ["files"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["complete", "kill", "progress", "signalled"],
+      "children": [
+        {
+          "keys": ["keep", "seconds", "signal"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["...(summary ? { summary } : {})", "diagnostics", "state"],
+      "children": [
+        {
+          "keys": ["summary"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["checks", "ok", "run"],
+      "children": [
+        {
+          "keys": [
+            "...(check.afterMerge === true ? { afterMerge: true as const } : {})",
+            "command",
+            "exitCode",
+            "ok"
+          ],
+          "children": [
+            {
+              "keys": ["afterMerge"],
+              "children": []
+            },
+            {
+              "keys": [],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": ["...(afterMerge ? { afterMerge } : {})", "command", "exitCode", "ok"],
+      "children": [
+        {
+          "keys": ["afterMerge"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": [
+        "...(reported ?? { diagnostics: snapshotFailure(cwd, [], { sentence: 'ui.checks.failed' }) })",
+        "state"
+      ],
+      "children": [
+        {
+          "keys": ["diagnostics"],
+          "children": [
+            {
+              "keys": ["sentence"],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": ["diagnostics", "state"],
+      "children": [
+        {
+          "keys": ["sentence"],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "packages/cli/src/commands/ui/snapshot-check-diagnostics.ts": [
+    {
+      "keys": ["line", "message", "path"],
+      "children": []
+    },
+    {
+      "keys": ["redact"],
+      "children": []
+    },
+    {
+      "keys": ["detail"],
+      "children": []
+    },
+    {
+      "keys": ["redact"],
+      "children": []
+    },
+    {
+      "keys": ["detail"],
+      "children": []
+    },
+    {
+      "keys": ["redact"],
+      "children": []
+    },
+    {
+      "keys": [
+        "...(checks.some((check) => check.afterMerge === true)\n      ? { notice: 'afterMerge' }\n      : notice\n        ? { notice: 'checks' }\n        : {})",
+        "checks",
+        "findings",
+        "sentence",
+        "total"
+      ],
+      "children": [
+        {
+          "keys": ["command", "lines"],
+          "children": []
+        },
+        {
+          "keys": ["notice"],
+          "children": []
+        },
+        {
+          "keys": ["notice"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "packages/cli/src/commands/ui/snapshot-diagnostics-command.ts": [
+    {
+      "keys": [
+        "commit",
+        "cut",
+        "folder",
+        "keptProblems",
+        "loadFailures",
+        "ok",
+        "partialReason",
+        "problems",
+        "remade",
+        "renderRetried",
+        "retried",
+        "scene",
+        "screenshots",
+        "scriptErrors",
+        "seconds"
+      ],
+      "children": [
+        {
+          "keys": ["scene"],
+          "children": []
+        },
+        {
+          "keys": ["scene"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["kind", "result"],
+      "children": [
+        {
+          "keys": ["ok", "problems"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["diagnostics", "kind", "metadata"],
+      "children": []
+    },
+    {
+      "keys": ["commit", "folder", "remade", "scene", "screenshots", "seconds"],
+      "children": []
+    },
+    {
+      "keys": ["error", "scene"],
+      "children": []
+    },
+    {
+      "keys": ["...safeLoadFailure(root, scene, failure)", "scene"],
+      "children": []
+    },
+    {
+      "keys": ["useGrouping"],
+      "children": []
+    },
+    {
+      "keys": ["done", "total"],
+      "children": []
+    },
+    {
+      "keys": ["kind"],
+      "children": []
+    },
+    {
+      "keys": ["kind", "result"],
+      "children": [
+        {
+          "keys": ["...metadata(result, undefined, redactRetry, root)", "ok", "problems"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["diagnostics", "kind", "metadata"],
+      "children": [
+        {
+          "keys": ["keptProblems", "redact"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["kind", "result"],
+      "children": []
+    },
+    {
+      "keys": ["debug", "dir", "error", "info", "log", "trace", "warn"],
+      "children": []
+    },
+    {
+      "keys": ["diagnostics", "kind"],
+      "children": [
+        {
+          "keys": ["sentence", "subjects"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["diagnostics", "kind"],
+      "children": [
+        {
+          "keys": ["sentence"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["diagnostics", "kind"],
+      "children": [
+        {
+          "keys": ["sentence"],
+          "children": []
+        },
+        {
+          "keys": ["detail", "line", "path"],
+          "children": []
+        },
+        {
+          "keys": ["error"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": [
+        "...(captured.kind === 'refused' || !captured.metadata ? { error: view.output } : {})",
+        "...captured.metadata",
+        "...view",
+        "diagnostics",
+        "ok"
+      ],
+      "children": [
+        {
+          "keys": ["error"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["...failure"],
+      "children": []
+    },
+    {
+      "keys": ["imports"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/ui/snapshot-diagnostics-evidence.ts": [
+    {
+      "keys": ["at", "commit", "diagnostics", "result", "version"],
+      "children": []
+    },
+    {
+      "keys": ["state"],
+      "children": []
+    },
+    {
+      "keys": ["evidence", "state"],
+      "children": []
+    },
+    {
+      "keys": ["at", "commit", "detail", "diagnostics", "result", "version"],
+      "children": []
+    },
+    {
+      "keys": ["state"],
+      "children": []
+    },
+    {
+      "keys": ["state"],
+      "children": []
+    },
+    {
+      "keys": ["state"],
+      "children": []
+    },
+    {
+      "keys": ["evidence", "state"],
+      "children": [
+        {
+          "keys": [
+            "...(value.result === 'failed' && value.diagnostics\n          ? { diagnostics: savedDiagnostics(root, value.diagnostics) }\n          : {})",
+            "at",
+            "commit",
+            "result",
+            "version"
+          ],
+          "children": [
+            {
+              "keys": ["diagnostics"],
+              "children": []
+            },
+            {
+              "keys": [],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": ["state"],
+      "children": []
+    },
+    {
+      "keys": ["redact", "sentence", "subjects", "total"],
+      "children": []
+    },
+    {
+      "keys": ["findings", "sentence", "total"],
+      "children": []
+    },
+    {
+      "keys": ["findings", "sentence", "total"],
+      "children": []
+    },
+    {
+      "keys": [
+        "...(evidence.diagnostics ? { diagnostics: evidenceDiagnostics(evidence.diagnostics) } : {})",
+        "at",
+        "commit",
+        "result",
+        "version"
+      ],
+      "children": [
+        {
+          "keys": ["diagnostics"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "packages/cli/src/commands/ui/runner.ts": [
+    {
+      "keys": ["agent", "chatId", "person", "purpose"],
+      "children": []
+    },
+    {
+      "keys": ["cwd", "env", "shell", "stdio"],
+      "children": [
+        {
+          "keys": [
+            "...(spec.environment ?? process.env)",
+            "APE_PROTOTYPE_REVIEW_PROOF",
+            "APE_SNAPSHOT_RUN_ID",
+            "APE_SNAPSHOT_VALIDATION_COMMIT",
+            "FORCE_COLOR",
+            "NO_COLOR"
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["stdio"],
+      "children": []
+    },
+    {
+      "keys": ["state"],
+      "children": []
+    },
+    {
+      "keys": ["...run", "durationMs"],
+      "children": []
+    },
+    {
+      "keys": ["output", "state"],
+      "children": []
+    },
+    {
+      "keys": ["...spec", "environment"],
+      "children": []
+    },
+    {
+      "keys": ["state"],
+      "children": []
+    },
+    {
+      "keys": ["complete", "end", "kill", "progress"],
+      "children": []
+    },
+    {
+      "keys": ["...(output ? { output } : {})", "...result", "durationMs"],
+      "children": [
+        {
+          "keys": ["output"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["output", "state"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/ui/chat/routes.ts": [
+    {
+      "keys": ["body", "status"],
+      "children": [
+        {
+          "keys": ["error"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["body", "status"],
+      "children": [
+        {
+          "keys": ["ok"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": [
+        "...(method === 'POST'\n      ? {\n          right: path.endsWith('/comments') ? ('comment' as const) : ('build' as const),\n          origin: true as const,\n        }\n      : { right: 'read:chats' })",
+        "handle",
+        "method",
+        "path"
+      ],
+      "children": [
+        {
+          "keys": ["origin", "right"],
+          "children": []
+        },
+        {
+          "keys": ["right"],
+          "children": []
+        },
+        {
+          "keys": ["body", "status"],
+          "children": [
+            {
+              "keys": ["error"],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": ["body", "status"],
+      "children": []
+    },
+    {
+      "keys": ["body", "status"],
+      "children": []
+    },
+    {
+      "keys": ["body", "status"],
+      "children": []
+    },
+    {
+      "keys": [
+        "approval",
+        "hosted",
+        "identity",
+        "merge",
+        "mergeServer",
+        "mergeSignal",
+        "mergeTimeoutMs",
+        "save",
+        "saveTimeoutMs",
+        "signal"
+      ],
+      "children": []
+    },
+    {
+      "keys": ["body", "status"],
+      "children": [
+        {
+          "keys": ["error"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["text"],
+      "children": []
+    },
+    {
+      "keys": ["...route", "own"],
+      "children": []
+    },
+    {
+      "keys": ["body", "status"],
+      "children": [
+        {
+          "keys": ["confirmation", "ok"],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "packages/cli/src/commands/ui/chat/store.ts": [
+    {
+      "keys": ["boot", "pid", "started"],
+      "children": []
+    },
+    {
+      "keys": ["owner", "shell", "stopping"],
+      "children": []
+    },
+    {
+      "keys": ["...body", "agent", "id", "messages", "state", "title"],
+      "children": []
+    },
+    {
+      "keys": ["mode"],
+      "children": []
+    },
+    {
+      "keys": ["mode", "recursive"],
+      "children": []
+    },
+    {
+      "keys": ["mode"],
+      "children": []
+    },
+    {
+      "keys": ["flag", "mode"],
+      "children": []
+    },
+    {
+      "keys": ["mode"],
+      "children": []
+    },
+    {
+      "keys": ["mode", "recursive"],
+      "children": []
+    },
+    {
+      "keys": ["'image/jpeg'", "'image/png'", "'image/webp'"],
+      "children": []
+    },
+    {
+      "keys": ["flag", "mode"],
+      "children": []
+    },
+    {
+      "keys": ["path", "type"],
+      "children": []
+    },
+    {
+      "keys": [
+        "...(agent ? { agent } : {})",
+        "...(detail ? { detail: diagnosticDetail(scrubLaunchIds(detail)) } : {})",
+        "at",
+        "from",
+        "text"
+      ],
+      "children": [
+        {
+          "keys": ["agent"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["detail"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["name", "target"],
+      "children": []
+    },
+    {
+      "keys": ["path"],
+      "children": []
+    }
+  ],
+  "packages/cli/src/commands/ui/chat/recorded-turn.ts": [
+    {
+      "keys": ["style", "unit", "unitDisplay"],
+      "children": []
+    },
+    {
+      "keys": ["minimumIntegerDigits"],
+      "children": []
+    },
+    {
+      "keys": ["time"],
+      "children": []
+    },
+    {
+      "keys": ["count"],
+      "children": []
+    },
+    {
+      "keys": [
+        "...(failed ? { failed } : {})",
+        "...(refused ? { refused } : {})",
+        "...(stopped ? { stopped } : {})",
+        "seconds"
+      ],
+      "children": [
+        {
+          "keys": ["refused"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["failed"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["stopped"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "packages/cli/src/commands/ui/chat/turn-fact.ts": [
+    {
+      "keys": ["retried", "startedAgent", "startedAt", "state"],
+      "children": []
+    },
+    {
+      "keys": [
+        "...(end ? { endedAt: end.at } : {})",
+        "...(how !== 'finished' && reason ? { reason: clip(reason) } : {})",
+        "...(last ? { lastMessage: clip(last) } : {})",
+        "how",
+        "retried",
+        "startedAgent",
+        "startedAt",
+        "state"
+      ],
+      "children": [
+        {
+          "keys": ["reason"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["lastMessage"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["endedAt"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["...chat", "turn"],
+      "children": []
+    },
+    {
+      "keys": [
+        "...(chat.change ? { change: chat.change } : {})",
+        "...(turn ? { turn } : {})",
+        "agent",
+        "id",
+        "state",
+        "title"
+      ],
+      "children": [
+        {
+          "keys": ["change"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        },
+        {
+          "keys": ["turn"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "packages/contracts/src/modules/workbench-diagnostics.ts": [
+    {
+      "keys": ["checks", "findings", "notice", "sentence", "subjects", "total", "version"],
+      "children": [
+        {
+          "keys": ["line", "message", "path"],
+          "children": []
+        },
+        {
+          "keys": ["command", "lines"],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "packages/cli/src/commands/change-merge-log.ts": [
+    {
+      "keys": ["log", "noLog"],
+      "children": []
+    },
+    {
+      "keys": [],
+      "children": []
+    },
+    {
+      "keys": ["noLog"],
+      "children": []
+    },
+    {
+      "keys": ["log"],
+      "children": []
+    },
+    {
+      "keys": [],
+      "children": []
+    },
+    {
+      "keys": [],
+      "children": []
+    }
+  ]
+}

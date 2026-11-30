@@ -1,0 +1,41 @@
+{
+  "commit": "b72a4398",
+  "createdAt": "2026-10-27T13:50:59.028Z",
+  "scene": "workbench-simple-editorial*",
+  "design": "4eb6b36953e7d6a78ff0e1dc088086843b9852ec92e7b16ec920a6b21559730e",
+  "themes": [
+    "neutral",
+    "soft"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "workbench-simple-editorial",
+      "title": "Workbench › Simple · the Linear direction, home and decision",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "b72a4398/workbench-simple-editorial.neutral.png",
+        "neutral.dark": "b72a4398/workbench-simple-editorial.neutral.dark.png",
+        "soft": "b72a4398/workbench-simple-editorial.soft.png"
+      }
+    },
+    {
+      "key": "workbench-simple-editorial-narrow",
+      "title": "Workbench › Simple · the Linear direction at phone width",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "b72a4398/workbench-simple-editorial-narrow.neutral.png",
+        "neutral.dark": "b72a4398/workbench-simple-editorial-narrow.neutral.dark.png",
+        "soft": "b72a4398/workbench-simple-editorial-narrow.soft.png"
+      }
+    }
+  ],
+  "problems": []
+}

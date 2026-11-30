@@ -1,0 +1,8 @@
+{
+  "emails.errorAlert.subjectNew": "Nuevo error en {product}",
+  "emails.errorAlert.subjectBack": "Un error volvió a ocurrir en {product}",
+  "emails.errorAlert.introNew": "Ocurrió un tipo de error nuevo:",
+  "emails.errorAlert.introBack": "Un error que habías resuelto volvió a ocurrir:",
+  "emails.errorAlert.where": "Dónde: {where}. Visto {count, plural, one {# vez} other {# veces}}.",
+  "emails.errorAlert.open": "Ábrelo en la consola de administración: {link}"
+}

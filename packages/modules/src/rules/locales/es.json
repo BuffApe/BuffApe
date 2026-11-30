@@ -1,0 +1,10 @@
+{
+  "rules.actions.set_rules": "Cambiar las reglas de una acción",
+  "rules.actions.approve_call": "Aprobar una acción pendiente",
+  "rules.actions.reject_call": "Rechazar una acción pendiente",
+  "rules.errors.approvalClosed": "Alguien ya lo aprobó o lo rechazó. Ábrelo de nuevo para ver cómo.",
+  "rules.errors.notEditable": "No se puede editar: se ejecuta tal como se pidió o no se ejecuta.",
+  "rules.errors.actionUnavailable": "La acción que se pide ya no está disponible, así que no puede ejecutarse. Recházala.",
+  "rules.errors.noApprover": "Esto necesita la aprobación de una persona, y aquí aún nadie puede aprobarlo (Aprobaciones está desactivado), así que se rechazó.",
+  "rules.errors.requesterGone": "Quien lo pidió ya no está: su clave se revocó o caducó, su cuenta se eliminó o perdió su rol en la cuenta. Ya no puede ejecutarse en su nombre. Recházalo."
+}

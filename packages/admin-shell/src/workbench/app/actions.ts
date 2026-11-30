@@ -1,0 +1,214 @@
+import { approvalSchema } from '@buffcore/contracts/approvals';
+import {
+  type AgentAssignment,
+  type Chat,
+  chatSchema,
+  type FoundAgent,
+  foundAgentSchema,
+  type LEVELS,
+  type MarkBuiltBody,
+  type MergePreview,
+  type NewChat,
+  type PrototypeScenesReply,
+  stopAnswer,
+  workbenchApi,
+} from '@buffcore/contracts/workbench';
+import { z } from 'zod';
+import { readBytes } from '../studio/loop/icon-check.ts';
+import type { StudioPage } from '../studio/types.ts';
+import type { ServerForm } from '../types.ts';
+import { type SnapshotRead, type SnapshotRequest, snapshotRead } from './prototype-snapshot.ts';
+import type { QuestionChoice } from './question-choices.ts';
+
+const actionRefusal = z.object({ error: z.string() });
+const checkedAgents = z.object({ found: foundAgentSchema.array() });
+const sendAck = z.object({ ok: z.literal(true) });
+export function studioRefusal(answer: unknown): string | undefined {
+  return actionRefusal.safeParse(answer).data?.error;
+}
+const saveResult = z.object({
+  ok: z.boolean(),
+  count: z.number().int().nonnegative().optional(),
+  commit: z.string().optional(),
+  files: z.array(z.string()).optional(),
+  other: z.array(z.string()).optional(),
+  /** A repository check changed these staged paths after review; main was not moved. */
+  changed: z.array(z.string()).optional(),
+  kinds: z.record(z.string(), z.enum(['add', 'modify', 'delete'])).optional(),
+  candidates: z.array(z.string()).optional(),
+  earlierSnapshots: z.array(z.string()).optional(),
+  refused: z.object({ file: z.string().optional(), reason: z.string() }).optional(),
+  preview: z.array(z.string()).optional(),
+  fingerprint: z.string().optional(),
+  detail: z.string().optional(),
+});
+export type SaveStep =
+  | 'brief'
+  | 'plan'
+  | 'journeys'
+  | 'structure'
+  | 'brand'
+  | 'prototype'
+  | 'build'
+  | 'release';
+export type SaveResult = z.infer<typeof saveResult>;
+
+function readSaveResult(answer: unknown): SaveResult {
+  const result = saveResult.safeParse(answer);
+  const refused = actionRefusal.safeParse(answer);
+  return result.success
+    ? result.data
+    : { ok: false, ...(refused.success ? { detail: refused.data.error } : {}) };
+}
+
+export interface StudioActions {
+  prototypeHome?: import('./prototype-home.ts').HomeRead;
+  snapshot?: (request: SnapshotRequest, signal?: AbortSignal) => Promise<SnapshotRead | undefined>;
+  checkAgents?: (signal?: AbortSignal) => Promise<FoundAgent[] | undefined>;
+  prototypeScenes?: (signal?: AbortSignal) => Promise<PrototypeScenesReply>;
+  go?: (page: StudioPage) => void;
+  readIcon?: (signal: AbortSignal) => Promise<Blob | undefined>;
+  uploadIcon?: (file: File) => Promise<unknown>;
+  run: (id: string, server?: ServerForm) => unknown;
+  stack: (action: 'start' | 'stop') => void;
+  level: (level: (typeof LEVELS)[number]) => void;
+  approvePrototype?: (change: string, version: number) => unknown;
+  approvePlaces?: (change: string, revision: string) => unknown;
+  approve?: (direction: string, fingerprint: string) => unknown;
+  approveRelease?: (id: string, server: ServerForm) => Promise<unknown>;
+  catchUp?: (change: string) => Promise<unknown>;
+  send: (id: string, text: string, waitForRefresh?: false) => Promise<boolean>;
+  newChat: (body: NewChat) => Promise<Chat | undefined>;
+  stop: (
+    id: string,
+    confirm?: boolean,
+    signal?: AbortSignal,
+  ) => Promise<import('zod').infer<typeof stopAnswer> | undefined>;
+  answerInChat?: (question: string, key?: string) => void;
+  chooseQuestion?: (question: string, number?: number) => void;
+  questionChoices?: Record<string, QuestionChoice>;
+  questionBusy?: boolean;
+  setAgents: (assignment: AgentAssignment) => void;
+  merge: (change: string) => Promise<unknown>;
+  markBuilt?: (change: string, version: number, commit: string) => Promise<SaveResult>;
+  previewMerge?: (change: string, signal: AbortSignal) => Promise<MergePreview | undefined>;
+  /** Sends a stopped turn's last message again, as the panel's Retry does. */
+  retryTurn?: (chat: string) => Promise<unknown>;
+  holdMerges?: (held: boolean) => Promise<unknown>;
+  removeWorktree: (change: string) => Promise<unknown>;
+  save: (
+    step: SaveStep,
+    fingerprint?: string,
+    files?: readonly string[],
+    change?: string,
+  ) => Promise<SaveResult>;
+}
+
+/** The same commands as the old workbench; only the view changes. */
+export function studioActions(
+  post: (
+    path: string,
+    body: unknown,
+    signal?: AbortSignal,
+    waitForRefresh?: false,
+    match?: string,
+  ) => Promise<unknown>,
+  prototypeScenes?: StudioActions['prototypeScenes'],
+  prototypeHome?: StudioActions['prototypeHome'],
+  previewMerge?: StudioActions['previewMerge'],
+  readChat?: (id: string) => Promise<Chat | undefined>,
+  readIcon?: StudioActions['readIcon'],
+  onAgentsChecked?: (found: FoundAgent[]) => void,
+): StudioActions {
+  return {
+    snapshot: async (request, signal) => {
+      const answer = await (signal
+        ? post('/api/prototype/snapshot', request, signal)
+        : post('/api/prototype/snapshot', request));
+      const result = snapshotRead.safeParse(answer);
+      if (result.success) return result.data;
+      const refusal = actionRefusal.safeParse(answer);
+      return refusal.success
+        ? { status: 'unavailable', change: request.change, reason: refusal.data.error }
+        : undefined;
+    },
+    checkAgents: async (signal) => {
+      const answer = checkedAgents.safeParse(await post('/api/agents/check', {}, signal));
+      if (signal?.aborted || !answer.success) return;
+      onAgentsChecked?.(answer.data.found);
+      return answer.data.found;
+    },
+    prototypeScenes,
+    prototypeHome,
+    readIcon,
+    uploadIcon: async (file) => {
+      const bytes = await readBytes(file);
+      const data = btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(''));
+      return post('/api/brand/icon', { data });
+    },
+    run: (id, server) => post('/api/run', { id, ...(server ? { server } : {}) }),
+    stack: (action) => post('/api/stack', { action }),
+    level: (level) => post('/api/level', { level }),
+    approvePrototype: (change, version) =>
+      post('/api/approve', { kind: 'prototype', change, version }),
+    approvePlaces: (change, revision) =>
+      post('/api/approve', { kind: 'places', change }, undefined, undefined, revision),
+    approve: (direction, fingerprint) =>
+      post('/api/approve', { kind: 'brand', direction, fingerprint }),
+    approveRelease: async (id, server) => {
+      const signed = approvalSchema.safeParse(await post('/api/approve', { kind: 'release' }));
+      if (signed.success && signed.data.kind === 'release') return post('/api/run', { id, server });
+    },
+    catchUp: (change) => post('/api/worktree', { change, action: 'catch-up' }),
+    send: async (id, text, waitForRefresh) => {
+      const path = `/api/chats/${id}/send`;
+      const answer = await (waitForRefresh === false
+        ? post(path, { text }, undefined, false)
+        : post(path, { text }));
+      return sendAck.safeParse(answer).success;
+    },
+    newChat: async (body) => {
+      const result = await post('/api/chats', body);
+      return result === undefined ? undefined : chatSchema.parse(result);
+    },
+    stop: async (id, confirm, signal) => {
+      const path = `/api/chats/${id}/stop`;
+      const body = confirm ? { confirm: true } : {};
+      const result = stopAnswer.safeParse(
+        await (signal ? post(path, body, signal) : post(path, body)),
+      );
+      return result.success ? result.data : undefined;
+    },
+    setAgents: (assignment) => void post('/api/agents', assignment),
+    merge: (change) => post('/api/merge', { change }),
+    markBuilt: async (change, version, commit) =>
+      readSaveResult(
+        await post('/api/save', {
+          step: 'mark-built',
+          change,
+          version,
+          commit,
+        } satisfies MarkBuiltBody),
+      ),
+    previewMerge,
+    retryTurn: readChat
+      ? async (id) => {
+          const text = (await readChat(id))?.messages.findLast(
+            (m) => m.from === 'you' && !m.comment,
+          )?.text;
+          return text ? post(`/api/chats/${id}/send`, { text }) : undefined;
+        }
+      : undefined,
+    holdMerges: (held) => post(workbenchApi.mergeHold, { held }),
+    removeWorktree: (change) => post('/api/worktree', { change, action: 'remove' }),
+    save: async (step, fingerprint, files, change) => {
+      const answer = await post('/api/save', {
+        step,
+        ...(change && /^C-\d{3,}$/.test(change) ? { change } : {}),
+        ...(fingerprint ? { fingerprint } : {}),
+        ...(files ? { files } : {}),
+      });
+      return readSaveResult(answer);
+    },
+  };
+}

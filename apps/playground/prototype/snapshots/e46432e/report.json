@@ -1,0 +1,96 @@
+{
+  "commit": "e46432e",
+  "createdAt": "2026-10-22T06:23:54.411Z",
+  "scene": "rights-*",
+  "design": "fe99ca7bbec15ed218ef1afc7a9d87a36a53517bcbd4b6bd49cbc92a024f363e",
+  "themes": [
+    "neutral",
+    "soft"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "rights-people",
+      "title": "Who can do what · the people, each with a role and what else they can do",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "e46432e/rights-people.neutral.png",
+        "neutral.dark": "e46432e/rights-people.neutral.dark.png",
+        "soft": "e46432e/rights-people.soft.png"
+      }
+    },
+    {
+      "key": "rights-person",
+      "title": "Who can do what · one person’s rights, giving a right on one project",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "e46432e/rights-person.neutral.png",
+        "neutral.dark": "e46432e/rights-person.neutral.dark.png",
+        "soft": "e46432e/rights-person.soft.png"
+      }
+    },
+    {
+      "key": "rights-asking",
+      "title": "Who can do what · changing a person’s rights asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "e46432e/rights-asking.neutral.png",
+        "neutral.dark": "e46432e/rights-asking.neutral.dark.png",
+        "soft": "e46432e/rights-asking.soft.png"
+      }
+    },
+    {
+      "key": "rights-roles",
+      "title": "Who can do what › Roles · presets, one changed here, one the account’s own",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "e46432e/rights-roles.neutral.png",
+        "neutral.dark": "e46432e/rights-roles.neutral.dark.png",
+        "soft": "e46432e/rights-roles.soft.png"
+      }
+    },
+    {
+      "key": "rights-role",
+      "title": "Who can do what › Roles · a preset’s actions being changed",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "e46432e/rights-role.neutral.png",
+        "neutral.dark": "e46432e/rights-role.neutral.dark.png",
+        "soft": "e46432e/rights-role.soft.png"
+      }
+    },
+    {
+      "key": "rights-role-new",
+      "title": "Who can do what › Roles · a new role of the account’s own",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "e46432e/rights-role-new.neutral.png",
+        "neutral.dark": "e46432e/rights-role-new.neutral.dark.png",
+        "soft": "e46432e/rights-role-new.soft.png"
+      }
+    },
+    {
+      "key": "rights-alone",
+      "title": "Who can do what · alone in the account: every right",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "e46432e/rights-alone.neutral.png",
+        "neutral.dark": "e46432e/rights-alone.neutral.dark.png",
+        "soft": "e46432e/rights-alone.soft.png"
+      }
+    }
+  ],
+  "problems": []
+}

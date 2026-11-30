@@ -1,0 +1,10 @@
+# Never in an image: secrets, local data, and installed modules (the image installs its own).
+.env
+.env.*
+.secrets/
+.ape/
+**/node_modules/
+*.db
+*.dump
+*.pem
+*.key

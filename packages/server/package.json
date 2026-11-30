@@ -1,0 +1,55 @@
+{
+  "name": "@buffcore/server",
+  "version": "0.8.39",
+  "description": "The BuffCore server: `createApp`, manifest loading, Fastify plugins, the OpenAPI document, jobs and the worker.",
+  "license": "Apache-2.0",
+  "author": "BuffApe",
+  "homepage": "https://buffape.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/buffape/buffape.git",
+    "directory": "packages/server"
+  },
+  "bugs": {
+    "url": "https://github.com/buffape/buffape/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing.ts"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": "./dist/index.js",
+      "./testing": "./dist/testing.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@fastify/cors": "11.2.0",
+    "@fastify/rate-limit": "11.2.1",
+    "@fastify/swagger": "9.9.2",
+    "@buffcore/config": "workspace:*",
+    "@buffcore/contracts": "workspace:*",
+    "@buffcore/db": "workspace:*",
+    "@buffcore/i18n": "workspace:*",
+    "@buffcore/storage": "workspace:*",
+    "cron-parser": "5.10.1",
+    "fastify": "5.12.5",
+    "fastify-type-provider-zod": "7.0.0",
+    "ioredis": "6.0.0",
+    "openapi-types": "12.1.3",
+    "pino": "10.4.0",
+    "zod": "4.6.5"
+  }
+}

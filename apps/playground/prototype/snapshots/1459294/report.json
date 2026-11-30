@@ -1,0 +1,184 @@
+{
+  "commit": "1459294",
+  "createdAt": "2026-10-22T07:06:09.535Z",
+  "scene": "e5-*",
+  "design": "fe99ca7bbec15ed218ef1afc7a9d87a36a53517bcbd4b6bd49cbc92a024f363e",
+  "themes": [
+    "neutral",
+    "soft"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "e5-approvals",
+      "title": "Approvals · calls waiting for a person, from every door",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1459294/e5-approvals.neutral.png",
+        "neutral.dark": "1459294/e5-approvals.neutral.dark.png",
+        "soft": "1459294/e5-approvals.soft.png"
+      }
+    },
+    {
+      "key": "e5-approval-open",
+      "title": "Approvals · a refund an AI assistant asked for, opened",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1459294/e5-approval-open.neutral.png",
+        "neutral.dark": "1459294/e5-approval-open.neutral.dark.png",
+        "soft": "1459294/e5-approval-open.soft.png"
+      }
+    },
+    {
+      "key": "e5-approval-edit",
+      "title": "Approvals · an agent’s reply, edited before approving",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1459294/e5-approval-edit.neutral.png",
+        "neutral.dark": "1459294/e5-approval-edit.neutral.dark.png",
+        "soft": "1459294/e5-approval-edit.soft.png"
+      }
+    },
+    {
+      "key": "e5-approval-asking",
+      "title": "Approvals · approving asks first: it runs as who asked",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1459294/e5-approval-asking.neutral.png",
+        "neutral.dark": "1459294/e5-approval-asking.neutral.dark.png",
+        "soft": "1459294/e5-approval-asking.soft.png"
+      }
+    },
+    {
+      "key": "e5-approvals-decided",
+      "title": "Approvals › Decided · approved, edited, declined",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1459294/e5-approvals-decided.neutral.png",
+        "neutral.dark": "1459294/e5-approvals-decided.neutral.dark.png",
+        "soft": "1459294/e5-approvals-decided.soft.png"
+      }
+    },
+    {
+      "key": "e5-approval-approved",
+      "title": "Approvals › Decided · ran as who asked, approved by Marco",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1459294/e5-approval-approved.neutral.png",
+        "neutral.dark": "1459294/e5-approval-approved.neutral.dark.png",
+        "soft": "1459294/e5-approval-approved.soft.png"
+      }
+    },
+    {
+      "key": "e5-approvals-empty",
+      "title": "Approvals · nothing waits",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1459294/e5-approvals-empty.neutral.png",
+        "neutral.dark": "1459294/e5-approvals-empty.neutral.dark.png",
+        "soft": "1459294/e5-approvals-empty.soft.png"
+      }
+    },
+    {
+      "key": "e5-rules",
+      "title": "Rules · each action: package defaults or the Owner’s own",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1459294/e5-rules.neutral.png",
+        "neutral.dark": "1459294/e5-rules.neutral.dark.png",
+        "soft": "1459294/e5-rules.soft.png"
+      }
+    },
+    {
+      "key": "e5-rule-open",
+      "title": "Rules · a refund’s rules, one open: who, when, do, approvers",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1459294/e5-rule-open.neutral.png",
+        "neutral.dark": "1459294/e5-rule-open.neutral.dark.png",
+        "soft": "1459294/e5-rule-open.soft.png"
+      }
+    },
+    {
+      "key": "e5-rule-always-human",
+      "title": "Rules · an always-human action never offers “run”",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1459294/e5-rule-always-human.neutral.png",
+        "neutral.dark": "1459294/e5-rule-always-human.neutral.dark.png",
+        "soft": "1459294/e5-rule-always-human.soft.png"
+      }
+    },
+    {
+      "key": "e5-rule-asking",
+      "title": "Rules · saving asks first, saying the rules in order",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1459294/e5-rule-asking.neutral.png",
+        "neutral.dark": "1459294/e5-rule-asking.neutral.dark.png",
+        "soft": "1459294/e5-rule-asking.soft.png"
+      }
+    },
+    {
+      "key": "e5-jobs",
+      "title": "Failed jobs · failed after their retries, kept 30 days",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1459294/e5-jobs.neutral.png",
+        "neutral.dark": "1459294/e5-jobs.neutral.dark.png",
+        "soft": "1459294/e5-jobs.soft.png"
+      }
+    },
+    {
+      "key": "e5-jobs-asking",
+      "title": "Failed jobs · dropping one asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1459294/e5-jobs-asking.neutral.png",
+        "neutral.dark": "1459294/e5-jobs-asking.neutral.dark.png",
+        "soft": "1459294/e5-jobs-asking.soft.png"
+      }
+    },
+    {
+      "key": "e5-jobs-empty",
+      "title": "Failed jobs · none failed",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1459294/e5-jobs-empty.neutral.png",
+        "neutral.dark": "1459294/e5-jobs-empty.neutral.dark.png",
+        "soft": "1459294/e5-jobs-empty.soft.png"
+      }
+    },
+    {
+      "key": "e5-audit-requester",
+      "title": "Audit log · an approved call names who asked and who approved",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "1459294/e5-audit-requester.neutral.png",
+        "neutral.dark": "1459294/e5-audit-requester.neutral.dark.png",
+        "soft": "1459294/e5-audit-requester.soft.png"
+      }
+    }
+  ],
+  "problems": []
+}

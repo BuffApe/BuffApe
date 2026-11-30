@@ -1,0 +1,9 @@
+{
+  "admin.menu.alerts.title": "Alertas",
+  "admin.menu.alerts.urgent": "Alertas urgentes",
+  "admin.menu.alerts.urgentHelp": "Al momento, por correo y notificación, cuando algo cae, y una vez más cuando se recupera.",
+  "admin.menu.alerts.digest": "Resumen diario",
+  "admin.menu.alerts.digestHelp": "Un correo al día con lo que falló, si algo falló.",
+  "admin.menu.alerts.none": "No te llega ninguna alerta. Estado sigue mostrándolo todo.",
+  "admin.menu.alerts.failed": "Ese cambio no se guardó. Inténtalo de nuevo."
+}

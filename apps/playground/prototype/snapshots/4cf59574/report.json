@@ -1,0 +1,58 @@
+{
+  "commit": "4cf59574",
+  "createdAt": "2026-11-15T21:39:00.682Z",
+  "scene": "studio-lk1-*",
+  "design": "6a9abd4fe34dcff0c3a1bf632440eb70f19b914dab873248dfb1cf047d14729e",
+  "themes": [
+    "playground"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "studio-lk1-dev",
+      "title": "Dev server: addresses open in a new tab",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "4cf59574/studio-lk1-dev.playground.png",
+        "playground.dark": "4cf59574/studio-lk1-dev.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-lk1-prototype",
+      "title": "Prototype: open the playable app",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "4cf59574/studio-lk1-prototype.playground.png",
+        "playground.dark": "4cf59574/studio-lk1-prototype.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-lk1-dev-phone",
+      "title": "Dev server: addresses open in a new tab",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "4cf59574/studio-lk1-dev-phone.playground.png",
+        "playground.dark": "4cf59574/studio-lk1-dev-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-lk1-prototype-phone",
+      "title": "Prototype: open the playable app",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "4cf59574/studio-lk1-prototype-phone.playground.png",
+        "playground.dark": "4cf59574/studio-lk1-prototype-phone.playground.dark.png"
+      }
+    }
+  ],
+  "problems": []
+}

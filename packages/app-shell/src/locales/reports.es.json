@@ -1,0 +1,17 @@
+{
+  "shell.reports.open": "Informar de un problema",
+  "shell.reports.openSub": "Cuéntanos cuando algo sale mal.",
+  "shell.reports.title": "Informar de un problema",
+  "shell.reports.intro": "Cuéntanos qué pasó. Alguien de nuestro equipo lee cada informe.",
+  "shell.reports.category": "¿De qué se trata?",
+  "shell.reports.category.problem": "Algo no funciona",
+  "shell.reports.text": "¿Qué pasó?",
+  "shell.reports.textHelp": "Hasta {max, plural, other {# caracteres}}.",
+  "shell.reports.send": "Enviar",
+  "shell.reports.cancel": "Cancelar",
+  "shell.reports.sentTitle": "Gracias",
+  "shell.reports.sent": "Recibimos tu informe y alguien de nuestro equipo lo revisará.",
+  "shell.reports.done": "Listo",
+  "shell.reports.tooMany": "Ya enviaste {max, plural, one {# informe} other {# informes}} en esta hora. Vuelve a intentarlo más tarde.",
+  "shell.reports.failed": "Tu informe no se envió. Revisa tu conexión y vuelve a intentarlo."
+}

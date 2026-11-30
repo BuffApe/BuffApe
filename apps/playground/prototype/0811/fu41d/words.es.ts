@@ -1,0 +1,57 @@
+import type en from './words.en.ts';
+export default {
+  'fu41.drawn': 'Boceto · datos de publicación de ejemplo',
+  'fu41.title': 'Publicar',
+  'fu41.intro': 'Comprueba main y la dirección antes de decidir. Solo una persona puede publicar.',
+  'fu41.where': 'Dónde funcionará',
+  'fu41.destination': 'Destino',
+  'fu41.destinationHelp': 'El nombre del destino guardado. Este boceto no se conecta a él.',
+  'fu41.address': 'Dominio público',
+  'fu41.addressHelp': 'Solo el dominio, como notes.example.test. Sin protocolo ni ruta.',
+  'fu41.reviewButton': 'Revisar destino y dirección',
+  'fu41.prerequisites': 'Todos los requisitos para publicar',
+  'fu41.main': 'La evidencia debe corresponder a este commit de main',
+  'fu41.key.right': 'Permiso para publicar',
+  'fu41.key.destination': 'Destino',
+  'fu41.key.address': 'Dominio público',
+  'fu41.key.checks': 'Comprobaciones en main',
+  'fu41.key.snapshot': 'Captura después de integrar en main',
+  'fu41.key.review': 'Destino y dirección revisados',
+  'fu41.reason.passed': 'Correcto',
+  'fu41.reason.right': 'Pide a alguien con permiso para publicar que tome esta decisión.',
+  'fu41.reason.destination': 'Introduce un nombre de destino válido.',
+  'fu41.reason.missing': 'Introduce el dominio público donde las personas usarán la aplicación.',
+  'fu41.reason.invalid': 'Usa un dominio válido sin protocolo, espacios ni ruta.',
+  'fu41.reason.unknown':
+    'Se desconoce el resultado de las comprobaciones de este commit de main. Ejecútalas y revisa el resultado.',
+  'fu41.reason.failed':
+    'Las comprobaciones de main fallaron. Corrige los errores indicados y vuelve a ejecutarlas.',
+  'fu41.reason.running': 'Las comprobaciones de main siguen en curso. Espera el resultado.',
+  'fu41.reason.owed':
+    'Falta una captura de este commit de main. Toma la captura posterior a la integración y revisa el resultado.',
+  'fu41.reason.snapshotFailed':
+    'La captura posterior a la integración falló. Corrige los problemas y vuelve a tomarla.',
+  'fu41.reason.snapshotRunning':
+    'La captura posterior a la integración sigue en curso. Espera el resultado.',
+  'fu41.reason.review':
+    'Revisa el destino y la dirección actuales. Si cambias cualquiera, debes revisarlos de nuevo.',
+  'fu41.ready': 'Listo para tu decisión. Nada se publica automáticamente.',
+  'fu41.decide': 'Publicar — mi decisión',
+  'fu41.decided':
+    'Decisión de ejemplo registrada. No se ejecutó ninguna publicación ni despliegue.',
+  'fu41.controls': 'Controles del boceto · estados y recorridos de ejemplo',
+  'fu41.next': 'Siguiente paso de ejemplo',
+  'fu41.step': 'Paso {count}',
+  'fu41.play.edit': 'Reproducir: editar, revisar y decidir',
+  'fu41.play.blocked': 'Reproducir: la dirección sola no basta',
+  'fu41.state.destination-only': 'Solo destino',
+  'fu41.state.missing-address': 'Falta la dirección',
+  'fu41.state.invalid-address': 'Dirección no válida',
+  'fu41.state.checks-unknown': 'Comprobaciones desconocidas',
+  'fu41.state.checks-failed': 'Comprobaciones fallidas',
+  'fu41.state.snapshot-owed': 'Captura pendiente',
+  'fu41.state.snapshot-failed': 'Captura fallida',
+  'fu41.state.ready': 'Listo',
+  'fu41.state.no-right': 'Sin permiso para publicar',
+  'fu41.state.address-changed': 'Dirección cambiada',
+} satisfies Record<keyof typeof en, string>;

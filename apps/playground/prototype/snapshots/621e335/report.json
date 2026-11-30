@@ -1,0 +1,252 @@
+{
+  "commit": "621e335",
+  "createdAt": "2026-10-11T19:20:20.151Z",
+  "themes": [
+    "neutral",
+    "soft"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "sign-in",
+      "title": "Sign-in",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "621e335/sign-in.neutral.png",
+        "soft": "621e335/sign-in.soft.png"
+      }
+    },
+    {
+      "key": "notes-empty",
+      "title": "Notes · empty",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "621e335/notes-empty.neutral.png",
+        "soft": "621e335/notes-empty.soft.png"
+      }
+    },
+    {
+      "key": "notes",
+      "title": "Notes · with notes",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "621e335/notes.neutral.png",
+        "soft": "621e335/notes.soft.png"
+      }
+    },
+    {
+      "key": "notes-tablet",
+      "title": "Notes · tablet",
+      "surface": "app",
+      "frame": "tablet",
+      "screenshots": {
+        "neutral": "621e335/notes-tablet.neutral.png",
+        "soft": "621e335/notes-tablet.soft.png"
+      }
+    },
+    {
+      "key": "settings",
+      "title": "Settings",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "621e335/settings.neutral.png",
+        "soft": "621e335/settings.soft.png"
+      }
+    },
+    {
+      "key": "admin-notes",
+      "title": "Notes · every account",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "621e335/admin-notes.neutral.png",
+        "soft": "621e335/admin-notes.soft.png"
+      }
+    },
+    {
+      "key": "content-items",
+      "title": "Content · items",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "621e335/content-items.neutral.png",
+        "soft": "621e335/content-items.soft.png"
+      }
+    },
+    {
+      "key": "content-item",
+      "title": "Content · an item: draft, languages, history",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "621e335/content-item.neutral.png",
+        "soft": "621e335/content-item.soft.png"
+      }
+    },
+    {
+      "key": "content-item-outdated",
+      "title": "Content · an outdated translation",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "621e335/content-item-outdated.neutral.png",
+        "soft": "621e335/content-item-outdated.soft.png"
+      }
+    },
+    {
+      "key": "content-item-add-language",
+      "title": "Content · add a language",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "621e335/content-item-add-language.neutral.png",
+        "soft": "621e335/content-item-add-language.soft.png"
+      }
+    },
+    {
+      "key": "content-compare",
+      "title": "Content · compare two versions",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "621e335/content-compare.neutral.png",
+        "soft": "621e335/content-compare.soft.png"
+      }
+    },
+    {
+      "key": "content-edit",
+      "title": "Content · edit a draft",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "621e335/content-edit.neutral.png",
+        "soft": "621e335/content-edit.soft.png"
+      }
+    },
+    {
+      "key": "content-edit-refused",
+      "title": "Content · edit a draft, refused",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "621e335/content-edit-refused.neutral.png",
+        "soft": "621e335/content-edit-refused.soft.png"
+      }
+    },
+    {
+      "key": "content-sets",
+      "title": "Content · sets",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "621e335/content-sets.neutral.png",
+        "soft": "621e335/content-sets.soft.png"
+      }
+    },
+    {
+      "key": "content-sets-new",
+      "title": "Content · new set",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "621e335/content-sets-new.neutral.png",
+        "soft": "621e335/content-sets-new.soft.png"
+      }
+    },
+    {
+      "key": "content-set-add-drafts",
+      "title": "Content · a new set: add drafts",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "621e335/content-set-add-drafts.neutral.png",
+        "soft": "621e335/content-set-add-drafts.soft.png"
+      }
+    },
+    {
+      "key": "content-set-drafting",
+      "title": "Content · a set being drafted (sent back once)",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "621e335/content-set-drafting.neutral.png",
+        "soft": "621e335/content-set-drafting.soft.png"
+      }
+    },
+    {
+      "key": "content-set-submit",
+      "title": "Content · submit a set for review",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "621e335/content-set-submit.neutral.png",
+        "soft": "621e335/content-set-submit.soft.png"
+      }
+    },
+    {
+      "key": "content-set-in-review",
+      "title": "Content · a set in review",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "621e335/content-set-in-review.neutral.png",
+        "soft": "621e335/content-set-in-review.soft.png"
+      }
+    },
+    {
+      "key": "content-set-live",
+      "title": "Content · a live set",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "621e335/content-set-live.neutral.png",
+        "soft": "621e335/content-set-live.soft.png"
+      }
+    },
+    {
+      "key": "content-set-roll-back",
+      "title": "Content · roll back a set",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "621e335/content-set-roll-back.neutral.png",
+        "soft": "621e335/content-set-roll-back.soft.png"
+      }
+    },
+    {
+      "key": "content-set-rolled-back",
+      "title": "Content · a rolled-back set",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "621e335/content-set-rolled-back.neutral.png",
+        "soft": "621e335/content-set-rolled-back.soft.png"
+      }
+    }
+  ],
+  "problems": [
+    {
+      "check": "target",
+      "scene": "settings",
+      "theme": "neutral",
+      "locale": "en",
+      "detail": "button[role=button] \"Sign out\": 103×36"
+    },
+    {
+      "check": "target",
+      "scene": "settings",
+      "theme": "soft",
+      "locale": "en",
+      "detail": "button[role=button] \"Sign out\": 103×36"
+    }
+  ]
+}

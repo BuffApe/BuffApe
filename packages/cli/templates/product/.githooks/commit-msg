@@ -1,0 +1,16 @@
+#!/bin/sh
+# On a change's branch (change/C-012-sms-inbox: change/ then the change's file name), every commit
+# carries the trailers `Change: C-012` and `Task: <short>`. Other branches, and merges, pass.
+branch=$(git symbolic-ref --short -q HEAD) || exit 0
+case "$branch" in change/C-[0-9]*) ;; *) exit 0 ;; esac
+[ -f "$(git rev-parse --git-dir)/MERGE_HEAD" ] && exit 0
+id=$(echo "$branch" | sed -E 's#^change/(C-[0-9]+).*#\1#')
+trailers=$(git interpret-trailers --parse "$1")
+if echo "$trailers" | grep -qx "Change: $id" && echo "$trailers" | grep -q "^Task: [^ ]"; then
+  exit 0
+fi
+echo "This branch builds $id: end the commit message with its trailers, e.g." >&2
+echo "" >&2
+echo "  Change: $id" >&2
+echo "  Task: add the inbox screen" >&2
+exit 1

@@ -1,0 +1,43 @@
+# Who approves a change to these paths at merge, written by ape agents write from buffcore.config.ts's agents list
+#: change the list and run it again, never this file.
+# A git host enforces it once its branch protection requires the code owners' review; until then,
+# the pre-merge-commit hook (ape agents held) holds the merge for a person.
+/plan/places.json @buffape/maintainers
+/apps/playground/plan/places.json @buffape/maintainers
+/AGENTS.md @buffape/maintainers
+/package.json @buffape/maintainers
+/turbo.json @buffape/maintainers
+/biome.json @buffape/maintainers
+/tsconfig.base.json @buffape/maintainers
+/vitest.shared.ts @buffape/maintainers
+/.github/ @buffape/maintainers
+/.githooks/ @buffape/maintainers
+/scripts/check-*.mjs @buffape/maintainers
+/packages/cli/src/commands/size.ts @buffape/maintainers
+/packages/cli/src/commands/check*.ts @buffape/maintainers
+/packages/cli/src/commands/boundaries.ts @buffape/maintainers
+/packages/cli/src/commands/migrate-check.ts @buffape/maintainers
+/packages/cli/src/commands/migration-removals.ts @buffape/maintainers
+/packages/cli/src/commands/agents/ @buffape/maintainers
+/packages/cli/src/commands/server/image-check.ts @buffape/maintainers
+redact.test.ts @buffape/maintainers
+/packages/modules/src/ai/candidates.test.ts @buffape/maintainers
+kernel-nouns.test.ts @buffape/maintainers
+actor-kinds.test.ts @buffape/maintainers
+kernel-packages.test.ts @buffape/maintainers
+/packages/modules/src/rules/decide.test.ts @buffape/maintainers
+/packages/modules/src/automation/dials.test.ts @buffape/maintainers
+/packages/modules/src/ops/status.test.ts @buffape/maintainers
+/packages/server/src/health.test.ts @buffape/maintainers
+/packages/cli/templates/product/_biome.json @buffape/maintainers
+/packages/cli/templates/product/.githooks/ @buffape/maintainers
+/packages/cli/templates/product/.github/ @buffape/maintainers
+/packages/cli/templates/product/infra/agent/ @buffape/maintainers
+/apps/playground/buffcore.config.ts @buffape/maintainers
+/.claude/settings.json @buffape/maintainers
+/opencode.json @buffape/maintainers
+/.codex/config.toml @buffape/maintainers
+/.github/CODEOWNERS @buffape/maintainers
+/infra/agent/compose.yml @buffape/maintainers
+/infra/agent/Dockerfile @buffape/maintainers
+/infra/agent/proxy.mjs @buffape/maintainers

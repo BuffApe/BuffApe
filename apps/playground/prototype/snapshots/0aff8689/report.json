@@ -1,0 +1,138 @@
+{
+  "commit": "0aff8689",
+  "createdAt": "2026-11-12T05:45:10.702Z",
+  "scene": "e5-approval-edit*",
+  "design": "6a9abd4fe34dcff0c3a1bf632440eb70f19b914dab873248dfb1cf047d14729e",
+  "themes": [
+    "playground"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "e14-evidence",
+      "title": "Approvals · synthetic evidence",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "0aff8689/e14-evidence.playground.png",
+        "playground.dark": "0aff8689/e14-evidence.playground.dark.png"
+      }
+    },
+    {
+      "key": "e14-evidence-phone",
+      "title": "Approvals · synthetic evidence ? at 390 px",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "0aff8689/e14-evidence-phone.playground.png",
+        "playground.dark": "0aff8689/e14-evidence-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "e14-no-evidence",
+      "title": "Approvals · no evidence panel",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "0aff8689/e14-no-evidence.playground.png",
+        "playground.dark": "0aff8689/e14-no-evidence.playground.dark.png"
+      }
+    },
+    {
+      "key": "e14-no-evidence-phone",
+      "title": "Approvals · no evidence panel ? at 390 px",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "0aff8689/e14-no-evidence-phone.playground.png",
+        "playground.dark": "0aff8689/e14-no-evidence-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "e14-reason",
+      "title": "Approvals · typing a reason before approving",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "0aff8689/e14-reason.playground.png",
+        "playground.dark": "0aff8689/e14-reason.playground.dark.png"
+      }
+    },
+    {
+      "key": "e14-reason-phone",
+      "title": "Approvals · typing a reason before approving ? at 390 px",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "0aff8689/e14-reason-phone.playground.png",
+        "playground.dark": "0aff8689/e14-reason-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "e14-rejected",
+      "title": "Approvals · rejected with a reason",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "0aff8689/e14-rejected.playground.png",
+        "playground.dark": "0aff8689/e14-rejected.playground.dark.png"
+      }
+    },
+    {
+      "key": "e14-rejected-phone",
+      "title": "Approvals · rejected with a reason ? at 390 px",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "0aff8689/e14-rejected-phone.playground.png",
+        "playground.dark": "0aff8689/e14-rejected-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "e14-approved",
+      "title": "Approvals · approved with a reason",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "0aff8689/e14-approved.playground.png",
+        "playground.dark": "0aff8689/e14-approved.playground.dark.png"
+      }
+    },
+    {
+      "key": "e14-approved-phone",
+      "title": "Approvals · approved with a reason ? at 390 px",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "0aff8689/e14-approved-phone.playground.png",
+        "playground.dark": "0aff8689/e14-approved-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "e5-approval-open",
+      "title": "Approvals · a refund an AI assistant asked for, opened",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "0aff8689/e5-approval-open.playground.png",
+        "playground.dark": "0aff8689/e5-approval-open.playground.dark.png"
+      }
+    },
+    {
+      "key": "e5-approval-edit",
+      "title": "Approvals · an agent’s reply, edited before approving",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "0aff8689/e5-approval-edit.playground.png",
+        "playground.dark": "0aff8689/e5-approval-edit.playground.dark.png"
+      }
+    }
+  ],
+  "problems": []
+}

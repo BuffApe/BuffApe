@@ -1,0 +1,4 @@
+#!/bin/sh
+# BuffCore pre-commit: no secrets or dumps, then Biome on staged files.
+node scripts/check-secrets.mjs || exit 1
+pnpm exec biome check --staged --no-errors-on-unmatched || exit 1

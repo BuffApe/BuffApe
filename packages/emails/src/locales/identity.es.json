@@ -1,0 +1,16 @@
+{
+  "emails.signInCode.subject": "{code} es tu código de {product}",
+  "emails.signInCode.intro": "Usa este código para continuar:",
+  "emails.signInCode.expires": "Sirve durante {minutes, plural, one {# minuto} other {# minutos}}.",
+  "emails.signInCode.ignore": "Si no lo pediste, puedes ignorar este correo.",
+  "emails.accountExists.subject": "Ya tienes una cuenta de {product}",
+  "emails.accountExists.intro": "Alguien acaba de intentar crear una cuenta de {product} con este correo, que ya tiene una.",
+  "emails.accountExists.signIn": "Si fuiste tú, inicia sesión con tu contraseña. ¿La olvidaste? Elige “¿Olvidaste tu contraseña?” en la pantalla de inicio de sesión.",
+  "emails.accountExists.notYou": "Si no fuiste tú, puedes ignorar este correo. No cambió nada.",
+  "emails.accountInvite.subject": "Tu invitación a {product}",
+  "emails.accountInvite.intro": "Te han invitado a una cuenta en {product}. Inicia sesión, o regístrate gratis y conserva tu propia cuenta, y acepta.",
+  "emails.accountInvite.open": "Acéptala aquí: {link}",
+  "emails.accountInvite.token": "O acéptala con este código de invitación:",
+  "emails.accountInvite.expires": "Acepta antes del {at} (UTC).",
+  "emails.accountInvite.ignore": "Si no la esperabas, puedes ignorar este correo."
+}

@@ -1,0 +1,75 @@
+// The studio's page: `mountStudio` from `@buffcore/admin-shell/workbench`, bundled into one
+// script. A published CLI ships it built (`dist/ui/page.js`, made by the package's build), so it
+// doesn't depend on the admin shell; in BuffCore's checkout, where the CLI runs from source, it is
+// bundled when `ape ui` starts, so it is always the source's.
+import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { type HostPartSources, hostPartSourcesSchema } from '@buffcore/contracts/workbench';
+import { runningCli } from '../../bundled.ts';
+import { FONT_SHEET } from './fonts.ts';
+import { studioT } from './studio-messages.ts';
+
+const ENTRY = `
+import { mountStudio } from '@buffcore/admin-shell/workbench';
+import { localTabToken } from './src/commands/ui/page-session.ts';
+const root = document.getElementById('root');
+const token = root.hasAttribute('data-local-studio')
+  ? await localTabToken()
+  : new URLSearchParams(location.search).get('token') ?? '';
+const data = document.getElementById('studio-host-parts');
+const hostParts = data ? JSON.parse(data.textContent) : undefined;
+mountStudio(root, { token, hostParts, locale: document.documentElement.lang || undefined });
+`;
+
+/** The page's script, bundled from the admin shell's source (esbuild, a build-time tool). */
+export async function bundlePage(cli = runningCli()): Promise<string> {
+  const { build } = await import('esbuild');
+  const result = await build({
+    stdin: { contents: ENTRY, resolveDir: cli, loader: 'js' },
+    bundle: true,
+    write: false,
+    format: 'esm',
+    platform: 'browser',
+    minify: true,
+    jsx: 'automatic',
+    define: { 'process.env.NODE_ENV': '"production"' },
+    logLevel: 'silent',
+  });
+  return result.outputFiles[0]?.text ?? '';
+}
+
+/** Where a built CLI keeps the page's script. */
+export const builtPage = (cli: string) => join(cli, 'dist', 'ui', 'page.js');
+
+/** The page's script: bundled now from source in a checkout, else the one the build made. */
+export async function pageScript(cli = runningCli(), locale?: 'en' | 'es'): Promise<string> {
+  const script = existsSync(join(cli, 'src', 'main.ts'))
+    ? await bundlePage(cli)
+    : await readFile(builtPage(cli), 'utf8');
+  return locale ? `document.documentElement.lang = ${JSON.stringify(locale)};\n${script}` : script;
+}
+
+const escapeHtml = (s: string) =>
+  s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] ?? c);
+
+/** The page itself; mounting localizes the title to the studio's chosen language. */
+export const pageHtml = (product: string, hostParts?: HostPartSources, local = false) =>
+  `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(studioT('ui.title', { name: product }))}</title><link rel="stylesheet" href="${FONT_SHEET}" referrerpolicy="no-referrer"></head><body><div id="root"${local ? ' data-local-studio' : ''}></div>${hostPartsData(hostParts)}<script type="module" src="/page.js"></script></body></html>`;
+
+/** JSON data only; HTML delimiters cannot close this element or become executable markup. */
+function hostPartsData(sources?: HostPartSources) {
+  if (!sources) return '';
+  const data = JSON.stringify(hostPartSourcesSchema.parse(sources)).replace(
+    /[<>&\u2028\u2029]/g,
+    (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`,
+  );
+  return `<script id="studio-host-parts" type="application/json">${data}</script>`;
+}
+
+/** Programmatic host setup only; reject unsafe maps before creating the server. */
+export function checkedHostParts(sources: HostPartSources | undefined, signedIn: boolean) {
+  if (sources === undefined) return undefined;
+  if (!signedIn) throw new Error('Host parts require signIn');
+  return hostPartSourcesSchema.parse(sources);
+}

@@ -1,0 +1,42 @@
+name: Bug report
+description: Something doesn't work as the docs say.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A security problem? Please don't file it here: see [SECURITY.md](https://github.com/buffape/buffape/blob/main/SECURITY.md).
+        An idea or a question? Use [Discussions](https://github.com/buffape/buffape/discussions).
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: What you did, and what you saw. Paste the error if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce it
+      description: The shortest steps, or a failing test.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The `@buffcore/cli` version from package.json.
+      placeholder: "0.8.37"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Node version and operating system
+      placeholder: "Node 24.16, macOS 16"

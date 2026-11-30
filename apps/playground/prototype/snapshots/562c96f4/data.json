@@ -1,0 +1,4313 @@
+{
+  "records": [
+    {
+      "name": "clients",
+      "file": "prototype/data/access.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-5000-7000-8000-000000000020"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "example": "Claude"
+        },
+        {
+          "name": "audience",
+          "type": "text",
+          "required": true,
+          "example": "operators"
+        },
+        {
+          "name": "redirectUris",
+          "type": "list",
+          "required": true,
+          "example": [
+            "https://claude.ai/api/mcp/auth_callback"
+          ]
+        },
+        {
+          "name": "createdBy",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-3000-7000-8000-000000000001"
+        },
+        {
+          "name": "createdAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-10T16:00:00.000Z"
+        },
+        {
+          "name": "grants",
+          "type": "number",
+          "required": true,
+          "example": 1
+        },
+        {
+          "name": "revokedAt",
+          "type": "datetime",
+          "required": false,
+          "example": "2026-10-09T09:00:00.000Z"
+        }
+      ],
+      "rows": [
+        {
+          "id": "01928c6e-5000-7000-8000-000000000020",
+          "name": "Claude",
+          "audience": "operators",
+          "redirectUris": [
+            "https://claude.ai/api/mcp/auth_callback"
+          ],
+          "createdBy": "01928c6e-3000-7000-8000-000000000001",
+          "createdAt": "2026-10-10T16:00:00.000Z",
+          "grants": 1,
+          "revokedAt": null
+        },
+        {
+          "id": "01928c6e-5000-7000-8000-000000000021",
+          "name": "MCP Inspector",
+          "audience": "operators",
+          "redirectUris": [
+            "http://localhost:6274/oauth/callback"
+          ],
+          "createdBy": "01928c6e-3000-7000-8000-000000000002",
+          "createdAt": "2026-10-08T10:30:00.000Z",
+          "grants": 0,
+          "revokedAt": "2026-10-09T09:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "name": "keys",
+      "file": "prototype/data/access.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-5000-7000-8000-000000000001"
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "required": true,
+          "example": "api"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "example": "Nightly export"
+        },
+        {
+          "name": "prefix",
+          "type": "text",
+          "required": true,
+          "example": "sk_api_7Fq2"
+        },
+        {
+          "name": "operatorId",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-3000-7000-8000-000000000001"
+        },
+        {
+          "name": "roles",
+          "type": "list",
+          "required": true,
+          "example": [
+            "support"
+          ]
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "required": true,
+          "example": "active"
+        },
+        {
+          "name": "createdAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-01T09:00:00.000Z"
+        },
+        {
+          "name": "expiresAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-12-30T09:00:00.000Z"
+        },
+        {
+          "name": "lastUsedAt",
+          "type": "datetime",
+          "required": false,
+          "example": "2026-10-13T02:00:00.000Z"
+        },
+        {
+          "name": "revokedAt",
+          "type": "datetime",
+          "required": false,
+          "example": "2026-08-02T10:15:00.000Z"
+        }
+      ],
+      "rows": [
+        {
+          "id": "01928c6e-5000-7000-8000-000000000001",
+          "kind": "api",
+          "name": "Nightly export",
+          "prefix": "sk_api_7Fq2",
+          "operatorId": "01928c6e-3000-7000-8000-000000000001",
+          "roles": [
+            "support"
+          ],
+          "status": "active",
+          "createdAt": "2026-10-01T09:00:00.000Z",
+          "expiresAt": "2026-12-30T09:00:00.000Z",
+          "lastUsedAt": "2026-10-13T02:00:00.000Z",
+          "revokedAt": null
+        },
+        {
+          "id": "01928c6e-5000-7000-8000-000000000002",
+          "kind": "api",
+          "name": "Content checks",
+          "prefix": "sk_api_k9Wd",
+          "operatorId": "01928c6e-3000-7000-8000-000000000002",
+          "roles": [
+            "content"
+          ],
+          "status": "inactive",
+          "createdAt": "2026-09-20T11:00:00.000Z",
+          "expiresAt": "2026-12-19T11:00:00.000Z",
+          "lastUsedAt": "2026-10-08T18:31:00.000Z",
+          "revokedAt": null
+        },
+        {
+          "id": "01928c6e-5000-7000-8000-000000000003",
+          "kind": "api",
+          "name": "Old backup script",
+          "prefix": "sk_api_P0aa",
+          "operatorId": "01928c6e-5000-7000-8000-000000000099",
+          "roles": [
+            "support"
+          ],
+          "status": "revoked",
+          "createdAt": "2026-07-01T09:00:00.000Z",
+          "expiresAt": "2026-09-29T09:00:00.000Z",
+          "lastUsedAt": "2026-08-02T03:00:00.000Z",
+          "revokedAt": "2026-08-02T10:15:00.000Z"
+        },
+        {
+          "id": "01928c6e-5000-7000-8000-000000000004",
+          "kind": "api",
+          "name": "Trial import",
+          "prefix": "sk_api_Zt31",
+          "operatorId": "01928c6e-3000-7000-8000-000000000001",
+          "roles": [
+            "support",
+            "content"
+          ],
+          "status": "expired",
+          "createdAt": "2026-08-01T09:00:00.000Z",
+          "expiresAt": "2026-08-31T09:00:00.000Z",
+          "lastUsedAt": null,
+          "revokedAt": null
+        },
+        {
+          "id": "01928c6e-5000-7000-8000-000000000010",
+          "kind": "gateway",
+          "name": "Homework helper app",
+          "prefix": "sk_gw_c4Lm",
+          "operatorId": "01928c6e-3000-7000-8000-000000000001",
+          "roles": [],
+          "status": "active",
+          "createdAt": "2026-10-05T12:00:00.000Z",
+          "expiresAt": "2027-01-03T12:00:00.000Z",
+          "lastUsedAt": "2026-10-13T14:12:00.000Z",
+          "revokedAt": null
+        },
+        {
+          "id": "01928c6e-5000-7000-8000-000000000011",
+          "kind": "gateway",
+          "name": "Evaluation scripts",
+          "prefix": "sk_gw_Ue8r",
+          "operatorId": "01928c6e-3000-7000-8000-000000000001",
+          "roles": [],
+          "status": "expired",
+          "createdAt": "2026-09-02T12:00:00.000Z",
+          "expiresAt": "2026-10-02T12:00:00.000Z",
+          "lastUsedAt": "2026-10-01T20:44:00.000Z",
+          "revokedAt": null
+        }
+      ]
+    },
+    {
+      "name": "consents",
+      "file": "prototype/data/account.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "con-3"
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "required": true,
+          "example": "Permission for a child"
+        },
+        {
+          "name": "about",
+          "type": "text",
+          "required": false,
+          "example": "Theo"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": true,
+          "example": true
+        },
+        {
+          "name": "givenBy",
+          "type": "text",
+          "required": true,
+          "example": "Luis Rivera"
+        },
+        {
+          "name": "givenAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-04T18:20:00Z"
+        },
+        {
+          "name": "withdrawnBy",
+          "type": "text",
+          "required": false,
+          "example": "Ana Rivera"
+        },
+        {
+          "name": "withdrawnAt",
+          "type": "datetime",
+          "required": false,
+          "example": "2026-09-28T07:45:00Z"
+        }
+      ],
+      "rows": [
+        {
+          "id": "con-3",
+          "label": "Permission for a child",
+          "about": "Theo",
+          "required": true,
+          "givenBy": "Luis Rivera",
+          "givenAt": "2026-10-04T18:20:00Z"
+        },
+        {
+          "id": "con-2",
+          "label": "Permission for a child",
+          "about": "Mia",
+          "required": true,
+          "givenBy": "Ana Rivera",
+          "givenAt": "2026-09-02T17:35:00Z"
+        },
+        {
+          "id": "con-1",
+          "label": "Weekly progress emails",
+          "required": false,
+          "givenBy": "Ana Rivera",
+          "givenAt": "2026-09-02T17:30:00Z",
+          "withdrawnBy": "Ana Rivera",
+          "withdrawnAt": "2026-09-28T07:45:00Z"
+        }
+      ]
+    },
+    {
+      "name": "devices",
+      "file": "prototype/data/account.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "dev-1"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "example": "Kitchen tablet"
+        },
+        {
+          "name": "profiles",
+          "type": "list",
+          "required": true,
+          "example": [
+            "Mia",
+            "Theo"
+          ]
+        },
+        {
+          "name": "lastSeenAt",
+          "type": "datetime",
+          "required": false,
+          "example": "2026-10-12T14:05:00Z"
+        },
+        {
+          "name": "current",
+          "type": "boolean",
+          "required": false,
+          "example": true
+        }
+      ],
+      "rows": [
+        {
+          "id": "dev-1",
+          "name": "Kitchen tablet",
+          "profiles": [
+            "Mia",
+            "Theo"
+          ],
+          "lastSeenAt": "2026-10-12T14:05:00Z"
+        },
+        {
+          "id": "dev-2",
+          "name": "Mia’s laptop",
+          "profiles": [
+            "Mia"
+          ],
+          "lastSeenAt": "2026-10-11T19:30:00Z"
+        },
+        {
+          "id": "dev-3",
+          "name": "Ana’s phone",
+          "profiles": [
+            "Mia",
+            "Theo"
+          ],
+          "lastSeenAt": null,
+          "current": true
+        }
+      ]
+    },
+    {
+      "name": "notifications",
+      "file": "prototype/data/account.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "n-4"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "required": true,
+          "example": "Theo shared a note with you"
+        },
+        {
+          "name": "body",
+          "type": "text",
+          "required": false,
+          "example": "Spelling words for Friday"
+        },
+        {
+          "name": "at",
+          "type": "number",
+          "required": true,
+          "example": 1791820320000
+        },
+        {
+          "name": "read",
+          "type": "boolean",
+          "required": true,
+          "example": false
+        },
+        {
+          "name": "icon",
+          "type": "text",
+          "required": false,
+          "example": "chart-column"
+        }
+      ],
+      "rows": [
+        {
+          "id": "n-4",
+          "title": "Theo shared a note with you",
+          "body": "Spelling words for Friday",
+          "at": 1791820320000,
+          "read": false
+        },
+        {
+          "id": "n-3",
+          "title": "Mia’s weekly report is ready",
+          "body": "Five notes this week, and two new topics.",
+          "at": 1791810000000,
+          "read": false,
+          "icon": "chart-column"
+        },
+        {
+          "id": "n-2",
+          "title": "A device was set up",
+          "body": "Kitchen tablet can now be used by Mia and Theo.",
+          "at": 1791745800000,
+          "read": true,
+          "icon": "users"
+        },
+        {
+          "id": "n-1",
+          "title": "Theo’s weekly report is ready",
+          "at": 1790946000000,
+          "read": true,
+          "icon": "chart-column"
+        }
+      ]
+    },
+    {
+      "name": "answeredRequest",
+      "file": "prototype/data/ai.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-6000-7000-8000-000000000003"
+        },
+        {
+          "name": "profileVersion",
+          "type": "number",
+          "required": true,
+          "example": 2
+        },
+        {
+          "name": "runtime",
+          "type": "text",
+          "required": true,
+          "example": "direct"
+        },
+        {
+          "name": "provider",
+          "type": "text",
+          "required": true,
+          "example": "anthropic"
+        },
+        {
+          "name": "model",
+          "type": "text",
+          "required": true,
+          "example": "claude-haiku-5-5"
+        },
+        {
+          "name": "fallbackUsed",
+          "type": "boolean",
+          "required": true,
+          "example": true
+        },
+        {
+          "name": "locale",
+          "type": "text",
+          "required": true,
+          "example": "en"
+        },
+        {
+          "name": "tokensIn",
+          "type": "number",
+          "required": true,
+          "example": 1180
+        },
+        {
+          "name": "tokensOut",
+          "type": "number",
+          "required": true,
+          "example": 0
+        },
+        {
+          "name": "costMicroUsd",
+          "type": "number",
+          "required": true,
+          "example": 1180
+        },
+        {
+          "name": "latencyMs",
+          "type": "number",
+          "required": true,
+          "example": 1500
+        },
+        {
+          "name": "requestId",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-7000-7000-8000-000000000002"
+        },
+        {
+          "name": "streamed",
+          "type": "boolean",
+          "required": true,
+          "example": true
+        },
+        {
+          "name": "at",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-12T13:52:02.000Z"
+        },
+        {
+          "name": "purpose",
+          "type": "text",
+          "required": true,
+          "example": "notes.ask"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "required": true,
+          "example": "timeout"
+        }
+      ],
+      "rows": [
+        {
+          "id": "01928c6e-6000-7000-8000-000000000003",
+          "profileVersion": 2,
+          "runtime": "direct",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "fallbackUsed": true,
+          "locale": "en",
+          "tokensIn": 1180,
+          "tokensOut": 0,
+          "costMicroUsd": 1180,
+          "latencyMs": 1500,
+          "requestId": "01928c6e-7000-7000-8000-000000000002",
+          "streamed": true,
+          "at": "2026-10-12T13:52:02.000Z",
+          "purpose": "notes.ask",
+          "status": "timeout"
+        }
+      ]
+    },
+    {
+      "name": "calls",
+      "file": "prototype/data/ai.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-6000-7000-8000-000000000001"
+        },
+        {
+          "name": "profileVersion",
+          "type": "number",
+          "required": true,
+          "example": 2
+        },
+        {
+          "name": "runtime",
+          "type": "text",
+          "required": true,
+          "example": "direct"
+        },
+        {
+          "name": "provider",
+          "type": "text",
+          "required": true,
+          "example": "anthropic"
+        },
+        {
+          "name": "model",
+          "type": "text",
+          "required": true,
+          "example": "claude-haiku-5-5"
+        },
+        {
+          "name": "fallbackUsed",
+          "type": "boolean",
+          "required": true,
+          "example": false
+        },
+        {
+          "name": "locale",
+          "type": "text",
+          "required": true,
+          "example": "en"
+        },
+        {
+          "name": "tokensIn",
+          "type": "number",
+          "required": true,
+          "example": 38
+        },
+        {
+          "name": "tokensOut",
+          "type": "number",
+          "required": true,
+          "example": 3
+        },
+        {
+          "name": "costMicroUsd",
+          "type": "number",
+          "required": true,
+          "example": 53
+        },
+        {
+          "name": "latencyMs",
+          "type": "number",
+          "required": true,
+          "example": 410
+        },
+        {
+          "name": "requestId",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-7000-7000-8000-000000000001"
+        },
+        {
+          "name": "streamed",
+          "type": "boolean",
+          "required": true,
+          "example": true
+        },
+        {
+          "name": "at",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-12T13:58:10.000Z"
+        },
+        {
+          "name": "purpose",
+          "type": "text",
+          "required": true,
+          "example": "notes.title"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "required": true,
+          "example": "aborted"
+        }
+      ],
+      "rows": [
+        {
+          "id": "01928c6e-6000-7000-8000-000000000001",
+          "profileVersion": 2,
+          "runtime": "direct",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "fallbackUsed": false,
+          "locale": "en",
+          "tokensIn": 38,
+          "tokensOut": 3,
+          "costMicroUsd": 53,
+          "latencyMs": 410,
+          "requestId": "01928c6e-7000-7000-8000-000000000001",
+          "streamed": true,
+          "at": "2026-10-12T13:58:10.000Z",
+          "purpose": "notes.title",
+          "status": "aborted"
+        },
+        {
+          "id": "01928c6e-6000-7000-8000-000000000002",
+          "profileVersion": 2,
+          "runtime": "direct",
+          "provider": "google-vertex",
+          "model": "gemini-2.5-flash",
+          "fallbackUsed": false,
+          "locale": "en",
+          "tokensIn": 1212,
+          "tokensOut": 64,
+          "costMicroUsd": 524,
+          "latencyMs": 1940,
+          "requestId": "01928c6e-7000-7000-8000-000000000002",
+          "streamed": true,
+          "at": "2026-10-12T13:52:04.500Z",
+          "purpose": "notes.ask",
+          "status": "ok"
+        },
+        {
+          "id": "01928c6e-6000-7000-8000-000000000003",
+          "profileVersion": 2,
+          "runtime": "direct",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "fallbackUsed": true,
+          "locale": "en",
+          "tokensIn": 1180,
+          "tokensOut": 0,
+          "costMicroUsd": 1180,
+          "latencyMs": 1500,
+          "requestId": "01928c6e-7000-7000-8000-000000000002",
+          "streamed": true,
+          "at": "2026-10-12T13:52:02.000Z",
+          "purpose": "notes.ask",
+          "status": "timeout"
+        },
+        {
+          "id": "01928c6e-6000-7000-8000-000000000004",
+          "profileVersion": 2,
+          "runtime": "direct",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "fallbackUsed": false,
+          "locale": "en",
+          "tokensIn": 42,
+          "tokensOut": 4,
+          "costMicroUsd": 62,
+          "latencyMs": 580,
+          "requestId": "01928c6e-7000-7000-8000-000000000004",
+          "streamed": false,
+          "at": "2026-10-12T13:47:00.000Z",
+          "purpose": "notes.title",
+          "status": "ok"
+        },
+        {
+          "id": "01928c6e-6000-7000-8000-000000000005",
+          "profileVersion": 2,
+          "runtime": "direct",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "fallbackUsed": false,
+          "locale": "en",
+          "tokensIn": 1240,
+          "tokensOut": 86,
+          "costMicroUsd": 1670,
+          "latencyMs": 1820,
+          "requestId": "01928c6e-7000-7000-8000-000000000005",
+          "streamed": true,
+          "at": "2026-10-12T13:41:00.000Z",
+          "purpose": "notes.ask",
+          "status": "ok"
+        },
+        {
+          "id": "01928c6e-6000-7000-8000-000000000006",
+          "profileVersion": 2,
+          "runtime": "direct",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "fallbackUsed": true,
+          "locale": "en",
+          "tokensIn": 44,
+          "tokensOut": 31,
+          "costMicroUsd": 199,
+          "latencyMs": 910,
+          "requestId": "01928c6e-7000-7000-8000-000000000006",
+          "streamed": false,
+          "at": "2026-10-12T13:30:00.000Z",
+          "purpose": "notes.title",
+          "status": "check_failed"
+        },
+        {
+          "id": "01928c6e-6000-7000-8000-000000000007",
+          "profileVersion": 2,
+          "runtime": "direct",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "fallbackUsed": false,
+          "locale": "en",
+          "tokensIn": 40,
+          "tokensOut": 5,
+          "costMicroUsd": 65,
+          "latencyMs": 520,
+          "requestId": "01928c6e-7000-7000-8000-000000000007",
+          "streamed": false,
+          "at": "2026-10-12T13:12:00.000Z",
+          "purpose": "notes.title",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "sessionCalls",
+      "file": "prototype/data/ai.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-6000-7000-8000-000000000011"
+        },
+        {
+          "name": "profileVersion",
+          "type": "number",
+          "required": true,
+          "example": 3
+        },
+        {
+          "name": "runtime",
+          "type": "text",
+          "required": true,
+          "example": "direct"
+        },
+        {
+          "name": "provider",
+          "type": "text",
+          "required": true,
+          "example": "anthropic"
+        },
+        {
+          "name": "model",
+          "type": "text",
+          "required": true,
+          "example": "claude-haiku-5-5"
+        },
+        {
+          "name": "fallbackUsed",
+          "type": "boolean",
+          "required": true,
+          "example": true
+        },
+        {
+          "name": "locale",
+          "type": "text",
+          "required": true,
+          "example": "en"
+        },
+        {
+          "name": "tokensIn",
+          "type": "number",
+          "required": true,
+          "example": 0
+        },
+        {
+          "name": "tokensOut",
+          "type": "number",
+          "required": true,
+          "example": 0
+        },
+        {
+          "name": "costMicroUsd",
+          "type": "number",
+          "required": true,
+          "example": 0
+        },
+        {
+          "name": "latencyMs",
+          "type": "number",
+          "required": true,
+          "example": 3
+        },
+        {
+          "name": "requestId",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-7000-7000-8000-000000000011"
+        },
+        {
+          "name": "streamed",
+          "type": "boolean",
+          "required": true,
+          "example": false
+        },
+        {
+          "name": "at",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-12T14:06:30.000Z"
+        },
+        {
+          "name": "purpose",
+          "type": "text",
+          "required": true,
+          "example": "notes.title"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "required": true,
+          "example": "killed"
+        }
+      ],
+      "rows": [
+        {
+          "id": "01928c6e-6000-7000-8000-000000000011",
+          "profileVersion": 3,
+          "runtime": "direct",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "fallbackUsed": true,
+          "locale": "en",
+          "tokensIn": 0,
+          "tokensOut": 0,
+          "costMicroUsd": 0,
+          "latencyMs": 3,
+          "requestId": "01928c6e-7000-7000-8000-000000000011",
+          "streamed": false,
+          "at": "2026-10-12T14:06:30.000Z",
+          "purpose": "notes.title",
+          "status": "killed"
+        },
+        {
+          "id": "01928c6e-6000-7000-8000-000000000012",
+          "profileVersion": 2,
+          "runtime": "direct",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "fallbackUsed": false,
+          "locale": "en",
+          "tokensIn": 1240,
+          "tokensOut": 86,
+          "costMicroUsd": 1670,
+          "latencyMs": 1820,
+          "requestId": "01928c6e-7000-7000-8000-000000000012",
+          "streamed": true,
+          "at": "2026-10-12T14:03:00.000Z",
+          "purpose": "notes.ask",
+          "status": "ok"
+        },
+        {
+          "id": "01928c6e-6000-7000-8000-000000000013",
+          "profileVersion": 3,
+          "runtime": "direct",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "fallbackUsed": false,
+          "locale": "en",
+          "tokensIn": 46,
+          "tokensOut": 5,
+          "costMicroUsd": 71,
+          "latencyMs": 640,
+          "requestId": "01928c6e-7000-7000-8000-000000000013",
+          "streamed": true,
+          "at": "2026-10-12T14:01:00.000Z",
+          "purpose": "notes.title",
+          "status": "ok"
+        },
+        {
+          "id": "01928c6e-6000-7000-8000-000000000001",
+          "profileVersion": 2,
+          "runtime": "direct",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "fallbackUsed": false,
+          "locale": "en",
+          "tokensIn": 38,
+          "tokensOut": 3,
+          "costMicroUsd": 53,
+          "latencyMs": 410,
+          "requestId": "01928c6e-7000-7000-8000-000000000001",
+          "streamed": true,
+          "at": "2026-10-12T13:58:10.000Z",
+          "purpose": "notes.title",
+          "status": "aborted"
+        }
+      ]
+    },
+    {
+      "name": "sets",
+      "file": "prototype/data/content-sets.ts",
+      "fields": [
+        {
+          "name": "kind",
+          "type": "text",
+          "required": true,
+          "example": "tip"
+        },
+        {
+          "name": "locale",
+          "type": "text",
+          "required": false,
+          "example": "es"
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "required": false,
+          "example": "Keep the welcome to one line on a phone."
+        },
+        {
+          "name": "approvedBy",
+          "type": "text",
+          "required": false,
+          "example": "01928c6e-3000-7000-8000-000000000001"
+        },
+        {
+          "name": "approvedAt",
+          "type": "datetime",
+          "required": false,
+          "example": "2026-09-25T11:00:00.000Z"
+        },
+        {
+          "name": "publishedAt",
+          "type": "datetime",
+          "required": false,
+          "example": "2026-09-25T11:00:00.000Z"
+        },
+        {
+          "name": "createdBy",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-3000-7000-8000-000000000002"
+        },
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-3000-7000-8000-000000000107"
+        },
+        {
+          "name": "displayId",
+          "type": "text",
+          "required": true,
+          "example": "CS-5X8T2R"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "required": true,
+          "example": "Tips · October"
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "required": true,
+          "example": "drafting"
+        },
+        {
+          "name": "createdAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-06T13:00:00.000Z"
+        },
+        {
+          "name": "versionCount",
+          "type": "number",
+          "required": true,
+          "example": 2
+        }
+      ],
+      "rows": [
+        {
+          "kind": "tip",
+          "locale": null,
+          "note": "Keep the welcome to one line on a phone.",
+          "approvedBy": null,
+          "approvedAt": null,
+          "publishedAt": null,
+          "createdBy": "01928c6e-3000-7000-8000-000000000002",
+          "id": "01928c6e-3000-7000-8000-000000000107",
+          "displayId": "CS-5X8T2R",
+          "title": "Tips · October",
+          "state": "drafting",
+          "createdAt": "2026-10-06T13:00:00.000Z",
+          "versionCount": 2
+        },
+        {
+          "kind": "tip",
+          "locale": null,
+          "note": null,
+          "approvedBy": null,
+          "approvedAt": null,
+          "publishedAt": null,
+          "createdBy": "01928c6e-3000-7000-8000-000000000001",
+          "id": "01928c6e-3000-7000-8000-000000000106",
+          "displayId": "CS-4W7S9Q",
+          "title": "Weekly review tip",
+          "state": "in_review",
+          "createdAt": "2026-10-07T10:10:00.000Z",
+          "versionCount": 1
+        },
+        {
+          "kind": "tip",
+          "locale": null,
+          "note": null,
+          "approvedBy": "01928c6e-3000-7000-8000-000000000001",
+          "approvedAt": "2026-09-25T11:00:00.000Z",
+          "publishedAt": "2026-09-25T11:00:00.000Z",
+          "createdBy": "01928c6e-3000-7000-8000-000000000001",
+          "id": "01928c6e-3000-7000-8000-000000000105",
+          "displayId": "CS-3V6R8P",
+          "title": "Search tip",
+          "state": "rolled_back",
+          "createdAt": "2026-09-22T09:00:00.000Z",
+          "versionCount": 1
+        },
+        {
+          "kind": "tip",
+          "locale": "es",
+          "note": null,
+          "approvedBy": "01928c6e-3000-7000-8000-000000000001",
+          "approvedAt": "2026-09-21T08:30:00.000Z",
+          "publishedAt": "2026-09-21T08:30:00.000Z",
+          "createdBy": "01928c6e-3000-7000-8000-000000000002",
+          "id": "01928c6e-3000-7000-8000-000000000104",
+          "displayId": "CS-2T5Q7N",
+          "title": "Pin tip · Spanish",
+          "state": "published",
+          "createdAt": "2026-09-18T15:00:00.000Z",
+          "versionCount": 1
+        },
+        {
+          "kind": "tip",
+          "locale": null,
+          "note": null,
+          "approvedBy": "01928c6e-3000-7000-8000-000000000001",
+          "approvedAt": "2026-09-14T10:30:00.000Z",
+          "publishedAt": "2026-09-14T10:30:00.000Z",
+          "createdBy": "01928c6e-3000-7000-8000-000000000001",
+          "id": "01928c6e-3000-7000-8000-000000000103",
+          "displayId": "CS-9S4P6M",
+          "title": "Tips · September",
+          "state": "published",
+          "createdAt": "2026-09-09T08:00:00.000Z",
+          "versionCount": 3
+        },
+        {
+          "kind": "tip",
+          "locale": "es",
+          "note": null,
+          "approvedBy": "01928c6e-3000-7000-8000-000000000001",
+          "approvedAt": "2026-08-10T08:45:00.000Z",
+          "publishedAt": "2026-08-10T08:45:00.000Z",
+          "createdBy": "01928c6e-3000-7000-8000-000000000002",
+          "id": "01928c6e-3000-7000-8000-000000000102",
+          "displayId": "CS-8R3N5L",
+          "title": "Welcome tip · Spanish",
+          "state": "published",
+          "createdAt": "2026-08-05T13:00:00.000Z",
+          "versionCount": 1
+        },
+        {
+          "kind": "tip",
+          "locale": null,
+          "note": null,
+          "approvedBy": "01928c6e-3000-7000-8000-000000000001",
+          "approvedAt": "2026-08-03T09:15:00.000Z",
+          "publishedAt": "2026-08-03T09:15:00.000Z",
+          "createdBy": "01928c6e-3000-7000-8000-000000000001",
+          "id": "01928c6e-3000-7000-8000-000000000101",
+          "displayId": "CS-7Q2M4K",
+          "title": "Welcome tip",
+          "state": "published",
+          "createdAt": "2026-08-01T10:00:00.000Z",
+          "versionCount": 1
+        }
+      ]
+    },
+    {
+      "name": "items",
+      "file": "prototype/data/content.ts",
+      "fields": [
+        {
+          "name": "sourceItemId",
+          "type": "text",
+          "required": false,
+          "example": "01928c6e-3000-7000-8000-000000000203"
+        },
+        {
+          "name": "outdated",
+          "type": "boolean",
+          "required": true,
+          "example": false
+        },
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-3000-7000-8000-000000000208"
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "required": true,
+          "example": "tip"
+        },
+        {
+          "name": "key",
+          "type": "text",
+          "required": true,
+          "example": "backup"
+        },
+        {
+          "name": "locale",
+          "type": "text",
+          "required": true,
+          "example": "en"
+        },
+        {
+          "name": "liveVersionId",
+          "type": "text",
+          "required": false,
+          "example": "01928c6e-3000-7000-8000-000000000308"
+        },
+        {
+          "name": "draftVersionId",
+          "type": "text",
+          "required": false,
+          "example": "01928c6e-3000-7000-8000-000000000312"
+        }
+      ],
+      "rows": [
+        {
+          "sourceItemId": null,
+          "outdated": false,
+          "id": "01928c6e-3000-7000-8000-000000000208",
+          "kind": "tip",
+          "key": "backup",
+          "locale": "en",
+          "liveVersionId": null,
+          "draftVersionId": "01928c6e-3000-7000-8000-000000000312"
+        },
+        {
+          "sourceItemId": null,
+          "outdated": false,
+          "id": "01928c6e-3000-7000-8000-000000000207",
+          "kind": "tip",
+          "key": "search",
+          "locale": "en",
+          "liveVersionId": null,
+          "draftVersionId": "01928c6e-3000-7000-8000-000000000311"
+        },
+        {
+          "sourceItemId": null,
+          "outdated": false,
+          "id": "01928c6e-3000-7000-8000-000000000206",
+          "kind": "tip",
+          "key": "weekly-review",
+          "locale": "en",
+          "liveVersionId": null,
+          "draftVersionId": "01928c6e-3000-7000-8000-000000000309"
+        },
+        {
+          "sourceItemId": null,
+          "outdated": false,
+          "id": "01928c6e-3000-7000-8000-000000000205",
+          "kind": "tip",
+          "key": "share",
+          "locale": "en",
+          "liveVersionId": "01928c6e-3000-7000-8000-000000000308",
+          "draftVersionId": null
+        },
+        {
+          "sourceItemId": "01928c6e-3000-7000-8000-000000000203",
+          "outdated": false,
+          "id": "01928c6e-3000-7000-8000-000000000204",
+          "kind": "tip",
+          "key": "pin-notes",
+          "locale": "es",
+          "liveVersionId": "01928c6e-3000-7000-8000-000000000307",
+          "draftVersionId": null
+        },
+        {
+          "sourceItemId": null,
+          "outdated": false,
+          "id": "01928c6e-3000-7000-8000-000000000203",
+          "kind": "tip",
+          "key": "pin-notes",
+          "locale": "en",
+          "liveVersionId": "01928c6e-3000-7000-8000-000000000305",
+          "draftVersionId": "01928c6e-3000-7000-8000-000000000306"
+        },
+        {
+          "sourceItemId": "01928c6e-3000-7000-8000-000000000201",
+          "outdated": true,
+          "id": "01928c6e-3000-7000-8000-000000000202",
+          "kind": "tip",
+          "key": "welcome",
+          "locale": "es",
+          "liveVersionId": "01928c6e-3000-7000-8000-000000000304",
+          "draftVersionId": null
+        },
+        {
+          "sourceItemId": null,
+          "outdated": false,
+          "id": "01928c6e-3000-7000-8000-000000000201",
+          "kind": "tip",
+          "key": "welcome",
+          "locale": "en",
+          "liveVersionId": "01928c6e-3000-7000-8000-000000000302",
+          "draftVersionId": "01928c6e-3000-7000-8000-000000000303"
+        }
+      ]
+    },
+    {
+      "name": "welcomeLanguages",
+      "file": "prototype/data/content.ts",
+      "fields": [
+        {
+          "name": "sourceItemId",
+          "type": "text",
+          "required": false,
+          "example": "01928c6e-3000-7000-8000-000000000201"
+        },
+        {
+          "name": "outdated",
+          "type": "boolean",
+          "required": true,
+          "example": true
+        },
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-3000-7000-8000-000000000202"
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "required": true,
+          "example": "tip"
+        },
+        {
+          "name": "key",
+          "type": "text",
+          "required": true,
+          "example": "welcome"
+        },
+        {
+          "name": "locale",
+          "type": "text",
+          "required": true,
+          "example": "es"
+        },
+        {
+          "name": "liveVersionId",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-3000-7000-8000-000000000304"
+        },
+        {
+          "name": "draftVersionId",
+          "type": "text",
+          "required": false,
+          "example": "01928c6e-3000-7000-8000-000000000303"
+        }
+      ],
+      "rows": [
+        {
+          "sourceItemId": "01928c6e-3000-7000-8000-000000000201",
+          "outdated": true,
+          "id": "01928c6e-3000-7000-8000-000000000202",
+          "kind": "tip",
+          "key": "welcome",
+          "locale": "es",
+          "liveVersionId": "01928c6e-3000-7000-8000-000000000304",
+          "draftVersionId": null
+        },
+        {
+          "sourceItemId": null,
+          "outdated": false,
+          "id": "01928c6e-3000-7000-8000-000000000201",
+          "kind": "tip",
+          "key": "welcome",
+          "locale": "en",
+          "liveVersionId": "01928c6e-3000-7000-8000-000000000302",
+          "draftVersionId": "01928c6e-3000-7000-8000-000000000303"
+        }
+      ]
+    },
+    {
+      "name": "auditRows",
+      "file": "prototype/data/dead-jobs.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-9500-7000-8000-000000000041"
+        },
+        {
+          "name": "at",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-22T11:30:00.000Z"
+        },
+        {
+          "name": "actorId",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-9500-7000-8000-000000000091"
+        },
+        {
+          "name": "via",
+          "type": "text",
+          "required": false,
+          "example": "api-key"
+        },
+        {
+          "name": "objectType",
+          "type": "text",
+          "required": true,
+          "example": "payment"
+        },
+        {
+          "name": "objectId",
+          "type": "text",
+          "required": true,
+          "example": "R-2307"
+        },
+        {
+          "name": "screen",
+          "type": "text",
+          "required": false,
+          "example": "automation.rules"
+        },
+        {
+          "name": "result",
+          "type": "text",
+          "required": true,
+          "example": "ok"
+        },
+        {
+          "name": "approvedBy",
+          "type": "unknown",
+          "required": false
+        },
+        {
+          "name": "actorKind",
+          "type": "text",
+          "required": true,
+          "example": "client"
+        },
+        {
+          "name": "action",
+          "type": "text",
+          "required": true,
+          "example": "billing.refund"
+        },
+        {
+          "name": "approval",
+          "type": "object",
+          "required": false,
+          "example": {
+            "askedBy": "Bookkeeping sync",
+            "approvedBy": "Marco Bellini"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "id": "01928c6e-9500-7000-8000-000000000041",
+          "at": "2026-10-22T11:30:00.000Z",
+          "actorId": "01928c6e-9500-7000-8000-000000000091",
+          "via": "api-key",
+          "objectType": "payment",
+          "objectId": "R-2307",
+          "screen": null,
+          "result": "ok",
+          "approvedBy": null,
+          "actorKind": "client",
+          "action": "billing.refund",
+          "approval": {
+            "askedBy": "Bookkeeping sync",
+            "approvedBy": "Marco Bellini"
+          }
+        },
+        {
+          "id": "01928c6e-9500-7000-8000-000000000042",
+          "at": "2026-10-22T10:02:00.000Z",
+          "actorId": "01928c6e-9500-7000-8000-000000000092",
+          "via": null,
+          "objectType": "report",
+          "objectId": "R-318",
+          "screen": null,
+          "result": "ok",
+          "approvedBy": null,
+          "actorKind": "agent",
+          "action": "inbox.reply_to_report",
+          "approval": {
+            "askedBy": "Support replies",
+            "approvedBy": "Priya Shah"
+          }
+        },
+        {
+          "id": "01928c6e-9500-7000-8000-000000000043",
+          "at": "2026-10-22T09:15:00.000Z",
+          "actorId": "01928c6e-9500-7000-8000-000000000093",
+          "via": null,
+          "objectType": "action",
+          "objectId": "billing.refund",
+          "screen": "automation.rules",
+          "result": "ok",
+          "approvedBy": null,
+          "actorKind": "operator",
+          "action": "rules.set_rules"
+        },
+        {
+          "id": "01928c6e-9500-7000-8000-000000000044",
+          "at": "2026-10-22T08:41:00.000Z",
+          "actorId": "01928c6e-9500-7000-8000-000000000094",
+          "via": "mcp",
+          "objectType": "payment",
+          "objectId": "R-2291",
+          "screen": null,
+          "result": "ok",
+          "approvedBy": null,
+          "actorKind": "client",
+          "action": "billing.refund"
+        },
+        {
+          "id": "01928c6e-9500-7000-8000-000000000045",
+          "at": "2026-10-21T17:45:00.000Z",
+          "actorId": "01928c6e-9500-7000-8000-000000000095",
+          "via": null,
+          "objectType": "item",
+          "objectId": "A-1031",
+          "screen": "automation.approvals",
+          "result": "ok",
+          "approvedBy": null,
+          "actorKind": "operator",
+          "action": "rules.reject_call"
+        }
+      ]
+    },
+    {
+      "name": "deadJobs",
+      "file": "prototype/data/dead-jobs.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-9500-7000-8000-000000000021"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "example": "automation.draft_reply"
+        },
+        {
+          "name": "attempts",
+          "type": "number",
+          "required": true,
+          "example": 5
+        },
+        {
+          "name": "lastError",
+          "type": "text",
+          "required": false,
+          "example": "AI provider timed out after 30 s (purpose support.draft_reply)"
+        },
+        {
+          "name": "failedAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-21T22:14:00.000Z"
+        }
+      ],
+      "rows": [
+        {
+          "id": "01928c6e-9500-7000-8000-000000000021",
+          "name": "automation.draft_reply",
+          "attempts": 5,
+          "lastError": "AI provider timed out after 30 s (purpose support.draft_reply)",
+          "failedAt": "2026-10-21T22:14:00.000Z"
+        },
+        {
+          "id": "01928c6e-9500-7000-8000-000000000022",
+          "name": "notifications.send",
+          "attempts": 5,
+          "lastError": "Email provider refused the message: 550 mailbox unavailable",
+          "failedAt": "2026-10-20T07:31:00.000Z"
+        },
+        {
+          "id": "01928c6e-9500-7000-8000-000000000023",
+          "name": "uploads.make_thumbnails",
+          "attempts": 3,
+          "lastError": null,
+          "failedAt": "2026-10-02T13:08:00.000Z"
+        }
+      ]
+    },
+    {
+      "name": "profiles",
+      "file": "prototype/data/devices.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "p_mila"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "example": "Mila"
+        }
+      ],
+      "rows": [
+        {
+          "id": "p_mila",
+          "name": "Mila"
+        },
+        {
+          "id": "p_tomas",
+          "name": "Tomás"
+        },
+        {
+          "id": "p_ines",
+          "name": "Inés"
+        }
+      ]
+    },
+    {
+      "name": "feedbackItems",
+      "file": "prototype/data/feedback.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-7000-7000-8000-000000000001"
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "required": true,
+          "example": "Could notes have a reminder? I forget to look at them on Sundays."
+        },
+        {
+          "name": "sentAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-21T08:15:00.000Z"
+        },
+        {
+          "name": "closedAt",
+          "type": "datetime",
+          "required": false,
+          "example": "2026-10-19T09:30:00.000Z"
+        }
+      ],
+      "rows": [
+        {
+          "id": "01928c6e-7000-7000-8000-000000000001",
+          "text": "Could notes have a reminder? I forget to look at them on Sundays.",
+          "sentAt": "2026-10-21T08:15:00.000Z",
+          "closedAt": null
+        },
+        {
+          "id": "01928c6e-7000-7000-8000-000000000002",
+          "text": "The dark mode is lovely at night. Thank you!",
+          "sentAt": "2026-10-20T21:40:00.000Z",
+          "closedAt": null
+        },
+        {
+          "id": "01928c6e-7000-7000-8000-000000000003",
+          "text": "Searching for an old note took me a while: maybe sort by title too?",
+          "sentAt": "2026-10-18T12:02:00.000Z",
+          "closedAt": "2026-10-19T09:30:00.000Z"
+        }
+      ]
+    },
+    {
+      "name": "offlineLanguages",
+      "file": "prototype/data/generation-review.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-4000-7000-8000-000000000103"
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "required": true,
+          "example": "tip"
+        },
+        {
+          "name": "key",
+          "type": "text",
+          "required": true,
+          "example": "offline-notes"
+        },
+        {
+          "name": "locale",
+          "type": "text",
+          "required": true,
+          "example": "en"
+        },
+        {
+          "name": "sourceItemId",
+          "type": "unknown",
+          "required": false
+        },
+        {
+          "name": "liveVersionId",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-4000-7000-8000-000000000203"
+        },
+        {
+          "name": "draftVersionId",
+          "type": "unknown",
+          "required": false
+        },
+        {
+          "name": "outdated",
+          "type": "boolean",
+          "required": true,
+          "example": false
+        }
+      ],
+      "rows": [
+        {
+          "id": "01928c6e-4000-7000-8000-000000000103",
+          "kind": "tip",
+          "key": "offline-notes",
+          "locale": "en",
+          "sourceItemId": null,
+          "liveVersionId": "01928c6e-4000-7000-8000-000000000203",
+          "draftVersionId": null,
+          "outdated": false
+        }
+      ]
+    },
+    {
+      "name": "runs",
+      "file": "prototype/data/generation.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-4000-7000-8000-000000000004"
+        },
+        {
+          "name": "displayId",
+          "type": "text",
+          "required": true,
+          "example": "GR-9M4P6R"
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "required": true,
+          "example": "tip"
+        },
+        {
+          "name": "purpose",
+          "type": "text",
+          "required": true,
+          "example": "content.generate.tip"
+        },
+        {
+          "name": "setTitle",
+          "type": "text",
+          "required": true,
+          "example": "Tips · first week"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "required": true,
+          "example": "queued"
+        },
+        {
+          "name": "itemCount",
+          "type": "number",
+          "required": true,
+          "example": 0
+        },
+        {
+          "name": "flaggedCount",
+          "type": "number",
+          "required": true,
+          "example": 0
+        },
+        {
+          "name": "costMicro",
+          "type": "number",
+          "required": true,
+          "example": 0
+        },
+        {
+          "name": "startedBy",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-3000-7000-8000-000000000001"
+        },
+        {
+          "name": "startedAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-12T08:40:00.000Z"
+        }
+      ],
+      "rows": [
+        {
+          "id": "01928c6e-4000-7000-8000-000000000004",
+          "displayId": "GR-9M4P6R",
+          "kind": "tip",
+          "purpose": "content.generate.tip",
+          "setTitle": "Tips · first week",
+          "status": "queued",
+          "itemCount": 0,
+          "flaggedCount": 0,
+          "costMicro": 0,
+          "startedBy": "01928c6e-3000-7000-8000-000000000001",
+          "startedAt": "2026-10-12T08:40:00.000Z"
+        },
+        {
+          "id": "01928c6e-4000-7000-8000-000000000003",
+          "displayId": "GR-8L3N5Q",
+          "kind": "tip",
+          "purpose": "content.generate.tip",
+          "setTitle": "Tips · sharing",
+          "status": "running",
+          "itemCount": 4,
+          "flaggedCount": 0,
+          "costMicro": 14210,
+          "startedBy": "01928c6e-3000-7000-8000-000000000002",
+          "startedAt": "2026-10-12T08:31:00.000Z"
+        },
+        {
+          "id": "01928c6e-4000-7000-8000-000000000002",
+          "displayId": "GR-7K2M4P",
+          "kind": "tip",
+          "purpose": "content.generate.tip",
+          "setTitle": "Tips · November",
+          "status": "done",
+          "itemCount": 6,
+          "flaggedCount": 1,
+          "costMicro": 63070,
+          "startedBy": "01928c6e-3000-7000-8000-000000000001",
+          "startedAt": "2026-10-11T09:12:00.000Z"
+        },
+        {
+          "id": "01928c6e-4000-7000-8000-000000000005",
+          "displayId": "GR-6J1L3N",
+          "kind": "tip",
+          "purpose": "content.generate.tip",
+          "setTitle": "Tips · settings",
+          "status": "cancelled",
+          "itemCount": 2,
+          "flaggedCount": 0,
+          "costMicro": 8930,
+          "startedBy": "01928c6e-3000-7000-8000-000000000001",
+          "startedAt": "2026-10-09T16:05:00.000Z"
+        },
+        {
+          "id": "01928c6e-4000-7000-8000-000000000006",
+          "displayId": "GR-5H9K2M",
+          "kind": "tip",
+          "purpose": "content.generate.tip",
+          "setTitle": "Tips · reminders",
+          "status": "failed",
+          "itemCount": 0,
+          "flaggedCount": 0,
+          "costMicro": 0,
+          "startedBy": "01928c6e-3000-7000-8000-000000000002",
+          "startedAt": "2026-10-08T11:20:00.000Z"
+        }
+      ]
+    },
+    {
+      "name": "languages",
+      "file": "prototype/data/member.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "en"
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "required": true,
+          "example": "English"
+        },
+        {
+          "name": "lang",
+          "type": "text",
+          "required": true,
+          "example": "en"
+        }
+      ],
+      "rows": [
+        {
+          "id": "en",
+          "label": "English",
+          "lang": "en"
+        },
+        {
+          "id": "es",
+          "label": "Español",
+          "lang": "es"
+        }
+      ]
+    },
+    {
+      "name": "accountNotes",
+      "file": "prototype/data/notes.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-1000-7000-8000-000000000001"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "required": true,
+          "example": "Groceries for Sunday"
+        },
+        {
+          "name": "body",
+          "type": "text",
+          "required": true,
+          "example": "Rice, black beans, plantains, limes and a bag of oranges."
+        },
+        {
+          "name": "createdAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-25T17:42:00.000Z"
+        },
+        {
+          "name": "accountId",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-2000-7000-8000-000000000001"
+        },
+        {
+          "name": "imageId",
+          "type": "unknown",
+          "required": false
+        }
+      ],
+      "rows": [
+        {
+          "id": "01928c6e-1000-7000-8000-000000000001",
+          "title": "Groceries for Sunday",
+          "body": "Rice, black beans, plantains, limes and a bag of oranges.",
+          "createdAt": "2026-10-25T17:42:00.000Z",
+          "accountId": "01928c6e-2000-7000-8000-000000000001",
+          "imageId": null
+        },
+        {
+          "id": "01928c6e-1000-7000-8000-000000000002",
+          "title": "Call the dentist",
+          "body": "Ask to move Thursday’s check-up to the morning.",
+          "createdAt": "2026-10-24T14:05:00.000Z",
+          "accountId": "01928c6e-2000-7000-8000-000000000002",
+          "imageId": null
+        },
+        {
+          "id": "01928c6e-1000-7000-8000-000000000003",
+          "title": "Book club",
+          "body": "Finish chapters 4 to 6 before we meet on the 20th.",
+          "createdAt": "2026-10-22T19:30:00.000Z",
+          "accountId": "01928c6e-2000-7000-8000-000000000003",
+          "imageId": null
+        },
+        {
+          "id": "01928c6e-1000-7000-8000-000000000004",
+          "title": "The bike",
+          "body": "The repair shop on Pine has it; pick it up after work on Friday.",
+          "createdAt": "2026-10-21T08:15:00.000Z",
+          "accountId": "01928c6e-2000-7000-8000-000000000001",
+          "imageId": null
+        },
+        {
+          "id": "01928c6e-1000-7000-8000-000000000005",
+          "title": "A quieter morning",
+          "body": "Move the alarm to 7:10 and leave the phone in the kitchen. Tea before the news, not after.",
+          "createdAt": "2026-10-19T21:10:00.000Z",
+          "accountId": "01928c6e-2000-7000-8000-000000000002",
+          "imageId": null
+        },
+        {
+          "id": "01928c6e-1000-7000-8000-000000000006",
+          "title": "The whole trip, in case I forget it again",
+          "body": "Leave the spare key with Rosa. The train is at 8:40 from the central station, platform 4, and the ticket is in the top drawer of the desk. Take the small bag: the grey one with the broken zip, not the big suitcase. At the other end, walk to the corner and take the 12 tram; it stops right in front of the hotel, and the reception closes at nine. The room is under my name, not the work account, and breakfast is included. Call Mum when the train leaves, and again when it arrives, so she stops worrying. On Sunday, the market opens at seven and closes at one; the bakery on the corner sells out of the good bread by nine. Bring back the blue bowl from the shop by the bridge if it is still there.",
+          "createdAt": "2026-10-18T07:05:00.000Z",
+          "accountId": "01928c6e-2000-7000-8000-000000000003",
+          "imageId": null
+        },
+        {
+          "id": "01928c6e-1000-7000-8000-000000000007",
+          "title": "Thank you notes",
+          "body": "Three: the neighbour who watered the plants, the nurse on Tuesday, and the team at the shop.",
+          "createdAt": "2026-10-16T12:00:00.000Z",
+          "accountId": "01928c6e-2000-7000-8000-000000000001",
+          "imageId": null
+        }
+      ]
+    },
+    {
+      "name": "longNotes",
+      "file": "prototype/data/notes.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-1000-7000-8000-000000000006"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "required": true,
+          "example": "The whole trip, in case I forget it again"
+        },
+        {
+          "name": "body",
+          "type": "text",
+          "required": true,
+          "example": "Leave the spare key with Rosa. The train is at 8:40 from the central station, platform 4, and the ticket is in the top drawer of the desk. Take the small bag: the grey one with the broken zip, not the big suitcase. At the other end, walk to the corner and take the 12 tram; it stops right in front of the hotel, and the reception closes at nine. The room is under my name, not the work account, and breakfast is included. Call Mum when the train leaves, and again when it arrives, so she stops worrying. On Sunday, the market opens at seven and closes at one; the bakery on the corner sells out of the good bread by nine. Bring back the blue bowl from the shop by the bridge if it is still there."
+        },
+        {
+          "name": "createdAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-18T07:05:00.000Z"
+        }
+      ],
+      "rows": [
+        {
+          "id": "01928c6e-1000-7000-8000-000000000006",
+          "title": "The whole trip, in case I forget it again",
+          "body": "Leave the spare key with Rosa. The train is at 8:40 from the central station, platform 4, and the ticket is in the top drawer of the desk. Take the small bag: the grey one with the broken zip, not the big suitcase. At the other end, walk to the corner and take the 12 tram; it stops right in front of the hotel, and the reception closes at nine. The room is under my name, not the work account, and breakfast is included. Call Mum when the train leaves, and again when it arrives, so she stops worrying. On Sunday, the market opens at seven and closes at one; the bakery on the corner sells out of the good bread by nine. Bring back the blue bowl from the shop by the bridge if it is still there.",
+          "createdAt": "2026-10-18T07:05:00.000Z"
+        },
+        {
+          "id": "01928c6e-1000-7000-8000-000000000002",
+          "title": "Call the dentist",
+          "body": "Ask to move Thursday’s check-up to the morning.",
+          "createdAt": "2026-10-24T14:05:00.000Z"
+        }
+      ]
+    },
+    {
+      "name": "manyNotes",
+      "file": "prototype/data/notes.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-1000-7000-8000-000000000001"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "required": true,
+          "example": "Groceries for Sunday"
+        },
+        {
+          "name": "body",
+          "type": "text",
+          "required": true,
+          "example": "Rice, black beans, plantains, limes and a bag of oranges."
+        },
+        {
+          "name": "createdAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-25T17:42:00.000Z"
+        }
+      ],
+      "rows": [
+        {
+          "id": "01928c6e-1000-7000-8000-000000000001",
+          "title": "Groceries for Sunday",
+          "body": "Rice, black beans, plantains, limes and a bag of oranges.",
+          "createdAt": "2026-10-25T17:42:00.000Z"
+        },
+        {
+          "id": "01928c6e-1000-7000-8000-000000000002",
+          "title": "Call the dentist",
+          "body": "Ask to move Thursday’s check-up to the morning.",
+          "createdAt": "2026-10-24T14:05:00.000Z"
+        },
+        {
+          "id": "01928c6e-1000-7000-8000-000000000003",
+          "title": "Book club",
+          "body": "Finish chapters 4 to 6 before we meet on the 20th.",
+          "createdAt": "2026-10-22T19:30:00.000Z"
+        },
+        {
+          "id": "01928c6e-1000-7000-8000-000000000004",
+          "title": "The bike",
+          "body": "The repair shop on Pine has it; pick it up after work on Friday.",
+          "createdAt": "2026-10-21T08:15:00.000Z"
+        },
+        {
+          "id": "01928c6e-1000-7000-8000-000000000005",
+          "title": "A quieter morning",
+          "body": "Move the alarm to 7:10 and leave the phone in the kitchen. Tea before the news, not after.",
+          "createdAt": "2026-10-19T21:10:00.000Z"
+        },
+        {
+          "id": "01928c6e-1000-7000-8000-000000000006",
+          "title": "The whole trip, in case I forget it again",
+          "body": "Leave the spare key with Rosa. The train is at 8:40 from the central station, platform 4, and the ticket is in the top drawer of the desk. Take the small bag: the grey one with the broken zip, not the big suitcase. At the other end, walk to the corner and take the 12 tram; it stops right in front of the hotel, and the reception closes at nine. The room is under my name, not the work account, and breakfast is included. Call Mum when the train leaves, and again when it arrives, so she stops worrying. On Sunday, the market opens at seven and closes at one; the bakery on the corner sells out of the good bread by nine. Bring back the blue bowl from the shop by the bridge if it is still there.",
+          "createdAt": "2026-10-18T07:05:00.000Z"
+        },
+        {
+          "id": "01928c6e-1000-7000-8000-000000000007",
+          "title": "Thank you notes",
+          "body": "Three: the neighbour who watered the plants, the nurse on Tuesday, and the team at the shop.",
+          "createdAt": "2026-10-16T12:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "name": "notes",
+      "file": "prototype/data/notes.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-1000-7000-8000-000000000001"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "required": true,
+          "example": "Groceries for Sunday"
+        },
+        {
+          "name": "body",
+          "type": "text",
+          "required": true,
+          "example": "Rice, black beans, plantains, limes and a bag of oranges."
+        },
+        {
+          "name": "createdAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-25T17:42:00.000Z"
+        }
+      ],
+      "rows": [
+        {
+          "id": "01928c6e-1000-7000-8000-000000000001",
+          "title": "Groceries for Sunday",
+          "body": "Rice, black beans, plantains, limes and a bag of oranges.",
+          "createdAt": "2026-10-25T17:42:00.000Z"
+        },
+        {
+          "id": "01928c6e-1000-7000-8000-000000000002",
+          "title": "Call the dentist",
+          "body": "Ask to move Thursday’s check-up to the morning.",
+          "createdAt": "2026-10-24T14:05:00.000Z"
+        },
+        {
+          "id": "01928c6e-1000-7000-8000-000000000003",
+          "title": "Book club",
+          "body": "Finish chapters 4 to 6 before we meet on the 20th.",
+          "createdAt": "2026-10-22T19:30:00.000Z"
+        },
+        {
+          "id": "01928c6e-1000-7000-8000-000000000004",
+          "title": "The bike",
+          "body": "The repair shop on Pine has it; pick it up after work on Friday.",
+          "createdAt": "2026-10-21T08:15:00.000Z"
+        },
+        {
+          "id": "01928c6e-1000-7000-8000-000000000005",
+          "title": "A quieter morning",
+          "body": "Move the alarm to 7:10 and leave the phone in the kitchen. Tea before the news, not after.",
+          "createdAt": "2026-10-19T21:10:00.000Z"
+        },
+        {
+          "id": "01928c6e-1000-7000-8000-000000000006",
+          "title": "The whole trip, in case I forget it again",
+          "body": "Leave the spare key with Rosa. The train is at 8:40 from the central station, platform 4, and the ticket is in the top drawer of the desk. Take the small bag: the grey one with the broken zip, not the big suitcase. At the other end, walk to the corner and take the 12 tram; it stops right in front of the hotel, and the reception closes at nine. The room is under my name, not the work account, and breakfast is included. Call Mum when the train leaves, and again when it arrives, so she stops worrying. On Sunday, the market opens at seven and closes at one; the bakery on the corner sells out of the good bread by nine. Bring back the blue bowl from the shop by the bridge if it is still there.",
+          "createdAt": "2026-10-18T07:05:00.000Z"
+        },
+        {
+          "id": "01928c6e-1000-7000-8000-000000000007",
+          "title": "Thank you notes",
+          "body": "Three: the neighbour who watered the plants, the nurse on Tuesday, and the team at the shop.",
+          "createdAt": "2026-10-16T12:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "name": "oneNote",
+      "file": "prototype/data/notes.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-1000-7000-8000-000000000001"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "required": true,
+          "example": "Groceries for Sunday"
+        },
+        {
+          "name": "body",
+          "type": "text",
+          "required": true,
+          "example": "Rice, black beans, plantains, limes and a bag of oranges."
+        },
+        {
+          "name": "createdAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-25T17:42:00.000Z"
+        }
+      ],
+      "rows": [
+        {
+          "id": "01928c6e-1000-7000-8000-000000000001",
+          "title": "Groceries for Sunday",
+          "body": "Rice, black beans, plantains, limes and a bag of oranges.",
+          "createdAt": "2026-10-25T17:42:00.000Z"
+        }
+      ]
+    },
+    {
+      "name": "savedNotes",
+      "file": "prototype/data/notes.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-4000-7000-8000-000000000001"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "required": true,
+          "example": "Groceries for Monday"
+        },
+        {
+          "name": "body",
+          "type": "text",
+          "required": true,
+          "example": "Oat milk, lemons and a bag of rice."
+        },
+        {
+          "name": "createdAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-26T09:30:00.000Z"
+        }
+      ],
+      "rows": [
+        {
+          "id": "01928c6e-4000-7000-8000-000000000001",
+          "title": "Groceries for Monday",
+          "body": "Oat milk, lemons and a bag of rice.",
+          "createdAt": "2026-10-26T09:30:00.000Z"
+        },
+        {
+          "id": "01928c6e-1000-7000-8000-000000000001",
+          "title": "Groceries for Sunday",
+          "body": "Rice, black beans, plantains, limes and a bag of oranges.",
+          "createdAt": "2026-10-25T17:42:00.000Z"
+        }
+      ]
+    },
+    {
+      "name": "paymentsFailed",
+      "file": "prototype/data/payments.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-7000-7000-8000-000000000301"
+        },
+        {
+          "name": "plan",
+          "type": "text",
+          "required": true,
+          "example": "playground_plus"
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "required": true,
+          "example": 900
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "required": true,
+          "example": "usd"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "required": true,
+          "example": "failed"
+        },
+        {
+          "name": "at",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-20T12:00:00.000Z"
+        },
+        {
+          "name": "accountId",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-7000-7000-8000-000000000322"
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "required": true,
+          "example": "tom.becker@example.test"
+        }
+      ],
+      "rows": [
+        {
+          "id": "01928c6e-7000-7000-8000-000000000301",
+          "plan": "playground_plus",
+          "amount": 900,
+          "currency": "usd",
+          "status": "failed",
+          "at": "2026-10-20T12:00:00.000Z",
+          "accountId": "01928c6e-7000-7000-8000-000000000322",
+          "email": "tom.becker@example.test"
+        }
+      ]
+    },
+    {
+      "name": "paymentsSubscriptions",
+      "file": "prototype/data/payments.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-7000-7000-8000-000000000311"
+        },
+        {
+          "name": "accountId",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-7000-7000-8000-000000000321"
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "required": true,
+          "example": "ines.moreno@example.test"
+        },
+        {
+          "name": "plan",
+          "type": "text",
+          "required": true,
+          "example": "playground_pro"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "required": true,
+          "example": "active"
+        },
+        {
+          "name": "periodEnd",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-11-14T12:00:00.000Z"
+        },
+        {
+          "name": "ending",
+          "type": "boolean",
+          "required": true,
+          "example": false
+        }
+      ],
+      "rows": [
+        {
+          "id": "01928c6e-7000-7000-8000-000000000311",
+          "accountId": "01928c6e-7000-7000-8000-000000000321",
+          "email": "ines.moreno@example.test",
+          "plan": "playground_pro",
+          "status": "active",
+          "periodEnd": "2026-11-14T12:00:00.000Z",
+          "ending": false
+        },
+        {
+          "id": "01928c6e-7000-7000-8000-000000000312",
+          "accountId": "01928c6e-7000-7000-8000-000000000322",
+          "email": "tom.becker@example.test",
+          "plan": "playground_plus",
+          "status": "past_due",
+          "periodEnd": "2026-10-20T12:00:00.000Z",
+          "ending": false
+        },
+        {
+          "id": "01928c6e-7000-7000-8000-000000000313",
+          "accountId": "01928c6e-7000-7000-8000-000000000323",
+          "email": "priya.nair@example.test",
+          "plan": "playground_plus",
+          "status": "active",
+          "periodEnd": "2026-11-02T12:00:00.000Z",
+          "ending": true
+        },
+        {
+          "id": "01928c6e-7000-7000-8000-000000000314",
+          "accountId": "01928c6e-7000-7000-8000-000000000324",
+          "email": "sam.okafor@example.test",
+          "plan": "playground_pro",
+          "status": "canceled",
+          "periodEnd": "2026-09-30T12:00:00.000Z",
+          "ending": false
+        }
+      ]
+    },
+    {
+      "name": "consents",
+      "file": "prototype/data/people-v05.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "con-1"
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "required": true,
+          "example": "Terms of use"
+        },
+        {
+          "name": "profile",
+          "type": "text",
+          "required": false,
+          "example": "Mia"
+        },
+        {
+          "name": "method",
+          "type": "text",
+          "required": true,
+          "example": "Signed in and agreed"
+        },
+        {
+          "name": "textVersion",
+          "type": "number",
+          "required": true,
+          "example": 3
+        },
+        {
+          "name": "textLocale",
+          "type": "text",
+          "required": true,
+          "example": "en"
+        },
+        {
+          "name": "givenBy",
+          "type": "text",
+          "required": true,
+          "example": "Ana Rivera"
+        },
+        {
+          "name": "givenAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-09-01T16:20:00Z"
+        },
+        {
+          "name": "withdrawnAt",
+          "type": "datetime",
+          "required": false,
+          "example": "2026-10-06T20:15:00Z"
+        },
+        {
+          "name": "withdrawnBy",
+          "type": "text",
+          "required": false,
+          "example": "Luis Rivera"
+        }
+      ],
+      "rows": [
+        {
+          "id": "con-1",
+          "kind": "Terms of use",
+          "profile": null,
+          "method": "Signed in and agreed",
+          "textVersion": 3,
+          "textLocale": "en",
+          "givenBy": "Ana Rivera",
+          "givenAt": "2026-09-01T16:20:00Z",
+          "withdrawnAt": null,
+          "withdrawnBy": null
+        },
+        {
+          "id": "con-2",
+          "kind": "Parental consent",
+          "profile": "Mia",
+          "method": "Card check",
+          "textVersion": 2,
+          "textLocale": "en",
+          "givenBy": "Ana Rivera",
+          "givenAt": "2026-09-01T16:24:00Z",
+          "withdrawnAt": null,
+          "withdrawnBy": null
+        },
+        {
+          "id": "con-3",
+          "kind": "Parental consent",
+          "profile": "Theo",
+          "method": "Signed form",
+          "textVersion": 2,
+          "textLocale": "es",
+          "givenBy": "Luis Rivera",
+          "givenAt": "2026-09-03T18:05:00Z",
+          "withdrawnAt": null,
+          "withdrawnBy": null
+        },
+        {
+          "id": "con-4",
+          "kind": "Voice practice",
+          "profile": "Theo",
+          "method": "Signed in and agreed",
+          "textVersion": 1,
+          "textLocale": "es",
+          "givenBy": "Luis Rivera",
+          "givenAt": "2026-09-03T18:07:00Z",
+          "withdrawnAt": "2026-10-06T20:15:00Z",
+          "withdrawnBy": "Luis Rivera"
+        }
+      ]
+    },
+    {
+      "name": "deletionHeld",
+      "file": "prototype/data/people-v05.ts",
+      "fields": [
+        {
+          "name": "about",
+          "type": "text",
+          "required": true,
+          "example": "account"
+        },
+        {
+          "name": "profile",
+          "type": "unknown",
+          "required": false
+        },
+        {
+          "name": "askedBy",
+          "type": "text",
+          "required": true,
+          "example": "Ana Rivera"
+        },
+        {
+          "name": "until",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-26T09:30:00Z"
+        },
+        {
+          "name": "reason",
+          "type": "unknown",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "req-3"
+        },
+        {
+          "name": "type",
+          "type": "text",
+          "required": true,
+          "example": "delete"
+        },
+        {
+          "name": "askedAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-12T09:30:00Z"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "required": true,
+          "example": "held"
+        }
+      ],
+      "rows": [
+        {
+          "about": "account",
+          "profile": null,
+          "askedBy": "Ana Rivera",
+          "until": "2026-10-26T09:30:00Z",
+          "reason": null,
+          "id": "req-3",
+          "type": "delete",
+          "askedAt": "2026-10-12T09:30:00Z",
+          "status": "held"
+        },
+        {
+          "about": "account",
+          "profile": null,
+          "askedBy": "Ana Rivera",
+          "until": "2026-09-17T14:02:00Z",
+          "reason": null,
+          "id": "req-1",
+          "type": "export",
+          "askedAt": "2026-09-10T14:00:00Z",
+          "status": "expired"
+        }
+      ]
+    },
+    {
+      "name": "devices",
+      "file": "prototype/data/people-v05.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "dev-1"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "example": "Kitchen tablet"
+        },
+        {
+          "name": "profiles",
+          "type": "list",
+          "required": true,
+          "example": [
+            "Mia",
+            "Theo"
+          ]
+        },
+        {
+          "name": "pairedAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-09-02T17:40:00Z"
+        },
+        {
+          "name": "pairedBy",
+          "type": "text",
+          "required": true,
+          "example": "Ana Rivera"
+        },
+        {
+          "name": "lastSeenAt",
+          "type": "datetime",
+          "required": false,
+          "example": "2026-10-12T15:05:00Z"
+        }
+      ],
+      "rows": [
+        {
+          "id": "dev-1",
+          "name": "Kitchen tablet",
+          "profiles": [
+            "Mia",
+            "Theo"
+          ],
+          "pairedAt": "2026-09-02T17:40:00Z",
+          "pairedBy": "Ana Rivera",
+          "lastSeenAt": "2026-10-12T15:05:00Z"
+        },
+        {
+          "id": "dev-2",
+          "name": "Mia’s laptop",
+          "profiles": [
+            "Mia"
+          ],
+          "pairedAt": "2026-09-20T19:12:00Z",
+          "pairedBy": "Luis Rivera",
+          "lastSeenAt": "2026-10-11T22:30:00Z"
+        },
+        {
+          "id": "dev-3",
+          "name": "Ana’s phone",
+          "profiles": [
+            "Mia",
+            "Theo"
+          ],
+          "pairedAt": "2026-10-12T08:02:00Z",
+          "pairedBy": "Ana Rivera",
+          "lastSeenAt": null
+        }
+      ]
+    },
+    {
+      "name": "exportFailed",
+      "file": "prototype/data/people-v05.ts",
+      "fields": [
+        {
+          "name": "about",
+          "type": "text",
+          "required": true,
+          "example": "account"
+        },
+        {
+          "name": "profile",
+          "type": "unknown",
+          "required": false
+        },
+        {
+          "name": "askedBy",
+          "type": "text",
+          "required": true,
+          "example": "Ana Rivera"
+        },
+        {
+          "name": "until",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-12T15:12:00Z"
+        },
+        {
+          "name": "reason",
+          "type": "text",
+          "required": false,
+          "example": "storage: 503 Service Unavailable"
+        },
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "req-2"
+        },
+        {
+          "name": "type",
+          "type": "text",
+          "required": true,
+          "example": "export"
+        },
+        {
+          "name": "askedAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-12T15:10:00Z"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "required": true,
+          "example": "failed"
+        }
+      ],
+      "rows": [
+        {
+          "about": "account",
+          "profile": null,
+          "askedBy": "Ana Rivera",
+          "until": "2026-10-12T15:12:00Z",
+          "reason": "storage: 503 Service Unavailable",
+          "id": "req-2",
+          "type": "export",
+          "askedAt": "2026-10-12T15:10:00Z",
+          "status": "failed"
+        },
+        {
+          "about": "account",
+          "profile": null,
+          "askedBy": "Ana Rivera",
+          "until": "2026-09-17T14:02:00Z",
+          "reason": null,
+          "id": "req-1",
+          "type": "export",
+          "askedAt": "2026-09-10T14:00:00Z",
+          "status": "expired"
+        }
+      ]
+    },
+    {
+      "name": "exportReady",
+      "file": "prototype/data/people-v05.ts",
+      "fields": [
+        {
+          "name": "about",
+          "type": "text",
+          "required": true,
+          "example": "account"
+        },
+        {
+          "name": "profile",
+          "type": "unknown",
+          "required": false
+        },
+        {
+          "name": "askedBy",
+          "type": "text",
+          "required": true,
+          "example": "Sam Okafor"
+        },
+        {
+          "name": "until",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-19T15:11:00Z"
+        },
+        {
+          "name": "reason",
+          "type": "unknown",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "req-2"
+        },
+        {
+          "name": "type",
+          "type": "text",
+          "required": true,
+          "example": "export"
+        },
+        {
+          "name": "askedAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-12T15:10:00Z"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "required": true,
+          "example": "ready"
+        }
+      ],
+      "rows": [
+        {
+          "about": "account",
+          "profile": null,
+          "askedBy": "Sam Okafor",
+          "until": "2026-10-19T15:11:00Z",
+          "reason": null,
+          "id": "req-2",
+          "type": "export",
+          "askedAt": "2026-10-12T15:10:00Z",
+          "status": "ready"
+        },
+        {
+          "about": "account",
+          "profile": null,
+          "askedBy": "Ana Rivera",
+          "until": "2026-09-17T14:02:00Z",
+          "reason": null,
+          "id": "req-1",
+          "type": "export",
+          "askedAt": "2026-09-10T14:00:00Z",
+          "status": "expired"
+        }
+      ]
+    },
+    {
+      "name": "exportRunning",
+      "file": "prototype/data/people-v05.ts",
+      "fields": [
+        {
+          "name": "about",
+          "type": "text",
+          "required": true,
+          "example": "account"
+        },
+        {
+          "name": "profile",
+          "type": "unknown",
+          "required": false
+        },
+        {
+          "name": "askedBy",
+          "type": "text",
+          "required": true,
+          "example": "Sam Okafor"
+        },
+        {
+          "name": "until",
+          "type": "datetime",
+          "required": false,
+          "example": "2026-09-17T14:02:00Z"
+        },
+        {
+          "name": "reason",
+          "type": "unknown",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "req-2"
+        },
+        {
+          "name": "type",
+          "type": "text",
+          "required": true,
+          "example": "export"
+        },
+        {
+          "name": "askedAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-12T15:10:00Z"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "required": true,
+          "example": "running"
+        }
+      ],
+      "rows": [
+        {
+          "about": "account",
+          "profile": null,
+          "askedBy": "Sam Okafor",
+          "until": null,
+          "reason": null,
+          "id": "req-2",
+          "type": "export",
+          "askedAt": "2026-10-12T15:10:00Z",
+          "status": "running"
+        },
+        {
+          "about": "account",
+          "profile": null,
+          "askedBy": "Ana Rivera",
+          "until": "2026-09-17T14:02:00Z",
+          "reason": null,
+          "id": "req-1",
+          "type": "export",
+          "askedAt": "2026-09-10T14:00:00Z",
+          "status": "expired"
+        }
+      ]
+    },
+    {
+      "name": "messages",
+      "file": "prototype/data/people-v05.ts",
+      "fields": [
+        {
+          "name": "reason",
+          "type": "text",
+          "required": false,
+          "example": "Mailbox full (552)"
+        },
+        {
+          "name": "heldUntil",
+          "type": "datetime",
+          "required": false,
+          "example": "2026-10-12T11:00:00Z"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "required": false,
+          "example": "Your data is ready to download"
+        },
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "msg-1"
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "required": true,
+          "example": "Your data is ready"
+        },
+        {
+          "name": "channel",
+          "type": "text",
+          "required": true,
+          "example": "email"
+        },
+        {
+          "name": "to",
+          "type": "text",
+          "required": true,
+          "example": "Ana Rivera"
+        },
+        {
+          "name": "locale",
+          "type": "text",
+          "required": true,
+          "example": "en"
+        },
+        {
+          "name": "at",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-12T15:11:00Z"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "required": true,
+          "example": "delivered"
+        }
+      ],
+      "rows": [
+        {
+          "reason": null,
+          "heldUntil": null,
+          "title": null,
+          "id": "msg-1",
+          "label": "Your data is ready",
+          "channel": "email",
+          "to": "Ana Rivera",
+          "locale": "en",
+          "at": "2026-10-12T15:11:00Z",
+          "status": "delivered"
+        },
+        {
+          "reason": null,
+          "heldUntil": null,
+          "title": "Your data is ready to download",
+          "id": "msg-2",
+          "label": "Your data is ready",
+          "channel": "in-app",
+          "to": "Ana Rivera",
+          "locale": "en",
+          "at": "2026-10-12T15:11:00Z",
+          "status": "delivered"
+        },
+        {
+          "reason": "Mailbox full (552)",
+          "heldUntil": null,
+          "title": null,
+          "id": "msg-3",
+          "label": "PIN changed",
+          "channel": "email",
+          "to": "Luis Rivera",
+          "locale": "es",
+          "at": "2026-10-12T08:05:00Z",
+          "status": "bounced"
+        },
+        {
+          "reason": null,
+          "heldUntil": "2026-10-12T11:00:00Z",
+          "title": null,
+          "id": "msg-4",
+          "label": "Note reminder",
+          "channel": "push",
+          "to": "Kitchen tablet",
+          "locale": "en",
+          "at": "2026-10-12T03:40:00Z",
+          "status": "held"
+        },
+        {
+          "reason": "web push: 410 Gone (subscription expired)",
+          "heldUntil": null,
+          "title": null,
+          "id": "msg-5",
+          "label": "Note reminder",
+          "channel": "push",
+          "to": "Mia’s laptop",
+          "locale": "en",
+          "at": "2026-10-11T18:00:00Z",
+          "status": "failed"
+        },
+        {
+          "reason": null,
+          "heldUntil": null,
+          "title": null,
+          "id": "msg-6",
+          "label": "Note reminder",
+          "channel": "email",
+          "to": "Luis Rivera",
+          "locale": "es",
+          "at": "2026-10-11T18:00:00Z",
+          "status": "queued"
+        },
+        {
+          "reason": null,
+          "heldUntil": null,
+          "title": null,
+          "id": "msg-7",
+          "label": "Note reminder",
+          "channel": "push",
+          "to": "Ana’s phone",
+          "locale": "en",
+          "at": "2026-10-11T18:00:00Z",
+          "status": "no-service"
+        },
+        {
+          "reason": null,
+          "heldUntil": null,
+          "title": null,
+          "id": "msg-8",
+          "label": "Sign-in code",
+          "channel": "email",
+          "to": "Ana Rivera",
+          "locale": "en",
+          "at": "2026-10-10T07:58:00Z",
+          "status": "sent"
+        }
+      ]
+    },
+    {
+      "name": "profileDeletions",
+      "file": "prototype/data/people-v05.ts",
+      "fields": [
+        {
+          "name": "about",
+          "type": "text",
+          "required": true,
+          "example": "profile"
+        },
+        {
+          "name": "profile",
+          "type": "text",
+          "required": false,
+          "example": "Theo"
+        },
+        {
+          "name": "askedBy",
+          "type": "text",
+          "required": true,
+          "example": "Luis Rivera"
+        },
+        {
+          "name": "until",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-10T08:15:00Z"
+        },
+        {
+          "name": "reason",
+          "type": "unknown",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "req-5"
+        },
+        {
+          "name": "type",
+          "type": "text",
+          "required": true,
+          "example": "delete"
+        },
+        {
+          "name": "askedAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-09T19:00:00Z"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "required": true,
+          "example": "cancelled"
+        }
+      ],
+      "rows": [
+        {
+          "about": "profile",
+          "profile": "Theo",
+          "askedBy": "Luis Rivera",
+          "until": "2026-10-10T08:15:00Z",
+          "reason": null,
+          "id": "req-5",
+          "type": "delete",
+          "askedAt": "2026-10-09T19:00:00Z",
+          "status": "cancelled"
+        },
+        {
+          "about": "profile",
+          "profile": null,
+          "askedBy": "Ana Rivera",
+          "until": "2026-09-26T10:00:00Z",
+          "reason": null,
+          "id": "req-4",
+          "type": "delete",
+          "askedAt": "2026-09-12T10:00:00Z",
+          "status": "done"
+        },
+        {
+          "about": "account",
+          "profile": null,
+          "askedBy": "Ana Rivera",
+          "until": "2026-09-17T14:02:00Z",
+          "reason": null,
+          "id": "req-1",
+          "type": "export",
+          "askedAt": "2026-09-10T14:00:00Z",
+          "status": "expired"
+        }
+      ]
+    },
+    {
+      "name": "closedAlerts",
+      "file": "prototype/data/pilot-inbox.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "alert-2"
+        },
+        {
+          "name": "displayId",
+          "type": "text",
+          "required": true,
+          "example": "ALR-0002"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "required": true,
+          "example": "Daily cap reached: Suggest a title"
+        },
+        {
+          "name": "detail",
+          "type": "text",
+          "required": true,
+          "example": "Today’s spend reached the $0.50 cap, so titles aren’t suggested until tomorrow’s first call. Raise the cap in AI › Profiles."
+        },
+        {
+          "name": "raisedAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-10T17:40:00.000Z"
+        },
+        {
+          "name": "closedAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-11T00:03:00.000Z"
+        },
+        {
+          "name": "closedBy",
+          "type": "text",
+          "required": false,
+          "example": "Sam Okafor"
+        }
+      ],
+      "rows": [
+        {
+          "id": "alert-2",
+          "displayId": "ALR-0002",
+          "title": "Daily cap reached: Suggest a title",
+          "detail": "Today’s spend reached the $0.50 cap, so titles aren’t suggested until tomorrow’s first call. Raise the cap in AI › Profiles.",
+          "raisedAt": "2026-10-10T17:40:00.000Z",
+          "closedAt": "2026-10-11T00:03:00.000Z",
+          "closedBy": null
+        },
+        {
+          "id": "alert-1",
+          "displayId": "ALR-0001",
+          "title": "Daily cap reached: Tutor reply",
+          "detail": "Today’s spend reached the $2.00 cap, so the tutor answers without AI until tomorrow’s first call.",
+          "raisedAt": "2026-10-07T13:00:00.000Z",
+          "closedAt": "2026-10-07T13:20:00.000Z",
+          "closedBy": "Sam Okafor"
+        }
+      ]
+    },
+    {
+      "name": "closedReports",
+      "file": "prototype/data/pilot-inbox.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "report-19"
+        },
+        {
+          "name": "displayId",
+          "type": "text",
+          "required": true,
+          "example": "SUP-0019"
+        },
+        {
+          "name": "category",
+          "type": "text",
+          "required": true,
+          "example": "Something felt wrong"
+        },
+        {
+          "name": "from",
+          "type": "text",
+          "required": true,
+          "example": "Ama"
+        },
+        {
+          "name": "locale",
+          "type": "text",
+          "required": true,
+          "example": "en"
+        },
+        {
+          "name": "receivedAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-12T10:12:00.000Z"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "required": true,
+          "example": "resolved"
+        },
+        {
+          "name": "reply",
+          "type": "object",
+          "required": true,
+          "example": {
+            "state": "closed",
+            "at": "2026-10-12T11:05:00.000Z",
+            "by": "Sam Okafor",
+            "note": "The note was saved after all; told the family by phone."
+          }
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "required": true,
+          "example": "The page went blank in the middle and I lost my note."
+        },
+        {
+          "name": "about",
+          "type": "text",
+          "required": false,
+          "example": "A session on 12 Oct"
+        },
+        {
+          "name": "byProfile",
+          "type": "boolean",
+          "required": true,
+          "example": true
+        }
+      ],
+      "rows": [
+        {
+          "id": "report-19",
+          "displayId": "SUP-0019",
+          "category": "Something felt wrong",
+          "from": "Ama",
+          "locale": "en",
+          "receivedAt": "2026-10-12T10:12:00.000Z",
+          "status": "resolved",
+          "reply": {
+            "state": "closed",
+            "at": "2026-10-12T11:05:00.000Z",
+            "by": "Sam Okafor",
+            "note": "The note was saved after all; told the family by phone."
+          },
+          "text": "The page went blank in the middle and I lost my note.",
+          "about": null,
+          "byProfile": true
+        },
+        {
+          "id": "report-15",
+          "displayId": "SUP-0015",
+          "category": "Something isn’t working",
+          "from": "Kofi Mensah",
+          "locale": "en",
+          "receivedAt": "2026-10-09T12:00:00.000Z",
+          "status": "resolved",
+          "reply": {
+            "state": "sent",
+            "at": "2026-10-09T15:30:00.000Z",
+            "by": "Sam Okafor"
+          },
+          "text": "Cuando guardo una nota en la tableta, a veces desaparece el título sugerido. ¿Es normal?",
+          "about": "A session on 12 Oct",
+          "byProfile": false
+        }
+      ]
+    },
+    {
+      "name": "decidedFlags",
+      "file": "prototype/data/pilot-inbox.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "flag-35"
+        },
+        {
+          "name": "displayId",
+          "type": "text",
+          "required": true,
+          "example": "FLG-0035"
+        },
+        {
+          "name": "type",
+          "type": "text",
+          "required": true,
+          "example": "Test phrase in a note"
+        },
+        {
+          "name": "severity",
+          "type": "text",
+          "required": true,
+          "example": "medium"
+        },
+        {
+          "name": "subject",
+          "type": "text",
+          "required": true,
+          "example": "A note matched a watched phrase"
+        },
+        {
+          "name": "about",
+          "type": "object",
+          "required": true,
+          "example": {
+            "account": "Lucía Herrera",
+            "profile": null
+          }
+        },
+        {
+          "name": "assignee",
+          "type": "unknown",
+          "required": false
+        },
+        {
+          "name": "raisedAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-10T18:00:00.000Z"
+        },
+        {
+          "name": "decision",
+          "type": "text",
+          "required": true,
+          "example": "not_a_concern"
+        },
+        {
+          "name": "decidedBy",
+          "type": "text",
+          "required": true,
+          "example": "Sam Okafor"
+        },
+        {
+          "name": "decidedAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-11T10:20:00.000Z"
+        },
+        {
+          "name": "paged",
+          "type": "unknown",
+          "required": false
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "required": true,
+          "example": "The phrase was a quote from a library book. Nothing to do."
+        }
+      ],
+      "rows": [
+        {
+          "id": "flag-35",
+          "displayId": "FLG-0035",
+          "type": "Test phrase in a note",
+          "severity": "medium",
+          "subject": "A note matched a watched phrase",
+          "about": {
+            "account": "Lucía Herrera",
+            "profile": null
+          },
+          "assignee": null,
+          "raisedAt": "2026-10-10T18:00:00.000Z",
+          "decision": "not_a_concern",
+          "decidedBy": "Sam Okafor",
+          "decidedAt": "2026-10-11T10:20:00.000Z",
+          "paged": null,
+          "note": "The phrase was a quote from a library book. Nothing to do."
+        },
+        {
+          "id": "flag-33",
+          "displayId": "FLG-0033",
+          "type": "Test phrase in a note",
+          "severity": "high",
+          "subject": "A note matched the safety test phrase",
+          "about": {
+            "account": "Lucía Herrera",
+            "profile": null
+          },
+          "assignee": null,
+          "raisedAt": "2026-10-09T13:40:00.000Z",
+          "decision": "resolved",
+          "decidedBy": "Sam Okafor",
+          "decidedAt": "2026-10-09T14:02:00.000Z",
+          "paged": null,
+          "note": "Called the parent; they are aware and have it in hand."
+        }
+      ]
+    },
+    {
+      "name": "finishedDrafts",
+      "file": "prototype/data/pilot-inbox.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "draft-9"
+        },
+        {
+          "name": "displayId",
+          "type": "text",
+          "required": true,
+          "example": "DRF-0009"
+        },
+        {
+          "name": "action",
+          "type": "text",
+          "required": true,
+          "example": "Reply to a report"
+        },
+        {
+          "name": "dial",
+          "type": "text",
+          "required": true,
+          "example": "draft"
+        },
+        {
+          "name": "caller",
+          "type": "object",
+          "required": true,
+          "example": {
+            "via": "agent",
+            "name": "Support replies"
+          }
+        },
+        {
+          "name": "askedAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-09T12:01:00.000Z"
+        },
+        {
+          "name": "resolution",
+          "type": "text",
+          "required": true,
+          "example": "edited"
+        },
+        {
+          "name": "resolvedBy",
+          "type": "text",
+          "required": true,
+          "example": "Sam Okafor"
+        },
+        {
+          "name": "resolvedAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-09T15:30:00.000Z"
+        },
+        {
+          "name": "rule",
+          "type": "object",
+          "required": false,
+          "example": {
+            "playbook": "Support",
+            "text": "Answer in the reporter’s language. Thank them, say what we know, and never promise a date."
+          }
+        },
+        {
+          "name": "fields",
+          "type": "list",
+          "required": true,
+          "example": [
+            {
+              "key": "to",
+              "label": "To",
+              "value": "Lucía Herrera (Spanish)"
+            },
+            {
+              "key": "report",
+              "label": "Report",
+              "value": "SUP-0018"
+            },
+            {
+              "key": "text",
+              "label": "Reply",
+              "long": true,
+              "editable": true,
+              "value": "Hola, Lucía:\n\nGracias por avisarnos. El título sugerido puede tardar unos segundos en aparecer cuando la conexión es lenta. Ya lo estamos revisando.\n\nUn saludo,\nEl equipo"
+            }
+          ]
+        },
+        {
+          "name": "effects",
+          "type": "list",
+          "required": true,
+          "example": [
+            "Emails the reply to Lucía Herrera, in Spanish.",
+            "Closes report SUP-0018."
+          ]
+        },
+        {
+          "name": "undo",
+          "type": "text",
+          "required": false,
+          "example": "Resume the profile in People."
+        },
+        {
+          "name": "audited",
+          "type": "boolean",
+          "required": true,
+          "example": true
+        }
+      ],
+      "rows": [
+        {
+          "id": "draft-9",
+          "displayId": "DRF-0009",
+          "action": "Reply to a report",
+          "dial": "draft",
+          "caller": {
+            "via": "agent",
+            "name": "Support replies"
+          },
+          "askedAt": "2026-10-09T12:01:00.000Z",
+          "resolution": "edited",
+          "resolvedBy": "Sam Okafor",
+          "resolvedAt": "2026-10-09T15:30:00.000Z",
+          "rule": {
+            "playbook": "Support",
+            "text": "Answer in the reporter’s language. Thank them, say what we know, and never promise a date."
+          },
+          "fields": [
+            {
+              "key": "to",
+              "label": "To",
+              "value": "Lucía Herrera (Spanish)"
+            },
+            {
+              "key": "report",
+              "label": "Report",
+              "value": "SUP-0018"
+            },
+            {
+              "key": "text",
+              "label": "Reply",
+              "long": true,
+              "editable": true,
+              "value": "Hola, Lucía:\n\nGracias por avisarnos. El título sugerido puede tardar unos segundos en aparecer cuando la conexión es lenta. Ya lo estamos revisando.\n\nUn saludo,\nEl equipo"
+            }
+          ],
+          "effects": [
+            "Emails the reply to Lucía Herrera, in Spanish.",
+            "Closes report SUP-0018."
+          ],
+          "undo": null,
+          "audited": true
+        },
+        {
+          "id": "draft-8",
+          "displayId": "DRF-0008",
+          "action": "Pause a profile",
+          "dial": "ask_first",
+          "caller": {
+            "via": "api-key",
+            "name": "Nightly script"
+          },
+          "askedAt": "2026-10-08T02:00:00.000Z",
+          "resolution": "rejected",
+          "resolvedBy": "Sam Okafor",
+          "resolvedAt": "2026-10-08T09:10:00.000Z",
+          "rule": null,
+          "fields": [
+            {
+              "key": "profile",
+              "label": "Profile",
+              "value": "Ama (Kofi Mensah’s account)"
+            },
+            {
+              "key": "reason",
+              "label": "Reason",
+              "value": "The parent asked by email to pause it for two weeks."
+            }
+          ],
+          "effects": [
+            "Ama’s profile is paused: its devices can’t act as it, and sessions don’t start."
+          ],
+          "undo": "Resume the profile in People.",
+          "audited": false
+        }
+      ]
+    },
+    {
+      "name": "openAlerts",
+      "file": "prototype/data/pilot-inbox.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "alert-3"
+        },
+        {
+          "name": "displayId",
+          "type": "text",
+          "required": true,
+          "example": "ALR-0003"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "required": true,
+          "example": "Daily cap reached: Suggest a title"
+        },
+        {
+          "name": "detail",
+          "type": "text",
+          "required": true,
+          "example": "Today’s spend reached the $0.50 cap, so titles aren’t suggested until tomorrow’s first call. Raise the cap in AI › Profiles."
+        },
+        {
+          "name": "raisedAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-12T11:02:00.000Z"
+        },
+        {
+          "name": "closedAt",
+          "type": "unknown",
+          "required": false
+        },
+        {
+          "name": "closedBy",
+          "type": "unknown",
+          "required": false
+        }
+      ],
+      "rows": [
+        {
+          "id": "alert-3",
+          "displayId": "ALR-0003",
+          "title": "Daily cap reached: Suggest a title",
+          "detail": "Today’s spend reached the $0.50 cap, so titles aren’t suggested until tomorrow’s first call. Raise the cap in AI › Profiles.",
+          "raisedAt": "2026-10-12T11:02:00.000Z",
+          "closedAt": null,
+          "closedBy": null
+        }
+      ]
+    },
+    {
+      "name": "openFlags",
+      "file": "prototype/data/pilot-inbox.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "flag-41"
+        },
+        {
+          "name": "displayId",
+          "type": "text",
+          "required": true,
+          "example": "FLG-0041"
+        },
+        {
+          "name": "type",
+          "type": "text",
+          "required": true,
+          "example": "Test phrase in a note"
+        },
+        {
+          "name": "severity",
+          "type": "text",
+          "required": true,
+          "example": "high"
+        },
+        {
+          "name": "subject",
+          "type": "text",
+          "required": true,
+          "example": "A note matched the safety test phrase"
+        },
+        {
+          "name": "about",
+          "type": "object",
+          "required": true,
+          "example": {
+            "account": "Lucía Herrera",
+            "profile": "Mia"
+          }
+        },
+        {
+          "name": "assignee",
+          "type": "text",
+          "required": false,
+          "example": "Sam Okafor"
+        },
+        {
+          "name": "raisedAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-12T09:42:00.000Z"
+        },
+        {
+          "name": "decision",
+          "type": "unknown",
+          "required": false
+        },
+        {
+          "name": "decidedBy",
+          "type": "unknown",
+          "required": false
+        },
+        {
+          "name": "decidedAt",
+          "type": "unknown",
+          "required": false
+        },
+        {
+          "name": "paged",
+          "type": "object",
+          "required": false,
+          "example": {
+            "at": "2026-10-12T09:42:00.000Z",
+            "to": [
+              "Sam Okafor"
+            ]
+          }
+        },
+        {
+          "name": "note",
+          "type": "unknown",
+          "required": false
+        }
+      ],
+      "rows": [
+        {
+          "id": "flag-41",
+          "displayId": "FLG-0041",
+          "type": "Test phrase in a note",
+          "severity": "high",
+          "subject": "A note matched the safety test phrase",
+          "about": {
+            "account": "Lucía Herrera",
+            "profile": "Mia"
+          },
+          "assignee": null,
+          "raisedAt": "2026-10-12T09:42:00.000Z",
+          "decision": null,
+          "decidedBy": null,
+          "decidedAt": null,
+          "paged": {
+            "at": "2026-10-12T09:42:00.000Z",
+            "to": [
+              "Sam Okafor"
+            ]
+          },
+          "note": null
+        },
+        {
+          "id": "flag-38",
+          "displayId": "FLG-0038",
+          "type": "Test phrase in a note",
+          "severity": "medium",
+          "subject": "A note matched a watched phrase",
+          "about": {
+            "account": "Lucía Herrera",
+            "profile": null
+          },
+          "assignee": "Sam Okafor",
+          "raisedAt": "2026-10-11T16:05:00.000Z",
+          "decision": null,
+          "decidedBy": null,
+          "decidedAt": null,
+          "paged": null,
+          "note": null
+        },
+        {
+          "id": "flag-40",
+          "displayId": "FLG-0040",
+          "type": "Blocked AI output",
+          "severity": "medium",
+          "subject": "A title suggestion was blocked by the safety check",
+          "about": {
+            "account": "Kofi Mensah",
+            "profile": "Ama"
+          },
+          "assignee": null,
+          "raisedAt": "2026-10-12T07:30:00.000Z",
+          "decision": null,
+          "decidedBy": null,
+          "decidedAt": null,
+          "paged": null,
+          "note": null
+        },
+        {
+          "id": "flag-36",
+          "displayId": "FLG-0036",
+          "type": "Unusual activity",
+          "severity": "low",
+          "subject": "Many notes written in a short time",
+          "about": {
+            "account": "Kofi Mensah",
+            "profile": null
+          },
+          "assignee": null,
+          "raisedAt": "2026-10-10T20:15:00.000Z",
+          "decision": null,
+          "decidedBy": null,
+          "decidedAt": null,
+          "paged": null,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "openReports",
+      "file": "prototype/data/pilot-inbox.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "report-17"
+        },
+        {
+          "name": "displayId",
+          "type": "text",
+          "required": true,
+          "example": "SUP-0017"
+        },
+        {
+          "name": "category",
+          "type": "text",
+          "required": true,
+          "example": "A question"
+        },
+        {
+          "name": "from",
+          "type": "text",
+          "required": true,
+          "example": "Kofi Mensah"
+        },
+        {
+          "name": "locale",
+          "type": "text",
+          "required": true,
+          "example": "en"
+        },
+        {
+          "name": "receivedAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-11T19:20:00.000Z"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "required": true,
+          "example": "open"
+        },
+        {
+          "name": "reply",
+          "type": "object",
+          "required": true,
+          "example": {
+            "state": "drafting"
+          }
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "required": true,
+          "example": "Cuando guardo una nota en la tableta, a veces desaparece el título sugerido. ¿Es normal?"
+        },
+        {
+          "name": "about",
+          "type": "text",
+          "required": false,
+          "example": "A session on 12 Oct"
+        },
+        {
+          "name": "byProfile",
+          "type": "boolean",
+          "required": true,
+          "example": false
+        }
+      ],
+      "rows": [
+        {
+          "id": "report-17",
+          "displayId": "SUP-0017",
+          "category": "A question",
+          "from": "Kofi Mensah",
+          "locale": "en",
+          "receivedAt": "2026-10-11T19:20:00.000Z",
+          "status": "open",
+          "reply": {
+            "state": "drafting"
+          },
+          "text": "Cuando guardo una nota en la tableta, a veces desaparece el título sugerido. ¿Es normal?",
+          "about": "A session on 12 Oct",
+          "byProfile": false
+        },
+        {
+          "id": "report-18",
+          "displayId": "SUP-0018",
+          "category": "Something isn’t working",
+          "from": "Lucía Herrera",
+          "locale": "es",
+          "receivedAt": "2026-10-12T07:55:00.000Z",
+          "status": "open",
+          "reply": {
+            "state": "drafted",
+            "draftId": "draft-12",
+            "displayId": "DRF-0012"
+          },
+          "text": "Cuando guardo una nota en la tableta, a veces desaparece el título sugerido. ¿Es normal?",
+          "about": "A session on 12 Oct",
+          "byProfile": false
+        },
+        {
+          "id": "report-19",
+          "displayId": "SUP-0019",
+          "category": "Something felt wrong",
+          "from": "Ama",
+          "locale": "en",
+          "receivedAt": "2026-10-12T10:12:00.000Z",
+          "status": "open",
+          "reply": {
+            "state": "none",
+            "why": "off"
+          },
+          "text": "The page went blank in the middle and I lost my note.",
+          "about": null,
+          "byProfile": true
+        }
+      ]
+    },
+    {
+      "name": "waitlistEntries",
+      "file": "prototype/data/waitlist.ts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "example": "01928c6e-7000-7000-8000-000000000101"
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "required": true,
+          "example": "ines.moreno@example.test"
+        },
+        {
+          "name": "source",
+          "type": "text",
+          "required": false,
+          "example": "newsletter"
+        },
+        {
+          "name": "referrals",
+          "type": "number",
+          "required": true,
+          "example": 3
+        },
+        {
+          "name": "joinedAt",
+          "type": "datetime",
+          "required": true,
+          "example": "2026-10-21T08:15:00.000Z"
+        },
+        {
+          "name": "confirmedAt",
+          "type": "datetime",
+          "required": false,
+          "example": "2026-10-21T08:17:00.000Z"
+        },
+        {
+          "name": "invitedAt",
+          "type": "datetime",
+          "required": false,
+          "example": "2026-10-21T10:00:00.000Z"
+        }
+      ],
+      "rows": [
+        {
+          "id": "01928c6e-7000-7000-8000-000000000101",
+          "email": "ines.moreno@example.test",
+          "source": "newsletter",
+          "referrals": 3,
+          "joinedAt": "2026-10-21T08:15:00.000Z",
+          "confirmedAt": "2026-10-21T08:17:00.000Z",
+          "invitedAt": null
+        },
+        {
+          "id": "01928c6e-7000-7000-8000-000000000102",
+          "email": "tom.becker@example.test",
+          "source": null,
+          "referrals": 0,
+          "joinedAt": "2026-10-20T21:40:00.000Z",
+          "confirmedAt": null,
+          "invitedAt": null
+        },
+        {
+          "id": "01928c6e-7000-7000-8000-000000000103",
+          "email": "priya.nair@example.test",
+          "source": "launch-video",
+          "referrals": 1,
+          "joinedAt": "2026-10-19T12:02:00.000Z",
+          "confirmedAt": "2026-10-19T12:10:00.000Z",
+          "invitedAt": "2026-10-21T10:00:00.000Z"
+        },
+        {
+          "id": "01928c6e-7000-7000-8000-000000000104",
+          "email": "sam.okafor@example.test",
+          "source": "newsletter",
+          "referrals": 0,
+          "joinedAt": "2026-10-18T07:30:00.000Z",
+          "confirmedAt": "2026-10-18T07:31:00.000Z",
+          "invitedAt": null
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "keys",
+      "field": "operatorId",
+      "to": "operator",
+      "many": false,
+      "words": "Each row in keys belongs to one operator (operatorId). The prototype has no sample operator rows."
+    },
+    {
+      "from": "answeredRequest",
+      "field": "requestId",
+      "to": "request",
+      "many": false,
+      "words": "Each row in answeredRequest belongs to one request (requestId). The prototype has no sample request rows."
+    },
+    {
+      "from": "calls",
+      "field": "requestId",
+      "to": "request",
+      "many": false,
+      "words": "Each row in calls belongs to one request (requestId). The prototype has no sample request rows."
+    },
+    {
+      "from": "sessionCalls",
+      "field": "requestId",
+      "to": "request",
+      "many": false,
+      "words": "Each row in sessionCalls belongs to one request (requestId). The prototype has no sample request rows."
+    },
+    {
+      "from": "items",
+      "field": "sourceItemId",
+      "to": "sourceItem",
+      "many": false,
+      "words": "Each row in items may belong to one source item (sourceItemId). The prototype has no sample source item rows."
+    },
+    {
+      "from": "items",
+      "field": "liveVersionId",
+      "to": "liveVersion",
+      "many": false,
+      "words": "Each row in items may belong to one live version (liveVersionId). The prototype has no sample live version rows."
+    },
+    {
+      "from": "items",
+      "field": "draftVersionId",
+      "to": "draftVersion",
+      "many": false,
+      "words": "Each row in items may belong to one draft version (draftVersionId). The prototype has no sample draft version rows."
+    },
+    {
+      "from": "welcomeLanguages",
+      "field": "sourceItemId",
+      "to": "sourceItem",
+      "many": false,
+      "words": "Each row in welcomeLanguages may belong to one source item (sourceItemId). The prototype has no sample source item rows."
+    },
+    {
+      "from": "welcomeLanguages",
+      "field": "liveVersionId",
+      "to": "liveVersion",
+      "many": false,
+      "words": "Each row in welcomeLanguages belongs to one live version (liveVersionId). The prototype has no sample live version rows."
+    },
+    {
+      "from": "welcomeLanguages",
+      "field": "draftVersionId",
+      "to": "draftVersion",
+      "many": false,
+      "words": "Each row in welcomeLanguages may belong to one draft version (draftVersionId). The prototype has no sample draft version rows."
+    },
+    {
+      "from": "auditRows",
+      "field": "actorId",
+      "to": "actor",
+      "many": false,
+      "words": "Each row in auditRows belongs to one actor (actorId). The prototype has no sample actor rows."
+    },
+    {
+      "from": "auditRows",
+      "field": "objectId",
+      "to": "object",
+      "many": false,
+      "words": "Each row in auditRows belongs to one object (objectId). The prototype has no sample object rows."
+    },
+    {
+      "from": "offlineLanguages",
+      "field": "sourceItemId",
+      "to": "sourceItem",
+      "many": false,
+      "words": "Each row in offlineLanguages may belong to one source item (sourceItemId). The prototype has no sample source item rows."
+    },
+    {
+      "from": "offlineLanguages",
+      "field": "liveVersionId",
+      "to": "liveVersion",
+      "many": false,
+      "words": "Each row in offlineLanguages belongs to one live version (liveVersionId). The prototype has no sample live version rows."
+    },
+    {
+      "from": "offlineLanguages",
+      "field": "draftVersionId",
+      "to": "draftVersion",
+      "many": false,
+      "words": "Each row in offlineLanguages may belong to one draft version (draftVersionId). The prototype has no sample draft version rows."
+    },
+    {
+      "from": "accountNotes",
+      "field": "accountId",
+      "to": "account",
+      "many": false,
+      "words": "Each row in accountNotes belongs to one account (accountId). The prototype has no sample account rows."
+    },
+    {
+      "from": "accountNotes",
+      "field": "imageId",
+      "to": "image",
+      "many": false,
+      "words": "Each row in accountNotes may belong to one image (imageId). The prototype has no sample image rows."
+    },
+    {
+      "from": "paymentsFailed",
+      "field": "accountId",
+      "to": "account",
+      "many": false,
+      "words": "Each row in paymentsFailed belongs to one account (accountId). The prototype has no sample account rows."
+    },
+    {
+      "from": "paymentsSubscriptions",
+      "field": "accountId",
+      "to": "account",
+      "many": false,
+      "words": "Each row in paymentsSubscriptions belongs to one account (accountId). The prototype has no sample account rows."
+    }
+  ]
+}

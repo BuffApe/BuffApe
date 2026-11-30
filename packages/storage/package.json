@@ -1,0 +1,42 @@
+{
+  "name": "@buffcore/storage",
+  "version": "0.8.39",
+  "description": "Private object storage over the S3 API for BuffCore.",
+  "license": "Apache-2.0",
+  "author": "BuffApe",
+  "homepage": "https://buffape.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/buffape/buffape.git",
+    "directory": "packages/storage"
+  },
+  "bugs": {
+    "url": "https://github.com/buffape/buffape/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing.ts"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": "./dist/index.js",
+      "./testing": "./dist/testing.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@buffcore/config": "workspace:*",
+    "aws4fetch": "1.0.20"
+  }
+}

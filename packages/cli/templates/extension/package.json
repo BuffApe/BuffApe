@@ -1,0 +1,51 @@
+{
+  "name": "{{key}}-extension",
+  "version": "0.1.0",
+  "description": "{{name}}'s extension and its sample product.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/server.ts",
+    "./admin": "./src/admin/index.ts",
+    "./app": "./src/app/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@buffcore/contracts": "{{buffcore}}",
+    "@buffcore/db": "{{buffcore}}",
+    "@buffcore/i18n": "{{buffcore}}",
+    "@buffcore/modules": "{{buffcore}}",
+    "@buffcore/server": "{{buffcore}}",
+    "zod": "4.6.5"
+  },
+  "peerDependencies": {
+    "@buffcore/admin-shell": "{{buffcore}}",
+    "@buffcore/app-shell": "{{buffcore}}",
+    "@buffcore/ui": "{{buffcore}}",
+    "react": "19.2.3"
+  },
+  "peerDependenciesMeta": {
+    "@buffcore/admin-shell": { "optional": true },
+    "@buffcore/app-shell": { "optional": true },
+    "@buffcore/ui": { "optional": true },
+    "react": { "optional": true }
+  },
+  "devDependencies": {
+    "@buffcore/admin-shell": "{{buffcore}}",
+    "@buffcore/app-shell": "{{buffcore}}",
+    "@buffcore/config": "{{buffcore}}",
+    "@buffcore/ui": "{{buffcore}}",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "jsdom": "30.1.2",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-svg": "15.15.4",
+    "react-native-unistyles": "3.5.2",
+    "react-native-web": "0.21.4"
+  }
+}

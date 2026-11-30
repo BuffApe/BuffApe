@@ -1,0 +1,36 @@
+{
+  "name": "@buffcore/tokens",
+  "version": "0.8.39",
+  "description": "BuffCore design tokens, the token pipeline and the starter themes (Neutral and Soft).",
+  "license": "Apache-2.0",
+  "author": "BuffApe",
+  "homepage": "https://buffape.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/buffape/buffape.git",
+    "directory": "packages/tokens"
+  },
+  "bugs": {
+    "url": "https://github.com/buffape/buffape/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --coverage"
+  }
+}

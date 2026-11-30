@@ -1,0 +1,85 @@
+{
+  "commit": "9a51b154",
+  "createdAt": "2026-10-23T19:32:41.117Z",
+  "scene": "leak-*",
+  "design": "fe99ca7bbec15ed218ef1afc7a9d87a36a53517bcbd4b6bd49cbc92a024f363e",
+  "themes": [
+    "neutral",
+    "soft"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "leak-signup-refuse",
+      "title": "Sign-up · password in leaks, refused",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "9a51b154/leak-signup-refuse.neutral.png",
+        "neutral.dark": "9a51b154/leak-signup-refuse.neutral.dark.png",
+        "soft": "9a51b154/leak-signup-refuse.soft.png"
+      }
+    },
+    {
+      "key": "leak-signup-warn",
+      "title": "Sign-up · password in leaks, a warning",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "9a51b154/leak-signup-warn.neutral.png",
+        "neutral.dark": "9a51b154/leak-signup-warn.neutral.dark.png",
+        "soft": "9a51b154/leak-signup-warn.soft.png"
+      }
+    },
+    {
+      "key": "leak-reset-refuse",
+      "title": "Forgot password · in leaks, refused",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "9a51b154/leak-reset-refuse.neutral.png",
+        "neutral.dark": "9a51b154/leak-reset-refuse.neutral.dark.png",
+        "soft": "9a51b154/leak-reset-refuse.soft.png"
+      }
+    },
+    {
+      "key": "leak-reset-warn",
+      "title": "Forgot password · in leaks, a warning",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "9a51b154/leak-reset-warn.neutral.png",
+        "neutral.dark": "9a51b154/leak-reset-warn.neutral.dark.png",
+        "soft": "9a51b154/leak-reset-warn.soft.png"
+      }
+    },
+    {
+      "key": "leak-admin-reset-refuse",
+      "title": "Console · new password in leaks, refused",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "9a51b154/leak-admin-reset-refuse.neutral.png",
+        "neutral.dark": "9a51b154/leak-admin-reset-refuse.neutral.dark.png",
+        "soft": "9a51b154/leak-admin-reset-refuse.soft.png"
+      }
+    },
+    {
+      "key": "leak-admin-reset-warn",
+      "title": "Console · new password in leaks, a warning",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "9a51b154/leak-admin-reset-warn.neutral.png",
+        "neutral.dark": "9a51b154/leak-admin-reset-warn.neutral.dark.png",
+        "soft": "9a51b154/leak-admin-reset-warn.soft.png"
+      }
+    }
+  ],
+  "problems": []
+}

@@ -1,0 +1,64 @@
+{
+  "name": "@buffcore/i18n",
+  "version": "0.8.39",
+  "description": "Translation for BuffCore: `t()` with ICU messages, JSON catalogs, `Intl` formats and the locale fallback chain.",
+  "license": "Apache-2.0",
+  "author": "BuffApe",
+  "homepage": "https://buffape.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/buffape/buffape.git",
+    "directory": "packages/i18n"
+  },
+  "bugs": {
+    "url": "https://github.com/buffape/buffape/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./react": "./src/react.tsx"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": "./dist/index.js",
+      "./react": "./dist/react.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@formatjs/icu-messageformat-parser": "3.5.21",
+    "@formatjs/intl-displaynames": "8.0.4",
+    "@formatjs/intl-getcanonicallocales": "3.4.1",
+    "@formatjs/intl-listformat": "9.1.1",
+    "@formatjs/intl-locale": "5.5.1",
+    "@formatjs/intl-pluralrules": "7.1.1",
+    "@formatjs/intl-relativetimeformat": "13.0.4",
+    "i18next": "26.4.3",
+    "i18next-icu": "2.5.0",
+    "intl-messageformat": "12.1.3",
+    "react-i18next": "17.0.16",
+    "zod": "4.6.5"
+  },
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "react": "19.2.3"
+  }
+}

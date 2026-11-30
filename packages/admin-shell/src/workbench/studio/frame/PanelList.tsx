@@ -1,0 +1,90 @@
+import { useT } from '@buffcore/i18n/react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { Button } from '../../../components/Button.tsx';
+import { PanelMessage } from './PanelMessage.tsx';
+import { PanelRefused } from './PanelRefused.tsx';
+import { Place } from './Place.tsx';
+import type { ControlledAgent, TurnMessage } from './panelControls.ts';
+import { panelLines, refusedCall } from './panelLines.ts';
+import { ClearedLine, StuckTurn } from './StuckTurn.tsx';
+import { QueuedLine, WorkingBar } from './TurnControls.tsx';
+
+const listStyle = {
+  listStyle: 'none',
+  margin: 0,
+  padding: 'var(--space-4)',
+  display: 'grid',
+  gridTemplateColumns: 'minmax(0, 1fr)',
+  minInlineSize: 0,
+  gap: 'var(--space-3)',
+  alignContent: 'start',
+  overflow: 'auto',
+  minHeight: 0,
+} as const;
+const pageSize = 200;
+
+/** Follow appended or updated lines until the person scrolls away from the end. */
+export function PanelList({ agent, simple }: { agent: ControlledAgent; simple?: boolean }) {
+  const t = useT();
+  const list = useRef<HTMLOListElement>(null);
+  const follow = useRef(true);
+  const [earliest, setEarliest] = useState<number>();
+  const first = earliest ?? Math.max(0, agent.messages.length - pageSize);
+  const lines = panelLines(agent.messages, first);
+  const latestEnd = lines.findLastIndex(({ message }) => message.end);
+  const refused = refusedCall(agent.messages, agent.running);
+  useLayoutEffect(() => {
+    if (follow.current && list.current) list.current.scrollTop = list.current.scrollHeight;
+  });
+  return (
+    <ol
+      ref={list}
+      style={listStyle}
+      onScroll={(event) => {
+        const { scrollTop, scrollHeight, clientHeight } = event.currentTarget;
+        follow.current = scrollHeight - clientHeight - scrollTop <= 1;
+      }}
+    >
+      {first > 0 && (
+        <li>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => {
+              follow.current = false;
+              setEarliest(Math.max(0, first - pageSize));
+            }}
+          >
+            {t('studio.frame.panel.earlier')}
+          </Button>
+        </li>
+      )}
+      {lines.map(({ message, position }, i) => (
+        <PanelMessage
+          key={position}
+          m={
+            {
+              ...message,
+              ...(agent.turn?.sending && i === lines.length - 1 ? { sending: true } : {}),
+            } as TurnMessage
+          }
+          turn={agent.turn}
+          latestEnd={i === latestEnd}
+          simple={simple}
+          canApprove={agent.canApprove}
+          approvalByRule={agent.approvalByRule}
+        />
+      ))}
+      {refused && <PanelRefused {...refused} turn={agent.turn} />}
+      {agent.turn?.composer?.queued && <QueuedLine composer={agent.turn.composer} />}
+      {agent.turn?.cleared && <ClearedLine />}
+      {agent.running &&
+        (agent.turn?.stuck ? (
+          <StuckTurn agent={agent.name} turn={agent.turn} />
+        ) : (
+          <WorkingBar turn={agent.turn ?? {}} />
+        ))}
+      <Place id="chat.end" />
+    </ol>
+  );
+}

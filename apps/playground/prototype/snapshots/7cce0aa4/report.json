@@ -1,0 +1,58 @@
+{
+  "commit": "7cce0aa4",
+  "createdAt": "2026-11-12T08:43:05.775Z",
+  "scene": "sheet*",
+  "design": "6a9abd4fe34dcff0c3a1bf632440eb70f19b914dab873248dfb1cf047d14729e",
+  "themes": [
+    "playground"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "sheet-long-phone",
+      "title": "Sheet · long body · at 390 px",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "7cce0aa4/sheet-long-phone.playground.png",
+        "playground.dark": "7cce0aa4/sheet-long-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "sheet-long-narrow",
+      "title": "Sheet · long body · at 800 px",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "7cce0aa4/sheet-long-narrow.playground.png",
+        "playground.dark": "7cce0aa4/sheet-long-narrow.playground.dark.png"
+      }
+    },
+    {
+      "key": "sheet-short",
+      "title": "Sheet · short body · unchanged",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "7cce0aa4/sheet-short.playground.png",
+        "playground.dark": "7cce0aa4/sheet-short.playground.dark.png"
+      }
+    },
+    {
+      "key": "sheet-focus-end",
+      "title": "Sheet · long body · focused field near the end",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "7cce0aa4/sheet-focus-end.playground.png",
+        "playground.dark": "7cce0aa4/sheet-focus-end.playground.dark.png"
+      }
+    }
+  ],
+  "problems": []
+}

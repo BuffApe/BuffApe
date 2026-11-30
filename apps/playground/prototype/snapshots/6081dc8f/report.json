@@ -1,0 +1,88 @@
+{
+  "commit": "6081dc8f",
+  "createdAt": "2026-11-11T18:55:44.711Z",
+  "scene": "rail-*",
+  "design": "6a9abd4fe34dcff0c3a1bf632440eb70f19b914dab873248dfb1cf047d14729e",
+  "themes": [
+    "playground"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "rail-grouped",
+      "title": "The rail · the playground’s, grouped: Members, Product, System",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "6081dc8f/rail-grouped.playground.png",
+        "playground.dark": "6081dc8f/rail-grouped.playground.dark.png"
+      }
+    },
+    {
+      "key": "rail-many",
+      "title": "The rail · nine extensions under Infrastructure, Business and System",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "6081dc8f/rail-many.playground.png",
+        "playground.dark": "6081dc8f/rail-many.playground.dark.png"
+      }
+    },
+    {
+      "key": "rail-phone",
+      "title": "The rail · on a phone, folded: a line between groups",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "6081dc8f/rail-phone.playground.png",
+        "playground.dark": "6081dc8f/rail-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "rail-phone-open",
+      "title": "The rail · on a phone, open",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "6081dc8f/rail-phone-open.playground.png",
+        "playground.dark": "6081dc8f/rail-phone-open.playground.dark.png"
+      }
+    },
+    {
+      "key": "rail-phone-unsaved",
+      "title": "The rail on a phone with no saved choice starts folded",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "6081dc8f/rail-phone-unsaved.playground.png",
+        "playground.dark": "6081dc8f/rail-phone-unsaved.playground.dark.png"
+      }
+    },
+    {
+      "key": "rail-find",
+      "title": "Find a page in the console",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "6081dc8f/rail-find.playground.png",
+        "playground.dark": "6081dc8f/rail-find.playground.dark.png"
+      }
+    },
+    {
+      "key": "rail-find-phone",
+      "title": "Find a page on a phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "6081dc8f/rail-find-phone.playground.png",
+        "playground.dark": "6081dc8f/rail-find-phone.playground.dark.png"
+      }
+    }
+  ],
+  "problems": []
+}

@@ -1,0 +1,100 @@
+// One app scene, bare: only its view with its sample props, in the asked theme, mode and
+// language. No shell around it: no sign-in, no API calls, no events.
+import type { Scenes } from '@buffcore/config';
+import { type Catalog, createI18n, isRtl } from '@buffcore/i18n';
+import { I18nProvider } from '@buffcore/i18n/react';
+import { DirectionProvider } from '@buffcore/ui';
+import { type ComponentType, useLayoutEffect, useMemo, useState } from 'react';
+import { Platform } from 'react-native';
+import { UnistylesRuntime } from 'react-native-unistyles';
+import { shellCatalog } from '../catalog.ts';
+import { type AppExtension, extensionCatalogs } from '../extensions.ts';
+import { resolveThemeMode } from '../theme-mode.ts';
+import { configuredThemes, setScale, themeName } from '../themes.ts';
+
+export interface SceneOptions {
+  /** What `defineScenes` returned: the product's `prototype/scenes.ts`. */
+  scenes: Scenes;
+  /** The app views the app scenes show, by the name scenes give them. */
+  views: Readonly<Record<string, ComponentType<never>>>;
+  /** The product's strings. */
+  catalogs?: readonly Catalog[];
+  /** The installed extensions' app entries (`createAppShell`'s): their screens' strings. */
+  extensions?: readonly AppExtension[];
+}
+
+/** The scene URL's query (`/_scene?key&theme&mode&locale&scale`); `key` arrives as `scene`. */
+export interface SceneProps {
+  scene?: string;
+  theme?: string;
+  mode?: string;
+  locale?: string;
+  /** The viewer's scale menu (e.g. "1.3"): wins over the scene's own `scale`. */
+  scale?: string;
+}
+
+function previewScene(own: Scenes['scenes']) {
+  const app = own.filter((scene) => !scene.key.startsWith('design-'));
+  return (
+    app.find((scene) => !['sign-in', 'home', 'settings'].includes(scene.key)) ??
+    app.find((scene) => scene.key === 'home') ??
+    app[0]
+  );
+}
+
+/**
+ * The component for the app's `/_scene` route. Development only: the route loads it behind
+ * `__DEV__`, so production builds leave it and the sample data out.
+ */
+export function createScene({ scenes, views, catalogs = [], extensions = [] }: SceneOptions) {
+  const strings = [...extensionCatalogs(extensions), ...catalogs];
+  const own = scenes.scenes.filter((s) => s.surface === 'app');
+  const preview = previewScene(own);
+  const missing = own.filter((s) => !views[s.view]);
+  if (missing.length > 0) {
+    const names = missing.map((s) => `"${s.key}" (${s.view})`).join(', ');
+    throw new Error(`No app view for the scenes ${names}: add them to createScene's views.`);
+  }
+
+  return function Scene(props: SceneProps) {
+    const { scene: key, theme, mode = 'light', locale = 'en', scale: asked } = props;
+    const [themeReady, setThemeReady] = useState(false);
+    const translator = useMemo(
+      () => createI18n({ catalogs: [shellCatalog, ...strings], pseudo: true, locale }),
+      [locale],
+    );
+    const { product, choices } = configuredThemes();
+    const look = choices.find((c) => c.key === theme) ?? product;
+    const name = themeName(look.key, resolveThemeMode(mode, look.modes));
+    const dir = isRtl(locale) ? 'rtl' : 'ltr';
+    const found = key ? own.find((s) => s.key === key) : preview;
+    // The scale the URL asks for, else the scene's own, else 1.
+    const scale = Number(asked) > 0 ? Number(asked) : (found?.scale ?? 1);
+    // Apply the theme before mounting the view, and before paint on later switches.
+    useLayoutEffect(() => {
+      if (UnistylesRuntime.themeName !== name) UnistylesRuntime.setTheme(name);
+      setThemeReady(true);
+    }, [name]);
+    useLayoutEffect(() => setScale(scale), [scale]);
+    useLayoutEffect(() => {
+      if (Platform.OS !== 'web') return;
+      document.documentElement.lang = locale;
+      document.documentElement.dir = dir;
+    }, [locale, dir]);
+    if (!found)
+      throw new Error(
+        key
+          ? `No app scene "${key}" in prototype/scenes.ts.`
+          : 'No app scene to preview in prototype/scenes.ts.',
+      );
+    if (!themeReady) return null;
+    const View = views[found.view] as ComponentType<object>;
+    return (
+      <I18nProvider translator={translator}>
+        <DirectionProvider dir={dir}>
+          <View {...(found.props as object)} />
+        </DirectionProvider>
+      </I18nProvider>
+    );
+  };
+}

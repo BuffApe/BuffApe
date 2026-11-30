@@ -1,0 +1,28 @@
+{
+  "commit": "54ea2c2a",
+  "createdAt": "2026-11-11T22:20:25.899Z",
+  "scene": "studio-host-failed*",
+  "design": "6a9abd4fe34dcff0c3a1bf632440eb70f19b914dab873248dfb1cf047d14729e",
+  "themes": [
+    "playground"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "studio-host-failed",
+      "title": "A host part failed",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "54ea2c2a/studio-host-failed.playground.png",
+        "playground.dark": "54ea2c2a/studio-host-failed.playground.dark.png"
+      }
+    }
+  ],
+  "problems": []
+}

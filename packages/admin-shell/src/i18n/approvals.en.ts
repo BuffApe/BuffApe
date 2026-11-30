@@ -1,0 +1,65 @@
+/**
+ * Approvals strings (E5): calls an action's rule held
+ * for a person, and the audit log's requester and approver. The English source; Spanish is in
+ * `approvals.es.json`.
+ */
+export default {
+  'admin.approvals.reason': 'Reason',
+  'admin.approvals.reasonHelp': 'Optional. Up to {limit} characters. Shown with your decision.',
+  'admin.approvals.evidence': 'Evidence',
+  'admin.approvals.title': 'Approvals',
+  'admin.approvals.sub':
+    'Calls an action’s rule held for a person. Approved, a call runs once, as the person who asked; the audit log names you beside them.',
+  'admin.approvals.tabs.waiting': 'Waiting',
+  'admin.approvals.tabs.decided': 'Decided',
+  'admin.approvals.cols.action': 'Action',
+  'admin.approvals.cols.asked': 'Asked by',
+  'admin.approvals.cols.why': 'Waits because',
+  'admin.approvals.cols.when': 'Asked',
+  'admin.approvals.cols.decided': 'Decided',
+  'admin.approvals.cols.open': 'Open',
+  'admin.approvals.door.app': 'In the app',
+  'admin.approvals.door.console': 'In the console',
+  'admin.approvals.door.api-key': 'API key',
+  'admin.approvals.door.mcp': 'AI assistant',
+  'admin.approvals.door.agent': 'AI agent',
+  'admin.approvals.doorFor': '{door}, for {name}',
+  'admin.approvals.resolution.approved': 'Approved',
+  'admin.approvals.resolution.edited': 'Approved with edits',
+  'admin.approvals.resolution.declined': 'Declined',
+  'admin.approvals.byOn': '{name}, {date}',
+  'admin.approvals.open': 'Open',
+  'admin.approvals.openNamed': 'Open {action}',
+  'admin.approvals.empty':
+    'Nothing waits for you. A call an action’s rule holds for a person shows here.',
+  'admin.approvals.emptyDecided': 'Nothing decided yet.',
+  'admin.approvals.facts.who': 'Asked by',
+  'admin.approvals.facts.door': 'Through',
+  'admin.approvals.facts.when': 'Asked',
+  'admin.approvals.facts.ref': 'Reference',
+  'admin.approvals.does': 'What it does',
+  'admin.approvals.input': 'What it asks',
+  'admin.approvals.why': 'Why it waits',
+  'admin.approvals.runsAs':
+    'Approved, it runs as {name}, who asked. The audit log names you beside them.',
+  'admin.approvals.editHelp':
+    'Your edits run in place of what was asked, and the audit log says so.',
+  'admin.approvals.decline': 'Decline',
+  'admin.approvals.edit': 'Edit',
+  'admin.approvals.approve': 'Approve',
+  'admin.approvals.approveEdited': 'Approve with my edits',
+  'admin.approvals.approved.title': 'Approved by {by}, {date}',
+  'admin.approvals.edited.title': 'Approved with edits by {by}, {date}',
+  'admin.approvals.ranAs': 'It ran as {name}, who asked, approved by {by}.',
+  'admin.approvals.declined.title': 'Declined by {by}, {date}',
+  'admin.approvals.declined.body': 'It didn’t run.',
+  'admin.approvals.ask.title': 'Approve “{action}”?',
+  'admin.approvals.ask.edited': 'It runs with your edits, not as it was asked.',
+  'admin.approvals.ask.undo':
+    'It runs once. Undo it with the action that reverses it, if there is one.',
+  'admin.approvals.askDecline.title': 'Decline “{action}”?',
+  'admin.approvals.askDecline.change': 'It doesn’t run, and moves to Decided.',
+  'admin.approvals.askDecline.undo': 'This can’t be undone. Whoever asked can ask again.',
+  'admin.approvals.audit.askedBy': 'Asked by {name}',
+  'admin.approvals.audit.approvedBy': 'Approved by {name}',
+};

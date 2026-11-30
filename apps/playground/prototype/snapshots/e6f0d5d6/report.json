@@ -1,0 +1,41 @@
+{
+  "commit": "e6f0d5d6",
+  "createdAt": "2026-10-27T14:09:51.050Z",
+  "scene": "workbench-simple-editorial*",
+  "design": "4eb6b36953e7d6a78ff0e1dc088086843b9852ec92e7b16ec920a6b21559730e",
+  "themes": [
+    "neutral",
+    "soft"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "workbench-simple-editorial",
+      "title": "Workbench › Simple · the precision direction, home and decision",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "e6f0d5d6/workbench-simple-editorial.neutral.png",
+        "neutral.dark": "e6f0d5d6/workbench-simple-editorial.neutral.dark.png",
+        "soft": "e6f0d5d6/workbench-simple-editorial.soft.png"
+      }
+    },
+    {
+      "key": "workbench-simple-editorial-narrow",
+      "title": "Workbench › Simple · the precision direction at phone width",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "e6f0d5d6/workbench-simple-editorial-narrow.neutral.png",
+        "neutral.dark": "e6f0d5d6/workbench-simple-editorial-narrow.neutral.dark.png",
+        "soft": "e6f0d5d6/workbench-simple-editorial-narrow.soft.png"
+      }
+    }
+  ],
+  "problems": []
+}

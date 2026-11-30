@@ -1,0 +1,28 @@
+{
+  "commit": "7e2a33ea",
+  "createdAt": "2026-11-17T20:53:56.330Z",
+  "scene": "design-ui-icon",
+  "design": "6a9abd4fe34dcff0c3a1bf632440eb70f19b914dab873248dfb1cf047d14729e",
+  "themes": [
+    "playground"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "design-ui-icon",
+      "title": "Design › App › Icon",
+      "surface": "app",
+      "frame": "tablet",
+      "screenshots": {
+        "playground": "7e2a33ea/design-ui-icon.playground.png",
+        "playground.dark": "7e2a33ea/design-ui-icon.playground.dark.png"
+      }
+    }
+  ],
+  "problems": []
+}

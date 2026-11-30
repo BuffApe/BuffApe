@@ -1,0 +1,19 @@
+{
+  "admin.people.tabs.consent": "Consentimiento",
+  "admin.consent.sub": "Lo que aceptaron los miembros y cómo se comprobó. Los miembros dan y retiran el consentimiento en la app; nada de aquí lo cambia.",
+  "admin.consent.listLabel": "Registros de consentimiento",
+  "admin.consent.cols.kind": "Consentimiento",
+  "admin.consent.cols.method": "Comprobado con",
+  "admin.consent.cols.text": "Texto leído",
+  "admin.consent.cols.given": "Dado por",
+  "admin.consent.cols.state": "Estado",
+  "admin.consent.about": "Para {name}",
+  "admin.consent.aboutAccount": "Para la cuenta",
+  "admin.consent.version": "Versión {version}",
+  "admin.consent.method.test": "Prueba (solo en desarrollo)",
+  "admin.consent.method.seed": "Datos de ejemplo (una semilla)",
+  "admin.consent.given": "Dado",
+  "admin.consent.withdrawn": "Retirado",
+  "admin.consent.withdrawnBy": "Por {name}, {date}",
+  "admin.consent.empty": "Todavía no hay consentimientos registrados."
+}

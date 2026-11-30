@@ -1,0 +1,545 @@
+{
+  "commit": "8757893",
+  "createdAt": "2026-10-13T00:34:11.479Z",
+  "themes": [
+    "neutral",
+    "soft"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "sign-in",
+      "title": "Sign-in",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "8757893/sign-in.neutral.png",
+        "neutral.dark": "8757893/sign-in.neutral.dark.png",
+        "soft": "8757893/sign-in.soft.png"
+      }
+    },
+    {
+      "key": "notes-empty",
+      "title": "Notes · empty",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "8757893/notes-empty.neutral.png",
+        "neutral.dark": "8757893/notes-empty.neutral.dark.png",
+        "soft": "8757893/notes-empty.soft.png"
+      }
+    },
+    {
+      "key": "notes",
+      "title": "Notes · with notes",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "8757893/notes.neutral.png",
+        "neutral.dark": "8757893/notes.neutral.dark.png",
+        "soft": "8757893/notes.soft.png"
+      }
+    },
+    {
+      "key": "notes-scaled",
+      "title": "Notes · scale 1.3",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "8757893/notes-scaled.neutral.png",
+        "neutral.dark": "8757893/notes-scaled.neutral.dark.png",
+        "soft": "8757893/notes-scaled.soft.png"
+      }
+    },
+    {
+      "key": "notes-tablet",
+      "title": "Notes · tablet",
+      "surface": "app",
+      "frame": "tablet",
+      "screenshots": {
+        "neutral": "8757893/notes-tablet.neutral.png",
+        "neutral.dark": "8757893/notes-tablet.neutral.dark.png",
+        "soft": "8757893/notes-tablet.soft.png"
+      }
+    },
+    {
+      "key": "settings",
+      "title": "Settings",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "8757893/settings.neutral.png",
+        "neutral.dark": "8757893/settings.neutral.dark.png",
+        "soft": "8757893/settings.soft.png"
+      }
+    },
+    {
+      "key": "admin-notes",
+      "title": "Notes · every account",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/admin-notes.neutral.png",
+        "neutral.dark": "8757893/admin-notes.neutral.dark.png",
+        "soft": "8757893/admin-notes.soft.png"
+      }
+    },
+    {
+      "key": "content-items",
+      "title": "Content · items",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/content-items.neutral.png",
+        "neutral.dark": "8757893/content-items.neutral.dark.png",
+        "soft": "8757893/content-items.soft.png"
+      }
+    },
+    {
+      "key": "content-item",
+      "title": "Content · an item: draft, languages, history",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/content-item.neutral.png",
+        "neutral.dark": "8757893/content-item.neutral.dark.png",
+        "soft": "8757893/content-item.soft.png"
+      }
+    },
+    {
+      "key": "content-item-outdated",
+      "title": "Content · an outdated translation",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/content-item-outdated.neutral.png",
+        "neutral.dark": "8757893/content-item-outdated.neutral.dark.png",
+        "soft": "8757893/content-item-outdated.soft.png"
+      }
+    },
+    {
+      "key": "content-item-add-language",
+      "title": "Content · add a language",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/content-item-add-language.neutral.png",
+        "neutral.dark": "8757893/content-item-add-language.neutral.dark.png",
+        "soft": "8757893/content-item-add-language.soft.png"
+      }
+    },
+    {
+      "key": "content-compare",
+      "title": "Content · compare two versions",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/content-compare.neutral.png",
+        "neutral.dark": "8757893/content-compare.neutral.dark.png",
+        "soft": "8757893/content-compare.soft.png"
+      }
+    },
+    {
+      "key": "content-edit",
+      "title": "Content · edit a draft",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/content-edit.neutral.png",
+        "neutral.dark": "8757893/content-edit.neutral.dark.png",
+        "soft": "8757893/content-edit.soft.png"
+      }
+    },
+    {
+      "key": "content-edit-refused",
+      "title": "Content · edit a draft, refused",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/content-edit-refused.neutral.png",
+        "neutral.dark": "8757893/content-edit-refused.neutral.dark.png",
+        "soft": "8757893/content-edit-refused.soft.png"
+      }
+    },
+    {
+      "key": "content-sets",
+      "title": "Content · sets",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/content-sets.neutral.png",
+        "neutral.dark": "8757893/content-sets.neutral.dark.png",
+        "soft": "8757893/content-sets.soft.png"
+      }
+    },
+    {
+      "key": "content-sets-new",
+      "title": "Content · new set",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/content-sets-new.neutral.png",
+        "neutral.dark": "8757893/content-sets-new.neutral.dark.png",
+        "soft": "8757893/content-sets-new.soft.png"
+      }
+    },
+    {
+      "key": "content-set-add-drafts",
+      "title": "Content · a new set: add drafts",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/content-set-add-drafts.neutral.png",
+        "neutral.dark": "8757893/content-set-add-drafts.neutral.dark.png",
+        "soft": "8757893/content-set-add-drafts.soft.png"
+      }
+    },
+    {
+      "key": "content-set-drafting",
+      "title": "Content · a set being drafted (sent back once)",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/content-set-drafting.neutral.png",
+        "neutral.dark": "8757893/content-set-drafting.neutral.dark.png",
+        "soft": "8757893/content-set-drafting.soft.png"
+      }
+    },
+    {
+      "key": "content-set-submit",
+      "title": "Content · submit a set for review",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/content-set-submit.neutral.png",
+        "neutral.dark": "8757893/content-set-submit.neutral.dark.png",
+        "soft": "8757893/content-set-submit.soft.png"
+      }
+    },
+    {
+      "key": "content-set-in-review",
+      "title": "Content · a set in review",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/content-set-in-review.neutral.png",
+        "neutral.dark": "8757893/content-set-in-review.neutral.dark.png",
+        "soft": "8757893/content-set-in-review.soft.png"
+      }
+    },
+    {
+      "key": "content-set-live",
+      "title": "Content · a live set",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/content-set-live.neutral.png",
+        "neutral.dark": "8757893/content-set-live.neutral.dark.png",
+        "soft": "8757893/content-set-live.soft.png"
+      }
+    },
+    {
+      "key": "content-set-roll-back",
+      "title": "Content · roll back a set",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/content-set-roll-back.neutral.png",
+        "neutral.dark": "8757893/content-set-roll-back.neutral.dark.png",
+        "soft": "8757893/content-set-roll-back.soft.png"
+      }
+    },
+    {
+      "key": "content-set-rolled-back",
+      "title": "Content · a rolled-back set",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/content-set-rolled-back.neutral.png",
+        "neutral.dark": "8757893/content-set-rolled-back.neutral.dark.png",
+        "soft": "8757893/content-set-rolled-back.soft.png"
+      }
+    },
+    {
+      "key": "runs",
+      "title": "Runs · every status",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/runs.neutral.png",
+        "neutral.dark": "8757893/runs.neutral.dark.png",
+        "soft": "8757893/runs.soft.png"
+      }
+    },
+    {
+      "key": "runs-empty",
+      "title": "Runs · none yet",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/runs-empty.neutral.png",
+        "neutral.dark": "8757893/runs-empty.neutral.dark.png",
+        "soft": "8757893/runs-empty.soft.png"
+      }
+    },
+    {
+      "key": "runs-start",
+      "title": "Runs · start a run, with its estimate",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/runs-start.neutral.png",
+        "neutral.dark": "8757893/runs-start.neutral.dark.png",
+        "soft": "8757893/runs-start.soft.png"
+      }
+    },
+    {
+      "key": "runs-start-no-estimate",
+      "title": "Runs · start a run, no estimate yet",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/runs-start-no-estimate.neutral.png",
+        "neutral.dark": "8757893/runs-start-no-estimate.neutral.dark.png",
+        "soft": "8757893/runs-start-no-estimate.soft.png"
+      }
+    },
+    {
+      "key": "runs-start-refused",
+      "title": "Runs · start a run, input refused",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/runs-start-refused.neutral.png",
+        "neutral.dark": "8757893/runs-start-refused.neutral.dark.png",
+        "soft": "8757893/runs-start-refused.soft.png"
+      }
+    },
+    {
+      "key": "run-working",
+      "title": "Run · working",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/run-working.neutral.png",
+        "neutral.dark": "8757893/run-working.neutral.dark.png",
+        "soft": "8757893/run-working.soft.png"
+      }
+    },
+    {
+      "key": "run-cancel",
+      "title": "Run · cancelling asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/run-cancel.neutral.png",
+        "neutral.dark": "8757893/run-cancel.neutral.dark.png",
+        "soft": "8757893/run-cancel.soft.png"
+      }
+    },
+    {
+      "key": "run-done",
+      "title": "Run · done: items with checks, QA and cost",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/run-done.neutral.png",
+        "neutral.dark": "8757893/run-done.neutral.dark.png",
+        "soft": "8757893/run-done.soft.png"
+      }
+    },
+    {
+      "key": "run-failed",
+      "title": "Run · failed",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/run-failed.neutral.png",
+        "neutral.dark": "8757893/run-failed.neutral.dark.png",
+        "soft": "8757893/run-failed.soft.png"
+      }
+    },
+    {
+      "key": "qa-review",
+      "title": "Set review · QA report, one item flagged",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/qa-review.neutral.png",
+        "neutral.dark": "8757893/qa-review.neutral.dark.png",
+        "soft": "8757893/qa-review.soft.png"
+      }
+    },
+    {
+      "key": "qa-send-back-item",
+      "title": "Set review · send one item back",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/qa-send-back-item.neutral.png",
+        "neutral.dark": "8757893/qa-send-back-item.neutral.dark.png",
+        "soft": "8757893/qa-send-back-item.soft.png"
+      }
+    },
+    {
+      "key": "qa-regenerating",
+      "title": "Set review · one item regenerating",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/qa-regenerating.neutral.png",
+        "neutral.dark": "8757893/qa-regenerating.neutral.dark.png",
+        "soft": "8757893/qa-regenerating.soft.png"
+      }
+    },
+    {
+      "key": "qa-approve-flagged",
+      "title": "Set review · approve with a flagged item",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/qa-approve-flagged.neutral.png",
+        "neutral.dark": "8757893/qa-approve-flagged.neutral.dark.png",
+        "soft": "8757893/qa-approve-flagged.soft.png"
+      }
+    },
+    {
+      "key": "provenance",
+      "title": "Provenance · a generated tip, approved flagged",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/provenance.neutral.png",
+        "neutral.dark": "8757893/provenance.neutral.dark.png",
+        "soft": "8757893/provenance.soft.png"
+      }
+    },
+    {
+      "key": "provenance-by-hand",
+      "title": "Provenance · a tip a person wrote",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/provenance-by-hand.neutral.png",
+        "neutral.dark": "8757893/provenance-by-hand.neutral.dark.png",
+        "soft": "8757893/provenance-by-hand.soft.png"
+      }
+    },
+    {
+      "key": "ops-switches",
+      "title": "Kill switches · all on",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/ops-switches.neutral.png",
+        "neutral.dark": "8757893/ops-switches.neutral.dark.png",
+        "soft": "8757893/ops-switches.soft.png"
+      }
+    },
+    {
+      "key": "ops-switch-off-asking",
+      "title": "Kill switches · switching one off asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/ops-switch-off-asking.neutral.png",
+        "neutral.dark": "8757893/ops-switch-off-asking.neutral.dark.png",
+        "soft": "8757893/ops-switch-off-asking.soft.png"
+      }
+    },
+    {
+      "key": "ops-switches-one-off",
+      "title": "Kill switches · one off, with the console’s banner",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/ops-switches-one-off.neutral.png",
+        "neutral.dark": "8757893/ops-switches-one-off.neutral.dark.png",
+        "soft": "8757893/ops-switches-one-off.soft.png"
+      }
+    },
+    {
+      "key": "ops-switch-on-asking",
+      "title": "Kill switches · switching it back on asks too",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/ops-switch-on-asking.neutral.png",
+        "neutral.dark": "8757893/ops-switch-on-asking.neutral.dark.png",
+        "soft": "8757893/ops-switch-on-asking.soft.png"
+      }
+    },
+    {
+      "key": "ai-calls",
+      "title": "AI › Calls · totals, streamed calls, a fallback pair",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/ai-calls.neutral.png",
+        "neutral.dark": "8757893/ai-calls.neutral.dark.png",
+        "soft": "8757893/ai-calls.soft.png"
+      }
+    },
+    {
+      "key": "ai-calls-session",
+      "title": "AI › Calls · one session, while a switch is off",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/ai-calls-session.neutral.png",
+        "neutral.dark": "8757893/ai-calls-session.neutral.dark.png",
+        "soft": "8757893/ai-calls-session.soft.png"
+      }
+    },
+    {
+      "key": "ai-call-streamed",
+      "title": "AI › a streamed call: steps, tool calls and the product’s checks (audited)",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/ai-call-streamed.neutral.png",
+        "neutral.dark": "8757893/ai-call-streamed.neutral.dark.png",
+        "soft": "8757893/ai-call-streamed.soft.png"
+      }
+    },
+    {
+      "key": "ai-call-switched-off",
+      "title": "AI › a call while its switch was off",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "8757893/ai-call-switched-off.neutral.png",
+        "neutral.dark": "8757893/ai-call-switched-off.neutral.dark.png",
+        "soft": "8757893/ai-call-switched-off.soft.png"
+      }
+    },
+    {
+      "key": "notes-suggest-typed",
+      "title": "Notes · suggest a title, the title streamed back",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "8757893/notes-suggest-typed.neutral.png",
+        "neutral.dark": "8757893/notes-suggest-typed.neutral.dark.png",
+        "soft": "8757893/notes-suggest-typed.soft.png"
+      }
+    },
+    {
+      "key": "notes-suggest-ai-off",
+      "title": "Notes · suggest a title, AI switched off",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "8757893/notes-suggest-ai-off.neutral.png",
+        "neutral.dark": "8757893/notes-suggest-ai-off.neutral.dark.png",
+        "soft": "8757893/notes-suggest-ai-off.soft.png"
+      }
+    }
+  ],
+  "problems": []
+}

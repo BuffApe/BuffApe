@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "{{name}}",
+    "slug": "{{name}}",
+    "version": "0.1.0",
+    "scheme": "{{name}}",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.example.{{appId}}",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.example.{{appId}}"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": ["expo-router", "expo-secure-store", "expo-localization"]
+  }
+}

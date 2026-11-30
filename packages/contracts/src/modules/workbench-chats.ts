@@ -1,0 +1,127 @@
+import { z } from 'zod';
+import { AGENT_IDS, WORK } from './workbench-agents.ts';
+import { turnChoiceSchema } from './workbench-turn-choice.ts';
+import { turnFactSchema } from './workbench-turn-fact.ts';
+
+export * from './workbench-turn-choice.ts';
+export * from './workbench-turn-fact.ts';
+
+const refusalReasonSchema = z.enum(['redirect', 'monitor', 'taskOutput', 'command', 'permission']);
+export type ChatRefusalReason = z.infer<typeof refusalReasonSchema>;
+
+export const chatEventSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('text'), text: z.string() }),
+  z.object({
+    kind: z.literal('tool'),
+    name: z.string(),
+    target: z.string().optional(),
+    id: z.string().optional(),
+    verb: z.enum(['read', 'edit', 'write', 'search', 'ran', 'other']).optional(),
+    targets: z.array(z.string()).optional(),
+    refused: z.boolean().optional(),
+  }),
+  z.object({ kind: z.literal('refused'), id: z.string(), reason: refusalReasonSchema.optional() }),
+  z.object({ kind: z.literal('file'), path: z.string() }),
+  z.object({ kind: z.literal('error'), message: z.string(), signedOut: z.boolean().optional() }),
+  z.object({ kind: z.literal('done'), session: z.string().optional() }),
+]);
+export type ChatEvent = z.infer<typeof chatEventSchema>;
+export const chatIdSchema = z.string().regex(/^[a-z0-9-]{1,40}$/);
+export const chatSchema = z.object({
+  id: chatIdSchema,
+  title: z.string(),
+  work: z.enum([...WORK, 'loop']),
+  page: z.string(),
+  change: z
+    .string()
+    .regex(/^C-\d{3,}$/)
+    .optional(),
+  agent: z.enum(AGENT_IDS),
+  session: z.string().optional(),
+  state: z.enum(['idle', 'running', 'failed']),
+  /** Added on every read from the record; absent on older studios and before any turn. */
+  turn: turnFactSchema.optional(),
+  messages: z.array(
+    z.object({
+      from: z.enum(['you', 'agent', 'system']),
+      text: z.string(),
+      detail: z.string().optional(),
+      by: z.string().min(1).optional(),
+      /** A person's comment on the chat: never a turn's prompt. */
+      comment: z.boolean().optional(),
+      /** The studio ran the turn again by itself, once, after it died before the agent began. */
+      retry: z.boolean().optional(),
+      /** The agent ended before it read the person's message: the composer takes the words back. */
+      unsent: z.boolean().optional(),
+      agent: z.enum(AGENT_IDS).optional(),
+      at: z.iso.datetime(),
+      /** Recorded at launch on the sender's message; a takeover has its own record. */
+      turn: turnChoiceSchema.optional(),
+      /** A tool call in the product's words (UX-012, 013): paths relative to the product, a shell call's command. */
+      tool: z
+        .object({
+          verb: z.enum(['read', 'edit', 'write', 'search', 'ran', 'other']),
+          targets: z.array(z.string().max(2000)).max(50),
+          refused: z.boolean().optional(),
+          reason: refusalReasonSchema.optional(),
+        })
+        .optional(),
+      /** A permission the studio can't grant (UX-006): what the person may allow outside the studio. */
+      permission: z.object({ path: z.string(), setting: z.string(), file: z.string() }).optional(),
+      /** The turn's end (UX-050): its time measured by the studio, and the calls refused. */
+      end: z
+        .object({
+          seconds: z.number().int().nonnegative(),
+          refused: z.number().int().nonnegative().optional(),
+          failed: z.boolean().optional(),
+          /** A person stopped it (failed is set too, as before). */
+          stopped: z.boolean().optional(),
+          /** The file count is unknown when Git could not read the change checkout. */
+          unsaved: z
+            .object({
+              count: z.number().int().positive().optional(),
+            })
+            .optional(),
+        })
+        .optional(),
+    }),
+  ),
+});
+export type Chat = z.infer<typeof chatSchema>;
+/** Optional historical facts are tolerant here; chatSchema and turnChoiceSchema stay strict. */
+export const persistedChatSchema = chatSchema.extend({
+  messages: z.array(
+    chatSchema.shape.messages.element.extend({
+      turn: turnChoiceSchema.optional().catch(undefined),
+    }),
+  ),
+});
+export const newChatBody = z.object({
+  work: z.enum([...WORK, 'loop']),
+  page: z.string().max(40),
+  change: z
+    .string()
+    .regex(/^C-\d{3,}$/)
+    .optional(),
+});
+export type NewChat = z.infer<typeof newChatBody>;
+export const attachmentSchema = z.discriminatedUnion('kind', [
+  z.object({
+    kind: z.literal('image'),
+    type: z.enum(['image/png', 'image/jpeg', 'image/webp']),
+    data: z
+      .string()
+      .min(4)
+      .max(5 * 1024 * 1024)
+      .regex(/^[A-Za-z0-9+/]+={0,2}$/)
+      .refine((data) => data.length % 4 === 0),
+  }),
+  z.object({ kind: z.literal('transcript'), text: z.string().min(1).max(20_000) }),
+]);
+export type Attachment = z.infer<typeof attachmentSchema>;
+export const sendBody = z.object({
+  text: z.string().min(1).max(20_000),
+  attachments: z.array(attachmentSchema).max(8).optional(),
+});
+export const stopBody = z.object({ confirm: z.boolean().optional() });
+export const stopAnswer = z.object({ ok: z.literal(true), confirmation: z.string().optional() });

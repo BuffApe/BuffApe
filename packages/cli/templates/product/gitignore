@@ -1,0 +1,31 @@
+node_modules/
+dist/
+.turbo/
+coverage/
+*.log
+.DS_Store
+
+# Secrets and local data: never committed
+.env
+.env.*
+!.env.example
+.secrets/
+*.db
+*.sqlite
+*.dump
+*.pem
+*.key
+.ape/
+
+# Prototype screenshots: made again from their commit when needed (report.json is committed)
+prototype/snapshots/**/*.png
+
+# Tools
+.expo/
+web-build/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Personal Claude Code settings
+.claude/settings.local.json

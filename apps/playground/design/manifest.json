@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "buffcore-design-system/v1",
+  "id": "playground",
+  "name": "Playground",
+  "category": "Reference",
+  "description": "The playground's design system: the precision direction, made from the Neutral starter, its voice and its components.",
+  "source": { "type": "original", "origin": "BuffCore playground" },
+  "files": { "design": "DESIGN.md", "theme": "theme.ts" }
+}

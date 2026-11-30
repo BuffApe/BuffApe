@@ -1,0 +1,8 @@
+{"fixture":"Documented exec --json format: https://developers.openai.com/codex/noninteractive/ ; a person re-records this fixture from one real turn and confirms codex exec --help and exec resume --help before rollout. Not a live recording."}
+{"type":"thread.started","thread_id":"00000000-0000-4000-8000-000000000002"}
+{"type":"turn.started"}
+{"type":"item.started","item":{"id":"item-1","type":"command_execution","command":"git diff --stat","status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item-1","type":"command_execution","command":"git diff --stat","exit_code":0,"status":"completed"}}
+{"type":"item.completed","item":{"id":"item-2","type":"file_change","changes":[{"path":"src/example.ts","kind":"update"}],"status":"completed"}}
+{"type":"item.completed","item":{"id":"item-3","type":"agent_message","text":"Updated the example."}}
+{"type":"turn.completed","usage":{"input_tokens":100,"cached_input_tokens":0,"output_tokens":10}}

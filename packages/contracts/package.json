@@ -1,0 +1,95 @@
+{
+  "name": "@buffcore/contracts",
+  "version": "0.8.39",
+  "description": "Zod helpers for routes and WebSocket messages, and the core enums and schemas BuffCore shares.",
+  "license": "Apache-2.0",
+  "author": "BuffApe",
+  "homepage": "https://buffape.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/buffape/buffape.git",
+    "directory": "packages/contracts"
+  },
+  "bugs": {
+    "url": "https://github.com/buffape/buffape/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./audit": "./src/modules/audit.ts",
+    "./identity": "./src/modules/identity.ts",
+    "./events": "./src/modules/events.ts",
+    "./errors": "./src/modules/errors.ts",
+    "./ai": "./src/modules/ai.ts",
+    "./generation": "./src/modules/generation.ts",
+    "./environment": "./src/modules/environment.ts",
+    "./inbox": "./src/modules/inbox.ts",
+    "./profiles": "./src/modules/profiles.ts",
+    "./content": "./src/modules/content.ts",
+    "./prototype": "./src/modules/prototype.ts",
+    "./approvals": "./src/modules/approvals.ts",
+    "./realtime": "./src/modules/realtime.ts",
+    "./ops": "./src/modules/ops.ts",
+    "./devices": "./src/modules/devices.ts",
+    "./consent": "./src/modules/consent.ts",
+    "./notifications": "./src/modules/notifications.ts",
+    "./push": "./src/modules/push.ts",
+    "./services": "./src/modules/services.ts",
+    "./privacy": "./src/modules/privacy.ts",
+    "./uploads": "./src/modules/uploads.ts",
+    "./automation": "./src/modules/automation.ts",
+    "./automation-assistant": "./src/modules/automation-assistant.ts",
+    "./rules": "./src/modules/rules.ts",
+    "./analytics": "./src/modules/analytics.ts",
+    "./connect": "./src/modules/connect.ts",
+    "./gateway": "./src/modules/gateway.ts",
+    "./workbench": "./src/modules/workbench.ts"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": "./dist/index.js",
+      "./audit": "./dist/modules/audit.js",
+      "./identity": "./dist/modules/identity.js",
+      "./events": "./dist/modules/events.js",
+      "./errors": "./dist/modules/errors.js",
+      "./ai": "./dist/modules/ai.js",
+      "./generation": "./dist/modules/generation.js",
+      "./environment": "./dist/modules/environment.js",
+      "./inbox": "./dist/modules/inbox.js",
+      "./profiles": "./dist/modules/profiles.js",
+      "./content": "./dist/modules/content.js",
+      "./prototype": "./dist/modules/prototype.js",
+      "./approvals": "./dist/modules/approvals.js",
+      "./realtime": "./dist/modules/realtime.js",
+      "./ops": "./dist/modules/ops.js",
+      "./devices": "./dist/modules/devices.js",
+      "./consent": "./dist/modules/consent.js",
+      "./notifications": "./dist/modules/notifications.js",
+      "./push": "./dist/modules/push.js",
+      "./services": "./dist/modules/services.js",
+      "./privacy": "./dist/modules/privacy.js",
+      "./uploads": "./dist/modules/uploads.js",
+      "./automation": "./dist/modules/automation.js",
+      "./automation-assistant": "./dist/modules/automation-assistant.js",
+      "./rules": "./dist/modules/rules.js",
+      "./analytics": "./dist/modules/analytics.js",
+      "./connect": "./dist/modules/connect.js",
+      "./gateway": "./dist/modules/gateway.js",
+      "./workbench": "./dist/modules/workbench.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --coverage"
+  },
+  "dependencies": {
+    "zod": "4.6.5"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "core.errors.validationFailed": "Hay datos que corregir.",
+  "core.errors.unauthenticated": "Inicia sesión para continuar.",
+  "core.errors.forbidden": "No tienes acceso a esto.",
+  "core.errors.ruleRefused": "Una regla no lo permite. El propietario fija las reglas en la consola de administración.",
+  "core.errors.notFound": "No lo encontramos.",
+  "core.errors.conflict": "Esto cambió mientras trabajabas. Vuelve a cargar e inténtalo de nuevo.",
+  "core.errors.rateLimited": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
+  "core.errors.twoFactorRequired": "Activa el inicio de sesión en dos pasos para usar la consola de administración.",
+  "core.errors.badRequest": "No pudimos leer esa solicitud.",
+  "core.errors.internal": "Algo salió mal de nuestro lado. Inténtalo de nuevo en un momento.",
+  "core.mail.invalidListUnsubscribe": "Introduce una URL HTTPS válida para cancelar la suscripción.",
+  "core.addressGuard.private": "Usa un servidor con una dirección pública a la que se pueda conectar este servicio.",
+  "core.addressGuard.unresolved": "No encontramos una dirección válida para ese servidor.",
+  "core.addressGuard.port": "Ese puerto no está permitido aquí.",
+  "core.addressGuard.name": "Escribe un nombre de servidor o una dirección IP sin otros datos.",
+  "core.addressGuard.timeout": "Inténtalo de nuevo en un momento porque la búsqueda del servidor tardó demasiado.",
+  "core.addressGuard.scheme": "Esa dirección usa un protocolo que no se permite aquí, o uno menos seguro que la página de la que viene.",
+  "core.addressGuard.redirects": "Esa dirección nos redirigió demasiadas veces."
+}

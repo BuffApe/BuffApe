@@ -1,0 +1,62 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "agentGuidance": false,
+  "globalPassThroughEnv": ["VITEST_MAX_WORKERS"],
+  "tasks": {
+    "typecheck": {
+      "dependsOn": ["^typecheck"],
+      "outputs": [],
+      "outputLogs": "errors-only"
+    },
+    "transit": {
+      "dependsOn": ["^transit"]
+    },
+    "test": {
+      "dependsOn": ["transit"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/vitest.shared.ts"],
+      "outputs": ["coverage/coverage-summary.json"],
+      "env": ["APE_*", "DATABASE_URL", "REDIS_URL"],
+      "outputLogs": "errors-only"
+    },
+    "@buffcore/cli#test": {
+      "dependsOn": ["transit"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/vitest.shared.ts",
+        "$TURBO_ROOT$/pnpm-lock.yaml",
+        "$TURBO_ROOT$/packages/app-shell/src/**",
+        "$TURBO_ROOT$/packages/ui/src/**",
+        "$TURBO_ROOT$/packages/tokens/src/**",
+        "$TURBO_ROOT$/apps/playground/app/src/**",
+        "$TURBO_ROOT$/apps/playground/app/*.{js,ts,json}",
+        "$TURBO_ROOT$/apps/playground/prototype/**/*.ts",
+        "$TURBO_ROOT$/.claude/skills/**"
+      ],
+      "outputs": ["coverage/coverage-summary.json"],
+      "env": ["APE_*", "DATABASE_URL", "REDIS_URL"],
+      "outputLogs": "errors-only"
+    },
+    "build": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/tsconfig.*.json",
+        "$TURBO_ROOT$/scripts/build-package.mjs"
+      ],
+      "outputs": ["dist/**"]
+    },
+    "@buffcore/cli#build": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/tsconfig.*.json",
+        "$TURBO_ROOT$/scripts/build-package.mjs",
+        "$TURBO_ROOT$/.claude/skills/**",
+        "$TURBO_ROOT$/CHANGELOG.md"
+      ],
+      "outputs": ["dist/**", "skills/**", "CHANGELOG.md"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}

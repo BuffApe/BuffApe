@@ -1,0 +1,104 @@
+{
+  "name": "@buffcore/payments",
+  "version": "0.8.39",
+  "description": "An extension: the product's plans and one-off payments through Stripe Checkout, the customer portal to change or cancel, failed payments in the console; test mode by default.",
+  "license": "Apache-2.0",
+  "author": "BuffApe",
+  "homepage": "https://buffape.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/buffape/buffape.git",
+    "directory": "packages/payments"
+  },
+  "bugs": {
+    "url": "https://github.com/buffape/buffape/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/server.ts",
+    "./admin": "./src/admin/index.ts",
+    "./app": "./src/app/index.ts"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": "./dist/server.js",
+      "./admin": "./dist/admin/index.js",
+      "./app": "./dist/app/index.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@buffcore/contracts": "workspace:*",
+    "@buffcore/db": "workspace:*",
+    "@buffcore/i18n": "workspace:*",
+    "@buffcore/modules": "workspace:*",
+    "@buffcore/server": "workspace:*",
+    "zod": "4.6.5"
+  },
+  "peerDependencies": {
+    "@buffcore/admin-shell": "workspace:*",
+    "@buffcore/app-shell": "workspace:*",
+    "@buffcore/sdk": "workspace:*",
+    "@buffcore/ui": "workspace:*",
+    "expo-router": "*",
+    "react": ">=19",
+    "react-native": "*",
+    "react-native-unistyles": "*"
+  },
+  "peerDependenciesMeta": {
+    "@buffcore/admin-shell": {
+      "optional": true
+    },
+    "@buffcore/app-shell": {
+      "optional": true
+    },
+    "@buffcore/sdk": {
+      "optional": true
+    },
+    "@buffcore/ui": {
+      "optional": true
+    },
+    "expo-router": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-native": {
+      "optional": true
+    },
+    "react-native-unistyles": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@buffcore/admin-shell": "workspace:*",
+    "@buffcore/app-shell": "workspace:*",
+    "@buffcore/config": "workspace:*",
+    "@buffcore/sdk": "workspace:*",
+    "@buffcore/tokens": "workspace:*",
+    "@buffcore/ui": "workspace:*",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "expo-router": "57.0.25",
+    "jsdom": "30.1.2",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-svg": "15.15.4",
+    "react-native-unistyles": "3.5.2",
+    "react-native-web": "0.21.4"
+  }
+}

@@ -1,0 +1,23 @@
+# Who approves a change to these paths at merge, written by ape agents write from buffcore.config.ts's agents list
+#: change the list and run it again, never this file.
+# No owners yet: name them in the agents list (owners).
+# A git host enforces it once its branch protection requires the code owners' review; until then,
+# the pre-merge-commit hook (ape agents held) holds the merge for a person.
+/plan/places.json
+/AGENTS.md
+/package.json
+/turbo.json
+/biome.json
+/tsconfig.base.json
+/vitest.shared.ts
+/.github/
+/.githooks/
+/secrets-allow.txt
+/buffcore.config.ts
+/.claude/settings.json
+/opencode.json
+/.codex/config.toml
+/.github/CODEOWNERS
+/infra/agent/compose.yml
+/infra/agent/Dockerfile
+/infra/agent/proxy.mjs

@@ -1,0 +1,261 @@
+{
+  "commit": "2a2867df",
+  "createdAt": "2026-10-27T19:26:34.874Z",
+  "scene": "workbench-full*",
+  "design": "4eb6b36953e7d6a78ff0e1dc088086843b9852ec92e7b16ec920a6b21559730e",
+  "themes": [
+    "neutral",
+    "soft"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "workbench-full-home",
+      "title": "Workbench › Full · the product, what needs you, the chats",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "2a2867df/workbench-full-home.neutral.png",
+        "neutral.dark": "2a2867df/workbench-full-home.neutral.dark.png",
+        "soft": "2a2867df/workbench-full-home.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-prototype",
+      "title": "Workbench › Full · the prototype, standalone: web, mobile, admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "2a2867df/workbench-full-prototype.neutral.png",
+        "neutral.dark": "2a2867df/workbench-full-prototype.neutral.dark.png",
+        "soft": "2a2867df/workbench-full-prototype.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-board",
+      "title": "Workbench › Full · the board: every change in parallel",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "2a2867df/workbench-full-board.neutral.png",
+        "neutral.dark": "2a2867df/workbench-full-board.neutral.dark.png",
+        "soft": "2a2867df/workbench-full-board.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-chats",
+      "title": "Workbench › Full · one chat per change",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "2a2867df/workbench-full-chats.neutral.png",
+        "neutral.dark": "2a2867df/workbench-full-chats.neutral.dark.png",
+        "soft": "2a2867df/workbench-full-chats.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-milestone",
+      "title": "Workbench › Full · a milestone, with the same room tabs",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "2a2867df/workbench-full-milestone.neutral.png",
+        "neutral.dark": "2a2867df/workbench-full-milestone.neutral.dark.png",
+        "soft": "2a2867df/workbench-full-milestone.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-room",
+      "title": "Workbench › Full · the chat and the change, side by side",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "2a2867df/workbench-full-room.neutral.png",
+        "neutral.dark": "2a2867df/workbench-full-room.neutral.dark.png",
+        "soft": "2a2867df/workbench-full-room.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-app",
+      "title": "Workbench › Full · the app, on iPhone 16 Pro",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "2a2867df/workbench-full-app.neutral.png",
+        "neutral.dark": "2a2867df/workbench-full-app.neutral.dark.png",
+        "soft": "2a2867df/workbench-full-app.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-app-web",
+      "title": "Workbench › Full · the app in this browser",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "2a2867df/workbench-full-app-web.neutral.png",
+        "neutral.dark": "2a2867df/workbench-full-app-web.neutral.dark.png",
+        "soft": "2a2867df/workbench-full-app-web.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-app-cloud",
+      "title": "Workbench › Full · the app on a cloud phone",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "2a2867df/workbench-full-app-cloud.neutral.png",
+        "neutral.dark": "2a2867df/workbench-full-app-cloud.neutral.dark.png",
+        "soft": "2a2867df/workbench-full-app-cloud.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-app-joined",
+      "title": "Workbench › Full · the waitlist, joined",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "2a2867df/workbench-full-app-joined.neutral.png",
+        "neutral.dark": "2a2867df/workbench-full-app-joined.neutral.dark.png",
+        "soft": "2a2867df/workbench-full-app-joined.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-devices",
+      "title": "Workbench › Full · the phones the app runs on",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "2a2867df/workbench-full-devices.neutral.png",
+        "neutral.dark": "2a2867df/workbench-full-devices.neutral.dark.png",
+        "soft": "2a2867df/workbench-full-devices.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-cloud",
+      "title": "Workbench › Full · this computer, and what the cloud adds",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "2a2867df/workbench-full-cloud.neutral.png",
+        "neutral.dark": "2a2867df/workbench-full-cloud.neutral.dark.png",
+        "soft": "2a2867df/workbench-full-cloud.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-plan",
+      "title": "Workbench › Full · the change plan, beside its chat",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "2a2867df/workbench-full-plan.neutral.png",
+        "neutral.dark": "2a2867df/workbench-full-plan.neutral.dark.png",
+        "soft": "2a2867df/workbench-full-plan.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-checks",
+      "title": "Workbench › Full · what passed before it reached you",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "2a2867df/workbench-full-checks.neutral.png",
+        "neutral.dark": "2a2867df/workbench-full-checks.neutral.dark.png",
+        "soft": "2a2867df/workbench-full-checks.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-review",
+      "title": "Workbench › Full · the review: the prototype and the decision",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "2a2867df/workbench-full-review.neutral.png",
+        "neutral.dark": "2a2867df/workbench-full-review.neutral.dark.png",
+        "soft": "2a2867df/workbench-full-review.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-review-visual",
+      "title": "Workbench › Full · the visual diff, on the phone",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "2a2867df/workbench-full-review-visual.neutral.png",
+        "neutral.dark": "2a2867df/workbench-full-review-visual.neutral.dark.png",
+        "soft": "2a2867df/workbench-full-review-visual.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-review-comment",
+      "title": "Workbench › Full · a comment on a scene, in the chat",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "2a2867df/workbench-full-review-comment.neutral.png",
+        "neutral.dark": "2a2867df/workbench-full-review-comment.neutral.dark.png",
+        "soft": "2a2867df/workbench-full-review-comment.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-approved",
+      "title": "Workbench › Full · approved at the commit, ready to build",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "2a2867df/workbench-full-approved.neutral.png",
+        "neutral.dark": "2a2867df/workbench-full-approved.neutral.dark.png",
+        "soft": "2a2867df/workbench-full-approved.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-build",
+      "title": "Workbench › Full · the build that matches the prototype",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "2a2867df/workbench-full-build.neutral.png",
+        "neutral.dark": "2a2867df/workbench-full-build.neutral.dark.png",
+        "soft": "2a2867df/workbench-full-build.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-ship",
+      "title": "Workbench › Full · launch the commit, the gate locked",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "2a2867df/workbench-full-ship.neutral.png",
+        "neutral.dark": "2a2867df/workbench-full-ship.neutral.dark.png",
+        "soft": "2a2867df/workbench-full-ship.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-narrow",
+      "title": "Workbench › Full at phone width · the chats",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "2a2867df/workbench-full-narrow.neutral.png",
+        "neutral.dark": "2a2867df/workbench-full-narrow.neutral.dark.png",
+        "soft": "2a2867df/workbench-full-narrow.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-room-narrow",
+      "title": "Workbench › Full at phone width · the chat",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "2a2867df/workbench-full-room-narrow.neutral.png",
+        "neutral.dark": "2a2867df/workbench-full-room-narrow.neutral.dark.png",
+        "soft": "2a2867df/workbench-full-room-narrow.soft.png"
+      }
+    }
+  ],
+  "problems": []
+}

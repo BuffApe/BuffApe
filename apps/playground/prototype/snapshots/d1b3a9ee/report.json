@@ -1,0 +1,208 @@
+{
+  "commit": "d1b3a9ee",
+  "createdAt": "2026-11-01T19:36:09.550Z",
+  "scene": "studio-*",
+  "design": "2a9ff87dd477dc24bc34ce197321035f0aef791d3ca1c6a7e0c2979c3a3549ea",
+  "themes": [
+    "playground"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "studio-fresh",
+      "title": "01 · A fresh product",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "d1b3a9ee/studio-fresh.playground.png",
+        "playground.dark": "d1b3a9ee/studio-fresh.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-new-project",
+      "title": "02 · New project",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "d1b3a9ee/studio-new-project.playground.png",
+        "playground.dark": "d1b3a9ee/studio-new-project.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-agents",
+      "title": "03 · Agents: who does what",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "d1b3a9ee/studio-agents.playground.png",
+        "playground.dark": "d1b3a9ee/studio-agents.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-brief",
+      "title": "04 · The brief",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "d1b3a9ee/studio-brief.playground.png",
+        "playground.dark": "d1b3a9ee/studio-brief.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-autopilot",
+      "title": "05 · Autopilot: choices made for you",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "d1b3a9ee/studio-autopilot.playground.png",
+        "playground.dark": "d1b3a9ee/studio-autopilot.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-plan",
+      "title": "06 · The plan and extensions",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "d1b3a9ee/studio-plan.playground.png",
+        "playground.dark": "d1b3a9ee/studio-plan.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-brand",
+      "title": "07 · Three brand directions",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "d1b3a9ee/studio-brand.playground.png",
+        "playground.dark": "d1b3a9ee/studio-brand.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-brand-picked",
+      "title": "08 · A direction, refined",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "d1b3a9ee/studio-brand-picked.playground.png",
+        "playground.dark": "d1b3a9ee/studio-brand-picked.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-journeys",
+      "title": "09 · Journeys per role",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "d1b3a9ee/studio-journeys.playground.png",
+        "playground.dark": "d1b3a9ee/studio-journeys.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-proto-v1",
+      "title": "10 · Prototype v1, playing",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "d1b3a9ee/studio-proto-v1.playground.png",
+        "playground.dark": "d1b3a9ee/studio-proto-v1.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-proto-comment",
+      "title": "11 · A comment on a component",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "d1b3a9ee/studio-proto-comment.playground.png",
+        "playground.dark": "d1b3a9ee/studio-proto-comment.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-proto-v2",
+      "title": "12 · Draft v2, compared",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "d1b3a9ee/studio-proto-v2.playground.png",
+        "playground.dark": "d1b3a9ee/studio-proto-v2.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-approved",
+      "title": "13 · v2 approved",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "d1b3a9ee/studio-approved.playground.png",
+        "playground.dark": "d1b3a9ee/studio-approved.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-proto-states",
+      "title": "14 · The prototype’s data states",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "d1b3a9ee/studio-proto-states.playground.png",
+        "playground.dark": "d1b3a9ee/studio-proto-states.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-proto-lanes",
+      "title": "15 · Prototype lanes",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "d1b3a9ee/studio-proto-lanes.playground.png",
+        "playground.dark": "d1b3a9ee/studio-proto-lanes.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-proto-drift",
+      "title": "16 · A lane behind Main",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "d1b3a9ee/studio-proto-drift.playground.png",
+        "playground.dark": "d1b3a9ee/studio-proto-drift.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-fs-tablet",
+      "title": "17 · Full screen, on a tablet",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "d1b3a9ee/studio-fs-tablet.playground.png",
+        "playground.dark": "d1b3a9ee/studio-fs-tablet.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-fs-overview",
+      "title": "18 · Full screen, every screen",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "d1b3a9ee/studio-fs-overview.playground.png",
+        "playground.dark": "d1b3a9ee/studio-fs-overview.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-fs-change",
+      "title": "19 · Planning a change, full screen",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "d1b3a9ee/studio-fs-change.playground.png",
+        "playground.dark": "d1b3a9ee/studio-fs-change.playground.dark.png"
+      }
+    }
+  ],
+  "problems": []
+}

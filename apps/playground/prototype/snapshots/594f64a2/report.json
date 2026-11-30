@@ -1,0 +1,74 @@
+{
+  "commit": "594f64a2",
+  "createdAt": "2026-10-23T19:12:04.585Z",
+  "scene": "status*",
+  "design": "fe99ca7bbec15ed218ef1afc7a9d87a36a53517bcbd4b6bd49cbc92a024f363e",
+  "themes": [
+    "neutral",
+    "soft"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "status",
+      "title": "Operations › Status · the worker down, a provider degraded, push unknown",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "594f64a2/status.neutral.png",
+        "neutral.dark": "594f64a2/status.neutral.dark.png",
+        "soft": "594f64a2/status.soft.png"
+      }
+    },
+    {
+      "key": "status-fresh",
+      "title": "Operations › Status · just started: never heard from is Unknown, a backup failed",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "594f64a2/status-fresh.neutral.png",
+        "neutral.dark": "594f64a2/status-fresh.neutral.dark.png",
+        "soft": "594f64a2/status-fresh.soft.png"
+      }
+    },
+    {
+      "key": "status-lines",
+      "title": "Operations › Status · the playground’s extensions add their lines, all healthy",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "594f64a2/status-lines.neutral.png",
+        "neutral.dark": "594f64a2/status-lines.neutral.dark.png",
+        "soft": "594f64a2/status-lines.soft.png"
+      }
+    },
+    {
+      "key": "status-lines-down",
+      "title": "Operations › Status · an extension’s line down, another never reported (Unknown)",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "594f64a2/status-lines-down.neutral.png",
+        "neutral.dark": "594f64a2/status-lines-down.neutral.dark.png",
+        "soft": "594f64a2/status-lines-down.soft.png"
+      }
+    },
+    {
+      "key": "status-lines-many",
+      "title": "Operations › Status · many modules, the worst first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "594f64a2/status-lines-many.neutral.png",
+        "neutral.dark": "594f64a2/status-lines-many.neutral.dark.png",
+        "soft": "594f64a2/status-lines-many.soft.png"
+      }
+    }
+  ],
+  "problems": []
+}

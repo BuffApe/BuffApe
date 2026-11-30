@@ -1,0 +1,12 @@
+{
+  "ai.actions.save_profile_draft": "Guardar un borrador de perfil de IA",
+  "ai.actions.discard_profile_draft": "Descartar un borrador de perfil de IA",
+  "ai.actions.start_replay": "Comparar un borrador de perfil de IA con la versión publicada",
+  "ai.actions.publish_profile": "Publicar un perfil de IA",
+  "ai.actions.roll_back_profile": "Restaurar el perfil de IA anterior",
+  "ai.errors.profileRefused": "Este perfil no puede funcionar aquí para este propósito. Comprueba que cada modelo esté autorizado para su clase y configurado.",
+  "ai.errors.replayNeeded": "Primero compara el borrador con la versión publicada: cambiaron sus modelos, la forma de elegir o las instrucciones.",
+  "ai.errors.draftUnchanged": "El borrador es igual a la versión publicada.",
+  "ai.errors.replayNoCases": "No hay nada con qué comparar: ninguna llamada registrada que pueda usar y ningún conjunto de prueba en este idioma.",
+  "ai.errors.rollBackStale": "Se publicó otra cosa desde que abriste esta página. Vuelve a abrir el historial."
+}

@@ -1,0 +1,22 @@
+{
+  "admin.jobs.title": "Tareas fallidas",
+  "admin.jobs.sub": "Trabajo que el servidor hace en segundo plano y que falló tras sus reintentos. Vuelve a ejecutar una cuando su causa esté resuelta, o descártala.",
+  "admin.jobs.keep": "Una tarea fallida espera aquí {days, number} días tras su último intento y luego se descarta. Se va antes si se borran los datos de la persona a la que se refiere.",
+  "admin.jobs.cols.job": "Tarea",
+  "admin.jobs.cols.error": "Último error",
+  "admin.jobs.cols.failed": "Falló",
+  "admin.jobs.cols.decide": "Decidir",
+  "admin.jobs.tries": "{count, plural, one {Se ejecutó # vez} other {Se ejecutó # veces}}",
+  "admin.jobs.noError": "No se registró ningún error.",
+  "admin.jobs.dropsOn": "Se descartará el {date}",
+  "admin.jobs.retry": "Volver a ejecutar",
+  "admin.jobs.retryNamed": "Volver a ejecutar {name}",
+  "admin.jobs.drop": "Descartar",
+  "admin.jobs.dropNamed": "Descartar {name}",
+  "admin.jobs.empty": "Ninguna tarea ha fallado. Cada una terminó o se sigue reintentando.",
+  "admin.jobs.ask.retry.title": "¿Volver a ejecutar {name}?",
+  "admin.jobs.ask.retry.change": "Se ejecuta ahora, con sus intentos de nuevo. Si vuelve a fallar, regresa aquí.",
+  "admin.jobs.ask.drop.title": "¿Descartar {name}?",
+  "admin.jobs.ask.drop.change": "No se ejecuta nunca y sale de esta lista.",
+  "admin.jobs.ask.drop.undo": "No se puede deshacer: lo que habría hecho no ocurre."
+}

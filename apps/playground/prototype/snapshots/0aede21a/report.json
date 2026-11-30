@@ -1,0 +1,28 @@
+{
+  "commit": "0aede21a",
+  "createdAt": "2026-10-31T15:41:39.652Z",
+  "scene": "mcp-client-register-members",
+  "design": "2a9ff87dd477dc24bc34ce197321035f0aef791d3ca1c6a7e0c2979c3a3549ea",
+  "themes": [
+    "playground"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "mcp-client-register-members",
+      "title": "Admin › API keys › MCP clients · registering one for members (the user door on)",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "0aede21a/mcp-client-register-members.playground.png",
+        "playground.dark": "0aede21a/mcp-client-register-members.playground.dark.png"
+      }
+    }
+  ],
+  "problems": []
+}

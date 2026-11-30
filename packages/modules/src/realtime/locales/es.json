@@ -1,0 +1,4 @@
+{
+  "realtime.errors.previewProfile": "Una sesión de vista previa solo puede ser para un perfil de prueba.",
+  "realtime.errors.sessionEnded": "Esta sesión terminó. Empieza una nueva."
+}

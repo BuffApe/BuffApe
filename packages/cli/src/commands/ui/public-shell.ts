@@ -1,0 +1,73 @@
+import { systemSetting } from './worktree-environment.ts';
+
+// Execution and host feature flags are public configuration, not product settings.
+const PUBLIC_SHELL = new Set([
+  'OS',
+  'NUMBER_OF_PROCESSORS',
+  'PROCESSOR_LEVEL',
+  'PROCESSOR_ARCHITECTURE',
+  'PROCESSOR_IDENTIFIER',
+  'PROCESSOR_REVISION',
+  'SHLVL',
+  '_',
+  'USER',
+  'USERNAME',
+  'COMPUTERNAME',
+  'LOGNAME',
+  'PAGER',
+  'GIT_PAGER',
+  'GH_PAGER',
+  'PLINK_PROTOCOL',
+  'NODEFAULTCURRENTDIRECTORYINEXEPATH',
+  'NODE_USE_SYSTEM_CA',
+  'NODE_DISABLE_COMPILE_CACHE',
+  'NO_COLOR',
+  'FORCE_COLOR',
+  'VITEST',
+  'VITEST_MODE',
+  'DEV',
+  'SSR',
+  'VITEST_WORKER_ID',
+  'VITEST_POOL_ID',
+  'NODE_CHANNEL_FD',
+  'NODE_UNIQUE_ID',
+  'NPM_COMMAND',
+  'NPM_LIFECYCLE_EVENT',
+  'NPM_LIFECYCLE_SCRIPT',
+  'NPM_NODE_EXECPATH',
+  'NPM_EXECPATH',
+  'NPM_CONFIG_USER_AGENT',
+  'NPM_CONFIG_FROZEN_LOCKFILE',
+  'NPM_CONFIG_WORKSPACE_CONCURRENCY',
+  'NPM_CONFIG_VERIFY_DEPS_BEFORE_RUN',
+  'COREPACK_ENABLE_AUTO_PIN',
+  'PYTHONDONTWRITEBYTECODE',
+  'ZES_ENABLE_SYSMAN',
+  'CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS',
+  'CODEX_CI',
+  'CLAUDECODE',
+  'CLAUDE_AGENT_SDK_MCP_NO_PREFIX',
+  'CLAUDE_CODE_CHILD_SESSION',
+  'CLAUDE_CODE_DESKTOP_WORKFLOW_LIMIT_WAIT',
+  'CLAUDE_CODE_DISABLE_TERMINAL_TITLE',
+  'CLAUDE_CODE_EAGER_FLUSH',
+  'CLAUDE_CODE_EMIT_STARTUP_TIMING',
+  'CLAUDE_CODE_HOST_SHORT_TEMP_DIRS',
+  'CLAUDE_CODE_REPORT_FINDINGS',
+  'CLAUDE_CODE_SDK_HAS_HOST_AUTH_REFRESH',
+  'CLAUDE_CODE_SESSION_ATTENDED',
+  'CLAUDE_CODE_SIMPLE',
+  'CLAUDE_CODE_STARTUP_FAILURE_RESULTS',
+  'CLAUDE_PREVIEW_CLASSIFIER_FLOOR',
+  'DISABLE_AUTOUPDATER',
+  'DISABLE_MICROCOMPACT',
+  'MCP_SERVER_CONNECTION_BATCH_SIZE',
+]);
+
+export const publicShellSetting = (key: string): boolean =>
+  systemSetting(key) ||
+  PUBLIC_SHELL.has(key.toUpperCase()) ||
+  /^EFC_\d+_\d+$/i.test(key) ||
+  // What a script's package manager exports from the committed package.json, but not
+  // `npm_package_config_*` (it can come from an .npmrc or the environment) or `npm_config_*`.
+  /^NPM_PACKAGE_(?!CONFIG_)/i.test(key);

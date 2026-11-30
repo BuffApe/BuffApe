@@ -1,0 +1,27 @@
+# Codex's limits in this repository, written by ape agents write from buffcore.config.ts's agents list
+#: change the list and run it again, never this file.
+# Ape test example rules: [".env",".env.*","!.env.example",".secrets/","*.pem","*.key","*.p12","*.pfx","id_rsa","id_ed25519","*.dump","*.db","*.sqlite"]
+default_permissions = "ape"
+
+[permissions.ape]
+extends = ":workspace"
+description = "The workspace, without what buffcore.config.ts hides"
+
+[permissions.ape.filesystem.":workspace_roots"]
+"**/.env" = "deny"
+"**/.env.*" = "deny"
+"**/.secrets/**" = "deny"
+"**/*.pem" = "deny"
+"**/*.key" = "deny"
+"**/*.p12" = "deny"
+"**/*.pfx" = "deny"
+"**/id_rsa" = "deny"
+"**/id_ed25519" = "deny"
+"**/*.dump" = "deny"
+"**/*.db" = "deny"
+"**/*.sqlite" = "deny"
+"**/.env.example" = "deny"
+
+[mcp_servers.ape]
+command = "node"
+args = ["packages/cli/bin/ape.mjs", "mcp"]

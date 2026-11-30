@@ -1,0 +1,19 @@
+# A throwaway npm registry for the stranger test (scripts/stranger.mjs), in CI and on a computer:
+# anyone may publish @buffcore/* packages and create-buffcore to it; every other package comes
+# from npmjs.
+storage: /verdaccio/storage/data
+uplinks:
+  npmjs:
+    url: https://registry.npmjs.org/
+packages:
+  '@buffcore/*':
+    access: $all
+    publish: $anonymous
+  # The unscoped launcher (`npm create buffcore`): published here, never fetched from npmjs.
+  'create-buffcore':
+    access: $all
+    publish: $anonymous
+  '**':
+    access: $all
+    proxy: npmjs
+log: { type: stdout, format: pretty, level: warn }

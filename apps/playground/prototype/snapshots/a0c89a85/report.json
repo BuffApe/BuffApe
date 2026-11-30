@@ -1,0 +1,426 @@
+{
+  "commit": "a0c89a85",
+  "createdAt": "2026-10-26T03:42:04.912Z",
+  "scene": "workbench-*",
+  "design": "fe99ca7bbec15ed218ef1afc7a9d87a36a53517bcbd4b6bd49cbc92a024f363e",
+  "themes": [
+    "neutral",
+    "soft"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "workbench-stopped",
+      "title": "Workbench · the stack stopped",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-stopped.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-stopped.neutral.dark.png",
+        "soft": "a0c89a85/workbench-stopped.soft.png"
+      }
+    },
+    {
+      "key": "workbench-running",
+      "title": "Workbench · the stack running, its addresses open",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-running.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-running.neutral.dark.png",
+        "soft": "a0c89a85/workbench-running.soft.png"
+      }
+    },
+    {
+      "key": "workbench-design",
+      "title": "Workbench › Design · the showcase, and its check passed",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-design.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-design.neutral.dark.png",
+        "soft": "a0c89a85/workbench-design.soft.png"
+      }
+    },
+    {
+      "key": "workbench-prototype",
+      "title": "Workbench › Prototype · the stack stopped: start it first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-prototype.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-prototype.neutral.dark.png",
+        "soft": "a0c89a85/workbench-prototype.soft.png"
+      }
+    },
+    {
+      "key": "workbench-check-running",
+      "title": "Workbench › Checks · pnpm verify running",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-check-running.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-check-running.neutral.dark.png",
+        "soft": "a0c89a85/workbench-check-running.soft.png"
+      }
+    },
+    {
+      "key": "workbench-check-failed",
+      "title": "Workbench › Checks · pnpm verify failed, with its output",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-check-failed.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-check-failed.neutral.dark.png",
+        "soft": "a0c89a85/workbench-check-failed.soft.png"
+      }
+    },
+    {
+      "key": "workbench-database",
+      "title": "Workbench › Database · migrations applied",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-database.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-database.neutral.dark.png",
+        "soft": "a0c89a85/workbench-database.soft.png"
+      }
+    },
+    {
+      "key": "workbench-build-web",
+      "title": "Workbench › Builds · a web build done",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-build-web.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-build-web.neutral.dark.png",
+        "soft": "a0c89a85/workbench-build-web.soft.png"
+      }
+    },
+    {
+      "key": "workbench-server",
+      "title": "Workbench › Your server · set up, ready to deploy, a backup tested",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-server.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-server.neutral.dark.png",
+        "soft": "a0c89a85/workbench-server.soft.png"
+      }
+    },
+    {
+      "key": "workbench-app",
+      "title": "Workbench · the parallel-work page, from a fresh product",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-app.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-app.neutral.dark.png",
+        "soft": "a0c89a85/workbench-app.soft.png"
+      }
+    },
+    {
+      "key": "workbench-state-fresh",
+      "title": "Workbench state · a fresh product",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-state-fresh.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-state-fresh.neutral.dark.png",
+        "soft": "a0c89a85/workbench-state-fresh.soft.png"
+      }
+    },
+    {
+      "key": "workbench-state-running",
+      "title": "Workbench state · the stack running",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-state-running.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-state-running.neutral.dark.png",
+        "soft": "a0c89a85/workbench-state-running.soft.png"
+      }
+    },
+    {
+      "key": "workbench-state-stack-failed",
+      "title": "Workbench state · the stack fails to start",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-state-stack-failed.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-state-stack-failed.neutral.dark.png",
+        "soft": "a0c89a85/workbench-state-stack-failed.soft.png"
+      }
+    },
+    {
+      "key": "workbench-state-check-failed",
+      "title": "Workbench state · a check fails",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-state-check-failed.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-state-check-failed.neutral.dark.png",
+        "soft": "a0c89a85/workbench-state-check-failed.soft.png"
+      }
+    },
+    {
+      "key": "workbench-state-refused",
+      "title": "Workbench state · a command refuses, with its reason",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-state-refused.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-state-refused.neutral.dark.png",
+        "soft": "a0c89a85/workbench-state-refused.soft.png"
+      }
+    },
+    {
+      "key": "workbench-state-clash",
+      "title": "Workbench state · two worktrees, one clashing",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-state-clash.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-state-clash.neutral.dark.png",
+        "soft": "a0c89a85/workbench-state-clash.soft.png"
+      }
+    },
+    {
+      "key": "workbench-state-git-old",
+      "title": "Workbench state · git too old to say whether it merges",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-state-git-old.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-state-git-old.neutral.dark.png",
+        "soft": "a0c89a85/workbench-state-git-old.soft.png"
+      }
+    },
+    {
+      "key": "workbench-state-not-removable",
+      "title": "Workbench state · a worktree that can’t be removed",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-state-not-removable.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-state-not-removable.neutral.dark.png",
+        "soft": "a0c89a85/workbench-state-not-removable.soft.png"
+      }
+    },
+    {
+      "key": "workbench-state-empty-plan",
+      "title": "Workbench state · no changes planned",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-state-empty-plan.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-state-empty-plan.neutral.dark.png",
+        "soft": "a0c89a85/workbench-state-empty-plan.soft.png"
+      }
+    },
+    {
+      "key": "workbench-state-signed-out",
+      "title": "Workbench state · signed out of BuffApe",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-state-signed-out.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-state-signed-out.neutral.dark.png",
+        "soft": "a0c89a85/workbench-state-signed-out.soft.png"
+      }
+    },
+    {
+      "key": "workbench-state-forecast",
+      "title": "Workbench state · signed in, with a forecast",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-state-forecast.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-state-forecast.neutral.dark.png",
+        "soft": "a0c89a85/workbench-state-forecast.soft.png"
+      }
+    },
+    {
+      "key": "workbench-state-cloud-down",
+      "title": "Workbench state · BuffApe can’t be reached",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-state-cloud-down.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-state-cloud-down.neutral.dark.png",
+        "soft": "a0c89a85/workbench-state-cloud-down.soft.png"
+      }
+    },
+    {
+      "key": "workbench-plan",
+      "title": "Workbench › Plan · the graph, the board and a clash",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-plan.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-plan.neutral.dark.png",
+        "soft": "a0c89a85/workbench-plan.soft.png"
+      }
+    },
+    {
+      "key": "workbench-worktrees",
+      "title": "Workbench › Worktrees · one clashing, one behind main",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-worktrees.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-worktrees.neutral.dark.png",
+        "soft": "a0c89a85/workbench-worktrees.soft.png"
+      }
+    },
+    {
+      "key": "workbench-merge",
+      "title": "Workbench › Worktrees · merging C-004, the checks named",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-merge.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-merge.neutral.dark.png",
+        "soft": "a0c89a85/workbench-merge.soft.png"
+      }
+    },
+    {
+      "key": "workbench-merged",
+      "title": "Workbench › Worktrees · C-004 merged, the checks on main running",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-merged.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-merged.neutral.dark.png",
+        "soft": "a0c89a85/workbench-merged.soft.png"
+      }
+    },
+    {
+      "key": "workbench-main-checks",
+      "title": "Workbench › Checks · the checks on main, after C-004 merged",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-main-checks.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-main-checks.neutral.dark.png",
+        "soft": "a0c89a85/workbench-main-checks.soft.png"
+      }
+    },
+    {
+      "key": "workbench-checks",
+      "title": "Workbench › Checks · the checks passed",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-checks.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-checks.neutral.dark.png",
+        "soft": "a0c89a85/workbench-checks.soft.png"
+      }
+    },
+    {
+      "key": "workbench-journey",
+      "title": "Workbench · J8 playing, step 3: the merge dialog open",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-journey.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-journey.neutral.dark.png",
+        "soft": "a0c89a85/workbench-journey.soft.png"
+      }
+    },
+    {
+      "key": "workbench-sign-in",
+      "title": "Workbench › BuffApe · the sign-in code, never a password",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-sign-in.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-sign-in.neutral.dark.png",
+        "soft": "a0c89a85/workbench-sign-in.soft.png"
+      }
+    },
+    {
+      "key": "workbench-cloud-down",
+      "title": "Workbench › BuffApe · the cloud unreachable, the counts kept",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-cloud-down.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-cloud-down.neutral.dark.png",
+        "soft": "a0c89a85/workbench-cloud-down.soft.png"
+      }
+    },
+    {
+      "key": "workbench-narrow",
+      "title": "Workbench · a narrow window: the rail folded, a check failed",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-narrow.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-narrow.neutral.dark.png",
+        "soft": "a0c89a85/workbench-narrow.soft.png"
+      }
+    },
+    {
+      "key": "workbench-plan-narrow",
+      "title": "Workbench › Plan at phone width · the graph as rows, the board stacked",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-plan-narrow.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-plan-narrow.neutral.dark.png",
+        "soft": "a0c89a85/workbench-plan-narrow.soft.png"
+      }
+    },
+    {
+      "key": "workbench-worktrees-narrow",
+      "title": "Workbench › Worktrees at phone width · one card per change",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-worktrees-narrow.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-worktrees-narrow.neutral.dark.png",
+        "soft": "a0c89a85/workbench-worktrees-narrow.soft.png"
+      }
+    },
+    {
+      "key": "workbench-forecast-narrow",
+      "title": "Workbench › BuffApe at phone width · the ranges, then what BuffApe adds",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-forecast-narrow.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-forecast-narrow.neutral.dark.png",
+        "soft": "a0c89a85/workbench-forecast-narrow.soft.png"
+      }
+    },
+    {
+      "key": "workbench-journey-narrow",
+      "title": "Workbench at phone width · J1 playing, step 2, in the drawer",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-journey-narrow.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-journey-narrow.neutral.dark.png",
+        "soft": "a0c89a85/workbench-journey-narrow.soft.png"
+      }
+    },
+    {
+      "key": "workbench-empty-plan-narrow",
+      "title": "Workbench › Plan at phone width · no changes planned",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "a0c89a85/workbench-empty-plan-narrow.neutral.png",
+        "neutral.dark": "a0c89a85/workbench-empty-plan-narrow.neutral.dark.png",
+        "soft": "a0c89a85/workbench-empty-plan-narrow.soft.png"
+      }
+    }
+  ],
+  "problems": []
+}

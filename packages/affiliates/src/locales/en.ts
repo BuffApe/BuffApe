@@ -1,0 +1,21 @@
+export default {
+  'affiliates.actions.create_affiliate': 'Create affiliate',
+  'affiliates.actions.close_affiliate': 'Close affiliate',
+  'affiliates.actions.create_link': 'Create affiliate link',
+  'affiliates.actions.publish_terms': 'Publish affiliate terms',
+  'affiliates.actions.register_client': 'Register referred client',
+  'affiliates.actions.approve_payout': 'Approve affiliate payout',
+  'affiliates.effects.create_affiliate': 'Creates an affiliate record with their contact address.',
+  'affiliates.effects.close_affiliate': 'Closes the affiliate to new referrals and earnings.',
+  'affiliates.effects.create_link': 'Creates a tagged affiliate link.',
+  'affiliates.effects.publish_terms':
+    'Publishes configured rates and duration for future referrals.',
+  'affiliates.effects.register_client': 'Sets this account’s seller of record once.',
+  'affiliates.errors.terms': 'Publish affiliate terms first.',
+  'affiliates.errors.sellerExists': 'This account already has a seller of record.',
+  'affiliates.errors.silent': 'Silent mode does not allow payout approvals.',
+  'affiliates.csv.affiliate': 'Affiliate',
+  'affiliates.csv.month': 'Month',
+  'affiliates.csv.currency': 'Currency',
+  'affiliates.csv.minorUnits': 'Amount in minor units',
+};

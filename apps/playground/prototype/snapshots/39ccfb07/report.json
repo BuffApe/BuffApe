@@ -1,0 +1,1938 @@
+{
+  "commit": "39ccfb07",
+  "createdAt": "2026-11-11T05:24:56.450Z",
+  "scene": "0811-fu49d-*",
+  "design": "6a9abd4fe34dcff0c3a1bf632440eb70f19b914dab873248dfb1cf047d14729e",
+  "themes": [
+    "playground"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "0811-fu32d-empty-admin",
+      "title": "FU32d · empty · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu32d-empty-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu32d-empty-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu32d-empty-phone",
+      "title": "FU32d · empty · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu32d-empty-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu32d-empty-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu32d-choice-admin",
+      "title": "FU32d · choice · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu32d-choice-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu32d-choice-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu32d-choice-phone",
+      "title": "FU32d · choice · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu32d-choice-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu32d-choice-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu32d-text-admin",
+      "title": "FU32d · text · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu32d-text-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu32d-text-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu32d-text-phone",
+      "title": "FU32d · text · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu32d-text-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu32d-text-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu32d-pending-admin",
+      "title": "FU32d · pending · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu32d-pending-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu32d-pending-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu32d-pending-phone",
+      "title": "FU32d · pending · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu32d-pending-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu32d-pending-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu32d-delegated-admin",
+      "title": "FU32d · delegated · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu32d-delegated-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu32d-delegated-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu32d-delegated-phone",
+      "title": "FU32d · delegated · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu32d-delegated-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu32d-delegated-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu32d-failed-admin",
+      "title": "FU32d · failed · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu32d-failed-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu32d-failed-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu32d-failed-phone",
+      "title": "FU32d · failed · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu32d-failed-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu32d-failed-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu33d-headings-admin",
+      "title": "FU33d · headings · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu33d-headings-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu33d-headings-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu33d-headings-phone",
+      "title": "FU33d · headings · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu33d-headings-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu33d-headings-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu33d-table-admin",
+      "title": "FU33d · table · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu33d-table-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu33d-table-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu33d-table-phone",
+      "title": "FU33d · table · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu33d-table-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu33d-table-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu33d-long-admin",
+      "title": "FU33d · long · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu33d-long-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu33d-long-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu33d-long-phone",
+      "title": "FU33d · long · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu33d-long-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu33d-long-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu33d-malicious-admin",
+      "title": "FU33d · malicious · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu33d-malicious-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu33d-malicious-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu33d-malicious-phone",
+      "title": "FU33d · malicious · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu33d-malicious-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu33d-malicious-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu34d-closed-admin",
+      "title": "FU34d · closed · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu34d-closed-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu34d-closed-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu34d-closed-phone",
+      "title": "FU34d · closed · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu34d-closed-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu34d-closed-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu34d-complete-admin",
+      "title": "FU34d · complete · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu34d-complete-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu34d-complete-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu34d-complete-phone",
+      "title": "FU34d · complete · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu34d-complete-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu34d-complete-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu34d-partial-admin",
+      "title": "FU34d · partial · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu34d-partial-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu34d-partial-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu34d-partial-phone",
+      "title": "FU34d · partial · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu34d-partial-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu34d-partial-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu34d-long-admin",
+      "title": "FU34d · long · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu34d-long-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu34d-long-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu34d-long-phone",
+      "title": "FU34d · long · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu34d-long-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu34d-long-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu35d-preview-admin",
+      "title": "FU35d · preview · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu35d-preview-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu35d-preview-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu35d-preview-phone",
+      "title": "FU35d · preview · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu35d-preview-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu35d-preview-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu35d-reviewed-admin",
+      "title": "FU35d · reviewed · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu35d-reviewed-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu35d-reviewed-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu35d-reviewed-phone",
+      "title": "FU35d · reviewed · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu35d-reviewed-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu35d-reviewed-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu35d-changed-admin",
+      "title": "FU35d · changed · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu35d-changed-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu35d-changed-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu35d-changed-phone",
+      "title": "FU35d · changed · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu35d-changed-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu35d-changed-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu35d-saving-admin",
+      "title": "FU35d · saving · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu35d-saving-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu35d-saving-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu35d-saving-phone",
+      "title": "FU35d · saving · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu35d-saving-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu35d-saving-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu35d-refused-admin",
+      "title": "FU35d · refused · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu35d-refused-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu35d-refused-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu35d-refused-phone",
+      "title": "FU35d · refused · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu35d-refused-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu35d-refused-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu35d-retry-admin",
+      "title": "FU35d · retry · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu35d-retry-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu35d-retry-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu35d-retry-phone",
+      "title": "FU35d · retry · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu35d-retry-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu35d-retry-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu35d-unknown-admin",
+      "title": "FU35d · unknown · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu35d-unknown-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu35d-unknown-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu35d-unknown-phone",
+      "title": "FU35d · unknown · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu35d-unknown-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu35d-unknown-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu35d-stale-admin",
+      "title": "FU35d · stale · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu35d-stale-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu35d-stale-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu35d-stale-phone",
+      "title": "FU35d · stale · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu35d-stale-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu35d-stale-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu35d-saved-admin",
+      "title": "FU35d · saved · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu35d-saved-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu35d-saved-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu35d-saved-phone",
+      "title": "FU35d · saved · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu35d-saved-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu35d-saved-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu35d-snapshot-admin",
+      "title": "FU35d · snapshot · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu35d-snapshot-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu35d-snapshot-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu35d-snapshot-phone",
+      "title": "FU35d · snapshot · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu35d-snapshot-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu35d-snapshot-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu36d-auto-admin",
+      "title": "FU36d · auto · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu36d-auto-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu36d-auto-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu36d-auto-phone",
+      "title": "FU36d · auto · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu36d-auto-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu36d-auto-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu36d-guide-admin",
+      "title": "FU36d · guide · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu36d-guide-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu36d-guide-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu36d-guide-phone",
+      "title": "FU36d · guide · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu36d-guide-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu36d-guide-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu36d-review-admin",
+      "title": "FU36d · review · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu36d-review-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu36d-review-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu36d-review-phone",
+      "title": "FU36d · review · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu36d-review-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu36d-review-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu36d-lead-admin",
+      "title": "FU36d · lead · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu36d-lead-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu36d-lead-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu36d-lead-phone",
+      "title": "FU36d · lead · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu36d-lead-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu36d-lead-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu36d-upgrade-admin",
+      "title": "FU36d · upgrade · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu36d-upgrade-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu36d-upgrade-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu36d-upgrade-phone",
+      "title": "FU36d · upgrade · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu36d-upgrade-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu36d-upgrade-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu36d-saved-admin",
+      "title": "FU36d · saved · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu36d-saved-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu36d-saved-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu36d-saved-phone",
+      "title": "FU36d · saved · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu36d-saved-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu36d-saved-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu36d-refused-admin",
+      "title": "FU36d · refused · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu36d-refused-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu36d-refused-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu36d-refused-phone",
+      "title": "FU36d · refused · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu36d-refused-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu36d-refused-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu36d-downgrade-admin",
+      "title": "FU36d · downgrade · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu36d-downgrade-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu36d-downgrade-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu36d-downgrade-phone",
+      "title": "FU36d · downgrade · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu36d-downgrade-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu36d-downgrade-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu36d-downgradeRefused-admin",
+      "title": "FU36d · downgradeRefused · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu36d-downgradeRefused-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu36d-downgradeRefused-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu36d-downgradeRefused-phone",
+      "title": "FU36d · downgradeRefused · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu36d-downgradeRefused-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu36d-downgradeRefused-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu37d-idle-admin",
+      "title": "FU37d · idle · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu37d-idle-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu37d-idle-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu37d-idle-phone",
+      "title": "FU37d · idle · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu37d-idle-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu37d-idle-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu37d-unsaved-admin",
+      "title": "FU37d · unsaved · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu37d-unsaved-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu37d-unsaved-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu37d-unsaved-phone",
+      "title": "FU37d · unsaved · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu37d-unsaved-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu37d-unsaved-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu37d-serversNeeded-admin",
+      "title": "FU37d · serversNeeded · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu37d-serversNeeded-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu37d-serversNeeded-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu37d-serversNeeded-phone",
+      "title": "FU37d · serversNeeded · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu37d-serversNeeded-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu37d-serversNeeded-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu37d-running-admin",
+      "title": "FU37d · running · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu37d-running-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu37d-running-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu37d-running-phone",
+      "title": "FU37d · running · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu37d-running-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu37d-running-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu37d-stopped-admin",
+      "title": "FU37d · stopped · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu37d-stopped-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu37d-stopped-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu37d-stopped-phone",
+      "title": "FU37d · stopped · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu37d-stopped-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu37d-stopped-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu37d-failed-admin",
+      "title": "FU37d · failed · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu37d-failed-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu37d-failed-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu37d-failed-phone",
+      "title": "FU37d · failed · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu37d-failed-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu37d-failed-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu37d-passed-admin",
+      "title": "FU37d · passed · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu37d-passed-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu37d-passed-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu37d-passed-phone",
+      "title": "FU37d · passed · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu37d-passed-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu37d-passed-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu37d-stale-admin",
+      "title": "FU37d · stale · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu37d-stale-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu37d-stale-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu37d-stale-phone",
+      "title": "FU37d · stale · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu37d-stale-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu37d-stale-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu37d-otherCheckout-admin",
+      "title": "FU37d · otherCheckout · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu37d-otherCheckout-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu37d-otherCheckout-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu37d-otherCheckout-phone",
+      "title": "FU37d · otherCheckout · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu37d-otherCheckout-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu37d-otherCheckout-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu37d-recorded-admin",
+      "title": "FU37d · recorded · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu37d-recorded-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu37d-recorded-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu37d-recorded-phone",
+      "title": "FU37d · recorded · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu37d-recorded-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu37d-recorded-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu38d-missing-admin",
+      "title": "FU38d · missing · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu38d-missing-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu38d-missing-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu38d-missing-phone",
+      "title": "FU38d · missing · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu38d-missing-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu38d-missing-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu38d-ready-admin",
+      "title": "FU38d · ready · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu38d-ready-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu38d-ready-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu38d-ready-phone",
+      "title": "FU38d · ready · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu38d-ready-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu38d-ready-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu38d-loading-admin",
+      "title": "FU38d · loading · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu38d-loading-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu38d-loading-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu38d-loading-phone",
+      "title": "FU38d · loading · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu38d-loading-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu38d-loading-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu38d-unreachable-admin",
+      "title": "FU38d · unreachable · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu38d-unreachable-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu38d-unreachable-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu38d-unreachable-phone",
+      "title": "FU38d · unreachable · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu38d-unreachable-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu38d-unreachable-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu38d-app-admin",
+      "title": "FU38d · app · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu38d-app-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu38d-app-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu38d-app-phone",
+      "title": "FU38d · app · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu38d-app-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu38d-app-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu38d-viewer-admin",
+      "title": "FU38d · viewer · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu38d-viewer-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu38d-viewer-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu38d-viewer-phone",
+      "title": "FU38d · viewer · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu38d-viewer-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu38d-viewer-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu39d-no-change-admin",
+      "title": "FU39d · no-change · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu39d-no-change-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu39d-no-change-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu39d-no-change-phone",
+      "title": "FU39d · no-change · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu39d-no-change-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu39d-no-change-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu39d-missing-admin",
+      "title": "FU39d · missing · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu39d-missing-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu39d-missing-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu39d-missing-phone",
+      "title": "FU39d · missing · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu39d-missing-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu39d-missing-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu39d-unapproved-admin",
+      "title": "FU39d · unapproved · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu39d-unapproved-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu39d-unapproved-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu39d-unapproved-phone",
+      "title": "FU39d · unapproved · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu39d-unapproved-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu39d-unapproved-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu39d-ready-admin",
+      "title": "FU39d · ready · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu39d-ready-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu39d-ready-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu39d-ready-phone",
+      "title": "FU39d · ready · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu39d-ready-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu39d-ready-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu39d-unknown-admin",
+      "title": "FU39d · unknown · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu39d-unknown-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu39d-unknown-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu39d-unknown-phone",
+      "title": "FU39d · unknown · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu39d-unknown-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu39d-unknown-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu39d-old-version-admin",
+      "title": "FU39d · old-version · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu39d-old-version-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu39d-old-version-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu39d-old-version-phone",
+      "title": "FU39d · old-version · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu39d-old-version-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu39d-old-version-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu39d-composer-empty-admin",
+      "title": "FU39d · composer-empty · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu39d-composer-empty-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu39d-composer-empty-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu39d-composer-empty-phone",
+      "title": "FU39d · composer-empty · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu39d-composer-empty-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu39d-composer-empty-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu39d-composer-ready-admin",
+      "title": "FU39d · composer-ready · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu39d-composer-ready-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu39d-composer-ready-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu39d-composer-ready-phone",
+      "title": "FU39d · composer-ready · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu39d-composer-ready-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu39d-composer-ready-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu40d-command-admin",
+      "title": "FU40d · command · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu40d-command-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu40d-command-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu40d-command-phone",
+      "title": "FU40d · command · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu40d-command-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu40d-command-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu40d-file-admin",
+      "title": "FU40d · file · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu40d-file-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu40d-file-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu40d-file-phone",
+      "title": "FU40d · file · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu40d-file-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu40d-file-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu40d-setup-admin",
+      "title": "FU40d · setup · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu40d-setup-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu40d-setup-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu40d-setup-phone",
+      "title": "FU40d · setup · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu40d-setup-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu40d-setup-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu40d-secret-admin",
+      "title": "FU40d · secret · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu40d-secret-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu40d-secret-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu40d-secret-phone",
+      "title": "FU40d · secret · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu40d-secret-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu40d-secret-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu40d-unknown-admin",
+      "title": "FU40d · unknown · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu40d-unknown-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu40d-unknown-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu40d-unknown-phone",
+      "title": "FU40d · unknown · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu40d-unknown-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu40d-unknown-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu40d-retrying-admin",
+      "title": "FU40d · retrying · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu40d-retrying-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu40d-retrying-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu40d-retrying-phone",
+      "title": "FU40d · retrying · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu40d-retrying-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu40d-retrying-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu40d-succeeded-admin",
+      "title": "FU40d · succeeded · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu40d-succeeded-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu40d-succeeded-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu40d-succeeded-phone",
+      "title": "FU40d · succeeded · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu40d-succeeded-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu40d-succeeded-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu40d-skipped-admin",
+      "title": "FU40d · skipped · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu40d-skipped-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu40d-skipped-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu40d-skipped-phone",
+      "title": "FU40d · skipped · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu40d-skipped-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu40d-skipped-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu41d-destination-only-admin",
+      "title": "FU41d · destination-only · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu41d-destination-only-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu41d-destination-only-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu41d-destination-only-phone",
+      "title": "FU41d · destination-only · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu41d-destination-only-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu41d-destination-only-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu41d-missing-address-admin",
+      "title": "FU41d · missing-address · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu41d-missing-address-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu41d-missing-address-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu41d-missing-address-phone",
+      "title": "FU41d · missing-address · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu41d-missing-address-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu41d-missing-address-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu41d-invalid-address-admin",
+      "title": "FU41d · invalid-address · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu41d-invalid-address-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu41d-invalid-address-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu41d-invalid-address-phone",
+      "title": "FU41d · invalid-address · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu41d-invalid-address-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu41d-invalid-address-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu41d-checks-unknown-admin",
+      "title": "FU41d · checks-unknown · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu41d-checks-unknown-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu41d-checks-unknown-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu41d-checks-unknown-phone",
+      "title": "FU41d · checks-unknown · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu41d-checks-unknown-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu41d-checks-unknown-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu41d-checks-failed-admin",
+      "title": "FU41d · checks-failed · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu41d-checks-failed-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu41d-checks-failed-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu41d-checks-failed-phone",
+      "title": "FU41d · checks-failed · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu41d-checks-failed-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu41d-checks-failed-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu41d-snapshot-owed-admin",
+      "title": "FU41d · snapshot-owed · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu41d-snapshot-owed-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu41d-snapshot-owed-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu41d-snapshot-owed-phone",
+      "title": "FU41d · snapshot-owed · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu41d-snapshot-owed-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu41d-snapshot-owed-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu41d-snapshot-failed-admin",
+      "title": "FU41d · snapshot-failed · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu41d-snapshot-failed-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu41d-snapshot-failed-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu41d-snapshot-failed-phone",
+      "title": "FU41d · snapshot-failed · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu41d-snapshot-failed-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu41d-snapshot-failed-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu41d-ready-admin",
+      "title": "FU41d · ready · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu41d-ready-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu41d-ready-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu41d-ready-phone",
+      "title": "FU41d · ready · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu41d-ready-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu41d-ready-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu41d-no-right-admin",
+      "title": "FU41d · no-right · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu41d-no-right-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu41d-no-right-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu41d-no-right-phone",
+      "title": "FU41d · no-right · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu41d-no-right-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu41d-no-right-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu41d-address-changed-admin",
+      "title": "FU41d · address-changed · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu41d-address-changed-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu41d-address-changed-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu41d-address-changed-phone",
+      "title": "FU41d · address-changed · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu41d-address-changed-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu41d-address-changed-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu42d-warning-admin",
+      "title": "FU42d · warning · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu42d-warning-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu42d-warning-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu42d-warning-phone",
+      "title": "FU42d · warning · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu42d-warning-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu42d-warning-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu42d-review-admin",
+      "title": "FU42d · review · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu42d-review-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu42d-review-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu42d-review-phone",
+      "title": "FU42d · review · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu42d-review-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu42d-review-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu47d-setup-admin",
+      "title": "FU47d · setup · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu47d-setup-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu47d-setup-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu47d-setup-phone",
+      "title": "FU47d · setup · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu47d-setup-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu47d-setup-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu47d-rights-admin",
+      "title": "FU47d · rights · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu47d-rights-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu47d-rights-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu47d-rights-phone",
+      "title": "FU47d · rights · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu47d-rights-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu47d-rights-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu47d-unknown-admin",
+      "title": "FU47d · unknown · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu47d-unknown-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu47d-unknown-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu47d-unknown-phone",
+      "title": "FU47d · unknown · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu47d-unknown-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu47d-unknown-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu43d-missing-admin",
+      "title": "FU43d · missing · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu43d-missing-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu43d-missing-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu43d-missing-phone",
+      "title": "FU43d · missing · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu43d-missing-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu43d-missing-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu43d-desktop-admin",
+      "title": "FU43d · desktop · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu43d-desktop-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu43d-desktop-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu43d-desktop-phone",
+      "title": "FU43d · desktop · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu43d-desktop-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu43d-desktop-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu43d-native-admin",
+      "title": "FU43d · native · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu43d-native-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu43d-native-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu43d-native-phone",
+      "title": "FU43d · native · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu43d-native-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu43d-native-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu43d-wsl-admin",
+      "title": "FU43d · wsl · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu43d-wsl-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu43d-wsl-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu43d-wsl-phone",
+      "title": "FU43d · wsl · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu43d-wsl-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu43d-wsl-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu43d-ready-admin",
+      "title": "FU43d · ready · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu43d-ready-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu43d-ready-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu43d-ready-phone",
+      "title": "FU43d · ready · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu43d-ready-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu43d-ready-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu43d-pending-admin",
+      "title": "FU43d · pending · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu43d-pending-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu43d-pending-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu43d-pending-phone",
+      "title": "FU43d · pending · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu43d-pending-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu43d-pending-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu43d-failed-admin",
+      "title": "FU43d · failed · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu43d-failed-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu43d-failed-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu43d-failed-phone",
+      "title": "FU43d · failed · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu43d-failed-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu43d-failed-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu48d-default-admin",
+      "title": "FU48 · larger tab and sort targets · default · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu48d-default-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu48d-default-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu48d-default-phone",
+      "title": "FU48 · larger tab and sort targets · default · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu48d-default-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu48d-default-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu48d-long-admin",
+      "title": "FU48 · larger tab and sort targets · long · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu48d-long-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu48d-long-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu48d-long-phone",
+      "title": "FU48 · larger tab and sort targets · long · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu48d-long-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu48d-long-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu48d-disabled-admin",
+      "title": "FU48 · larger tab and sort targets · disabled · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu48d-disabled-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu48d-disabled-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu48d-disabled-phone",
+      "title": "FU48 · larger tab and sort targets · disabled · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu48d-disabled-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu48d-disabled-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu49d-portrait-admin",
+      "title": "FU49d · portrait · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu49d-portrait-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu49d-portrait-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu49d-portrait-phone",
+      "title": "FU49d · portrait · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu49d-portrait-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu49d-portrait-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu49d-landscape-admin",
+      "title": "FU49d · landscape · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu49d-landscape-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu49d-landscape-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu49d-landscape-phone",
+      "title": "FU49d · landscape · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu49d-landscape-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu49d-landscape-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu49d-long-admin",
+      "title": "FU49d · long · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu49d-long-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu49d-long-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu49d-long-phone",
+      "title": "FU49d · long · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu49d-long-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu49d-long-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu49d-empty-admin",
+      "title": "FU49d · empty · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu49d-empty-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu49d-empty-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu49d-empty-phone",
+      "title": "FU49d · empty · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu49d-empty-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu49d-empty-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu49d-console-admin",
+      "title": "FU49d · console · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu49d-console-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu49d-console-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu49d-console-phone",
+      "title": "FU49d · console · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu49d-console-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu49d-console-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu49d-desktop-admin",
+      "title": "FU49d · desktop · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu49d-desktop-admin.playground.png",
+        "playground.dark": "39ccfb07/0811-fu49d-desktop-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0811-fu49d-desktop-phone",
+      "title": "FU49d · desktop · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "39ccfb07/0811-fu49d-desktop-phone.playground.png",
+        "playground.dark": "39ccfb07/0811-fu49d-desktop-phone.playground.dark.png"
+      }
+    }
+  ],
+  "problems": []
+}

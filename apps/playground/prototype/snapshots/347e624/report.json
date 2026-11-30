@@ -1,0 +1,413 @@
+{
+  "commit": "347e624",
+  "createdAt": "2026-10-12T19:05:04.749Z",
+  "themes": [
+    "neutral",
+    "soft"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "sign-in",
+      "title": "Sign-in",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "347e624/sign-in.neutral.png",
+        "neutral.dark": "347e624/sign-in.neutral.dark.png",
+        "soft": "347e624/sign-in.soft.png"
+      }
+    },
+    {
+      "key": "notes-empty",
+      "title": "Notes · empty",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "347e624/notes-empty.neutral.png",
+        "neutral.dark": "347e624/notes-empty.neutral.dark.png",
+        "soft": "347e624/notes-empty.soft.png"
+      }
+    },
+    {
+      "key": "notes",
+      "title": "Notes · with notes",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "347e624/notes.neutral.png",
+        "neutral.dark": "347e624/notes.neutral.dark.png",
+        "soft": "347e624/notes.soft.png"
+      }
+    },
+    {
+      "key": "notes-scaled",
+      "title": "Notes · scale 1.3",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "347e624/notes-scaled.neutral.png",
+        "neutral.dark": "347e624/notes-scaled.neutral.dark.png",
+        "soft": "347e624/notes-scaled.soft.png"
+      }
+    },
+    {
+      "key": "notes-tablet",
+      "title": "Notes · tablet",
+      "surface": "app",
+      "frame": "tablet",
+      "screenshots": {
+        "neutral": "347e624/notes-tablet.neutral.png",
+        "neutral.dark": "347e624/notes-tablet.neutral.dark.png",
+        "soft": "347e624/notes-tablet.soft.png"
+      }
+    },
+    {
+      "key": "settings",
+      "title": "Settings",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "347e624/settings.neutral.png",
+        "neutral.dark": "347e624/settings.neutral.dark.png",
+        "soft": "347e624/settings.soft.png"
+      }
+    },
+    {
+      "key": "admin-notes",
+      "title": "Notes · every account",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/admin-notes.neutral.png",
+        "neutral.dark": "347e624/admin-notes.neutral.dark.png",
+        "soft": "347e624/admin-notes.soft.png"
+      }
+    },
+    {
+      "key": "content-items",
+      "title": "Content · items",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/content-items.neutral.png",
+        "neutral.dark": "347e624/content-items.neutral.dark.png",
+        "soft": "347e624/content-items.soft.png"
+      }
+    },
+    {
+      "key": "content-item",
+      "title": "Content · an item: draft, languages, history",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/content-item.neutral.png",
+        "neutral.dark": "347e624/content-item.neutral.dark.png",
+        "soft": "347e624/content-item.soft.png"
+      }
+    },
+    {
+      "key": "content-item-outdated",
+      "title": "Content · an outdated translation",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/content-item-outdated.neutral.png",
+        "neutral.dark": "347e624/content-item-outdated.neutral.dark.png",
+        "soft": "347e624/content-item-outdated.soft.png"
+      }
+    },
+    {
+      "key": "content-item-add-language",
+      "title": "Content · add a language",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/content-item-add-language.neutral.png",
+        "neutral.dark": "347e624/content-item-add-language.neutral.dark.png",
+        "soft": "347e624/content-item-add-language.soft.png"
+      }
+    },
+    {
+      "key": "content-compare",
+      "title": "Content · compare two versions",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/content-compare.neutral.png",
+        "neutral.dark": "347e624/content-compare.neutral.dark.png",
+        "soft": "347e624/content-compare.soft.png"
+      }
+    },
+    {
+      "key": "content-edit",
+      "title": "Content · edit a draft",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/content-edit.neutral.png",
+        "neutral.dark": "347e624/content-edit.neutral.dark.png",
+        "soft": "347e624/content-edit.soft.png"
+      }
+    },
+    {
+      "key": "content-edit-refused",
+      "title": "Content · edit a draft, refused",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/content-edit-refused.neutral.png",
+        "neutral.dark": "347e624/content-edit-refused.neutral.dark.png",
+        "soft": "347e624/content-edit-refused.soft.png"
+      }
+    },
+    {
+      "key": "content-sets",
+      "title": "Content · sets",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/content-sets.neutral.png",
+        "neutral.dark": "347e624/content-sets.neutral.dark.png",
+        "soft": "347e624/content-sets.soft.png"
+      }
+    },
+    {
+      "key": "content-sets-new",
+      "title": "Content · new set",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/content-sets-new.neutral.png",
+        "neutral.dark": "347e624/content-sets-new.neutral.dark.png",
+        "soft": "347e624/content-sets-new.soft.png"
+      }
+    },
+    {
+      "key": "content-set-add-drafts",
+      "title": "Content · a new set: add drafts",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/content-set-add-drafts.neutral.png",
+        "neutral.dark": "347e624/content-set-add-drafts.neutral.dark.png",
+        "soft": "347e624/content-set-add-drafts.soft.png"
+      }
+    },
+    {
+      "key": "content-set-drafting",
+      "title": "Content · a set being drafted (sent back once)",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/content-set-drafting.neutral.png",
+        "neutral.dark": "347e624/content-set-drafting.neutral.dark.png",
+        "soft": "347e624/content-set-drafting.soft.png"
+      }
+    },
+    {
+      "key": "content-set-submit",
+      "title": "Content · submit a set for review",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/content-set-submit.neutral.png",
+        "neutral.dark": "347e624/content-set-submit.neutral.dark.png",
+        "soft": "347e624/content-set-submit.soft.png"
+      }
+    },
+    {
+      "key": "content-set-in-review",
+      "title": "Content · a set in review",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/content-set-in-review.neutral.png",
+        "neutral.dark": "347e624/content-set-in-review.neutral.dark.png",
+        "soft": "347e624/content-set-in-review.soft.png"
+      }
+    },
+    {
+      "key": "content-set-live",
+      "title": "Content · a live set",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/content-set-live.neutral.png",
+        "neutral.dark": "347e624/content-set-live.neutral.dark.png",
+        "soft": "347e624/content-set-live.soft.png"
+      }
+    },
+    {
+      "key": "content-set-roll-back",
+      "title": "Content · roll back a set",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/content-set-roll-back.neutral.png",
+        "neutral.dark": "347e624/content-set-roll-back.neutral.dark.png",
+        "soft": "347e624/content-set-roll-back.soft.png"
+      }
+    },
+    {
+      "key": "content-set-rolled-back",
+      "title": "Content · a rolled-back set",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/content-set-rolled-back.neutral.png",
+        "neutral.dark": "347e624/content-set-rolled-back.neutral.dark.png",
+        "soft": "347e624/content-set-rolled-back.soft.png"
+      }
+    },
+    {
+      "key": "ops-switches",
+      "title": "Kill switches · all on",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/ops-switches.neutral.png",
+        "neutral.dark": "347e624/ops-switches.neutral.dark.png",
+        "soft": "347e624/ops-switches.soft.png"
+      }
+    },
+    {
+      "key": "ops-switch-off-asking",
+      "title": "Kill switches · switching one off asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/ops-switch-off-asking.neutral.png",
+        "neutral.dark": "347e624/ops-switch-off-asking.neutral.dark.png",
+        "soft": "347e624/ops-switch-off-asking.soft.png"
+      }
+    },
+    {
+      "key": "ops-switches-one-off",
+      "title": "Kill switches · one off, with the console’s banner",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/ops-switches-one-off.neutral.png",
+        "neutral.dark": "347e624/ops-switches-one-off.neutral.dark.png",
+        "soft": "347e624/ops-switches-one-off.soft.png"
+      }
+    },
+    {
+      "key": "ops-switch-on-asking",
+      "title": "Kill switches · switching it back on asks too",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/ops-switch-on-asking.neutral.png",
+        "neutral.dark": "347e624/ops-switch-on-asking.neutral.dark.png",
+        "soft": "347e624/ops-switch-on-asking.soft.png"
+      }
+    },
+    {
+      "key": "ai-calls",
+      "title": "AI › Calls · totals, streamed calls, a fallback pair",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/ai-calls.neutral.png",
+        "neutral.dark": "347e624/ai-calls.neutral.dark.png",
+        "soft": "347e624/ai-calls.soft.png"
+      }
+    },
+    {
+      "key": "ai-calls-session",
+      "title": "AI › Calls · one session, while a switch is off",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/ai-calls-session.neutral.png",
+        "neutral.dark": "347e624/ai-calls-session.neutral.dark.png",
+        "soft": "347e624/ai-calls-session.soft.png"
+      }
+    },
+    {
+      "key": "ai-call-streamed",
+      "title": "AI › a streamed call: steps, tool calls and the product’s checks (audited)",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/ai-call-streamed.neutral.png",
+        "neutral.dark": "347e624/ai-call-streamed.neutral.dark.png",
+        "soft": "347e624/ai-call-streamed.soft.png"
+      }
+    },
+    {
+      "key": "ai-call-switched-off",
+      "title": "AI › a call while its switch was off",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "347e624/ai-call-switched-off.neutral.png",
+        "neutral.dark": "347e624/ai-call-switched-off.neutral.dark.png",
+        "soft": "347e624/ai-call-switched-off.soft.png"
+      }
+    },
+    {
+      "key": "notes-say-listening",
+      "title": "Notes · say a title, listening",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "347e624/notes-say-listening.neutral.png",
+        "neutral.dark": "347e624/notes-say-listening.neutral.dark.png",
+        "soft": "347e624/notes-say-listening.soft.png"
+      }
+    },
+    {
+      "key": "notes-say-speaking",
+      "title": "Notes · say a title, speaking the title",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "347e624/notes-say-speaking.neutral.png",
+        "neutral.dark": "347e624/notes-say-speaking.neutral.dark.png",
+        "soft": "347e624/notes-say-speaking.soft.png"
+      }
+    },
+    {
+      "key": "notes-say-tap",
+      "title": "Notes · say a title, tap to talk",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "347e624/notes-say-tap.neutral.png",
+        "neutral.dark": "347e624/notes-say-tap.neutral.dark.png",
+        "soft": "347e624/notes-say-tap.soft.png"
+      }
+    },
+    {
+      "key": "notes-say-quiet",
+      "title": "Notes · say a title, voice off (Quiet)",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "347e624/notes-say-quiet.neutral.png",
+        "neutral.dark": "347e624/notes-say-quiet.neutral.dark.png",
+        "soft": "347e624/notes-say-quiet.soft.png"
+      }
+    },
+    {
+      "key": "notes-say-ai-off",
+      "title": "Notes · say a title, AI switched off",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "347e624/notes-say-ai-off.neutral.png",
+        "neutral.dark": "347e624/notes-say-ai-off.neutral.dark.png",
+        "soft": "347e624/notes-say-ai-off.soft.png"
+      }
+    }
+  ],
+  "problems": []
+}

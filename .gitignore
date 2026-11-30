@@ -1,0 +1,39 @@
+node_modules/
+dist/
+.turbo/
+coverage/
+*.log
+.DS_Store
+
+# Secrets and local data: never committed
+.env
+.env.*
+!.env.example
+.secrets/
+*.db
+*.sqlite
+*.dump
+*.pem
+*.key
+.ape/
+
+# Prototype screenshots: made again from their commit when needed (report.json is committed)
+**/prototype/snapshots/**/*.png
+
+# Tools
+.expo/
+web-build/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Personal Claude Code settings, and the worktrees agents work in
+.claude/settings.local.json
+.claude/worktrees/
+# CodeGraph's local index of the code (codegraph explore), rebuilt on each machine.
+.codegraph/
+# Copied by the CLI's build from CHANGELOG.md, .claude/skills and three docs, which it ships (ape upgrade
+# reads the changelog, ape create the skills, a product's agent the docs).
+packages/cli/CHANGELOG.md
+packages/cli/skills/
+packages/cli/docs/

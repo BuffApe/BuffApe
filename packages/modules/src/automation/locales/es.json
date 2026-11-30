@@ -1,0 +1,6 @@
+{
+  "automation.actions.set_dial": "Elegir cómo se ejecuta una acción",
+  "automation.actions.approve_draft": "Aprobar un borrador pendiente",
+  "automation.actions.reject_draft": "Rechazar un borrador pendiente",
+  "automation.notifications.weeklySummary": "El resumen semanal"
+}

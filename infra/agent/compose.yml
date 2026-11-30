@@ -1,0 +1,36 @@
+# The coding agent's container, written by ape agents write from buffcore.config.ts's agents list
+#: change the list and run it again, never this file.
+# Start it with `pnpm ape agents run`: it hides the list's secrets over the repository, which
+# `docker compose` alone would not.
+services:
+  agent:
+    build: .
+    working_dir: /work
+    volumes:
+      # The repository, and nothing else from this computer.
+      - ../..:/work
+      # The agent's own home (its sign-in and settings), kept between runs.
+      - home:/home/node
+    environment:
+      HTTPS_PROXY: http://proxy:3128
+      HTTP_PROXY: http://proxy:3128
+      https_proxy: http://proxy:3128
+      http_proxy: http://proxy:3128
+      NO_PROXY: localhost,127.0.0.1
+      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1'
+    networks: [inside]
+    depends_on: [proxy]
+  # The only way out: HTTPS to the hosts proxy.mjs names.
+  proxy:
+    image: node:24.20.0-slim@sha256:ba849c60be29959425b8734d57b8b4b7d56f98edd9504c9af091d5281095a71e
+    command: [node, /proxy.mjs]
+    volumes:
+      - ./proxy.mjs:/proxy.mjs:ro
+    networks: [inside, outside]
+volumes:
+  home:
+networks:
+  # No route out of it: the agent reaches only the proxy.
+  inside:
+    internal: true
+  outside:

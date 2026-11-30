@@ -1,0 +1,15 @@
+{
+  "devices.notifications.pinChanged": "PIN de perfiles cambiado",
+  "devices.errors.deviceUnknown": "Este dispositivo ya no está configurado. Configúralo de nuevo.",
+  "devices.errors.profileNotOnDevice": "Ese perfil no puede usar este dispositivo.",
+  "devices.errors.pairingCodeInvalid": "Ese código no funciona. Revísalo o pide uno nuevo.",
+  "devices.errors.pinRequired": "Crea un PIN antes de usar el modo de perfiles.",
+  "devices.errors.pinInvalid": "{digits, plural, one {El PIN tiene # dígito.} other {El PIN tiene # dígitos.}}",
+  "devices.errors.pinWrong": "Ese PIN no es correcto. {triesLeft, plural, one {Te queda # intento.} other {Te quedan # intentos.}}",
+  "devices.errors.gateLocked": "Demasiados intentos. Vuelve a intentarlo en {seconds, plural, one {# segundo} other {# segundos}}.",
+  "devices.actions.remove_device": "Quitar un dispositivo",
+  "devices.effects.removeDevice": "Un dispositivo de la cuenta {account} deja de funcionar al instante: su próxima solicitud se rechaza.",
+  "devices.effects.removeGone": "Este dispositivo ya se quitó: no cambia nada más.",
+  "devices.effects.removeLive": "Una sesión en vivo abierta en él termina cuando vuelva a conectarse, en pocos minutos.",
+  "devices.undo.removeDevice": "Un miembro puede volver a configurarlo en la app."
+}

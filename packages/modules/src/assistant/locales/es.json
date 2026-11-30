@@ -1,0 +1,8 @@
+{
+  "assistant.errors.retention_time": "Elige una hora dentro de los 30 días desde la creación de esta consulta.",
+  "assistant.errors.locked_input": "No se pueden cambiar aquí los destinatarios, los parámetros ni los campos que no aparecen en el formulario.",
+  "assistant.errors.not_editable": "Solo se puede cambiar un plan sin aprobar.",
+  "assistant.errors.refused": "Corrige o elimina todos los pasos rechazados antes de aprobar.",
+  "assistant.errors.not_ready": "El plan no está listo para esa acción.",
+  "assistant.errors.not_decided": "Decide la acción pendiente en Aprobaciones antes de continuar."
+}

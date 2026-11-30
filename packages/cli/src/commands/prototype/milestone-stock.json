@@ -1,0 +1,156 @@
+{
+  "generated": "node scripts/stock-toolchain.mjs",
+  "tags": [
+    "v0.2.0",
+    "v0.3.0",
+    "v0.3.1",
+    "v0.4.0",
+    "v0.5.0",
+    "v0.6.0",
+    "v0.6.1",
+    "v0.7.0",
+    "v0.7.1",
+    "v0.7.2",
+    "v0.7.3",
+    "v0.7.4",
+    "v0.8.0",
+    "v0.8.1",
+    "v0.8.10",
+    "v0.8.11",
+    "v0.8.12",
+    "v0.8.13",
+    "v0.8.14",
+    "v0.8.15",
+    "v0.8.16",
+    "v0.8.17",
+    "v0.8.18",
+    "v0.8.19",
+    "v0.8.2",
+    "v0.8.20",
+    "v0.8.21",
+    "v0.8.22",
+    "v0.8.23",
+    "v0.8.24",
+    "v0.8.25",
+    "v0.8.26",
+    "v0.8.27",
+    "v0.8.28",
+    "v0.8.29",
+    "v0.8.3",
+    "v0.8.30",
+    "v0.8.31",
+    "v0.8.32",
+    "v0.8.33",
+    "v0.8.34",
+    "v0.8.35",
+    "v0.8.36",
+    "v0.8.4",
+    "v0.8.5",
+    "v0.8.6",
+    "v0.8.7",
+    "v0.8.8",
+    "v0.8.9"
+  ],
+  "files": [
+    {
+      "path": ".claude/hooks/format.mjs",
+      "sha256": "0a5f0d54935cebbc1f44a6c24a0fa94da4f34adbb6543ce52223d06b7890a192"
+    },
+    {
+      "path": "apps/admin/vite.config.ts",
+      "sha256": "09d535defbae4ffee0156fe0c725cbc04886f145bd62ec5d797946f192d7947d",
+      "slots": [[87, "name"], [179, "block"]]
+    },
+    {
+      "path": "apps/admin/vite.config.ts",
+      "sha256": "6e8965dd560e473d6dca51ebe1ead56a69e3a8399ac6e1f6c0e0cbf0219b1003",
+      "slots": [[144, "name"], [236, "block"], [502, "name"]]
+    },
+    {
+      "path": "apps/admin/vite.config.ts",
+      "sha256": "75f749e7ca2f5d381c8b567718540f43ef8f8a0633b01b6ded377ac3d3660e3e",
+      "slots": [[84, "name"], [117, "block"], [403, "block"]]
+    },
+    {
+      "path": "apps/admin/vite.config.ts",
+      "sha256": "fc4fcc27553c59d70e35a9700d8f90833e7e8328183e957eba7a64dc8c71481d",
+      "slots": [[146, "name"], [236, "block"], [503, "name"]]
+    },
+    {
+      "path": "apps/admin/vitest.config.ts",
+      "sha256": "6f34aa73bdfe1d2e18e469f29e640b61a592120a17195288d92f943c6aa8bf17"
+    },
+    {
+      "path": "apps/api/vitest.config.ts",
+      "sha256": "3a1e75d3619b5a69a9842b34152b388a67f6d3e8f20484ad89720a1aa003f06e"
+    },
+    {
+      "path": "apps/api/vitest.config.ts",
+      "sha256": "52d70590a90e8546d44cee9d6b02486bca9091e421f26b328cbabd0be46f2c02"
+    },
+    {
+      "path": "apps/api/vitest.config.ts",
+      "sha256": "d92377847f1ebf8941977eea6abe0bcbfda1fa83dbb8abd58bfc48c75276b7e9"
+    },
+    {
+      "path": "apps/api/vitest.config.ts",
+      "sha256": "da889af778c05c3865ee575ffb20db53351276a1c2aa9b7a759350f624fc0e85"
+    },
+    {
+      "path": "apps/app/babel.config.cjs",
+      "sha256": "51ba161016afa8ae07b41bb4305f1c6e71ff30d007e58fbebe0cf383bbce67c0"
+    },
+    {
+      "path": "apps/app/babel.config.cjs",
+      "sha256": "b4ec22e319895cca02c8eaea3df76ed6019783ab88ddb71b0a0dee0518d70341"
+    },
+    {
+      "path": "apps/app/babel.config.js",
+      "sha256": "3e9b0d5bbaaf6d23dc8e50c50601ae651ef329387506a6a9cf7d5f315939b670"
+    },
+    {
+      "path": "apps/app/babel.config.js",
+      "sha256": "b4ec22e319895cca02c8eaea3df76ed6019783ab88ddb71b0a0dee0518d70341"
+    },
+    {
+      "path": "apps/app/metro.config.cjs",
+      "sha256": "1ed2a5cf82efd9b887ef295696c9c88bc6ddba82df8c9daeb909318f949f75d2"
+    },
+    {
+      "path": "apps/app/metro.config.cjs",
+      "sha256": "9376703a04ff1afc4cff4f5bd8cc56bc17aa353e83e585fa9221aa2a85ba0296"
+    },
+    {
+      "path": "apps/app/metro.config.cjs",
+      "sha256": "980f17e51db5f80fa2311e78bb64e247f6f53d8b0503e59b3bb205dce5aa20ab"
+    },
+    {
+      "path": "apps/app/metro.config.cjs",
+      "sha256": "e66b60cfef39dd16ef5fe09c616db34c1873edc2d62044d305d426666abc53e6"
+    },
+    {
+      "path": "apps/app/metro.config.js",
+      "sha256": "58c585401a8d7e1ad22f2e32447704091bba113af5f402dcab071c3fc605d144"
+    },
+    {
+      "path": "apps/app/metro.config.js",
+      "sha256": "9a0020680cbb131ca0ea5ca314cb805d1dd9bf1d86d69b38cb6ad19981c4d89f"
+    },
+    {
+      "path": "apps/app/metro.config.js",
+      "sha256": "e66b60cfef39dd16ef5fe09c616db34c1873edc2d62044d305d426666abc53e6"
+    },
+    {
+      "path": "apps/app/vitest.config.mts",
+      "sha256": "39c6af3460cbd94b443962f10dbfb24bebccc8fa1aaec0c1d900b5fee9759fb2"
+    },
+    {
+      "path": "apps/app/vitest.config.mts",
+      "sha256": "a70d2b945eb54e0ac411a8fabc22c632c9f3330a234cb13b35b97638e1eaa518"
+    },
+    {
+      "path": "scripts/bootstrap-lock.mjs",
+      "sha256": "51b70be182c6252f39c6f09154eb75f47cbfdf2649bbe37161dbbc807a6c0360"
+    }
+  ]
+}

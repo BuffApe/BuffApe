@@ -1,0 +1,18 @@
+import type { en } from './tells.en.ts';
+
+export const es: typeof en = {
+  'design.hint': 'Sugerencia {location}  {detail}',
+  'design.moreHints': ' (y {count} más)',
+  'design.titles': 'Todos los títulos llevan un icono delante. Deja algunos títulos sin icono.',
+  'design.mono':
+    'La prosa usa repetidamente una fuente monoespaciada. Usa la fuente del cuerpo de texto.',
+  'design.chips':
+    'Cada fila de esta lista lleva una etiqueta. Muéstralas solo donde aporten información.',
+  'design.cards':
+    'Hay varias tarjetas dentro de otras. Usa espacio o un separador dentro de la tarjeta exterior.',
+  'design.tints': 'Las filas usan fondos de varios colores. Dales un fondo común.',
+  'design.width':
+    'La pantalla tiene un ancho máximo reducido. Diseña una disposición propia para pantallas anchas.',
+  'design.font':
+    'No se encontró cómo se carga ni se incluye la fuente {family}. Cárgala junto con las fuentes de la aplicación.',
+};

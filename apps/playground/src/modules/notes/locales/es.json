@@ -1,0 +1,18 @@
+{
+  "notes.errors.profileNote": "Una nota escrita por un perfil no se puede mover a otra cuenta.",
+  "notes.errors.profileImage": "Esta imagen no está, pertenece a un perfil o ya no está en esta cuenta, así que la nota no se puede mover.",
+  "notes.errors.sharedImage": "Otra nota usa esta imagen, así que la nota no se puede mover a otra cuenta.",
+  "notes.name": "Notas",
+  "notes.status.purposes": "Propósitos de IA",
+  "notes.status.calls": "{calls, plural, one {# llamada} other {# llamadas}}, {failed, number} fallidas",
+  "notes.ready.label": "Notas nuevas de dispositivos compartidos",
+  "notes.ready.title": "Una nota nueva",
+  "notes.ready.body": "Se escribió una nota en un dispositivo compartido.",
+  "notes.ready.subject": "Una nota nueva en {product}",
+  "notes.ready.email": "Se escribió una nota en un dispositivo compartido. Abre {product} para leerla.",
+  "notes.consent.family": "Consentimiento para un perfil",
+  "notes.errors.imageNotFound": "Esa imagen no es una de las subidas de esta cuenta.",
+  "notes.actions.remove_note": "Quitar una nota",
+  "notes.actions.delete_note": "Borrar una nota",
+  "notes.effects.remove": "Quita una nota de su cuenta. No se puede recuperar."
+}

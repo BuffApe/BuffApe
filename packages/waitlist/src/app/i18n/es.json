@@ -1,0 +1,23 @@
+{
+  "waitlist.app.launch.title": "Únete a la lista de espera de {product}",
+  "waitlist.app.launch.intro": "Sé de los primeros en entrar. Cuando llegue tu turno, te enviamos una invitación por correo.",
+  "waitlist.app.launch.referred": "Un amigo te compartió su enlace. Si te unes con él, sube en la lista.",
+  "waitlist.app.launch.email": "Tu correo electrónico",
+  "waitlist.app.launch.help": "Te enviamos un enlace para confirmarlo y ver tu puesto.",
+  "waitlist.app.launch.honeypot": "Deja esto vacío",
+  "waitlist.app.launch.join": "Unirme a la lista",
+  "waitlist.app.launch.joinedTitle": "Revisa tu correo",
+  "waitlist.app.launch.joined": "Te enviamos un enlace. Ábrelo para confirmar tu dirección y ver tu puesto en la lista.",
+  "waitlist.app.status.title": "Estás en la lista",
+  "waitlist.app.status.place": "Número {place, number}",
+  "waitlist.app.status.waiting": "{waiting, plural, one {# persona esperando} other {# personas esperando}}",
+  "waitlist.app.status.referrals": "{count, plural, =0 {Todavía no se ha unido ningún amigo con tu enlace.} one {Un amigo se unió con tu enlace.} other {# amigos se unieron con tu enlace.}}",
+  "waitlist.app.status.linkLabel": "Tu enlace de invitación",
+  "waitlist.app.status.rule": "Cada amigo que se une con tu enlace y confirma su correo te adelanta a todos los que tienen menos invitaciones.",
+  "waitlist.app.status.copy": "Copiar enlace",
+  "waitlist.app.status.copied": "Copiado",
+  "waitlist.app.status.invitedTitle": "Tienes una invitación",
+  "waitlist.app.status.invited": "Te ha llegado el turno. Busca en tu correo la invitación a {product}.",
+  "waitlist.app.status.leave": "Salir de la lista",
+  "waitlist.app.status.left": "Saliste de la lista de espera. Tu correo electrónico se ha borrado."
+}

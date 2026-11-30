@@ -1,0 +1,38 @@
+{
+  "name": "playground",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "ape design check",
+    "verify": "pnpm typecheck && pnpm lint && pnpm test",
+    "test": "vitest run --coverage",
+    "dev:api": "tsx watch --env-file-if-exists=.env src/server.ts"
+  },
+  "dependencies": {
+    "@buffcore/affiliates": "workspace:*",
+    "@buffcore/app-shell": "workspace:*",
+    "@buffcore/cli": "workspace:*",
+    "@buffcore/config": "workspace:*",
+    "@buffcore/contracts": "workspace:*",
+    "@buffcore/db": "workspace:*",
+    "@buffcore/feedback": "workspace:*",
+    "@buffcore/i18n": "workspace:*",
+    "@buffcore/modules": "workspace:*",
+    "@buffcore/payments": "workspace:*",
+    "@buffcore/server": "workspace:*",
+    "@buffcore/tokens": "workspace:*",
+    "@buffcore/ui": "workspace:*",
+    "@buffcore/waitlist": "workspace:*",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-unistyles": "3.5.2",
+    "tsx": "4.23.15",
+    "zod": "4.6.5"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "ioredis": "6.0.0"
+  }
+}

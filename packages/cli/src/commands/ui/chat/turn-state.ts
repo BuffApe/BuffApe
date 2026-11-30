@@ -1,0 +1,64 @@
+import type { ChildProcess } from 'node:child_process';
+import type { Chat, FoundAgent } from '@buffcore/contracts/workbench';
+import type { AgentSettings } from '../../agents-file.ts';
+import type { MergeConfiguration } from '../merge-authority.ts';
+import type { AgentTurn, Start, stopTree } from '../runner.ts';
+import type { ChatImage } from './defs.ts';
+import type { findAgents } from './find.ts';
+import type { Install } from './install.ts';
+import type { TurnMigrations } from './migration-turn.ts';
+import type { TurnPerson } from './person.ts';
+import type { TurnResult } from './stream.ts';
+import type { TurnSelection } from './turn-selection.ts';
+import type { ensureWorktree } from './worktree.ts';
+
+export interface Active {
+  chat: Chat;
+  contained: boolean;
+  tree: string;
+  stopped: boolean;
+  fallback: boolean;
+  retryNotice?: Chat['messages'][number];
+  accepted?: Chat['messages'][number];
+  images: ChatImage[];
+  person?: TurnPerson; // Private to this turn, including the host's opaque subject; never saved.
+  startedAt?: number;
+  firstMessage?: number;
+  launched?: boolean;
+  child?: ChildProcess;
+  ending?: ChildProcess;
+  install?: AbortController; // a Stop ends the worktree's install
+  settings?: AgentSettings;
+  found?: readonly FoundAgent[];
+  selection?: TurnSelection;
+}
+export interface ChatEngineOptions extends MergeConfiguration {
+  start?: Start;
+  stop?: typeof stopTree;
+  detect?: typeof findAgents;
+  worktree?: typeof ensureWorktree;
+  install?: Install;
+  environment?: NodeJS.ProcessEnv;
+  migrations?: TurnMigrations;
+}
+
+/** Permission answers are ordinary sends; a notice belongs only to the agent that asked. */
+export function turnContext({ chat, person, firstMessage, retryNotice }: Active): AgentTurn {
+  const previous = chat.messages
+    .slice(0, (firstMessage ?? chat.messages.length) - 1)
+    .findLast((m) => m.from === 'you' || m.permission);
+  return {
+    chatId: chat.id,
+    agent: chat.agent,
+    purpose:
+      previous?.permission && previous.agent === chat.agent
+        ? 'permission'
+        : chat.session && !retryNotice
+          ? 'resume'
+          : 'send',
+    person,
+  };
+}
+
+/** A turn whose process the studio lost, closed as failed. */
+export const LOST_TURN: TurnResult = { code: 1, done: false, failed: true, signedOut: false };

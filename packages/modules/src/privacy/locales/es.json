@@ -1,0 +1,8 @@
+{
+  "privacy.actions.request_export": "Solicitar una exportación de los datos de una cuenta",
+  "privacy.actions.request_deletion": "Solicitar la eliminación de una cuenta o un perfil",
+  "privacy.actions.cancel_deletion": "Cancelar una eliminación pendiente",
+  "privacy.errors.notCancellable": "Solo se puede cancelar una eliminación que todavía está en espera.",
+  "privacy.errors.exportNotReady": "Esta exportación todavía no está lista.",
+  "privacy.errors.exportExpired": "Esta exportación caducó. Pide una nueva."
+}

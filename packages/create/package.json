@@ -1,0 +1,35 @@
+{
+  "name": "@buffcore/create",
+  "version": "0.8.39",
+  "description": "Create a BuffCore product with npm create @buffcore.",
+  "license": "Apache-2.0",
+  "author": "BuffApe",
+  "homepage": "https://buffape.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/buffape/buffape.git",
+    "directory": "packages/create"
+  },
+  "bugs": {
+    "url": "https://github.com/buffape/buffape/issues"
+  },
+  "type": "module",
+  "bin": {
+    "create": "./bin/create.mjs"
+  },
+  "files": [
+    "bin",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {}
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit --allowJs --checkJs --module nodenext --target es2024 --types node --skipLibCheck bin/create.mjs"
+  },
+  "dependencies": {
+    "@buffcore/cli": "workspace:*"
+  }
+}

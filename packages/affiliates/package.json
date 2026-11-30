@@ -1,0 +1,49 @@
+{
+  "name": "@buffcore/affiliates",
+  "version": "0.8.39",
+  "description": "Affiliate links, seller of record and a commission ledger; silent by default.",
+  "license": "Apache-2.0",
+  "author": "BuffApe",
+  "homepage": "https://buffape.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/buffape/buffape.git",
+    "directory": "packages/affiliates"
+  },
+  "bugs": {
+    "url": "https://github.com/buffape/buffape/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/server.ts",
+    "./contract": "./src/contract.ts"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": "./dist/server.js",
+      "./contract": "./dist/contract.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@buffcore/contracts": "workspace:*",
+    "@buffcore/db": "workspace:*",
+    "@buffcore/modules": "workspace:*",
+    "@buffcore/payments": "workspace:*",
+    "@buffcore/server": "workspace:*",
+    "zod": "4.6.5"
+  },
+  "devDependencies": {
+    "@buffcore/config": "workspace:*"
+  }
+}

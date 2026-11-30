@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Playground",
+    "slug": "playground",
+    "version": "0.1.0",
+    "scheme": "playground",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "ios": { "bundleIdentifier": "com.buffape.playground", "supportsTablet": true },
+    "android": { "package": "com.buffape.playground" },
+    "web": { "bundler": "metro", "output": "single" },
+    "plugins": ["expo-router", "expo-secure-store", "expo-localization"]
+  }
+}

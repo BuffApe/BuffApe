@@ -1,0 +1,68 @@
+{
+  "commit": "bf53e202",
+  "createdAt": "2026-11-11T17:55:37.576Z",
+  "scene": "rail-*",
+  "design": "6a9abd4fe34dcff0c3a1bf632440eb70f19b914dab873248dfb1cf047d14729e",
+  "themes": [
+    "playground"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "rail-grouped",
+      "title": "The rail · the playground’s, grouped: Members, Product, System",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "bf53e202/rail-grouped.playground.png",
+        "playground.dark": "bf53e202/rail-grouped.playground.dark.png"
+      }
+    },
+    {
+      "key": "rail-many",
+      "title": "The rail · nine extensions under Infrastructure, Business and System",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "bf53e202/rail-many.playground.png",
+        "playground.dark": "bf53e202/rail-many.playground.dark.png"
+      }
+    },
+    {
+      "key": "rail-phone",
+      "title": "The rail · on a phone, folded: a line between groups",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "bf53e202/rail-phone.playground.png",
+        "playground.dark": "bf53e202/rail-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "rail-phone-open",
+      "title": "The rail · on a phone, open",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "bf53e202/rail-phone-open.playground.png",
+        "playground.dark": "bf53e202/rail-phone-open.playground.dark.png"
+      }
+    },
+    {
+      "key": "rail-phone-unsaved",
+      "title": "The rail on a phone with no saved choice starts folded",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "bf53e202/rail-phone-unsaved.playground.png",
+        "playground.dark": "bf53e202/rail-phone-unsaved.playground.dark.png"
+      }
+    }
+  ],
+  "problems": []
+}

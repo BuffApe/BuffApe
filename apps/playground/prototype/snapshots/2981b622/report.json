@@ -1,0 +1,158 @@
+{
+  "commit": "2981b622",
+  "createdAt": "2026-11-01T17:27:33.017Z",
+  "scene": "service*",
+  "design": "2a9ff87dd477dc24bc34ce197321035f0aef791d3ca1c6a7e0c2979c3a3549ea",
+  "themes": [
+    "playground"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "services",
+      "title": "Services · every status: passed, not tested, failed, off",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "2981b622/services.playground.png",
+        "playground.dark": "2981b622/services.playground.dark.png"
+      }
+    },
+    {
+      "key": "services-nothing-on",
+      "title": "Services · a new product in development: nothing set, nothing on",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "2981b622/services-nothing-on.playground.png",
+        "playground.dark": "2981b622/services-nothing-on.playground.dark.png"
+      }
+    },
+    {
+      "key": "services-production-push-off",
+      "title": "Services · production with no push service on: its messages fail",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "2981b622/services-production-push-off.playground.png",
+        "playground.dark": "2981b622/services-production-push-off.playground.dark.png"
+      }
+    },
+    {
+      "key": "services-smtp-off",
+      "title": "Services › SMTP · off, not set up: its security a choice, its note under its name",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "2981b622/services-smtp-off.playground.png",
+        "playground.dark": "2981b622/services-smtp-off.playground.dark.png"
+      }
+    },
+    {
+      "key": "services-smtp-passed",
+      "title": "Services › SMTP · on through STARTTLS, test passed; the password set",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "2981b622/services-smtp-passed.playground.png",
+        "playground.dark": "2981b622/services-smtp-passed.playground.dark.png"
+      }
+    },
+    {
+      "key": "services-smtp-failed",
+      "title": "Services › SMTP · test failed, with the server’s reply",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "2981b622/services-smtp-failed.playground.png",
+        "playground.dark": "2981b622/services-smtp-failed.playground.dark.png"
+      }
+    },
+    {
+      "key": "services-smtp-channel-taken",
+      "title": "Services › SMTP · set up, but Resend is on: one email service at a time",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "2981b622/services-smtp-channel-taken.playground.png",
+        "playground.dark": "2981b622/services-smtp-channel-taken.playground.dark.png"
+      }
+    },
+    {
+      "key": "service-resend",
+      "title": "Services › Resend · test passed; the API key set, the webhook secret not",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "2981b622/service-resend.playground.png",
+        "playground.dark": "2981b622/service-resend.playground.dark.png"
+      }
+    },
+    {
+      "key": "service-resend-replacing",
+      "title": "Services › Resend · replacing the API key, unsaved",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "2981b622/service-resend-replacing.playground.png",
+        "playground.dark": "2981b622/service-resend-replacing.playground.dark.png"
+      }
+    },
+    {
+      "key": "service-fcm",
+      "title": "Services › FCM · on, not tested yet",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "2981b622/service-fcm.playground.png",
+        "playground.dark": "2981b622/service-fcm.playground.dark.png"
+      }
+    },
+    {
+      "key": "service-fcm-testing",
+      "title": "Services › FCM · a test running",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "2981b622/service-fcm-testing.playground.png",
+        "playground.dark": "2981b622/service-fcm-testing.playground.dark.png"
+      }
+    },
+    {
+      "key": "service-apns-failed",
+      "title": "Services › APNs · test failed, with what Apple said",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "2981b622/service-apns-failed.playground.png",
+        "playground.dark": "2981b622/service-apns-failed.playground.dark.png"
+      }
+    },
+    {
+      "key": "service-turn-on-asking",
+      "title": "Services › FCM · turning on asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "2981b622/service-turn-on-asking.playground.png",
+        "playground.dark": "2981b622/service-turn-on-asking.playground.dark.png"
+      }
+    },
+    {
+      "key": "service-turn-off-asking",
+      "title": "Services › Resend · turning off the only email service in production asks first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "2981b622/service-turn-off-asking.playground.png",
+        "playground.dark": "2981b622/service-turn-off-asking.playground.dark.png"
+      }
+    }
+  ],
+  "problems": []
+}

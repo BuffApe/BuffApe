@@ -1,0 +1,78 @@
+{
+  "commit": "12f82263",
+  "createdAt": "2026-11-11T02:31:30.286Z",
+  "scene": "studio-host-phone",
+  "design": "6a9abd4fe34dcff0c3a1bf632440eb70f19b914dab873248dfb1cf047d14729e",
+  "themes": [
+    "playground"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "studio-host-absent",
+      "title": "No host parts",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "12f82263/studio-host-absent.playground.png",
+        "playground.dark": "12f82263/studio-host-absent.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-host-filled",
+      "title": "Three host parts",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "12f82263/studio-host-filled.playground.png",
+        "playground.dark": "12f82263/studio-host-filled.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-host-loading",
+      "title": "A host part loading",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "12f82263/studio-host-loading.playground.png",
+        "playground.dark": "12f82263/studio-host-loading.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-host-failed",
+      "title": "A host part failed",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "12f82263/studio-host-failed.playground.png",
+        "playground.dark": "12f82263/studio-host-failed.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-host-limited",
+      "title": "A limited viewer",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "12f82263/studio-host-limited.playground.png",
+        "playground.dark": "12f82263/studio-host-limited.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-host-phone",
+      "title": "Agent connection on a phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "12f82263/studio-host-phone.playground.png",
+        "playground.dark": "12f82263/studio-host-phone.playground.dark.png"
+      }
+    }
+  ],
+  "problems": []
+}

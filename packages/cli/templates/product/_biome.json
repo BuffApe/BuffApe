@@ -1,0 +1,70 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "ignoreUnknown": true,
+    "includes": ["**", "!**/migrations/*.snapshot*.json", "!**/prototype/snapshots", "!docs"]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "trailingCommas": "all",
+      "semicolons": "always"
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "@ai-sdk/anthropic": "Call AI by purpose through the ai module.",
+              "@ai-sdk/google-vertex": "Call AI by purpose through the ai module.",
+              "@ai-sdk/openai": "Call AI by purpose through the ai module.",
+              "@anthropic-ai/sdk": "Call AI by purpose through the ai module.",
+              "@anthropic-ai/claude-agent-sdk": "Call AI by purpose through the ai module.",
+              "openai": "Call AI by purpose through the ai module.",
+              "ai": "Call AI by purpose through the ai module."
+            }
+          }
+        }
+      },
+      "correctness": {
+        "useImportExtensions": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**", "!apps/api/**"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "useImportExtensions": "off"
+          }
+        }
+      }
+    }
+  ],
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  }
+}

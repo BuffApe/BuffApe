@@ -1,0 +1,49 @@
+# Local services for {{name}}: only Postgres, Redis and RustFS, on {{name}}'s own port block ({{block}}xx).
+name: {{name}}
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: {{name}}
+      POSTGRES_PASSWORD: {{name}}-dev
+      POSTGRES_DB: {{name}}
+    ports: ['127.0.0.1:{{block}}32:5432']
+    volumes: ['postgres:/var/lib/postgresql']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U {{name}} -d {{name}}']
+      interval: 2s
+      retries: 30
+
+  redis:
+    image: redis:8.8.3-alpine
+    restart: unless-stopped
+    ports: ['127.0.0.1:{{block}}79:6379']
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 2s
+      retries: 30
+
+  rustfs:
+    image: rustfs/rustfs:1.0.1
+    restart: unless-stopped
+    environment:
+      RUSTFS_ACCESS_KEY: {{name}}-dev
+      RUSTFS_SECRET_KEY: {{name}}-dev-secret
+    ports: ['127.0.0.1:{{block}}90:9000']
+    volumes: ['rustfs:/data']
+
+volumes:
+  postgres:
+  rustfs:
+
+# A fixed subnet, so Docker never hands this project one covering the machine's own network (a
+# 192.168.x or 10.x LAN, where the package registry may live). 198.18.0.0/15 is reserved for
+# benchmarking (RFC 2544): no home or office network uses it, nor do Docker's own pools. The
+# third number is the port block, so two products never share one.
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 198.18.{{block}}.0/24

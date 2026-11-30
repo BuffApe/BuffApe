@@ -1,0 +1,10 @@
+{
+  "gateway.errors.invalidKey": "Esto necesita una clave de gateway que funcione, enviada como Authorization: Bearer seguida de la clave. La clave falta, es desconocida, está revocada o vencida, o no es una clave de gateway.",
+  "gateway.errors.invalidRequest": "La solicitud no es válida: {problem}.",
+  "gateway.errors.modelNotFound": "Aquí no hay ningún modelo {model}. Nombra uno de GET /v1/gateway/models, escrito como proveedor/modelo.",
+  "gateway.errors.modelNotAllowed": "Ningún modelo de los que nombraste puede responder a esta solicitud aquí: {reasons}.",
+  "gateway.errors.modelResting": "Los modelos que nombraste están en pausa tras un límite de uso o un error del servidor. Vuelve a intentarlo en un minuto.",
+  "gateway.errors.modelFailed": "El modelo no pudo terminar una respuesta: {reason}.",
+  "gateway.errors.switchedOff": "El gateway de IA está apagado por ahora. Vuelve a intentarlo más tarde.",
+  "gateway.errors.dailyCap": "El gateway de IA llegó a su límite diario de gasto. Vuelve a abrir mañana (UTC)."
+}

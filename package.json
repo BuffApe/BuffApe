@@ -1,0 +1,46 @@
+{
+  "name": "buffcore",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=24.16.0"
+  },
+  "scripts": {
+    "bootstrap": "pnpm install && pnpm services:up && pnpm ape migrate && pnpm ape seed",
+    "services:up": "docker compose -f infra/docker/compose.yml up -d --wait",
+    "services:down": "docker compose -f infra/docker/compose.yml down",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "biome check . && ape size && node scripts/check-packages.mjs && ape check public && ape check boundaries && ape agents check",
+    "format": "biome format --write .",
+    "test": "turbo run test",
+    "coverage": "turbo run test && ape coverage",
+    "verify": "pnpm typecheck && pnpm build --concurrency=2 && pnpm lint && pnpm test",
+    "verify:template": "node --import tsx scripts/template-tests.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "check:licenses": "node scripts/check-licenses.mjs",
+    "ape": "ape",
+    "dev": "ape dev",
+    "stop": "ape stop"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.15",
+    "@buffcore/cli": "workspace:*",
+    "@types/node": "24.19.2",
+    "@vitest/coverage-v8": "5.0.3",
+    "tsx": "4.23.15",
+    "turbo": "2.11.7",
+    "typescript": "7.0.2",
+    "vitest": "5.0.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "react": "19.2.3",
+      "react-dom": "19.2.3",
+      "@types/react": "19.2.18",
+      "@types/react-dom": "19.2.7"
+    }
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "commit": "7f39e0b5",
+  "createdAt": "2026-10-26T22:37:34.652Z",
+  "scene": "workbench-chats*",
+  "design": "ea47d06c43cf6f1fe3ef9248044b96be23f24a4b99788a483b326babbbb6e2ca",
+  "themes": [
+    "neutral",
+    "soft"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "workbench-chats-launch",
+      "title": "Workbench › Chats · first spin-up: one command, then the workbench",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "7f39e0b5/workbench-chats-launch.neutral.png",
+        "neutral.dark": "7f39e0b5/workbench-chats-launch.neutral.dark.png",
+        "soft": "7f39e0b5/workbench-chats-launch.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-first-run",
+      "title": "Workbench › Chats · first run: connect your agent",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "7f39e0b5/workbench-chats-first-run.neutral.png",
+        "neutral.dark": "7f39e0b5/workbench-chats-first-run.neutral.dark.png",
+        "soft": "7f39e0b5/workbench-chats-first-run.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-first-run-narrow",
+      "title": "Workbench › Chats at phone width · first run: the agents, the container",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "7f39e0b5/workbench-chats-first-run-narrow.neutral.png",
+        "neutral.dark": "7f39e0b5/workbench-chats-first-run-narrow.neutral.dark.png",
+        "soft": "7f39e0b5/workbench-chats-first-run-narrow.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-agents",
+      "title": "Workbench › Chats · agent settings, from the CLI",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "7f39e0b5/workbench-chats-agents.neutral.png",
+        "neutral.dark": "7f39e0b5/workbench-chats-agents.neutral.dark.png",
+        "soft": "7f39e0b5/workbench-chats-agents.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-empty",
+      "title": "Workbench › Chats · no chats yet: what should we build?",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "7f39e0b5/workbench-chats-empty.neutral.png",
+        "neutral.dark": "7f39e0b5/workbench-chats-empty.neutral.dark.png",
+        "soft": "7f39e0b5/workbench-chats-empty.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-building",
+      "title": "Workbench › Chats · a build running, with its tools",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "7f39e0b5/workbench-chats-building.neutral.png",
+        "neutral.dark": "7f39e0b5/workbench-chats-building.neutral.dark.png",
+        "soft": "7f39e0b5/workbench-chats-building.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-done",
+      "title": "Workbench › Chats · a build done, ready for your review",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "7f39e0b5/workbench-chats-done.neutral.png",
+        "neutral.dark": "7f39e0b5/workbench-chats-done.neutral.dark.png",
+        "soft": "7f39e0b5/workbench-chats-done.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-plan",
+      "title": "Workbench › Chats · the chat’s change, in Plan",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "7f39e0b5/workbench-chats-plan.neutral.png",
+        "neutral.dark": "7f39e0b5/workbench-chats-plan.neutral.dark.png",
+        "soft": "7f39e0b5/workbench-chats-plan.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-prototype-section",
+      "title": "Workbench › Chats · the prototype the chat made, in Prototype",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "7f39e0b5/workbench-chats-prototype-section.neutral.png",
+        "neutral.dark": "7f39e0b5/workbench-chats-prototype-section.neutral.dark.png",
+        "soft": "7f39e0b5/workbench-chats-prototype-section.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-checks",
+      "title": "Workbench › Chats · the snapshot the chat ran, in Checks",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "7f39e0b5/workbench-chats-checks.neutral.png",
+        "neutral.dark": "7f39e0b5/workbench-chats-checks.neutral.dark.png",
+        "soft": "7f39e0b5/workbench-chats-checks.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-failed",
+      "title": "Workbench › Chats · a turn failed, the words kept",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "7f39e0b5/workbench-chats-failed.neutral.png",
+        "neutral.dark": "7f39e0b5/workbench-chats-failed.neutral.dark.png",
+        "soft": "7f39e0b5/workbench-chats-failed.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-not-signed-in",
+      "title": "Workbench › Chats · the agent is not signed in",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "7f39e0b5/workbench-chats-not-signed-in.neutral.png",
+        "neutral.dark": "7f39e0b5/workbench-chats-not-signed-in.neutral.dark.png",
+        "soft": "7f39e0b5/workbench-chats-not-signed-in.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-many",
+      "title": "Workbench › Chats · many chats, one running",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "7f39e0b5/workbench-chats-many.neutral.png",
+        "neutral.dark": "7f39e0b5/workbench-chats-many.neutral.dark.png",
+        "soft": "7f39e0b5/workbench-chats-many.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-narrow",
+      "title": "Workbench › Chats at phone width · the transcript, the composer",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "7f39e0b5/workbench-chats-narrow.neutral.png",
+        "neutral.dark": "7f39e0b5/workbench-chats-narrow.neutral.dark.png",
+        "soft": "7f39e0b5/workbench-chats-narrow.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-narrow-list",
+      "title": "Workbench › Chats at phone width · the list, the way back",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "7f39e0b5/workbench-chats-narrow-list.neutral.png",
+        "neutral.dark": "7f39e0b5/workbench-chats-narrow-list.neutral.dark.png",
+        "soft": "7f39e0b5/workbench-chats-narrow-list.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-journey-connect",
+      "title": "Workbench › Chats · J1, step 3: the first ask",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "7f39e0b5/workbench-chats-journey-connect.neutral.png",
+        "neutral.dark": "7f39e0b5/workbench-chats-journey-connect.neutral.dark.png",
+        "soft": "7f39e0b5/workbench-chats-journey-connect.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-journey-fail",
+      "title": "Workbench › Chats · J3, step 1: the turn fails",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "7f39e0b5/workbench-chats-journey-fail.neutral.png",
+        "neutral.dark": "7f39e0b5/workbench-chats-journey-fail.neutral.dark.png",
+        "soft": "7f39e0b5/workbench-chats-journey-fail.soft.png"
+      }
+    }
+  ],
+  "problems": []
+}

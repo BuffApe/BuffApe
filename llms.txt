@@ -1,0 +1,54 @@
+# BuffApe
+
+> BuffApe (the `@buffcore/*` packages and the `ape` CLI) is an open-source, Apache-2.0 way to build products for web, iOS and Android with AI agents. It supplies general business services, an API, an admin console, a CLI, MCP tools and Markdown skills for coding agents. Products add their own features and enable the services they need. Start with docs/GETTING_STARTED.md and docs/TUTORIAL.md.
+
+```sh
+npm create @buffcore@latest my-app
+cd my-app
+pnpm bootstrap
+pnpm dev
+```
+
+Use Node 24.16 or newer, pnpm 9, Docker and Git. Bootstrap installs dependencies, starts
+the services, migrates and seeds; dev serves the API on 4400, console on 4401 and app on 4402.
+For no questions, replace the first command with `npm create --yes @buffcore@latest my-app -- --json`.
+npm accepts its install confirmation; the creator prints one JSON line containing `created`,
+absolute `path`, `block`, `ports` and separate `next` commands. Run `next` in order in the same shell.
+Exit codes: 0 created, 1 refused (name, block or existing folder), 2 could not run.
+`--here` explicitly preserves existing files; `--block` accepts 10–64 (default 44); `--example` adds tasks.
+For development from a checkout, use the README's source-checkout instructions. Read the new product's README.md and AGENTS.md next. Optional features stay off until enabled; the console's in-app assistant is `pnpm ape enable assistant`.
+Owner creation uses `pnpm ape owner add <email> --password-stdin` with a password piped on standard
+input, never a command argument; extension installation uses `pnpm ape add <name|path> --yes`.
+Without these flags and a terminal, the commands exit 2 rather than wait for an answer.
+
+## Pages
+
+- [BuffApe](index.md)
+- [Admin shell](docs/ADMIN_SHELL.md)
+- [AI gateway](docs/AI_GATEWAY.md)
+- [AI-native tooling](docs/AI_NATIVE.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Automating the business](docs/AUTOMATION.md)
+- [APIs, MCP and connected apps](docs/CONNECT.md)
+- [Content pipeline](docs/CONTENT_PIPELINE.md)
+- [Data model](docs/DATA_MODEL.md)
+- [Dependencies](docs/DEPENDENCIES.md)
+- [Events and analytics](docs/EVENTS_ANALYTICS.md)
+- [Extensions](docs/EXTENSIONS.md)
+- [Features: turn on what you use](docs/FEATURES.md)
+- [Getting started](docs/GETTING_STARTED.md)
+- [Identity and access](docs/IDENTITY_ACCESS.md)
+- [Localization](docs/LOCALIZATION.md)
+- [Modules and the manifest](docs/MODULES.md)
+- [Monorepo](docs/MONOREPO.md)
+- [Privacy and security](docs/PRIVACY_SECURITY.md)
+- [How a product is made](docs/PROCESS.md)
+- [The prototype](docs/PROTOTYPE.md)
+- [BuffApe docs](docs/README.md)
+- [Real-time](docs/REALTIME.md)
+- [Releases and upgrades](docs/RELEASES_AND_UPGRADES.md)
+- [Tech stack](docs/TECH_STACK.md)
+- [Testing](docs/TESTING.md)
+- [Theming and UI](docs/THEMING_AND_UI.md)
+- [Tutorial: your first feature](docs/TUTORIAL.md)
+- [The studio](docs/WORKBENCH.md)

@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: An idea or a feature request
+    url: https://github.com/buffape/buffape/discussions/categories/ideas
+    about: Start a discussion first, so we can talk it through before anyone writes code.
+  - name: A question
+    url: https://github.com/buffape/buffape/discussions/categories/q-a
+    about: Ask in Q&A, where the answer helps the next person too.
+  - name: Chat on Discord
+    url: https://discord.gg/5fwtff8hAX
+    about: Talk with the team and other builders.
+  - name: A security problem
+    url: https://github.com/buffape/buffape/security/advisories/new
+    about: Report it privately, never in a public issue.

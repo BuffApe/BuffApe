@@ -1,0 +1,18 @@
+{
+  "shell.prototype.title": "Controles del prototipo",
+  "shell.prototype.note": "Este panel es del prototipo, no de la app.",
+  "shell.prototype.start": "Empezar desde un estado",
+  "shell.prototype.reset": "Reiniciar el estado",
+  "shell.prototype.journeys": "Recorridos",
+  "shell.prototype.play": "Reproducir",
+  "shell.prototype.step": "Paso {step} de {total}",
+  "shell.prototype.next": "Siguiente",
+  "shell.prototype.back": "Atrás",
+  "shell.prototype.takeOver": "Tomar el control",
+  "shell.prototype.from": "Desde {state}",
+  "shell.prototype.look": "Aspecto",
+  "shell.prototype.textSize": "Tamaño del texto",
+  "shell.prototype.open": "Estados y recorridos",
+  "shell.prototype.close": "Cerrar",
+  "shell.prototype.try": "Probar por tu cuenta"
+}

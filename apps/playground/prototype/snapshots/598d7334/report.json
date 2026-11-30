@@ -1,0 +1,415 @@
+{
+  "commit": "598d7334",
+  "createdAt": "2026-10-27T17:13:34.491Z",
+  "scene": "workbench-full*",
+  "design": "4eb6b36953e7d6a78ff0e1dc088086843b9852ec92e7b16ec920a6b21559730e",
+  "themes": [
+    "neutral",
+    "soft"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "workbench-chats-launch",
+      "title": "Workbench › Chats · first spin-up: one command, then the workbench",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-chats-launch.neutral.png",
+        "neutral.dark": "598d7334/workbench-chats-launch.neutral.dark.png",
+        "soft": "598d7334/workbench-chats-launch.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-first-run",
+      "title": "Workbench › Chats · first run: connect your agent",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-chats-first-run.neutral.png",
+        "neutral.dark": "598d7334/workbench-chats-first-run.neutral.dark.png",
+        "soft": "598d7334/workbench-chats-first-run.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-first-run-narrow",
+      "title": "Workbench › Chats at phone width · first run: the agents, the container",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "598d7334/workbench-chats-first-run-narrow.neutral.png",
+        "neutral.dark": "598d7334/workbench-chats-first-run-narrow.neutral.dark.png",
+        "soft": "598d7334/workbench-chats-first-run-narrow.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-agents",
+      "title": "Workbench › Chats · agent settings, from the CLI",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-chats-agents.neutral.png",
+        "neutral.dark": "598d7334/workbench-chats-agents.neutral.dark.png",
+        "soft": "598d7334/workbench-chats-agents.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-empty",
+      "title": "Workbench › Chats · no chats yet: what should we build?",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-chats-empty.neutral.png",
+        "neutral.dark": "598d7334/workbench-chats-empty.neutral.dark.png",
+        "soft": "598d7334/workbench-chats-empty.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-building",
+      "title": "Workbench › Chats · a build running, with its tools",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-chats-building.neutral.png",
+        "neutral.dark": "598d7334/workbench-chats-building.neutral.dark.png",
+        "soft": "598d7334/workbench-chats-building.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-done",
+      "title": "Workbench › Chats · a build done, ready for your review",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-chats-done.neutral.png",
+        "neutral.dark": "598d7334/workbench-chats-done.neutral.dark.png",
+        "soft": "598d7334/workbench-chats-done.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-plan",
+      "title": "Workbench › Chats · the chat’s change, in Plan",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-chats-plan.neutral.png",
+        "neutral.dark": "598d7334/workbench-chats-plan.neutral.dark.png",
+        "soft": "598d7334/workbench-chats-plan.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-prototype-section",
+      "title": "Workbench › Chats · the prototype the chat made, in Prototype",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-chats-prototype-section.neutral.png",
+        "neutral.dark": "598d7334/workbench-chats-prototype-section.neutral.dark.png",
+        "soft": "598d7334/workbench-chats-prototype-section.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-checks",
+      "title": "Workbench › Chats · the snapshot the chat ran, in Checks",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-chats-checks.neutral.png",
+        "neutral.dark": "598d7334/workbench-chats-checks.neutral.dark.png",
+        "soft": "598d7334/workbench-chats-checks.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-failed",
+      "title": "Workbench › Chats · a turn failed, the words kept",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-chats-failed.neutral.png",
+        "neutral.dark": "598d7334/workbench-chats-failed.neutral.dark.png",
+        "soft": "598d7334/workbench-chats-failed.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-not-signed-in",
+      "title": "Workbench › Chats · the agent is not signed in",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-chats-not-signed-in.neutral.png",
+        "neutral.dark": "598d7334/workbench-chats-not-signed-in.neutral.dark.png",
+        "soft": "598d7334/workbench-chats-not-signed-in.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-many",
+      "title": "Workbench › Chats · many chats, one running",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-chats-many.neutral.png",
+        "neutral.dark": "598d7334/workbench-chats-many.neutral.dark.png",
+        "soft": "598d7334/workbench-chats-many.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-narrow",
+      "title": "Workbench › Chats at phone width · the transcript, the composer",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "598d7334/workbench-chats-narrow.neutral.png",
+        "neutral.dark": "598d7334/workbench-chats-narrow.neutral.dark.png",
+        "soft": "598d7334/workbench-chats-narrow.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-narrow-list",
+      "title": "Workbench › Chats at phone width · the list, the way back",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "598d7334/workbench-chats-narrow-list.neutral.png",
+        "neutral.dark": "598d7334/workbench-chats-narrow-list.neutral.dark.png",
+        "soft": "598d7334/workbench-chats-narrow-list.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-journey-connect",
+      "title": "Workbench › Chats · J1, step 3: the first ask",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-chats-journey-connect.neutral.png",
+        "neutral.dark": "598d7334/workbench-chats-journey-connect.neutral.dark.png",
+        "soft": "598d7334/workbench-chats-journey-connect.soft.png"
+      }
+    },
+    {
+      "key": "workbench-chats-journey-fail",
+      "title": "Workbench › Chats · J3, step 1: the turn fails",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-chats-journey-fail.neutral.png",
+        "neutral.dark": "598d7334/workbench-chats-journey-fail.neutral.dark.png",
+        "soft": "598d7334/workbench-chats-journey-fail.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-home",
+      "title": "Workbench › Full · the product, what needs you, the chats",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-full-home.neutral.png",
+        "neutral.dark": "598d7334/workbench-full-home.neutral.dark.png",
+        "soft": "598d7334/workbench-full-home.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-chats",
+      "title": "Workbench › Full · one chat per change",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-full-chats.neutral.png",
+        "neutral.dark": "598d7334/workbench-full-chats.neutral.dark.png",
+        "soft": "598d7334/workbench-full-chats.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-room",
+      "title": "Workbench › Full · the chat and the change, side by side",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-full-room.neutral.png",
+        "neutral.dark": "598d7334/workbench-full-room.neutral.dark.png",
+        "soft": "598d7334/workbench-full-room.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-app",
+      "title": "Workbench › Full · the app, on iPhone 16 Pro",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-full-app.neutral.png",
+        "neutral.dark": "598d7334/workbench-full-app.neutral.dark.png",
+        "soft": "598d7334/workbench-full-app.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-app-web",
+      "title": "Workbench › Full · the app in this browser",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-full-app-web.neutral.png",
+        "neutral.dark": "598d7334/workbench-full-app-web.neutral.dark.png",
+        "soft": "598d7334/workbench-full-app-web.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-app-cloud",
+      "title": "Workbench › Full · the app on a cloud phone",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-full-app-cloud.neutral.png",
+        "neutral.dark": "598d7334/workbench-full-app-cloud.neutral.dark.png",
+        "soft": "598d7334/workbench-full-app-cloud.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-app-joined",
+      "title": "Workbench › Full · the waitlist, joined",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-full-app-joined.neutral.png",
+        "neutral.dark": "598d7334/workbench-full-app-joined.neutral.dark.png",
+        "soft": "598d7334/workbench-full-app-joined.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-devices",
+      "title": "Workbench › Full · the phones the app runs on",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-full-devices.neutral.png",
+        "neutral.dark": "598d7334/workbench-full-devices.neutral.dark.png",
+        "soft": "598d7334/workbench-full-devices.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-cloud",
+      "title": "Workbench › Full · this computer, and what the cloud adds",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-full-cloud.neutral.png",
+        "neutral.dark": "598d7334/workbench-full-cloud.neutral.dark.png",
+        "soft": "598d7334/workbench-full-cloud.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-plan",
+      "title": "Workbench › Full · the change plan, beside its chat",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-full-plan.neutral.png",
+        "neutral.dark": "598d7334/workbench-full-plan.neutral.dark.png",
+        "soft": "598d7334/workbench-full-plan.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-checks",
+      "title": "Workbench › Full · what passed before it reached you",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-full-checks.neutral.png",
+        "neutral.dark": "598d7334/workbench-full-checks.neutral.dark.png",
+        "soft": "598d7334/workbench-full-checks.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-review",
+      "title": "Workbench › Full · the review: the prototype and the decision",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-full-review.neutral.png",
+        "neutral.dark": "598d7334/workbench-full-review.neutral.dark.png",
+        "soft": "598d7334/workbench-full-review.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-review-visual",
+      "title": "Workbench › Full · the visual diff, on the phone",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-full-review-visual.neutral.png",
+        "neutral.dark": "598d7334/workbench-full-review-visual.neutral.dark.png",
+        "soft": "598d7334/workbench-full-review-visual.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-review-comment",
+      "title": "Workbench › Full · a comment on a scene, in the chat",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-full-review-comment.neutral.png",
+        "neutral.dark": "598d7334/workbench-full-review-comment.neutral.dark.png",
+        "soft": "598d7334/workbench-full-review-comment.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-approved",
+      "title": "Workbench › Full · approved at the commit, ready to build",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-full-approved.neutral.png",
+        "neutral.dark": "598d7334/workbench-full-approved.neutral.dark.png",
+        "soft": "598d7334/workbench-full-approved.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-build",
+      "title": "Workbench › Full · the build that matches the prototype",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-full-build.neutral.png",
+        "neutral.dark": "598d7334/workbench-full-build.neutral.dark.png",
+        "soft": "598d7334/workbench-full-build.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-ship",
+      "title": "Workbench › Full · launch the commit, the gate locked",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "598d7334/workbench-full-ship.neutral.png",
+        "neutral.dark": "598d7334/workbench-full-ship.neutral.dark.png",
+        "soft": "598d7334/workbench-full-ship.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-narrow",
+      "title": "Workbench › Full at phone width · the chats",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "598d7334/workbench-full-narrow.neutral.png",
+        "neutral.dark": "598d7334/workbench-full-narrow.neutral.dark.png",
+        "soft": "598d7334/workbench-full-narrow.soft.png"
+      }
+    },
+    {
+      "key": "workbench-full-room-narrow",
+      "title": "Workbench › Full at phone width · the chat",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "598d7334/workbench-full-room-narrow.neutral.png",
+        "neutral.dark": "598d7334/workbench-full-room-narrow.neutral.dark.png",
+        "soft": "598d7334/workbench-full-room-narrow.soft.png"
+      }
+    }
+  ],
+  "problems": []
+}

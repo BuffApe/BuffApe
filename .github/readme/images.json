@@ -1,0 +1,29 @@
+{
+  ".github/readme/icon.png": {
+    "source": "BuffApe design, Dawn: assets/icon-192.png"
+  },
+  ".github/readme/brief-light.webp": {
+    "source": "ape ui on the same product, Brief step, light"
+  },
+  ".github/readme/brief-dark.webp": {
+    "source": "the same, dark"
+  },
+  ".github/readme/release-light.webp": {
+    "source": "ape ui on the same product, Release step, light"
+  },
+  ".github/readme/release-dark.webp": {
+    "source": "the same, dark"
+  },
+  ".github/readme/reach-light.webp": {
+    "source": "BuffApe Reach prototype snapshot 11a51fa, scene inbox-desktop, light (sample data)"
+  },
+  ".github/readme/reach-dark.webp": {
+    "source": "the same, dark"
+  },
+  ".github/readme/hero-light.gif": {
+    "source": "the studio on a tutoring app from npm create @buffcore@0.8.38 -- --example, following the tutorial: brief, plan (C-001), brand, prototype (the lessons screen, journey Book a lesson, in the Soft look; v2 approved by a person), build (C-001 ready to code), release (example destination), light, over Dawn's sunrise; made with design/open-source/hero/ (sample data)"
+  },
+  ".github/readme/hero-dark.gif": {
+    "source": "the same, dark"
+  }
+}

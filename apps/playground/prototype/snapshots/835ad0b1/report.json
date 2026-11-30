@@ -1,0 +1,30 @@
+{
+  "commit": "835ad0b1",
+  "createdAt": "2026-10-23T14:21:42.256Z",
+  "scene": "staff",
+  "design": "fe99ca7bbec15ed218ef1afc7a9d87a36a53517bcbd4b6bd49cbc92a024f363e",
+  "themes": [
+    "neutral",
+    "soft"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "staff",
+      "title": "Signed in as staff, not a member",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "835ad0b1/staff.neutral.png",
+        "neutral.dark": "835ad0b1/staff.neutral.dark.png",
+        "soft": "835ad0b1/staff.soft.png"
+      }
+    }
+  ],
+  "problems": []
+}

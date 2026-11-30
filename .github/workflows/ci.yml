@@ -1,0 +1,147 @@
+name: CI
+
+# What each step checks: docs/TESTING.md, "CI". Actions are pinned by commit (the version in a
+# comment), Node by the production image's version, pnpm by package.json's packageManager.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DATABASE_URL: postgres://buffcore:buffcore-dev@localhost:4332/buffcore
+  REDIS_URL: redis://localhost:4379
+  APE_S3_ENDPOINT: http://localhost:4390
+  APE_S3_ACCESS_KEY: buffcore-dev
+  APE_S3_SECRET_KEY: buffcore-dev-secret
+  APE_AI_MODE: fixture
+  APE_ENV: development
+  # Throwaway values for CI only.
+  APE_AUTH_SECRET: ci-only-auth-secret-0123456789abcdefghij
+  APE_ENCRYPTION_KEY: Y2ktb25seS1lbmNyeXB0aW9uLWtleS0wMTIzNDU2Nzg=
+
+jobs:
+  # Everything but the tests: lint (Biome, file sizes, package metadata, the public-tree scan,
+  # boundaries, agent files), types, licenses, the build, translations, migrations both ways.
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.7-pg18
+        env: { POSTGRES_USER: buffcore, POSTGRES_PASSWORD: buffcore-dev, POSTGRES_DB: buffcore }
+        ports: ['4332:5432']
+        options: >-
+          --health-cmd "pg_isready -U buffcore -d buffcore" --health-interval 2s --health-retries 30
+      redis:
+        image: redis:8.8.3-alpine
+        ports: ['4379:6379']
+      rustfs:
+        image: rustfs/rustfs:1.0.1
+        env: { RUSTFS_ACCESS_KEY: buffcore-dev, RUSTFS_SECRET_KEY: buffcore-dev-secret }
+        ports: ['4390:9000']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with: { node-version: 24.20.0, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm check:licenses
+      - run: pnpm build
+      - run: pnpm ape i18n check
+      - name: BuffCore compatible (shipped extensions)
+        run: |
+          for package in payments feedback waitlist; do pnpm ape check compatible "packages/$package"; done
+      - name: Migrations up, down, up (BuffCore's and the playground's, every one)
+        run: |
+          timeout 60 sh -c 'until curl -s -o /dev/null http://localhost:4390; do sleep 1; done'
+          pnpm ape migrate && pnpm ape migrate down --all && pnpm ape migrate
+      - run: pnpm ape seed
+      - run: pnpm --filter playground-app build:web
+
+  # The tests in two lanes. The CLI is the largest suite and holds the tests that are sensitive to
+  # a busy machine (real processes, browsers, timers), so it runs alone with a retry; a test that
+  # passes only on its retry is reported as flaky in the log, never hidden.
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lane:
+          - { name: cli, filter: '--filter=@buffcore/cli', retry: '--retry=2' }
+          - { name: packages, filter: '--filter=!@buffcore/cli', retry: '' }
+    name: test (${{ matrix.lane.name }})
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.7-pg18
+        env: { POSTGRES_USER: buffcore, POSTGRES_PASSWORD: buffcore-dev, POSTGRES_DB: buffcore }
+        ports: ['4332:5432']
+        options: >-
+          --health-cmd "pg_isready -U buffcore -d buffcore" --health-interval 2s --health-retries 30
+      redis:
+        image: redis:8.8.3-alpine
+        ports: ['4379:6379']
+      rustfs:
+        image: rustfs/rustfs:1.0.1
+        env: { RUSTFS_ACCESS_KEY: buffcore-dev, RUSTFS_SECRET_KEY: buffcore-dev-secret }
+        ports: ['4390:9000']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with: { node-version: 24.20.0, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Migrate and seed
+        run: |
+          timeout 60 sh -c 'until curl -s -o /dev/null http://localhost:4390; do sleep 1; done'
+          pnpm ape migrate && pnpm ape seed
+      # The CLI's browser tests skip without it, and its coverage falls below its floors.
+      - if: matrix.lane.name == 'cli'
+        run: pnpm --filter @buffcore/cli exec playwright-core install --with-deps chromium-headless-shell
+      # Two packages at a time: more overran a 4-CPU runner, and tests timed out.
+      - run: pnpm turbo run test ${{ matrix.lane.filter }} --concurrency=2 -- ${{ matrix.lane.retry }}
+
+  # What the published packages install (production dependencies, on Linux), as a CycloneDX file.
+  sbom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with: { node-version: 24.20.0 }
+      - run: pnpm install --frozen-lockfile --prod --filter "./packages/*"
+      - name: SBOM (Syft 1.54.0)
+        run: |
+          docker run --rm -v "$PWD/node_modules/.pnpm:/scan:ro" \
+            anchore/syft@sha256:0356562f495d432056237fbea5cbc2d4839c9c75cd500784a66de2e7cc95ca7c \
+            scan dir:/scan --override-default-catalogers javascript-package-cataloger \
+            --source-name buffcore --source-version "$GITHUB_SHA" -o cyclonedx-json > sbom.cdx.json
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with: { name: sbom, path: sbom.cdx.json }
+
+  # Someone without this repository: every package published to a throwaway registry, then a
+  # product made from it, built, type-checked, migrated and tested (scripts/stranger.mjs).
+  stranger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with: { node-version: 24.20.0, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm verify:template
+      - name: Start a throwaway registry
+        run: |
+          docker run -d --name verdaccio -p 4873:4873 \
+            -v "$PWD/infra/verdaccio/config.yaml:/verdaccio/conf/config.yaml:ro" \
+            verdaccio/verdaccio:6.10.4
+          timeout 60 sh -c 'until curl -sf http://localhost:4873/-/ping; do sleep 1; done'
+      - run: node scripts/stranger.mjs http://localhost:4873/

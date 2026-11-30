@@ -1,0 +1,238 @@
+{
+  "commit": "ec2df8ea",
+  "createdAt": "2026-11-17T03:13:31.627Z",
+  "scene": "*",
+  "design": "6a9abd4fe34dcff0c3a1bf632440eb70f19b914dab873248dfb1cf047d14729e",
+  "themes": [
+    "playground"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "studio-structure-empty",
+      "title": "Structure · empty",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "ec2df8ea/studio-structure-empty.playground.png",
+        "playground.dark": "ec2df8ea/studio-structure-empty.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-structure-empty-phone",
+      "title": "Structure · empty · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "ec2df8ea/studio-structure-empty-phone.playground.png",
+        "playground.dark": "ec2df8ea/studio-structure-empty-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-structure-drafted",
+      "title": "Structure · drafted",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "ec2df8ea/studio-structure-drafted.playground.png",
+        "playground.dark": "ec2df8ea/studio-structure-drafted.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-structure-drafted-phone",
+      "title": "Structure · drafted · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "ec2df8ea/studio-structure-drafted-phone.playground.png",
+        "playground.dark": "ec2df8ea/studio-structure-drafted-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-structure-saved",
+      "title": "Structure · saved",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "ec2df8ea/studio-structure-saved.playground.png",
+        "playground.dark": "ec2df8ea/studio-structure-saved.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-structure-saved-phone",
+      "title": "Structure · saved · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "ec2df8ea/studio-structure-saved-phone.playground.png",
+        "playground.dark": "ec2df8ea/studio-structure-saved-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-structure-missing",
+      "title": "Structure · missing",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "ec2df8ea/studio-structure-missing.playground.png",
+        "playground.dark": "ec2df8ea/studio-structure-missing.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-structure-missing-phone",
+      "title": "Structure · missing · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "ec2df8ea/studio-structure-missing-phone.playground.png",
+        "playground.dark": "ec2df8ea/studio-structure-missing-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-structure-duplicate",
+      "title": "Structure · duplicate",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "ec2df8ea/studio-structure-duplicate.playground.png",
+        "playground.dark": "ec2df8ea/studio-structure-duplicate.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-structure-duplicate-phone",
+      "title": "Structure · duplicate · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "ec2df8ea/studio-structure-duplicate-phone.playground.png",
+        "playground.dark": "ec2df8ea/studio-structure-duplicate-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-structure-long",
+      "title": "Structure · long",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "ec2df8ea/studio-structure-long.playground.png",
+        "playground.dark": "ec2df8ea/studio-structure-long.playground.dark.png"
+      }
+    },
+    {
+      "key": "studio-structure-long-phone",
+      "title": "Structure · long · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "ec2df8ea/studio-structure-long-phone.playground.png",
+        "playground.dark": "ec2df8ea/studio-structure-long-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0815-pr1-ready-admin",
+      "title": "Prototype home · ready · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "ec2df8ea/0815-pr1-ready-admin.playground.png",
+        "playground.dark": "ec2df8ea/0815-pr1-ready-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0815-pr1-ready-phone",
+      "title": "Prototype home · ready · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "ec2df8ea/0815-pr1-ready-phone.playground.png",
+        "playground.dark": "ec2df8ea/0815-pr1-ready-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0815-pr1-stopped-admin",
+      "title": "Prototype home · stopped · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "ec2df8ea/0815-pr1-stopped-admin.playground.png",
+        "playground.dark": "ec2df8ea/0815-pr1-stopped-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0815-pr1-stopped-phone",
+      "title": "Prototype home · stopped · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "ec2df8ea/0815-pr1-stopped-phone.playground.png",
+        "playground.dark": "ec2df8ea/0815-pr1-stopped-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0815-pr1-missing-admin",
+      "title": "Prototype home · missing · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "ec2df8ea/0815-pr1-missing-admin.playground.png",
+        "playground.dark": "ec2df8ea/0815-pr1-missing-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0815-pr1-missing-phone",
+      "title": "Prototype home · missing · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "ec2df8ea/0815-pr1-missing-phone.playground.png",
+        "playground.dark": "ec2df8ea/0815-pr1-missing-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0815-pr1-one-version-admin",
+      "title": "Prototype home · one-version · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "ec2df8ea/0815-pr1-one-version-admin.playground.png",
+        "playground.dark": "ec2df8ea/0815-pr1-one-version-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0815-pr1-one-version-phone",
+      "title": "Prototype home · one-version · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "ec2df8ea/0815-pr1-one-version-phone.playground.png",
+        "playground.dark": "ec2df8ea/0815-pr1-one-version-phone.playground.dark.png"
+      }
+    },
+    {
+      "key": "0815-pr1-no-right-admin",
+      "title": "Prototype home · no-right · admin",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "ec2df8ea/0815-pr1-no-right-admin.playground.png",
+        "playground.dark": "ec2df8ea/0815-pr1-no-right-admin.playground.dark.png"
+      }
+    },
+    {
+      "key": "0815-pr1-no-right-phone",
+      "title": "Prototype home · no-right · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "ec2df8ea/0815-pr1-no-right-phone.playground.png",
+        "playground.dark": "ec2df8ea/0815-pr1-no-right-phone.playground.dark.png"
+      }
+    }
+  ],
+  "problems": []
+}

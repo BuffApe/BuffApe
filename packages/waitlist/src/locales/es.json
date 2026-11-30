@@ -1,0 +1,12 @@
+{
+  "waitlist.actions.invite_next": "Invitar a las siguientes personas de la lista de espera",
+  "waitlist.effects.invite": "{count, plural, one {Invita a la siguiente persona de la lista de espera y le envía un correo.} other {Invita a las siguientes # personas de la lista de espera y envía un correo a cada una.}}",
+  "waitlist.undo.invite": "No se puede deshacer: las invitaciones se envían por correo.",
+  "waitlist.emails.joined.subject": "Estás en la lista de espera de {product}",
+  "waitlist.emails.joined.intro": "Gracias por unirte a la lista de espera de {product}.",
+  "waitlist.emails.joined.open": "Abre este enlace para confirmar tu dirección y ver tu puesto. También tiene tu enlace de invitación: cada amigo que se una con él te hace subir. {link}",
+  "waitlist.emails.joined.notYou": "Si no pediste unirte, ignora este correo: mientras no se abra el enlace, no tienes puesto.",
+  "waitlist.emails.invited.subject": "Tu invitación a {product}",
+  "waitlist.emails.invited.intro": "Te ha llegado el turno: tienes una invitación a {product}.",
+  "waitlist.emails.invited.open": "Regístrate con esta dirección de correo aquí: {link}"
+}

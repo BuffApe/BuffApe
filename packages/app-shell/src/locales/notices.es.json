@@ -1,0 +1,17 @@
+{
+  "shell.notices.maintenance.title": "Volvemos pronto",
+  "shell.notices.maintenance.heading": "Estamos haciendo mantenimiento",
+  "shell.notices.maintenance.soon": "Vuelve a intentarlo pronto.",
+  "shell.notices.maintenance.backBy": "Volvemos a más tardar el {backBy}.",
+  "shell.notices.maintenance.checks": "La app se abre sola en cuanto esté lista.",
+  "shell.notices.maintenance.retry": "Intentar de nuevo",
+  "shell.notices.paused.title": "En pausa",
+  "shell.notices.paused.heading": "{name} está en pausa por ahora",
+  "shell.notices.paused.body": "Alguien de tu cuenta pausó este perfil. Pídele que lo vuelva a activar.",
+  "shell.notices.paused.other": "Elegir otro perfil",
+  "shell.notices.staff.title": "Cuenta del equipo",
+  "shell.notices.staff.heading": "Iniciaste sesión como parte del equipo",
+  "shell.notices.staff.body": "{email} es una cuenta del equipo para la consola de administración, no la cuenta de un miembro. Cierra sesión y luego inicia sesión como miembro para usar la app.",
+  "shell.notices.staff.signOut": "Cerrar sesión",
+  "shell.notices.staff.console": "Abrir la consola"
+}

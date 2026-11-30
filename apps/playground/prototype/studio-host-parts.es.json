@@ -1,0 +1,7 @@
+{
+  "host.machine.ready": "Máquina lista",
+  "host.agents.title": "Conexión del agente",
+  "host.agents.note": "Conecta tu agente a través de tu anfitrión y elige aquí su trabajo.",
+  "host.usage.title": "Uso",
+  "host.usage.remaining": "Horas restantes: {remaining} de {limit}"
+}

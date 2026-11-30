@@ -1,0 +1,85 @@
+{
+  "_comment": "Written 2026-11-25 from the lab registry (host only): the peerDependencies of the Expo packages the product template pins, and of @expo/cli and @expo/router-server, which ask for them. A bump of any Expo pin in the template refreshes this file.",
+  "expo@57.0.27": {
+    "react": "*",
+    "react-dom": "*",
+    "react-native": "*",
+    "react-native-web": "*",
+    "@expo/dom-webview": "*",
+    "@expo/metro-runtime": "*",
+    "react-native-webview": "*"
+  },
+  "@expo/cli@57.0.35": {
+    "expo": "*",
+    "expo-mcp": "*",
+    "expo-router": "*",
+    "react-native": "*"
+  },
+  "@expo/router-server@57.0.16": {
+    "expo": "*",
+    "react": "*",
+    "expo-font": "^57.0.4",
+    "react-dom": "*",
+    "expo-router": "*",
+    "expo-server": "^57.0.3",
+    "expo-constants": "^57.0.25",
+    "@expo/metro-runtime": "^57.0.19",
+    "react-server-dom-webpack": "~19.0.1 || ~19.1.2 || ~19.2.1"
+  },
+  "expo-router@57.0.25": {
+    "expo": "*",
+    "react": "*",
+    "react-dom": "*",
+    "expo-linking": "^57.0.12",
+    "react-native": "*",
+    "@expo/log-box": "^57.0.4",
+    "expo-constants": "^57.0.21",
+    "react-native-web": "*",
+    "@expo/metro-runtime": "^57.0.16",
+    "react-native-screens": "^4.26.0",
+    "react-native-reanimated": "*",
+    "react-server-dom-webpack": "~19.0.4 || ~19.1.5 || ~19.2.4",
+    "react-native-gesture-handler": "*",
+    "@testing-library/react-native": ">= 13.2.0",
+    "react-native-safe-area-context": ">= 5.4.0"
+  },
+  "expo-constants@57.0.25": {
+    "expo": "*",
+    "react-native": "*"
+  },
+  "@expo/metro-runtime@57.0.19": {
+    "expo": "*",
+    "react": "*",
+    "react-dom": "*",
+    "react-native": "*",
+    "@expo/log-box": "^57.0.5"
+  },
+  "expo-linking@57.0.14": {
+    "react": "*",
+    "react-native": "*"
+  },
+  "expo-font@57.0.4": {
+    "expo": "*",
+    "react": "*",
+    "react-native": "*"
+  },
+  "expo-secure-store@57.0.4": {
+    "expo": "*"
+  },
+  "expo-localization@57.0.2": {
+    "expo": "*",
+    "react": "*"
+  },
+  "@expo/log-box@57.0.5": {
+    "expo": "*",
+    "react": "*",
+    "react-native": "*",
+    "@expo/dom-webview": "^57.0.1"
+  },
+  "babel-preset-expo@57.0.17": {
+    "expo": "*",
+    "expo-widgets": "^57.0.28",
+    "react-refresh": ">=0.14.0 <1.0.0",
+    "@babel/runtime": "^7.20.0"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "name": "@buffcore/cli",
+  "version": "0.8.39",
+  "description": "The `ape` command: create, dev, migrate, seed, prototype, deploy and a local MCP server for coding agents.",
+  "license": "Apache-2.0",
+  "author": "BuffApe",
+  "homepage": "https://buffape.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/buffape/buffape.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/buffape/buffape/issues"
+  },
+  "type": "module",
+  "bin": {
+    "ape": "./bin/ape.mjs"
+  },
+  "exports": {
+    "./workbench": "./src/commands/ui/server.ts",
+    ".": "./src/index.ts",
+    "./readable": "./src/commands/prototype/readable.ts"
+  },
+  "files": [
+    "bin",
+    "assets",
+    "dist",
+    "templates",
+    "skills",
+    "docs",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      "./workbench": "./dist/commands/ui/server.js",
+      ".": "./dist/index.js",
+      "./readable": "./dist/commands/prototype/readable.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs && node scripts/bundle.mjs",
+    "docs:site": "node scripts/docs-site.mjs",
+    "plugin:skills": "node scripts/plugin-skills.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@buffcore/build-agent": "workspace:*",
+    "@buffcore/config": "workspace:*",
+    "@buffcore/contracts": "workspace:*",
+    "@buffcore/db": "workspace:*",
+    "@buffcore/i18n": "workspace:*",
+    "@buffcore/modules": "workspace:*",
+    "@buffcore/server": "workspace:*",
+    "@buffcore/storage": "workspace:*",
+    "@buffcore/tokens": "workspace:*",
+    "@formatjs/intl-localematcher": "0.10.2",
+    "@modelcontextprotocol/sdk": "1.32.1",
+    "commander": "15.0.0",
+    "esbuild": "0.28.2",
+    "ioredis": "6.0.0",
+    "playwright-core": "1.63.0",
+    "yaml": "2.9.1",
+    "zod": "4.6.5"
+  },
+  "devDependencies": {
+    "@buffcore/admin-shell": "workspace:*",
+    "marked": "18.1.3",
+    "tsx": "4.23.15"
+  }
+}

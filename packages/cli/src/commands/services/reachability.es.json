@@ -1,0 +1,3 @@
+{
+  "dev.services.unreachable": "No se puede conectar con {service}. Ejecuta pnpm services:up."
+}

@@ -1,0 +1,3 @@
+{
+  "boundaries.profilesClosed": "importa {name} de profiles: las lecturas y semillas directas de perfiles eluden el permiso reads de una extensión; usa lecturas cubiertas por su permiso a través de runAction"
+}

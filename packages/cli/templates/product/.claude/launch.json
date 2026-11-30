@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "{{name}}",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["node_modules/@buffcore/cli/bin/ape.mjs", "dev"],
+      "port": {{block}}02
+    }
+  ]
+}

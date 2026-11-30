@@ -1,0 +1,20 @@
+{
+  "affiliates.actions.create_affiliate": "Crear afiliado",
+  "affiliates.actions.close_affiliate": "Cerrar afiliado",
+  "affiliates.actions.create_link": "Crear enlace de afiliado",
+  "affiliates.actions.publish_terms": "Publicar condiciones de afiliados",
+  "affiliates.actions.register_client": "Registrar cliente referido",
+  "affiliates.actions.approve_payout": "Aprobar pago al afiliado",
+  "affiliates.effects.create_affiliate": "Crea un afiliado con su dirección de contacto.",
+  "affiliates.effects.close_affiliate": "Cierra el afiliado a nuevas referencias y comisiones.",
+  "affiliates.effects.create_link": "Crea un enlace de afiliado etiquetado.",
+  "affiliates.effects.publish_terms": "Publica las tasas y la duración configuradas para futuras referencias.",
+  "affiliates.effects.register_client": "Asigna una sola vez el vendedor de esta cuenta.",
+  "affiliates.errors.terms": "Publica primero las condiciones de afiliados.",
+  "affiliates.errors.sellerExists": "Esta cuenta ya tiene un vendedor asignado.",
+  "affiliates.errors.silent": "El modo silencioso no permite aprobar pagos.",
+  "affiliates.csv.affiliate": "Afiliado",
+  "affiliates.csv.month": "Mes",
+  "affiliates.csv.currency": "Moneda",
+  "affiliates.csv.minorUnits": "Importe en unidades menores"
+}

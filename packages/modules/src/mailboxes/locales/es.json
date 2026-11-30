@@ -1,0 +1,17 @@
+{
+  "mailboxes.name": "Buzones",
+  "mailboxes.status.line": "Buzones conectados",
+  "mailboxes.status.value": "{connected} de {wanted} conectados, {attention} requieren atención, {retrying} reintentando, {limited} superan el límite",
+  "mailboxes.reason.private": "Este nombre de servidor apunta a una red privada, por eso se rechaza.",
+  "mailboxes.reason.unresolved": "No se encontró este nombre de servidor. Revisa cómo está escrito.",
+  "mailboxes.reason.port": "Este puerto no es uno que un servidor de correo use aquí.",
+  "mailboxes.reason.name": "Revisa lo que escribiste: la dirección, el nombre del servidor, el nombre de usuario o el mensaje.",
+  "mailboxes.reason.timeout": "El servidor de correo tardó demasiado en responder. Inténtalo de nuevo en un momento.",
+  "mailboxes.reason.login": "El servidor de correo no aceptó el nombre de usuario o la contraseña.",
+  "mailboxes.reason.tls": "La conexión debe estar cifrada y el certificado del servidor debe ser válido.",
+  "mailboxes.reason.limit": "No se pueden conectar más buzones: se alcanzó el límite, o esta dirección ya está conectada.",
+  "mailboxes.reason.size": "Este mensaje supera el límite de tamaño del buzón.",
+  "mailboxes.reason.retrying": "La conexión se interrumpió. El proceso volverá a intentarlo.",
+  "mailboxes.reason.uid_validity": "La carpeta cambió. La lectura se reanudó desde los mensajes más recientes.",
+  "mailboxes.reason.unavailable": "El servidor de correo no pudo aceptar esto en este momento. Revisa los datos e inténtalo de nuevo."
+}

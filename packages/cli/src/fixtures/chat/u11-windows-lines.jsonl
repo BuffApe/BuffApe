@@ -1,0 +1,5 @@
+{"fixture":"Derived from the real Windows studio proof's tool names and read paths; the shell command is synthetic."}
+{"type":"assistant","message":{"content":[{"type":"tool_use","id":"proof-shell","name":"PowerShell","input":{"command":"Get-Content package.json"}}]}}
+{"type":"assistant","message":{"content":[{"type":"tool_use","id":"proof-core","name":"Read","input":{"file_path":"C:/Users/someone/Documents/Projects/BuffCore/.claude/worktrees/w3/packages/tokens/package.json"}}]}}
+{"type":"assistant","message":{"content":[{"type":"tool_use","id":"proof-product","name":"Read","input":{"file_path":"C:/Users/someone/Documents/Projects/ux-audit/tidybook/package.json"}}]}}
+{"type":"result","is_error":false,"permission_denials":[{"tool_use_id":"proof-product"}]}

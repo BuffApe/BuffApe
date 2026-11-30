@@ -1,0 +1,239 @@
+{
+  "commit": "7f37c3f",
+  "createdAt": "2026-10-22T08:04:25.012Z",
+  "scene": "signup-*",
+  "design": "fe99ca7bbec15ed218ef1afc7a9d87a36a53517bcbd4b6bd49cbc92a024f363e",
+  "themes": [
+    "neutral",
+    "soft"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "signup-sign-in",
+      "title": "Sign-up · sign in: Apple, Google or email",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "7f37c3f/signup-sign-in.neutral.png",
+        "neutral.dark": "7f37c3f/signup-sign-in.neutral.dark.png",
+        "soft": "7f37c3f/signup-sign-in.soft.png"
+      }
+    },
+    {
+      "key": "signup-sign-in-email-only",
+      "title": "Sign-up · sign in: no provider on, email only",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "7f37c3f/signup-sign-in-email-only.neutral.png",
+        "neutral.dark": "7f37c3f/signup-sign-in-email-only.neutral.dark.png",
+        "soft": "7f37c3f/signup-sign-in-email-only.soft.png"
+      }
+    },
+    {
+      "key": "signup-sign-in-wrong",
+      "title": "Sign-up · sign in: a wrong password",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "7f37c3f/signup-sign-in-wrong.neutral.png",
+        "neutral.dark": "7f37c3f/signup-sign-in-wrong.neutral.dark.png",
+        "soft": "7f37c3f/signup-sign-in-wrong.soft.png"
+      }
+    },
+    {
+      "key": "signup-sign-in-locked",
+      "title": "Sign-up · sign in: locked out for a while",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "7f37c3f/signup-sign-in-locked.neutral.png",
+        "neutral.dark": "7f37c3f/signup-sign-in-locked.neutral.dark.png",
+        "soft": "7f37c3f/signup-sign-in-locked.soft.png"
+      }
+    },
+    {
+      "key": "signup-form",
+      "title": "Sign-up · sign up: Apple, Google or email",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "7f37c3f/signup-form.neutral.png",
+        "neutral.dark": "7f37c3f/signup-form.neutral.dark.png",
+        "soft": "7f37c3f/signup-form.soft.png"
+      }
+    },
+    {
+      "key": "signup-form-filled",
+      "title": "Sign-up · sign up: the details filled",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "7f37c3f/signup-form-filled.neutral.png",
+        "neutral.dark": "7f37c3f/signup-form-filled.neutral.dark.png",
+        "soft": "7f37c3f/signup-form-filled.soft.png"
+      }
+    },
+    {
+      "key": "signup-weak-short",
+      "title": "Sign-up · sign up: a password too short",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "7f37c3f/signup-weak-short.neutral.png",
+        "neutral.dark": "7f37c3f/signup-weak-short.neutral.dark.png",
+        "soft": "7f37c3f/signup-weak-short.soft.png"
+      }
+    },
+    {
+      "key": "signup-weak-common",
+      "title": "Sign-up · sign up: a password found in leaks",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "7f37c3f/signup-weak-common.neutral.png",
+        "neutral.dark": "7f37c3f/signup-weak-common.neutral.dark.png",
+        "soft": "7f37c3f/signup-weak-common.soft.png"
+      }
+    },
+    {
+      "key": "signup-code",
+      "title": "Sign-up · sign up: the code that confirms the email",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "7f37c3f/signup-code.neutral.png",
+        "neutral.dark": "7f37c3f/signup-code.neutral.dark.png",
+        "soft": "7f37c3f/signup-code.soft.png"
+      }
+    },
+    {
+      "key": "signup-address-taken",
+      "title": "Sign-up · sign up: an address with an account (the same screen)",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "7f37c3f/signup-address-taken.neutral.png",
+        "neutral.dark": "7f37c3f/signup-address-taken.neutral.dark.png",
+        "soft": "7f37c3f/signup-address-taken.soft.png"
+      }
+    },
+    {
+      "key": "signup-wrong-code",
+      "title": "Sign-up · sign up: a wrong code",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "7f37c3f/signup-wrong-code.neutral.png",
+        "neutral.dark": "7f37c3f/signup-wrong-code.neutral.dark.png",
+        "soft": "7f37c3f/signup-wrong-code.soft.png"
+      }
+    },
+    {
+      "key": "signup-done",
+      "title": "Sign-up · sign up: done, the shell’s default",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "7f37c3f/signup-done.neutral.png",
+        "neutral.dark": "7f37c3f/signup-done.neutral.dark.png",
+        "soft": "7f37c3f/signup-done.soft.png"
+      }
+    },
+    {
+      "key": "signup-first-screen",
+      "title": "Sign-up · sign up: the product’s first screen (the slot)",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "7f37c3f/signup-first-screen.neutral.png",
+        "neutral.dark": "7f37c3f/signup-first-screen.neutral.dark.png",
+        "soft": "7f37c3f/signup-first-screen.soft.png"
+      }
+    },
+    {
+      "key": "signup-recover-email",
+      "title": "Sign-up · recover: the email",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "7f37c3f/signup-recover-email.neutral.png",
+        "neutral.dark": "7f37c3f/signup-recover-email.neutral.dark.png",
+        "soft": "7f37c3f/signup-recover-email.soft.png"
+      }
+    },
+    {
+      "key": "signup-recover-code",
+      "title": "Sign-up · recover: the code and a new password",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "7f37c3f/signup-recover-code.neutral.png",
+        "neutral.dark": "7f37c3f/signup-recover-code.neutral.dark.png",
+        "soft": "7f37c3f/signup-recover-code.soft.png"
+      }
+    },
+    {
+      "key": "signup-recover-no-account",
+      "title": "Sign-up · recover: an address with no account (the same screen)",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "7f37c3f/signup-recover-no-account.neutral.png",
+        "neutral.dark": "7f37c3f/signup-recover-no-account.neutral.dark.png",
+        "soft": "7f37c3f/signup-recover-no-account.soft.png"
+      }
+    },
+    {
+      "key": "signup-recover-done",
+      "title": "Sign-up · recover: done, sign in again",
+      "surface": "app",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "7f37c3f/signup-recover-done.neutral.png",
+        "neutral.dark": "7f37c3f/signup-recover-done.neutral.dark.png",
+        "soft": "7f37c3f/signup-recover-done.soft.png"
+      }
+    },
+    {
+      "key": "signup-admin-off",
+      "title": "Sign-up · Services: Apple and Google set up, neither on",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "7f37c3f/signup-admin-off.neutral.png",
+        "neutral.dark": "7f37c3f/signup-admin-off.neutral.dark.png",
+        "soft": "7f37c3f/signup-admin-off.soft.png"
+      }
+    },
+    {
+      "key": "signup-admin-on",
+      "title": "Sign-up · Services: Apple and Google on",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "7f37c3f/signup-admin-on.neutral.png",
+        "neutral.dark": "7f37c3f/signup-admin-on.neutral.dark.png",
+        "soft": "7f37c3f/signup-admin-on.soft.png"
+      }
+    },
+    {
+      "key": "signup-admin-google",
+      "title": "Sign-up · Services › Google: Apple first",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "7f37c3f/signup-admin-google.neutral.png",
+        "neutral.dark": "7f37c3f/signup-admin-google.neutral.dark.png",
+        "soft": "7f37c3f/signup-admin-google.soft.png"
+      }
+    }
+  ],
+  "problems": []
+}

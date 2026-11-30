@@ -1,0 +1,4 @@
+#!/bin/sh
+# BuffCore pre-merge-commit: a merge that touches a protected path (buffcore.config.ts's agents
+# list) waits for a person, who merges it themselves or tells the agent to use --no-verify.
+pnpm exec ape agents held || exit 1

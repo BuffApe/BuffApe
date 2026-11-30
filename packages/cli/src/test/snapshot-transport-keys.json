@@ -1,0 +1,297 @@
+{
+  "/api/state": {
+    "changes": [],
+    "machine": {
+      "name": null,
+      "short": null
+    },
+    "product": null,
+    "prototypeHome": null,
+    "runs": {
+      "snapshot": {
+        "output": null,
+        "problemCount": null,
+        "problems": [
+          {
+            "line": null,
+            "message": null,
+            "path": null
+          }
+        ],
+        "state": null
+      }
+    },
+    "seeds": [],
+    "stack": {
+      "admin": null,
+      "api": null,
+      "app": null,
+      "state": null
+    },
+    "viewer": {
+      "name": null,
+      "own": null,
+      "rights": null,
+      "role": null
+    }
+  },
+  "/api/studio": {
+    "agents": {
+      "file": null,
+      "found": []
+    },
+    "appIcon": null,
+    "chats": [],
+    "committedLevel": null,
+    "contained": null,
+    "effectiveLevel": null,
+    "machine": {
+      "name": null,
+      "short": null
+    },
+    "plan": {
+      "brand": null,
+      "brief": null,
+      "changes": [],
+      "journeys": [],
+      "milestones": [],
+      "notThis": null,
+      "unsaved": []
+    },
+    "product": {
+      "branch": null,
+      "name": null
+    },
+    "runs": {
+      "post-merge": {
+        "output": null,
+        "problemCount": null,
+        "problems": [],
+        "state": null
+      },
+      "snapshot": {
+        "output": null,
+        "problemCount": null,
+        "problems": [
+          {
+            "line": null,
+            "message": null,
+            "path": null
+          }
+        ],
+        "state": null
+      }
+    },
+    "seeds": [],
+    "stack": {
+      "admin": null,
+      "api": null,
+      "app": null,
+      "state": null
+    },
+    "versions": [],
+    "viewer": {
+      "name": null,
+      "own": null,
+      "rights": null,
+      "role": null
+    },
+    "work": {
+      "autopilotMergeHeld": null,
+      "clashes": [],
+      "merging": null,
+      "worktrees": []
+    }
+  },
+  "/api/run": {
+    "error": null
+  },
+  "/api/merge": {
+    "detail": null,
+    "ok": null,
+    "reason": null
+  },
+  "autopilot.saved": {
+    "agent": null,
+    "change": null,
+    "id": null,
+    "messages": [
+      {
+        "agent": null,
+        "at": null,
+        "end": {
+          "seconds": null
+        },
+        "from": null,
+        "text": null
+      },
+      {
+        "at": null,
+        "from": null,
+        "text": null
+      }
+    ],
+    "page": null,
+    "state": null,
+    "title": null,
+    "work": null
+  },
+  "autopilot.response": {
+    "agent": null,
+    "change": null,
+    "id": null,
+    "messages": [
+      {
+        "agent": null,
+        "at": null,
+        "end": {
+          "seconds": null
+        },
+        "from": null,
+        "text": null
+      },
+      {
+        "at": null,
+        "from": null,
+        "text": null
+      }
+    ],
+    "page": null,
+    "state": null,
+    "title": null,
+    "work": null
+  },
+  "cli.error": {
+    "diagnostics": {
+      "findings": [],
+      "sentence": null,
+      "total": null
+    },
+    "error": null,
+    "ok": null,
+    "output": null,
+    "problemCount": null,
+    "problems": []
+  },
+  "cli.failed": {
+    "commit": null,
+    "diagnostics": {
+      "findings": [
+        {
+          "line": null,
+          "message": null,
+          "path": null
+        }
+      ],
+      "sentence": null,
+      "total": null
+    },
+    "folder": null,
+    "ok": null,
+    "output": null,
+    "problemCount": null,
+    "problems": [
+      {
+        "line": null,
+        "message": null,
+        "path": null
+      }
+    ],
+    "remade": null,
+    "scene": null,
+    "screenshots": null,
+    "seconds": null
+  },
+  "manual.idle": {
+    "linked": null,
+    "recordable": null,
+    "source": {
+      "change": null,
+      "checkout": null,
+      "commit": null,
+      "dirty": null
+    },
+    "status": null
+  },
+  "manual.started": {
+    "linked": null,
+    "progress": {
+      "done": null
+    },
+    "recordable": null,
+    "run": {
+      "change": null,
+      "checkout": null,
+      "commit": null,
+      "dirty": null
+    },
+    "source": {
+      "change": null,
+      "checkout": null,
+      "commit": null,
+      "dirty": null
+    },
+    "status": null
+  },
+  "manual.progress": {
+    "linked": null,
+    "progress": {
+      "done": null,
+      "total": null
+    },
+    "recordable": null,
+    "run": {
+      "change": null,
+      "checkout": null,
+      "commit": null,
+      "dirty": null
+    },
+    "source": {
+      "change": null,
+      "checkout": null,
+      "commit": null,
+      "dirty": null
+    },
+    "status": null
+  },
+  "manual.failed": {
+    "diagnostics": {
+      "findings": [
+        {
+          "line": null,
+          "message": null,
+          "path": null
+        }
+      ],
+      "sentence": null,
+      "total": null
+    },
+    "linked": null,
+    "output": null,
+    "problemCount": null,
+    "problems": [
+      {
+        "line": null,
+        "message": null,
+        "path": null
+      }
+    ],
+    "recordable": null,
+    "run": {
+      "change": null,
+      "checkout": null,
+      "commit": null,
+      "dirty": null
+    },
+    "source": {
+      "change": null,
+      "checkout": null,
+      "commit": null,
+      "dirty": null
+    },
+    "status": null
+  },
+  "server.error": {
+    "error": null
+  }
+}

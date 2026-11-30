@@ -1,0 +1,13 @@
+{
+  "emails.flagPage.subject": "Aviso de seguridad {displayId}: gravedad {severity, select, high {alta} medium {media} other {baja}}",
+  "emails.flagPage.subjectAgain": "Sigue abierto: aviso de seguridad {displayId}",
+  "emails.flagPage.intro": "Hay un aviso de seguridad nuevo en {product}: {displayId}, de gravedad {severity, select, high {alta} medium {media} other {baja}}. Míralo ahora, por favor.",
+  "emails.flagPage.introAgain": "El aviso de seguridad {displayId} sigue abierto. Nadie lo ha abierto, asignado ni decidido en {minutes, plural, one {# minuto} other {# minutos}}.",
+  "emails.flagPage.open": "Ábrelo en la consola de administración: {link}",
+  "emails.flagPage.noDetails": "Este correo no incluye detalles a propósito. Están en la consola de administración.",
+  "emails.reportReply.subject": "Respuesta a tu informe en {product}",
+  "emails.reportReply.subjectProfile": "Respuesta al informe de {name} en {product}",
+  "emails.reportReply.intro": "Gracias por informarnos de un problema en {product}. Esta es nuestra respuesta:",
+  "emails.reportReply.introProfile": "{name} nos informó de un problema en {product} desde un dispositivo compartido. Esta es nuestra respuesta:",
+  "emails.reportReply.again": "Si algo más sale mal, vuelve a informarnos desde la app."
+}

@@ -1,0 +1,11 @@
+{
+  "name": "buffcore",
+  "owner": { "name": "BuffCore" },
+  "plugins": [
+    {
+      "name": "buffcore",
+      "source": "./plugins/buffcore",
+      "description": "BuffCore product skills and the ape development MCP server."
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "commit": "20ed16ff",
+  "createdAt": "2026-10-27T00:39:05.032Z",
+  "scene": "workbench-simple*",
+  "design": "ea47d06c43cf6f1fe3ef9248044b96be23f24a4b99788a483b326babbbb6e2ca",
+  "themes": [
+    "neutral",
+    "soft"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "workbench-simple-home",
+      "title": "Workbench › Simple · your product, one decision, one ask",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "20ed16ff/workbench-simple-home.neutral.png",
+        "neutral.dark": "20ed16ff/workbench-simple-home.neutral.dark.png",
+        "soft": "20ed16ff/workbench-simple-home.soft.png"
+      }
+    },
+    {
+      "key": "workbench-simple-approved",
+      "title": "Workbench › Simple · a version approved by you",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "20ed16ff/workbench-simple-approved.neutral.png",
+        "neutral.dark": "20ed16ff/workbench-simple-approved.neutral.dark.png",
+        "soft": "20ed16ff/workbench-simple-approved.soft.png"
+      }
+    },
+    {
+      "key": "workbench-simple-auto",
+      "title": "Workbench › Simple · auto-approved at Auto, with the audit",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "20ed16ff/workbench-simple-auto.neutral.png",
+        "neutral.dark": "20ed16ff/workbench-simple-auto.neutral.dark.png",
+        "soft": "20ed16ff/workbench-simple-auto.soft.png"
+      }
+    },
+    {
+      "key": "workbench-simple-cloud",
+      "title": "Workbench › Simple · on BuffApe Cloud, with its extensions",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "20ed16ff/workbench-simple-cloud.neutral.png",
+        "neutral.dark": "20ed16ff/workbench-simple-cloud.neutral.dark.png",
+        "soft": "20ed16ff/workbench-simple-cloud.soft.png"
+      }
+    },
+    {
+      "key": "workbench-simple-proof",
+      "title": "Workbench › Simple · the proof open, for a tech reader",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "neutral": "20ed16ff/workbench-simple-proof.neutral.png",
+        "neutral.dark": "20ed16ff/workbench-simple-proof.neutral.dark.png",
+        "soft": "20ed16ff/workbench-simple-proof.soft.png"
+      }
+    },
+    {
+      "key": "workbench-simple-narrow",
+      "title": "Workbench › Simple at phone width · the product, the decision, the ask",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "neutral": "20ed16ff/workbench-simple-narrow.neutral.png",
+        "neutral.dark": "20ed16ff/workbench-simple-narrow.neutral.dark.png",
+        "soft": "20ed16ff/workbench-simple-narrow.soft.png"
+      }
+    }
+  ],
+  "problems": []
+}

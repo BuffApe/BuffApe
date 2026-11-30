@@ -1,0 +1,45 @@
+import type { NativeTheme } from '@buffcore/tokens';
+import { StyleSheet } from 'react-native-unistyles';
+export const styles = StyleSheet.create((theme: NativeTheme) => ({
+  root: { flex: 1, backgroundColor: theme.color['surface-canvas'] },
+  rowRoot: { flexDirection: 'row' as const },
+  columnRoot: { flexDirection: 'column' as const },
+  panel: {
+    width: theme.size['width-rail'] * 1.3,
+    borderEndWidth: theme.border['border-width-hairline'],
+    borderEndColor: theme.color['border-hairline'],
+    backgroundColor: theme.color['surface-panel'],
+  },
+  app: { flex: 1, minHeight: 0, backgroundColor: theme.color['surface-canvas'] },
+  strip: {
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    gap: theme.space['space-3'],
+    minHeight: theme.size['height-top-bar'],
+    paddingHorizontal: theme.space['space-3'],
+    backgroundColor: theme.color['surface-panel'],
+    borderBottomWidth: theme.border['border-width-hairline'],
+    borderBottomColor: theme.color['border-hairline'],
+  },
+  stripProduct: { flex: 1, minWidth: 0 },
+  scrim: {
+    position: 'absolute' as const,
+    top: 0,
+    bottom: 0,
+    start: 0,
+    end: 0,
+    padding: theme.space['space-3'],
+    backgroundColor: theme.color['surface-scrim'],
+    flexDirection: 'row' as const,
+    justifyContent: 'flex-start' as const,
+  },
+  drawer: {
+    width: '90%' as const,
+    maxWidth: 360,
+    backgroundColor: theme.color['surface-panel'],
+    borderWidth: theme.border['border-width-hairline'],
+    borderColor: theme.color['border-hairline'],
+    borderRadius: theme.radius['radius-overlay'],
+    overflow: 'hidden' as const,
+  },
+}));

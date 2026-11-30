@@ -1,0 +1,27 @@
+{
+  "commit": "43398580",
+  "createdAt": "2026-11-15T09:29:38.836Z",
+  "scene": "studio-agent-permission",
+  "themes": [
+    "playground"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "studio-agent-permission",
+      "title": "A read needs permission outside the studio",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "43398580/studio-agent-permission.playground.png",
+        "playground.dark": "43398580/studio-agent-permission.playground.dark.png"
+      }
+    }
+  ],
+  "problems": []
+}

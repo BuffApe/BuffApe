@@ -1,0 +1,8 @@
+{
+  "admin.preview.title": "Vista previa de la app",
+  "admin.preview.device": "Dispositivo",
+  "admin.preview.device.phone": "Teléfono",
+  "admin.preview.device.tablet": "Tableta",
+  "admin.preview.loading": "Abriendo la vista previa",
+  "admin.preview.noApp": "La vista previa necesita la dirección de la app: pasa appUrl a createAdmin."
+}

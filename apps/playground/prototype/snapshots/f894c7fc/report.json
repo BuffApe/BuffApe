@@ -1,0 +1,88 @@
+{
+  "commit": "f894c7fc",
+  "createdAt": "2026-11-12T08:41:43.800Z",
+  "scene": "disclosure*",
+  "design": "6a9abd4fe34dcff0c3a1bf632440eb70f19b914dab873248dfb1cf047d14729e",
+  "themes": [
+    "playground"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "disclosure-closed",
+      "title": "Disclosure · closed",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "f894c7fc/disclosure-closed.playground.png",
+        "playground.dark": "f894c7fc/disclosure-closed.playground.dark.png"
+      }
+    },
+    {
+      "key": "disclosure-open",
+      "title": "Disclosure · open",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "f894c7fc/disclosure-open.playground.png",
+        "playground.dark": "f894c7fc/disclosure-open.playground.dark.png"
+      }
+    },
+    {
+      "key": "disclosure-long",
+      "title": "Disclosure · a long open region",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "f894c7fc/disclosure-long.playground.png",
+        "playground.dark": "f894c7fc/disclosure-long.playground.dark.png"
+      }
+    },
+    {
+      "key": "disclosure-more",
+      "title": "Disclosure · show 12 more inside a list",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "f894c7fc/disclosure-more.playground.png",
+        "playground.dark": "f894c7fc/disclosure-more.playground.dark.png"
+      }
+    },
+    {
+      "key": "disclosure-focus",
+      "title": "Disclosure · keyboard focus",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "f894c7fc/disclosure-focus.playground.png",
+        "playground.dark": "f894c7fc/disclosure-focus.playground.dark.png"
+      }
+    },
+    {
+      "key": "disclosure-rtl",
+      "title": "Disclosure · right-to-left",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "f894c7fc/disclosure-rtl.playground.png",
+        "playground.dark": "f894c7fc/disclosure-rtl.playground.dark.png"
+      }
+    },
+    {
+      "key": "disclosure-phone",
+      "title": "Disclosure · at 390 px",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "f894c7fc/disclosure-phone.playground.png",
+        "playground.dark": "f894c7fc/disclosure-phone.playground.dark.png"
+      }
+    }
+  ],
+  "problems": []
+}

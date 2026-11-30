@@ -1,0 +1,51 @@
+/**
+ * Overview strings: the first screen, for the Owner (v0.6). The English source; Spanish is in
+ * `overview.es.json`.
+ */
+export default {
+  'admin.rail.overview': 'Overview',
+  // The Overview (v0.6)
+  'admin.overview.sub': 'What needs you now, how things run, and how last week went.',
+  'admin.overview.pinned': 'High-severity flags',
+  'admin.overview.pinnedTitle':
+    '{count, plural, one {# high-severity flag waits for you} other {# high-severity flags wait for you}}',
+  'admin.overview.pinnedHelp': 'They stay here until you decide them.',
+  'admin.overview.needs.title': 'Waiting for you',
+  'admin.overview.needs.where': 'Where',
+  'admin.overview.needs.waiting': 'Waiting',
+  'admin.overview.needs.none': 'Nothing',
+  'admin.overview.needs.atLeast': '{count, number}+',
+  'admin.overview.needs.high': '{count, plural, one {# high} other {# high}}',
+  'admin.overview.needs.safety': 'Safety',
+  'admin.overview.needs.support': 'Support',
+  'admin.overview.needs.drafts': 'AI drafts',
+  'admin.overview.needs.alerts': 'Alerts',
+  'admin.overview.needs.reviews': 'Reviews',
+  'admin.overview.spend.title': 'AI spend',
+  'admin.overview.spend.today': 'Today',
+  'admin.overview.spend.month': 'This month',
+  'admin.overview.spend.ofCap': 'of {cap} in daily caps',
+  'admin.overview.spend.noCap': 'No daily cap set',
+  'admin.overview.status.title': 'Status',
+  'admin.overview.status.open': 'All status',
+  'admin.overview.status.api': 'API',
+  'admin.overview.status.worker': 'Worker',
+  'admin.overview.status.database': 'Database',
+  'admin.overview.status.redis': 'Redis',
+  'admin.overview.status.ai': 'AI providers',
+  'admin.overview.status.email': 'Email',
+  'admin.overview.status.push': 'Push notifications',
+  'admin.overview.status.backups': 'Backups',
+  'admin.overview.week.title': 'Weekly summary',
+  'admin.overview.week.range': 'Last week, {from} to {to}',
+  'admin.overview.week.none': 'No week has ended yet. The first summary is written next Monday.',
+  'admin.overview.week.activeUsers': 'Active people',
+  'admin.overview.week.sessions': 'Sessions',
+  'admin.overview.week.reports': 'Reports',
+  'admin.overview.week.flags': 'Flags',
+  'admin.overview.week.aiCost': 'AI cost',
+  'admin.overview.week.newErrors': 'New errors',
+  'admin.overview.week.written': 'Written by AI on {date} from these numbers.',
+  'admin.overview.week.numbersOnly':
+    'The numbers alone this week: writing the summary is switched off.',
+} satisfies Record<string, string>;

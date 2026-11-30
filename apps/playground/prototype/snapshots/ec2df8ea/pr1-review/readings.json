@@ -1,0 +1,82 @@
+[
+  {
+    "width": 1280,
+    "mode": "light",
+    "locale": "en",
+    "studioOrigin": "http://127.0.0.1:56027",
+    "bottom": 725.78125,
+    "overflow": false,
+    "parentContrast": [],
+    "appContrast": []
+  },
+  {
+    "width": 1280,
+    "mode": "dark",
+    "locale": "en",
+    "studioOrigin": "http://127.0.0.1:56027",
+    "bottom": 725.78125,
+    "overflow": false,
+    "parentContrast": [],
+    "appContrast": []
+  },
+  {
+    "width": 390,
+    "mode": "light",
+    "locale": "en",
+    "studioOrigin": "http://127.0.0.1:56027",
+    "bottom": 1301.71875,
+    "overflow": false,
+    "parentContrast": [],
+    "appContrast": []
+  },
+  {
+    "width": 390,
+    "mode": "dark",
+    "locale": "en",
+    "studioOrigin": "http://127.0.0.1:56027",
+    "bottom": 1301.71875,
+    "overflow": false,
+    "parentContrast": [],
+    "appContrast": []
+  },
+  {
+    "width": 1280,
+    "mode": "light",
+    "locale": "es",
+    "studioOrigin": "http://127.0.0.1:51737",
+    "bottom": 785.78125,
+    "overflow": false,
+    "parentContrast": [],
+    "appContrast": []
+  },
+  {
+    "width": 1280,
+    "mode": "dark",
+    "locale": "es",
+    "studioOrigin": "http://127.0.0.1:51737",
+    "bottom": 785.78125,
+    "overflow": false,
+    "parentContrast": [],
+    "appContrast": []
+  },
+  {
+    "width": 390,
+    "mode": "light",
+    "locale": "es",
+    "studioOrigin": "http://127.0.0.1:51737",
+    "bottom": 1332.5,
+    "overflow": false,
+    "parentContrast": [],
+    "appContrast": []
+  },
+  {
+    "width": 390,
+    "mode": "dark",
+    "locale": "es",
+    "studioOrigin": "http://127.0.0.1:51737",
+    "bottom": 1332.5,
+    "overflow": false,
+    "parentContrast": [],
+    "appContrast": []
+  }
+]

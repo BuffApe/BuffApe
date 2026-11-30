@@ -1,0 +1,18 @@
+{
+  "generation.actions.start_run": "Generar contenido",
+  "generation.actions.start_translation": "Traducir un conjunto de contenido",
+  "generation.actions.cancel_run": "Cancelar una generación de contenido",
+  "generation.actions.send_back_item": "Devolver un elemento para generarlo de nuevo",
+  "generation.errors.kindNotGenerated": "Las ejecuciones no pueden generar ese tipo de contenido.",
+  "generation.errors.runEnded": "Esta ejecución ya terminó.",
+  "generation.errors.notGenerated": "Solo un borrador escrito por una ejecución de generación se puede devolver para regenerarlo. Edita este a mano.",
+  "generation.errors.humanTranslationOnly": "Este tipo de contenido lo traducen personas, nunca la IA. Pídeselo a un traductor calificado.",
+  "generation.errors.setNotTranslatable": "La IA traduce un conjunto publicado cuyos elementos son todos de un tipo y en un idioma, a otro idioma que ofrece la app.",
+  "generation.checks.shape": "{path} no tiene la forma del original. Mantén cada campo, lista y número como está.",
+  "generation.checks.placeholders": "{path} debe mantener los marcadores del original: {names}.",
+  "generation.checks.glossary": "Usa el glosario: {terms}.",
+  "generation.checks.glossaryTerm": "“{term}” como “{approved}”",
+  "generation.checks.icu": "El texto no es un mensaje válido: revisa sus llaves y formas de plural.",
+  "generation.checks.markup": "El texto añade etiquetas que el original no tiene: {tags}.",
+  "generation.checks.length": "El texto tiene {length, number} caracteres; mantenlo en {max, number} como máximo, cerca del original."
+}

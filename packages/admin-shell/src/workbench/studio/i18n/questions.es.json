@@ -1,0 +1,13 @@
+{
+  "studio.questions.numbered": "Pregunta {number}: {question}",
+  "studio.questions.by": "Sugerencia de {agent}",
+  "studio.questions.empty": "No hay preguntas abiertas",
+  "studio.questions.emptyHelp": "No hay nada que responder aquí. Continúa con tu resumen guardado.",
+  "studio.questions.boundary": "Elige por mí no cambia tu nivel de aprobación ni da permiso para decisiones ni acciones futuras.",
+  "studio.questions.pending": "Eligiendo una respuesta a esta pregunta…",
+  "studio.questions.result": "Respuesta sugerida para esta pregunta",
+  "studio.questions.change": "Cambiar esta respuesta en el chat",
+  "studio.questions.failed": "No se eligió ninguna respuesta. Tu pregunta sigue abierta. Reintenta o responde en el chat.",
+  "studio.questions.retry": "Reintentar esta elección",
+  "studio.questions.request": "Sugiere una respuesta solo a esta pregunta: {question}\nResponde con tu sugerencia y el motivo, y detente. No edites archivos, respondas otras preguntas, inicies el siguiente paso, apruebes nada ni cambies mi nivel de aprobación. Esta solicitud no da permiso para decisiones ni acciones futuras."
+}
