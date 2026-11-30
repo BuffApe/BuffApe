@@ -24,7 +24,7 @@ const write = (root: string, name: string, text: string) => {
   writeFileSync(join(root, name), text);
 };
 const pnpmInstall = (cwd: string) =>
-  execFileSync('pnpm', ['install', '--offline', '--ignore-scripts'], {
+  execFileSync('pnpm', ['install', '--offline', '--ignore-scripts', '--no-frozen-lockfile'], {
     cwd,
     stdio: 'ignore',
     shell: true,

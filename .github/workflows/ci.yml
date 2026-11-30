@@ -105,9 +105,8 @@ jobs:
         run: |
           timeout 60 sh -c 'until curl -s -o /dev/null http://localhost:4390; do sleep 1; done'
           pnpm ape migrate && pnpm ape seed
-      # The CLI's browser tests skip without it, and its coverage falls below its floors.
-      - if: matrix.lane.name == 'cli'
-        run: pnpm --filter @buffcore/cli exec playwright-core install --with-deps chromium-headless-shell
+      # Both lanes have browser tests: the CLI's snapshots, and the UI's Chromium checks.
+      - run: pnpm --filter @buffcore/cli exec playwright-core install --with-deps chromium-headless-shell
       # Two packages at a time: more overran a 4-CPU runner, and tests timed out.
       - run: pnpm turbo run test ${{ matrix.lane.filter }} --concurrency=2 -- ${{ matrix.lane.retry }}
 

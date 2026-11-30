@@ -194,7 +194,7 @@ describe('ape create --example', () => {
   // template's file must reach the copy too. Each copy keeps every import the template's has.
   it("keeps every import of the template's files it replaces", () => {
     const product = new Set(filesIn(join(templates, 'product')));
-    const imports = (text: string) => [...text.matchAll(/from '([^']+)'/g)].map((m) => m[1]);
+    const imports = (text: string) => [...text.matchAll(/from '([^']+)'/g)].map((m) => m[1] ?? '');
     const replaced = filesIn(join(templates, 'example')).filter((path) => product.has(path));
     expect(replaced.length).toBeGreaterThan(0);
     for (const path of replaced.filter((p) => /\.tsx?$/.test(p))) {
@@ -212,7 +212,7 @@ describe('ape create --example: the app catalog', () => {
   // --example lays its own app catalog over the product's: it must keep every string the
   // product's screens and scenes use, or the prototype's text check fails on a new app.
   const keys = (en: string | null) =>
-    [...(en ?? '').matchAll(/^ {2}'([\w.]+)':/gm)].map((m) => m[1]);
+    [...(en ?? '').matchAll(/^ {2}'([\w.]+)':/gm)].map((m) => m[1] ?? '');
   it('keeps every key of the plain product, in English and Spanish', async () => {
     const plain = await made({});
     const example = await made({ example: true });

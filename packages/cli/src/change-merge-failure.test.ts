@@ -41,7 +41,7 @@ const NL = '\n';
 
 /** A real install, offline, from the local `file:` packages of the fixture: no registry is used. */
 const pnpmInstall = (cwd: string) =>
-  execFileSync('pnpm', ['install', '--offline', '--ignore-scripts'], {
+  execFileSync('pnpm', ['install', '--offline', '--ignore-scripts', '--no-frozen-lockfile'], {
     cwd,
     stdio: 'ignore',
     shell: true,

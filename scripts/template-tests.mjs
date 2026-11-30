@@ -18,6 +18,11 @@ const install = (product) =>
     'pnpm install --prefer-offline --no-frozen-lockfile --strict-peer-dependencies=true',
     product,
   );
+// Adding an extension here installs it from the packed files too, and the overrides rewrite its
+// peer ranges to those files, which pnpm then reports as unmet at the same version. Its peers are
+// checked strictly against a real registry by scripts/stranger.mjs.
+const installAdded = (product) =>
+  run('pnpm install --prefer-offline --no-frozen-lockfile', product);
 
 function scratchFolder() {
   const temp = realpathSync.native(tmpdir());
@@ -66,7 +71,7 @@ async function addPayments(product) {
     { yes: true },
     {
       ...realSteps,
-      install,
+      install: installAdded,
       migrate: async () => {}, // The view suites never open a database.
     },
     product,
