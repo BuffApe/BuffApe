@@ -4,7 +4,7 @@
 
 # BuffApe
 
-**Build a real product with your AI agents: web, iOS and Android, from plan to production.**
+**Build a real product with your AI agents: web, iOS and Android, and the admin dashboard to run it all from plan to production.**
 
 [Website](https://buffape.com) · [Quickstart](#quickstart) · [Docs](docs/README.md) · [Example: Reach](https://github.com/buffape/reach) · [Discussions](https://github.com/buffape/buffape/discussions) · [Español](README.es.md)
 
