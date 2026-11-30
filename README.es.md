@@ -4,7 +4,7 @@
 
 # BuffApe
 
-**Crea un producto real con tus agentes de IA: web, iOS y Android, del plan a producción.**
+**Crea un producto real con tus agentes de IA: web, iOS y Android, y el panel de administración para llevarlo todo, del plan a producción.**
 
 [Sitio web](https://buffape.com) · [Inicio rápido](#inicio-rápido) · [Documentación](docs/README.md) · [Ejemplo: Reach](https://github.com/buffape/reach) · [Discusiones](https://github.com/buffape/buffape/discussions) · [English](README.md)
 
