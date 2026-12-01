@@ -4,6 +4,14 @@ One section per release (a git tag). **Upgrade notes** list anything that breaks
 
 ## Unreleased
 
+## v0.8.40 (2026-12-01)
+
+- **What 0.8.40 holds:** `ape add` and `ape remove` work in CI. No upgrade notes: nothing changes for an existing product.
+
+- **Known issues:** those of 0.8.38.
+
+- `ape add` and `ape remove` run `pnpm install --no-frozen-lockfile`. Both change `package.json`, so the lockfile must change too; where `CI` is set, pnpm refused with `ERR_PNPM_OUTDATED_LOCKFILE` and the add was put back.
+
 ## v0.8.39 (2026-11-30)
 
 - **What 0.8.39 holds:** a new example app, the one the tutorial makes, passes its first full prototype snapshot. No upgrade notes: nothing changes for an existing product.

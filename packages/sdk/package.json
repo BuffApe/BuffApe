@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/sdk",
-  "version": "0.8.39",
+  "version": "0.8.40",
   "description": "Typed client built from BuffCore route schemas, with auth, the event tracker, React hooks and live sessions.",
   "license": "Apache-2.0",
   "author": "BuffApe",
