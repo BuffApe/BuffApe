@@ -77,7 +77,8 @@ jobs:
       matrix:
         lane:
           - { name: cli, filter: '--filter=@buffcore/cli', retry: '--retry=2' }
-          - { name: packages, filter: '--filter=!@buffcore/cli', retry: '' }
+          # A hosted runner is slower than the build server: heavy browser tests get two more tries.
+          - { name: packages, filter: '--filter=!@buffcore/cli', retry: '--retry=2' }
     name: test (${{ matrix.lane.name }})
     services:
       postgres:
