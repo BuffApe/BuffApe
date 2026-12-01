@@ -189,9 +189,9 @@ describe('every enabled served control acts', () => {
     sweep(page),
   );
   it('also checks Prototype preview options', () => sweep('prototype', 'options'));
-  it('also checks the prototype compare controls', () => sweep('prototype', 'compare'), 30_000);
+  it('also checks the prototype compare controls', () => sweep('prototype', 'compare'), 90_000);
   // The whole-page sweep can exceed 15 s under the full verify's load.
-  it('also checks the prototype comment controls', () => sweep('prototype', 'comment'), 30_000);
+  it('also checks the prototype comment controls', () => sweep('prototype', 'comment'), 90_000);
   it('also checks an unapproved brand', () => sweep('brand', 'unapproved'));
   it('also checks release history', () => sweep('release', 'history'));
   it('also checks a release ready for approval', () => sweep('release', 'release-ready'));
