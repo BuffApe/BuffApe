@@ -353,8 +353,10 @@ describe('across restarts', () => {
     await until(async () => (await jobOf(running.id)).state === 'running');
     // The agent stops with a job running (held for good here): the next one finds it on disk.
     const folder = agent.store.folder(running.id);
-    const record = JSON.parse(readFileSync(join(folder, 'job.json'), 'utf8'));
-    expect(record.state).toBe('running');
+    // The file is written just after the state changes: wait for it, as a slow runner may lag.
+    const onDisk = () => JSON.parse(readFileSync(join(folder, 'job.json'), 'utf8')).state;
+    await until(() => onDisk() === 'running');
+    expect(onDisk()).toBe('running');
     const later = fakeTools();
     const restarted = await startAgent(later, { dir: agent.dir });
     const was = restarted.store.jobs.get(running.id);
