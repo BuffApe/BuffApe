@@ -48,7 +48,13 @@ async function shot(page: Page, name: string) {
   await page.screenshot({ path: join(folder, `${name}.png`) });
 }
 
-async function mount(width: number, locale: string, running = false, routeName = 'brief') {
+async function mount(
+  width: number,
+  locale: string,
+  running = false,
+  routeName = 'brief',
+  more = 0,
+) {
   const page = await browser.newPage({ viewport: { width, height: 1100 }, locale });
   page.setDefaultTimeout(4000);
   const state = loopFacts();
@@ -78,6 +84,11 @@ async function mount(width: number, locale: string, running = false, routeName =
       { from: 'you', text: long, at },
       { from: 'system', text: '', tool: { verb: 'ran', targets: [long], refused: true }, at },
       { from: 'agent', text: `${long}\n\n\`\`\`sh\n${long}\n\`\`\`\n\n${tables}`, at },
+      ...Array.from({ length: more }, (_, n) => ({
+        from: 'you' as const,
+        text: `Message ${n + 1}`,
+        at,
+      })),
       ...(!running
         ? [{ from: 'system' as const, text: '', end: { seconds: 4, refused: 1 }, at }]
         : []),
@@ -202,6 +213,21 @@ it.each(['en', 'es'])(
   },
   60_000,
 );
+
+it('a long chat scrolls inside the agent panel; the page still fits the window', async () => {
+  const page = await mount(1400, 'en', false, 'brief', 40);
+  try {
+    await page.getByText(/Message 40$/).waitFor();
+    // Each message's hidden "You:" label is positioned inside the list, not past the window.
+    const sizes = await page.evaluate(() => ({
+      page: document.documentElement.scrollHeight,
+      window: innerHeight,
+    }));
+    expect(sizes.page, JSON.stringify(sizes)).toBeLessThanOrEqual(sizes.window);
+  } finally {
+    await page.close();
+  }
+}, 60_000);
 
 it.each(['en', 'es'])(
   '%s: collapsed header and Brand’s empty preview and voice at both widths',

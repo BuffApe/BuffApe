@@ -20,6 +20,8 @@ const listStyle = {
   alignContent: 'start',
   overflow: 'auto',
   minHeight: 0,
+  // Holds the messages' hidden labels (absolute) inside the scroll; else a long chat stretches the page.
+  position: 'relative',
 } as const;
 const pageSize = 200;
 

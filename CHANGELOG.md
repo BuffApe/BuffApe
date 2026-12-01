@@ -4,6 +4,8 @@ One section per release (a git tag). **Upgrade notes** list anything that breaks
 
 ## Unreleased
 
+- The studio's page no longer grows past the window as a chat gets long. Each message's hidden label for screen readers was placed outside the agent panel's scrolling list, so a long conversation added an empty scroll below the studio. No upgrade notes.
+
 ## v0.8.40 (2026-12-01)
 
 - **What 0.8.40 holds:** `ape add` and `ape remove` work in CI. No upgrade notes: nothing changes for an existing product.
