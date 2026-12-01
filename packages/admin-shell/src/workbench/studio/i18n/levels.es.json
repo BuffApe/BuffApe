@@ -33,7 +33,7 @@
   "studio.level.agentSeal": "Autopilot puede aprobar esto",
   "studio.level.personSeal": "Una persona aprueba",
   "studio.level.youSeal": "Tú apruebas",
-  "studio.level.sealUnknown": "No está confirmado quién aprueba",
+  "studio.level.sealUnknown": "Leyendo quién aprueba…",
   "studio.level.bar.unconfirmed": "{level} · sin confirmar",
   "studio.level.bar.saving": "{level} · guardando…",
   "studio.level.bar.refused": "{level} · último guardado rechazado",
@@ -51,7 +51,7 @@
   "studio.level.boundary": "La publicación, el despliegue, el dinero y las acciones en producción esperan a una persona con los permisos necesarios. Un nivel no concede permisos.",
   "studio.level.status.unknown": "El servidor no informó los niveles guardado y en vigor, así que no están confirmados.",
   "studio.level.status.unsaved": "El nivel seleccionado aún no está guardado.",
-  "studio.level.unknown": "Sin confirmar",
-  "studio.level.design.unknown": "El nivel efectivo no está confirmado. Una mayor autonomía sigue requiriendo un registro correcto.",
+  "studio.level.unknown": "Leyendo…",
+  "studio.level.design.unknown": "Leyendo tu nivel de desarrollo; el estudio vuelve a mirar en un momento. Una mayor autonomía sigue esperando a que se guarde bien.",
   "studio.level.autoDoor": "El agente puede aprobar antes de producción; las reglas de personas concretas siguen requiriéndolas"
 }

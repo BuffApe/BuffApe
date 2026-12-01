@@ -23,9 +23,9 @@ export default {
   'studio.level.status.unknown':
     'The server did not report the saved and in-effect levels, so they are not confirmed.',
   'studio.level.status.unsaved': 'The selected level is not saved yet.',
-  'studio.level.unknown': 'Not confirmed',
+  'studio.level.unknown': 'Reading…',
   'studio.level.design.unknown':
-    'The effective level is not confirmed. More autonomy still requires a successful commit.',
+    'Reading your development level; the studio checks again in a moment. More autonomy still waits for a successful save.',
   'studio.level.status.pending': 'Saving your level choice…',
   'studio.level.status.saved': 'Level saved. The selected level is committed.',
   'studio.level.status.partial': 'Level saved. Git index cleanup failed.',
@@ -48,7 +48,7 @@ export default {
   'studio.level.agentSeal': 'Autopilot can approve this',
   'studio.level.personSeal': 'A person approves',
   'studio.level.youSeal': 'You approve',
-  'studio.level.sealUnknown': 'Who approves is not confirmed',
+  'studio.level.sealUnknown': 'Reading who approves…',
   'studio.level.bar.unconfirmed': '{level} · not confirmed',
   'studio.level.bar.saving': '{level} · saving…',
   'studio.level.bar.refused': '{level} · last save refused',

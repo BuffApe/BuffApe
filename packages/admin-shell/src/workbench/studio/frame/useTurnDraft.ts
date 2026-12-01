@@ -90,7 +90,9 @@ export function useTurnDraft(
       context,
       focus: (current().focus ?? 0) + 1,
     });
-  return { composer, send: submit, answer };
+  /** Put the cursor in the box as it is, with no question context (the agent's own question). */
+  const focus = () => update({ ...current(), focus: (current().focus ?? 0) + 1 });
+  return { composer, send: submit, answer, focus };
 }
 
 function useQueue(

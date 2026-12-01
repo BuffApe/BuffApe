@@ -2,6 +2,7 @@ import type { ChildProcess } from 'node:child_process';
 import type { Chat } from '@buffcore/contracts/workbench';
 import { factsChanged } from '../merge-events.ts';
 import { stopTree } from '../runner.ts';
+import { endWaiting } from './ask-person.ts';
 import type { UnsavedTurn } from './change-save-turn.ts';
 import { watchCodexIdle } from './codex-idle.ts';
 import { recordTurn } from './orphans.ts';
@@ -14,6 +15,7 @@ import type { Active } from './turn-state.ts';
 export function recordTurnEnd(run: Active, failed: boolean, unsaved?: UnsavedTurn): void {
   if (!run.launched || run.startedAt === undefined) return;
   endTurn(run.chat, run.startedAt, run.firstMessage ?? 0, failed, unsaved, run.stopped === true);
+  endWaiting(run.chat, run.selection?.asked, failed || run.stopped === true);
   // The turn may have edited files: the unsaved list the studio holds is from before it.
   factsChanged('unsaved');
   delete run.startedAt;

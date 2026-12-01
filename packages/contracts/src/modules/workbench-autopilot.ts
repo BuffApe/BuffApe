@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { BRAND_DIRECTIONS } from './workbench-plan.ts';
 
 /**
  * What Git shows of a merge: the commit on main that brought the head in, its parents, and the
@@ -53,7 +54,7 @@ export const autoChoiceSchema = z
       .string()
       .regex(/^C-\d{3,}$/)
       .optional(),
-    direction: z.enum(['neutral', 'soft']).optional(),
+    direction: z.enum(BRAND_DIRECTIONS).optional(),
     version: z.number().int().positive().optional(),
     screen: z.string().optional(),
     revert: z.string().regex(revertPattern).optional(),

@@ -7,7 +7,7 @@ export default {
   'studio.loop.planning.referenceFolder.before':
     'Before the first plan, if idea or journey notes are in one sibling folder, replace the folder placeholder in',
   'studio.loop.planning.referenceFolder.after':
-    'with that folder and merge it into the git-ignored .claude/settings.local.json yourself, keeping existing settings. This lets Claude Code read and change files in that folder. The studio writes nothing and grants nothing; after a refused read, press Try again.',
+    'with that folder and merge it into the git-ignored .claude/settings.local.json yourself, keeping existing settings. This lets Claude Code read and change files in that folder. Or wait: after a refused read, the agent panel offers Allow this folder.',
   'studio.loop.availability.pending': 'Checking availability\u2026',
   'studio.loop.availability.failed': 'The check didn’t finish. Your choices are kept; try again.',
 
@@ -132,6 +132,9 @@ export default {
   'studio.loop.brand.whyColors': 'Wait for the current brand colors before approving.',
   'studio.loop.brand.base.neutral': 'Neutral',
   'studio.loop.brand.base.soft': 'Soft',
+  'studio.loop.brand.base.clear': 'Clear',
+  'studio.loop.brand.base.warm': 'Warm',
+  'studio.loop.brand.base.bold': 'Bold',
   'studio.loop.brand.changed': 'The brand changed since it was approved',
   'studio.loop.brand.dir.neutral.name': 'Clear and calm',
   'studio.loop.brand.dir.neutral.line': 'Saved. It’s in your list.',
@@ -141,6 +144,15 @@ export default {
   'studio.loop.brand.dir.soft.line': 'That code has expired. Send a new one?',
   'studio.loop.brand.dir.soft.voice':
     'A thoughtful host: plain and kind, never sugary. A failure is a moment to help.',
+  'studio.loop.brand.dir.clear.name': 'Clear',
+  'studio.loop.brand.dir.clear.line': 'Sent to 1 person.',
+  'studio.loop.brand.dir.clear.voice': 'Says what happened, then stops.',
+  'studio.loop.brand.dir.warm.name': 'Warm',
+  'studio.loop.brand.dir.warm.line': 'Mia has your message.',
+  'studio.loop.brand.dir.warm.voice': 'Friendly and sure, like a good host.',
+  'studio.loop.brand.dir.bold.name': 'Bold',
+  'studio.loop.brand.dir.bold.line': 'Sent. 1 down.',
+  'studio.loop.brand.dir.bold.voice': 'Short, fast, a little bold.',
   // A choice the agent can make for the person
   'studio.loop.choice.forMe': 'Choose for me',
   'studio.loop.choice.agent': 'Chosen for you',
@@ -276,7 +288,7 @@ export default {
   // The brand
   'studio.loop.brand.three': 'Three directions',
   'studio.loop.brand.lead':
-    'Each is a voice, a palette, type and shape, shown on a real screen from your app. Pick the closest; then change it by talking.',
+    'Each is a voice, a palette, type and shape, shown on a screen from your app: the starter’s sample screen until you make your own. Pick the closest; then change it by talking.',
   'studio.loop.brand.start': 'Start from this one',
   'studio.loop.brand.typeCorners':
     '{type} · {shape, select, square {square corners} slight {slightly rounded corners} rounded {rounded corners} very {very rounded corners} other {round buttons}}',

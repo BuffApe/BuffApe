@@ -35,7 +35,7 @@ function fixture(overrides: Partial<ReturnType<typeof loopFacts>> = {}) {
 }
 
 const confirmed = () => screen.getByRole('button', { name: 'Development level: Autopilot' });
-const unknown = () => screen.getByRole('button', { name: 'Development level: Not confirmed' });
+const unknown = () => screen.getByRole('button', { name: 'Development level: Reading…' });
 function hide() {
   visibility.mockReturnValue('hidden');
   act(() => document.dispatchEvent(new Event('visibilitychange')));

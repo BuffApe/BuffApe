@@ -7,7 +7,7 @@ description: "Keep a product's design system in design/: its written contract (D
 
 A product's look and words live in one folder, `design/`, at its root (THEMING_AND_UI.md, "The design system"; PROCESS.md, stage 3). Screens draw only with it, so a change of look is a change there, seen in every scene. In BuffCore's repository, the playground's `apps/playground/design/` is the example.
 
-**Choosing a look with a person is BuffApe's:** its theme panel does it in the cloud. Without it, you set the design system up by hand, as below; the format and the checks are the same.
+**Choosing a look with a person happens in the studio's Brand step** (`ape ui`). Without the studio, you set the design system up by hand, as below; the format and the checks are the same.
 
 ## The format
 
@@ -15,15 +15,26 @@ A product's look and words live in one folder, `design/`, at its root (THEMING_A
 |---|---|
 | `design/DESIGN.md` | The contract: direction; **voice, tone and character**; visual theme; color roles; typography; components; layout and density; motion; depth; do's and don'ts; the agent guide |
 | `design/manifest.json` | Its identity and provenance: `schemaVersion` (`buffcore-design-system/v1`), `id` (the product's name), `name`, `source`, and the declared `DESIGN.md` and `theme.ts` |
-| `design/theme.ts` | The product's `theme`: a starter theme (`themes.neutral`) or one made with `extendTheme`. The app, the console and the prototype take it from here |
+| `design/theme.ts` | The product's `theme`: a starter theme (`themes.clear`, `themes.warm` or `themes.bold`, the Brand step's three; `themes.neutral` and `themes.soft` stay) or one made with `extendTheme`. The app, the console and the prototype take it from here |
 | `design/components/` | The product's own components, one per file, named as the file (`Card.tsx` exports `Card`), built from BuffCore's and reading only tokens |
 | `design/showcase.ts` | `showcase`: one scene per component, its view (`<Name>Showcase`) showing every state side by side; `prototype/scenes.ts` adds them to its scenes |
+
+## Reference study
+
+Before choosing a direction, study real products. If the person already gave a brand or a study (a folder or file they point to), read that instead and skip the capture.
+
+1. **Collect pictures.** About 10 to 25 products: the ones the product's buyers already use, and modern products they admire. Take each at a computer width (1440) and a phone width (390), plus one inner page.
+2. **Capture politely.** Read each site's `robots.txt` first and skip any page it closes. Skip any page behind a bot check or a login; never work around it. Hide cookie banners with CSS rather than clicking them. Note every skip.
+3. **Keep the pictures private.** They stay out of the repository, in a local folder that git ignores, and are never published.
+4. **Write `design/study.md`** from the pictures: what buyers expect (the patterns that repeat), what they admire, what looks dated, and the gap this product can own.
+
+Learn patterns; copy no brand. No logo, name, color or layout is lifted from a single product.
 
 ## Choose a direction
 
 Five original starting directions are in `references/directions/`: **Clear and calm** (tools and dashboards), **Warm and human** (people and services), **Technical and precise** (developers and operators), **Bold and playful** (creators and consumers), **Editorial and considered** (writing and taste). Each is a short `DESIGN.md` with a voice and a starting palette.
 
-1. Read the brief and the journeys. Pick the direction that fits the audience and the jobs, or bring a brand.
+1. Read the brief, the journeys and `design/study.md`. With the person, choose the direction that fits the audience, the jobs and the study, or adjust one, or bring a brand.
 2. Put the chosen direction into `design/DESIGN.md`, in the product's own words; put its values into `design/theme.ts` (the brand ramp, fonts, radius) and add the product's details. `manifest.json` names the product.
 3. Run `pnpm ape design check`; then the snapshot; then `ape-critique` when the look changes.
 

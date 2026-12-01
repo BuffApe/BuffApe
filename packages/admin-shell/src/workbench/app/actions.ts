@@ -1,6 +1,7 @@
 import { approvalSchema } from '@buffcore/contracts/approvals';
 import {
   type AgentAssignment,
+  allowFolderAnswer,
   type Chat,
   chatSchema,
   type FoundAgent,
@@ -79,6 +80,10 @@ export interface StudioActions {
   catchUp?: (change: string) => Promise<unknown>;
   send: (id: string, text: string, waitForRefresh?: false) => Promise<boolean>;
   newChat: (body: NewChat) => Promise<Chat | undefined>;
+  /** A person's "Allow this folder" on the chat's notice at `at`: true, or the refusal sentence. */
+  allowFolder?: (id: string, at: number) => Promise<true | string>;
+  /** The platforms a chat's card picked, kept across renders and read once by Setup. */
+  platformsWanted?: { current?: { ios: boolean; android: boolean } };
   stop: (
     id: string,
     confirm?: boolean,
@@ -166,6 +171,11 @@ export function studioActions(
         ? post(path, { text }, undefined, false)
         : post(path, { text }));
       return sendAck.safeParse(answer).success;
+    },
+    allowFolder: async (id, at) => {
+      const answer = await post(`/api/chats/${id}/allow-folder`, { at }, undefined, false);
+      if (allowFolderAnswer.safeParse(answer).success) return true;
+      return studioRefusal(answer) ?? '';
     },
     newChat: async (body) => {
       const result = await post('/api/chats', body);

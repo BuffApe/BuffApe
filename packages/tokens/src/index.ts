@@ -1,5 +1,8 @@
+import { bold } from './themes/bold.ts';
+import { clear } from './themes/clear.ts';
 import { neutral } from './themes/neutral.ts';
 import { soft } from './themes/soft.ts';
+import { warm } from './themes/warm.ts';
 
 export { checkTheme, contrastRatio, setAsideWords } from './checks.ts';
 export { extendTheme, type ThemeOverrides } from './extend.ts';
@@ -22,5 +25,8 @@ export type {
   ThemeTokenNames,
 } from './theme.ts';
 
-/** The starter themes. A product theme extends one of them with `extendTheme`. */
-export const themes = { neutral, soft };
+/**
+ * The starter themes. A product theme extends one of them with `extendTheme`. Clear, Warm and Bold
+ * are the directions a new product is offered first; Neutral and Soft stay for products built on them.
+ */
+export const themes = { neutral, soft, clear, warm, bold };

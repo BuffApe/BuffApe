@@ -56,7 +56,7 @@ export const acme = extendTheme(themes.neutral, {
 - **Fonts:** a theme names its families; the product passes the files with `createAppShell({ fonts: { 'Family Name': require('./font.ttf') } })`, and the shell loads them (expo-font) before it shows the app, carrying on with system fonts, and reporting the error, if one fails. The admin serves its fonts itself: `apps/admin/src/fonts.ts` imports each family and weight from its `@fontsource/*` package, so no page asks a font CDN.
 - **What a theme can't change:** structure and behavior. Screens, flows, the frame and the rules (feedback colors with icons and labels, accessibility, safety and consent text) stay the same. A truly different layout is product code, through slots and product components.
 
-**BuffCore's own design system.** BuffCore has its own design system: the generic components, the token structure and the starter themes (Neutral: Public Sans, a slate brand, rounded controls, outlined panels; Soft: Nunito, a plum brand, pill controls, raised panels; Bold and Compact to come), shown side by side in the playground's prototype. A new product extends one starter theme.
+**BuffCore's own design system.** BuffCore has its own design system: the generic components, the token structure and the starter themes (Clear: white and ink, a blue brand, 8 px corners; Warm: cream grounds, serif headings in the platform's Georgia or serif over Public Sans, a rust brand, 14 px corners; Bold: a dark ground in light and dark mode, heavy tight headings, a lime pill button; Neutral: Public Sans, a slate brand, rounded controls, outlined panels; Soft: Nunito, a plum brand, pill controls, raised panels; Compact to come). The Brand step offers Clear, Warm and Bold, plus the starter a product already uses, shown side by side in the playground's prototype. A new product extends one starter theme.
 
 ## The design system (`design/`)
 
@@ -102,7 +102,7 @@ The theme files in the repository are what the apps run. They change by the agen
 @buffcore/tokens/src/
   semantic.ts    the token names (public API) and style choices
   theme.ts       the Theme type
-  themes/        Neutral and Soft (Bold and Compact later) → values per mode
+  themes/        Clear, Warm, Bold, Neutral and Soft (Compact later) → values per mode
   extend.ts      extendTheme: a product theme, one level deep
   checks.ts      checkTheme: every token in every mode, contrast, brand apart from success
   outputs/       css.ts → CSS variables (admin, web) · native.ts → plain values per mode (app)

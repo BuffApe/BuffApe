@@ -22,6 +22,7 @@ import {
   turnChoiceSchema,
 } from '@buffcore/contracts/workbench';
 import { z } from 'zod';
+import { plainAsk } from './ask-person.ts';
 import type { ChatImage } from './defs.ts';
 import { diagnosticDetail, diagnosticEvent } from './detail.ts';
 import { failureSentence } from './failure.ts';
@@ -78,7 +79,22 @@ export class ChatStore {
     };
     this.saveRetry(chat);
     writeFileSync(join(this.folder(chat.id), 'events.jsonl'), '', { mode: 0o600 });
+    this.forgetWaiting(chat);
     return chat;
+  }
+
+  /** A new chat for a step replaces its old one: an old question no longer waits there. */
+  private forgetWaiting(fresh: Chat): void {
+    for (const old of this.all())
+      if (
+        old.id !== fresh.id &&
+        old.page === fresh.page &&
+        old.change === fresh.change &&
+        old.waiting
+      ) {
+        delete old.waiting;
+        this.checkpoint(old);
+      }
   }
 
   get(id: string): Chat | null {
@@ -233,7 +249,7 @@ export function message(
 export function applyEvent(chat: Chat, event: ChatEvent): void {
   switch (event.kind) {
     case 'text':
-      message(chat, 'agent', event.text, chat.agent);
+      message(chat, 'agent', plainAsk(event.text), chat.agent);
       break;
     case 'tool':
       message(

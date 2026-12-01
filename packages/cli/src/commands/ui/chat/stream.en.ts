@@ -17,7 +17,21 @@ export const en = {
   'chat.lines.refusal.permission':
     'Claude needs permission {verb, select, read {to read {target}} edit {to edit {target}} write {to write {target}} search {to search for {target}} other {to use {target}}} in this step, so ask the person how to continue.',
   'chat.lines.permission':
-    'Needs your OK outside the studio: {path}. Add the folder to permissions.additionalDirectories in .claude/settings.local.json yourself. The studio grants nothing.',
+    'Needs your OK to read a folder outside the product: {path}. Allow it in the studio, or go on without it.',
+  'chat.lines.allowed': '{by} allowed the agent to read {path}.',
+  'chat.allow.none': 'This message asks for no folder.',
+  'chat.allow.notAbsolute': 'The studio allows only a folder named by its full path.',
+  'chat.allow.missing': 'That folder isn’t there any more.',
+  'chat.allow.notFolder': 'That path is a file, not a folder.',
+  'chat.allow.root': 'The studio never allows a whole drive or disk.',
+  'chat.allow.home': 'The studio never allows your home folder or a folder that holds it.',
+  'chat.allow.secrets':
+    'The studio never allows a folder of sign-ins or keys, such as .ssh, .aws or secrets.',
+  'chat.allow.inside': 'That folder is inside this product, so the agent may read it already.',
+  'chat.allow.linked':
+    'That folder is a link to another place, so the studio doesn’t allow it. Add the real folder to .claude/settings.local.json yourself.',
+  'chat.allow.settings':
+    'The product’s .claude/settings.local.json isn’t settings the studio can read, so it was left as it is.',
   'chat.lines.end': 'Done in {time}',
   'chat.lines.failed': 'Stopped after {time}',
   'chat.lines.codexPreparing': 'Waiting for Codex. The Windows sandbox may still be preparing.',

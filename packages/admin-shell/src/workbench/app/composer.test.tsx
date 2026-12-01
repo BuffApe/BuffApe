@@ -210,7 +210,7 @@ it('opens the unfinished step from the files when no chat runs', async () => {
   f.state.chats = [];
   if (f.state.plan) f.state.plan.brand = null;
   mount(f, '');
-  expect(await screen.findByRole('heading', { name: 'Brand' })).toBeTruthy();
+  expect(await screen.findByRole('heading', { name: 'Three directions' })).toBeTruthy();
 });
 
 it('clears a chat refusal once a later send to that chat succeeds', async () => {

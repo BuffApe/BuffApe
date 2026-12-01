@@ -2,7 +2,7 @@
 
 A BuffCore product. Its rules and plan are in [AGENTS.md](AGENTS.md), and the skill for each kind of job is in `.claude/skills/` (start with `ape-plan-change`).
 
-Before the first plan, if idea or journey notes are in one sibling folder, replace `../<folder>` in `{"permissions":{"additionalDirectories":["../<folder>"]}}` with that folder and merge it into the git-ignored `.claude/settings.local.json` yourself, keeping existing settings. This lets Claude Code read and change files in that folder. The studio writes nothing and grants nothing; after a refused read, press Try again.
+Before the first plan, if idea or journey notes are in one sibling folder, replace `../<folder>` in `{"permissions":{"additionalDirectories":["../<folder>"]}}` with that folder and merge it into the git-ignored `.claude/settings.local.json` yourself, keeping existing settings. This lets Claude Code read and change files in that folder. Or wait: after a refused read, the agent panel offers Allow this folder.
 
 ## Run it
 

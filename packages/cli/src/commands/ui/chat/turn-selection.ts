@@ -1,4 +1,5 @@
 import type { AgentChoice, AgentId, WORK } from '@buffcore/contracts/workbench';
+import { askInstructions, askReporter, type Waiting } from './ask-person.ts';
 import {
   autoInstructions,
   choiceReporter,
@@ -44,7 +45,7 @@ export function prepareSelection(run: Active, agent: AgentId, effective?: AgentC
     record,
     choice,
     supported,
-    instructions: autoInstructions(requested, supported, launchId),
+    instructions: autoInstructions(requested, supported, launchId) + askInstructions(launchId),
   };
   const accepted = acceptChoice(agent, version, choice, {});
   if (!accepted.ok) record.reason = accepted.reason;
@@ -63,13 +64,20 @@ export type TurnSelection = {
   choice: AgentOverrides;
   supported: ReturnType<typeof supportedChoices>;
   instructions: string;
+  /** The question this launch's own reply asked the person, if any. */
+  asked?: Waiting;
 };
 
 export function startSelection(run: Active): ((text: string) => void) | undefined {
   const selection = run.selection;
   if (!selection) return;
   startedChoice(selection.record, selection.choice, selection.supported);
+  const ask = askReporter(selection);
   if (selection.record.model.requested !== 'auto' && selection.record.effort.requested !== 'auto')
-    return;
-  return choiceReporter(selection.record, selection.supported, selection.launchId);
+    return ask;
+  const choice = choiceReporter(selection.record, selection.supported, selection.launchId);
+  return (text) => {
+    choice(text);
+    ask(text);
+  };
 }

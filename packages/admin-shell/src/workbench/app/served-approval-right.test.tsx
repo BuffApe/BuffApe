@@ -81,7 +81,7 @@ describe.each(['en', 'es'])("%s: the served seal follows the viewer's approve ri
     ['Brand', brand],
     ['Prototype', prototype],
   ])(
-    '%s: with the level not reported a viewer without the right reads Not confirmed, not Person only',
+    '%s: with the level not reported a viewer without the right reads Reading…, not Person only',
     (_p, draw) => {
       const state = levelled('guide');
       state.committedLevel = undefined;

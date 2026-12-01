@@ -92,6 +92,7 @@ export function studioPost(
         const id = (body as { id?: unknown } | null)?.id;
         if (
           path === '/api/brand/icon' ||
+          path.endsWith('/allow-folder') ||
           (path === '/api/run' && typeof id === 'string' && /^(?:enable|disable):/.test(id))
         )
           // Only a refusal sentence is shown; any other failed answer is a failure the page words.

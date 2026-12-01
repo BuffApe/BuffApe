@@ -70,7 +70,7 @@ it('keeps the last level and Prototype source through three timeouts, then expir
   expect(snapshotTimeouts).toHaveBeenCalledTimes(3);
   expect(confirmed()).toBeTruthy();
   expect(saved()).toBeTruthy();
-  expect(screen.queryByText(/Not confirmed|Reload the page|has not answered/)).toBeNull();
+  expect(screen.queryByText(/Reading…|Reload the page|has not answered/)).toBeNull();
   await tick(141_999);
   expect(saved()).toBeTruthy();
   expect(screen.queryByText(/has not answered/)).toBeNull();
@@ -115,7 +115,7 @@ it('replaces retained facts as soon as a real unknown answer arrives', async () 
       reason: 'ui.snapshot.readFailed',
     });
   await tick(2000);
-  expect(screen.getByRole('button', { name: 'Development level: Not confirmed' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Development level: Reading…' })).toBeTruthy();
   expect(screen.getByText('Git could not read the saved source. Reload the page.')).toBeTruthy();
   expect(screen.queryByText(commit, { selector: 'dd' })).toBeNull();
 });

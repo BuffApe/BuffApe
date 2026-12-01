@@ -4,7 +4,16 @@ One section per release (a git tag). **Upgrade notes** list anything that breaks
 
 ## Unreleased
 
+## v0.8.41 (2026-12-01)
+
+- Three new starter themes, `themes.clear`, `themes.warm` and `themes.bold`, each with its own ground, main color, type, corners and one-line voice, in light, dark and high contrast. The Brand step offers these three first, so its cards look clearly different; a product's current starter still shows beside them. `themes.neutral` and `themes.soft` stay. No upgrade notes: nothing changes for an existing product.
+- The studio says what it is doing while it reads the development level: "Reading…" on the level button, "Reading who approves…" and "the studio checks again in a moment", in place of "not confirmed" with no next step (English and Spanish).
+- The Brand step says its looks are shown on a screen from your app: the starter's sample screen until you make your own.
+- The `ape-design-system` skill starts with a reference study: pictures of what buyers use and admire, captured politely (robots.txt, no bot checks worked around, cookie banners hidden, pictures kept out of the repository), and `design/study.md` before a direction is chosen.
+- The studio's agent panel asks once for a folder outside the product: after a refused read, "Allow this folder" adds that folder to the product's `.claude/settings.local.json` and the agent tries again; "Not now" goes on without it. Only a person on the studio page, with the `settings` right on a hosted studio, can allow it, and only the folder the refusal named. No upgrade notes.
+- In the Plan chat, a refused `ape enable` or `ape disable` of a platform shows the platforms as switches and "Change in Setup", which opens Setup's platforms with the chosen changes ready to confirm. No upgrade notes.
 - The studio's page no longer grows past the window as a chat gets long. Each message's hidden label for screen readers was placed outside the agent panel's scrolling list, so a long conversation added an empty scroll below the studio. No upgrade notes.
+- When the studio's agent needs the person's decision, it asks one short question on its turn's ask line (`ape-ask: turn=<launch id> <question>`, the same private per-launch proof as an Auto choice), then stops. The chat records it as `waiting` (`{ question, at, turn }`, a new optional field of the workbench chat contract), and every step's page shows "Waiting for your direction" with the question and an Answer button that puts the cursor in the agent panel's box (on a phone it opens the Agent tab first). The question clears when the person sends, stops the turn or starts a new chat for the step, and when a later turn ends without asking. Only the turn the studio launched for that chat can raise it. No upgrade notes.
 
 ## v0.8.40 (2026-12-01)
 

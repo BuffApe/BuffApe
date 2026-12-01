@@ -1,5 +1,5 @@
 import type { Chat, PlanFacts, StudioState } from '@buffcore/contracts/workbench';
-import { BRAND_DIRECTIONS } from '@buffcore/contracts/workbench';
+import { BRAND_DIRECTIONS, OFFERED_DIRECTIONS } from '@buffcore/contracts/workbench';
 import { createI18n } from '@buffcore/i18n';
 import { themes } from '@buffcore/tokens';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
@@ -240,32 +240,18 @@ describe('the loop mappers', () => {
       'en',
       en,
       [
-        [
-          'Clear and calm',
-          'Saved. It’s in your list.',
-          'A competent colleague: plain and specific. Short sentences, no hype, no exclamation marks.',
-        ],
-        [
-          'Warm and human',
-          'That code has expired. Send a new one?',
-          'A thoughtful host: plain and kind, never sugary. A failure is a moment to help.',
-        ],
+        ['Clear', 'Sent to 1 person.', 'Says what happened, then stops.'],
+        ['Warm', 'Mia has your message.', 'Friendly and sure, like a good host.'],
+        ['Bold', 'Sent. 1 down.', 'Short, fast, a little bold.'],
       ],
     ],
     [
       'es',
       es,
       [
-        [
-          'Claro y sereno',
-          'Guardado. Ya está en tu lista.',
-          'Un colega competente: claro y concreto. Frases cortas, sin exageraciones ni signos de exclamación.',
-        ],
-        [
-          'Cálido y humano',
-          'Ese código caducó. ¿Te enviamos otro?',
-          'Un buen anfitrión: claro y amable, nunca empalagoso. Un error es un momento para ayudar.',
-        ],
+        ['Claro', 'Enviado a 1 persona.', 'Dice qué pasó y no añade más.'],
+        ['Cálido', 'Mia ya tiene tu mensaje.', 'Amable y seguro, como un buen anfitrión.'],
+        ['Audaz', 'Enviado. Uno menos.', 'Corto, rápido y un poco atrevido.'],
       ],
     ],
   ] as const)('uses BuffCore’s starter direction words in %s', (_locale, t, expected) => {
@@ -442,14 +428,35 @@ describe('the loop mappers', () => {
 
   it('offers exactly the shipped directions and decodes the saved key beside its token hash', () => {
     const state = fixture();
-    expect(BRAND_DIRECTIONS).toEqual(Object.keys(themes));
-    expect(brandProps(state, en).directions.map((direction) => direction.id)).toEqual(
-      BRAND_DIRECTIONS,
-    );
+    expect([...BRAND_DIRECTIONS].sort()).toEqual(Object.keys(themes).sort());
+    expect(brandProps(state, en).directions.map((direction) => direction.id)).toEqual([
+      'clear',
+      'warm',
+      'bold',
+    ]);
     expect(brandProps(state, en, 'neutral').brandPick.id).toBe('neutral');
     state.plan.brand = { kind: 'brand', signatures: [signature] };
     expect(brandProps(state, en).brandPick.id).toBe('soft');
     expect(brandProps(state, en, 'neutral').brandPick.id).toBe('soft');
+  });
+
+  it('keeps the starter a product already uses beside the three offered ones', () => {
+    const state = fixture();
+    for (const base of ['neutral', 'soft'] as const) {
+      if (state.plan) state.plan.theme = base;
+      expect(brandProps(state, en).directions.map((direction) => direction.id)).toEqual([
+        'clear',
+        'warm',
+        'bold',
+        base,
+      ]);
+    }
+    if (state.plan) state.plan.theme = 'warm';
+    expect(brandProps(state, en).directions.map((direction) => direction.id)).toEqual([
+      'clear',
+      'warm',
+      'bold',
+    ]);
   });
 });
 
@@ -577,7 +584,7 @@ describe('the served loop pages', () => {
     expect(screen.queryByText('unknown:text')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Approve the brand' })).toBeNull();
     expect(screen.getAllByRole('button', { name: 'Start from this one' })).toHaveLength(
-      BRAND_DIRECTIONS.length,
+      OFFERED_DIRECTIONS.length,
     );
     expect(loopStage(state)).toBe('brand');
   });
@@ -594,14 +601,15 @@ describe('the served loop pages', () => {
       await screen.findAllByText('Product from disk');
       fireEvent.click(screen.getByRole('button', { name: /Brand/ }));
       expect(fetch.mock.calls.filter(([, init]) => init?.method === 'POST')).toHaveLength(0);
-      const pick = screen.getAllByRole('button', { name: 'Start from this one' })[1];
+      // The product's own Soft card comes after the three offered starters.
+      const pick = screen.getAllByRole('button', { name: 'Start from this one' })[3];
       if (!pick) throw new Error('missing direction button');
       fireEvent.click(pick);
       expect(screen.getByRole('heading', { name: 'Product from disk' })).toBeTruthy();
       expect(screen.getByText('Starts from Soft')).toBeTruthy();
       expect(
         screen.getByText(
-          'The effective level is not confirmed. More autonomy still requires a successful commit.',
+          'Reading your development level; the studio checks again in a moment. More autonomy still waits for a successful save.',
         ),
       ).toBeTruthy();
       expect(
@@ -627,7 +635,7 @@ describe('the served loop pages', () => {
       await screen.findByText('Approved by owner@example.test');
       expect(
         screen.getByText(
-          'The effective level is not confirmed. More autonomy still requires a successful commit.',
+          'Reading your development level; the studio checks again in a moment. More autonomy still waits for a successful save.',
         ),
       ).toBeTruthy();
       expect(screen.queryByRole('button', { name: 'Approve the brand' })).toBeNull();

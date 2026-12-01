@@ -193,6 +193,8 @@ describe('which checks run where', () => {
   it('snapshots a product’s own theme alone, else the starter themes', () => {
     expect(themesOf(undefined).map((t) => t.key)).toEqual(['neutral', 'soft']);
     expect(themesOf(themes.soft).map((t) => t.key)).toEqual(['neutral', 'soft']);
+    // A product left on a newer starter is its own theme: it is checked alone.
+    expect(themesOf(themes.warm).map((t) => t.key)).toEqual(['warm']);
     const brand = { ...themes.neutral, key: 'brand' };
     expect(themesOf(brand).map((t) => t.key)).toEqual(['brand']);
   });

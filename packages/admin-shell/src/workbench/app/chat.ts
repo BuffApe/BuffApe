@@ -173,6 +173,7 @@ export function useChat(
     questions,
     newChat,
     answer: draft.answer,
+    focus: draft.focus,
     retry: () => retryLast(echo.chat, echo.send),
     skip: echo.send,
     controls: { ...turn, sending: echo.sending, composer: draft.composer, blockingReason },

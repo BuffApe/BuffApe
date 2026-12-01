@@ -138,8 +138,13 @@ export const planFactsSchema = z.object({
 });
 export type PlanFacts = z.infer<typeof planFactsSchema>;
 
-/** A person's click on this computer's studio approves the direction they looked at. */
-export const BRAND_DIRECTIONS = ['neutral', 'soft'] as const;
+/**
+ * A person's click on this computer's studio approves the direction they looked at. Every starter
+ * theme is a direction; the first three are the ones the Brand step offers.
+ */
+export const BRAND_DIRECTIONS = ['clear', 'warm', 'bold', 'neutral', 'soft'] as const;
+/** The directions the Brand step offers a product, beside the one it already starts from. */
+export const OFFERED_DIRECTIONS = BRAND_DIRECTIONS.slice(0, 3);
 export const brandApprovalBody = z.object({
   kind: z.literal('brand'),
   direction: z.enum(BRAND_DIRECTIONS),

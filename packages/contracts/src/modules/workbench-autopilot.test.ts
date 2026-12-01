@@ -22,6 +22,13 @@ it.each(['brief', 'plan', 'brand', 'journeys', 'structure', 'prototype'] as cons
     expect(autoChoiceSchema.parse(choice)).toEqual(choice);
   },
 );
+it.each(['clear', 'warm', 'bold', 'neutral', 'soft'] as const)(
+  'records a brand choice for the %s starter',
+  (direction) => {
+    const choice = { step: 'brand', agent: 'claude', ...signature, direction };
+    expect(autoChoiceSchema.parse(choice).direction).toBe(direction);
+  },
+);
 it('keeps old work facts valid and preserves optional studio attribution', () => {
   const old = { worktrees: [], clashes: [], merging: null };
   expect(workFactsSchema.parse(old)).toEqual(old);

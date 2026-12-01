@@ -1,6 +1,7 @@
 import { AGENT_IDS, WORK } from '@buffcore/contracts/workbench';
 import { checkCatalogs, createI18n } from '@buffcore/i18n';
 import { afterEach, expect, it, vi } from 'vitest';
+import { askInstructions } from './commands/ui/chat/ask-person.ts';
 import { en } from './commands/ui/chat/auto-choice.en.ts';
 import { es } from './commands/ui/chat/auto-choice.es.ts';
 import {
@@ -210,7 +211,8 @@ it('the loop has no fixed overrides or task choice instructions for its own runt
     },
   } as unknown as Active;
   prepareSelection(run, 'claude');
-  expect(run.selection?.instructions).toBe('');
+  // Only the ask line's instructions, which every launch gets; no Auto choice text.
+  expect(run.selection?.instructions).toBe(askInstructions(run.selection?.launchId as string));
   expect(run.selection?.record.model.requested).toBeNull();
   expect(run.selection?.record.effort.requested).toBeNull();
 });

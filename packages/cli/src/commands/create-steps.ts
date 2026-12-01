@@ -38,7 +38,7 @@ const es = {
     'Puertos: API {api}, administración {admin}, aplicación {app}, estudio {studio}, Postgres {postgres}, Redis {redis}.',
   'create.next': 'Siguiente:',
   'create.referenceFolder':
-    'Antes del primer plan, si las notas de la idea o los recorridos están en una carpeta hermana, sustituye {folder} en {snippet} por esa carpeta y combina el fragmento tú mismo con .claude/settings.local.json, ignorado por git, conservando los ajustes existentes. Esto permite a Claude Code leer y cambiar archivos en esa carpeta. El estudio no escribe nada ni concede permisos; tras una lectura rechazada, pulsa Volver a intentar.',
+    'Antes del primer plan, si las notas de la idea o los recorridos están en una carpeta hermana, sustituye {folder} en {snippet} por esa carpeta y combina el fragmento tú mismo con .claude/settings.local.json, ignorado por git, conservando los ajustes existentes. Esto permite a Claude Code leer y cambiar archivos en esa carpeta. O espera: tras una lectura rechazada, el panel del agente ofrece Permitir esta carpeta.',
   'create.localSkills': 'Tu producto ya tiene sus habilidades de agentes en .claude/skills.',
   'create.mcp': 'El archivo .mcp.json de tu producto ya ejecuta ape mcp.',
   'create.plugin':

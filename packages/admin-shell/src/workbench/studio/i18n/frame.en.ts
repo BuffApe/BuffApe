@@ -82,7 +82,8 @@ export default {
   // The approvals that always need a person
   'studio.frame.seal.todo': 'A person approves this step',
   'studio.frame.seal.done': 'Approved',
-  'studio.frame.seal.unknown': 'Who approves this step is not confirmed',
+  'studio.frame.seal.unknown':
+    'Reading who approves this step; the studio checks again in a moment',
   'studio.frame.seal.legend': 'Always a person',
   'studio.frame.seal.key': 'Steps a person approves',
   'studio.frame.seal.what':
@@ -211,4 +212,25 @@ export default {
   'studio.frame.turn.stuck.clear': 'Clear this turn',
   'studio.frame.turn.stuck.wait': 'Keep waiting',
   'studio.frame.turn.stuck.cleared': 'Turn cleared and marked stopped. You can send again.',
+  'studio.frame.allow.title': '{agent} wants to read a folder',
+  'studio.frame.allow.why': 'It’s outside this product, so it needs your OK.',
+  'studio.frame.allow.allow': 'Allow this folder',
+  'studio.frame.allow.allowing': 'Allowing…',
+  'studio.frame.allow.notNow': 'Not now',
+  'studio.frame.allow.fine':
+    'It can read this folder in every turn of this product. The studio saves it in .claude/settings.local.json, where you can remove it.',
+  'studio.frame.allow.done': 'Folder allowed.',
+  'studio.frame.allow.retrying': 'Folder allowed. {agent} is trying again.',
+  'studio.frame.allow.askAgain': 'Folder allowed. Ask again when you’re ready.',
+  'studio.frame.allow.failed': 'The folder wasn’t allowed. Try again.',
+  'studio.frame.platforms.title': 'Platforms',
+  'studio.frame.platforms.why':
+    'The Plan step can’t change platforms. Pick them here, then change them in Setup.',
+  'studio.frame.platforms.webAlways': 'Always on',
+  'studio.frame.platforms.change': 'Change in Setup',
+  'studio.frame.platforms.fine':
+    'Setup opens with these switched. The plan updates after you save there.',
+  'studio.frame.waiting.title': 'Waiting for your direction',
+  'studio.frame.waiting.asks': '{agent} asks: “{question}”',
+  'studio.frame.waiting.answer': 'Answer',
 };

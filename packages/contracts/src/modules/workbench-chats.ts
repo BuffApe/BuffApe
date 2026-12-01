@@ -41,6 +41,15 @@ export const chatSchema = z.object({
   state: z.enum(['idle', 'running', 'failed']),
   /** Added on every read from the record; absent on older studios and before any turn. */
   turn: turnFactSchema.optional(),
+  /** The agent's last turn ended asking the person this, through its own turn's ask line. */
+  waiting: z
+    .object({
+      question: z.string().min(1).max(500),
+      at: z.iso.datetime(),
+      /** The turn record's id on the person's message that started the asking turn. */
+      turn: z.string().min(1).max(128),
+    })
+    .optional(),
   messages: z.array(
     z.object({
       from: z.enum(['you', 'agent', 'system']),
@@ -67,7 +76,15 @@ export const chatSchema = z.object({
         })
         .optional(),
       /** A permission the studio can't grant (UX-006): what the person may allow outside the studio. */
-      permission: z.object({ path: z.string(), setting: z.string(), file: z.string() }).optional(),
+      permission: z
+        .object({
+          path: z.string(),
+          setting: z.string(),
+          file: z.string(),
+          /** A person allowed this folder from the studio: it is in the product's local settings. */
+          allowed: z.boolean().optional(),
+        })
+        .optional(),
       /** The turn's end (UX-050): its time measured by the studio, and the calls refused. */
       end: z
         .object({
@@ -125,3 +142,8 @@ export const sendBody = z.object({
 });
 export const stopBody = z.object({ confirm: z.boolean().optional() });
 export const stopAnswer = z.object({ ok: z.literal(true), confirmation: z.string().optional() });
+/** A person's click on "Allow this folder": which notice in the chat; the server reads its path. */
+export const allowFolderBody = z
+  .object({ at: z.number().int().nonnegative().max(100_000) })
+  .strict();
+export const allowFolderAnswer = z.object({ ok: z.literal(true), path: z.string() });

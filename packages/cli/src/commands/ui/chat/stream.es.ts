@@ -21,7 +21,22 @@ export const es = {
   'chat.lines.refusal.permission':
     'Claude necesita permiso para {verb, select, read {leer {target}} edit {editar {target}} write {escribir en {target}} search {buscar {target}} other {usar {target}}} en este paso, así que pregunta a la persona cómo continuar.',
   'chat.lines.permission':
-    'Necesita tu permiso fuera del estudio: {path}. Añade la carpeta a permissions.additionalDirectories en .claude/settings.local.json tú mismo. El estudio no concede permisos.',
+    'Necesita tu permiso para leer una carpeta fuera del producto: {path}. Permítela en el estudio o continúa sin ella.',
+  'chat.lines.allowed': '{by} permitió al agente leer {path}.',
+  'chat.allow.none': 'Este mensaje no pide ninguna carpeta.',
+  'chat.allow.notAbsolute': 'El estudio solo permite una carpeta indicada con su ruta completa.',
+  'chat.allow.missing': 'Esa carpeta ya no está.',
+  'chat.allow.notFolder': 'Esa ruta es un archivo, no una carpeta.',
+  'chat.allow.root': 'El estudio nunca permite una unidad o un disco entero.',
+  'chat.allow.home': 'El estudio nunca permite tu carpeta personal ni una carpeta que la contenga.',
+  'chat.allow.secrets':
+    'El estudio nunca permite una carpeta de accesos o claves, como .ssh, .aws o secrets.',
+  'chat.allow.inside':
+    'Esa carpeta está dentro de este producto, así que el agente ya puede leerla.',
+  'chat.allow.linked':
+    'Esa carpeta es un enlace a otro sitio, así que el estudio no la permite. Añade la carpeta real a .claude/settings.local.json tú mismo.',
+  'chat.allow.settings':
+    'El archivo .claude/settings.local.json del producto no contiene ajustes que el estudio pueda leer, así que se dejó como estaba.',
   'chat.lines.end': 'Listo en {time}',
   'chat.lines.failed': 'Se detuvo tras {time}',
   'chat.lines.count': '{count, plural, one {# llamada denegada} other {# llamadas denegadas}}',

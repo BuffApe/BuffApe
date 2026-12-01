@@ -100,7 +100,7 @@ it('retries the last own message and shows the stored failure detail', async () 
   expect(screen.getByText('Stored stderr')).toBeTruthy();
 });
 
-it('the permission skip sends only a request to continue, with no grants', async () => {
+it('Not now on the folder card sends only a request to continue, with no grants', async () => {
   const f = await fixture('idle');
   f.current.messages.push({
     from: 'system',
@@ -118,7 +118,7 @@ it('the permission skip sends only a request to continue, with no grants', async
     },
   });
   await poll();
-  await click('Continue without it');
+  await click('Not now');
   expect(bodies(f, '/send')).toEqual([
     { text: 'Continue without that read. Use only the files you are already allowed to read.' },
   ]);

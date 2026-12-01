@@ -18,6 +18,12 @@ export interface TurnControls {
   /** An ordinary message to the agent, sent as the person: the refused call's two answers. */
   onSay?: (text: string) => unknown;
   onAgents?: () => void;
+  /** A person's "Allow this folder" on the chat's notice at `at`; only with the settings right. */
+  onAllowFolder?: (at: number) => Promise<true | string>;
+  /** The phone platforms the studio reads (web is always on); absent when unknown. */
+  platforms?: { ios: boolean; android: boolean };
+  /** Opens Setup's platforms with these chosen; Setup still saves. */
+  onPlatforms?: (wanted?: { ios: boolean; android: boolean }) => void;
   save?: {
     onSave: () => Promise<void>;
     saving: boolean;

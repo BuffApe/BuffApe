@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Banner } from '../../../components/Banner.tsx';
 import { Button } from '../../../components/Button.tsx';
 import { bodyText, monoText } from '../../../components/styles.ts';
+import { AllowFolderCard } from './AllowFolderCard.tsx';
 import type { TurnControls } from './panelControls.ts';
 import type { PanelMessage } from './panelLines.ts';
 import { folderButtonStyle, RetryButtons } from './TurnControls.tsx';
@@ -13,6 +14,8 @@ interface Props {
   turn?: TurnControls;
   snippet?: string;
   repeated?: boolean;
+  /** The notice's place in the chat, for the one-click allow. */
+  at?: number;
 }
 
 /** The CLI supplies the exact snippet only for a verified sibling; the person edits the file. */
@@ -21,6 +24,16 @@ export function PanelPermission(props: Props) {
   const t = useT();
   const read = t('studio.frame.lines.permission.read', { agent, path: permission.path });
   if (repeated) return <li style={{ ...bodyText, overflowWrap: 'anywhere' }}>{read}</li>;
+  const onAllowFolder = props.turn?.onAllowFolder;
+  if ((onAllowFolder && props.at !== undefined) || permission.allowed)
+    return (
+      <AllowFolderCard
+        permission={permission}
+        agent={agent}
+        at={props.at ?? -1}
+        turn={{ ...props.turn, onAllowFolder: onAllowFolder ?? (async () => '') }}
+      />
+    );
   return (
     <li>
       <Banner tone="attention" icon="key-round" title={t('studio.frame.lines.permission.title')}>

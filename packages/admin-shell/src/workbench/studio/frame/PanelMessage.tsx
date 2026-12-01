@@ -63,6 +63,8 @@ interface MessageProps {
   approvalByRule?: boolean;
   turn?: TurnControls;
   latestEnd?: boolean;
+  /** The message's place in the chat. */
+  at?: number;
 }
 
 export function PanelMessage(props: MessageProps) {
@@ -76,6 +78,7 @@ export function PanelMessage(props: MessageProps) {
         turn={props.turn}
         snippet={m.detail}
         repeated={m.permissionRepeated}
+        at={props.at}
       />
     );
   if (m.end)

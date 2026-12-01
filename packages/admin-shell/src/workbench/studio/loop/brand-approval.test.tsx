@@ -25,7 +25,7 @@ it.each(['en', 'es'] as const)(
     const state = approved();
     if (!state.plan || !state.agents.file) throw new Error('missing plan or agents');
     Object.assign(state.plan, {
-      themeDirection: 'Warm and human',
+      themeDirection: 'Warm',
       themeVoice: 'Warm and earthy, like a friend at the pottery table.',
     });
     state.agents.file.level = 'auto';
@@ -35,11 +35,14 @@ it.each(['en', 'es'] as const)(
         <ServedBrand state={state} actions={studioActions(vi.fn())} />
       </LoopLocale>,
     );
-    expect(screen.getByRole('heading', { level: 1, name: 'Warm and human' })).toBeTruthy();
-    expect(screen.getByText(/ · Warm and human · /)).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Warm' })).toBeTruthy();
+    expect(screen.getByText(/ · Warm · /)).toBeTruthy();
     expect(screen.getByText(state.plan.themeVoice ?? '')).toBeTruthy();
-    expect(screen.queryByText(/competent colleague|colega competente/i)).toBeNull();
-    expect(screen.queryByRole('button', { name: /^(Change to|Cambiar a)/ })).toBeNull();
+    expect(screen.queryByText(/good host|buen anfitrión/i)).toBeNull();
+    expect(
+      screen.queryByRole('button', { name: /^(Change to|Cambiar a): (Warm|Cálido)$/ }),
+    ).toBeNull();
+    expect(screen.getAllByRole('button', { name: /^(Change to|Cambiar a)/ })).toHaveLength(2);
   },
 );
 
@@ -48,7 +51,7 @@ it.each(['en', 'es'] as const)(
   (locale) => {
     const state = approved();
     if (!state.plan || !state.agents.file) throw new Error('missing plan or agents');
-    Object.assign(state.plan, { themeDirection: 'Warm and human' });
+    Object.assign(state.plan, { themeDirection: 'Warm' });
     state.plan.brand = null;
     state.plan.brandChanged = true;
     state.agents.file.level = 'auto';
@@ -58,7 +61,10 @@ it.each(['en', 'es'] as const)(
         <ServedBrand state={state} actions={studioActions(vi.fn())} onStep={vi.fn()} />
       </LoopLocale>,
     );
-    expect(screen.queryByRole('button', { name: /^(Change to|Cambiar a)/ })).toBeNull();
+    expect(
+      screen.queryByRole('button', { name: /^(Change to|Cambiar a): (Warm|Cálido)$/ }),
+    ).toBeNull();
+    expect(screen.getAllByRole('button', { name: /^(Change to|Cambiar a)/ })).toHaveLength(2);
   },
 );
 
@@ -75,10 +81,7 @@ it('FU51 keeps other directions available for a custom applied name', () => {
       <ServedBrand state={state} actions={studioActions(vi.fn())} onStep={vi.fn()} />
     </LoopLocale>,
   );
-  expect(screen.getByRole('button', { name: 'Change to: Warm and human' })).toHaveProperty(
-    'disabled',
-    false,
-  );
+  expect(screen.getByRole('button', { name: 'Change to: Warm' })).toHaveProperty('disabled', false);
 });
 function approved(base: 'neutral' | 'soft' = 'neutral') {
   const state = loopFacts();
@@ -116,16 +119,8 @@ async function brandWords(design: string) {
 }
 
 it.each([
-  [
-    'en',
-    '## Direction\n\nWarm and human\n\nGenerous space, soft surfaces, a human hand.',
-    'Warm and human',
-  ],
-  [
-    'es',
-    '## Dirección\n\n- **Cálido y humano**\n\nEspacios generosos y superficies suaves.',
-    'Cálido y humano',
-  ],
+  ['en', '## Direction\n\nWarm\n\nGenerous space, soft surfaces, a human hand.', 'Warm'],
+  ['es', '## Dirección\n\n- **Cálido**\n\nEspacios generosos y superficies suaves.', 'Cálido'],
 ] as const)(
   'FU51 renders only the extracted name and excludes its exact alternative (%s)',
   async (locale, design, name) => {
@@ -142,7 +137,10 @@ it.each([
     );
     expect(screen.getByRole('heading', { level: 1, name })).toBeTruthy();
     expect(screen.queryByText(/Generous space|Espacios generosos/)).toBeNull();
-    expect(screen.queryByRole('button', { name: /^(Change to|Cambiar a)/ })).toBeNull();
+    expect(
+      screen.queryByRole('button', { name: /^(Change to|Cambiar a): (Warm|Cálido)$/ }),
+    ).toBeNull();
+    expect(screen.getAllByRole('button', { name: /^(Change to|Cambiar a)/ })).toHaveLength(2);
   },
 );
 
@@ -168,7 +166,7 @@ it.each([
     );
     expect(words).not.toHaveProperty('themeDirection');
     expect(screen.getByRole('heading', { level: 1, name: state.product.name })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Change to: Warm and human' })).toHaveProperty(
+    expect(screen.getByRole('button', { name: 'Change to: Warm' })).toHaveProperty(
       'disabled',
       false,
     );
@@ -180,7 +178,7 @@ it.each(['en', 'es'] as const)(
   (locale) => {
     const state = approved();
     if (!state.plan || !state.agents.file) throw new Error('missing plan or agents');
-    state.plan.themeDirection = 'Cálido y humano';
+    state.plan.themeDirection = 'Cálido';
     state.agents.file.level = 'auto';
     state.effectiveLevel = 'auto';
     render(
@@ -188,12 +186,15 @@ it.each(['en', 'es'] as const)(
         <ServedBrand state={state} actions={studioActions(vi.fn())} />
       </LoopLocale>,
     );
-    expect(screen.getByRole('heading', { level: 1, name: 'Cálido y humano' })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /^(Change to|Cambiar a)/ })).toBeNull();
+    expect(screen.getByRole('heading', { level: 1, name: 'Cálido' })).toBeTruthy();
+    expect(
+      screen.queryByRole('button', { name: /^(Change to|Cambiar a): (Warm|Cálido)$/ }),
+    ).toBeNull();
+    expect(screen.getAllByRole('button', { name: /^(Change to|Cambiar a)/ })).toHaveLength(2);
   },
 );
 
-it.each(['Warm', 'human', 'Warm and', 'Warm and human pottery'])(
+it.each(['Warm and human', 'Warmer', 'Warm and', 'Warm pottery'])(
   'FU51 keeps a different direction offered when its words overlap %s',
   (name) => {
     const state = approved();
@@ -209,7 +210,7 @@ it.each(['Warm', 'human', 'Warm and', 'Warm and human pottery'])(
       </LoopLocale>,
     );
     expect(screen.getByRole('heading', { level: 1, name })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Change to: Warm and human' })).toHaveProperty(
+    expect(screen.getByRole('button', { name: 'Change to: Warm' })).toHaveProperty(
       'disabled',
       false,
     );
@@ -217,10 +218,10 @@ it.each(['Warm', 'human', 'Warm and', 'Warm and human pottery'])(
 );
 
 it.each([
-  ['en', 'neutral', 'Clear and calm', 'Warm and human'],
-  ['en', 'soft', 'Warm and human', 'Clear and calm'],
-  ['es', 'neutral', 'Claro y sereno', 'Cálido y humano'],
-  ['es', 'soft', 'Cálido y humano', 'Claro y sereno'],
+  ['en', 'neutral', 'Clear and calm', 'Bold'],
+  ['en', 'soft', 'Warm and human', 'Bold'],
+  ['es', 'neutral', 'Claro y sereno', 'Audaz'],
+  ['es', 'soft', 'Cálido y humano', 'Audaz'],
 ] as const)(
   'FU51 keeps the base entry as the product card when its name matches (%s, %s)',
   (locale, base, name, alternative) => {
@@ -236,7 +237,8 @@ it.each([
     );
     expect(screen.getByRole('heading', { level: 1, name })).toBeTruthy();
     expect(screen.getByText(colors['brand-solid'])).toBeTruthy();
-    expect(screen.getAllByRole('button', { name: /^(Change to|Cambiar a)/ })).toHaveLength(1);
+    // The three offered starters stay; the product card is not offered again.
+    expect(screen.getAllByRole('button', { name: /^(Change to|Cambiar a)/ })).toHaveLength(3);
     expect(
       screen.getByRole('button', { name: new RegExp(`^(Change to|Cambiar a): ${alternative}$`) }),
     ).toBeTruthy();

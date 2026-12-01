@@ -4,6 +4,7 @@ import { Button } from '../../../components/Button.tsx';
 import { PanelMessage } from './PanelMessage.tsx';
 import { PanelRefused } from './PanelRefused.tsx';
 import { Place } from './Place.tsx';
+import { isPlatformCommand, PlatformsCard } from './PlatformsCard.tsx';
 import type { ControlledAgent, TurnMessage } from './panelControls.ts';
 import { panelLines, refusedCall } from './panelLines.ts';
 import { ClearedLine, StuckTurn } from './StuckTurn.tsx';
@@ -35,6 +36,7 @@ export function PanelList({ agent, simple }: { agent: ControlledAgent; simple?: 
   const lines = panelLines(agent.messages, first);
   const latestEnd = lines.findLastIndex(({ message }) => message.end);
   const refused = refusedCall(agent.messages, agent.running);
+  const onPlatforms = agent.turn?.onPlatforms;
   useLayoutEffect(() => {
     if (follow.current && list.current) list.current.scrollTop = list.current.scrollHeight;
   });
@@ -71,13 +73,19 @@ export function PanelList({ agent, simple }: { agent: ControlledAgent; simple?: 
             } as TurnMessage
           }
           turn={agent.turn}
+          at={position}
           latestEnd={i === latestEnd}
           simple={simple}
           canApprove={agent.canApprove}
           approvalByRule={agent.approvalByRule}
         />
       ))}
-      {refused && <PanelRefused {...refused} turn={agent.turn} />}
+      {refused &&
+        (onPlatforms && isPlatformCommand(refused.tool) ? (
+          <PlatformsCard turn={{ ...agent.turn, onPlatforms }} />
+        ) : (
+          <PanelRefused {...refused} turn={agent.turn} />
+        ))}
       {agent.turn?.composer?.queued && <QueuedLine composer={agent.turn.composer} />}
       {agent.turn?.cleared && <ClearedLine />}
       {agent.running &&

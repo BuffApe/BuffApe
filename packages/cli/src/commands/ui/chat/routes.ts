@@ -8,6 +8,7 @@ import {
 } from '@buffcore/contracts/workbench';
 import type { z } from 'zod';
 import type { UiAnswer, UiRequest, UiRoute } from '../routes.ts';
+import { allowFolderRoute } from './allow-folder-route.ts';
 import { readSendBody } from './attachments.ts';
 import { CodingApprovalRefusal } from './coding-approval.ts';
 import { t } from './prompt.ts';
@@ -122,6 +123,7 @@ export function chatRoutes(engine: ChatEngine): UiRoute[] {
       return { status: 409, body: { error: busy.message } };
     }),
     stopRoute(engine),
+    allowFolderRoute(engine),
   ];
 }
 

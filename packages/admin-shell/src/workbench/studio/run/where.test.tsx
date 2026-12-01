@@ -187,3 +187,31 @@ describe('Where it runs', () => {
     ).toBeTruthy();
   });
 });
+
+describe('platforms chosen in a chat card', () => {
+  it('opens each change in turn, iOS first, and nothing when they match', () => {
+    const onEnable = vi.fn();
+    const onDisable = vi.fn();
+    renderIn(
+      <WhereItRuns
+        {...base}
+        platforms={{ ios: off, android: { on: true } }}
+        wanted={{ ios: true, android: false }}
+        onEnable={onEnable}
+        onDisable={onDisable}
+      />,
+    );
+    const first = screen.getByRole('dialog', { name: 'Turn on iOS' });
+    fireEvent.click(within(first).getByRole('button', { name: 'Cancel' }));
+    const second = screen.getByRole('dialog', { name: 'Turn off Android' });
+    fireEvent.click(within(second).getByRole('button', { name: 'Turn off' }));
+    expect(onDisable).toHaveBeenCalledWith('android');
+    expect(onEnable).not.toHaveBeenCalled();
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('opens nothing when the chosen platforms are already set', () => {
+    renderIn(<WhereItRuns {...base} wanted={{ ios: false, android: false }} />);
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+});

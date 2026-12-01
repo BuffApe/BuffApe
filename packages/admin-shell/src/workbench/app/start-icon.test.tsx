@@ -43,12 +43,12 @@ it('uses the picked direction before approval, with the first direction as the f
   };
   const icon = () => screen.getByRole('img', { name: placeholder });
   await screen.findByRole('img', { name: placeholder });
-  expect(icon().style.background).toBe(expected(themes.neutral.color.light['brand-solid']));
-  const soft = screen.getByText('Warm and human').closest('section');
-  const pick = soft?.querySelector('button');
+  expect(icon().style.background).toBe(expected(themes.clear.color.light['brand-solid']));
+  const warm = screen.getByRole('heading', { name: 'Warm' }).closest('section');
+  const pick = warm?.querySelector('button');
   if (!pick) throw new Error('Missing direction button');
   fireEvent.click(pick);
-  expect(icon().style.background).toBe(expected(themes.soft.color.light['brand-solid']));
+  expect(icon().style.background).toBe(expected(themes.warm.color.light['brand-solid']));
 });
 
 function pngHeader() {

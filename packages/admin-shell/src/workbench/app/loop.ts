@@ -1,4 +1,8 @@
-import { BRAND_DIRECTIONS, type StudioState } from '@buffcore/contracts/workbench';
+import {
+  BRAND_DIRECTIONS,
+  OFFERED_DIRECTIONS,
+  type StudioState,
+} from '@buffcore/contracts/workbench';
 import type { T } from '@buffcore/i18n';
 import { themes } from '@buffcore/tokens';
 import type { BrandSample } from '../studio/loop/BrandPage.tsx';
@@ -109,22 +113,28 @@ export function journeysProps(state: StudioState): JourneysSample {
 
 /** Starter themes use BuffCore's own direction words, never product copy. */
 export function brandProps(state: StudioState, t: T, picked?: string): BrandSample {
-  const directions = BRAND_DIRECTIONS.map((key) => themes[key]).map((theme) => ({
-    id: theme.key,
-    name: t(`studio.loop.brand.dir.${theme.key}.name`),
-    theme: theme.key,
-    line: t(`studio.loop.brand.dir.${theme.key}.line`),
-    voice: t(`studio.loop.brand.dir.${theme.key}.voice`),
-    type: theme.font.body[0],
-    radius: theme.radius['radius-control'],
-    colors: [
-      { name: 'Brand', value: theme.color.light['brand-solid'] },
-      { name: 'Tint', value: theme.color.light['brand-tint'] },
-      { name: 'Ground', value: theme.color.light['surface-page'] },
-      { name: 'Ink', value: theme.color.light['text-strong'] },
-    ],
-  }));
   const id = brandDirection(state, picked) ?? '';
+  // The offered starters first, then the one the product starts from or has picked, when another.
+  const kept: string[] = [...OFFERED_DIRECTIONS, state.plan?.theme ?? '', id];
+  const shown = BRAND_DIRECTIONS.filter((key) => kept.includes(key));
+  const directions = shown
+    .map((key) => themes[key])
+    .map((theme) => ({
+      id: theme.key,
+      name: t(`studio.loop.brand.dir.${theme.key}.name`),
+      theme: theme.key,
+      line: t(`studio.loop.brand.dir.${theme.key}.line`),
+      voice: t(`studio.loop.brand.dir.${theme.key}.voice`),
+      // Headings and body named apart when they differ (Warm: a serif over a sans).
+      type: [...new Set([theme.font.display[0], theme.font.body[0]])].join(' / '),
+      radius: theme.radius['radius-control'],
+      colors: [
+        { name: 'Brand', value: theme.color.light['brand-solid'] },
+        { name: 'Tint', value: theme.color.light['brand-tint'] },
+        { name: 'Ground', value: theme.color.light['surface-page'] },
+        { name: 'Ink', value: theme.color.light['text-strong'] },
+      ],
+    }));
   const iconDirection = id ? directions.find((direction) => direction.id === id) : directions[0];
   const brandColor =
     iconDirection?.id === state.plan?.theme ? state.plan?.themeColors?.['brand-solid'] : undefined;

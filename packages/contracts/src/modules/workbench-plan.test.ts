@@ -94,7 +94,7 @@ it.each([{ brandChanged: 'true' }, { themeColors: [] }, { themeColors: { 'brand-
   },
 );
 
-it.each(['neutral', 'soft'])('retains the starter theme fact %s', (theme) => {
+it.each(BRAND_DIRECTIONS)('retains the starter theme fact %s', (theme) => {
   expect(planFactsSchema.parse({ ...plan, theme }).theme).toBe(theme);
 });
 

@@ -226,3 +226,38 @@ describe('chat contracts', () => {
     expect(sendBody.safeParse({ text: 'x'.repeat(20_001) }).success).toBe(false);
   });
 });
+
+describe('a waiting question', () => {
+  const chat = {
+    id: 'asked',
+    title: 'brand',
+    work: 'design',
+    page: 'brand',
+    agent: 'claude',
+    state: 'idle',
+    messages: [],
+  };
+  const waiting = {
+    question: 'Warm or Bold?',
+    at: '2026-12-01T10:00:00Z',
+    turn: '6f0f3c1e-8f7a-4e8e-9d1b-2b8c2f9e2a11',
+  };
+
+  it('parses on a chat and stays optional for older chats', () => {
+    expect(chatSchema.parse({ ...chat, waiting })).toEqual({ ...chat, waiting });
+    expect(chatSchema.parse(chat)).toEqual(chat);
+  });
+
+  it('refuses an empty, overlong or untimed question', () => {
+    for (const bad of [
+      { ...waiting, question: '' },
+      { ...waiting, question: 'x'.repeat(501) },
+      { ...waiting, at: 'yesterday' },
+      { question: waiting.question, at: waiting.at },
+    ])
+      expect(chatSchema.safeParse({ ...chat, waiting: bad }).success).toBe(false);
+    expect(
+      chatSchema.safeParse({ ...chat, waiting: { ...waiting, question: 'x'.repeat(500) } }).success,
+    ).toBe(true);
+  });
+});

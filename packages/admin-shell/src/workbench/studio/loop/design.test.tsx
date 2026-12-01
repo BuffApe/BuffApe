@@ -39,8 +39,11 @@ function brandFacts() {
   return state;
 }
 
+/** The product's own Neutral card, after the three offered starters. */
 async function pickBrand() {
-  fireEvent.click(screen.getAllByRole('button', { name: 'Start from this one' })[0] as HTMLElement);
+  fireEvent.click(
+    screen.getAllByRole('button', { name: 'Start from this one' }).at(-1) as HTMLElement,
+  );
 }
 
 function deferred<T>() {

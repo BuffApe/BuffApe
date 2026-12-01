@@ -38,6 +38,8 @@ export async function reserveTurn(
     }
     run.chat = store.get(id) as Chat;
     run.accepted = message(run.chat, 'you', text);
+    // The person answered: the agent's question no longer waits.
+    delete run.chat.waiting;
     run.chat.state = 'running';
     store.saveRetry(run.chat);
     return run;

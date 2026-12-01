@@ -29,8 +29,13 @@ it('says a control radius in words, a pill from 20 px', () => {
 });
 
 describe.each([
-  ['en', 'Public Sans · rounded corners', 'Nunito · round buttons', 'More about this voice'],
-  ['es', 'Public Sans · esquinas redondeadas', 'Nunito · botones redondos', 'Más sobre esta voz'],
+  ['en', 'Public Sans · rounded corners', 'Public Sans · round buttons', 'More about this voice'],
+  [
+    'es',
+    'Public Sans · esquinas redondeadas',
+    'Public Sans · botones redondos',
+    'Más sobre esta voz',
+  ],
 ])('%s direction cards', (locale, calm, warm, more) => {
   it('name the corners in words, never a raw radius', () => {
     const view = render(
@@ -38,16 +43,18 @@ describe.each([
         <BrandPage sample={sampleFor(locale)} level="guide" />
       </LoopLocale>,
     );
-    expect(screen.getByText(calm)).toBeTruthy();
+    expect(screen.getAllByText(calm).length).toBeGreaterThan(0);
     expect(screen.getByText(warm)).toBeTruthy();
     expect(view.container.textContent).not.toMatch(/\d\s*px/);
-    // Every card leads with one sentence of its voice; the rest waits behind More.
-    expect(screen.getAllByText(more).length).toBe(sampleFor(locale).directions.length);
+    // A serif over a sans names both faces.
+    expect(screen.getByText(/^Georgia \/ Public Sans · /)).toBeTruthy();
+    // The offered starters' voices are one sentence each; only the product's Neutral base has more.
+    expect(screen.getAllByText(more)).toHaveLength(1);
   });
 
   it('show a long voice guide by its first sentence, the whole guide behind More', () => {
     const sample = sampleFor(locale);
-    const direction = sample.directions.find((d) => d.id === 'neutral');
+    const direction = sample.directions.find((d) => d.id === 'clear');
     if (!direction) throw new Error('Missing direction');
     direction.voice = [
       '- Plain words, like a colleague who knows the work. Never a sales pitch.',

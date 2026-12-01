@@ -1,6 +1,6 @@
 import type { StudioState } from '@buffcore/contracts/workbench';
 import { useT } from '@buffcore/i18n/react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SetupPage } from '../studio/run/SetupPage.tsx';
 import type { Platform } from '../studio/run/StoreIdSheet.tsx';
 import type { ServerForm } from '../types.ts';
@@ -20,6 +20,11 @@ export function ServedSetup({
 }) {
   const t = useT();
   const [last, setLast] = useState<PlatformRun>();
+  // A chat's platforms card chose these: read once, so a later visit to Setup opens nothing.
+  const [wanted] = useState(() => actions.platformsWanted?.current);
+  useEffect(() => {
+    if (actions.platformsWanted) actions.platformsWanted.current = undefined;
+  }, [actions.platformsWanted]);
   const { viewer, runs } = state;
   const canBuild = !viewer || viewer.rights === 'all' || viewer.rights.includes('build');
   const running = Object.entries(runs).some(
@@ -52,6 +57,7 @@ export function ServedSetup({
       onRun={actions.run}
       where={{
         ...props.where,
+        wanted,
         refusal: last && error ? { platform: last.platform, text: error } : undefined,
         onEnable: controllable
           ? (platform, id) => void runPlatform(platform, `enable:${platform}:${id}`)

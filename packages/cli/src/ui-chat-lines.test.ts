@@ -262,7 +262,7 @@ it('gives a refused outside Claude read a notice naming the setting and file', a
     setting: 'permissions.additionalDirectories',
     file: '.claude/settings.local.json',
   });
-  expect(chat.messages[1]?.text).toContain('The studio grants nothing');
+  expect(chat.messages[1]?.text).toContain('Allow it in the studio, or go on without it.');
 });
 
 it('does not ask for permission on a linked BuffCore read', async () => {

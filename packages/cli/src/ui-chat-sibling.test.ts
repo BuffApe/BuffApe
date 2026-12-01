@@ -144,7 +144,7 @@ it.each([
     setting: 'permissions.additionalDirectories',
     file: '.claude/settings.local.json',
   });
-  expect(notice?.text).toContain('The studio grants nothing');
+  expect(notice?.text).toContain('Allow it in the studio, or go on without it.');
   expect(notice?.detail).toBeUndefined();
 });
 

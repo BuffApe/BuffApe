@@ -25,7 +25,7 @@ export const en = {
     'Ports: API {api}, admin {admin}, app {app}, studio {studio}, Postgres {postgres}, Redis {redis}.',
   'create.next': 'Next:',
   'create.referenceFolder':
-    'Before the first plan, if idea or journey notes are in one sibling folder, replace {folder} in {snippet} with that folder and merge it into the git-ignored .claude/settings.local.json yourself, keeping existing settings. This lets Claude Code read and change files in that folder. The studio writes nothing and grants nothing; after a refused read, press Try again.',
+    'Before the first plan, if idea or journey notes are in one sibling folder, replace {folder} in {snippet} with that folder and merge it into the git-ignored .claude/settings.local.json yourself, keeping existing settings. This lets Claude Code read and change files in that folder. Or wait: after a refused read, the agent panel offers Allow this folder.',
   'create.localSkills': 'Your product already has its agent skills in .claude/skills.',
   'create.mcp': 'Your product’s .mcp.json already runs ape mcp.',
   'create.plugin':

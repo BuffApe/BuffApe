@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/ui",
-  "version": "0.8.40",
+  "version": "0.8.41",
   "description": "React Native components for BuffCore apps, built on semantic tokens.",
   "license": "Apache-2.0",
   "author": "BuffApe",

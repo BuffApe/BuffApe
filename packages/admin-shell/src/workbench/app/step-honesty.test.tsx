@@ -139,20 +139,20 @@ it.each([
   [
     'en',
     'Start from this one',
-    'Warm and human',
+    'Warm',
     'Approve the brand',
-    'Start from Warm and human: apply its theme, type, corners and voice to design/theme.ts and DESIGN.md.',
+    'Start from Warm: apply its theme, type, corners and voice to design/theme.ts and DESIGN.md.',
     'Applying this direction to your design files.',
-    'Starts from Soft',
+    'Starts from Warm',
   ],
   [
     'es',
     'Empezar con esta',
-    'Cálido y humano',
+    'Cálido',
     'Aprobar la marca',
-    'Empieza con Cálido y humano: aplica su tema, tipografía, esquinas y voz a design/theme.ts y DESIGN.md.',
+    'Empieza con Cálido: aplica su tema, tipografía, esquinas y voz a design/theme.ts y DESIGN.md.',
     'Aplicando esta dirección a tus archivos de diseño.',
-    'Parte de Suave',
+    'Parte de Cálido',
   ],
 ])(
   'applies a picked brand through its chat and waits for the files in %s',
@@ -174,7 +174,7 @@ it.each([
       fireEvent.click(button);
       expect(post).not.toHaveBeenCalled();
     }
-    rerender(view({ ...state, plan: { ...state.plan, theme: 'soft' } }));
+    rerender(view({ ...state, plan: { ...state.plan, theme: 'warm' } }));
     expect(screen.getByText(base)).toBeTruthy();
     expect(screen.getByRole('heading', { name: state.product.name })).toBeTruthy();
     expect(screen.getByRole('button', { name: approve })).toHaveProperty('disabled', true);
@@ -190,7 +190,7 @@ it.each([
     fireEvent.click(screen.getByRole('button', { name: approve }));
     expect(post).toHaveBeenCalledWith('/api/approve', {
       kind: 'brand',
-      direction: 'soft',
+      direction: 'warm',
       fingerprint: 'the-shown-brand',
     });
   },

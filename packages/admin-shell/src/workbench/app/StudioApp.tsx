@@ -8,6 +8,7 @@ import { captionText } from '../../components/styles.ts';
 import { CodeDoor, useCodeDoor } from '../studio/frame/CodeDoor.tsx';
 import type { ControlledAgent } from '../studio/frame/panelControls.ts';
 import { StudioFrame } from '../studio/frame/StudioFrame.tsx';
+import { WaitingBanner } from '../studio/frame/WaitingBanner.tsx';
 import { PreviewChoiceContext, type SavedPreview } from '../studio/loop/PrototypeApp.tsx';
 import type { StudioPage } from '../studio/types.ts';
 import type { studioActions } from './actions.ts';
@@ -16,6 +17,7 @@ import { frameProps, useStudioPage, useStudioTitle } from './frame.ts';
 import { StudioHostParts } from './host-parts.tsx';
 import { hostLevelChoice, LevelChoiceContext, useLevelChoice } from './level-choice.tsx';
 import { StudioPages } from './pages.tsx';
+import { withPanelCards } from './panel-cards.ts';
 import type { HostParts } from './places.ts';
 import type { Trouble } from './studio-post.ts';
 import { useStudio } from './useStudio.ts';
@@ -44,6 +46,7 @@ function StudioSession(props: StudioAppProps) {
   const [panelOpen, setPanel] = useState(true);
   const [workChange, setWorkChange] = useState<string>();
   const previewChoice = useRef<SavedPreview | undefined>(undefined);
+  const platformsWanted = useRef<{ ios: boolean; android: boolean } | undefined>(undefined);
   const selectionGeneration = useRef(0);
   const chooseWorkChange = (change?: string) => {
     selectionGeneration.current++;
@@ -111,6 +114,14 @@ function StudioSession(props: StudioAppProps) {
         ? undefined
         : chatNotice,
   );
+  frame.agent = withPanelCards(
+    frame.agent,
+    state,
+    conversation.chat.id,
+    actions,
+    onGo,
+    platformsWanted,
+  );
   const rights = state.viewer?.rights;
   frame.onLevel =
     !state.level && (!rights || rights === 'all' || rights.includes('settings'))
@@ -143,6 +154,11 @@ function StudioSession(props: StudioAppProps) {
                 conversation,
                 notice: pageNotice,
                 trouble,
+                agentName: frame.agent.name,
+                onAnswer: () => {
+                  setPanel(true);
+                  conversation.focus();
+                },
                 onGo,
                 workChange,
                 setWorkChange: chooseWorkChange,
@@ -197,6 +213,8 @@ interface ConversationPageProps {
   conversation: Conversation;
   notice?: string;
   trouble: Trouble | null;
+  agentName: string;
+  onAnswer: () => void;
   onGo: (page: StudioPage) => void;
 }
 function ConversationPage({
@@ -208,18 +226,26 @@ function ConversationPage({
   conversation,
   notice,
   trouble,
+  agentName,
+  onAnswer,
   onGo,
   workChange,
   setWorkChange,
   selectionGeneration,
 }: ConversationPageProps) {
   const t = useT();
+  // Only this step's own chat, once its turn has ended: a question from another chat never shows.
+  const chat = conversation.chat;
+  const waiting = chat.page === page && chat.state !== 'running' ? chat.waiting : undefined;
   return (
     <>
       {trouble && trouble !== 'offline' && (
         <Banner tone="attention" title={t(`workbench.trouble.${trouble}`)} />
       )}
       {notice && <Banner tone="attention" title={notice} />}
+      {waiting && (
+        <WaitingBanner agent={agentName} question={waiting.question} onAnswer={onAnswer} />
+      )}
       <StudioPages
         every={every}
         onLevel={onLevel}

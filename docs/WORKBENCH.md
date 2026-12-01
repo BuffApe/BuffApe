@@ -8,7 +8,7 @@ The page title, terminal help and startup address call it the studio (estudio in
 
 The studio has four levels of how much the agent does before it asks (`plan/agents.md`; the Level chooser). **You drive** proposes each step and waits for you. **Review** completes one step, then asks for your approval. **Lead** drafts only when you ask. **Autopilot** lets the agent go on by itself: at the end of a turn it takes the loop's choices, saves the step, approves where the product's rule lets an agent, and merges a finished change once its checks pass. It never starts the next build by itself, and a release, deploy or money action always waits for a person.
 
-Before the first plan, the Plan empty state, kickoff and product README explain how to merge `{"permissions":{"additionalDirectories":["../<folder>"]}}` for one sibling notes folder into the git-ignored `.claude/settings.local.json` by hand, allowing Claude Code to read and change its files; the studio writes nothing and grants nothing.
+Before the first plan, the Plan empty state, kickoff and product README explain how to merge `{"permissions":{"additionalDirectories":["../<folder>"]}}` for one sibling notes folder into the git-ignored `.claude/settings.local.json` by hand, allowing Claude Code to read and change its files; after a refused read the agent panel can also add it with one click (below).
 
 `--lang en` or `--lang es` chooses the local studio's language and its terminal
 messages. Without it, the studio follows the browser's language; terminal messages
@@ -347,9 +347,19 @@ reads fold together, paths are relative to the product, shell calls show their c
 refusals carry a lock. Each message keeps its author. The panel follows new lines until the
 person scrolls up, and preserves their own line breaks. The turn ends with elapsed time from
 the studio's clock and its refused-call count, without tokens or money.
-Only a refused Claude Code read outside the product names its absolute folder and `permissions.additionalDirectories`
-in `.claude/settings.local.json`; the person changes it themselves. The studio grants nothing,
-and linked BuffCore reads need no notice. Otherwise the turn's last refused call, Codex's
+Only a refused Claude Code read outside the product names its absolute folder, as a card with
+"Allow this folder" and "Not now". Allow posts `POST /api/chats/:id/allow-folder` with only the
+notice's place in the chat: the server reads the folder from that recorded notice, refuses one
+that is not absolute, missing, a file, a whole disk, the home folder or one holding it, a link, or
+inside the product, then adds it to `permissions.additionalDirectories` in the product's
+`.claude/settings.local.json` (made if missing, other settings kept, never twice, written whole),
+marks the notice `allowed` and records who allowed it as a chat line. The route takes the page's
+token or the host's sign-in, its Origin and the `settings` right (without it the card keeps the
+written steps); no MCP tool or agent command reaches it. The panel then sends the person's last
+message again, as Try again does. "Not now" is "Continue without it". Linked BuffCore reads need no
+notice. A refused `ape enable|disable <platform>` (matched on the recorded command) gets a
+platforms card instead: Web (always on), iOS and Android switches from the studio's facts and
+"Change in Setup", which opens Setup's Where it runs with each change's sheet; Setup still saves. Otherwise the turn's last refused call, Codex's
 included, gets a notice below the transcript, until the person answers (earlier refusals in the
 same turn only count in the turn's end line). It shows the refused call and its reason
 from the transcript and offers two ordinary planning-chat messages sent as the person: "Ask the

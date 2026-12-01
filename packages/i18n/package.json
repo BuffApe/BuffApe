@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/i18n",
-  "version": "0.8.40",
+  "version": "0.8.41",
   "description": "Translation for BuffCore: `t()` with ICU messages, JSON catalogs, `Intl` formats and the locale fallback chain.",
   "license": "Apache-2.0",
   "author": "BuffApe",
