@@ -600,7 +600,10 @@ describe('the served loop pages', () => {
       render(<StudioRoot token="local" fetch={fetch as typeof globalThis.fetch} />);
       await screen.findAllByText('Product from disk');
       fireEvent.click(screen.getByRole('button', { name: /Brand/ }));
-      expect(fetch.mock.calls.filter(([, init]) => init?.method === 'POST')).toHaveLength(0);
+      // Opening Brand only asks for its file list; nothing is approved.
+      expect(
+        fetch.mock.calls.filter(([url, init]) => init?.method === 'POST' && url !== '/api/save'),
+      ).toHaveLength(0);
       // The product's own Soft card comes after the three offered starters.
       const pick = screen.getAllByRole('button', { name: 'Start from this one' })[3];
       if (!pick) throw new Error('missing direction button');
@@ -615,7 +618,6 @@ describe('the served loop pages', () => {
       expect(
         (screen.getByRole('button', { name: 'Approve the brand' }) as HTMLButtonElement).disabled,
       ).toBe(true);
-      fireEvent.click(screen.getByRole('button', { name: 'Save this step' }));
       await waitFor(() =>
         expect(
           (screen.getByRole('button', { name: 'Approve the brand' }) as HTMLButtonElement).disabled,

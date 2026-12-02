@@ -70,4 +70,10 @@ export default {
   'studio.level.only': 'Person only',
   'studio.level.boundary':
     'Release, deployment, money and production actions wait for a person with the required rights. A level does not grant permission.',
+  'studio.level.neverAsk.chip': '{level} · Never ask',
+  'studio.level.neverAsk.label': 'Never ask',
+  'studio.level.neverAsk.help': 'Your agent runs every command without asking you first.',
+  'studio.level.neverAsk.warnTitle': 'Your agent won’t ask before it runs anything.',
+  'studio.level.neverAsk.warning':
+    'Only the limits still stop it: folders of sign-ins or keys, deploys, production settings, git push and downloads. Use it on a computer and product you can afford to reset.',
 } as const;

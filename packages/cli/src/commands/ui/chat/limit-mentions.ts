@@ -1,0 +1,76 @@
+/**
+ * The limits' fail-safe: a command's whole text, read for every limit's words whatever the shape
+ * around them. When the parse (limits.ts) refused nothing but the text still mentions a limit,
+ * the call goes to the person's card for Allow once, so a shape the parse misses costs one click,
+ * not a hole. Case does not count; line continuations are joined first, and the text is also read
+ * with its quotes and escapes taken out (`'gi't pu\sh`). Plain Node only: the hook runs it.
+ */
+import { SECRET_FOLDERS } from './secret-folders.ts';
+
+const escaped = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** A word on its own, not inside a longer word or file name. */
+const word = (pattern: string, after = '(?![\\w-])') =>
+  new RegExp(`(?<![\\w.-])(?:${pattern})${after}`, 'gi');
+
+const GIT = /(?<![\w.])git(?!\w)/i;
+const PUSH = /(?<![\w.])(?:push|send-pack)(?!\w)/i;
+const APE = word('ape');
+const DEPLOY = word('deploy');
+const PRODUCTION = /(?<![\w-])\.env\.(?:production|prod|staging)(?![\w-])[\w.-]*/i;
+const SECRETS = word([...SECRET_FOLDERS].map(escaped).join('|'), '(?![\\w.-])');
+const DOWNLOAD_NAMES = [
+  'curl',
+  'wget2?',
+  'aria2c',
+  'iwr',
+  'irm',
+  'invoke-webrequest',
+  'invoke-restmethod',
+  'start-bitstransfer',
+  'bitsadmin',
+  'net\\.webclient',
+  'downloadstring',
+  'downloadfile',
+];
+const DOWNLOADS = word(`(?:${DOWNLOAD_NAMES.join('|')})(?:\\.exe)?`, '(?![\\w.-])');
+
+const CERTUTIL = /(?<![\w.-])certutil(?:\.exe)?(?![\w-])/i;
+const URLCACHE = /[-/]urlcache(?![\w-])/i;
+
+const first = (pattern: RegExp, text: string) => {
+  pattern.lastIndex = 0;
+  return pattern.exec(text)?.[0];
+};
+
+/** The text with the turn's own folder taken out, so a product kept under `secrets/` still works. */
+function withoutFolder(text: string, cwd: string): string {
+  const parts = cwd
+    .split(/[\\/]+/)
+    .filter(Boolean)
+    .map(escaped);
+  if (!parts.length) return text;
+  return text.replace(new RegExp(parts.join('[\\\\/]+'), 'gi'), '.');
+}
+
+function mentionIn(text: string, cwd: string): string | undefined {
+  // `git stash push` keeps work locally; any other `push` in the text still counts.
+  if (GIT.test(text) && PUSH.test(text.replace(/\bstash\s+push\b/gi, ''))) return 'git push';
+  if (first(APE, text) && first(DEPLOY, text)) return 'ape deploy';
+  const settings = PRODUCTION.exec(text)?.[0];
+  if (settings) return settings;
+  const secret = first(SECRETS, withoutFolder(text, cwd))?.toLowerCase();
+  if (secret) return secret;
+  // `certutil -urlcache` fetches a URL; its other uses read local files.
+  if (CERTUTIL.test(text) && URLCACHE.test(text)) return 'certutil';
+  return first(DOWNLOADS, text)?.toLowerCase();
+}
+
+/**
+ * The limit a command's text mentions, as the card names it (`git push`, `ape deploy`, `.ssh`,
+ * `.env.production`, `curl`); nothing when it mentions none.
+ */
+export function mentionedLimit(command: string, cwd: string): string | undefined {
+  const joined = command.replace(/[\\`^]\r?\n/g, '');
+  const plain = joined.replace(/['"`^]/g, '').replace(/\\(?=[\w.])/g, '');
+  return (mentionIn(joined, cwd) ?? mentionIn(plain, cwd))?.slice(0, 80);
+}

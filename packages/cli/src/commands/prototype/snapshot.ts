@@ -30,6 +30,8 @@ export interface SnapshotOptions {
   scenes: Scenes;
   /** The product's languages, its first the default. */
   locales: readonly string[];
+  /** Each frame's size (`frameSizes` of the product); unset, the presets. */
+  frames?: Run['frames'] | undefined;
   urls: Run['urls'];
   commit: string;
   /** `prototype/snapshots/`: the screenshots go in `<commit>/` there. */
@@ -76,6 +78,7 @@ function runOf(options: SnapshotOptions): Run {
     sceneTimeout: options.sceneTimeout,
     checkCheckout: options.checkCheckout,
     looks,
+    frames: options.frames ?? FRAME_SIZES,
     product: (scenes.theme ?? looks[0])?.key ?? '',
     fontTheme: scenes.theme?.key,
     locales,
@@ -152,7 +155,7 @@ async function writeRun(options: SnapshotOptions, run: Run, picked: readonly Sce
       async () => {
         return [
           picked,
-          picked.map(({ surface, frame }) => [surface, FRAME_SIZES[frame]]),
+          picked.map(({ surface, frame }) => [surface, run.frames[frame]]),
           picked.length ? await browserVersion() : null,
           run.looks,
           run.fontTheme,

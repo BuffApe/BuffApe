@@ -160,6 +160,8 @@ it.each([
     const state = fixture();
     state.plan.themeFingerprint = 'the-shown-brand';
     const { rerender, view, onStep, post } = draw('brand', state, locale);
+    // The page lists its own files on opening (a clean list), and again when the theme changes.
+    post.mockResolvedValue({ ok: true, files: [] });
     const pick = screen.getAllByRole('button', { name: start })[1];
     if (!pick) throw new Error('missing direction');
     fireEvent.click(pick);
@@ -172,18 +174,11 @@ it.each([
       const button = screen.getByRole('button', { name: approve });
       expect(button).toHaveProperty('disabled', true);
       fireEvent.click(button);
-      expect(post).not.toHaveBeenCalled();
+      expect(post).not.toHaveBeenCalledWith('/api/approve', expect.anything());
     }
     rerender(view({ ...state, plan: { ...state.plan, theme: 'warm' } }));
     expect(screen.getByText(base)).toBeTruthy();
     expect(screen.getByRole('heading', { name: state.product.name })).toBeTruthy();
-    expect(screen.getByRole('button', { name: approve })).toHaveProperty('disabled', true);
-    post.mockResolvedValueOnce({ ok: true, files: [] });
-    fireEvent.click(
-      screen.getByRole('button', {
-        name: locale === 'es' ? 'Guardar este paso' : 'Save this step',
-      }),
-    );
     await waitFor(() =>
       expect(screen.getByRole('button', { name: approve })).toHaveProperty('disabled', false),
     );

@@ -6,6 +6,24 @@ export const es = {
     'Una fuente externa necesita un nombre en texto sin formato de 1 a 40 caracteres y una función de lectura.',
   'ui.outside.unavailable': 'No hay fuentes externas disponibles.',
   'ui.title': 'Estudio de {name}',
+  'ui.theme.refused': 'El estudio no puede iniciarse con este tema ({count} problemas):',
+  'ui.theme.shape':
+    "tema: no es un tema como studioTheme; créalo con extendStudioTheme('{ key, label, color, … }')",
+  'ui.theme.mode': '{mode}: no es uno de los modos del estudio (light, dark, contrast)',
+  'ui.theme.name': '{where}: {name} no es un nombre de token (minúsculas, dígitos y guiones)',
+  'ui.theme.color': '{where}: {name} debe ser un color #rrggbb, rgb() o rgba()',
+  'ui.theme.shadow':
+    '{where}: {name} debe ser none, o sombras hechas de longitudes, #colores, rgb() o rgba(), e inset',
+  'ui.theme.tokens':
+    '{where}: {name} debe ser un color #rrggbb, una longitud, un número o una sombra',
+  'ui.theme.number': '{where}: {name} debe ser un número',
+  'ui.theme.easing': 'easing: {name} debe ser cuatro números',
+  'ui.theme.font':
+    'font: {name} debe listar nombres de familia de letras, dígitos, espacios, guiones y guiones bajos',
+  'ui.theme.key': 'key: debe tener de 1 a 64 letras, dígitos, guiones o guiones bajos',
+  'ui.theme.label': 'label: debe ser una sola línea de texto',
+  'ui.theme.allow':
+    'allow: el tema de un anfitrión solo puede apartar las comprobaciones propias del estudio (control-edges, status-words)',
   'ui.request.invalid': 'El estudio no admite esta solicitud.',
   'ui.address.local': 'Solo la dirección de este equipo abre el estudio.',
   'ui.studio': 'Abrir el estudio con datos reales (vista previa)',

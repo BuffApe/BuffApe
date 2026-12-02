@@ -116,6 +116,27 @@ export interface ProductConfig {
   catalog?: { url: string; key: string }; // key: `ed25519:` + the 32-byte public key, base64url
   /** The limits for coding agents: what they may not read, what a person approves at merge (`agents.ts`). */
   agents?: AgentLimits;
+  /** How the prototype shows its scenes (PROTOTYPE.md). */
+  prototype?: PrototypeConfig;
+}
+
+export interface PrototypeConfig {
+  /**
+   * The desktop scene frame in CSS pixels: what `ape prototype snapshot` shoots a `desktop` scene
+   * at, so the compare and the critique see it too. Default 1440 by 900.
+   */
+  frame?: { width: number; height: number };
+}
+
+/** A frame from 320 by 320 to 3840 by 2400 whole pixels. */
+function prototypeProblems(prototype: PrototypeConfig | undefined): string[] {
+  const frame = prototype?.frame;
+  if (!frame) return [];
+  const fits = (value: unknown, max: number) =>
+    Number.isInteger(value) && (value as number) >= 320 && (value as number) <= max;
+  return fits(frame.width, 3840) && fits(frame.height, 2400)
+    ? []
+    : ['prototype.frame needs a whole width from 320 to 3840 and a height from 320 to 2400'];
 }
 
 export interface ConnectConfig {
@@ -250,6 +271,7 @@ export function defineProduct(config: ProductConfig): ProductConfig {
   problems.push(...catalogProblems(config.catalog));
   problems.push(...proxyProblems(config.trustedProxies));
   if (config.agents) problems.push(...agentProblems(config.agents));
+  problems.push(...prototypeProblems(config.prototype));
   if (problems.length > 0) {
     throw new ProductConfigError(
       `buffcore.config.ts:\n${problems.map((p) => `  ${p}`).join('\n')}`,

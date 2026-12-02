@@ -9,7 +9,15 @@ import { StructureFile } from './StructurePreview.tsx';
 import { StructurePrompts } from './StructurePrompts.tsx';
 
 export interface StructurePlan {
-  rows: readonly { section: string; screen: string; who: string; place: string; main: boolean }[];
+  rows: readonly {
+    section: string;
+    screen: string;
+    who: string;
+    place: string;
+    main: boolean;
+    /** The change that adds this first screen, while its route does not exist yet. */
+    planned?: string;
+  }[];
   notes: readonly string[];
 }
 export interface StructurePageProps {
@@ -43,7 +51,10 @@ export function StructurePage(props: StructurePageProps) {
         </ReasonButton>
       }
     >
-      <Badge tone={progress === 'saved' ? 'success' : 'neutral'} style={{ justifySelf: 'start' }}>
+      <Badge
+        tone={progress === 'saved' ? 'success' : 'neutral'}
+        style={{ justifySelf: 'start', alignSelf: 'flex-start' }}
+      >
         {t(`studio.structure.state.${progress}`)}
       </Badge>
       {draft && progress !== 'not-started' && <StepNotes draft={draft} agent={agent} />}

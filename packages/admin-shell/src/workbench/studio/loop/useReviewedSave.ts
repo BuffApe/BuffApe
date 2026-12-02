@@ -2,12 +2,14 @@ import { useT } from '@buffcore/i18n/react';
 import { useEffect, useRef, useState } from 'react';
 import type { SaveResult, SaveStep, StudioActions } from '../../app/actions.ts';
 
+const sameFiles = (a: readonly string[], b: readonly string[]) =>
+  a.length === b.length && a.every((file, index) => file === b[index]);
+
 export interface ReviewedSave {
   step?: SaveStep;
   phase:
     | 'loading'
     | 'preview'
-    | 'reviewed'
     | 'changed'
     | 'saving'
     | 'refused'
@@ -19,18 +21,23 @@ export interface ReviewedSave {
   other?: readonly string[];
   kinds?: SaveResult['kinds'];
   earlierSnapshots?: readonly string[];
+  /** The server's fingerprint of the files shown; Save sends it, and only a match commits. */
   fingerprint?: string;
-  reviewed?: string;
+  /** Asking for a changed list's fingerprint; Save waits for it. */
+  checking?: boolean;
   commit?: string;
   refusal?: SaveResult['refused'];
   detail?: string;
   toggle: (file: string) => void;
-  review: () => void;
   confirm: () => void;
   reload: () => void;
 }
 
-/** A review belongs to one visit. Every confirmation rechecks its selected source on the server. */
+/**
+ * One click saves (0.8.42): the list loads with the step's files ticked and the server's fingerprint
+ * of that list; Save sends it. A changed tick asks for the new list's fingerprint before Save works
+ * again. When the files changed since, the server answers with the new list ("changed").
+ */
 export function useReviewedSave(
   actions: StudioActions,
   step: SaveStep,
@@ -54,33 +61,83 @@ export function useReviewedSave(
     };
   }, [state.visit]);
   const locked = useRef(false);
+  const refreshing = useRef(false);
+  const again = useRef(false);
+  const selection = useRef<readonly string[]>([]);
   const visit = state.visit;
   const update = (patch: Partial<ReviewedSave> & { recovered?: boolean }) =>
     setState((current) => (current.visit === visit ? { ...current, ...patch } : current));
-  // A failed review or save keeps the person's selection to retry; a failed load lists nothing
+  // A failed check or save keeps the person's selection to retry; a failed load lists nothing
   // old (a recovered commit keeps its files).
-  const failed = (detail: string, selection?: readonly string[]): Partial<ReviewedSave> =>
-    selection
-      ? { phase: 'preview', fingerprint: undefined, reviewed: undefined, detail }
+  const failed = (detail: string, kept?: readonly string[]): Partial<ReviewedSave> =>
+    kept
+      ? { phase: 'preview', fingerprint: undefined, detail }
       : {
           phase: 'unknown',
           files: state.recovered ? state.files : [],
           candidates: state.recovered ? state.candidates : [],
           fingerprint: undefined,
-          reviewed: undefined,
           detail,
         };
+  const listed = (answer: SaveResult, phase: ReviewedSave['phase']): Partial<ReviewedSave> => {
+    selection.current = answer.preview ?? [];
+    return {
+      phase,
+      files: answer.preview,
+      other: answer.other,
+      commit: undefined,
+      candidates: answer.candidates ?? answer.preview,
+      kinds: answer.kinds,
+      earlierSnapshots: answer.earlierSnapshots,
+      fingerprint: answer.fingerprint,
+      refusal: answer.refused,
+      detail: undefined,
+    };
+  };
+  // A changed tick asks for the fingerprint of the new list. One question at a time: ticks made
+  // while one is out ask again with the latest list, and only that answer counts.
+  const refresh = async (same: ReviewedSave['phase'] = 'preview') => {
+    if (refreshing.current) {
+      again.current = true;
+      return;
+    }
+    refreshing.current = true;
+    update({ checking: true });
+    try {
+      let files: readonly string[];
+      let answer: SaveResult;
+      do {
+        again.current = false;
+        files = selection.current;
+        if (!files.length) return;
+        answer =
+          step === 'prototype'
+            ? await actions.save(step, undefined, files, scope)
+            : await actions.save(step, undefined, files);
+        if (activeVisit.current !== visit) return;
+      } while (again.current);
+      if (answer.preview && answer.fingerprint)
+        update(listed(answer, sameFiles(answer.preview, files) ? same : 'changed'));
+      else update(failed(answer.detail ?? t('studio.save.failed'), files));
+    } catch {
+      update(failed(t('studio.save.failed'), selection.current));
+    } finally {
+      refreshing.current = false;
+      update({ checking: undefined });
+    }
+  };
   const request = async (confirm = false, files?: readonly string[]) => {
-    if (locked.current || writing) return;
-    if (confirm && (!state.reviewed || state.reviewed !== state.fingerprint)) return;
+    if (locked.current || refreshing.current || writing) return;
+    if (confirm && (!state.fingerprint || !files?.length)) return;
     locked.current = true;
+    let recheck = false;
     update({
       phase: confirm ? 'saving' : 'loading',
       detail: undefined,
       ...(!confirm && !state.recovered ? { commit: undefined } : {}),
     });
     try {
-      const proof = confirm ? state.reviewed : undefined;
+      const proof = confirm ? state.fingerprint : undefined;
       // Only a prototype save names its change, so main can refuse one that lives in a checkout.
       const answer =
         step === 'prototype'
@@ -96,7 +153,6 @@ export function useReviewedSave(
           candidates: undefined,
           commit: undefined,
           fingerprint: undefined,
-          reviewed: undefined,
           refusal: undefined,
           detail: undefined,
           recovered: undefined,
@@ -112,18 +168,12 @@ export function useReviewedSave(
         });
         if (answer.ok) await onSaved?.(answer);
       } else if (answer.preview && answer.fingerprint) {
+        // A check that changed the files hands back the fingerprint Save sent: ask for the new
+        // list's own, so the one Save after "changed" can commit it.
+        recheck = confirm && !answer.refused && answer.fingerprint === proof;
         update({
-          phase: answer.refused ? 'refused' : confirm ? 'changed' : files ? 'reviewed' : 'preview',
-          files: answer.preview,
-          other: answer.other,
-          commit: undefined,
-          candidates: answer.candidates ?? answer.preview,
-          kinds: answer.kinds,
-          earlierSnapshots: answer.earlierSnapshots,
-          fingerprint: answer.fingerprint,
-          reviewed: answer.refused || (!confirm && files) ? answer.fingerprint : undefined,
-          refusal: answer.refused,
-          detail: undefined,
+          ...listed(answer, answer.refused ? 'refused' : confirm ? 'changed' : 'preview'),
+          ...(recheck ? { fingerprint: undefined } : {}),
         });
       } else update(failed(answer.detail ?? t('studio.save.failed'), files));
     } catch {
@@ -131,6 +181,7 @@ export function useReviewedSave(
     } finally {
       locked.current = false;
     }
+    if (recheck) await refresh('changed');
   };
   const current = state.scope === scope ? state : { scope, visit: {} };
   const review: ReviewedSave | undefined = current.phase && {
@@ -142,26 +193,29 @@ export function useReviewedSave(
     kinds: current.kinds,
     earlierSnapshots: current.earlierSnapshots,
     fingerprint: current.fingerprint,
-    reviewed: current.reviewed,
+    checking: current.checking,
     commit: current.commit,
     refusal: current.refusal,
     detail: current.detail,
     toggle: (file) => {
       if (locked.current || writing || current.phase === 'saved') return;
+      const ticked = selection.current.includes(file)
+        ? selection.current.filter((path) => path !== file)
+        : [...selection.current, file];
+      // The candidates' order, as the server lists a selection.
+      selection.current = (current.candidates ?? ticked).filter((path) => ticked.includes(path));
       update({
         phase: 'preview',
-        reviewed: undefined,
+        fingerprint: undefined,
         refusal: undefined,
-        files: current.files?.includes(file)
-          ? current.files.filter((path) => path !== file)
-          : [...(current.files ?? []), file],
+        files: selection.current,
       });
+      void refresh();
     },
-    review: () => {
-      if (current.files?.length) void request(false, current.files);
-    },
+    // Without a fingerprint (its question failed), Save asks again first; one already out waits.
     confirm: () => {
-      void request(true, current.files);
+      if (current.fingerprint) void request(true, current.files);
+      else if (!refreshing.current) void refresh();
     },
     reload: () => {
       void request();

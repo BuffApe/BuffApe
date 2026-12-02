@@ -115,6 +115,8 @@ export const planFactsSchema = z.object({
           who: z.string(),
           place: z.string(),
           main: z.boolean(),
+          /** The change that adds this first screen, while its route does not exist yet. */
+          planned: z.string().optional(),
         }),
       ),
       notes: z.array(z.string()),

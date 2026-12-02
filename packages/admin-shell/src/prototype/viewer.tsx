@@ -1,5 +1,6 @@
 // The prototype viewer at /prototype (development only): the working app, then every scene and
 // flow in its frame, with switches for theme, mode, language and text scale.
+import { frameSizes, type PrototypeConfig } from '@buffcore/config';
 import { useT } from '@buffcore/i18n/react';
 import type { Theme } from '@buffcore/tokens';
 import { useState } from 'react';
@@ -20,6 +21,7 @@ import {
   type PrototypeScenes,
   sceneUrl,
 } from './model.ts';
+import { exportRoot } from './page.ts';
 import { Switches } from './Switches.tsx';
 import { useShown } from './shown.ts';
 import { AppPage, railSections, sceneTitle } from './viewer-parts.tsx';
@@ -28,7 +30,7 @@ import { AppPage, railSections, sceneTitle } from './viewer-parts.tsx';
 export const VIEWER_MARKER = 'ape-prototype-viewer';
 
 export interface ViewerProps {
-  product: { name: string; locales: readonly string[] };
+  product: { name: string; locales: readonly string[]; prototype?: PrototypeConfig };
   prototype: PrototypeScenes;
   /** The product's theme, and every theme to switch between. */
   theme: Theme;
@@ -109,7 +111,9 @@ export function Viewer({ product, prototype, theme, themes, appUrl, home = false
   const title = scene ? sceneTitle(t, look.locale, scene) : t('admin.prototype.title');
   const scale = surfaceApp ? (look.scale ?? scene?.scale ?? 1) : undefined;
   // Admin scenes beside the viewer: `/_scene` from `/prototype`; `/prototype/_scene` in an export.
-  const base = scene?.surface === 'admin' ? '.' : appUrl;
+  // An export's app scenes are at its root, wherever it is served (the root it names).
+  const site = appUrl === '' ? exportRoot() : appUrl;
+  const base = scene?.surface === 'admin' ? '.' : site;
   const src = scene && base !== undefined ? sceneUrl(base, scene.key, look) : undefined;
   // The working app's home, embedded in the display, language and scale; the app keeps the
   // product's theme (the theme switch is for scenes).
@@ -195,7 +199,12 @@ export function Viewer({ product, prototype, theme, themes, appUrl, home = false
                 {t('admin.prototype.emptyBody')}
               </EmptyState>
             ) : src ? (
-              <DeviceFrame src={src} frame={scene.frame} title={title} />
+              <DeviceFrame
+                src={src}
+                frame={scene.frame}
+                size={frameSizes(product)[scene.frame]}
+                title={title}
+              />
             ) : (
               <EmptyState icon="info" title={t('admin.prototype.noApp')} />
             )}

@@ -105,6 +105,8 @@ export const studioStateSchema = z.object({
    */
   committedLevel: z.enum(LEVELS).optional(),
   effectiveLevel: z.enum(LEVELS).optional(),
+  /** "Never ask" is in effect: on in main's commit and the working copy, on Autopilot. */
+  neverAsk: z.boolean().optional(),
   /** Trusted host control, independent of the viewer's right to choose agents. */
   level: z.object({ source: z.literal('host'), where: z.string() }).optional(),
   /** The phone platforms listed in `buffcore.config.ts` and their store IDs; absent when unreadable. */
@@ -135,4 +137,5 @@ export const studioStateSchema = z.object({
 });
 export type ReleaseFact = z.infer<typeof releaseFactSchema>;
 export type StudioState = z.infer<typeof studioStateSchema>;
-export const levelBody = z.object({ level: z.enum(LEVELS) });
+/** `neverAsk` is kept only with `auto`; absent keeps the saved choice, any other level clears it. */
+export const levelBody = z.object({ level: z.enum(LEVELS), neverAsk: z.boolean().optional() });

@@ -50,6 +50,9 @@ const PINNED: Record<string, string> = {
 const NAMES_ONLY: Record<string, string> = {
   [`${CLI}/server/image-check.ts`]: 'the commands a release image must not hold',
   [`${CLI}/ui/chat/permissions.ts`]: "a turn's allowed commands",
+  [`${CLI}/ui/chat/limit-mentions.ts`]: 'the limits it recognises in a command',
+  [`${CLI}/ui/chat/limits.ts`]: 'the limits it recognises in a command',
+  [`${CLI}/ui/chat/planning-limits.ts`]: "a planning turn's denied commands",
   [`${CLI}/ui/chat/prompt.en.ts`]: "a turn's instructions",
   [`${CLI}/ui/chat/prompt.es.ts`]: "a turn's instructions",
   [`${CLI}/ui/autopilot.ts`]: 'the revert command shown to a person',

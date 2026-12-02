@@ -41,6 +41,7 @@ export const builders = [
     'autopilot',
     'autopilot-loop',
     'autopilot-merge',
+    'snapshot-runners',
     'snapshot-lock',
     'snapshot-refusal',
     'snapshot-progress',

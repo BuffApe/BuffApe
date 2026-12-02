@@ -1,9 +1,10 @@
 import type { Chat, NewChat } from '@buffcore/contracts/workbench';
 import { useLocale, useT } from '@buffcore/i18n/react';
-import { type ComponentProps, useRef, useState } from 'react';
+import { type ComponentProps, useEffect, useRef, useState } from 'react';
 import { PrototypePage } from '../studio/loop/PrototypePage.tsx';
 import type { PrototypeChecks } from '../studio/loop/PrototypeVersionBar.tsx';
 import { useDesignApproval } from '../studio/loop/useDesignApproval.ts';
+import { viewerCanBuild } from '../studio/loop/usePlanningSave.ts';
 import { usePrototypeRecord } from '../studio/loop/usePrototypeRecord.ts';
 import type { StudioActions } from './actions.ts';
 import { catchUpChange } from './catch-up.ts';
@@ -134,6 +135,23 @@ function usePrototypeModel(props: ServedPrototypeProps) {
     state.versions?.find((record) => record.change === change)?.versions.length,
     { check: snapshot.check, start: takeSnapshot },
   );
+  // One click saves: unsaved scenes list their files as soon as the snapshot knows of them, for a
+  // viewer who may save them (the save route needs the `build` right).
+  const reply = snapshot.reply;
+  const listFiles =
+    viewerCanBuild(state) &&
+    !!actions.snapshot &&
+    !!reply &&
+    !snapshot.pending &&
+    reply.status !== 'running' &&
+    !reply.linked &&
+    reply.source.dirty &&
+    !recording.result.review &&
+    !recording.result.busy;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: list once each time it becomes needed.
+  useEffect(() => {
+    if (listFiles) void recording.save();
+  }, [listFiles]);
   return {
     ...props,
     t,

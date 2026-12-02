@@ -29,7 +29,7 @@ function write({ step, ...shown }: Shown): void {
   const query = new URLSearchParams(
     entries.flatMap(([k, v]) => (v === undefined ? [] : [[k, String(v)]])),
   );
-  globalThis.history?.replaceState(null, '', `${globalThis.location.pathname}?${query}`);
+  globalThis.history?.replaceState(null, '', `?${query}`);
 }
 
 /** The shown state, and a setter that changes part of it. */

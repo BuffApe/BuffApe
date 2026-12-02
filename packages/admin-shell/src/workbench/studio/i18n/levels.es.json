@@ -53,5 +53,10 @@
   "studio.level.status.unsaved": "El nivel seleccionado aún no está guardado.",
   "studio.level.unknown": "Leyendo…",
   "studio.level.design.unknown": "Leyendo tu nivel de desarrollo; el estudio vuelve a mirar en un momento. Una mayor autonomía sigue esperando a que se guarde bien.",
-  "studio.level.autoDoor": "El agente puede aprobar antes de producción; las reglas de personas concretas siguen requiriéndolas"
+  "studio.level.autoDoor": "El agente puede aprobar antes de producción; las reglas de personas concretas siguen requiriéndolas",
+  "studio.level.neverAsk.chip": "{level} · Nunca preguntar",
+  "studio.level.neverAsk.label": "Nunca preguntar",
+  "studio.level.neverAsk.warning": "Solo los límites lo siguen frenando: carpetas de accesos o claves, publicar, ajustes de producción, git push y descargas. Úsalo en un ordenador y un producto que puedas permitirte reiniciar.",
+  "studio.level.neverAsk.help": "Tu agente ejecuta cada comando sin preguntarte antes.",
+  "studio.level.neverAsk.warnTitle": "Tu agente no preguntará antes de ejecutar nada."
 }

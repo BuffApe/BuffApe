@@ -140,6 +140,9 @@ export default {
   'studio.frame.lines.refusal.permission':
     'Claude needs permission {verb, select, read {to read {target}} edit {to edit {target}} write {to write {target}} search {to search for {target}} other {to use {target}}} in this step, so ask the person how to continue.',
   'studio.frame.lines.end': 'Done in {time}',
+  'studio.frame.lines.scenes': 'Scenes this turn changed',
+  'studio.frame.lines.openScene': 'Open {title} in the preview',
+  'studio.frame.lines.changed': 'Changed, open in preview:',
   'studio.frame.lines.endRefused':
     '{count, plural, one {# call refused} other {# calls refused}}: {agent} went on without {count, plural, one {it} other {them}}',
   'studio.frame.lines.endFailed': 'Stopped after {time}',
@@ -233,4 +236,36 @@ export default {
   'studio.frame.waiting.title': 'Waiting for your direction',
   'studio.frame.waiting.asks': '{agent} asks: “{question}”',
   'studio.frame.waiting.answer': 'Answer',
+  'studio.frame.ask.title': '{agent} wants to run',
+  'studio.frame.ask.why': 'It isn’t on this step’s list yet ({parts}). The turn waits for you.',
+  'studio.frame.ask.download':
+    'It can be allowed once only: it downloads from the network, or reaches outside this step’s files. The turn waits for your answer.',
+  'studio.frame.ask.unsure.mention':
+    'This command mentions `{mention}`; the studio couldn’t tell if it runs it. It can be allowed once only. The turn waits for your answer.',
+  'studio.frame.ask.unsure.pattern':
+    'This command uses a pattern that could reach `{mention}`; the studio couldn’t tell. It can be allowed once only. The turn waits for your answer.',
+  'studio.frame.ask.unsure.budget':
+    'This command is too long or too nested for the studio to check. It can be allowed once only. The turn waits for your answer.',
+  'studio.frame.ask.unsure.heredoc':
+    'A here-document in this command never ends, so the studio couldn’t tell what runs after it. It can be allowed once only. The turn waits for your answer.',
+  'studio.frame.ask.unsure.stdin':
+    'This command hands a shell or interpreter its script on standard input, which the studio can’t check. It can be allowed once only. The turn waits for your answer.',
+  'studio.frame.ask.unsure.expression':
+    'This command runs text as a command (Invoke-Expression), which the studio can’t check. It can be allowed once only. The turn waits for your answer.',
+  'studio.frame.ask.once': 'Allow once',
+  'studio.frame.ask.always': 'Always allow in this step',
+  'studio.frame.ask.deny': 'Refuse',
+  'studio.frame.ask.answering': 'Answering…',
+  'studio.frame.ask.failed': 'The studio couldn’t pass your answer on. Try again.',
+  'studio.frame.ask.fine':
+    'Always allow keeps this exact command for this step, on this computer only.',
+  'studio.frame.ask.paused': 'Paused until you answer',
+  'studio.frame.ask.onceDone': 'Allowed once. {agent} goes on.',
+  'studio.frame.ask.alwaysDone': 'Always allowed in this step. {agent} goes on.',
+  'studio.frame.ask.alwaysWhere':
+    'Kept in this product’s own settings on this computer (.claude/settings.local.json).',
+  'studio.frame.ask.refusedTitle': 'Refused',
+  'studio.frame.ask.refusedTold': '{agent} was told:',
+  'studio.frame.ask.refusedWhy': '`{parts}` isn’t allowed here.',
+  'studio.frame.ask.refusedNext': 'It goes on without it.',
 };

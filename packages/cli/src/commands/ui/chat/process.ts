@@ -7,10 +7,12 @@ import { worktreeGitTrust } from '../../worktree-git-trust.ts';
 import type { Start } from '../runner.ts';
 import { CODEX_EXAMPLES_ENV } from './codex-examples.ts';
 import { CODEX_WINDOWS_OVERRIDES, codexGitShell } from './codex-overrides.ts';
+import { codexFilesystem, codexTrust } from './codex-permissions.ts';
 import { AGENT_DEFS } from './defs.ts';
-import { codexFilesystem, codexTrust, shimPermissionArgs } from './permissions.ts';
+import { shimPermissionArgs } from './permissions.ts';
 import { chatError } from './prompt.ts';
 import { resolveShim, shellChild } from './shims.ts';
+import { guardArgument } from './turn-guard.ts';
 import { isOverrideArgument } from './turn-overrides.ts';
 
 /**
@@ -137,6 +139,7 @@ function shimArguments(args: string[], root: string, cwd: string, examples?: str
       if (/^[A-Za-z0-9_-]+$/.test(arg)) return arg;
       if (
         allowed.has(arg) ||
+        guardArgument(arg) ||
         isOverrideArgument(args[index - 1], arg) ||
         (args[index - 1] === '-c' &&
           (arg === codexTrust(cwd) ||

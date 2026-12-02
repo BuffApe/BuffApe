@@ -36,6 +36,8 @@ export const agentsFileSchema = z.object({
   model: z.partialRecord(z.enum(WORK), agentModelSchema).optional(),
   effort: z.partialRecord(z.enum(WORK), agentEffortSchema).optional(),
   level: z.enum(LEVELS).default('guide'),
+  /** "Never ask": on Autopilot only, the agent runs with no permission checks but the limits. */
+  neverAsk: z.boolean().optional(),
 });
 export type AgentsFile = z.infer<typeof agentsFileSchema>;
 export const agentAssignmentSchema = z.discriminatedUnion('role', [

@@ -15,12 +15,12 @@ import {
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { writeAgentsFile } from './commands/agents-file.ts';
 import { readSendBody } from './commands/ui/chat/attachments.ts';
+import { codexFilesystem } from './commands/ui/chat/codex-permissions.ts';
 import { AGENT_DEFS } from './commands/ui/chat/defs.ts';
 import { type Install, WorktreeInstallError } from './commands/ui/chat/install.ts';
 import { claudeAdapter } from './commands/ui/chat/parse-claude.ts';
 import { codexAdapter } from './commands/ui/chat/parse-codex.ts';
 import { opencodeAdapter } from './commands/ui/chat/parse-opencode.ts';
-import { codexFilesystem } from './commands/ui/chat/permissions.ts';
 import { agentStart, resolveAgent, turnEnvironment } from './commands/ui/chat/process.ts';
 import {
   buildArgs,
@@ -41,6 +41,7 @@ import { type Start, stopTree } from './commands/ui/runner.ts';
 import { createUiServer, listenLocal } from './commands/ui/server.ts';
 import type { Stack } from './commands/ui/stack.ts';
 import { initFixtureGit } from './test/fixture-git.ts';
+import { withoutGuard } from './test/guard-args.ts';
 import { promptText } from './test/prompt-text.ts';
 
 vi.mock('node:child_process', async (original) => ({
@@ -424,7 +425,11 @@ describe('chat routes and turns', () => {
         expect.objectContaining({ from: 'system', text: warning }),
       );
       expect(launches[0]?.prompt).toContain(warning);
-      expect(launches[0]?.spec.args).toEqual(['exec', 'claude', ...headless.claude]);
+      expect(withoutGuard(launches[0]?.spec.args ?? [])).toEqual([
+        'exec',
+        'claude',
+        ...headless.claude,
+      ]);
     } finally {
       turn.images = support;
     }
@@ -460,7 +465,11 @@ describe('chat routes and turns', () => {
       const data = await fixture(agent);
       expect((await send(chat)).status).toBe(202);
       expect((await get(chat)).state).toBe('running');
-      expect(launches[0]?.spec.args).toEqual(['exec', agent, ...headless[agent]]);
+      expect(withoutGuard(launches[0]?.spec.args ?? [])).toEqual([
+        'exec',
+        agent,
+        ...headless[agent],
+      ]);
       replay(children[0] as ChildProcess, data);
       const saved = await get(chat);
       expect(saved.state).toBe('idle');
@@ -475,7 +484,7 @@ describe('chat routes and turns', () => {
         data,
       );
       expect((await send(chat, 'Continue.')).status).toBe(202);
-      expect(launches[1]?.spec.args).toEqual([
+      expect(withoutGuard(launches[1]?.spec.args ?? [])).toEqual([
         'exec',
         agent,
         ...resumeArgs(agent, saved.session as string, root),
@@ -566,7 +575,7 @@ describe('chat routes and turns', () => {
       await send(chat, 'Do the task.');
       replay(children[0] as ChildProcess, error, 1);
       await vi.waitFor(() => expect(launches[1]?.prompt).toContain('Do the task.'));
-      expect(launches[1]?.spec.args).toEqual([
+      expect(withoutGuard(launches[1]?.spec.args ?? [])).toEqual([
         'exec',
         fallback,
         ...buildArgs(fallback, { folder: root, work }),
@@ -671,7 +680,7 @@ describe('chat routes and turns', () => {
     replay(children[0] as ChildProcess, await fixture('claude'));
     await writeAgentsFile(root, { ...defaults, work: { design: 'codex' } });
     await send(chat);
-    expect(launches[1]?.spec.args).toEqual([
+    expect(withoutGuard(launches[1]?.spec.args ?? [])).toEqual([
       'exec',
       'codex',
       ...buildArgs('codex', { folder: root, work: 'design' }),

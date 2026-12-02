@@ -41,6 +41,7 @@ export const studioAccess = {
   appIcon: 'read:runs',
   committedLevel: 'read:agents',
   effectiveLevel: 'read:agents',
+  neverAsk: 'read:agents',
   level: true,
   levelCommit: 'read:agents',
   stale: 'read:runs',

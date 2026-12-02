@@ -13,6 +13,7 @@ import { devAddresses, devPorts, findRoot, loadEnv, loadProduct, uiFolder } from
 import { clearExpoCache } from './dev-expo-cache.ts';
 import { watchDevOutput } from './dev-output.ts';
 import { watchDevReady } from './dev-ready.ts';
+import { claimBlock } from './port-claims.ts';
 import { containersOf, devCompose } from './services/compose.ts';
 import { runComposeUp } from './services/compose-up.ts';
 import { serviceEnvWithExample, unavailableService } from './services/reachability.ts';
@@ -216,6 +217,8 @@ export async function dev(): Promise<void> {
   const root = findRoot();
   const env = loadEnv(root);
   checkApiAddress(env);
+  // This product's block stays claimed, so `ape create` picks another one even while it is stopped.
+  await claimBlock(root, String(Math.floor(env.APE_API_PORT / 100)));
   const product = await loadProduct(root);
   await startDevServices(root, product);
   const app = uiFolder(root, 'app');

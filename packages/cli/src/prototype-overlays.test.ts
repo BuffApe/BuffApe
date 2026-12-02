@@ -3,7 +3,7 @@ import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { defineScenes } from '@buffcore/config';
+import { defineScenes, FRAME_SIZES } from '@buffcore/config';
 import { themes } from '@buffcore/tokens';
 import type { Browser } from 'playwright-core';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -96,6 +96,7 @@ describe('snapshot development overlays in headless Chromium', () => {
         if (!scene) throw new Error('Missing scene fixture');
         const run: Run = {
           looks: [themes.neutral],
+          frames: FRAME_SIZES,
           product: 'neutral',
           locales: ['en', 'en-XA'],
           first: 'en',

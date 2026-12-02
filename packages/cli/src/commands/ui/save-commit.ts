@@ -61,10 +61,14 @@ async function workingChanged(git: Git, index: string, files: readonly string[])
   return files.some((file) => changed.has(file));
 }
 
-/** Read the exact saved tree, never a working file that can change after the snapshot. */
+/**
+ * Read the exact saved tree, never a working file that can change after the snapshot. Never ask
+ * counts as part of the level: a generic save may change neither.
+ */
 async function levelAt(git: Git, ref: string, path: string) {
   try {
-    return parseCommittedAgents(await git(['show', `${ref}:./${path}`])).level;
+    const file = parseCommittedAgents(await git(['show', `${ref}:./${path}`]));
+    return file.neverAsk ? `${file.level}+neverAsk` : file.level;
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ETIMEDOUT') throw error;
     return undefined;

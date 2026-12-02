@@ -108,9 +108,10 @@ export function usePrototypeRecord(
       if (saving.review?.phase === 'recovery') return;
       intent.current = { scope: change, record: true };
       if (status.saved) await saving.start();
-      else if (status.review?.reviewed) status.review.confirm();
-      else if (status.review?.files.length) status.review.review();
-      else {
+      else if (status.review && ['preview', 'changed', 'refused'].includes(status.review.phase)) {
+        // The list shown is what Record saves: one click, its fingerprint checked by the server.
+        if (status.review.files.length && !status.review.checking) status.review.confirm();
+      } else {
         setResult({ scope: change });
         await saving.start();
       }

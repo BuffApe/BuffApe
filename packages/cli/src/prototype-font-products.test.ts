@@ -360,6 +360,7 @@ it('retries a scene when its page crashes before the font advice deadline', asyn
   open.mockResolvedValueOnce(replacement.page);
   const show = vi.spyOn(browserDriver, 'openScene').mockImplementation(async (page, url) => {
     await page.goto(url);
+    return false;
   });
   const watch = vi
     .spyOn(fontChecks, 'watchFonts')

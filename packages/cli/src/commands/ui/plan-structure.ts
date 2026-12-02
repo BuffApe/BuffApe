@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createI18n } from '@buffcore/i18n';
+import { readChanges } from '../change-file.ts';
 import { adminScreens, appScreens } from '../inventory-screens.ts';
 import { en } from './plan-structure.en.ts';
 import { es } from './plan-structure.es.ts';
@@ -11,7 +12,13 @@ export interface StructureRow {
   who: string;
   place: string;
   main: boolean;
+  /** The change that adds this first screen, while its route does not exist yet. */
+  planned?: string;
 }
+/** The screens each change file lists under `touches.screens`, by change id. */
+export type ChangeScreens = ReadonlyMap<string, readonly string[]>;
+/** `/billing (planned, C-020)`: a first screen a change adds, before its route exists. */
+const PLANNED = /^(.*\S) \(planned, (C-\d{3,})\)$/u;
 const messages = createI18n({ catalogs: [{ en, es }] });
 
 /**
@@ -121,16 +128,24 @@ function checkColumns(table: SourceLine[], t: Translate, numbers: Intl.NumberFor
   }
 }
 
-function structureRows(table: SourceLine[], t: Translate, screens?: readonly string[]) {
+function structureRows(
+  table: SourceLine[],
+  t: Translate,
+  screens?: readonly string[],
+  changes?: ChangeScreens,
+) {
   const rows: StructureRow[] = [];
   const seen = new Set<string>();
   for (const line of table.slice(2)) {
     // Escapes are text only in DATA cells, never in header/separator comparisons.
     const values = cells(line.text).map((cell) => cell.replace(/\\\|/g, '|'));
-    const [section = '', screen = '', who = '', place = '', main = ''] = values;
+    const [section = '', cell = '', who = '', place = '', main = ''] = values;
+    const plan = PLANNED.exec(cell);
+    const screen = plan?.[1] ?? cell;
+    const change = plan?.[2] ?? '';
     const row = `${sourceName(line, t)}${section ? `: ${excerpt(section)}` : ''}`;
     const fail = (key: keyof typeof en) => {
-      throw new Error(t(key, { row, screen: excerpt(screen) }));
+      throw new Error(t(key, { row, screen: excerpt(screen), change }));
     };
     if (values.length !== 5 || !section || !who || !place) fail('structure.fields');
     if (!screen) fail('structure.first');
@@ -139,7 +154,11 @@ function structureRows(table: SourceLine[], t: Translate, screens?: readonly str
       screen.split('/').some((part) => part === '.' || part === '..')
     )
       fail('structure.key');
-    if (screens?.length && !screens.includes(screen)) fail('structure.unknown');
+    // A planned row turns ordinary once its route exists; until then its change must list it.
+    const exists = !!screens?.length && screens.includes(screen);
+    const planned = plan && !exists ? change : undefined;
+    if (planned && changes && !changes.get(planned)?.includes(screen)) fail('structure.planned');
+    if (!planned && screens?.length && !exists) fail('structure.unknown');
     const identity = JSON.stringify([
       section.toLowerCase(),
       place.toLowerCase(),
@@ -148,20 +167,30 @@ function structureRows(table: SourceLine[], t: Translate, screens?: readonly str
     if (seen.has(identity)) fail('structure.repeated');
     if (!/^(yes|no)$/.test(main)) fail('structure.main');
     seen.add(identity);
-    rows.push({ section, screen, who, place, main: main === 'yes' });
+    rows.push({
+      section,
+      screen,
+      who,
+      place,
+      main: main === 'yes',
+      ...(planned ? { planned } : {}),
+    });
   }
   if (!rows.length) throw new Error(t('structure.empty'));
   return rows;
 }
 
-/** Planning/build time only. Screen keys are inventory routes or console screen names. */
-export function parseStructure(text: string, screens?: readonly string[]) {
+/**
+ * Planning/build time only. Screen keys are inventory routes or console screen names, or a
+ * planned one (`/billing (planned, C-020)`) that the named change lists under its screens.
+ */
+export function parseStructure(text: string, screens?: readonly string[], changes?: ChangeScreens) {
   const locale = /^es(?:[-_.]|$)/i.test(process.env.LC_ALL || process.env.LANG || '') ? 'es' : 'en';
   const t: Translate = (key, values) => messages.t(locale, key, values);
   const numbers = new Intl.NumberFormat(locale);
   const { table, notes } = structureLines(text, t, numbers);
   checkColumns(table, t, numbers);
-  const rows = structureRows(table, t, screens);
+  const rows = structureRows(table, t, screens, changes);
   if (!notes.length) throw new Error(t('structure.notes'));
   return { rows, notes };
 }
@@ -175,12 +204,17 @@ export async function readStructure(root: string) {
     },
   );
   if (text === null) return null;
-  const [app, admin] = await Promise.all([appScreens(root, root), adminScreens(root, root)]);
+  const [app, admin, planned] = await Promise.all([
+    appScreens(root, root),
+    adminScreens(root, root),
+    readChanges(root),
+  ]);
   const screens = [
     ...app.map((item) => item.route),
     ...admin.flatMap((item) => [item.path, item.screen]),
   ];
-  return parseStructure(text, screens);
+  const changes = new Map(planned.changes.map((c) => [c.id, c.touches.screens]));
+  return parseStructure(text, screens, changes);
 }
 
 /** A malformed structure must not hide the rest of an older product's plan. */

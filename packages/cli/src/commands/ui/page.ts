@@ -6,9 +6,18 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { type HostPartSources, hostPartSourcesSchema } from '@buffcore/contracts/workbench';
+import type { Theme } from '@buffcore/tokens';
 import { runningCli } from '../../bundled.ts';
 import { FONT_SHEET } from './fonts.ts';
 import { studioT } from './studio-messages.ts';
+
+/** What a host adds to the studio's page: its modules and its theme, both checked at start. */
+export interface HostPageOptions {
+  /** Trusted modules served by the host, at the places `HostPartSources` names. Requires signIn. */
+  hostParts?: HostPartSources;
+  /** A host's theme, the same `Theme` as `studioTheme`; refused at start with every problem listed. */
+  theme?: Theme;
+}
 
 const ENTRY = `
 import { mountStudio } from '@buffcore/admin-shell/workbench';
@@ -19,7 +28,9 @@ const token = root.hasAttribute('data-local-studio')
   : new URLSearchParams(location.search).get('token') ?? '';
 const data = document.getElementById('studio-host-parts');
 const hostParts = data ? JSON.parse(data.textContent) : undefined;
-mountStudio(root, { token, hostParts, locale: document.documentElement.lang || undefined });
+const look = document.getElementById('studio-theme');
+const theme = look ? JSON.parse(look.textContent) : undefined;
+mountStudio(root, { token, hostParts, theme, locale: document.documentElement.lang || undefined });
 `;
 
 /** The page's script, bundled from the admin shell's source (esbuild, a build-time tool). */
@@ -54,18 +65,26 @@ const escapeHtml = (s: string) =>
   s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] ?? c);
 
 /** The page itself; mounting localizes the title to the studio's chosen language. */
-export const pageHtml = (product: string, hostParts?: HostPartSources, local = false) =>
-  `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(studioT('ui.title', { name: product }))}</title><link rel="stylesheet" href="${FONT_SHEET}" referrerpolicy="no-referrer"></head><body><div id="root"${local ? ' data-local-studio' : ''}></div>${hostPartsData(hostParts)}<script type="module" src="/page.js"></script></body></html>`;
+export const pageHtml = (
+  product: string,
+  hostParts?: HostPartSources,
+  local = false,
+  theme?: Theme,
+) =>
+  `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(studioT('ui.title', { name: product }))}</title><link rel="stylesheet" href="${FONT_SHEET}" referrerpolicy="no-referrer"></head><body><div id="root"${local ? ' data-local-studio' : ''}></div>${hostPartsData(hostParts)}${jsonData('studio-theme', theme)}<script type="module" src="/page.js"></script></body></html>`;
 
 /** JSON data only; HTML delimiters cannot close this element or become executable markup. */
-function hostPartsData(sources?: HostPartSources) {
-  if (!sources) return '';
-  const data = JSON.stringify(hostPartSourcesSchema.parse(sources)).replace(
+function jsonData(id: string, value: unknown) {
+  if (value === undefined) return '';
+  const data = JSON.stringify(value).replace(
     /[<>&\u2028\u2029]/g,
     (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`,
   );
-  return `<script id="studio-host-parts" type="application/json">${data}</script>`;
+  return `<script id="${id}" type="application/json">${data}</script>`;
 }
+
+const hostPartsData = (sources?: HostPartSources) =>
+  sources ? jsonData('studio-host-parts', hostPartSourcesSchema.parse(sources)) : '';
 
 /** Programmatic host setup only; reject unsafe maps before creating the server. */
 export function checkedHostParts(sources: HostPartSources | undefined, signedIn: boolean) {

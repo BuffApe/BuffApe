@@ -1,3 +1,4 @@
+import type { Chat } from '@buffcore/contracts/workbench';
 import type { StudioAgentPanel } from '../types.ts';
 import type { PanelMessage } from './panelLines.ts';
 
@@ -24,6 +25,13 @@ export interface TurnControls {
   platforms?: { ios: boolean; android: boolean };
   /** Opens Setup's platforms with these chosen; Setup still saves. */
   onPlatforms?: (wanted?: { ios: boolean; android: boolean }) => void;
+  /** The paused turn's permission card, or its answer folded; only with the settings right. */
+  ask?: {
+    asking?: Asking;
+    answered?: AnsweredAsk;
+    /** True when the studio passed the answer on, or the refusal sentence. */
+    onAnswer: (answer: AskAnswer) => Promise<true | string>;
+  };
   save?: {
     onSave: () => Promise<void>;
     saving: boolean;
@@ -38,6 +46,16 @@ export interface TurnControls {
     context?: string;
     focus?: number;
   };
+}
+
+export type AskAnswer = 'once' | 'always' | 'deny';
+export type Asking = NonNullable<Chat['asking']>;
+/** A card the person answered: it folds to one line while the turn goes on. */
+export interface AnsweredAsk {
+  asking: Asking;
+  answer: AskAnswer;
+  /** The chat's length when answered: the studio's own line for the answer comes after it. */
+  after: number;
 }
 
 export type ControlledAgent = StudioAgentPanel & { turn?: TurnControls; chatId?: string };

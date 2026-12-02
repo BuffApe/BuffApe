@@ -11,6 +11,7 @@ import type { UiAnswer, UiRequest, UiRoute } from '../routes.ts';
 import { allowFolderRoute } from './allow-folder-route.ts';
 import { readSendBody } from './attachments.ts';
 import { CodingApprovalRefusal } from './coding-approval.ts';
+import { permissionRoute } from './permission-route.ts';
 import { t } from './prompt.ts';
 import { message } from './store.ts';
 import type { ChatEngine } from './turn.ts';
@@ -124,6 +125,7 @@ export function chatRoutes(engine: ChatEngine): UiRoute[] {
     }),
     stopRoute(engine),
     allowFolderRoute(engine),
+    permissionRoute(engine),
   ];
 }
 

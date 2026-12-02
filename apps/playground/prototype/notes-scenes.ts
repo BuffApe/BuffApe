@@ -54,6 +54,15 @@ export const notesScenes: SceneInput<{ app: typeof app }>[] = [
     view: 'NotesView',
     props: { ...notesView, notes, draft: 'Pick up the bike from the repair shop' },
   },
+  {
+    key: 'notes-desktop',
+    title: 'Notes · desktop',
+    surface: 'app',
+    group: 'Notes',
+    frame: 'desktop',
+    view: 'NotesView',
+    props: { ...notesView, notes },
+  },
   // The states a journey can reach, each the app's own screen over its seeded store. `NotesScene`
   // is the same mapping the home uses; a scene shows one state with no timers.
   {

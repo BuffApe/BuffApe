@@ -3,7 +3,7 @@ import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { defineScenes } from '@buffcore/config';
+import { defineScenes, FRAME_SIZES } from '@buffcore/config';
 import { themes } from '@buffcore/tokens';
 import { afterAll, afterEach, beforeAll, vi } from 'vitest';
 import { launchBrowser } from '../commands/prototype/browser.ts';
@@ -130,6 +130,7 @@ export function browserFixture() {
     await mkdir(out, { recursive: true });
     return {
       looks: [themes.neutral],
+      frames: FRAME_SIZES,
       product: 'neutral',
       locales: ['en'],
       first: 'en',

@@ -53,12 +53,13 @@ function useLevelCue(level: Level) {
             { level: name },
           );
   // The last save's answer shows on the chip too, so a closed sheet is not silent about it.
-  const cue =
+  const said =
     choice.status === 'refused'
       ? t('studio.level.bar.refused', { level: label })
       : choice.status === 'partial'
         ? t('studio.level.bar.partial', { level: label })
         : label;
+  const cue = choice.neverAsk ? t('studio.level.neverAsk.chip', { level: said }) : said;
   return { choice, cue: cue ?? '' };
 }
 

@@ -31,6 +31,7 @@ export function addPrototypeCommand(program: Command): void {
       'A commit (the one checked out, unchanged) as static files that run from a plain file server',
     )
     .option('--out <dir>', 'where to write it (default dist/prototype-<commit>)')
+    .option('--base <path>', t('prototype.baseHelp'))
     .action(exportCommit);
   prototype
     .command('data')

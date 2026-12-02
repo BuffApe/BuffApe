@@ -1,7 +1,7 @@
 // One scene of a snapshot: opened in every theme, mode and language, checked in each, and
 // screenshotted in the looks a person reviews.
 import { join } from 'node:path';
-import { FRAME_SIZES, type Scene, type Surface, sceneUrl } from '@buffcore/config';
+import { type Frame, type FrameSize, type Scene, type Surface, sceneUrl } from '@buffcore/config';
 import type { PrototypeProblem } from '@buffcore/contracts/prototype';
 import { setAsideWords, type Theme } from '@buffcore/tokens';
 import type { Browser, Page } from 'playwright-core';
@@ -10,6 +10,8 @@ import { clippedEdges, dataWords, pageProblems } from './checks.ts';
 import { watchFonts } from './fonts.ts';
 import { fullShot } from './full-shot.ts';
 import { measure } from './measure.ts';
+import { MEDIA_WAIT } from './media-ready.ts';
+import { t } from './messages.ts';
 import { describe, readText } from './readable.ts';
 import type { SnapshotHint } from './report.ts';
 import type { LoadFailure } from './scene-errors.ts';
@@ -27,6 +29,8 @@ export interface Run {
   sceneTimeout?: number | undefined;
   checkCheckout?: (() => void) | undefined;
   looks: readonly Theme[];
+  /** Each frame's size: the presets, with the product's own desktop frame (`frameSizes`). */
+  frames: Record<Frame, FrameSize>;
   /** The theme also photographed in dark mode: the product's. */
   product: string;
   /** The declared theme. Implicit starter looks carry no font requirement. */
@@ -61,6 +65,9 @@ export type SceneResult = Awaited<ReturnType<typeof snapScene>> & {
   scriptError?: LoadFailure;
 };
 
+/** How long a scene's later looks wait for fonts and pictures once one look ran out of time. */
+const LATE_WAIT = 1_000;
+
 /** What one scene gathers as it goes. */
 interface Found {
   scene: Scene;
@@ -78,7 +85,7 @@ interface Found {
 export async function warmSurface(browser: Browser, scene: Scene, run: Run, signal: AbortSignal) {
   await renderScene(
     browser,
-    FRAME_SIZES[scene.frame],
+    run.frames[scene.frame],
     scene.key,
     run.sceneTimeout,
     async (page) => {
@@ -95,7 +102,7 @@ export async function warmSurface(browser: Browser, scene: Scene, run: Run, sign
 export async function snapScene(browser: Browser, scene: Scene, run: Run, signal: AbortSignal) {
   return renderScene(
     browser,
-    FRAME_SIZES[scene.frame],
+    run.frames[scene.frame],
     scene.key,
     run.sceneTimeout,
     async (page, advise) => {
@@ -109,6 +116,8 @@ export async function snapScene(browser: Browser, scene: Scene, run: Run, signal
         hints: [],
         pairs: new Set(),
       };
+      // A font or picture still loading is noted once; the scene's other looks wait a second.
+      const late: SnapshotHint[] = [];
       const declared = run.photosOnly
         ? undefined
         : run.looks.find((theme) => theme.key === run.fontTheme);
@@ -121,7 +130,17 @@ export async function snapScene(browser: Browser, scene: Scene, run: Run, signal
               !(locale === run.first && photographed(theme.key, mode, run.product))
             )
               continue;
-            await openScene(page, sceneUrl(run.urls[scene.surface], scene.key, look), locale);
+            const url = sceneUrl(run.urls[scene.surface], scene.key, look);
+            if (await openScene(page, url, locale, late.length ? LATE_WAIT : undefined))
+              if (!late.length)
+                late.push({
+                  scene: scene.key,
+                  ...look,
+                  detail: t('prototype.mediaLate', {
+                    scene: scene.key,
+                    seconds: MEDIA_WAIT / 1000,
+                  }),
+                });
             await checkLook(page, look, run, found).catch((error: unknown) => {
               throw pageGone(error) ? new PageLoadError(String(error), { cause: error }) : error;
             });
@@ -138,8 +157,8 @@ export async function snapScene(browser: Browser, scene: Scene, run: Run, signal
           }
         }
       }
-      const { screenshots, cut, problems, hints } = found;
-      return { screenshots, cut, problems, hints, ...requests };
+      const { screenshots, cut, problems } = found;
+      return { screenshots, cut, problems, hints: [...found.hints, ...late], ...requests };
     },
     signal,
     run,

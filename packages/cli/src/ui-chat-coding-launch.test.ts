@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path';
 import { PassThrough } from 'node:stream';
 import type { Chat } from '@buffcore/contracts/workbench';
 import { afterAll, expect, it, vi } from 'vitest';
+import { PROMPT_TOOL, SECRET_READS } from './commands/ui/chat/claude-permissions.ts';
 import { shimPermissionArgs } from './commands/ui/chat/permissions.ts';
 import { buildArgs, composePrompt } from './commands/ui/chat/prompt.ts';
 import { ChatEngine } from './commands/ui/chat/turn.ts';
@@ -107,8 +108,12 @@ it.each(['coding', 'tests', 'fixes'] as const)(
   async (work) => {
     const { root, args, cwd, input, logs, outputFolder } = await launch(work, 'auto');
     expect(cwd).toBe(join(root, '.ape', 'worktrees', 'C-007'));
-    expect(args).toEqual(buildArgs('claude', { work, folder: cwd, root, page: 'work' }));
-    const rules = allowed(args);
+    // Autopilot: Claude's auto mode with the limits hook and the card, and no step list.
+    expect(args[args.indexOf('--permission-mode') + 1]).toBe('auto');
+    expect(args).not.toContain('--allowedTools');
+    expect(args).toContain('--permission-prompt-tool');
+    // The step's list is still what the instructions name, and what other levels allow.
+    const rules = allowed(buildArgs('claude', { work, folder: cwd, root, page: 'work' }));
     expect(rules).toEqual(both([...CODING, ...OWN]));
     expect(args.slice(args.indexOf('--disallowedTools') + 1)).toEqual([
       'Read(//**/.ape/comments/**)',
@@ -121,6 +126,8 @@ it.each(['coding', 'tests', 'fixes'] as const)(
       'Edit(//**/plan/places.json)',
       'Edit(//**/.ape/chats/**)',
       'Edit(//**/prototype/versions/**)',
+      ...SECRET_READS,
+      PROMPT_TOOL,
       ...STREAM,
     ]);
     expect(outputFolder).toBe(realpathSync.native(tmpdir()));
@@ -194,7 +201,7 @@ it('leaves Plan, Brand and Prototype launches as they were, without coding rules
   const design = [
     ...['pnpm ape design check:*', 'pnpm ape i18n check:*', 'pnpm ape design diff:*'],
     ...['pnpm ape prototype snapshot:*', 'pnpm ape prototype data:*'],
-    ...['pnpm ape prototype version:*', 'pnpm ape prototype export:*'],
+    ...['pnpm ape prototype version:*', 'pnpm ape prototype export:*', 'pnpm format'],
   ];
   const designArgs = [
     ...head,

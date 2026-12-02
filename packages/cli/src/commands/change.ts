@@ -91,6 +91,13 @@ export interface ChangeOptions {
   fromError?: string;
   /** Internal: write this product's facts to the file (the refactor proof, on its base). */
   facts?: string;
+  /** False (`--no-service-probe`) skips only the configured services' reachability probe. */
+  serviceProbe?: boolean;
+}
+
+/** A sealed caller turns the services probe off with the flag or `APE_CHECK_SERVICE_PROBE=off`. */
+export function probesServices(options: ChangeOptions, env = process.env): boolean {
+  return options.serviceProbe !== false && env.APE_CHECK_SERVICE_PROBE?.toLowerCase() !== 'off';
 }
 
 type Touches = ReturnType<typeof resolveTouches>;
@@ -147,9 +154,11 @@ export async function changeResult(
   if (scope) {
     const message = await currentMigrationClash(root);
     if (message) return { ok: false, message };
-    const env = scope.linked ? scope.environment : serviceEnvWithExample(root, scope.environment);
-    const unavailable = await unavailableService(env, root);
-    if (unavailable) return { ok: false, message: unavailable };
+    if (probesServices(options)) {
+      const env = scope.linked ? scope.environment : serviceEnvWithExample(root, scope.environment);
+      const unavailable = await unavailableService(env, root);
+      if (unavailable) return { ok: false, message: unavailable };
+    }
   }
   const touches = resolveTouches(change.touches, await load());
   const refactor = options.check && change.type === 'refactor';
@@ -201,11 +210,15 @@ async function newFromError(options: ChangeOptions): Promise<void> {
 export function addChangeCommand(program: Command): void {
   const command = program
     .command('change [id]')
-    .usage('[id] [--check] [--json] | new --from-error <group>')
+    .usage('[id] [--check [--no-service-probe]] [--json] | new --from-error <group>')
     .description(
       "The plan's changes (plan/changes); with an id, the change, its branch and what it touches, resolved against the manifest",
     )
     .option('--check', "run the change's done-when checks; a refactor's proof first")
+    .option(
+      '--no-service-probe',
+      "with --check: don't ask the configured services for a reply first (or APE_CHECK_SERVICE_PROBE=off)",
+    )
     .option('--base <ref>', "a refactor's base: its merge base with HEAD (default main)")
     .option('--from-error <group>', 'with `new`: write a fix change from an error group (its id)')
     .addOption(new Option('--facts <file>').hideHelp())

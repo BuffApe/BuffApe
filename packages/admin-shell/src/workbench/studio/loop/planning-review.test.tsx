@@ -32,11 +32,7 @@ it.each(['en', 'es'])(
         <StudioPages state={state} page="brief" actions={studioActions(post)} />
       </LoopLocale>,
     );
-    fireEvent.click(
-      screen.getByRole('button', {
-        name: locale === 'es' ? 'Guardar este paso' : 'Save this step',
-      }),
-    );
+    // The step's own unsaved files list themselves, ticked: no click before the one Save.
     const card = await screen.findByRole('region', {
       name: locale === 'es' ? 'Archivos para este guardado' : 'Files for this save',
     });
@@ -66,15 +62,10 @@ it.each(['en', 'es'])(
       ),
     ).toBeTruthy();
     fireEvent.click(last);
-    fireEvent.click(
-      screen.getByRole('button', {
-        name:
-          locale === 'es' ? 'He revisado este conjunto de archivos' : 'I reviewed this file set',
-      }),
-    );
     const confirm = await screen.findByRole('button', {
-      name: locale === 'es' ? 'Guardar este conjunto revisado' : 'Save this reviewed set',
+      name: locale === 'es' ? 'Guardar' : 'Save',
     });
+    await waitFor(() => expect(confirm).toHaveProperty('disabled', false));
     expect(post).toHaveBeenCalledTimes(2);
     await act(async () => fireEvent.click(confirm));
     await waitFor(() =>

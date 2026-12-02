@@ -3,15 +3,31 @@ import { useT } from '@buffcore/i18n/react';
 import type { ReactNode } from 'react';
 import { Badge } from '../../../components/Badge.tsx';
 import { Button } from '../../../components/Button.tsx';
-import { type HostPart, placeApproval, usePlaces } from '../../app/places.ts';
+import { type HostPart, placeApproval, plainSubject, usePlaces } from '../../app/places.ts';
 import { TwoColumns } from '../loop/parts.tsx';
 
-/** No context or no parts means no elements, spacing or copy. */
-export function Place({ id, passed }: { id: DrawPlaceId; passed?: unknown }) {
+/**
+ * No context or no parts means no elements, spacing or copy. A place with a subject passes it to
+ * every part as plain JSON, after the value parts already receive.
+ */
+export function Place({
+  id,
+  passed,
+  subject,
+}: {
+  id: DrawPlaceId;
+  passed?: unknown;
+  subject?: unknown;
+}) {
   const host = usePlaces();
-  const parts = host?.parts?.[id];
+  const railIds = new Set(id === 'page' ? host?.rail?.entries.map((entry) => entry.id) : []);
+  // Host rail entries draw as rail rows (HostRailEntries); only other page parts are links here.
+  const parts = host?.parts?.[id]?.filter((part) => !railIds.has(part.id));
   if (!host || !parts?.length) return null;
   if (id === 'page' || id.startsWith('tabs:')) return <PartLinks id={id} parts={parts} />;
+  const plain = plainSubject(subject);
+  // A place without a subject draws with the two values parts have always received.
+  const value = passed ?? placeApproval(id, host.state);
   const Wrapper = id === 'chat.end' ? 'li' : 'div';
   return parts.map((part) => (
     <Wrapper key={part.id} data-studio-place={id} data-host-part={part.id}>
@@ -20,7 +36,7 @@ export function Place({ id, passed }: { id: DrawPlaceId; passed?: unknown }) {
           <span translate="no">{part.label}</span>
         </Badge>
       )}
-      {part.draw(host.state, passed ?? placeApproval(id, host.state))}
+      {plain === undefined ? part.draw(host.state, value) : part.draw(host.state, value, plain)}
     </Wrapper>
   ));
 }

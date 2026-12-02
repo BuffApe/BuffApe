@@ -9,4 +9,8 @@ export const en = {
   'design.width': 'The screen is capped at a narrow width. Give wide screens their own layout.',
   'design.font':
     'No font loading or bundle found for {family}. Load that family with the app fonts.',
+  'design.journeyRole':
+    'Warning {file}  the journey {journey} names no role: say who it is for, one of the people in plan/journeys.md.',
+  'design.reference':
+    'The reference picture {path} is not on this computer. Capture it again, or remove its line.',
 };

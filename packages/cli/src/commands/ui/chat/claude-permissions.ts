@@ -1,0 +1,93 @@
+import type { Chat } from '@buffcore/contracts/workbench';
+import {
+  claudeDenied,
+  claudeLinked,
+  claudeRules,
+  isPlanning,
+  PLANNING_SETTINGS,
+} from './permissions.ts';
+import { PLANNING_LIMITS } from './planning-limits.ts';
+import { enclosingSecrets, homeSecret, SECRET_FOLDERS } from './secret-folders.ts';
+import { stepRules } from './step-rules.ts';
+import type { TurnGuard } from './turn-guard.ts';
+import { verificationRules } from './verification.ts';
+
+/** The permission prompt tool's name: the studio's MCP server `ape_permission`, tool `ask`. */
+export const PROMPT_TOOL = 'mcp__ape_permission__ask';
+
+/** Deny rules hold in every mode, bypass included: the file tools never read these folders. */
+export const SECRET_READS = [...SECRET_FOLDERS].map((folder) => `Read(//**/${folder}/**)`);
+
+/**
+ * The turn's secret-folder denies. A folder name the turn's own folder lies in (a product kept
+ * under `secrets/`) is denied inside the product and in the person's home only, as the limits
+ * hook counts it; every other name is denied anywhere.
+ */
+export function secretReads(folder: string): string[] {
+  const enclosing = enclosingSecrets(folder);
+  if (!enclosing.length) return SECRET_READS;
+  return [...SECRET_FOLDERS].flatMap((name) =>
+    enclosing.includes(name)
+      ? [`Read(./**/${name}/**)`, ...(homeSecret(name, folder) ? [`Read(~/${name}/**)`] : [])]
+      : [`Read(//**/${name}/**)`],
+  );
+}
+
+/**
+ * The level's permission mode. Autopilot runs Claude's `auto` (its classifier decides), or
+ * `bypassPermissions` with "Never ask", planning included. Below Autopilot, and in a launch
+ * without a guard, planning runs `dontAsk` (it writes plan/ only, with two commands) and every
+ * other work accepts edits and asks.
+ */
+export function permissionMode(work: Chat['work'], guard?: Pick<TurnGuard, 'level' | 'neverAsk'>) {
+  if (guard?.level === 'auto') return guard.neverAsk ? 'bypassPermissions' : 'auto';
+  return isPlanning(work) ? 'dontAsk' : 'acceptEdits';
+}
+
+/** Claude's permission flags for one turn, spliced in after the fixed start arguments. */
+export function claudePermissions(
+  args: string[],
+  work: Chat['work'],
+  product: string,
+  folder: string,
+  verification: readonly string[],
+  guard?: TurnGuard,
+): void {
+  const linked = claudeLinked(product);
+  const mode = permissionMode(work, guard);
+  // dontAsk turns disable every hook, the limits hook included: deny rules hold their limits.
+  const unhooked = mode === 'dontAsk';
+  const asks =
+    guard?.settings && guard.mcp
+      ? ['--settings', guard.settings, '--mcp-config', guard.mcp, '--permission-prompt-tool']
+      : [];
+  args.splice(
+    5,
+    0,
+    '--permission-mode',
+    mode,
+    ...(unhooked ? ['--settings', PLANNING_SETTINGS] : []),
+    ...(asks.length ? [...asks, PROMPT_TOOL] : []),
+  );
+  // Autopilot has no step list, planning included: the classifier decides what it would allow.
+  // Planning's edits outside plan/ are still held by the studio's save.
+  const allowed = [
+    ...(guard?.level === 'auto' ? [] : claudeRules(work, folder)),
+    ...verificationRules(verification),
+    ...(asks.length ? stepRules(product, work) : []),
+    ...linked.allowed,
+  ];
+  if (allowed.length) args.push('--allowedTools', ...allowed);
+  // The tool answers permission requests only: the model never sees it as a tool of its own.
+  const denied = [
+    ...claudeDenied(work, guard?.level === 'auto'),
+    ...linked.denied,
+    ...(guard ? secretReads(folder) : []),
+    ...(guard && unhooked ? PLANNING_LIMITS : []),
+    ...(asks.length ? [PROMPT_TOOL] : []),
+  ];
+  if (denied.length) args.push('--disallowedTools', ...denied);
+  if (!guard) return;
+  guard.allowed.splice(0, guard.allowed.length, ...allowed);
+  for (const arg of [...asks, PROMPT_TOOL, ...allowed, ...denied]) guard.args.add(arg);
+}

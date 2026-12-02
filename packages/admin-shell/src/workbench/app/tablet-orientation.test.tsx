@@ -85,7 +85,7 @@ describe('real app and console tablet geometry', () => {
   it.each([
     ['phone', 390, 844],
     ['tablet', 820, 1180],
-    ['desktop', 1280, 800],
+    ['desktop', 1440, 900],
   ] as const)(
     'omitted orientation keeps the %s dimensions and centred placement',
     (device, width, height) => {

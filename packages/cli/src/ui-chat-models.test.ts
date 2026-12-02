@@ -6,15 +6,10 @@ import { PassThrough } from 'node:stream';
 import type { AgentsFile, Chat, FoundAgent } from '@buffcore/contracts/workbench';
 import { afterAll, afterEach, beforeAll, expect, it, vi } from 'vitest';
 import { writeAgentsFile } from './commands/agents-file.ts';
+import { codexFilesystem, codexTrust } from './commands/ui/chat/codex-permissions.ts';
 import { claudeAdapter } from './commands/ui/chat/parse-claude.ts';
 import { codexAdapter } from './commands/ui/chat/parse-codex.ts';
-import {
-  claudeDenied,
-  claudeLinked,
-  claudeRules,
-  codexFilesystem,
-  codexTrust,
-} from './commands/ui/chat/permissions.ts';
+import { claudeDenied, claudeLinked, claudeRules } from './commands/ui/chat/permissions.ts';
 import { buildArgs } from './commands/ui/chat/prompt.ts';
 import { ChatEngine } from './commands/ui/chat/turn.ts';
 import { turnArgs } from './commands/ui/chat/turn-input.ts';

@@ -6,6 +6,7 @@ import {
   type CoreEnv,
   coreEnvSchema,
   defineEnv,
+  frameSizes,
   isContainer,
   type Scene,
   type Scenes,
@@ -89,6 +90,7 @@ export interface Setup {
     SnapshotOptions,
     | 'scenes'
     | 'locales'
+    | 'frames'
     | 'urls'
     | 'dir'
     | 'scene'
@@ -156,6 +158,7 @@ export async function setup(flags: SetupFlags, servers: Servers): Promise<Setup>
     options: {
       scenes,
       locales: product.locales,
+      frames: frameSizes(product),
       urls,
       dir,
       scene,

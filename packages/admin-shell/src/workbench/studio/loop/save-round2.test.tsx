@@ -149,8 +149,13 @@ describe.each(['en', 'es'])('FU35 final save journeys (%s)', (locale) => {
       if ((checkbox as HTMLInputElement).checked !== (checkbox === selected))
         fireEvent.click(checkbox);
     }
-    click(t('studio.save.review'));
-    fireEvent.click(await screen.findByRole('button', { name: t('studio.save.confirm') }, slow));
+    await saveShown();
+  }
+  /** The list's one Save, once the ticked files' fingerprint is known. */
+  async function saveShown() {
+    const button = await screen.findByRole('button', { name: t('studio.save.confirm') }, slow);
+    await waitFor(() => expect(button).toHaveProperty('disabled', false), slow);
+    fireEvent.click(button);
   }
   it('saves newly generated snapshot files before the next Record', async () => {
     const f = fixture();
@@ -174,7 +179,7 @@ describe.each(['en', 'es'])('FU35 final save journeys (%s)', (locale) => {
       return { ok: true };
     });
     render(<ServedPrototype state={state} actions={f.actions} />, { wrapper: Wrapper });
-    fireEvent.click(await screen.findByRole('button', { name: t('studio.loop.snapshot.save') }));
+    // The unsaved source lists its files by itself.
     await reviewAndSave('a.ts');
     await waitFor(
       () =>
@@ -251,17 +256,17 @@ describe.each(['en', 'es'])('FU35 final save journeys (%s)', (locale) => {
     render(<ServedPrototype state={loopFacts()} actions={f.actions} />, {
       wrapper: Wrapper,
     });
-    fireEvent.click(await screen.findByRole('button', { name: t('studio.loop.snapshot.save') }));
+    // Unsaved scenes list their files by themselves, ticked.
     expect(await screen.findByRole('checkbox', { name: /a.ts/ }, slow)).toHaveProperty(
       'checked',
       true,
     );
-    click(t('studio.save.review'));
-    fireEvent.click(await screen.findByRole('button', { name: t('studio.save.confirm') }, slow));
+    await saveShown();
     await screen.findByText(t('studio.save.state.changed'), {}, slow);
     const save = vi.mocked(f.actions.save);
-    const firstFingerprint = save.mock.calls.at(-1)?.[1];
-    const refused = await save.mock.results.at(-1)?.value;
+    const sent = save.mock.calls.findIndex(([, proof]) => proof);
+    const firstFingerprint = save.mock.calls[sent]?.[1];
+    const refused = await save.mock.results[sent]?.value;
     expect(refused).toMatchObject({
       ok: false,
       changed: ['a.ts'],
@@ -280,16 +285,18 @@ describe.each(['en', 'es'])('FU35 final save journeys (%s)', (locale) => {
     expect(screen.queryByText(t('studio.save.state.saved'))).toBeNull();
     expect(screen.queryByText(t('studio.save.state.recovery'))).toBeNull();
     expect(f.actions.run).not.toHaveBeenCalledWith('version:C-001');
+    // The new list's own fingerprint is asked by itself, so one more Save can commit it.
+    const button = screen.getByRole('button', { name: t('studio.save.confirm') });
+    await waitFor(() => expect(button).toHaveProperty('disabled', false), slow);
     const calls = vi.mocked(f.actions.save).mock.calls.length;
+    expect(calls).toBe(sent + 2);
     expect(screen.getByText(t('studio.save.reviewWhy'))).toBeTruthy();
     expect(screen.getByRole('button', { name: recordLabel })).toHaveProperty('disabled', true);
     click(recordLabel);
     await act(async () => {});
     expect(vi.mocked(f.actions.save).mock.calls.length).toBe(calls);
     expect(f.actions.run).not.toHaveBeenCalledWith('version:C-001');
-    // Review the formatted bytes before confirming a new fingerprint.
-    click(t('studio.save.review'));
-    await screen.findByRole('button', { name: t('studio.save.confirm') }, slow);
+    // The formatted bytes have their own fingerprint before the one more Save.
     const reviewed = await save.mock.results.at(-1)?.value;
     expect(reviewed?.preview).toEqual(['a.ts']);
     expect(reviewed?.fingerprint).toMatch(/^[a-f0-9]{64}$/);
@@ -333,18 +340,17 @@ describe.each(['en', 'es'])('FU35 final save journeys (%s)', (locale) => {
     const f = fixture();
     f.put('draft.ts');
     render(<ServedPrototype state={loopFacts()} actions={f.actions} />, { wrapper: Wrapper });
-    fireEvent.click(await screen.findByRole('button', { name: t('studio.loop.snapshot.save') }));
     expect(await screen.findByRole('checkbox', { name: /draft\.ts/ }, slow)).toHaveProperty(
       'checked',
       true,
     );
-    click(t('studio.save.review'));
-    await screen.findByRole('button', { name: t('studio.save.confirm') }, slow);
+    const shown = await screen.findByRole('button', { name: t('studio.save.confirm') }, slow);
+    await waitFor(() => expect(shown).toHaveProperty('disabled', false), slow);
     unlinkSync(join(f.root, 'draft.ts'));
     click(t('studio.save.confirm'));
     await screen.findByText(t('studio.save.state.changed'), {}, slow);
     expect(screen.getByRole('button', { name: recordLabel })).toHaveProperty('disabled', true);
-    expect(screen.getByRole('button', { name: t('studio.save.review') })).toHaveProperty(
+    expect(screen.getByRole('button', { name: t('studio.save.confirm') })).toHaveProperty(
       'disabled',
       true,
     );

@@ -111,7 +111,7 @@ function SampleRelease({
               {t('studio.later.rel.approve')}
             </RightAction>
           </Row>
-          <Place id="approve:release" />
+          <Place id="approve:release" subject={{ release: r.version }} />
           <Place id="side:release" />
         </Panel>
       </div>

@@ -1,7 +1,7 @@
 import type { StudioState } from '@buffcore/contracts/workbench';
 import { createI18n } from '@buffcore/i18n';
 import { I18nProvider } from '@buffcore/i18n/react';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { expect, it, vi } from 'vitest';
 import { studioSample } from '../../../../../../apps/playground/prototype/studio-sample.ts';
@@ -249,7 +249,7 @@ it.each(['brief', 'plan', 'journeys'] as const)(
     state.plan.unsaved = [file];
     const post = vi.fn(async () => ({ ok: true, commit: 'abc1234', files: [file] }));
     const r = served(page, state, post);
-    fireEvent.click(screen.getByRole('button', { name: 'Save this step' }));
+    // The step's own unsaved files list themselves; this server answers the list with a commit.
     await screen.findByText('abc1234');
     expect(r.post).toHaveBeenCalledExactlyOnceWith('/api/save', { step: page });
     if (page !== 'journeys') {
@@ -269,6 +269,8 @@ it.each(['missing field', 'failed read'] as const)(
       .mockResolvedValueOnce({ ok: false, detail: 'Git did not save this step.' })
       .mockResolvedValueOnce({ ok: true, commit: 'abc1234', files: ['plan/brief.md'] });
     if (reason === 'missing field') delete state.plan.unsaved;
+    // A read that worked first (nothing to save), then failed: no list is asked for by itself.
+    else state.plan.unsaved = [];
     const r = served('brief', state, post);
     if (reason === 'failed read') {
       const plan = { ...state.plan };
@@ -306,19 +308,16 @@ it('served save failure retains the files and keeps Next waiting', async () => {
     .mockResolvedValueOnce({ ...preview, preview: files })
     .mockResolvedValueOnce({ ok: false, detail: 'Git could not save these files.' });
   const r = served('brief', facts(), post);
-  fireEvent.click(screen.getByRole('button', { name: 'Save this step' }));
   fireEvent.click(await screen.findByRole('checkbox', { name: 'plan/notes.md' }));
-  fireEvent.click(screen.getByRole('button', { name: 'I reviewed this file set' }));
-  fireEvent.click(await screen.findByRole('button', { name: 'Save this reviewed set' }));
+  const save = screen.getByRole('button', { name: 'Save' });
+  await waitFor(() => expect(save).toHaveProperty('disabled', false));
+  fireEvent.click(save);
   await screen.findByText('Git could not save these files.');
   expect(post).toHaveBeenLastCalledWith('/api/save', { step: 'brief', fingerprint: 'a', files });
-  // The person's selection survives the failure, ready to review and save again.
+  // The person's selection survives the failure, ready to save again.
   for (const file of files)
     expect(screen.getByRole('checkbox', { name: file })).toHaveProperty('checked', true);
-  expect(screen.getByRole('button', { name: 'I reviewed this file set' })).toHaveProperty(
-    'disabled',
-    false,
-  );
+  expect(screen.getByRole('button', { name: 'Save' })).toHaveProperty('disabled', false);
   expect(screen.getByRole('button', { name: /Looks right/ })).toHaveProperty('disabled', true);
   expect(r.onStep).not.toHaveBeenCalled();
 });
@@ -337,7 +336,9 @@ it('served Read C-002 opens its row read only and closes it without a mutation',
   expect(screen.queryByText('Open the list')).toBeNull();
 });
 it('served text questions show a hint without sending or starting a turn', () => {
-  const brief = served('brief');
+  const state = facts();
+  state.plan.unsaved = [];
+  const brief = served('brief', state);
   expect(screen.getByText('Who can read notes?')).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'Answer in chat' })).toBeNull();
   fireEvent.click(screen.getByText('Answer in the chat on the right'));

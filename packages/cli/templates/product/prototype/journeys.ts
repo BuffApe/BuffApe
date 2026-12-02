@@ -11,6 +11,7 @@ export const journeys: readonly PrototypeJourney<State, Screen, Action>[] = [
   {
     key: 'j1',
     title: 'prototype.journey.firstRun',
+    role: 'prototype.role.member',
     base: 'signed-out',
     steps: [
       {
@@ -33,6 +34,7 @@ export const journeys: readonly PrototypeJourney<State, Screen, Action>[] = [
   {
     key: 'j2',
     title: 'prototype.journey.language',
+    role: 'prototype.role.member',
     base: 'home',
     steps: [
       {
@@ -56,6 +58,7 @@ export const journeys: readonly PrototypeJourney<State, Screen, Action>[] = [
   {
     key: 'j3',
     title: 'prototype.journey.activity',
+    role: 'prototype.role.owner',
     base: 'activity',
     steps: [
       {

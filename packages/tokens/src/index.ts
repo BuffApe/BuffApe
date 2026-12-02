@@ -6,6 +6,13 @@ import { warm } from './themes/warm.ts';
 
 export { checkTheme, contrastRatio, setAsideWords } from './checks.ts';
 export { extendTheme, type ThemeOverrides } from './extend.ts';
+export {
+  type FontFile,
+  fontFaceCss,
+  fontFileSuffix,
+  themeFamilies,
+  themeFontFiles,
+} from './font-files.ts';
 export { cssFontFamily, isSystemFont } from './fonts.ts';
 export { toCss } from './outputs/css.ts';
 export { type NativeTheme, scaleNative, toNative } from './outputs/native.ts';

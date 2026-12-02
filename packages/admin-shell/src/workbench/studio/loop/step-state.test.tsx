@@ -7,7 +7,7 @@ import { stepState } from './step-state.ts';
 import { usePrototypeRecord } from './usePrototypeRecord.ts';
 import type { ReviewedSave } from './useReviewedSave.ts';
 
-it.each([undefined, 'saved', 'reviewed'] as const)(
+it.each([undefined, 'saved', 'preview'] as const)(
   'keeps invalid existing content drafted with review %s, then accepts corrected facts',
   (phase) => {
     const file = 'plan/structure.md';
@@ -15,7 +15,7 @@ it.each([undefined, 'saved', 'reviewed'] as const)(
     const invalid = stepState('structure', [], review, true, false);
     expect(invalid.progress).toBe('drafted');
     expect(invalid.saved).toBe(false);
-    expect(invalid.review).toBe(phase === 'reviewed' ? review : undefined);
+    expect(invalid.review).toBe(phase === 'preview' ? review : undefined);
     const corrected = stepState('structure', [], undefined, true, true);
     expect(corrected.progress).toBe('saved');
     expect(corrected.saved).toBe(true);
@@ -39,7 +39,6 @@ it('uses one step × phase × left-out × protected table, including the Record 
   const phases: [ReviewedSave['phase'], boolean, boolean, boolean][] = [
     ['loading', false, true, false],
     ['preview', false, true, false],
-    ['reviewed', false, true, false],
     ['changed', false, true, false],
     ['saving', false, true, false],
     ['refused', false, true, false],
@@ -75,7 +74,7 @@ it('uses one step × phase × left-out × protected table, including the Record 
         });
       }
     }
-    for (const phase of [undefined, 'preview', 'reviewed', 'changed', 'saved'] as const) {
+    for (const phase of [undefined, 'preview', 'changed', 'saved'] as const) {
       const review = phase && {
         phase,
         files: [],
@@ -83,8 +82,10 @@ it('uses one step × phase × left-out × protected table, including the Record 
         other: ['friction.md'],
       };
       const result = stepState(step, [], review);
-      expect(result.saved, `${step}/empty/${phase}`).toBe(poll || phase === 'saved');
-      expect(!!result.review).toBe(!!phase && !poll);
+      // Brand's own list offering none is clean, like a polled step's.
+      const none = poll || (step === 'brand' && !!phase);
+      expect(result.saved, `${step}/empty/${phase}`).toBe(none || phase === 'saved');
+      expect(!!result.review).toBe(!!phase && !none);
       expect(result.reopen).toBe(false);
     }
     if (poll && own) {
@@ -113,8 +114,7 @@ it('uses one step × phase × left-out × protected table, including the Record 
   const wrapper = ({ children }: { children: ReactNode }) => <LoopLocale>{children}</LoopLocale>;
   const hook = renderHook(() => usePrototypeRecord(actions, 'C-001', undefined), { wrapper });
   await act(async () => hook.result.current.record());
-  act(() => hook.result.current.result.review?.toggle(own));
-  await act(async () => hook.result.current.result.review?.review());
+  await act(async () => hook.result.current.result.review?.toggle(own));
   await act(async () => hook.result.current.result.review?.confirm());
   expect(hook.result.current.result.review).toBeUndefined();
   expect(hook.result.current.result.saved).toBe(false);

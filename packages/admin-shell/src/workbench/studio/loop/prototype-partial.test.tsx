@@ -31,7 +31,6 @@ it.each(['en', 'es'])(
       partial,
       { ok: true, files: [kept], other: [own], commit: 'first' },
       rest,
-      rest,
       { ok: true, files: [own], other: [], commit: 'second' },
     ];
     let saves = 0;
@@ -54,14 +53,16 @@ it.each(['en', 'es'])(
       </LoopLocale>,
     );
     const save = () => screen.getByRole('button', { name: t('studio.loop.planning.save.button') });
+    const saveShown = async () => {
+      const button = await screen.findByRole('button', { name: t('studio.save.confirm') });
+      await waitFor(() => expect(button).toHaveProperty('disabled', false));
+      fireEvent.click(button);
+    };
     const approve = () =>
       screen.getByRole('button', { name: t('studio.loop.proto.approve', { version: 'v2' }) });
-    fireEvent.click(
-      await screen.findByRole('button', { name: t('studio.loop.planning.save.button') }),
-    );
+    // The unsaved source lists its files by itself; unticking one asks for the new list's check.
     fireEvent.click(await screen.findByRole('checkbox', { name: own }));
-    fireEvent.click(screen.getByRole('button', { name: t('studio.save.review') }));
-    fireEvent.click(await screen.findByRole('button', { name: t('studio.save.confirm') }));
+    await saveShown();
     await waitFor(() =>
       expect(screen.queryByRole('button', { name: t('studio.save.confirm') })).toBeNull(),
     );
@@ -72,8 +73,7 @@ it.each(['en', 'es'])(
     expect(post.mock.calls.some(([path]) => path === '/api/approve')).toBe(false);
     fireEvent.click(save());
     expect(await screen.findByRole('checkbox', { name: own })).toHaveProperty('checked', true);
-    fireEvent.click(screen.getByRole('button', { name: t('studio.save.review') }));
-    fireEvent.click(await screen.findByRole('button', { name: t('studio.save.confirm') }));
+    await saveShown();
     await screen.findByText(t('studio.save.state.saved'));
     await waitFor(() => expect(approve()).toHaveProperty('disabled', false));
     expect(post.mock.calls.some(([path]) => path === '/api/run')).toBe(false);

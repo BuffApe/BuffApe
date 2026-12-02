@@ -6,6 +6,7 @@ import { Icon } from '../../../components/Icon.tsx';
 import { captionText } from '../../../components/styles.ts';
 import { usePlaces } from '../../app/places.ts';
 import type { AgentCard, StudioFrameProps, StudioPage } from '../types.ts';
+import { HostRailEntries } from './HostRailEntries.tsx';
 import { LoopSteps } from './LoopSteps.tsx';
 import { Place } from './Place.tsx';
 import { AgentFoot, FOUNDATIONS, PLACES, PlaceList } from './PlaceList.tsx';
@@ -134,6 +135,7 @@ export function StudioRail(props: RailProps) {
         <RailFoot agent={product.agent} loop={rail.form === 'loop'} onGo={go} />
       )}
       <Place id="page" />
+      <HostRailEntries collapsed={collapsed} />
       <Place id="rail.end" />
     </nav>
   );

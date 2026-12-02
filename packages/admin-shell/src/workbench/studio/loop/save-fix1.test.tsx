@@ -35,7 +35,7 @@ it.each(['en', 'es'])(
     expect(onStep).toHaveBeenCalledOnce();
     expect(post).not.toHaveBeenCalled();
     ui.rerender(view('plan'));
-    fireEvent.click(screen.getByRole('button', { name: t('studio.loop.planning.save.button') }));
+    // The step's own unsaved files list themselves, ticked: no click before the one Save.
     expect(await screen.findByRole('checkbox', { name: 'plan/Roadmap.md' })).toHaveProperty(
       'checked',
       true,
@@ -64,7 +64,6 @@ it.each(['en', 'es'])(
       </LoopLocale>
     );
     const ui = render(view(state));
-    fireEvent.click(screen.getByRole('button', { name: t('studio.loop.planning.save.button') }));
     await screen.findByText(t('studio.loop.planning.save.clean'));
     expect(screen.getByRole('button', { name: t('studio.loop.brief.next') })).toHaveProperty(
       'disabled',
@@ -76,9 +75,9 @@ it.each(['en', 'es'])(
       'disabled',
       true,
     );
-    expect(
-      screen.getByRole('button', { name: t('studio.loop.planning.save.button') }),
-    ).toBeTruthy();
+    // A fresh poll listing the Brief lists its files again by itself.
+    expect(post).toHaveBeenCalledTimes(2);
+    await screen.findByText(t('studio.loop.planning.save.clean'));
   },
 );
 
@@ -92,7 +91,6 @@ it.each(['en', 'es'])('%s: completed file lists name saved files', (locale) => {
           files: ['plan/brief.md'],
           candidates: [],
           toggle: vi.fn(),
-          review: vi.fn(),
           confirm: vi.fn(),
           reload: vi.fn(),
         }}

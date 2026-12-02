@@ -50,6 +50,35 @@ export const chatSchema = z.object({
       turn: z.string().min(1).max(128),
     })
     .optional(),
+  /**
+   * The running turn is paused on a command outside its step's list (or a limit that needs a
+   * click): the person answers Allow once, Always allow in this step, or Don't allow.
+   */
+  asking: z
+    .object({
+      id: z.uuid(),
+      tool: z.string().min(1).max(80),
+      command: z.string().min(1).max(2000),
+      /** The programs outside the step's list, named in the card and in a refusal. */
+      parts: z.array(z.string().max(300)).max(20),
+      /** Only Allow once is offered: a network download, or a call no rule can name exactly. */
+      once: z.boolean().optional(),
+      /**
+       * Why the limits could not vouch for the command, so it asks even under Never ask: its text
+       * mentions a limit (`mention` names it), a pattern in it could reach one (`pattern`, with
+       * `mention` naming what it could reach), or it was too long or nested to read, has a
+       * here-document that never ends, feeds a shell its script on standard input, or runs text
+       * as a command (`Invoke-Expression`).
+       */
+      unsure: z
+        .object({
+          why: z.enum(['mention', 'pattern', 'budget', 'heredoc', 'stdin', 'expression']),
+          mention: z.string().min(1).max(80).optional(),
+        })
+        .optional(),
+      at: z.iso.datetime(),
+    })
+    .optional(),
   messages: z.array(
     z.object({
       from: z.enum(['you', 'agent', 'system']),
@@ -99,6 +128,11 @@ export const chatSchema = z.object({
               count: z.number().int().positive().optional(),
             })
             .optional(),
+          /** Prototype scenes whose view files the turn wrote: the reply links to each in the preview. */
+          scenes: z
+            .array(z.object({ key: z.string().min(1).max(100), title: z.string().max(200) }))
+            .max(8)
+            .optional(),
         })
         .optional(),
     }),
@@ -146,4 +180,9 @@ export const stopAnswer = z.object({ ok: z.literal(true), confirmation: z.string
 export const allowFolderBody = z
   .object({ at: z.number().int().nonnegative().max(100_000) })
   .strict();
+/** A person's answer to the paused turn's permission card; `id` is the card's, from `asking`. */
+export const permissionAnswerBody = z
+  .object({ id: z.uuid(), answer: z.enum(['once', 'always', 'deny']) })
+  .strict();
+export const permissionAnswerReply = z.object({ ok: z.literal(true) });
 export const allowFolderAnswer = z.object({ ok: z.literal(true), path: z.string() });

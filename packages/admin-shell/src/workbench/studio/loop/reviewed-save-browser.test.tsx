@@ -83,7 +83,6 @@ it.each(['en', 'es'])(
           },
           earlierSnapshots: [files[4]],
           toggle: noop,
-          review: noop,
           confirm: noop,
           reload: noop,
         };

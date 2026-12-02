@@ -1,0 +1,28 @@
+import type { en } from './limits.en.ts';
+
+export const es: Record<keyof typeof en, string> = {
+  'limits.secrets':
+    '`{part}` no está permitido aquí: llega a una carpeta de accesos o claves. Trabaja sin ella.',
+  'limits.deploy': '`{part}` no está permitido aquí: solo una persona publica, desde el estudio.',
+  'limits.push':
+    '`{part}` no está permitido aquí: el estudio guarda y comparte el trabajo, no el agente.',
+  'limits.settings':
+    '`{part}` no está permitido aquí: los ajustes de producción quedan en manos de una persona.',
+  'limits.download': '`{part}` descarga de la red: la persona debe permitirlo, y no lo hizo.',
+  'limits.unsure.mention':
+    'Este comando menciona `{mention}` y el estudio no pudo saber si lo ejecuta: la persona debe permitirlo, y no lo hizo.',
+  'limits.unsure.pattern':
+    'Este comando usa un patrón que podría llegar a `{mention}`; el estudio no pudo saberlo: la persona debe permitirlo, y no lo hizo. Nombra los archivos que necesitas.',
+  'limits.unsure.budget':
+    'Este comando es demasiado largo o anidado para que el estudio lo lea: la persona debe permitirlo, y no lo hizo. Ejecuta comandos más cortos, de uno en uno.',
+  'limits.unsure.heredoc':
+    'Un here-document de este comando nunca llega a su línea final, así que el estudio no pudo saber qué se ejecuta después: la persona debe permitirlo, y no lo hizo.',
+  'limits.unsure.stdin':
+    'Este comando pasa a un shell o intérprete su script por la entrada estándar, que el estudio no puede leer: la persona debe permitirlo, y no lo hizo. Ejecuta el comando directamente.',
+  'limits.unsure.expression':
+    '`Invoke-Expression` (`iex`) ejecuta texto como comando, así que el estudio no pudo saber qué ejecuta: la persona debe permitirlo, y no lo hizo.',
+  'limits.outside': '`{parts}` no está permitido aquí; ejecuta `{allowed}` solo.',
+  'limits.refused': 'La persona no permitió `{parts}`. Haz el trabajo de otra forma, o pregúntale.',
+  'limits.unreadable': 'El estudio no pudo leer esta llamada, así que no se ejecutó.',
+  'limits.ended': 'Nadie respondió a tiempo, así que `{parts}` no se ejecutó.',
+};

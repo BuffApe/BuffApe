@@ -1,7 +1,6 @@
 import { useT } from '@buffcore/i18n/react';
 import { useState } from 'react';
 import { useLayout } from '../frame/layout.ts';
-import { Place } from '../frame/Place.tsx';
 import { CanvasBar } from './CanvasBar.tsx';
 import { ControlReason } from './ControlReason.tsx';
 import { Canvas, Parts } from './ProtoCanvas.tsx';
@@ -74,7 +73,6 @@ function JourneyColumn(props: WorkingProps & { narrow: boolean }) {
       {show && (
         <ProtoJourneys {...props} step={view.step} journey={view.journey} playing={view.playing} />
       )}
-      <Place id="side:prototype" />
     </ControlReason>
   );
 }

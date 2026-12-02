@@ -1,19 +1,15 @@
 // The workbench's page and JSON API: local Host/token guards, or the host's sign-in per request.
-import { existsSync, realpathSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { resolve } from 'node:path';
-import type { CommandRun, PlannedChange } from '@buffcore/admin-shell/workbench';
-import { type HostPartSources, workbenchApi } from '@buffcore/contracts/workbench';
+import type { PlannedChange } from '@buffcore/admin-shell/workbench';
+import { workbenchApi } from '@buffcore/contracts/workbench';
 import { migrationRoute } from '../migrate-create-protocol.ts';
 import { MilestoneVersionsPending } from '../prototype/milestone-key.ts';
-import { snapshotsDir } from '../prototype/report.ts';
-import { cleanSnapshotChild } from '../prototype/snapshot-storage.ts';
 import type { HostApproval } from './approval-authority.ts';
 import { scrubLaunchIds } from './chat/launch-ids.ts';
 import type { TurnMigrations } from './chat/migration-turn.ts';
 import { exchangeCode, type LocalCode } from './code.ts';
-import { type CommandSpec, commandFor } from './commands.ts';
+import type { CommandSpec } from './commands.ts';
 import { studioFont } from './fonts.ts';
 import { allowedHost, allowedToken } from './guard.ts';
 import {
@@ -29,14 +25,14 @@ import {
 import type { SaveConfiguration } from './host-save.ts';
 import type { HostMerge } from './merge-authority.ts';
 import type { OutsideConfiguration } from './outside.ts';
-import { pageHtml } from './page.ts';
+import { type HostPageOptions, pageHtml } from './page.ts';
 import { localStudioOrigin } from './prototype-origin.ts';
 import { matchRoute, sendPng, type UiRoute } from './routes.ts';
 import type { Runner } from './runner.ts';
 import { coreRoutes } from './server-core.ts';
 import { checkedUiOptions } from './server-options.ts';
 import { localListener, migrationSignal, requestContext } from './server-request.ts';
-import { captureRecordedRun, type DiagnosticRun } from './snapshot-diagnostics.ts';
+import { runnerKey, snapshotRunners } from './snapshot-runners.ts';
 import type { Stack } from './stack.ts';
 import { studioT } from './studio-messages.ts';
 
@@ -55,6 +51,7 @@ export { type AgentTurn, Runner, type Start } from './runner.ts';
 export { coreRoutes, stateAccess } from './server-core.ts';
 export { listenLocal } from './server-request.ts';
 export type { DiagnosticRun, StoredRuns } from './snapshot-diagnostics.ts';
+export { recordPrototypeRun, runPrototypeSnapshot } from './snapshot-runners.ts';
 export { diagnosticsView, runView, visibleRuns } from './snapshot-view.ts';
 export { Stack } from './stack.ts';
 export { studioRoutes } from './studio-routes.ts';
@@ -68,7 +65,7 @@ export interface Plan {
   prototypeHome: boolean;
 }
 
-export interface UiServerOptions extends SaveConfiguration, OutsideConfiguration {
+export interface UiServerOptions extends SaveConfiguration, OutsideConfiguration, HostPageOptions {
   turnMigrations?: TurnMigrations;
   snapshotLimits?: CommandSpec['limits'];
   /** Required for local use; ignored when the host supplies signIn. */
@@ -80,8 +77,6 @@ export interface UiServerOptions extends SaveConfiguration, OutsideConfiguration
   approval?: HostApproval;
   merge?: HostMerge;
   mergeTimeoutMs?: number;
-  /** Trusted modules served by the host, at five existing places. Requires signIn. */
-  hostParts?: HostPartSources;
   /** Host-owned isolation boundary; never inferred from product inputs. */
   contained?: boolean;
   product: string;
@@ -99,71 +94,6 @@ const LOCAL_PAGE_HEADERS = {
   'x-frame-options': 'DENY',
   'referrer-policy': 'no-referrer',
 };
-const snapshotRunners = new Map<string, Runner>();
-const runnerKey = (root: string) => (existsSync(root) ? realpathSync.native(root) : resolve(root));
-type DiagnosticId =
-  | 'snapshot'
-  | 'post-merge'
-  | `snapshot:${string}`
-  | `post-merge:${string}`
-  | `snapshot-check:${string}`
-  | `compare:${string}`;
-export function recordPrototypeRun<T extends string>(
-  root: string,
-  id: T,
-  run?: T extends DiagnosticId ? DiagnosticRun : CommandRun | DiagnosticRun,
-): void {
-  snapshotRunners.get(runnerKey(root))?.record(id, run);
-}
-
-/** Autopilot starts its own fresh run on the same runner as the person's Snapshot command. */
-export function runPrototypeSnapshot(
-  root: string,
-  signal?: AbortSignal,
-  id = 'snapshot',
-  options?: {
-    cwd: string;
-    scenes?: readonly string[];
-    commit?: string;
-    command?: string;
-    json?: boolean;
-    limits?: CommandSpec['limits'];
-    snapshotRunId?: string;
-    /** Keep only the problems the result lists, not the progress lines the tool printed. */
-    listedOnly?: boolean;
-    onSnapshotProgress?: CommandSpec['onSnapshotProgress'];
-  },
-): Promise<DiagnosticRun | undefined> {
-  const runner = snapshotRunners.get(runnerKey(root));
-  const spec = options?.command
-    ? { program: 'shell' as const, args: [options.command], json: options.json ?? false }
-    : commandFor('snapshot', { seeds: [], changes: [], scenes: options?.scenes });
-  if (!runner || !spec) return Promise.resolve(undefined);
-  const child = options
-    ? {
-        ...spec,
-        cwd: options.cwd,
-        validationCommit: options.commit,
-        limits: options.limits,
-        onSnapshotProgress: options.onSnapshotProgress,
-        ...(options.snapshotRunId ? { snapshotRunId: options.snapshotRunId } : {}),
-      }
-    : spec;
-  return new Promise((resolve) => {
-    const finish = async () => {
-      const run = runner.all()[id];
-      if (options?.snapshotRunId) {
-        // Leftover folders are tidied here, not judged: a child that published its whole snapshot
-        // passed, and a folder that cannot be removed now is removed by the next recovery.
-        await cleanSnapshotChild(snapshotsDir(options.cwd), options.snapshotRunId).catch(() => {});
-      }
-      resolve(run ? captureRecordedRun(options?.cwd ?? root, run) : undefined);
-    };
-    const started = runner.run(id, child, finish, signal);
-    if (!started) resolve(undefined);
-  });
-}
-
 function send(
   res: ServerResponse,
   status: number,
@@ -252,7 +182,7 @@ async function handleRequest(
     return send(
       res,
       200,
-      pageHtml(options.product, options.hostParts, !options.signIn),
+      pageHtml(options.product, options.hostParts, !options.signIn, options.theme),
       'text/html',
       headers,
     );

@@ -25,8 +25,8 @@ Before choosing a direction, study real products. If the person already gave a b
 
 1. **Collect pictures.** About 10 to 25 products: the ones the product's buyers already use, and modern products they admire. Take each at a computer width (1440) and a phone width (390), plus one inner page.
 2. **Capture politely.** Read each site's `robots.txt` first and skip any page it closes. Skip any page behind a bot check or a login; never work around it. Hide cookie banners with CSS rather than clicking them. Note every skip.
-3. **Keep the pictures private.** They stay out of the repository, in a local folder that git ignores, and are never published.
-4. **Write `design/study.md`** from the pictures: what buyers expect (the patterns that repeat), what they admire, what looks dated, and the gap this product can own.
+3. **Keep the pictures private.** They stay outside the repository (a folder of the person's, never committed) and are never published.
+4. **Write `design/references.md`** from the pictures, and keep it: what buyers expect (the patterns that repeat), what they admire, what looks dated, and the gap this product can own; then each picture's path on this computer and what it shows (`~/refs/acme/home-1440.png`: a calm dashboard, one number first; a path in backticks or as a link), never the pictures themselves. `ape-prototype` reads it before drawing and `ape-critique` looks there first for references; `ape design check` notes a listed path that no longer exists.
 
 Learn patterns; copy no brand. No logo, name, color or layout is lifted from a single product.
 
@@ -34,7 +34,7 @@ Learn patterns; copy no brand. No logo, name, color or layout is lifted from a s
 
 Five original starting directions are in `references/directions/`: **Clear and calm** (tools and dashboards), **Warm and human** (people and services), **Technical and precise** (developers and operators), **Bold and playful** (creators and consumers), **Editorial and considered** (writing and taste). Each is a short `DESIGN.md` with a voice and a starting palette.
 
-1. Read the brief, the journeys and `design/study.md`. With the person, choose the direction that fits the audience, the jobs and the study, or adjust one, or bring a brand.
+1. Read the brief, the journeys and `design/references.md`. With the person, choose the direction that fits the audience, the jobs and the study, or adjust one, or bring a brand.
 2. Put the chosen direction into `design/DESIGN.md`, in the product's own words; put its values into `design/theme.ts` (the brand ramp, fonts, radius) and add the product's details. `manifest.json` names the product.
 3. Run `pnpm ape design check`; then the snapshot; then `ape-critique` when the look changes.
 

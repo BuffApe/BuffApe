@@ -6,7 +6,7 @@ import { briefHasContent, briefProps } from '../../app/loop.ts';
 import { stepWaiting } from '../../app/loop-stage.ts';
 import type { StudioPage } from '../types.ts';
 import { nextReason } from './SaveStep.tsx';
-import { usePlanningSave } from './usePlanningSave.ts';
+import { useListOnArrival, usePlanningSave, viewerCanBuild } from './usePlanningSave.ts';
 
 interface Props {
   state: StudioState;
@@ -42,6 +42,7 @@ export function usePlanningDraft({ state, page, actions, onStep }: Props) {
     state.chats?.some((chat) => chat.title === step && !chat.change && chat.state === 'running') ??
     false;
   const draft = usePlanningSave(state, step, actions, writing);
+  useListOnArrival(draft, step, state.plan?.unsaved, viewerCanBuild(state));
   const hasContent = planningContent(state, page);
   draft.why = writing
     ? t('studio.loop.planning.why.writing', { agent: briefProps(state).product.agent.name })

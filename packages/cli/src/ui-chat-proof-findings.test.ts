@@ -15,6 +15,7 @@ const design = [
   'pnpm ape prototype data:*',
   'pnpm ape prototype version:*',
   'pnpm ape prototype export:*',
+  'pnpm format',
 ];
 const validation = [
   'pnpm ape design check:*',

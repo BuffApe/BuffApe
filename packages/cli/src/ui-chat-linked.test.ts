@@ -5,14 +5,13 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { type Chat, WORK } from '@buffcore/contracts/workbench';
 import { afterAll, afterEach, expect, it, vi } from 'vitest';
+import { codexFilesystem, withLinkedPermissions } from './commands/ui/chat/codex-permissions.ts';
 import * as linked from './commands/ui/chat/linked.ts';
 import { linkedPackages } from './commands/ui/chat/linked.ts';
 import {
   claudeLinked,
-  codexFilesystem,
   SHIM_PERMISSION_ARGS,
   shimPermissionArgs,
-  withLinkedPermissions,
 } from './commands/ui/chat/permissions.ts';
 import { agentStart } from './commands/ui/chat/process.ts';
 import { buildArgs, composePrompt } from './commands/ui/chat/prompt.ts';

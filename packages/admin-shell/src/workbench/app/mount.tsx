@@ -1,5 +1,6 @@
 import { createI18n, matchLocale } from '@buffcore/i18n';
 import { I18nProvider } from '@buffcore/i18n/react';
+import type { Theme } from '@buffcore/tokens';
 import { useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { resolvePageMode } from '../../appearance.ts';
@@ -14,9 +15,11 @@ import { StudioApp, type StudioAppProps } from './StudioApp.tsx';
 export type StudioMountProps = Omit<StudioAppProps, 'dark' | 'onDark'> & {
   /** The local CLI or host's choice; absent it, the browser chooses. */
   locale?: string;
+  /** A host's theme, checked before it gets here (`createUiServer({ theme })`); absent, the studio's own. */
+  theme?: Theme;
 };
 
-export function StudioRoot({ locale, ...props }: StudioMountProps) {
+export function StudioRoot({ locale, theme: hostTheme, ...props }: StudioMountProps) {
   const translator = useMemo(
     () =>
       createI18n({
@@ -29,7 +32,7 @@ export function StudioRoot({ locale, ...props }: StudioMountProps) {
   return (
     <I18nProvider translator={translator}>
       <PageLook
-        theme={theme}
+        theme={hostTheme ?? theme}
         mode={dark ? 'dark' : 'light'}
         locale={translator.instance.language}
       />

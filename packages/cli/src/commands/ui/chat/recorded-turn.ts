@@ -15,6 +15,8 @@ import type { Active } from './turn-state.ts';
 export function recordTurnEnd(run: Active, failed: boolean, unsaved?: UnsavedTurn): void {
   if (!run.launched || run.startedAt === undefined) return;
   endTurn(run.chat, run.startedAt, run.firstMessage ?? 0, failed, unsaved, run.stopped === true);
+  const end = run.chat.messages.at(-1)?.end;
+  if (end && !failed && !run.stopped && run.scenes?.length) end.scenes = run.scenes;
   endWaiting(run.chat, run.selection?.asked, failed || run.stopped === true);
   // The turn may have edited files: the unsaved list the studio holds is from before it.
   factsChanged('unsaved');

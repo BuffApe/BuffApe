@@ -272,7 +272,7 @@ it.each([
   expect((await snapshot(scenes)).drawn).toEqual(['dynamic', 'plain']);
 });
 
-it('redraws everything for browser, viewport, theme and design changes and when remaking', async () => {
+it('redraws for browser, viewport, theme and design changes and when remaking', async () => {
   const scenes = [picked('plain', 'Plain'), picked('skin', 'Skin', 'admin')];
   commit();
   const first = (await snapshot(scenes, out, 'base')).report;
@@ -284,7 +284,8 @@ it('redraws everything for browser, viewport, theme and design changes and when 
   const width = FRAME_SIZES.phone.width;
   try {
     FRAME_SIZES.phone.width += 1;
-    expect((await snapshot(scenes, out, 'base')).drawn).toEqual(['plain', 'skin']);
+    // A frame's size is its own scenes' input: the console scene is reused.
+    expect((await snapshot(scenes, out, 'base')).drawn).toEqual(['plain']);
   } finally {
     FRAME_SIZES.phone.width = width;
   }

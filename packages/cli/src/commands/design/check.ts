@@ -7,6 +7,8 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { findRoot } from '../../project.ts';
 import { printJson } from '../json.ts';
+import { journeyRoleWarnings } from './journey-roles.ts';
+import { missingReferences } from './references.ts';
 import { type DesignProblem, outsideComponents, rawValues } from './rules.ts';
 import {
   componentFiles,
@@ -32,6 +34,8 @@ export interface DesignCheckResult {
   /** The product's own components, by name. */
   components: string[];
   problems: DesignProblem[];
+  /** Advice that never fails the check: journeys that name no role. */
+  warnings: string[];
 }
 
 const DESIGN = 'design/DESIGN.md';
@@ -217,6 +221,7 @@ async function designHints(root: string, sources: ReadonlyMap<string, string>): 
       const extra = await Promise.all(texts.map((file) => readFile(file, 'utf8')));
       tells.push(...unloadedFonts(fonts, [...sources.values(), ...extra], assets));
     }
+    tells.push(...(await missingReferences(root)));
     return hintLines(tells);
   } catch {
     // Advice is optional. Drop the entire scan if any of it fails.
@@ -256,6 +261,7 @@ export async function designCheck(
     files: [...scanned.map((f) => fromRoot(root, f)), DESIGN, MANIFEST],
     components: components.map(componentName),
     problems,
+    warnings: await journeyRoleWarnings(root),
   };
 }
 
@@ -265,6 +271,7 @@ function print(result: DesignCheckResult): void {
   );
   for (const p of result.problems)
     console.log(`  ${p.rule.padEnd(9)} ${p.file}${p.line ? `:${p.line}` : ''}  ${p.detail}`);
+  for (const warning of result.warnings) console.log(warning);
   console.log(
     result.ok
       ? 'The design system holds: no raw colors, fonts or sizes, every component from it, every component showcased, and its design contract in place.'

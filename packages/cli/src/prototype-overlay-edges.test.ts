@@ -3,7 +3,7 @@ import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { defineScenes } from '@buffcore/config';
+import { defineScenes, FRAME_SIZES } from '@buffcore/config';
 import { themes } from '@buffcore/tokens';
 import type { Browser, Page } from 'playwright-core';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -107,6 +107,7 @@ describe('snapshot overlay look and frame boundaries in Chromium', () => {
     Object.defineProperty(theme.color, 'contrast', { enumerable: false }); // Exactly light then dark.
     return {
       looks: [theme],
+      frames: FRAME_SIZES,
       product: 'neutral',
       first: 'en',
       locales: ['en'],

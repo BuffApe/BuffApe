@@ -1,34 +1,21 @@
-import type { AgentId, Chat, ChatEvent } from '@buffcore/contracts/workbench';
+import type { AgentId, Chat, ChatEvent, Level } from '@buffcore/contracts/workbench';
 import { createI18n, matchLocale } from '@buffcore/i18n';
-import { openCodeWildcard } from '../../agents/patterns.ts';
 import { effectiveLevel } from '../../agents-file.ts';
 import { changeWorktreeGit } from '../../worktree-git-trust.ts';
+import { claudePermissions } from './claude-permissions.ts';
 import { codexOverrides } from './codex-overrides.ts';
 import { codexSettingsChanged } from './codex-settings.ts';
 import { AGENT_DEFS, type ChatImage } from './defs.ts';
 import { scrubLaunchIds } from './launch-ids.ts';
 import { linkedPackages } from './linked.ts';
-import {
-  claudeDenied,
-  claudeLinked,
-  claudeRules,
-  codingCommands,
-  holdFiles,
-  inTree,
-  isPlanning,
-  PLANNING_SETTINGS,
-  turnWriteDenials,
-} from './permissions.ts';
+import { openCodeConfig } from './opencode-config.ts';
+import { codingCommands, inTree, isPlanning } from './permissions.ts';
 import { planningClaudeFolder } from './planning.ts';
 import { en } from './prompt.en.ts';
 import { es } from './prompt.es.ts';
+import type { TurnGuard } from './turn-guard.ts';
 import { type AgentOverrides, turnOverrides } from './turn-overrides.ts';
-import {
-  productVerification,
-  verificationCommands,
-  verificationRules,
-  verifiesProduct,
-} from './verification.ts';
+import { productVerification, verificationCommands, verifiesProduct } from './verification.ts';
 
 const messages = createI18n({ catalogs: [{ en, es }] });
 export const t = (key: string, values?: Record<string, unknown>) =>
@@ -53,6 +40,10 @@ export interface TurnOptions extends AgentOverrides {
   page?: Chat['page'];
   change?: Chat['change'];
   examples?: string;
+  /** The launch's level, Never ask, limits hook and permission tool (Claude only). */
+  guard?: TurnGuard;
+  /** The level in effect, read once per launch: OpenCode's Autopilot approves its own asks. */
+  level?: Level;
 }
 
 export interface ChatAdapter {
@@ -61,6 +52,8 @@ export interface ChatAdapter {
   parse: (line: string) => ChatEvent[];
   /** Only identified top-level assistant text may report this launch's Auto choice. */
   reply?: (line: string) => string | undefined;
+  /** A plain line the studio adds to the chat, read from the CLI's own output. */
+  notice?: (line: string) => string | undefined;
 }
 
 export class TranslatedChatError extends Error {
@@ -79,31 +72,6 @@ export function chatErrorMessage(error: unknown): string {
 export function safeSession(session: string): string {
   if (!/^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/.test(session)) throw chatError('chat.session');
   return session;
-}
-
-function claudePermissions(
-  args: string[],
-  work: Chat['work'],
-  product: string,
-  folder: string,
-  verification: readonly string[],
-): void {
-  const linked = claudeLinked(product);
-  args.splice(
-    5,
-    0,
-    '--permission-mode',
-    isPlanning(work) ? 'dontAsk' : 'acceptEdits',
-    ...(isPlanning(work) ? ['--settings', PLANNING_SETTINGS] : []),
-  );
-  args.push(
-    '--allowedTools',
-    ...claudeRules(work, folder),
-    ...verificationRules(verification),
-    ...linked.allowed,
-  );
-  const denied = [...claudeDenied(work), ...linked.denied];
-  if (denied.length) args.push('--disallowedTools', ...denied);
 }
 
 export function buildArgs(id: AgentId, options: TurnOptions): string[] {
@@ -127,7 +95,7 @@ export function buildArgs(id: AgentId, options: TurnOptions): string[] {
       ? []
       : images.flatMap(({ path }) => [turn.images as string, path]);
   const args = [...(session ? [...turn.resume, safeSession(session)] : turn.start)];
-  if (id === 'opencode' && contained) args.push('--auto');
+  if (id === 'opencode' && (contained || options.level === 'auto')) args.push('--auto');
   if (id === 'codex' && options.root && codexSettingsChanged(options.root, folder))
     throw chatError('chat.codexSettings');
   if (id === 'codex')
@@ -139,6 +107,7 @@ export function buildArgs(id: AgentId, options: TurnOptions): string[] {
       options.root ?? folder,
       folder,
       verificationCommands(options.root ?? folder, options),
+      options.guard,
     );
   args.splice(
     id === 'codex' ? args.indexOf('--json') : args.length,
@@ -155,44 +124,7 @@ export function buildEnv(id: AgentId, options: TurnOptions): NodeJS.ProcessEnv |
   if (id === 'codex' && options.root && options.folder && options.work && inTree(options.work))
     return changeWorktreeGit(options.folder, options.root);
   if (id !== 'opencode') return undefined;
-  const { contained = false, work = 'loop', folder = process.cwd(), root = folder } = options;
-  const verification = verificationCommands(root, options);
-  const commands = claudeRules(work, folder)
-    .filter((rule) => rule.startsWith('Bash('))
-    .flatMap((rule) => {
-      const command = rule.slice(5, -1);
-      return command.endsWith(':*')
-        ? [command.slice(0, -2), command.replace(/:\*$/, ' *')]
-        : [command];
-    });
-  const comments = { [openCodeWildcard('.ape/comments/')]: 'deny' };
-  return {
-    OPENCODE_CONFIG_CONTENT: JSON.stringify({
-      ...(contained ? { mcp: { ape: { enabled: false } } } : {}),
-      permission: {
-        ...(verifiesProduct(options)
-          ? {
-              bash: {
-                '*': 'deny',
-                ...Object.fromEntries(
-                  [...commands, ...verification].map((command) => [command, 'allow']),
-                ),
-              },
-            }
-          : {}),
-        read: comments,
-        edit: {
-          ...comments,
-          [openCodeWildcard('plan/agents.md')]: 'deny',
-          [openCodeWildcard('plan/places.json')]: 'deny',
-          ...Object.fromEntries(holdFiles.map((path) => [openCodeWildcard(path), 'deny'])),
-          ...Object.fromEntries(
-            turnWriteDenials(work).map((path) => [openCodeWildcard(`${path}/`), 'deny']),
-          ),
-        },
-      },
-    }),
-  };
+  return { OPENCODE_CONFIG_CONTENT: openCodeConfig(options) };
 }
 
 export function object(value: unknown): Record<string, unknown> {
@@ -270,15 +202,23 @@ export function composePrompt(
   }));
   const skill =
     chat.page === 'prototype' && chat.work === 'design' ? 'ape-prototype' : skills[chat.work];
-  const planning = isPlanning(chat.work) ? `${t('chat.planningCommands')}\n` : '';
+  const current = effectiveLevel(product);
+  // Autopilot's planning has no command list: its edits stay in plan/ by the studio's save.
+  const listed = isPlanning(chat.work) && current !== 'auto';
+  const planning = isPlanning(chat.work)
+    ? `${t(listed ? 'chat.planningCommands' : 'chat.planningAutopilot')}\n`
+    : '';
+  // Autopilot has no list to pause on; the limits hold at every level.
+  const pauses = current === 'auto' ? '' : `${t('chat.asks')}\n`;
+  const asks = chat.agent === 'claude' && !listed ? `${pauses}${t('chat.limits')}\n` : '';
   const packages =
     chat.agent === 'claude' || chat.agent === 'codex' ? linkedPackages(product) : undefined;
   const linked = packages
     ? `${t('chat.linkedPackages', { folder: packages.replaceAll('\\', '/') })}\n`
     : '';
-  const level = t(`chat.level.${effectiveLevel(product)}`);
+  const level = t(`chat.level.${current}`);
   const verification = verificationPrompt(chat, product);
-  return `${t('chat.instructions', { skill })}\n${level}\n${t('chat.boundaries')}\n${t('chat.refused')}\n${linked}${planning}${codingPrompt(chat)}${verification}Context: ${context}\nConversation: ${JSON.stringify(history)}\n`;
+  return `${t('chat.instructions', { skill })}\n${level}\n${t('chat.boundaries')}\n${t('chat.refused')}\n${asks}${linked}${planning}${codingPrompt(chat)}${verification}Context: ${context}\nConversation: ${JSON.stringify(history)}\n`;
 }
 
 function codingPrompt({ work, change, agent }: Chat): string {

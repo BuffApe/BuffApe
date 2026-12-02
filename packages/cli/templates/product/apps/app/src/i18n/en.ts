@@ -18,6 +18,8 @@ export default {
   'prototype.journey.language.one': 'Home; Settings is one tap away.',
   'prototype.journey.language.two': 'Settings: choose Spanish and the app switches.',
   'prototype.journey.language.three': 'Back home, in Spanish.',
+  'prototype.role.member': 'Member',
+  'prototype.role.owner': 'Owner',
   'prototype.signIn.wrongPassword': "That email and password don't match. Try again.",
   'prototype.themeText.title': 'Theme color',
   'prototype.themeText.sample': 'This text uses a color from your theme.',

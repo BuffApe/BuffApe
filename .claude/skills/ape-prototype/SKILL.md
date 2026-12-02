@@ -14,6 +14,11 @@ Start each prototype journey from the moment in the person's normal day describe
 moment. Play the actions and branches through to the outcome, showing what takes over and what the
 agreed brief says the person keeps using.
 
+Give every journey a role: who it is for, one of the people in `plan/journeys.md`. Its row names
+them in the Actor column, and its entry in `prototype/journeys.ts` has a `role` (an i18n key) the
+studio's picker groups by. Ask the person when a journey's role is unclear. `ape design check`
+warns, without failing, about a journey that names none.
+
 After Journeys, use `ape-plan-change`'s Structure questions and write `plan/structure.md`:
 one table (Section, First screen, Who, Place, Main), followed by short notes for nested
 screens' owning sections and return targets, phone and wide screens. Offer a draft from the
@@ -25,6 +30,8 @@ inventory routes or console screen names as first screens. The file describes in
 grants no access. SA4 adds coverage and traversal evidence later; do not claim them from a table.
 
 ## The working app, and the scenes
+
+Before drawing, read `design/references.md` (the design system's reference study and the paths of its pictures, `ape-design-system`) and look at the pictures it names, so the screens answer what the study found. Without the file, say so and draw from `design/DESIGN.md`.
 
 The prototype is **one app** over a small store (PROTOTYPE.md; PROCESS.md, stage 4): `prototype/store.ts` (the records and the actions), `seeds.ts` (the named states), `journeys.ts` (the journeys from `plan/journeys.md`) and `home.tsx` (the real shell and screens, with the states and journeys panel outside them). The runtime is `PrototypeHomeRoute` from `@buffcore/app-shell/prototype`: `home.tsx` passes it the store, the states, the journeys, the product's catalogs and a `render` for its screens. The dev-only `apps/app/src/app/prototype.tsx` loads it at `/prototype` behind `__DEV__`; `_layout.tsx` keeps that path outside the app shell. The app is what a person reviews and plays; the scenes are saved states for the snapshot and approval. When a screen changes, change the view and the state that shows it; when a journey changes, update `plan/journeys.md` and the prototype's journeys. After the snapshot, `ape-critique` reviews the app; the version record holds the approval. The scenes below remain the proof the snapshot checks.
 
@@ -40,7 +47,7 @@ When screens disagree about people, messages, counts or amounts, fix the shared 
 
 **The questions pass.** The checks measure the surface; a person's questions are another check. For each screen the change adds or changes, name the element on it that answers each of four questions, in the commit message or the change's file (the change's "What the person using it will ask" section holds the questions): who enters or is reached, and can they be seen by name; from what data, and how it is kept up to date; what it costs; what each control does. "Does not apply" is a fine answer, with a one-line reason. Simple is for the person using the screen: hiding who is in it or what a control does is not simple for them. A screen with an unanswered question is not ready for the critique.
 
-**The critique, by a fresh agent.** After the full snapshot passes and before `ape prototype version`, an agent that did not draw the looks runs `ape-critique` on it (a studio turn of its own, or a new session), and its P0s are fixed first. This is words for now: nothing blocks the version yet, so the agent that records a version says in its report that both were done.
+**The critique, by a fresh agent, in its own turn.** After the full snapshot passes and before `ape prototype version`, an agent that did not draw the looks runs `ape-critique` on it (a studio turn of its own, or a new session), and its P0s are fixed first. If you drew the scenes, never run `ape-critique` yourself, not even at the end of your turn: end the turn after the passing full snapshot and say the critique comes next. This is words for now: nothing blocks the version yet, so the agent that records a version says in its report that both were done.
 
 **What needs a prototype.** Every screen the product writes itself, in its app or its admin console (an extension in the product's own `packages/` included), and any change of look; the screens that come with BuffCore (sign-in, sign-up, the account, settings) or with an installed extension (`@buffcore/payments`' billing, the waitlist) are already approved and wear the product's theme, so make no scenes for them and wait for no approval of them (to see one in the product's theme, list its exported view in the surface's `src/prototype/views.ts` and give it a scene).
 

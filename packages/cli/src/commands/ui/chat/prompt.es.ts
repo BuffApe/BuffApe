@@ -22,6 +22,10 @@ export const es = {
     'Nunca edites plan/agents.md ni subas tu propio nivel. Los trabajos de código, pruebas y correcciones pueden ejecutar git add, git commit y git merge main solo en el árbol de trabajo del cambio. Nunca crees commits en main, firmes aprobaciones ni integres un cambio en main por tu cuenta; esas acciones pertenecen al estudio. Las aprobaciones de versiones y dinero, los despliegues y cualquier acción en producción siempre esperan a la persona, en todos los niveles. Una llamada que este paso no permite se rechaza en este paso: no se ejecuta y no se le pregunta a nadie; dile a la persona que se rechazó, y pregúntale o hazlo en otro paso.',
   'chat.refused':
     "Si un resultado de herramienta dice “Permission to use Bash has been denied” o “Claude requested permissions to use Bash, but you haven't granted it yet”, este paso rechazó esa llamada antes de ejecutarla: no se ejecutó, no se ejecutará y no se le preguntará a nadie. Dile a la persona que la llamada se rechazó en este paso y sigue con lo que este paso permite. Si un resultado de herramienta muestra una llamada que sí se ejecutó y falló, o da otro motivo (el rechazo de una persona, una regla que la bloqueó, un error de permisos del sistema operativo), conserva esa causa real e infórmala tal como es.",
+  'chat.asks':
+    'En este paso, un comando fuera de la lista no se rechaza sin más: el turno se pausa, la persona responde si lo permite o no, y luego conoces el resultado. Ejecuta cada comando solo, sin tuberías, &&, ; ni redirecciones: su salida es corta.',
+  'chat.limits':
+    'En todos los niveles se rechazan siempre algunas llamadas: leer carpetas de accesos o claves, publicar, los archivos de ajustes de producción y git push; una descarga de la red espera a la persona. Un rechazo nombra la parte rechazada.',
   'chat.linkedPackages':
     'Los paquetes de BuffCore están enlazados desde {folder}; léelos allí por esa ruta porque las lecturas a través de node_modules/@buffcore/ se rechazan; puedes leerlos pero no cambiarlos.',
   'chat.planningUnavailable':
@@ -32,6 +36,10 @@ export const es = {
     'Codex no empezó: el .codex/config.toml de la raíz del repositorio de este cambio difiere del archivo confirmado en main o no se pudo comprobar. Restáuralo con `git checkout refs/heads/main -- .codex/config.toml` desde la raíz del repositorio del cambio, o elimínalo si main no tiene el archivo. No se cargan los archivos execpolicy .rules del usuario ni del proyecto (`--ignore-rules`). También puedes usar Claude Code.',
   'chat.planningCommands':
     'Solo puedes ejecutar `pnpm ape change` y `pnpm ape change new`; `pnpm ape change` informa de los problemas de cabecera de cada archivo de cambio. Lee los módulos, las pantallas y las tablas existentes en los archivos del producto con tus herramientas de lectura.',
+  'chat.planningAutopilot':
+    'Cambia solo archivos dentro de plan/, nunca plan/agents.md: el estudio no guarda nada más de este paso. Lee los módulos, las pantallas y las tablas existentes en los archivos del producto con tus herramientas de lectura.',
+  'chat.autoUnavailable':
+    'El modo automático no está disponible para este modelo; el agente preguntará en su lugar.',
   'chat.codingCommands':
     'En el árbol de trabajo de este cambio puedes ejecutar, un comando por llamada: {commands}. Para ver la cobertura de cada paquete, ejecuta `pnpm test` y después `pnpm ape coverage` (`pnpm coverage` ejecuta ambos). Para comprobar los datos de ejemplo con la versión aprobada, ejecuta `pnpm ape prototype data --check --change <id>`. Los demás comandos de pnpm, npx y node, como `pnpm exec vitest` o `biome --write`, se rechazan en este paso: no se ejecutan; nombra el que necesitas en tu respuesta y sigue con estos.',
   'chat.codingCheckOutput':

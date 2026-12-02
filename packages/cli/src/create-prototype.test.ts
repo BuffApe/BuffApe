@@ -9,6 +9,7 @@ import { seed } from '../templates/product/prototype/seeds.ts';
 import { currentPerson, reduce, samplePassword } from '../templates/product/prototype/store.ts';
 import { parseAgentsFile } from './commands/agents-file.ts';
 import { create } from './commands/create.ts';
+import { journeyRoleWarnings } from './commands/design/journey-roles.ts';
 
 const dirs: string[] = [];
 afterEach(() => {
@@ -162,6 +163,19 @@ describe('ape create: the prototype', () => {
     expect(run.status).toBe(0);
     expect(JSON.parse(run.stdout)).toEqual({ missing: [], extra: [] });
   }, 30_000);
+
+  it('gives every journey a role from its catalogs, so design check does not warn on day one', async () => {
+    for (const example of [false, true]) {
+      const { target, read } = await made({ example });
+      expect(await journeyRoleWarnings(target)).toEqual([]);
+      const roles = [...(read('prototype/journeys.ts') ?? '').matchAll(/role: '([^']+)'/g)];
+      expect(roles.length).toBe(3);
+      for (const [, key] of roles) {
+        expect(read('apps/app/src/i18n/en.ts'), key).toContain(`'${key}'`);
+        expect(read('apps/app/src/i18n/es.json'), key).toContain(`"${key}"`);
+      }
+    }
+  }, 60_000);
 
   it("keeps the root's app-shell at the app's version", async () => {
     const { read } = await made();

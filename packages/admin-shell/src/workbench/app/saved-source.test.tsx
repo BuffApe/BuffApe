@@ -89,13 +89,10 @@ it('reads the new saved commit in the mounted panel while refreshed studio facts
   const page = render(view(await readState()));
   const before = f.git('rev-parse', 'HEAD');
   await page.findByText(before);
-  fireEvent.click(page.getByRole('button', { name: 'Save this step' }));
-  fireEvent.click(
-    await page.findByRole('button', { name: 'I reviewed this file set' }, { timeout: 20_000 }),
-  );
-  fireEvent.click(
-    await page.findByRole('button', { name: 'Save this reviewed set' }, { timeout: 20_000 }),
-  );
+  // Unsaved scenes list their files by themselves; one Save commits the list shown.
+  const confirm = await page.findByRole('button', { name: 'Save' }, { timeout: 20_000 });
+  await waitFor(() => expect(confirm).toHaveProperty('disabled', false), { timeout: 20_000 });
+  fireEvent.click(confirm);
   await waitFor(() => expect(held).toHaveLength(1), { timeout: 20_000 });
   const commit = f.git('rev-parse', 'HEAD');
   expect(commit).not.toBe(before);

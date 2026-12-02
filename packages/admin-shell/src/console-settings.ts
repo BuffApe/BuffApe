@@ -2,9 +2,13 @@
 // one build runs anywhere: in staging and in production, on any address.
 import type { AdminOptions } from './admin.tsx';
 import type { Environment } from './components/EnvBadge.tsx';
+import { exportRootPath } from './prototype/page.ts';
 
 /** Where the console reads them: beside its own files. */
 export const CONSOLE_SETTINGS_PATH = '/console.json';
+
+/** `/console.json`, or under the root of a prototype export served under another path. */
+const settingsPath = () => `${exportRootPath() ?? '/'}console.json`;
 
 /** What `/console.json` may say; anything else in it is left out. */
 export type ConsoleSettings = Pick<AdminOptions, 'apiUrl' | 'appUrl' | 'environment'>;
@@ -16,7 +20,7 @@ const isUrl = (value: unknown): value is string =>
 /** The settings a `/console.json` answer holds; none when there is no file (it isn't JSON). */
 async function read(fetcher: typeof fetch): Promise<Partial<ConsoleSettings>> {
   try {
-    const response = await fetcher(CONSOLE_SETTINGS_PATH, { cache: 'no-store' });
+    const response = await fetcher(settingsPath(), { cache: 'no-store' });
     if (!response.ok || !response.headers.get('content-type')?.includes('json')) return {};
     const body = (await response.json()) as Record<string, unknown>;
     return {

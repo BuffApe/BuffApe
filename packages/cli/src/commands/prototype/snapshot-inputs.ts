@@ -1,8 +1,8 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { parseEnv } from 'node:util';
 import type { Scene, Surface } from '@buffcore/config';
-import { FRAME_SIZES, SURFACES } from '@buffcore/config';
+import { SURFACES } from '@buffcore/config';
 import { pageOptions } from './browser.ts';
 import { surfaceDir } from './export.ts';
 import { locale } from './messages.ts';
@@ -116,6 +116,21 @@ interface SurfaceInputs {
   dir: string;
   hash: string;
   assets: ReadonlySet<string>;
+  /** Where the console serves `design/fonts/` (`<base>_fonts/<name>`), and that folder. */
+  fonts?: { path: string; dir: string };
+}
+
+/** The design system's font files the console serves under `_fonts/`, as its Vite plugin lists them. */
+function designFonts(root: string) {
+  const dir = join(root, 'design', 'fonts');
+  try {
+    return readdirSync(dir, { withFileTypes: true })
+      .filter((entry) => entry.isFile() && /\.(?:woff2?|ttf|otf)$/i.test(entry.name))
+      .map((entry) => join(dir, entry.name))
+      .sort();
+  } catch {
+    return [];
+  }
 }
 
 /** The HTML can load public fonts or images without a JavaScript import. */
@@ -143,8 +158,9 @@ async function surfaceEntry(root: string, surface: Surface, dependencies: Depend
   if (!dir || !registry || !existsSync(registry)) return;
   const configuration = await toolchains(dir, surface, dependencies.read);
   if (!configuration) return;
-  const assets = await pageAssets(dir, dependencies.read).catch(() => undefined);
-  if (!assets) return;
+  const page = await pageAssets(dir, dependencies.read).catch(() => undefined);
+  if (!page) return;
+  const assets = [...page, ...(surface === 'admin' ? designFonts(root) : [])];
   const entry: SurfaceEntry = {
     surface,
     dir,
@@ -162,6 +178,9 @@ async function surfaceEntry(root: string, surface: Surface, dependencies: Depend
 function hasSurfaceAsset(surface: SurfaceInputs | undefined, url: URL) {
   if (!surface) return false;
   const path = decodeURIComponent(url.pathname);
+  const { fonts } = surface;
+  if (fonts && path.startsWith(fonts.path))
+    return surface.assets.has(join(fonts.dir, path.slice(fonts.path.length)));
   if (path.startsWith('/@fs/')) return surface.assets.has(resolve(path.slice(5)));
   const metroAsset = url.searchParams.get('unstable_path');
   if (path === '/assets/' && metroAsset)
@@ -170,6 +189,12 @@ function hasSurfaceAsset(surface: SurfaceInputs | undefined, url: URL) {
     surface.assets.has(resolve(surface.dir, `.${path}`)) ||
     surface.assets.has(resolve(surface.dir, 'public', `.${path}`))
   );
+}
+
+/** The console's `_fonts/` under the base its address names (`/`, or `/s/abc/`). */
+function fontPath(address: string) {
+  const base = decodeURIComponent(URL.parse(address)?.pathname ?? '/');
+  return `${base.endsWith('/') ? base : `${base}/`}_fonts/`;
 }
 
 /** The surface loads its whole view registry. Scene definitions still identify individual scenes. */
@@ -199,6 +224,9 @@ export async function snapshotInputs(
         dir: setup.entry.dir,
         hash: sha256(JSON.stringify([setup.settings, files])),
         assets: new Set([...setup.assets, ...files.map(([file]) => resolve(root, file))]),
+        ...(surface === 'admin' && {
+          fonts: { path: fontPath(run.urls.admin), dir: join(root, 'design', 'fonts') },
+        }),
       });
   }
   if (!inputs.size) return result;
@@ -208,10 +236,11 @@ export async function snapshotInputs(
   for (const scene of scenes) {
     const surface = inputs.get(scene.surface);
     if (!surface || typeof scene.view !== 'string' || !plainData(scene)) continue;
-    fingerprints.set(
-      scene.key,
-      sha256(JSON.stringify([shared, surface.hash, scene, pageOptions(FRAME_SIZES[scene.frame])])),
-    );
+    // Each scene holds its own frame's size, in one key order: a new desktop frame re-shoots
+    // only the scenes shown in it.
+    const { width, height } = run.frames[scene.frame];
+    const page = pageOptions({ width, height });
+    fingerprints.set(scene.key, sha256(JSON.stringify([shared, surface.hash, scene, page])));
   }
   return result;
 }
@@ -229,10 +258,9 @@ function sharedFingerprint(
 ) {
   return sha256(
     JSON.stringify([
-      'snapshot-inputs-v3',
+      'snapshot-inputs-v4',
       dependencyVersion,
       browser,
-      FRAME_SIZES,
       run.looks,
       run.fontTheme,
       run.first,

@@ -19,6 +19,8 @@ export const en = {
   'structure.first': '{row} needs a first screen. Choose where this section opens.',
   'structure.key': '{row}: {screen} is not a screen key. Use its route or console screen name.',
   'structure.unknown': '{row}: the first screen {screen} was not found in the product’s screens.',
+  'structure.planned':
+    '{row}: {screen} is planned in {change}, but that change does not list it under its screens. Add it there, or name an existing screen.',
   'structure.repeated':
     '{row}: another section has this name in the same place for the same people.',
   'structure.main': '{row}: Main must be yes or no. File order ranks the main sections.',

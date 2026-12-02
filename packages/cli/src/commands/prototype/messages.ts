@@ -45,6 +45,8 @@ const es: typeof en = {
   'prototype.devOverlay': 'Se estaba mostrando una superposición de error de desarrollo.',
   'prototype.fontMismatch':
     'Sugerencia para revisar: la escena "{scene}" muestra "{text}" con "{rendered}" en vez de "{expected}".',
+  'prototype.mediaLate':
+    'Sugerencia para revisar: la escena "{scene}" seguía cargando una fuente o una imagen después de {seconds} segundos; sus capturas la muestran como estaba.',
   'prototype.identicalMore': '{scenes}, y {count} más',
   'prototype.identical':
     'Estas escenas se ven exactamente iguales: {scenes}. Haz que se diferencien, o quita una.',
@@ -253,6 +255,16 @@ const es: typeof en = {
     'No se dibujó ninguna escena: fallaron las comprobaciones del tema. Corrige el tema y toma la captura de nuevo para ver los hallazgos de cada escena.',
   'prototype.drift':
     'Este cambio tiene ediciones en los datos de ejemplo posteriores a su versión aprobada.',
+  'prototype.baseHelp':
+    'la ruta desde la que se sirve su raíz (/ por defecto), p. ej. /s/abc/, o ./ para rutas relativas a la página',
+  'prototype.baseInvalid':
+    '--base "{base}" no es una ruta simple. Usa ./ o una ruta como /s/abc/: letras, dígitos, - _ ~ y puntos, sin .. y sin dirección.',
+  'prototype.exportServe':
+    'Sirve esa carpeta en la raíz de cualquier servidor de archivos estáticos (p. ej. python -m http.server) y ábrela: sin API, base de datos ni servidor de desarrollo.',
+  'prototype.exportServeBase':
+    'Sirve esa carpeta en {base} de cualquier servidor de archivos estáticos y ábrela ahí: sin API, base de datos ni servidor de desarrollo.',
+  'prototype.exportServeRelative':
+    'Sirve esa carpeta bajo cualquier ruta de cualquier servidor de archivos estáticos y ábrela ahí: sin API, base de datos ni servidor de desarrollo.',
 };
 /** The locale the prototype's words are shown in (also for the lists inside them). */
 export const locale = () =>

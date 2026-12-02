@@ -40,6 +40,8 @@ export const en = {
   'prototype.devOverlay': 'A development error overlay was showing.',
   'prototype.fontMismatch':
     'Hint to review: scene "{scene}" renders "{text}" in "{rendered}" instead of "{expected}".',
+  'prototype.mediaLate':
+    'Hint to review: scene "{scene}" was still loading a font or picture after {seconds} seconds; its pictures show it as it was.',
   'prototype.identicalMore': '{scenes}, and {count} more',
   'prototype.identical':
     'These scenes look exactly alike: {scenes}. Make them differ, or remove one.',
@@ -237,4 +239,14 @@ export const en = {
   'prototype.noRender':
     "No scene was drawn: the theme checks failed. Fix the theme, then snapshot again to see each scene's findings.",
   'prototype.drift': 'This change has sample data edits beyond its approved version.',
+  'prototype.baseHelp':
+    'the path its root is served from (default /), e.g. /s/abc/, or ./ for paths relative to the page',
+  'prototype.baseInvalid':
+    '--base "{base}" is not a plain path. Use ./ or a path like /s/abc/: letters, digits, - _ ~ and dots, no .. and no address.',
+  'prototype.exportServe':
+    'Serve that folder at the root of any static file server (e.g. python -m http.server) and open it: no API, database or development server.',
+  'prototype.exportServeBase':
+    'Serve that folder at {base} of any static file server and open it there: no API, database or development server.',
+  'prototype.exportServeRelative':
+    'Serve that folder under any path of any static file server and open it there: no API, database or development server.',
 };

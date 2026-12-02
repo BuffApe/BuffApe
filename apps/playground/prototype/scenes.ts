@@ -53,6 +53,7 @@ import { sheetScrollScenes } from './sheet-scroll.ts';
 import { signUpFlows, signUpScenes } from './sign-up.ts';
 import { studioDesignScenes } from './studio-design.ts';
 import { studioDrawnScenes } from './studio-drawn.ts';
+import { studioHostMoreScenes } from './studio-host-more.ts';
 import { studioHostPartsScenes } from './studio-host-parts.ts';
 import { studioHostPlacesScenes } from './studio-host-places.ts';
 import { studioLaterScenes } from './studio-later.ts';
@@ -109,6 +110,7 @@ const drawn0811: SceneInput<{ app: typeof app; admin: typeof admin }>[] = [
   ...studioHostPartsScenes,
   ...studioPolishScenes,
   ...studioHostPlacesScenes,
+  ...studioHostMoreScenes,
 ];
 
 // Each inline scene typed on its own: beside the typed lists, a bare literal makes the scene list one

@@ -1,0 +1,12 @@
+{
+  "host.more.from": "De {host}",
+  "host.more.teamTitle": "Equipo",
+  "host.more.teamNote": "Personas que pueden abrir este estudio.",
+  "host.more.invite": "Invitar a alguien",
+  "host.more.sideTitle": "Revisores",
+  "host.more.sideNote": "{change} {version}: dos revisores lo han abierto, un comentario.",
+  "host.more.sideAction": "Compartir con un revisor",
+  "host.more.releaseTitle": "Notas de la versión",
+  "host.more.releaseNote": "{release} irá al registro de cambios de tu equipo cuando la apruebes.",
+  "host.more.serverNote": "{server}: copia de seguridad hace 2 horas, la próxima a las 02:00."
+}

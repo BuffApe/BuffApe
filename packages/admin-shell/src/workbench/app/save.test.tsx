@@ -66,16 +66,12 @@ describe('Record version checks the reviewed file set first', () => {
       await f.click();
       const checkbox = await screen.findByRole('checkbox', { name: 'prototype/home.tsx' });
       expect(checkbox).toHaveProperty('checked', false);
+      // Ticking a file asks for the fingerprint of the new list; then one Save commits it.
       fireEvent.click(checkbox);
-      fireEvent.click(
-        screen.getByRole('button', {
-          name:
-            locale === 'es' ? 'He revisado este conjunto de archivos' : 'I reviewed this file set',
-        }),
-      );
       const confirm = await screen.findByRole('button', {
-        name: locale === 'es' ? 'Guardar este conjunto revisado' : 'Save this reviewed set',
+        name: locale === 'es' ? 'Guardar' : 'Save',
       });
+      await waitFor(() => expect(confirm).toHaveProperty('disabled', false));
       expect(f.actions.run).not.toHaveBeenCalled();
       expect(f.post).toHaveBeenLastCalledWith('/api/save', {
         step: 'prototype',
@@ -102,22 +98,25 @@ describe('Record version checks the reviewed file set first', () => {
     },
   );
 
-  it('requires confirmation again when the server replaces the source fingerprint', async () => {
+  it('shows the new list with "changed since you looked" and saves it with one more click', async () => {
     const f = fixture([
       { ok: false, preview: ['view.ts'], fingerprint: 'first' },
-      { ok: false, preview: ['view.ts'], fingerprint: 'first' },
-      { ok: false, preview: ['view.ts'], fingerprint: 'second' },
       { ok: false, preview: ['view.ts'], fingerprint: 'second' },
       { ok: true, files: ['view.ts'] },
     ]);
     await f.click();
-    fireEvent.click(await screen.findByRole('button', { name: 'I reviewed this file set' }));
-    fireEvent.click(await screen.findByRole('button', { name: 'Save this reviewed set' }));
-    await screen.findByText('The source changed. Review this new set.');
+    // One click: no separate review step between the list and its Save.
+    expect(screen.queryByRole('button', { name: 'I reviewed this file set' })).toBeNull();
+    fireEvent.click(await screen.findByRole('button', { name: 'Save' }));
+    await screen.findByText('This changed since you looked. Here is the new list.');
     expect(f.actions.run).not.toHaveBeenCalled();
-    expect(screen.queryByRole('button', { name: 'Save this reviewed set' })).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'I reviewed this file set' }));
-    fireEvent.click(await screen.findByRole('button', { name: 'Save this reviewed set' }));
+    expect(f.post).toHaveBeenLastCalledWith('/api/save', {
+      step: 'prototype',
+      change: 'C-001',
+      fingerprint: 'first',
+      files: ['view.ts'],
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
     await waitFor(() => expect(f.actions.run).toHaveBeenCalledOnce());
     expect(f.post).toHaveBeenLastCalledWith('/api/save', {
       step: 'prototype',
@@ -125,6 +124,9 @@ describe('Record version checks the reviewed file set first', () => {
       fingerprint: 'second',
       files: ['view.ts'],
     });
+    expect(f.post.mock.calls.filter((call) => (call as unknown[])[0] === '/api/save')).toHaveLength(
+      3,
+    );
     f.unmount();
   });
 
@@ -192,7 +194,7 @@ describe('Record version checks the reviewed file set first', () => {
   it('does not treat an unavailable or malformed save response as success', async () => {
     const f = fixture([]);
     await f.click();
-    await screen.findByText('The file list could not be read. Load it again before reviewing.');
+    await screen.findByText('The file list could not be read. Load it again before saving.');
     expect(f.actions.run).not.toHaveBeenCalled();
     f.unmount();
   });

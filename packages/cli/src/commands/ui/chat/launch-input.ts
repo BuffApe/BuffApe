@@ -1,4 +1,5 @@
 import type { Chat } from '@buffcore/contracts/workbench';
+import { effectiveLevel } from '../../agents-file.ts';
 import { migrationTurnEnv } from '../../migrate-create-protocol.ts';
 import type { AgentTurn, Start } from '../runner.ts';
 import { stdinInput } from './attachments.ts';
@@ -10,6 +11,7 @@ import type { TurnMigrations } from './migration-turn.ts';
 import { inTree } from './permissions.ts';
 import { buildEnv, chatError, composePrompt, t } from './prompt.ts';
 import { message } from './store.ts';
+import { openTurnGuard, type TurnGuard } from './turn-guard.ts';
 import { adapterFor, turnArgs } from './turn-input.ts';
 import { type Active, turnContext } from './turn-state.ts';
 import { writesInChange } from './worktree.ts';
@@ -32,6 +34,7 @@ export function startCodingTurn(
   run: Active,
   migrations?: TurnMigrations,
   examples?: ReturnType<typeof copyCodexExamples>,
+  guard?: TurnGuard,
 ) {
   let grant: ReturnType<TurnMigrations['launch']>;
   try {
@@ -42,16 +45,18 @@ export function startCodingTurn(
     const child = startAgentTurn(start, spec, run.tree, turnContext(run), run.chat.work);
     if (grant) for (const event of ['error', 'exit', 'close']) child.once(event, grant.close);
     if (examples) child.once('close', examples.close);
+    if (guard) for (const event of ['error', 'close']) child.once(event, guard.close);
     return child;
   } catch (error) {
     grant?.close();
     examples?.close();
+    guard?.close();
     throw error;
   }
 }
 
 /** Resolve flags, the start record and stdin from the same per-launch settings. */
-export function launchInput(run: Active, root: string, context: string) {
+export function launchInput(run: Active, root: string, context: string, save: () => void) {
   const adapter = adapterFor(run.chat.agent);
   if (!adapter) throw chatError('chat.unavailable', { agent: run.chat.agent });
   const def = AGENT_DEFS.find((def) => def.id === adapter.id);
@@ -59,8 +64,12 @@ export function launchInput(run: Active, root: string, context: string) {
     message(run.chat, 'system', t('chat.imagesUnavailable', { agent: adapter.id }));
   const examples =
     adapter.id === 'codex' && inTree(run.chat.work) ? copyCodexExamples(root) : undefined;
+  let guard: TurnGuard | undefined;
   try {
-    const args = turnArgs(run, root, adapter, examples?.folder);
+    guard = adapter.id === 'claude' ? openTurnGuard(run, root, save) : undefined;
+    // One read of the level serves the arguments and the settings alike.
+    const level = guard?.level ?? effectiveLevel(root);
+    const args = turnArgs(run, root, adapter, examples?.folder, guard, level);
     const input = stdinInput(
       adapter.id,
       scrubLaunchIds(context) +
@@ -75,12 +84,14 @@ export function launchInput(run: Active, root: string, context: string) {
       root,
       folder: run.tree,
       contained: run.contained,
+      level,
     });
     if (examples) env = { ...env, ...codexExampleEnv(run.tree, examples.folder) };
     return {
       adapter,
       input,
       examples,
+      guard,
       spec: {
         program: 'pnpm' as const,
         args: ['exec', def?.bin as string, ...args],
@@ -90,6 +101,7 @@ export function launchInput(run: Active, root: string, context: string) {
     };
   } catch (error) {
     examples?.close();
+    guard?.close();
     throw error;
   }
 }

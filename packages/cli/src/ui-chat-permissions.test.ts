@@ -11,16 +11,14 @@ import { openCodeWildcard } from './commands/agents/patterns.ts';
 import { writeAgentsFile } from './commands/agents-file.ts';
 import { COMMAND_TOOLS } from './commands/mcp-commands.ts';
 import { t as prototypeT } from './commands/prototype/messages.ts';
-import {
-  claudeDenied,
-  codexFilesystem,
-  holdFiles,
-  SHIM_PERMISSION_ARGS,
-} from './commands/ui/chat/permissions.ts';
+import { codexFilesystem } from './commands/ui/chat/codex-permissions.ts';
+import { OPENCODE_LIMITS } from './commands/ui/chat/opencode-config.ts';
+import { claudeDenied, holdFiles, SHIM_PERMISSION_ARGS } from './commands/ui/chat/permissions.ts';
 import { buildArgs } from './commands/ui/chat/prompt.ts';
 import { ChatEngine } from './commands/ui/chat/turn.ts';
 import type { Start } from './commands/ui/runner.ts';
 import { initFixtureGit } from './test/fixture-git.ts';
+import { withoutGuard } from './test/guard-args.ts';
 
 const sandbox = resolve('.ape/sw1b1-permissions');
 const works: Chat['work'][] = [...WORK, 'loop'];
@@ -65,6 +63,7 @@ const design = [
   'pnpm ape prototype data:*',
   'pnpm ape prototype version:*',
   'pnpm ape prototype export:*',
+  'pnpm format',
 ];
 const validation = [
   'pnpm ape design check:*',
@@ -427,7 +426,8 @@ describe.each(works)('studio permissions for %s', (work) => {
           JSON.stringify({
             ...(contained ? { mcp: { ape: { enabled: false } } } : {}),
             permission: {
-              read: { [openCodeWildcard('.ape/comments/')]: 'deny' },
+              bash: OPENCODE_LIMITS.bash,
+              read: { [openCodeWildcard('.ape/comments/')]: 'deny', ...OPENCODE_LIMITS.files },
               edit: {
                 [openCodeWildcard('.ape/comments/')]: 'deny',
                 [openCodeWildcard('plan/agents.md')]: 'deny',
@@ -437,7 +437,9 @@ describe.each(works)('studio permissions for %s', (work) => {
                 ...(['coding', 'tests', 'fixes'].includes(work)
                   ? {}
                   : { [openCodeWildcard('.ape/worktrees/')]: 'deny' }),
+                ...OPENCODE_LIMITS.files,
               },
+              webfetch: 'deny',
             },
           }),
         );
@@ -447,7 +449,7 @@ describe.each(works)('studio permissions for %s', (work) => {
           realpathSync.native(tmpdir()),
         );
       } else expect(spec).not.toHaveProperty('env');
-      expect(start.mock.calls[0]?.[0].args).toEqual([
+      expect(withoutGuard(start.mock.calls[0]?.[0].args ?? [])).toEqual([
         'exec',
         agent,
         ...buildArgs(agent, { work, session, folder: start.mock.calls[0]?.[1], root, contained }),

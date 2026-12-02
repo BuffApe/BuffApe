@@ -7,11 +7,11 @@ import { type Start, stopTree } from '../runner.ts';
 import { finishChild, stopChild } from './agent-process.ts';
 import { withTranscripts } from './attachments.ts';
 import { finishChangeSave, readUnsavedTurn, type UnsavedTurn } from './change-save-turn.ts';
+import { withLinkedPermissions } from './codex-permissions.ts';
 import { CodingApprovalRefusal, requireCodingApproval } from './coding-approval.ts';
 import { HeldMerges } from './held-merges.ts';
 import { launchInput, startCodingTurn } from './launch-input.ts';
 import * as orphans from './orphans.ts';
-import { withLinkedPermissions } from './permissions.ts';
 import { type personForTurn, turnOptions, turnPerson } from './person.ts';
 import { agentStart } from './process.ts';
 import { chatError, chatErrorMessage, t } from './prompt.ts';
@@ -24,6 +24,7 @@ import type { TurnResult } from './stream.ts';
 import { StudioSession } from './studio-session.ts';
 import { selectTakeover, selectTurnAgent, turnChoices } from './turn-input.ts';
 import { reserveTurn } from './turn-reserve.ts';
+import { mayChangeScenes, turnScenes } from './turn-scenes.ts';
 import { startSelection } from './turn-selection.ts';
 import { type Active, type ChatEngineOptions, LOST_TURN } from './turn-state.ts';
 import { noteFailure } from './unsent.ts';
@@ -156,8 +157,9 @@ export class ChatEngine {
     await requireCodingApproval(this.root, run.chat, run.person);
     if (run.stopped || this.closing) return this.finish(run, false);
     this.store.saveRetry(run.chat);
-    const { adapter, input, spec, examples } = launchInput(run, this.root, context);
-    const child = startCodingTurn(this.start, spec, run, this.options.migrations, examples);
+    const save = () => this.store.checkpoint(run.chat);
+    const { adapter, input, spec, examples, guard } = launchInput(run, this.root, context, save);
+    const child = startCodingTurn(this.start, spec, run, this.options.migrations, examples, guard);
     run.child = child;
     run.launched = true;
     const reported = startSelection(run);
@@ -205,6 +207,9 @@ export class ChatEngine {
       noteFailure(run, result);
       if (result.signedOut && (await this.takeover(run))) return;
     }
+    const first = run.firstMessage ?? 0;
+    if (!failed && !run.stopped && mayChangeScenes(run.chat, first))
+      run.scenes = await turnScenes(run.tree, run.chat, first);
     const saved = writesInChange(run.chat)
       ? await finishChangeSave(this.root, run, failed, this.attemptedTips.get(run.tree))
       : undefined;

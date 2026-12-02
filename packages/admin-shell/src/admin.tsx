@@ -28,6 +28,7 @@ import { PageModeContext, resolvePageMode } from './appearance.ts';
 import { BASE_CSS } from './base-css.ts';
 import { builderSwitches, type Environment } from './components/EnvBadge.tsx';
 import { coreSections, overviewSection } from './core-sections.ts';
+import { designFontCss } from './design-fonts.ts';
 import { type AdminExtension, inRailOrder, withExtensions } from './extensions.ts';
 import { adminCatalog } from './i18n/index.ts';
 import { type AdminSection, placeScreens } from './registry.ts';
@@ -201,7 +202,7 @@ export function createAdmin(options: AdminOptions): () => ReactElement {
       railStartsCollapsed(stored.get('rail'), narrow),
     );
     const theme = themeChoices.find((th) => th.key === themeKey) ?? productTheme;
-    const css = useMemo(() => toCss(theme) + BASE_CSS, [theme]);
+    const css = useMemo(() => toCss(theme) + BASE_CSS + designFontCss(theme), [theme]);
 
     // Uncaught errors and unhandled rejections go to the errors module.
     useEffect(() => {

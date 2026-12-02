@@ -3,6 +3,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { Button } from '../../../components/Button.tsx';
 import { PanelMessage } from './PanelMessage.tsx';
 import { PanelRefused } from './PanelRefused.tsx';
+import { answeredLine, PermissionAsk } from './PermissionAskFold.tsx';
 import { Place } from './Place.tsx';
 import { isPlatformCommand, PlatformsCard } from './PlatformsCard.tsx';
 import type { ControlledAgent, TurnMessage } from './panelControls.ts';
@@ -33,7 +34,9 @@ export function PanelList({ agent, simple }: { agent: ControlledAgent; simple?: 
   const follow = useRef(true);
   const [earliest, setEarliest] = useState<number>();
   const first = earliest ?? Math.max(0, agent.messages.length - pageSize);
-  const lines = panelLines(agent.messages, first);
+  // A folded permission answer says what the studio's own line for it says: that line waits.
+  const folded = answeredLine(agent.messages, agent.turn?.ask?.answered);
+  const lines = panelLines(agent.messages, first).filter(({ position }) => position !== folded);
   const latestEnd = lines.findLastIndex(({ message }) => message.end);
   const refused = refusedCall(agent.messages, agent.running);
   const onPlatforms = agent.turn?.onPlatforms;
@@ -91,6 +94,8 @@ export function PanelList({ agent, simple }: { agent: ControlledAgent; simple?: 
       {agent.running &&
         (agent.turn?.stuck ? (
           <StuckTurn agent={agent.name} turn={agent.turn} />
+        ) : agent.turn?.ask ? (
+          <PermissionAsk agent={agent.name} turn={agent.turn} />
         ) : (
           <WorkingBar turn={agent.turn ?? {}} />
         ))}

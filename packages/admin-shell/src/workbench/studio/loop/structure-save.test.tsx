@@ -44,11 +44,7 @@ it.each(['en', 'es'])(
         name: locale === 'es' ? 'Está bien. Haz el prototipo' : 'Looks right. Make the prototype',
       });
     expect(next()).toHaveProperty('disabled', true);
-    fireEvent.click(
-      screen.getByRole('button', {
-        name: locale === 'es' ? 'Guardar este paso' : 'Save this step',
-      }),
-    );
+    // The step's own unsaved files list themselves, ticked: no click before the one Save.
     const card = await screen.findByRole('region', {
       name: locale === 'es' ? 'Archivos para este guardado' : 'Files for this save',
     });
@@ -57,15 +53,10 @@ it.each(['en', 'es'])(
       'checked',
       false,
     );
-    fireEvent.click(
-      screen.getByRole('button', {
-        name:
-          locale === 'es' ? 'He revisado este conjunto de archivos' : 'I reviewed this file set',
-      }),
-    );
     const confirm = await screen.findByRole('button', {
-      name: locale === 'es' ? 'Guardar este conjunto revisado' : 'Save this reviewed set',
+      name: locale === 'es' ? 'Guardar' : 'Save',
     });
+    await waitFor(() => expect(confirm).toHaveProperty('disabled', false));
     await act(async () => fireEvent.click(confirm));
     await waitFor(() => expect(next()).toHaveProperty('disabled', false));
     expect(post).toHaveBeenLastCalledWith('/api/save', {

@@ -1,5 +1,6 @@
 // The themes' fonts, served with the admin (Fontsource, OFL): no page asks Google for them.
-// A theme with other fonts imports its own here.
+// The design system's own fonts go in design/fonts/: the console loads them by the theme's family
+// names (THEMING_AND_UI.md, "Fonts").
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/600.css';
 import '@fontsource/nunito/400.css';

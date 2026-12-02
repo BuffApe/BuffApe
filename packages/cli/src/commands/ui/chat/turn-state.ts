@@ -7,8 +7,10 @@ import type { ChatImage } from './defs.ts';
 import type { findAgents } from './find.ts';
 import type { Install } from './install.ts';
 import type { TurnMigrations } from './migration-turn.ts';
+import type { AskTurn } from './permission-ask.ts';
 import type { TurnPerson } from './person.ts';
 import type { TurnResult } from './stream.ts';
+import type { TurnScene } from './turn-scenes.ts';
 import type { TurnSelection } from './turn-selection.ts';
 import type { ensureWorktree } from './worktree.ts';
 
@@ -31,6 +33,10 @@ export interface Active {
   settings?: AgentSettings;
   found?: readonly FoundAgent[];
   selection?: TurnSelection;
+  /** The prototype scenes this turn changed, linked from its end. */
+  scenes?: TurnScene[];
+  /** The launch's permission card, while its permission tool can ask; private, never saved. */
+  asks?: AskTurn;
 }
 export interface ChatEngineOptions extends MergeConfiguration {
   start?: Start;

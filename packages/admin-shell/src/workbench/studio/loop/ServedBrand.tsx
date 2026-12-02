@@ -11,7 +11,7 @@ import type { AppIconCardProps } from './AppIconCard.tsx';
 import { type BrandApproval, BrandChangedCard, brandFrom } from './BrandApproval.tsx';
 import { BrandPage, type BrandSample } from './BrandPage.tsx';
 import { useDesignApproval } from './useDesignApproval.ts';
-import { usePlanningSave } from './usePlanningSave.ts';
+import { useListOnOpen, usePlanningSave, viewerCanBuild } from './usePlanningSave.ts';
 
 interface Props {
   state: StudioState;
@@ -27,10 +27,7 @@ export function ServedBrand(props: Props) {
   const picked = direction ?? (state.plan?.brandChanged ? state.plan.theme : undefined);
   const brand = productBrand(brandProps(state, t, picked), state, t);
   const writing = state.chats?.some((chat) => !chat.change && chat.state === 'running') ?? false;
-  const rights = state.viewer?.rights;
-  const upload = useIconUpload(
-    !rights || rights === 'all' || rights.includes('build') ? actions.uploadIcon : undefined,
-  );
+  const upload = useIconUpload(viewerCanBuild(state) ? actions.uploadIcon : undefined);
   const icon: AppIconCardProps | undefined = brand.icon && {
     ...brand.icon,
     src: iconSrc,
@@ -125,6 +122,7 @@ function BrandStep(props: BrandStepProps) {
   const level = state.effectiveLevel;
   const applied = state.plan?.theme === brand.brandPick.id;
   const approval = brandApproval(state, brand);
+  useListOnOpen(approval ? undefined : draft, viewerCanBuild(state));
   return (
     <>
       <BrandChangedCard changed={state.plan?.brandChanged} />

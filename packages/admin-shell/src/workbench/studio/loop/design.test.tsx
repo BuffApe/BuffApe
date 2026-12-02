@@ -55,91 +55,77 @@ function deferred<T>() {
 }
 
 describe('Brand saves before the person signs a commit', () => {
-  it.each([{ files: [] }, { files: ['design/theme.ts'] }])(
-    'requires a successful session save, including a clean save (%j)',
-    async ({ files }) => {
-      const post = vi.fn(async () => ({
-        ok: true,
-        files,
-        commit: files.length ? 'abc' : undefined,
-      }));
-      const actions = studioActions(post);
-      const onStep = vi.fn();
-      const f = render(
-        <LoopLocale>
-          <ServedBrand state={brandFacts()} actions={actions} onStep={onStep} />
-        </LoopLocale>,
-      );
-      await pickBrand();
-      const approve = screen.getByRole('button', {
-        name: 'Approve the brand',
-      }) as HTMLButtonElement;
-      expect(approve.disabled).toBe(true);
-      expect(screen.getByText('Save this step first')).toBeTruthy();
-      fireEvent.click(approve);
-      expect(post).not.toHaveBeenCalled();
-      fireEvent.click(screen.getByRole('button', { name: 'Save this step' }));
-      await waitFor(() =>
-        expect(
-          (screen.getByRole('button', { name: 'Approve the brand' }) as HTMLButtonElement).disabled,
-        ).toBe(false),
-      );
-      expect(post).toHaveBeenCalledExactlyOnceWith('/api/save', { step: 'brand' });
-      f.unmount();
-      render(
-        <LoopLocale>
-          <ServedBrand state={brandFacts()} actions={actions} />
-        </LoopLocale>,
-      );
-      await pickBrand();
-      expect(
-        (screen.getByRole('button', { name: 'Approve the brand' }) as HTMLButtonElement).disabled,
-      ).toBe(true);
-      post.mockResolvedValueOnce({ ok: true, files: [], commit: undefined });
-      fireEvent.click(screen.getByRole('button', { name: 'Save this step' }));
-      await waitFor(() =>
-        expect(screen.getByRole('button', { name: 'Approve the brand' })).toHaveProperty(
-          'disabled',
-          false,
-        ),
-      );
-      expect(post).toHaveBeenCalledTimes(2);
-      expect(post).toHaveBeenLastCalledWith('/api/save', { step: 'brand' });
-    },
-  );
+  const approveButton = () =>
+    screen.getByRole('button', { name: 'Approve the brand' }) as HTMLButtonElement;
 
-  it('keeps approval locked while saving, after a refusal and after a rejected save', async () => {
-    const pending = deferred<unknown>();
-    const post = vi
-      .fn()
-      .mockReturnValueOnce(pending.promise)
-      .mockRejectedValueOnce(new Error('Offline'));
+  it('lists its own files on opening: a clean list approves with no Save click', async () => {
+    const post = vi.fn(async () => ({ ok: true, files: [] }));
     render(
       <LoopLocale>
         <ServedBrand state={brandFacts()} actions={studioActions(post)} />
       </LoopLocale>,
     );
     await pickBrand();
-    fireEvent.click(screen.getByRole('button', { name: 'Save this step' }));
-    expect(
-      (screen.getByRole('button', { name: 'Approve the brand' }) as HTMLButtonElement).disabled,
-    ).toBe(true);
+    await waitFor(() => expect(approveButton().disabled).toBe(false));
+    expect(screen.queryByRole('button', { name: 'Save this step' })).toBeNull();
+    // Only lists were asked for: nothing was confirmed or committed without a click.
+    expect(post).toHaveBeenCalledWith('/api/save', { step: 'brand' });
+    for (const [, body] of post.mock.calls as unknown as [string, object][])
+      expect(body).toEqual({ step: 'brand' });
+  });
+
+  it('shows changed design files ticked with one Save before Approve', async () => {
+    const file = 'design/theme.ts';
+    const post = vi
+      .fn()
+      .mockResolvedValue({ ok: false, preview: [file], candidates: [file], fingerprint: 'f1' });
+    render(
+      <LoopLocale>
+        <ServedBrand state={brandFacts()} actions={studioActions(post)} />
+      </LoopLocale>,
+    );
+    await pickBrand();
+    const save = await screen.findByRole('button', { name: 'Save' });
+    expect(approveButton().disabled).toBe(true);
+    expect(screen.getByText('Save this step first')).toBeTruthy();
+    post.mockResolvedValueOnce({ ok: true, files: [file], commit: 'abc' });
+    await waitFor(() => expect(save).toHaveProperty('disabled', false));
+    fireEvent.click(save);
+    await waitFor(() => expect(approveButton().disabled).toBe(false));
+    expect(post).toHaveBeenLastCalledWith('/api/save', {
+      step: 'brand',
+      fingerprint: 'f1',
+      files: [file],
+    });
+  });
+
+  it('keeps approval locked while listing, after a refusal and after a rejected reload', async () => {
+    const pending = deferred<unknown>();
+    const post = vi.fn(() => pending.promise);
+    render(
+      <LoopLocale>
+        <ServedBrand state={brandFacts()} actions={studioActions(post)} />
+      </LoopLocale>,
+    );
+    await pickBrand();
+    expect(post).toHaveBeenCalled();
+    expect(approveButton().disabled).toBe(true);
+    post.mockRejectedValueOnce(new Error('Offline'));
     await act(async () => pending.finish({ ok: false, detail: 'Wait for the design turn.' }));
     expect(screen.getByText('Wait for the design turn.')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Reload file list' }));
     await screen.findByText('The file list could not be loaded. Try again.');
-    expect(
-      (screen.getByRole('button', { name: 'Approve the brand' }) as HTMLButtonElement).disabled,
-    ).toBe(true);
+    expect(approveButton().disabled).toBe(true);
   });
 
   it('shows Approve busy and its actual refusal through studioPost', async () => {
     const pending = deferred<Response>();
     const { actions, fetch } = transport(
-      vi
-        .fn()
-        .mockResolvedValueOnce(Response.json({ ok: true, files: [] }))
-        .mockReturnValueOnce(pending.promise),
+      vi.fn((url: unknown) =>
+        String(url).includes('/api/save')
+          ? Promise.resolve(Response.json({ ok: true, files: [] }))
+          : pending.promise,
+      ) as unknown as () => Promise<Response>,
     );
     render(
       <LoopLocale>
@@ -147,24 +133,25 @@ describe('Brand saves before the person signs a commit', () => {
       </LoopLocale>,
     );
     await pickBrand();
-    fireEvent.click(screen.getByRole('button', { name: 'Save this step' }));
-    const button = () =>
-      screen.getByRole('button', { name: 'Approve the brand' }) as HTMLButtonElement;
-    await waitFor(() => expect(button().disabled).toBe(false));
-    fireEvent.click(button());
-    fireEvent.click(button());
-    expect(button().disabled).toBe(true);
+    await waitFor(() => expect(approveButton().disabled).toBe(false));
+    fireEvent.click(approveButton());
+    fireEvent.click(approveButton());
+    expect(approveButton().disabled).toBe(true);
     expect(
-      document.getElementById(button().getAttribute('aria-describedby') ?? '')?.textContent,
+      document.getElementById(approveButton().getAttribute('aria-describedby') ?? '')?.textContent,
     ).toBe('Recording your approval');
-    expect(fetch).toHaveBeenCalledTimes(2);
+    const approvals = () =>
+      (fetch.mock.calls as unknown as [unknown][]).filter(
+        ([url]) => !String(url).includes('/api/save'),
+      );
+    expect(approvals()).toHaveLength(1);
     await act(async () =>
       pending.finish(Response.json({ error: 'Save a commit before signing.' }, { status: 409 })),
     );
     expect(
       screen.getByText('Save a commit before signing.').closest('[role="status"]'),
     ).toBeTruthy();
-    expect(button().disabled).toBe(false);
+    expect(approveButton().disabled).toBe(false);
   });
 
   it('passes exactly Write the journeys to the Journeys action after approval', () => {
@@ -290,11 +277,7 @@ describe('Prototype action feedback', () => {
   it('lists every selectable file so no review hides files', async () => {
     const files = Array.from({ length: 12 }, (_, i) => `prototype/file-${i}.ts`);
     const preview = { ok: false, preview: files, fingerprint: 'current' };
-    const post = vi
-      .fn()
-      .mockResolvedValueOnce(preview)
-      .mockResolvedValueOnce(preview)
-      .mockResolvedValue({ ok: true, files });
+    const post = vi.fn().mockResolvedValueOnce(preview).mockResolvedValue({ ok: true, files });
     render(
       <LoopLocale>
         <ServedPrototype state={loopFacts()} actions={studioActions(post)} />
@@ -305,8 +288,7 @@ describe('Prototype action feedback', () => {
     expect(screen.getByText('prototype/file-9.ts')).toBeTruthy();
     expect(screen.getByText('prototype/file-10.ts')).toBeTruthy();
     expect(screen.getAllByRole('checkbox')).toHaveLength(12);
-    fireEvent.click(screen.getByRole('button', { name: 'I reviewed this file set' }));
-    fireEvent.click(await screen.findByRole('button', { name: 'Save this reviewed set' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
     // The saved set stays in the card's collapsed list, every path, never "and N more".
     await screen.findByText('12 saved files');
     for (const file of files) expect(screen.getByText(file)).toBeTruthy();

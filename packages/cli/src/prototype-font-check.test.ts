@@ -11,7 +11,7 @@ import { snapAll } from './commands/prototype/snapshot.ts';
 import { browserFixture, chromiumInstalled } from './test/prototype-browser.ts';
 
 const font = await readFile(
-  new URL('../../../apps/playground/admin/public/fonts/InterVariable.woff2', import.meta.url),
+  new URL('../../../apps/playground/design/fonts/InterVariable.woff2', import.meta.url),
 );
 const face = (family: string, descriptors = 'font-weight:100 900') =>
   '@font-face{font-family:' +

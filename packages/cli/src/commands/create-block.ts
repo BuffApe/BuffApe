@@ -40,23 +40,34 @@ async function takenPorts(block: string, check: PortCheck): Promise<number[]> {
   return ports.filter((_, i) => !free[i]);
 }
 
-async function firstFree(check: PortCheck, skip?: string): Promise<string | null> {
+/** The first block from 44 whose ports are free and that no other product claims. */
+async function firstFree(
+  check: PortCheck,
+  claimed: ReadonlySet<string>,
+  skip?: string,
+): Promise<string | null> {
   for (let block = 44; block <= 64; block++) {
     const value = String(block);
-    if (value !== skip && !(await takenPorts(value, check)).length) return value;
+    if (value !== skip && !claimed.has(value) && !(await takenPorts(value, check)).length)
+      return value;
   }
   return null;
 }
 
-export async function selectBlock(given: string | undefined, check: PortCheck): Promise<string> {
+/** A block the person names is checked by its ports only; a chosen one also skips claims. */
+export async function selectBlock(
+  given: string | undefined,
+  check: PortCheck,
+  claimed: ReadonlySet<string> = new Set(),
+): Promise<string> {
   if (given === undefined) {
-    const block = await firstFree(check);
+    const block = await firstFree(check, claimed);
     if (block) return block;
     throw new CreateRefused(t('create.noFreeBlock'));
   }
   const taken = await takenPorts(given, check);
   if (!taken.length) return given;
-  const next = await firstFree(check, given);
+  const next = await firstFree(check, claimed, given);
   const locale = new Intl.NumberFormat().resolvedOptions().locale;
   const ports = new Intl.ListFormat(locale, { type: 'conjunction' }).format(
     taken.map((port) => portText(port, locale)),

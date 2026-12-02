@@ -197,7 +197,10 @@ describe('host parts', () => {
           ? studioLater.releases.servers
           : studioLater.servers;
     expect(draw).toHaveBeenCalledTimes(cards.length);
-    for (const card of cards) expect(draw).toHaveBeenCalledWith(state, card);
+    // A server card's subject is the server itself, as plain JSON, after the value parts always had.
+    for (const card of cards)
+      if (place === 'card:server') expect(draw).toHaveBeenCalledWith(state, card, card);
+      else expect(draw).toHaveBeenCalledWith(state, card);
   });
 
   it('passes existing approval records and leaves missing records undefined', () => {

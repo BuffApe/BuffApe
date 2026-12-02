@@ -117,6 +117,21 @@ describe('defineProduct', () => {
     expect(() => defineProduct({ ...base, features: ['teleport'] })).toThrow(ProductConfigError);
   });
 
+  it('takes a desktop scene frame within screen sizes, whole pixels only', () => {
+    const frame = { width: 1280, height: 800 };
+    expect(defineProduct({ ...base, features: [], prototype: { frame } }).prototype).toEqual({
+      frame,
+    });
+    for (const bad of [
+      { width: 1440.5, height: 900 },
+      { width: 200, height: 900 },
+      { width: 1440, height: 5000 },
+    ])
+      expect(() => defineProduct({ ...base, features: [], prototype: { frame: bad } })).toThrow(
+        /prototype\.frame needs a whole width from 320 to 3840/,
+      );
+  });
+
   it('needs "web" in the platforms, alone or with the phone apps', () => {
     expect(defineProduct({ ...base, platforms: ['web', 'ios'], features: [] }).platforms).toEqual([
       'web',

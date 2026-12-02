@@ -1,7 +1,8 @@
 import type { Chat } from '@buffcore/contracts/workbench';
 import { changeWorktreeGit } from '../../worktree-git-trust.ts';
 import { codexExampleEnv } from './codex-examples.ts';
-import { codexFilesystem, codexTrust, inTree } from './permissions.ts';
+import { codexFilesystem, codexTrust } from './codex-permissions.ts';
+import { inTree } from './permissions.ts';
 
 // An extended Windows path can use 32,767 UTF-16 code units. Every directory and its separator
 // consume at least two; a lower, arbitrary scan limit could miss a path the existing globs deny.

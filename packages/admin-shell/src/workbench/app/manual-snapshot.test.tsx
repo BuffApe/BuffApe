@@ -6,6 +6,13 @@ import { ServedPrototype } from './ServedPrototype.tsx';
 import { studioPost } from './studio-post.ts';
 import { LoopLocale, loopFacts } from './test/loop-fixture.tsx';
 
+/** The list's one Save, once the ticked files' fingerprint is known. */
+async function saveShown(locale: string) {
+  const button = await screen.findByRole('button', { name: locale === 'es' ? 'Guardar' : 'Save' });
+  await waitFor(() => expect(button).toHaveProperty('disabled', false));
+  fireEvent.click(button);
+}
+
 const source = { change: 'C-001', checkout: 'sample/notes', commit: 'a'.repeat(40), dirty: false };
 function mount(
   locale: string,
@@ -135,23 +142,13 @@ describe.each(['en', 'es'])('%s served manual snapshot', (locale) => {
     ).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: save }));
     fireEvent.click(await screen.findByRole('checkbox', { name: path }));
-    fireEvent.click(
-      screen.getByRole('button', {
-        name:
-          locale === 'es' ? 'He revisado este conjunto de archivos' : 'I reviewed this file set',
-      }),
-    );
     f.server({
       status: 'passed',
       source: { ...source, commit: 'b'.repeat(40) },
       proof: source,
       recordable: true,
     });
-    fireEvent.click(
-      await screen.findByRole('button', {
-        name: locale === 'es' ? 'Guardar este conjunto revisado' : 'Save this reviewed set',
-      }),
-    );
+    await saveShown(locale);
     await waitFor(() =>
       expect(screen.getByRole('button', { name: record })).toHaveProperty('disabled', false),
     );
@@ -360,23 +357,14 @@ describe.each(['en', 'es'])('%s served manual snapshot', (locale) => {
       locale === 'es' ? /Hay cambios sin guardar/ : /You have unsaved changes/,
     );
     expect(screen.getByRole('button', { name: take })).toHaveProperty('disabled', true);
-    fireEvent.click(screen.getByRole('button', { name: save }));
+    // Unsaved scenes list their files without a click: one Save commits them.
     await waitFor(() =>
       expect(f.post).toHaveBeenCalledWith('/api/save', { step: 'prototype', change: 'C-001' }),
     );
+    expect(screen.queryByRole('button', { name: save })).toBeNull();
     fireEvent.click(await screen.findByRole('checkbox', { name: 'source.ts' }));
-    fireEvent.click(
-      screen.getByRole('button', {
-        name:
-          locale === 'es' ? 'He revisado este conjunto de archivos' : 'I reviewed this file set',
-      }),
-    );
     expect(f.post.mock.calls.some(([path]) => path === '/api/run')).toBe(false);
-    fireEvent.click(
-      await screen.findByRole('button', {
-        name: locale === 'es' ? 'Guardar este conjunto revisado' : 'Save this reviewed set',
-      }),
-    );
+    await saveShown(locale);
     await waitFor(() =>
       expect(f.post).toHaveBeenCalledWith('/api/save', {
         step: 'prototype',
@@ -438,8 +426,8 @@ it('rechecks snapshot proof after saving the reviewed set before writing a versi
   );
   fireEvent.click(screen.getByRole('button', { name: 'Record version' }));
   fireEvent.click(await screen.findByRole('checkbox', { name: 'source.ts' }));
-  fireEvent.click(screen.getByRole('button', { name: 'I reviewed this file set' }));
-  const confirm = await screen.findByRole('button', { name: 'Save this reviewed set' });
+  const confirm = await screen.findByRole('button', { name: 'Save' });
+  await waitFor(() => expect(confirm).toHaveProperty('disabled', false));
   f.server({ status: 'idle', source: { ...source, commit: 'b'.repeat(40) } });
   fireEvent.click(confirm);
   await screen.findByText('Save complete');
@@ -522,8 +510,7 @@ it('records after the reviewed save when the studio refreshes while the recheck 
   await waitFor(() => expect(record()).toHaveProperty('disabled', false), { timeout: 5000 });
   fireEvent.click(record());
   fireEvent.click(await screen.findByRole('checkbox', { name: 'source.ts' }, { timeout: 5000 }));
-  fireEvent.click(screen.getByRole('button', { name: 'I reviewed this file set' }));
-  fireEvent.click(await screen.findByRole('button', { name: 'Save this reviewed set' }));
+  await saveShown('en');
   await waitFor(() =>
     expect(f.post).toHaveBeenCalledWith('/api/save', {
       step: 'prototype',
@@ -547,6 +534,8 @@ it('shows invisible path characters of the saved files as escapes', async () => 
   const hidden = ['a\u202eb.ts', 'c\u2028d.ts', 'e\u007ff.ts', 'g\u0085h.ts'];
   const f = mount('en', passed, [
     { ok: false, preview: [], candidates: hidden, fingerprint: 'initial' },
+    // The first tick's check is overtaken by the next three ticks: only the last answer counts.
+    { ok: false, preview: hidden.slice(0, 1), fingerprint: 'first' },
     { ok: false, preview: hidden, fingerprint: 'reviewed' },
     { ok: true, files: hidden },
   ]);
@@ -554,8 +543,7 @@ it('shows invisible path characters of the saved files as escapes', async () => 
   await waitFor(() => expect(record()).toHaveProperty('disabled', false));
   fireEvent.click(record());
   for (const box of await screen.findAllByRole('checkbox')) fireEvent.click(box);
-  fireEvent.click(screen.getByRole('button', { name: 'I reviewed this file set' }));
-  fireEvent.click(await screen.findByRole('button', { name: 'Save this reviewed set' }));
+  await saveShown('en');
   await waitFor(() => expect(f.post).toHaveBeenCalledWith('/api/run', { id: 'version:C-001' }));
   const text = document.body.textContent ?? '';
   for (const char of ['\u202e', '\u2028', '\u007f', '\u0085']) expect(text).not.toContain(char);

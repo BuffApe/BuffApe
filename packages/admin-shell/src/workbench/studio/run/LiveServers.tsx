@@ -181,7 +181,7 @@ function Server({ v }: { v: ServerStatus }) {
         {t(v.off ? 'studio.later.srv.readThen' : 'studio.later.srv.read')}{' '}
         <Mono>{`ssh ${v.host} sudo docker compose logs`}</Mono>
       </Foot>
-      <Place id="card:server" passed={v} />
+      <Place id="card:server" passed={v} subject={v} />
     </Panel>
   );
 }

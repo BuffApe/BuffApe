@@ -1,0 +1,357 @@
+{
+  "commit": "580a532c",
+  "createdAt": "2026-12-01T21:58:04.378Z",
+  "scene": "studio-host-*",
+  "partialReason": "This report is partial because there is no earlier full report with failed scenes for this commit.",
+  "design": "a340d4edaf5c510773df77f7c05f61e67a908e0528274eb63272c5105792277b",
+  "api": "stand-in",
+  "dirty": true,
+  "themes": [
+    "playground"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "studio-host-filled",
+      "title": "Three host parts",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "580a532c/studio-host-filled.playground.png",
+        "playground.dark": "580a532c/studio-host-filled.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "de4facabbb02c36cf45ff145c016c606399f6818da78a037f295f701ec13fffd",
+        "playground.dark": "328536bc0d68946614e20126a50d451cf787b4e75fc60eb02f2b67a6ecfb7c47"
+      },
+      "fingerprint": "188b085725edaefd52db97cfac58118957593e1e561b39748303bdd72e5196ef"
+    },
+    {
+      "key": "studio-host-absent",
+      "title": "No host parts",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "580a532c/studio-host-absent.playground.png",
+        "playground.dark": "580a532c/studio-host-absent.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "de8c5922fd772fd30dd98a610248890833a2e36fa461339ce2d8ac2697ff06b3",
+        "playground.dark": "65228084a1a8da8cdf825eb40b2b100244d6a208549c2da115b02a59387d57ae"
+      },
+      "fingerprint": "4e8584f4ca5b39b03357418af8546bd842f57ef82cf75af66530bc50f1822be6"
+    },
+    {
+      "key": "studio-host-loading",
+      "title": "A host part loading",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "580a532c/studio-host-loading.playground.png",
+        "playground.dark": "580a532c/studio-host-loading.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "d88400b9b81392d7c133a80a1b770b20b3bed34c073d446cb9a4c823faeb0c9d",
+        "playground.dark": "602d156c5f1e2489675c16e9ec3976e4cbf6fb925d726523ac77a8927544dbf6"
+      },
+      "fingerprint": "a489239dfa23a1bcae27ddf636cb99d3e1d3daad23daf7e4bf3571270f967691"
+    },
+    {
+      "key": "studio-host-failed",
+      "title": "A host part failed",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "580a532c/studio-host-failed.playground.png",
+        "playground.dark": "580a532c/studio-host-failed.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "35eaca69ba3d244d676bebc3b20805f7313e99551ada5faa44ca4e3863123a57",
+        "playground.dark": "9ab6d36b8237cb121660f8d94bf4be3979d6efb471cd5040492c637add74bd32"
+      },
+      "fingerprint": "9bb9c077632c43713470537a339aaafec41c57b05f59cd28b98e18c94e98fc54"
+    },
+    {
+      "key": "studio-host-limited",
+      "title": "A limited viewer",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "580a532c/studio-host-limited.playground.png",
+        "playground.dark": "580a532c/studio-host-limited.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "8ad6c6adf8a98d416d90fb204ed0e9daac77d5d02cedc65a280d0c7b95f938b1",
+        "playground.dark": "7d5b2912dfbec906a9dc1ac5d647f1032f4e7090732bc45c993432cd36008a84"
+      },
+      "fingerprint": "9f55510a828504e335c1cc0e325932feee8800306a8d61b36378abfdcb3109e5"
+    },
+    {
+      "key": "studio-host-phone",
+      "title": "Agent connection on a phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "580a532c/studio-host-phone.playground.png",
+        "playground.dark": "580a532c/studio-host-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "7de6ded0b2fc1f74579928e565f6766c11d03301afc336b53525d91fbd105720",
+        "playground.dark": "040dfc04486093b4b5eb53659a06247fceb39840d7131d3c7620f876ffcb0259"
+      },
+      "fingerprint": "16b8f21ee047fc853af34b8b1e77521ac94c0d94c634369b7b0d85cb4f48eb3c"
+    },
+    {
+      "key": "studio-host-setup-end",
+      "title": "A host section at the end of Setup",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "580a532c/studio-host-setup-end.playground.png",
+        "playground.dark": "580a532c/studio-host-setup-end.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "3812e0972fee456177c5ef19b0f3520fd4c7ee9ae186203c476de85fbf62b933",
+        "playground.dark": "8eae8ae5b51444ee8a4021df030a0231a96e1fcc47d273a2a91d15f7bafeb3e7"
+      }
+    },
+    {
+      "key": "studio-host-issues-top",
+      "title": "A host banner above the Issues tabs",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "580a532c/studio-host-issues-top.playground.png",
+        "playground.dark": "580a532c/studio-host-issues-top.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "444349c8efdd3b8ae72c597f77ca9edf5f19928ed0e5ab09a7677d1fbea2584b",
+        "playground.dark": "8c438803346691f870502f9f69447687f0f8e18ffb14ebaadb11fc3d5b94f2d7"
+      }
+    },
+    {
+      "key": "studio-host-setup-phone",
+      "title": "A host section at the end of Setup on a phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "580a532c/studio-host-setup-phone.playground.png",
+        "playground.dark": "580a532c/studio-host-setup-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "314e958e8945f0cac63793f27cbd5c4f58ed455eec3551a3f513f978781082e1",
+        "playground.dark": "7cce0b7d65b3b5d3374bd2f0476a77b41df810b5fe119fb373574daab8ab5a4b"
+      }
+    },
+    {
+      "key": "studio-host-setup-none",
+      "title": "Setup with no host section",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "580a532c/studio-host-setup-none.playground.png",
+        "playground.dark": "580a532c/studio-host-setup-none.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "acef7d0b36a5efe1fc8b17717cb40efc3122ff2152f47f19d5e63c51a24f30d4",
+        "playground.dark": "c2670410626bac69ff33ab38ec1c237085f2492e362b354cd4e4a91d0cded337"
+      }
+    },
+    {
+      "key": "studio-host-rail",
+      "title": "Host rail entries, one open on its page",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "580a532c/studio-host-rail.playground.png",
+        "playground.dark": "580a532c/studio-host-rail.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "9d87e8c4045846534ea03eec4e11e4be51c9340047752565a27fa7ce54888211",
+        "playground.dark": "04ff8d44beec197c17644d63d63f23d40075c73b3e5902245001669ff994b38f"
+      }
+    },
+    {
+      "key": "studio-host-rail-phone",
+      "title": "Host rail entries, one open on its page · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "580a532c/studio-host-rail-phone.playground.png",
+        "playground.dark": "580a532c/studio-host-rail-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "8537acf758f444bc9f74210a5625e6ba3145d3ef120cc1a60d883d0b21996c50",
+        "playground.dark": "8071d04774cf87eaef3ee04bfafc4c81db68a9c38d0dbbd4f282c71e120e019e"
+      }
+    },
+    {
+      "key": "studio-host-side",
+      "title": "A host panel beside the prototype",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "580a532c/studio-host-side.playground.png",
+        "playground.dark": "580a532c/studio-host-side.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "67ee734cd1d495e3e60f422f26206b4b4a950bd3e509cf677f763723b895d00f",
+        "playground.dark": "6be7f9d10f3415892d2f7bba44698266aee930dc25d9bbf3492f8f62d5303fc7"
+      }
+    },
+    {
+      "key": "studio-host-side-phone",
+      "title": "A host panel beside the prototype · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "580a532c/studio-host-side-phone.playground.png",
+        "playground.dark": "580a532c/studio-host-side-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "c89e49d7f255a18e8a258a58d90e3ee49899fd9c46c1c4b52c67235e3b31d5ae",
+        "playground.dark": "51a89f7834af9e5a4c279b2e42feb6b7bab25f812d18bd4caf486fcc5c707d99"
+      }
+    },
+    {
+      "key": "studio-host-release",
+      "title": "A host block at the release approval",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "580a532c/studio-host-release.playground.png",
+        "playground.dark": "580a532c/studio-host-release.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "24c6d9c6fc65587a7e15a7772bbf2f326b8396963e0965590716aacbae9d73ef",
+        "playground.dark": "c3107b7e7f25ddceb36f79d1831e8c8122aba26895862a72c92223515c69396d"
+      }
+    },
+    {
+      "key": "studio-host-release-phone",
+      "title": "A host block at the release approval · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "580a532c/studio-host-release-phone.playground.png",
+        "playground.dark": "580a532c/studio-host-release-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "43641d75369625cf13346d6d9543f9f9c4a1e91a251cff9704f2c207d433bb95",
+        "playground.dark": "1cbe9d80a27bfb40cf2b2257a682050e8f4ba9597c2c7b925d3fe480bd0d4d63"
+      }
+    },
+    {
+      "key": "studio-host-server",
+      "title": "A host block on each server card",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "580a532c/studio-host-server.playground.png",
+        "playground.dark": "580a532c/studio-host-server.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "917f5180f3d7ea0e26aee54d32aae861cfd05bb9fb12714b55821266b58fddff",
+        "playground.dark": "9b8e42ac45bdf2026f29e3c42b0acce3670a0d3906ab715f5d6457098e253998"
+      }
+    },
+    {
+      "key": "studio-host-server-phone",
+      "title": "A host block on each server card · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "580a532c/studio-host-server-phone.playground.png",
+        "playground.dark": "580a532c/studio-host-server-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "0eef6ca26f21e5d476b5cc75ca193d2974289725fe7e07e600479717a8324510",
+        "playground.dark": "68a3e7e7ac783702c9d387863244df25d01e6fb8a05e692ea0354b8242169cdd"
+      }
+    },
+    {
+      "key": "studio-host-theme-host",
+      "title": "The studio in a host theme",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "580a532c/studio-host-theme-host.playground.png",
+        "playground.dark": "580a532c/studio-host-theme-host.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "112cfb9f3294aeccea6b321ee6e6c54c14fd3a9c909bb75b97fde0cdf0c16579",
+        "playground.dark": "097ccdd04f9dc3ebc2865fa84ac157acb7f333b1689dc57985c4aae16ce7cdb1"
+      }
+    },
+    {
+      "key": "studio-host-theme-host-phone",
+      "title": "The studio in a host theme · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "580a532c/studio-host-theme-host-phone.playground.png",
+        "playground.dark": "580a532c/studio-host-theme-host-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "51c7e7fa27468b90ad28c70ca53869e110f243ec57962524f044aec697ace838",
+        "playground.dark": "27356122d9850d253225dea3ff1ab2c3320d448135a3013151622c04a13fc4f6"
+      }
+    },
+    {
+      "key": "studio-host-theme-default",
+      "title": "The same moment in the studio’s own theme",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "580a532c/studio-host-theme-default.playground.png",
+        "playground.dark": "580a532c/studio-host-theme-default.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "9a2778423e0af1aec7e0ba522261f68fd49cb4fdeea558c506ac3ca4e6be445c",
+        "playground.dark": "05c33b18dcce9a31a64be574ce47ce0ff90a13dd046bd8c0d843634f64265624"
+      }
+    },
+    {
+      "key": "studio-host-theme-default-phone",
+      "title": "The same moment in the studio’s own theme · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "580a532c/studio-host-theme-default-phone.playground.png",
+        "playground.dark": "580a532c/studio-host-theme-default-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "d540c01cf81f6da5de20727c5ee29236b1f3d9a0503384f8f90fe9f13957015d",
+        "playground.dark": "f6b20d514680b0b3d4b944abbf999023c593a837f65e9809ad1aec073cca7405"
+      }
+    }
+  ],
+  "problems": []
+}

@@ -1,4 +1,5 @@
 // createPrototype: the viewer at /prototype and each admin scene alone at /_scene.
+import type { PrototypeConfig } from '@buffcore/config';
 import { type Catalog, createI18n, matchLocale } from '@buffcore/i18n';
 import { I18nProvider } from '@buffcore/i18n/react';
 import { type Theme, themes } from '@buffcore/tokens';
@@ -17,8 +18,8 @@ import { Viewer } from './viewer.tsx';
 export const prototypeCatalog: Catalog = { en, es };
 
 export interface PrototypeOptions {
-  /** The product's `buffcore.config.ts`. */
-  product: { name: string; locales: readonly string[] };
+  /** The product's `buffcore.config.ts`: its `prototype.frame` sizes the desktop scenes. */
+  product: { name: string; locales: readonly string[]; prototype?: PrototypeConfig };
   /** What `defineScenes` returned: the product's `prototype/scenes.ts`. */
   scenes: PrototypeScenes;
   /** The admin views the admin scenes show, by the name scenes give them. */

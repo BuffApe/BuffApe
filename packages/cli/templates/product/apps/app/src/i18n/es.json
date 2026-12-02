@@ -17,6 +17,8 @@
   "prototype.journey.language.one": "Inicio; Configuración está a un toque.",
   "prototype.journey.language.two": "Configuración: elige español y la app cambia.",
   "prototype.journey.language.three": "De vuelta a Inicio, en español.",
+  "prototype.role.member": "Miembro",
+  "prototype.role.owner": "Propietario",
   "prototype.signIn.wrongPassword": "Ese correo y esa contraseña no coinciden. Inténtalo de nuevo.",
   "prototype.themeText.title": "Color del tema",
   "prototype.themeText.sample": "Este texto usa un color de tu tema."

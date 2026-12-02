@@ -10,11 +10,8 @@ import { defaultMergeTools, type MergeGit } from './commands/change-merge.ts';
 import { mainCommitSync } from './commands/main-ref.ts';
 import { hostGitSync } from './commands/safe-git.ts';
 import { readAutoChoices, readRecord } from './commands/ui/autopilot-records.ts';
-import {
-  claudeDenied,
-  codexFilesystem,
-  shimPermissionArgs,
-} from './commands/ui/chat/permissions.ts';
+import { codexFilesystem } from './commands/ui/chat/codex-permissions.ts';
+import { claudeDenied, shimPermissionArgs } from './commands/ui/chat/permissions.ts';
 import { buildEnv } from './commands/ui/chat/prompt.ts';
 import { chatRoutes } from './commands/ui/chat/routes.ts';
 import { localIdentity } from './commands/ui/host.ts';

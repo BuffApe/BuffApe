@@ -11,6 +11,7 @@ import {
   type MergePreview,
   type NewChat,
   type PrototypeScenesReply,
+  permissionAnswerReply,
   stopAnswer,
   workbenchApi,
 } from '@buffcore/contracts/workbench';
@@ -72,7 +73,13 @@ export interface StudioActions {
   uploadIcon?: (file: File) => Promise<unknown>;
   run: (id: string, server?: ServerForm) => unknown;
   stack: (action: 'start' | 'stop') => void;
-  level: (level: (typeof LEVELS)[number]) => void;
+  level: (level: (typeof LEVELS)[number], neverAsk?: boolean) => void;
+  /** A person's answer to the paused turn's card: true, or the refusal sentence. */
+  answerPermission?: (
+    chat: string,
+    card: string,
+    answer: 'once' | 'always' | 'deny',
+  ) => Promise<true | string>;
   approvePrototype?: (change: string, version: number) => unknown;
   approvePlaces?: (change: string, revision: string) => unknown;
   approve?: (direction: string, fingerprint: string) => unknown;
@@ -153,7 +160,13 @@ export function studioActions(
     },
     run: (id, server) => post('/api/run', { id, ...(server ? { server } : {}) }),
     stack: (action) => post('/api/stack', { action }),
-    level: (level) => post('/api/level', { level }),
+    level: (level, neverAsk) =>
+      post('/api/level', neverAsk === undefined ? { level } : { level, neverAsk }),
+    answerPermission: async (chat, id, answer) => {
+      const reply = await post(`/api/chats/${chat}/permission`, { id, answer }, undefined, false);
+      if (permissionAnswerReply.safeParse(reply).success) return true;
+      return studioRefusal(reply) ?? '';
+    },
     approvePrototype: (change, version) =>
       post('/api/approve', { kind: 'prototype', change, version }),
     approvePlaces: (change, revision) =>

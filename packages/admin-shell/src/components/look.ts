@@ -8,6 +8,12 @@ export const StudioLook = createContext<{ narrow: boolean } | null>(null);
 
 export const useStudioLook = () => useContext(StudioLook);
 
+/**
+ * True while something else on the screen waits for the person's answer (the agent's permission
+ * card): the page's own primary buttons draw as secondary, so the one primary is the answer.
+ */
+export const QuietPrimary = createContext(false);
+
 /** The small line above a title: mono capitals, as the studio's design draws it. */
 export const studioEyebrow = {
   fontFamily: 'var(--font-mono)',

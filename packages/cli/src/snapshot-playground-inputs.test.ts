@@ -1,6 +1,6 @@
 import { existsSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { type Scene, SURFACES } from '@buffcore/config';
+import { FRAME_SIZES, type Scene, SURFACES } from '@buffcore/config';
 import { themes } from '@buffcore/tokens';
 import { expect, it, vi } from 'vitest';
 import * as bundle from './commands/prototype/snapshot-bundle.ts';
@@ -27,6 +27,7 @@ it('fingerprints real scenes with one walk per surface, through the shells and R
     {
       root,
       looks: [theme],
+      frames: FRAME_SIZES,
       product: theme.key,
       locales: ['en'],
       first: 'en',
@@ -47,9 +48,11 @@ it('fingerprints real scenes with one walk per surface, through the shells and R
     expect(files.some((file) => file.includes(`/packages/${surface}-shell/`))).toBe(true);
   }
   const admin = sample.find((scene) => scene.surface === 'admin') as Scene;
-  expect(inputs.hasAsset(admin, new URL('http://127.0.0.1:4301/fonts/InterVariable.woff2'))).toBe(
-    true,
-  );
+  // The console serves design/fonts/ under /_fonts/: a font it loads is a tracked input.
+  const font = (path: string) => inputs.hasAsset(admin, new URL(`http://127.0.0.1:4301${path}`));
+  expect(font('/_fonts/InterVariable.woff2')).toBe(true);
+  expect(font('/_fonts/Missing.woff2')).toBe(false);
+  expect(font('/_fonts/..%2Fbuffcore.config.ts')).toBe(false);
 });
 
 it('gives main (with a .env and ports) and a worktree (without one, other ports) the same fingerprint', async () => {
@@ -59,6 +62,7 @@ it('gives main (with a .env and ports) and a worktree (without one, other ports)
   const run = (ports: [number, number]) => ({
     root,
     looks: [theme],
+    frames: FRAME_SIZES,
     product: theme.key,
     locales: ['en'],
     first: 'en',
@@ -84,5 +88,60 @@ it('gives main (with a .env and ports) and a worktree (without one, other ports)
     expect(await fingerprint([4302, 4301], { VITE_LOOK: 'b' })).not.toEqual(withoutFile);
   } finally {
     if (!before) rmSync(file, { force: true });
+  }
+});
+
+it('reuses an admin scene while design/fonts is unchanged, and shoots it again when a font changes', async () => {
+  const root = resolve(import.meta.dirname, '../../../apps/playground');
+  const { scenes, theme = themes.neutral } = await loadScenes(root);
+  const sample = [scenes.find((scene) => scene.surface === 'admin' && plainData(scene)) as Scene];
+  const run = {
+    root,
+    looks: [theme],
+    frames: FRAME_SIZES,
+    product: theme.key,
+    locales: ['en'],
+    first: 'en',
+    intl: new Set<string>(),
+    urls: { app: 'http://127.0.0.1:4302', admin: 'http://127.0.0.1:4301/s/abc/' },
+    commit: 'aaaaaaa',
+    out: root,
+  };
+  const take = async (frames = FRAME_SIZES) => {
+    const inputs = await snapshotInputs(
+      root,
+      sample,
+      { ...run, frames },
+      async () => '140',
+      undefined,
+      {},
+    );
+    const scene = sample[0] as Scene;
+    const url = new URL('http://127.0.0.1:4301/s/abc/_fonts/ProbeSans.woff2');
+    return {
+      fingerprint: inputs.fingerprints.get(scene.key),
+      tracked: inputs.hasAsset(scene, url),
+    };
+  };
+  const file = join(root, 'design', 'fonts', 'ProbeSans.woff2');
+  try {
+    writeFileSync(file, 'font one');
+    const first = await take();
+    expect(first.fingerprint).toBeDefined();
+    // The font request is tracked, so the report keeps the fingerprint and the scene is reused.
+    expect(first.tracked).toBe(true);
+    expect(await take()).toEqual(first);
+    // Another desktop frame, and the console's size written in another key order, leave it alone.
+    const admin = { height: FRAME_SIZES.admin.height, width: FRAME_SIZES.admin.width };
+    expect(await take({ ...FRAME_SIZES, admin, desktop: { width: 1280, height: 800 } })).toEqual(
+      first,
+    );
+    expect(
+      (await take({ ...FRAME_SIZES, admin: { width: 1280, height: 800 } })).fingerprint,
+    ).not.toBe(first.fingerprint);
+    writeFileSync(file, 'font two');
+    expect((await take()).fingerprint).not.toBe(first.fingerprint);
+  } finally {
+    rmSync(file, { force: true });
   }
 });

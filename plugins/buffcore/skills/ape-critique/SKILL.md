@@ -18,13 +18,17 @@ Run it when:
 
 Run it as a fresh agent, never the one that drew the looks and never in the same turn that built
 them: a new studio turn or a new session, which reads the repository and the snapshot, not the
-drawing agent's account of them.
+drawing agent's account of them. The agent that drew the scenes never runs this skill in its own
+turn, even when asked to finish the prototype: it ends its turn after the passing full snapshot and
+says the critique comes next, as a turn of its own.
 
 ## Read before you score
 
-1. **Look first.** Open the 1440 px and 390 px screenshots from the passing snapshot. View them
-   beside the reference images and approved comp the person supplied. Look for those images in
-   `design/` and `plan/`, including links in `plan/changes/`. Read only what locates the images. If
+1. **Look first.** Open the desktop and 390 px screenshots from the passing snapshot (desktop scenes
+   at the product's frame, `prototype.frame` in `buffcore.config.ts`, 1440 by 900 by default). View them
+   beside the reference images and approved comp the person supplied. Look for them first in
+   `design/references.md` (the reference study and its pictures' paths), then in `design/` and
+   `plan/`, including links in `plan/changes/`. Read only what locates the images. If
    there are no references, write "no references on file" and name the best examples you know in
    the same field to score against. Include the approved comp in the comparison whenever available.
 2. Write two or three plain sentences about what you see: rhythm, density, contrast and whether the

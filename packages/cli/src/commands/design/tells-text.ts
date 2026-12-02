@@ -16,9 +16,9 @@ export function hintLines(tells: Tell[]): string[] {
   for (const [index, group] of groups.entries()) {
     // Leave one line for each kind still to come. Counts share the final line for their kind.
     const visible = Math.min(3, group.length, 15 - lines.length - (groups.length - index - 1));
-    for (const [row, { kind, file, line, family }] of group.slice(0, visible).entries()) {
+    for (const [row, { kind, file, line, family, path }] of group.slice(0, visible).entries()) {
       const location = `${file}:${lineNumber.format(line)}`;
-      const detail = t(`design.${kind}`, { family });
+      const detail = t(`design.${kind}`, { family, path });
       const remaining = group.length - visible;
       const more =
         remaining && row === visible - 1

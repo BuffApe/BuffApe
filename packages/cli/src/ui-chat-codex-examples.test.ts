@@ -74,7 +74,7 @@ it.each([false, true])(
         fallback: false,
         images: [],
       };
-      const { spec, examples } = launchInput(run, product, '');
+      const { spec, examples } = launchInput(run, product, '', () => {});
       copies = examples;
       expect(spec.env?.[CODEX_EXAMPLES_ENV]).toBeDefined();
       const copied = spec.env?.[CODEX_EXAMPLES_ENV] as string;

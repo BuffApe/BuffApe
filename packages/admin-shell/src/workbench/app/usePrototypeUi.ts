@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { JourneyDef } from '../studio/loop/types.ts';
 import type { PrototypeUi } from './prototype.ts';
+import { addressedScene } from './scene-address.ts';
 
 /** Playback belongs to the container; any other canvas choice stops it. */
 export function usePrototypeUi(
@@ -21,6 +22,18 @@ export function usePrototypeUi(
     }, 1000);
     return () => clearInterval(timer);
   }, [ui.playing, last]);
+  // A reply's scene link opens its scene once, then the address is the page again.
+  useEffect(() => {
+    const take = () => {
+      const screen = addressedScene(window.location.hash);
+      if (!screen) return;
+      setUi((current) => ({ ...current, screen, playing: false }));
+      window.history.replaceState(null, '', '#/prototype');
+    };
+    take();
+    window.addEventListener('hashchange', take);
+    return () => window.removeEventListener('hashchange', take);
+  }, []);
   const update = (patch: Partial<PrototypeUi>) =>
     setUi((current) => ({ ...current, ...patch, playing: false }));
   const player = (action: 'play' | 'next' | 'start') => {

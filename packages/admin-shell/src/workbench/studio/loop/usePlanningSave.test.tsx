@@ -121,9 +121,9 @@ describe.each(['en', 'es'])('planning save ownership (%s)', (locale) => {
         other: ['plan/brief.md'],
       });
     await act(async () => hook.result.current.onSave?.());
-    act(() => hook.result.current.review?.toggle('plan/brief.md'));
-    act(() => hook.result.current.review?.toggle('plan/notes.md'));
-    await act(async () => hook.result.current.review?.review());
+    // Unticking the Brief leaves nothing to check; ticking notes asks for its fingerprint.
+    await act(async () => hook.result.current.review?.toggle('plan/brief.md'));
+    await act(async () => hook.result.current.review?.toggle('plan/notes.md'));
     await act(async () => hook.result.current.review?.confirm());
     expect(hook.save).toHaveBeenLastCalledWith('brief', 'notes', ['plan/notes.md']);
     for (const poll of [1, 2]) {
@@ -162,10 +162,8 @@ describe.each(['en', 'es'])('planning save ownership (%s)', (locale) => {
     const set = { ok: false, preview: row.saved, candidates, other: row.left, fingerprint: 'set' };
     hook.save
       .mockResolvedValueOnce(set)
-      .mockResolvedValueOnce(set)
       .mockResolvedValueOnce({ ok: true, commit: 'set-commit', files: row.saved, other: row.left });
     await act(async () => hook.result.current.onSave?.());
-    await act(async () => hook.result.current.review?.review());
     await act(async () => hook.result.current.review?.confirm());
     // No poll yet: the reply alone decides.
     expect(hook.result.current.review?.phase).toBe(row.left.length ? undefined : 'saved');
@@ -189,7 +187,6 @@ describe.each(['en', 'es'])('planning save ownership (%s)', (locale) => {
     };
     hook.save
       .mockResolvedValueOnce(own)
-      .mockResolvedValueOnce(own)
       .mockResolvedValueOnce({
         ok: false,
         commit: 'brief-commit',
@@ -206,7 +203,6 @@ describe.each(['en', 'es'])('planning save ownership (%s)', (locale) => {
         fingerprint: 'personal',
       });
     await act(async () => hook.result.current.onSave?.());
-    await act(async () => hook.result.current.review?.review());
     await act(async () => hook.result.current.review?.confirm());
     expect(hook.result.current.review?.phase).toBe('recovery');
     expect(hook.result.current.save?.state).toBe('unknown');
@@ -214,7 +210,7 @@ describe.each(['en', 'es'])('planning save ownership (%s)', (locale) => {
     hook.rerender({ step: 'brief', state: facts([]), writing: false });
     for (let reload = 1; reload <= 3 && hook.result.current.review; reload++)
       await act(async () => hook.result.current.review?.reload());
-    expect(hook.save.mock.calls.length).toBeGreaterThan(3);
+    expect(hook.save.mock.calls.length).toBeGreaterThan(2);
     expect(hook.result.current.save?.state).toBe('saved');
     expect(hook.result.current.review).toBeUndefined();
     expect(nextOpen(hook.result.current)).toBe(true);
@@ -247,7 +243,7 @@ describe.each(['en', 'es'])('planning save ownership (%s)', (locale) => {
         fingerprint: 'c',
       });
     await act(async () => hook.result.current.onSave?.());
-    await act(async () => hook.result.current.review?.review());
+    await act(async () => hook.result.current.review?.confirm());
     expect(hook.result.current.why).toBe(t('studio.save.protectedChanged'));
     expect(hook.result.current.save?.state).toBe('unknown');
     const ui = render(<StepNotes draft={hook.result.current} agent="Synthetic agent" />, {
@@ -403,32 +399,27 @@ describe.each(['en', 'es'])('planning save ownership (%s)', (locale) => {
     expect(hook.result.current.review?.detail).toContain('could not be confirmed');
   });
 
-  it('keeps Brand unsaved after a staged-tree refusal until a fresh review and confirmation', async () => {
+  it('keeps Brand unsaved after a staged-tree refusal until one more Save of the new list', async () => {
     const hook = setup('brand');
     const files = ['design/theme.ts'];
-    const selected = { ok: false, preview: files, candidates: files, fingerprint: 'reviewed' };
+    const selected = { ok: false, preview: files, candidates: files, fingerprint: 'shown' };
     hook.save
-      .mockResolvedValueOnce(selected)
       .mockResolvedValueOnce(selected)
       .mockResolvedValueOnce({
         ...selected,
+        fingerprint: 'formatted',
         changed: files,
         detail: 'A repository check changed these files',
       })
-      .mockResolvedValueOnce({ ...selected, fingerprint: 'formatted' })
       .mockResolvedValueOnce({ ok: true, commit: 'fresh', files });
     await act(async () => hook.result.current.onSave?.());
-    await act(async () => hook.result.current.review?.review());
     await act(async () => hook.result.current.review?.confirm());
+    expect(hook.save).toHaveBeenLastCalledWith('brand', 'shown', files);
     expect(hook.result.current.review?.phase).toBe('changed');
     expect(hook.result.current.review?.commit).toBeUndefined();
     expect(hook.result.current.save?.state).not.toBe('saved');
     await act(async () => hook.result.current.review?.confirm());
     expect(hook.save).toHaveBeenCalledTimes(3);
-    await act(async () => hook.result.current.review?.review());
-    expect(hook.result.current.save?.state).not.toBe('saved');
-    expect(hook.result.current.review?.reviewed).toBe('formatted');
-    await act(async () => hook.result.current.review?.confirm());
     expect(hook.save).toHaveBeenLastCalledWith('brand', 'formatted', files);
     expect(hook.result.current.save).toMatchObject({ state: 'saved', commit: 'fresh' });
   });

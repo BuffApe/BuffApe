@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/tokens",
-  "version": "0.8.41",
+  "version": "0.8.42",
   "description": "BuffCore design tokens, the token pipeline and the starter themes (Neutral and Soft).",
   "license": "Apache-2.0",
   "author": "BuffApe",

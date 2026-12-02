@@ -8,6 +8,7 @@ import { footLine } from './agents.ts';
 import { BUILT_PLACES } from './built-places.ts';
 import { panelFor } from './chat.ts';
 import { railStage } from './loop-stage.ts';
+import { addressPath } from './scene-address.ts';
 
 export { BUILT_PLACES } from './built-places.ts';
 
@@ -33,7 +34,8 @@ export interface StudioUi {
 
 function addressedPage(): StudioPage | null {
   if (typeof window === 'undefined') return null;
-  return BUILT_PLACES.find((page) => window.location.hash === `#/${page}`) ?? null;
+  const path = addressPath(window.location.hash);
+  return BUILT_PLACES.find((page) => path === `#/${page}`) ?? null;
 }
 
 /** The address wins; a first visit opens the loop's current step once facts arrive. */
@@ -54,7 +56,8 @@ export function useStudioPage(state: StudioState | null) {
     return () => window.removeEventListener('hashchange', read);
   }, []);
   const onGo = (next: StudioPage) => {
-    if (window.location.hash !== `#/${next}`) window.history.pushState(null, '', `#/${next}`);
+    if (addressPath(window.location.hash) !== `#/${next}`)
+      window.history.pushState(null, '', `#/${next}`);
     setChosen(next);
   };
   return { page, onGo };

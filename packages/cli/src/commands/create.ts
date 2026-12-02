@@ -25,6 +25,7 @@ import {
 } from './create-steps.ts';
 import { writeTemplates } from './create-template.ts';
 import { listedPlatforms, parsePlatforms, setPlatformsText } from './platforms-list.ts';
+import { machineClaims, type PortClaims } from './port-claims.ts';
 import { writeSkillsList } from './skills-list.ts';
 
 export { nextSteps } from './create-steps.ts';
@@ -86,9 +87,14 @@ async function writeSecrets(target: string) {
   await writeFile(env, text);
 }
 
-export async function copyProject(name: string, options: CreateOptions, check: PortCheck) {
+export async function copyProject(
+  name: string,
+  options: CreateOptions,
+  check: PortCheck,
+  claims?: PortClaims,
+) {
   const { target, skills, platforms } = inputs(name, options);
-  const block = await selectBlock(options.block, check);
+  const block = await selectBlock(options.block, check, claims?.claimed(target));
   const copied = await writeTemplates(
     target,
     {
@@ -125,13 +131,15 @@ export async function copyProject(name: string, options: CreateOptions, check: P
   return { block, target, copied, listed, fromCheckout, platforms: listedNow };
 }
 
-async function scaffold(name: string, given: CreateOptions, check: PortCheck) {
+async function scaffold(name: string, given: CreateOptions, check: PortCheck, claims: PortClaims) {
   const options = { ...given, extension: given.extension || given.standalone };
   const { block, target, copied, listed, fromCheckout, platforms } = await copyProject(
     name,
     options,
     check,
+    claims,
   );
+  await claims.claim(target, block);
   const commands = existsSync(join(target, '.git')) ? [] : [['init', '-q', '-b', 'main']];
   for (const args of commands) runGit(target, args);
   const commitSkipped = firstCommit(target);
@@ -205,13 +213,14 @@ export async function create(
   options: CreateOptions,
   command?: Pick<Command, 'getOptionValueSource'>,
   check: PortCheck = portFree,
+  claims: PortClaims = machineClaims,
 ): Promise<void> {
   try {
     const given =
       command?.getOptionValueSource('block') === 'default'
         ? { ...options, block: undefined }
         : options;
-    const made = await scaffold(name, given, check);
+    const made = await scaffold(name, given, check, claims);
     if (made.commitSkipped && !options.json) {
       console.error(t('create.firstCommit'));
     }

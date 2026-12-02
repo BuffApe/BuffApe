@@ -3,7 +3,12 @@ import { type DataPlaceId, type DrawPlaceId, PLACE_VERSIONS, type PlaceId } from
 
 describe('the host places contract', () => {
   it('versions every place, including all six approvals and the named page tabs', () => {
-    expect(Object.values(PLACE_VERSIONS).every((version) => version === 1)).toBe(true);
+    // `side:prototype` moved beside the prototype in version 2; every other place is at 1.
+    expect(
+      Object.entries(PLACE_VERSIONS).every(
+        ([id, version]) => version === (id === 'side:prototype' ? 2 : 1),
+      ),
+    ).toBe(true);
     expect(Object.keys(PLACE_VERSIONS).filter((id) => id.startsWith('approve:'))).toEqual([
       'approve:brand',
       'approve:prototype',

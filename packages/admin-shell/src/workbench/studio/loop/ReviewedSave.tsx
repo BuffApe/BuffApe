@@ -17,7 +17,7 @@ const button = {
 } as const;
 const code = { ...monoText, overflowWrap: 'anywhere' } as const;
 
-/** The same reviewed save for every studio step. */
+/** The same one-click save for every studio step: the files shown, ticked, and one Save. */
 export function ReviewedSaveView({ save }: { save: ReviewedSave }) {
   const t = useT();
   const completed = ['saved', 'recovery'].includes(save.phase);
@@ -66,14 +66,6 @@ export function ReviewedSaveView({ save }: { save: ReviewedSave }) {
                   </code>
                 </>
               )}
-              {save.reviewed && (
-                <>
-                  <span>{t('studio.save.reviewedIdentity')}</span>
-                  <code translate="no" style={code}>
-                    {save.reviewed}
-                  </code>
-                </>
-              )}
               {save.commit && (
                 <code translate="no" style={code}>
                   {save.commit}
@@ -108,7 +100,7 @@ export function ReviewedSaveView({ save }: { save: ReviewedSave }) {
               </Button>
             </Panel>
           )}
-          {['preview', 'changed', 'reviewed'].includes(save.phase) && (
+          {['preview', 'changed'].includes(save.phase) && (
             <>
               {!save.files.length && <p style={{ margin: 0 }}>{t('studio.save.empty')}</p>}
               {/* An empty list can be stale (someone else saved): read it again. */}
@@ -117,25 +109,18 @@ export function ReviewedSaveView({ save }: { save: ReviewedSave }) {
                   {t('studio.save.reload')}
                 </Button>
               )}
+              {save.checking && (
+                <p role="status" style={{ margin: 0 }}>
+                  {t('studio.save.checking')}
+                </p>
+              )}
               <Button
                 size="lg"
                 style={button}
-                disabled={!save.files.length}
-                onClick={
-                  save.phase === 'reviewed' &&
-                  save.reviewed === save.fingerprint &&
-                  save.files.length
-                    ? save.confirm
-                    : save.review
-                }
+                disabled={!save.files.length || !!save.checking}
+                onClick={save.confirm}
               >
-                {t(
-                  save.phase === 'reviewed' &&
-                    save.reviewed === save.fingerprint &&
-                    save.files.length
-                    ? 'studio.save.confirm'
-                    : 'studio.save.review',
-                )}
+                {t('studio.save.confirm')}
               </Button>
             </>
           )}

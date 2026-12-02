@@ -1,6 +1,11 @@
 import type { IncomingMessage } from 'node:http';
 import { afterAll, afterEach, expect, it, vi } from 'vitest';
-import { committedLevel, effectiveLevel, readAgentsFile } from './commands/agents-file.ts';
+import {
+  committedLevel,
+  effectiveLevel,
+  effectiveNeverAsk,
+  readAgentsFile,
+} from './commands/agents-file.ts';
 import { agentsRoute } from './commands/ui/agents-route.ts';
 import { localIdentity } from './commands/ui/host.ts';
 import { levelRoute } from './commands/ui/level-route.ts';
@@ -124,3 +129,30 @@ it("tells the studio's cache the level and the unsaved files changed, from both 
     off();
   }
 }, 30_000);
+
+it('keeps Never ask only with Autopilot: on, in effect once saved, and cleared by a lower level', async () => {
+  const root = product('auto');
+  const choose = (body: Record<string, unknown>) =>
+    levelRoute(root).handle({
+      req: {} as IncomingMessage,
+      params: {},
+      body: async () => body,
+      identity: localIdentity(),
+      hosted: false,
+    });
+  expect(effectiveNeverAsk(root)).toBe(false);
+  expect((await choose({ level: 'auto', neverAsk: true })).status).toBe(202);
+  expect((await readAgentsFile(root))?.neverAsk).toBe(true);
+  expect(effectiveNeverAsk(root)).toBe(true);
+  // Choosing Autopilot again without the setting keeps it.
+  expect((await choose({ level: 'auto' })).status).toBe(202);
+  expect(effectiveNeverAsk(root)).toBe(true);
+  // A lower level clears it, so Autopilot comes back with it off.
+  expect((await choose({ level: 'guide' })).status).toBe(202);
+  expect((await readAgentsFile(root))?.neverAsk).toBeUndefined();
+  expect((await choose({ level: 'auto' })).status).toBe(202);
+  expect(effectiveNeverAsk(root)).toBe(false);
+  // Never ask with another level is never written.
+  expect((await choose({ level: 'review', neverAsk: true })).status).toBe(202);
+  expect((await readAgentsFile(root))?.neverAsk).toBeUndefined();
+}, 60_000);

@@ -1,19 +1,24 @@
-import { useT } from '@buffcore/i18n/react';
+import { useLocale, useT } from '@buffcore/i18n/react';
 import { Panel } from '../../../components/Panel.tsx';
+import { captionText } from '../../../components/styles.ts';
 import { ReasonButton } from './ReasonButton.tsx';
 import type { StructurePageProps } from './StructurePage.tsx';
+import { structureAnswers } from './structure-answers.ts';
 
 export function StructurePrompts(props: StructurePageProps) {
   return (
     <>
-      <StructureQuestions />
+      <StructureQuestions structure={props.structure} />
       <StructureJourneys {...props} />
     </>
   );
 }
 
-function StructureQuestions() {
+/** Each question with its answer from `plan/structure.md`, or a pointer to the chat. */
+function StructureQuestions({ structure }: Pick<StructurePageProps, 'structure'>) {
   const t = useT();
+  const { locale } = useLocale();
+  const answers = structureAnswers(structure, t, locale);
   return (
     <Panel title={t('studio.structure.questions')}>
       <ul
@@ -24,8 +29,21 @@ function StructureQuestions() {
           gap: 'var(--space-3)',
         }}
       >
-        {['sections', 'main', 'people', 'screens'].map((key) => (
-          <li key={key}>{t(`studio.structure.q.${key}`)}</li>
+        {(['sections', 'main', 'people', 'screens'] as const).map((key) => (
+          <li key={key} style={{ display: 'grid', gap: 'var(--space-1)', minInlineSize: 0 }}>
+            <strong style={{ color: 'var(--text-strong)' }}>
+              {t(`studio.structure.q.${key}`)}
+            </strong>
+            {answers[key].length ? (
+              answers[key].map((answer) => (
+                <span key={answer} style={{ overflowWrap: 'anywhere' }}>
+                  {answer}
+                </span>
+              ))
+            ) : (
+              <span style={captionText}>{t('studio.structure.a.none')}</span>
+            )}
+          </li>
         ))}
       </ul>
       <p style={{ margin: 0 }}>{t('studio.structure.askAgain')}</p>

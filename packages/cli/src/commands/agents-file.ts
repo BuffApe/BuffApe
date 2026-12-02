@@ -94,6 +94,10 @@ export async function readAgentsFile(root: string): Promise<AgentsFile | null> {
 
 /** Only main's committed settings grant authority; missing or damaged settings ask the person. */
 export function committedLevel(root: string): AgentsFile['level'] {
+  return committedAgents(root)?.level ?? 'guide';
+}
+
+function committedAgents(root: string): AgentsFile | undefined {
   try {
     const text = execFileSync(
       'git',
@@ -107,9 +111,9 @@ export function committedLevel(root: string): AgentsFile['level'] {
         maxBuffer: AGENTS_FILE_LIMIT,
       },
     );
-    return parseCommittedAgents(text).level;
+    return parseCommittedAgents(text);
   } catch {
-    return 'guide';
+    return undefined;
   }
 }
 
@@ -146,6 +150,25 @@ export function effectiveLevel(root: string): AgentsFile['level'] {
     // An unreadable draft grants no additional authority.
   }
   return limitedLevel(committed, working);
+}
+
+/** "Never ask" holds only on Autopilot, on in main's commit and in the working copy alike. */
+export const neverAsk = (committed?: AgentsFile, working?: AgentsFile): boolean =>
+  committed?.level === 'auto' &&
+  committed.neverAsk === true &&
+  working?.level === 'auto' &&
+  working.neverAsk === true;
+
+/** Whether "Never ask" is in effect for a launch now; anything unreadable leaves it off. */
+export function effectiveNeverAsk(root: string): boolean {
+  try {
+    const working = parseAgentsFile(
+      readFileSync(join(mainAgentsRoot(root), 'plan/agents.md'), 'utf8'),
+    );
+    return neverAsk(committedAgents(root), working);
+  } catch {
+    return false;
+  }
 }
 
 const gitAsync = promisify(execFile);
@@ -205,7 +228,12 @@ export async function agentLevels(
   root: string,
   withCommit = false,
   strict = false,
-): Promise<{ committed: AgentsFile['level']; effective: AgentsFile['level']; commit?: string }> {
+): Promise<{
+  committed: AgentsFile['level'];
+  effective: AgentsFile['level'];
+  neverAsk: boolean;
+  commit?: string;
+}> {
   let unread = false;
   const read = (args: string[], maxBuffer?: number) =>
     asyncGit(root, args, maxBuffer).catch((error: unknown) => {
@@ -218,10 +246,9 @@ export async function agentLevels(
         .catch(() => undefined)
     : undefined;
   const committed = read(['show', `${commit ?? MAIN_REF}:./plan/agents.md`], AGENTS_FILE_LIMIT)
-    .then((text) => parseCommittedAgents(text).level)
-    .catch((): AgentsFile['level'] => {
+    .then((text) => parseCommittedAgents(text))
+    .catch((): undefined => {
       commit = undefined;
-      return 'guide';
     });
   const working = Promise.all([
     read(['worktree', 'list', '--porcelain', '-z']),
@@ -232,13 +259,19 @@ export async function agentLevels(
         join(mainCheckout(list), prefix.trim(), 'plan/agents.md'),
         'utf8',
       );
-      return parseAgentsFile(text).level;
+      return parseAgentsFile(text);
     })
     // An unreadable draft grants no additional authority.
-    .catch((): AgentsFile['level'] => 'guide');
+    .catch((): undefined => undefined);
   const [saved, draft] = await Promise.all([committed, working]);
   if (strict && unread) throw new Error('levels_unread');
-  return { committed: saved, effective: limitedLevel(saved, draft), ...(commit ? { commit } : {}) };
+  const level = saved?.level ?? 'guide';
+  return {
+    committed: level,
+    effective: limitedLevel(level, draft?.level ?? 'guide'),
+    neverAsk: neverAsk(saved, draft),
+    ...(commit ? { commit } : {}),
+  };
 }
 
 /** Writes the front matter only; the file's body is kept. */

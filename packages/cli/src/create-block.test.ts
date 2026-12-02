@@ -102,7 +102,9 @@ describe('ape create port blocks', () => {
     const command = new Command().option('--block <digits>', '', '44').parse([], { from: 'user' });
     const check = async (port: number) => port !== 4400;
     await create('demo', command.opts(), command, check);
-    expect(output).toHaveBeenCalledWith('Block 44 is in use here; using 45.');
+    expect(output).toHaveBeenCalledWith(
+      'Block 44 is in use or claimed by another product on this computer; using 45.',
+    );
     command.parse(['--block', '44'], { from: 'user' });
     await expect(create('other', command.opts(), command, check)).rejects.toMatchObject({
       exitCode: 1,

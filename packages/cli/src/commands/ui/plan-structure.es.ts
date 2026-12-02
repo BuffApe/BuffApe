@@ -21,6 +21,8 @@ export const es = {
     '{row}: {screen} no es una clave de pantalla. Usa su ruta o nombre de pantalla de consola.',
   'structure.unknown':
     '{row}: no se encontró la primera pantalla {screen} en las pantallas del producto.',
+  'structure.planned':
+    '{row}: {screen} está planificada en {change}, pero ese cambio no la incluye en sus pantallas. Añádela allí o usa una pantalla que ya exista.',
   'structure.repeated':
     '{row}: otra sección tiene este nombre en el mismo lugar para las mismas personas.',
   'structure.main':

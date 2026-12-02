@@ -1,7 +1,8 @@
 import type { ChatEvent, ChatRefusalReason } from '@buffcore/contracts/workbench';
 import { choiceReply } from './choice-reply.ts';
+import { permissionMode } from './claude-permissions.ts';
 import { isClaudeTaskOutput } from './claude-task-output.ts';
-import { buildArgs, type ChatAdapter, failure, jsonLine, object } from './prompt.ts';
+import { buildArgs, type ChatAdapter, failure, jsonLine, object, t } from './prompt.ts';
 
 const verbs: Partial<Record<string, 'read' | 'edit' | 'write' | 'search' | 'ran'>> = {
   read: 'read',
@@ -142,10 +143,23 @@ function claudeEvents(event: Record<string, unknown>): ChatEvent[] {
 /** Documented stream-json messages, without partial-message duplication. */
 export function claudeAdapter(): ChatAdapter {
   const calls = new Map<string, ChatRefusalReason>();
+  let asked: string | undefined;
   return {
     id: 'claude',
     reply: choiceReply('claude'),
-    buildArgs: (options) => buildArgs('claude', options),
+    buildArgs: (options) => {
+      asked = permissionMode(options.work ?? 'loop', options.guard);
+      return buildArgs('claude', options);
+    },
+    // Claude Code runs `auto` only on models that support it and otherwise starts in `default`
+    // without a word; its init event names the mode it really runs, so the chat says so once.
+    notice(line) {
+      const event = jsonLine(line);
+      if (asked !== 'auto' || event.type !== 'system' || event.subtype !== 'init') return;
+      if (typeof event.permissionMode !== 'string' || event.permissionMode === 'auto') return;
+      asked = undefined;
+      return t('chat.autoUnavailable');
+    },
     parse(line) {
       return claudeEvents(jsonLine(line)).map((event) => {
         if (event.kind === 'tool' && event.id) calls.set(event.id, refusalReason(event));

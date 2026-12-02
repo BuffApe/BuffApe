@@ -257,15 +257,21 @@ it('binds the host display to main, follows a new commit and never calls a damag
   expect(await agentLevels(root, true)).toEqual({
     committed: 'review',
     effective: 'review',
+    neverAsk: false,
     commit: head,
   });
   const next = commit(root);
   expect(await agentLevels(root, true)).toEqual({
     committed: 'auto',
     effective: 'auto',
+    neverAsk: false,
     commit: next,
   });
   put(root, 'plan/agents.md', 'damaged');
   commit(root);
-  expect(await agentLevels(root, true)).toEqual({ committed: 'guide', effective: 'guide' });
+  expect(await agentLevels(root, true)).toEqual({
+    committed: 'guide',
+    effective: 'guide',
+    neverAsk: false,
+  });
 });

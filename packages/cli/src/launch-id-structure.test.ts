@@ -12,7 +12,7 @@ const sinks = [
   ['chat/prompt.ts', 'super(scrubLaunchIds(message))'],
   ['chat/prompt.ts', 'return scrubLaunchIds(error'],
   ['chat/launch-input.ts', 'scrubLaunchIds(context)'],
-  ['chat/store.ts', 'persistedChatSchema.parse(JSON.parse(scrubLaunchIds(text)))'],
+  ['chat/store.ts', 'record = JSON.parse(scrubLaunchIds(text))'],
   ['chat/store.ts', 'scrubLaunchIds(JSON.stringify(chat))'],
   ['chat/store.ts', 'diagnosticEvent(scrubLaunchIds(line))'],
   ['chat/store.ts', 'text: scrubLaunchIds(text)'],

@@ -4,6 +4,7 @@ import { join, resolve, sep } from 'node:path';
 import { WORK } from '@buffcore/contracts/workbench';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { openCodeWildcard } from './commands/agents/patterns.ts';
+import { OPENCODE_LIMITS } from './commands/ui/chat/opencode-config.ts';
 import { holdFiles } from './commands/ui/chat/permissions.ts';
 import { agentStart, resolveAgent } from './commands/ui/chat/process.ts';
 import { buildArgs, buildEnv } from './commands/ui/chat/prompt.ts';
@@ -161,7 +162,8 @@ describe('OpenCode turn overlays', () => {
     expect(JSON.parse(result.config ?? '{}')).toEqual({
       ...(contained ? { mcp: { ape: { enabled: false } } } : {}),
       permission: {
-        read: { [openCodeWildcard('.ape/comments/')]: 'deny' },
+        bash: OPENCODE_LIMITS.bash,
+        read: { [openCodeWildcard('.ape/comments/')]: 'deny', ...OPENCODE_LIMITS.files },
         edit: {
           [openCodeWildcard('.ape/comments/')]: 'deny',
           [openCodeWildcard('plan/agents.md')]: 'deny',
@@ -171,7 +173,9 @@ describe('OpenCode turn overlays', () => {
           ...(['coding', 'tests', 'fixes'].includes(work)
             ? {}
             : { [openCodeWildcard('.ape/worktrees/')]: 'deny' }),
+          ...OPENCODE_LIMITS.files,
         },
+        webfetch: 'deny',
       },
     });
     const edits = JSON.parse(result.config).permission.edit;

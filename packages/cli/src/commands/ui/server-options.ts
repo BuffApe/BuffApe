@@ -4,6 +4,7 @@ import { mergeT, mergeTimeout } from './merge-authority.ts';
 import { checkedOutside } from './outside.ts';
 import { checkedHostParts } from './page.ts';
 import type { UiServerOptions } from './server.ts';
+import { checkedTheme } from './theme-option.ts';
 
 /** Validate host-owned registration before the server starts listening. */
 export function checkedUiOptions(input: UiServerOptions): UiServerOptions {
@@ -18,5 +19,6 @@ export function checkedUiOptions(input: UiServerOptions): UiServerOptions {
     contained: input.contained === true,
     hostParts: checkedHostParts(input.hostParts, signedIn),
     outside: checkedOutside(input.outside, signedIn),
+    theme: checkedTheme(input.theme),
   };
 }

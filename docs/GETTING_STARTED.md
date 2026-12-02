@@ -36,7 +36,7 @@ Add `-- --example` to the first command to get a small reference feature (tasks)
 
 The two people are synthetic and the same in every product. The console asks the Owner to set up two-step sign-in with an authenticator app on the first visit.
 
-The ports come from a block of 100 (`44` by default, so 4400–4499). To run two products side by side, give the second another block: `npm create @buffcore@latest other-app -- --block 45`.
+The ports come from a block of 100 (`44` by default, so 4400–4499). Create skips a block another product on this computer already claims, so a second product gets its own; to choose one yourself: `npm create @buffcore@latest other-app -- --block 45`.
 
 ## The studio
 

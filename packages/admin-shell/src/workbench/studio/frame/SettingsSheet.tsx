@@ -1,11 +1,12 @@
 // The settings gear's sheet: the development level (its choices and what is always a person's open
 // from here), this computer's pages, and help when the studio has it.
 import { useT } from '@buffcore/i18n/react';
-import type { ReactNode } from 'react';
+import { type ReactNode, useContext } from 'react';
 import { Button } from '../../../components/Button.tsx';
 import { Icon } from '../../../components/Icon.tsx';
 import { Sheet } from '../../../components/Sheet.tsx';
 import { captionText } from '../../../components/styles.ts';
+import { LevelChoiceContext } from '../../app/level-choice.tsx';
 import type { Level, StudioPage, StudioProduct } from '../types.ts';
 import { useMachine } from './machine.ts';
 import { COMPUTER } from './PlaceList.tsx';
@@ -70,6 +71,9 @@ export function SettingsSheet({
 }) {
   const t = useT();
   const machine = useMachine(product);
+  // A phone's level chip is an icon: this row says the level in words, Never ask included.
+  const name = t(`studio.frame.level.${level}`);
+  const never = useContext(LevelChoiceContext)?.neverAsk;
   const computer = places ? COMPUTER.filter(({ id }) => places.includes(id)) : COMPUTER;
   return (
     <Sheet title={t('studio.frame.settings')} onClose={onClose}>
@@ -77,7 +81,9 @@ export function SettingsSheet({
         <Section title={t('studio.level.choices')}>
           <Row onClick={onLevel}>
             <Icon name="sliders-horizontal" size="var(--icon-md)" />
-            <span style={{ flex: 1 }}>{t(`studio.frame.level.${level}`)}</span>
+            <span style={{ flex: 1 }}>
+              {never ? t('studio.level.neverAsk.chip', { level: name }) : name}
+            </span>
             <Icon name="chevron-right" size="var(--icon-sm)" />
           </Row>
           <p

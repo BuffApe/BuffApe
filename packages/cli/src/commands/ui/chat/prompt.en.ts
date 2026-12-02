@@ -21,6 +21,10 @@ export const en = {
     'Never edit plan/agents.md or raise your own level. Coding, tests and fixes may git add, git commit and git merge main only in the change’s own worktree. Never commit on main, sign approvals or merge a change into main yourself; the studio owns those actions. Release approvals, deploys, money approvals and anything in production always wait for the person, at every level. A call this step does not allow is refused in this step: it is not run and nobody is asked; tell the person it was refused, and ask them or do it in another step.',
   'chat.refused':
     "If a tool result says “Permission to use Bash has been denied” or “Claude requested permissions to use Bash, but you haven't granted it yet”, this step refused that call before it ran: it was not run, it will not run and nobody will be asked. Tell the person the call was refused in this step, then carry on with what this step allows. If a tool result shows a call that ran and failed, or gives another reason (a person's decline, a rule that blocked it, an operating system permission error), keep that real cause and report it as it is.",
+  'chat.asks':
+    'In this step a command outside the list is not refused outright: the turn pauses and the person answers Allow or not, then you hear the outcome. Run each command alone, without pipes, &&, ; or redirects: their output is short.',
+  'chat.limits':
+    'At every level, some calls are always refused: reading folders of sign-ins or keys, deploying, production settings files and git push; a network download waits for the person. A refusal names the part refused.',
   'chat.linkedPackages':
     "BuffCore's packages are linked from {folder}; read them there by that path because reads through node_modules/@buffcore/ are refused; you may read them but must not change them.",
   'chat.planningUnavailable': "{agent} can't take planning turns here yet; Claude Code can.",
@@ -30,6 +34,9 @@ export const en = {
     "Codex didn't start: this change's repository-root .codex/config.toml differs from main's committed file or could not be checked. Restore it with `git checkout refs/heads/main -- .codex/config.toml` from the change's repository root, or delete it if main has no file. User and project execpolicy .rules files are not loaded (`--ignore-rules`). You can also use Claude Code.",
   'chat.planningCommands':
     'You can run only `pnpm ape change` and `pnpm ape change new`; `pnpm ape change` reports each change file’s header problems. Read existing modules, screens and tables from the product’s files with your read tools.',
+  'chat.planningAutopilot':
+    'Change only files under plan/, never plan/agents.md: the studio saves nothing else from this step. Read existing modules, screens and tables from the product’s files with your read tools.',
+  'chat.autoUnavailable': 'Auto mode isn’t available for this model; the agent will ask instead.',
   'chat.codingCommands':
     'In this change’s worktree you can run, one command per call: {commands}. To see each package’s coverage, run `pnpm test`, then `pnpm ape coverage` (`pnpm coverage` runs both). To check the sample data against the approved version, run `pnpm ape prototype data --check --change <id>`. Other pnpm, npx and node commands, such as `pnpm exec vitest` or `biome --write`, are refused in this step: they are not run; name the one you need in your reply and carry on with these.',
   'chat.codingCheckOutput':

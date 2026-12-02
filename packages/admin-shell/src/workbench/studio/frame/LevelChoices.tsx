@@ -6,6 +6,7 @@ import { Panel } from '../../../components/Panel.tsx';
 import { bodyText, captionText } from '../../../components/styles.ts';
 import type { LevelChoice } from '../../app/level-choice.tsx';
 import { type Level, LEVELS as levels } from '../types.ts';
+import { NeverAskSetting } from './NeverAskSetting.tsx';
 
 export const stack = { display: 'grid', gap: 'var(--space-3)', minInlineSize: 0 } as const;
 export const buttonStyle = {
@@ -135,6 +136,17 @@ const busyLook = {
   cursor: 'default',
 } as const;
 
+/** The chosen Autopilot card, holding its choice and the Never ask switch on one tint. */
+const chosenCard = {
+  display: 'grid',
+  alignContent: 'start',
+  minInlineSize: 0,
+  background: 'var(--brand-tint)',
+  borderRadius: 'var(--radius-control)',
+} as const;
+
+const plainCard = { display: 'grid', minInlineSize: 0 } as const;
+
 function ChoiceButtons({ store, onLevel, choices }: Inner) {
   const t = useT();
   const busy = store.status === 'pending';
@@ -144,35 +156,49 @@ function ChoiceButtons({ store, onLevel, choices }: Inner) {
       aria-label={t('studio.level.choices')}
       style={{ ...columns, border: 0, padding: 0, margin: 0 }}
     >
-      {levels.map((level) => (
-        <Button
-          key={level}
-          size="lg"
-          variant={store.proposed === level ? 'tonal' : 'secondary'}
-          aria-label={t(`studio.level.level.${level}`)}
-          aria-pressed={store.proposed === level}
-          aria-describedby={`studio-level-description-${level}${store.status === 'pending' ? ' studio-level-hold' : ''}${!onLevel ? ' studio-level-right' : ''}`}
-          disabled={!onLevel}
-          aria-disabled={busy || undefined}
-          onClick={() => !busy && onLevel?.(level)}
-          style={{
-            ...buttonStyle,
-            ...(busy ? busyLook : {}),
-            ...stack,
-            textAlign: 'start',
-            alignContent: 'start',
-            justifyContent: 'stretch',
-          }}
-        >
-          <strong>{t(`studio.level.level.${level}`)}</strong>
-          <span
-            id={`studio-level-description-${level}`}
-            style={{ fontWeight: 'var(--weight-regular)' }}
+      {levels.map((level) => {
+        const choice = (
+          <Button
+            size="lg"
+            variant={store.proposed === level ? 'tonal' : 'secondary'}
+            aria-label={t(`studio.level.level.${level}`)}
+            aria-pressed={store.proposed === level}
+            aria-describedby={`studio-level-description-${level}${store.status === 'pending' ? ' studio-level-hold' : ''}${!onLevel ? ' studio-level-right' : ''}`}
+            disabled={!onLevel}
+            aria-disabled={busy || undefined}
+            onClick={() => !busy && onLevel?.(level)}
+            style={{
+              ...buttonStyle,
+              ...(busy ? busyLook : {}),
+              ...stack,
+              textAlign: 'start',
+              alignContent: 'start',
+              justifyContent: 'stretch',
+            }}
           >
-            {t(`studio.level.description.${level}`)}
-          </span>
-        </Button>
-      ))}
+            <strong>{t(`studio.level.level.${level}`)}</strong>
+            <span
+              id={`studio-level-description-${level}`}
+              style={{ fontWeight: 'var(--weight-regular)' }}
+            >
+              {t(`studio.level.description.${level}`)}
+            </span>
+          </Button>
+        );
+        // "Never ask" sits inside the Autopilot card, only while Autopilot is the chosen level. Each
+        // choice keeps its wrapper, so a click that chooses Autopilot keeps the button and its focus.
+        const never = level === 'auto' && (store.proposed ?? store.effective) === 'auto';
+        return (
+          <div key={level} data-level-card={level} style={never ? chosenCard : plainCard}>
+            {choice}
+            {never && (
+              <div style={{ paddingInline: 'var(--space-4)', paddingBlockEnd: 'var(--space-3)' }}>
+                <NeverAskSetting on={!!store.neverAsk} onChange={store.onNeverAsk} />
+              </div>
+            )}
+          </div>
+        );
+      })}
     </fieldset>
   );
 }

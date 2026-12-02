@@ -6,6 +6,7 @@ import { PassThrough } from 'node:stream';
 import type { Chat } from '@buffcore/contracts/workbench';
 import { afterAll, afterEach, beforeAll, expect, it, vi } from 'vitest';
 import { writeAgentsFile } from './commands/agents-file.ts';
+import { OPENCODE_LIMITS } from './commands/ui/chat/opencode-config.ts';
 import { claudeRules, shimPermissionArgs } from './commands/ui/chat/permissions.ts';
 import { buildArgs, buildEnv, composePrompt } from './commands/ui/chat/prompt.ts';
 import { ChatEngine } from './commands/ui/chat/turn.ts';
@@ -91,7 +92,7 @@ it.each(['brand', 'prototype'] as const)(
           expect(rules).not.toContain(`${tool}(${command})`);
           expect(shim.has(`${tool}(${command})`)).toBe(false);
         }
-        expect(overlay.permission.bash[command]).toBeUndefined();
+        expect(overlay.permission.bash[command]).not.toBe('allow');
       }
     }
   },
@@ -138,7 +139,7 @@ it.each(['brand', 'prototype'] as const)(
         expect(rules).not.toContain(`${tool}(${command})`);
         expect(shim.has(`${tool}(${command})`)).toBe(false);
       }
-      expect(overlay.permission.bash[command]).toBeUndefined();
+      expect(overlay.permission.bash[command]).not.toBe('allow');
     }
     const prompt = composePrompt(chat(page), root);
     expect(prompt).toContain('cached');
@@ -241,7 +242,7 @@ it('reuses only selected doneWhen verification scripts without shell expansion o
   ]) {
     expect(rules).not.toContain(`Bash(${command})`);
     expect(rules).not.toContain(`PowerShell(${command})`);
-    expect(overlay.permission.bash[command]).toBeUndefined();
+    expect(overlay.permission.bash[command]).not.toBe('allow');
     expect(shim.has(`Bash(${command})`)).toBe(false);
   }
   expect(prompt).toContain('Some declared checks are not supported here');
@@ -270,7 +271,7 @@ it.each(['brand', 'prototype'] as const)(
           expect(rules).not.toContain(`${tool}(${command})`);
           expect(shim.has(`${tool}(${command})`)).toBe(false);
         }
-        expect(overlay.permission.bash[command]).toBeUndefined();
+        expect(overlay.permission.bash[command]).not.toBe('allow');
       }
     }
   },
@@ -350,7 +351,9 @@ it.each(
         work: 'planning',
         contained: true,
       });
-      expect(JSON.parse(other?.OPENCODE_CONFIG_CONTENT ?? '{}').permission.bash).toBeUndefined();
+      expect(JSON.parse(other?.OPENCODE_CONFIG_CONTENT ?? '{}').permission.bash).toEqual(
+        OPENCODE_LIMITS.bash,
+      );
     }
     child.stdout?.emit(
       'data',

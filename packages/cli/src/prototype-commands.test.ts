@@ -376,6 +376,19 @@ describe('ape prototype export', () => {
     });
   });
 
+  it('builds for another base path when asked, and refuses one that is not a plain path', async () => {
+    const out = join(state.root, 'dist', 'site');
+    await expect(exportCommit(undefined, { out, base: '/s/$(id)/' })).rejects.toThrow(
+      /not a plain path/,
+    );
+    expect(state.builds).toEqual([]);
+    await exportCommit(undefined, { out, base: '/s/abc/' });
+    expect(state.builds[0]?.command).toContain('--base /s/abc/prototype/ ');
+    expect(await readFile(join(out, 'prototype', '_scene', 'index.html'), 'utf8')).toBe('admin');
+    await exportCommit(undefined, { out, base: './' });
+    expect(state.builds[1]?.command).toContain('--base ./ ');
+  });
+
   it('names the commit by hash or branch, and writes to dist/prototype-<commit>', async () => {
     const branch = git('branch', '--show-current');
     await exportCommit(branch, {});

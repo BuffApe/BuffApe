@@ -14,6 +14,9 @@ export interface LevelChoice {
   /** Host-owned settings place and the commit supplying the saved level. */
   where?: string;
   commit?: string;
+  /** "Never ask" is in effect (Autopilot only); `onNeverAsk` turns it on or off, with the right. */
+  neverAsk?: boolean;
+  onNeverAsk?: (on: boolean) => void;
 }
 
 export const LevelChoiceContext = createContext<LevelChoice | null>(null);

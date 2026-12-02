@@ -89,6 +89,7 @@ describe('agentLevels, the one read both fields come from', { timeout: 60_000 },
         expect(await agentLevels(root)).toEqual({
           committed: committedLevel(root),
           effective: effectiveLevel(root),
+          neverAsk: false,
         });
       }
     // The loop keeps turning while the read runs: no synchronous git call holds it. A counter on the
@@ -111,13 +112,22 @@ describe('agentLevels, the one read both fields come from', { timeout: 60_000 },
   it('keeps the same safe fallbacks: a damaged draft or a damaged commit reads as guide', async () => {
     const root = product('auto');
     put(root, 'plan/agents.md', 'not settings');
-    expect(await agentLevels(root)).toEqual({ committed: 'auto', effective: 'guide' });
+    expect(await agentLevels(root)).toEqual({
+      committed: 'auto',
+      effective: 'guide',
+      neverAsk: false,
+    });
     expect(await agentLevels(root)).toEqual({
       committed: committedLevel(root),
       effective: effectiveLevel(root),
+      neverAsk: false,
     });
     commit(root);
     put(root, 'plan/agents.md', settings('auto'));
-    expect(await agentLevels(root)).toEqual({ committed: 'guide', effective: 'guide' });
+    expect(await agentLevels(root)).toEqual({
+      committed: 'guide',
+      effective: 'guide',
+      neverAsk: false,
+    });
   });
 });

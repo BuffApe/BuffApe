@@ -1,11 +1,14 @@
 // Advisory patterns in common JSX and theme declarations. These reads don't resolve expressions.
+import { fontFileSuffix } from '@buffcore/tokens';
 import { code } from './rules.ts';
 
 export interface Tell {
-  kind: 'titles' | 'mono' | 'chips' | 'cards' | 'tints' | 'width' | 'font';
+  kind: 'titles' | 'mono' | 'chips' | 'cards' | 'tints' | 'width' | 'font' | 'reference';
   file: string;
   line: number;
   family?: string;
+  /** A picture `design/references.md` names. */
+  path?: string;
 }
 
 interface Tag {
@@ -267,11 +270,12 @@ export function unloadedFonts(fonts: Tell[], sources: string[], assets: string[]
     for (const [, quoted, bare] of text.matchAll(FONT_REQUIRE))
       names.add(normalize(quoted ?? bare ?? ''));
   }
-  for (const asset of assets) {
-    const face = (asset.split(/[/\\]/).at(-1) ?? '')
-      .replace(FONT_ASSET, '')
-      .replace(/[-_](?:regular|medium|semibold|bold|italic|variable|vf)(?:[-_].*)?$/i, '');
-    names.add(normalize(face));
-  }
-  return fonts.filter(({ family }) => family && !names.has(normalize(family)));
+  // A font file is named from its family (`InterVariable.woff2`, `JetBrainsMono-Bold.ttf`), the
+  // rule the console loads `design/fonts/` by (`themeFontFiles`); `RobotoMono` is not "Roboto".
+  const stems = assets.map((asset) => (asset.split(/[/\\]/).at(-1) ?? '').replace(FONT_ASSET, ''));
+  return fonts.filter(({ family }) => {
+    const name = normalize(family ?? '');
+    if (!name || names.has(name)) return false;
+    return !stems.some((stem) => fontFileSuffix(stem, family ?? '') !== undefined);
+  });
 }

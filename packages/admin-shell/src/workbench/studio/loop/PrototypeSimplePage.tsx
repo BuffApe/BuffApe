@@ -2,6 +2,7 @@ import { useT } from '@buffcore/i18n/react';
 import type { ReactNode } from 'react';
 import { visuallyHidden } from '../../../components/field.tsx';
 import { IsolatedFrames } from '../../../components/frame-isolation.tsx';
+import { HostSide } from '../frame/HostSide.tsx';
 import { usePrototypeNarrow } from '../frame/layout.ts';
 import { Place } from '../frame/Place.tsx';
 import { Compare } from './ProtoCompare.tsx';
@@ -38,31 +39,33 @@ export function PrototypeSimplePage(
     <IsolatedFrames reason={t('studio.prototype.status.blocked')}>
       <PrototypeFocus value={focus}>
         <div ref={focus.root} style={{ display: 'contents' }}>
-          <section
-            data-prototype-simple
-            style={{
-              display: 'grid',
-              gridTemplateRows: 'auto minmax(calc(var(--width-margin) * .6), 1fr)',
-              blockSize: '100%',
-              minBlockSize: 'calc(var(--width-margin) + var(--control-lg))',
-            }}
-          >
-            <h1 id={prototypeHeadingId} tabIndex={-1} style={visuallyHidden}>
-              {props.title ?? t('studio.frame.page.prototype')}
-            </h1>
-            <PrototypeVersionBar
-              {...props}
-              checks={props.simple?.checks}
-              onProblems={showProblems}
-            />
-            <div
-              hidden={view.compare || undefined}
-              style={{ display: view.compare ? 'none' : 'grid', minBlockSize: 0 }}
+          <HostSide subject={{ change: sample.proto.change.id, version: view.version }}>
+            <section
+              data-prototype-simple
+              style={{
+                display: 'grid',
+                gridTemplateRows: 'auto minmax(calc(var(--width-margin) * .6), 1fr)',
+                blockSize: '100%',
+                minBlockSize: 'calc(var(--width-margin) + var(--control-lg))',
+              }}
             >
-              {preview}
-            </div>
-            {view.compare && <PrototypeComparison {...{ sample, view, onCompare, onPair }} />}
-          </section>
+              <h1 id={prototypeHeadingId} tabIndex={-1} style={visuallyHidden}>
+                {props.title ?? t('studio.frame.page.prototype')}
+              </h1>
+              <PrototypeVersionBar
+                {...props}
+                checks={props.simple?.checks}
+                onProblems={showProblems}
+              />
+              <div
+                hidden={view.compare || undefined}
+                style={{ display: view.compare ? 'none' : 'grid', minBlockSize: 0 }}
+              >
+                {preview}
+              </div>
+              {view.compare && <PrototypeComparison {...{ sample, view, onCompare, onPair }} />}
+            </section>
+          </HostSide>
           {home && (
             <div
               style={{

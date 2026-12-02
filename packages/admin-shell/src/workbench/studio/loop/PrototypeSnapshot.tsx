@@ -98,7 +98,7 @@ export function PrototypeSnapshot(props: PrototypeSnapshotProps) {
         {reply?.source.dirty && !linked && (
           <p role="status">{t('studio.loop.snapshot.status.unsaved')}</p>
         )}
-        {saveNeeded && (
+        {saveNeeded && !listing(record) && (
           <Button
             variant={props.quiet ? 'secondary' : undefined}
             size="lg"
@@ -236,5 +236,12 @@ function Identity({ source }: { source: Pick<SnapshotReply['source'], 'checkout'
         {source.commit}
       </dd>
     </dl>
+  );
+}
+
+/** The file list's own Save stands in for the panel's while the list shows. */
+function listing(record: RecordResult) {
+  return ['loading', 'preview', 'changed', 'refused', 'saving'].includes(
+    record.review?.phase ?? '',
   );
 }

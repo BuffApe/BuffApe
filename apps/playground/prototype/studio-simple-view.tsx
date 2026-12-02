@@ -65,7 +65,7 @@ export function StudioSimple({ data, look, pane, device }: SceneProps) {
   );
 }
 
-function ScenePage({ data, look, device }: Omit<SceneProps, 'pane'>) {
+export function ScenePage({ data, look, device }: Omit<SceneProps, 'pane'>) {
   const { approved, ready } = data.versions;
   const sample = {
     ...studioSample,

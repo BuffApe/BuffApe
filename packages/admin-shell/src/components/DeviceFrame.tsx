@@ -15,11 +15,13 @@ export interface DeviceFrameProps {
   title: string;
   /** The page's `window.name`; a new name loads the page again. */
   name?: string;
+  /** The product's size for this frame (`frameSizes`); omitted, the preset's. */
+  size?: { width: number; height: number };
   /** Studio tablet viewport; omitted keeps the existing configured frame size. */
   orientation?: 'portrait' | 'landscape';
 }
 
-export function DeviceFrame({ src, frame, title, name, orientation }: DeviceFrameProps) {
+export function DeviceFrame({ src, frame, size, title, name, orientation }: DeviceFrameProps) {
   const isolated = useContext(FrameIsolation);
   const box = useRef<HTMLDivElement>(null);
   const [room, setRoom] = useState<number>();
@@ -35,7 +37,7 @@ export function DeviceFrame({ src, frame, title, name, orientation }: DeviceFram
       ? orientation === 'landscape'
         ? { width: 1024, height: 768 }
         : { width: 768, height: 1024 }
-      : FRAME_SIZES[frame];
+      : (size ?? FRAME_SIZES[frame]);
   const scale = room ? Math.min(1, room / width) : 1;
   return (
     <div ref={box} style={{ inlineSize: '100%', minInlineSize: 0 }}>

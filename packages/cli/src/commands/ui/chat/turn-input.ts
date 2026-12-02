@@ -1,5 +1,5 @@
 import { isAbsolute, relative } from 'node:path';
-import type { Chat, FoundAgent } from '@buffcore/contracts/workbench';
+import type { Chat, FoundAgent, Level } from '@buffcore/contracts/workbench';
 import {
   type AgentSettings,
   agentFor,
@@ -12,6 +12,7 @@ import { codexAdapter } from './parse-codex.ts';
 import { opencodeAdapter } from './parse-opencode.ts';
 import { type ChatAdapter, chatError, t } from './prompt.ts';
 import { message } from './store.ts';
+import type { TurnGuard } from './turn-guard.ts';
 import { prepareSelection } from './turn-selection.ts';
 import type { Active } from './turn-state.ts';
 
@@ -100,6 +101,8 @@ export function turnArgs(
   root: string,
   adapter: ChatAdapter,
   examples?: string,
+  guard?: TurnGuard,
+  level?: Level,
 ): string[] {
   const choice = run.settings && agentFor(run.chat.work, run.settings, run.found ?? [], adapter.id);
   prepareSelection(run, adapter.id, choice);
@@ -116,5 +119,7 @@ export function turnArgs(
     page: run.chat.page,
     change: run.chat.change,
     examples,
+    guard,
+    level,
   });
 }

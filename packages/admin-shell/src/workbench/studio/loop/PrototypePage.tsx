@@ -6,6 +6,7 @@ import { Page } from '../../../components/Page.tsx';
 import { Loading } from '../../../components/states.tsx';
 import { captionText } from '../../../components/styles.ts';
 import type { PrototypeComment } from '../../app/prototype.ts';
+import { HostSide } from '../frame/HostSide.tsx';
 import { Place } from '../frame/Place.tsx';
 import type { Level } from '../types.ts';
 import { Row } from '../work/parts.tsx';
@@ -82,62 +83,64 @@ export function PrototypePage(props: PrototypePageProps) {
   const approve = canApprove(view);
   const legacyHref = !props.home ? prototypeAddress(props.appUrl)?.href : undefined;
   return (
-    <Page
-      boundedHeader={!!props.home}
-      crumbs={[prototypeCrumb(sample, view, t)].filter(Boolean)}
-      title={props.title ?? t('studio.frame.page.prototype')}
-      sub={t(props.home ? 'studio.prototype.intro' : 'studio.loop.proto.lead', {
-        name: sample.product.name,
-      })}
-      actions={
-        !props.home && (approve || legacyHref) ? (
-          <Row>
-            {legacyHref && (
-              <a
-                href={legacyHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: 'var(--brand-ink)' }}
-              >
-                {t('studio.loop.proto.open')}
-              </a>
-            )}
-            {approve && <ApproveBlock view={view} onApprove={onApprove} />}
-          </Row>
-        ) : undefined
-      }
-    >
-      {props.home && <style>{PROTOTYPE_HOME_LAYOUT}</style>}
-      {props.home ? (
-        <IsolatedFrames reason={t('studio.prototype.status.blocked')}>
-          <span data-prototype-draft title={t('studio.prototype.draft')} style={captionText}>
-            {t('studio.prototype.draft')}
-          </span>
-          <PrototypeApp {...props.home} />
-          {/* A sibling, not the app's slot: a flip between the app's states (starting, running)
+    <HostSide subject={{ change: sample.proto.change.id, version: view.version }}>
+      <Page
+        boundedHeader={!!props.home}
+        crumbs={[prototypeCrumb(sample, view, t)].filter(Boolean)}
+        title={props.title ?? t('studio.frame.page.prototype')}
+        sub={t(props.home ? 'studio.prototype.intro' : 'studio.loop.proto.lead', {
+          name: sample.product.name,
+        })}
+        actions={
+          !props.home && (approve || legacyHref) ? (
+            <Row>
+              {legacyHref && (
+                <a
+                  href={legacyHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: 'var(--brand-ink)' }}
+                >
+                  {t('studio.loop.proto.open')}
+                </a>
+              )}
+              {approve && <ApproveBlock view={view} onApprove={onApprove} />}
+            </Row>
+          ) : undefined
+        }
+      >
+        {props.home && <style>{PROTOTYPE_HOME_LAYOUT}</style>}
+        {props.home ? (
+          <IsolatedFrames reason={t('studio.prototype.status.blocked')}>
+            <span data-prototype-draft title={t('studio.prototype.draft')} style={captionText}>
+              {t('studio.prototype.draft')}
+            </span>
+            <PrototypeApp {...props.home} />
+            {/* A sibling, not the app's slot: a flip between the app's states (starting, running)
               swaps the app's tree and must not remount the review beside it. */}
-          <PrototypeReview
-            {...props}
-            view={view}
-            snapshotOk={
-              (props.home.snapshotReady ?? props.home.running) && props.home.source !== 'missing'
-            }
-          />
-          <PrototypeScenes {...props} view={view} />
-        </IsolatedFrames>
-      ) : (
-        <>
-          <DesignLevel
-            level={props.level === null ? undefined : (props.level ?? 'guide')}
-            needsRight={!!view.needsRight}
-            named={hasRuleSigners(view.signatures)}
-          />
-          <ApproveWhy view={view} />
-          <PrototypeReview {...props} view={view} />
-        </>
-      )}
-      <Place id="approve:prototype" />
-    </Page>
+            <PrototypeReview
+              {...props}
+              view={view}
+              snapshotOk={
+                (props.home.snapshotReady ?? props.home.running) && props.home.source !== 'missing'
+              }
+            />
+            <PrototypeScenes {...props} view={view} />
+          </IsolatedFrames>
+        ) : (
+          <>
+            <DesignLevel
+              level={props.level === null ? undefined : (props.level ?? 'guide')}
+              needsRight={!!view.needsRight}
+              named={hasRuleSigners(view.signatures)}
+            />
+            <ApproveWhy view={view} />
+            <PrototypeReview {...props} view={view} />
+          </>
+        )}
+        <Place id="approve:prototype" />
+      </Page>
+    </HostSide>
   );
 }
 

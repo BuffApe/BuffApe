@@ -44,4 +44,10 @@ export default {
   'studio.structure.state.saved': 'Guardado',
   'studio.structure.next': 'Está bien. Haz el prototipo',
   'studio.structure.wait': 'Revisa y guarda la estructura antes de hacer el prototipo.',
+  'studio.structure.planned': 'planificada, {change}',
+  'studio.structure.a.none': 'Responde esto en el chat',
+  'studio.structure.a.main': '{sections} quedan siempre a mano; {first} va primero.',
+  'studio.structure.a.people': '{who}: {sections}',
+  'studio.structure.a.screen': '{section} empieza en {screen}',
+  'studio.structure.a.planned': '{section} empezará en {screen} (planificada, {change})',
 };

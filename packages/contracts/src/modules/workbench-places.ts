@@ -1,4 +1,4 @@
-/** A place changes version when its location or passed value changes. */
+/** A place changes version when its location or passed value changes (`side:prototype` moved beside the prototype in 2). */
 export const PLACE_VERSIONS = {
   'rail.end': 1,
   'top.end': 1,
@@ -24,7 +24,7 @@ export const PLACE_VERSIONS = {
   screen: 1,
   'side:brief': 1,
   'side:release': 1,
-  'side:prototype': 1,
+  'side:prototype': 2,
   'side:work': 1,
   'agents.end': 1,
   'chat.end': 1,

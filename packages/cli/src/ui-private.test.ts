@@ -55,6 +55,7 @@ function fixtureData() {
     release: { commit: 'a'.repeat(40), required: true, state: 'unknown' },
     committedLevel: 'guide',
     effectiveLevel: 'guide',
+    neverAsk: true,
     seeds: ['minimal'],
     versions: [],
     chats: [{ id: chat.id, title: chat.title, state: chat.state, agent: chat.agent }],

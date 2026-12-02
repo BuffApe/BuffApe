@@ -28,18 +28,26 @@ describe.each(['en', 'es'])('FU35 served review (%s)', (locale) => {
     );
     return { ...hook, save, completed };
   }
-  it('reviews the explicit set, retains fingerprints and never claims a pending commit', async () => {
+  it('asks the fingerprint of the ticked list and saves it with one click', async () => {
     const hook = setup();
-    hook.save
-      .mockResolvedValueOnce(preview)
-      .mockResolvedValueOnce(selected)
-      .mockResolvedValueOnce({ ok: true, commit: 'saved', files });
+    hook.save.mockImplementation(async (_step, proof, chosen) =>
+      proof
+        ? { ok: true, commit: 'saved', files: [...(chosen ?? [])] }
+        : chosen
+          ? { ...preview, preview: [...chosen], fingerprint: `ticked:${chosen.length}` }
+          : preview,
+    );
     await act(async () => hook.result.current.start());
     expect(hook.result.current.review?.files).toEqual([]);
+    // Quick ticks: one question is out at a time, and only the latest list's answer counts.
     for (const file of files) act(() => hook.result.current.review?.toggle(file));
-    await act(async () => hook.result.current.review?.review());
+    expect(hook.result.current.review?.fingerprint).toBeUndefined();
+    expect(hook.result.current.review?.checking).toBe(true);
+    await act(async () => {});
+    expect(hook.save).toHaveBeenCalledTimes(3);
     expect(hook.save).toHaveBeenLastCalledWith('brand', undefined, files);
-    expect(hook.result.current.review?.reviewed).toBe('reviewed');
+    expect(hook.result.current.review?.fingerprint).toBe(`ticked:${files.length}`);
+    expect(hook.result.current.review?.checking).toBeUndefined();
     expect(hook.completed).not.toHaveBeenCalled();
     const ui = render(<ReviewedSaveView save={requiredReview(hook.result.current.review)} />, {
       wrapper: Wrapper,
@@ -49,18 +57,20 @@ describe.each(['en', 'es'])('FU35 served review (%s)', (locale) => {
       'checked',
       false,
     );
+    expect(screen.getAllByRole('button').map((button) => button.textContent)).not.toContain(
+      'I reviewed this file set',
+    );
     fireEvent.click(screen.getByRole('button', { name: t('studio.save.confirm') }));
     await waitFor(() => expect(hook.completed).toHaveBeenCalledOnce());
-    expect(hook.save).toHaveBeenLastCalledWith('brand', 'reviewed', files);
+    expect(hook.save).toHaveBeenLastCalledWith('brand', `ticked:${files.length}`, files);
+    expect(hook.save).toHaveBeenCalledTimes(4);
     expect(hook.result.current.review?.commit).toBe('saved');
     ui.unmount();
   });
-  it('requires another review for changed source or selection and retains hook retry proof', async () => {
+  it('shows a changed set as changed since you looked, keeps a refused set to retry, and rechecks a tick', async () => {
     const hook = setup();
     hook.save
       .mockResolvedValueOnce(selected)
-      .mockResolvedValueOnce(selected)
-      .mockResolvedValueOnce({ ...selected, fingerprint: 'changed' })
       .mockResolvedValueOnce({ ...selected, fingerprint: 'changed' })
       .mockResolvedValueOnce({
         ...selected,
@@ -69,30 +79,48 @@ describe.each(['en', 'es'])('FU35 served review (%s)', (locale) => {
       })
       .mockResolvedValueOnce({ ok: true, files });
     await act(async () => hook.result.current.start());
-    await act(async () => hook.result.current.review?.review());
     await act(async () => hook.result.current.review?.confirm());
+    expect(hook.save).toHaveBeenLastCalledWith('brand', 'reviewed', files);
     expect(hook.result.current.review?.phase).toBe('changed');
-    expect(hook.result.current.review?.reviewed).toBeUndefined();
+    expect(hook.result.current.review?.fingerprint).toBe('changed');
+    const ui = render(<ReviewedSaveView save={requiredReview(hook.result.current.review)} />, {
+      wrapper: Wrapper,
+    });
+    expect(screen.getByText(t('studio.save.state.changed'))).toBeTruthy();
+    expect(screen.getByRole('button', { name: t('studio.save.confirm') })).toHaveProperty(
+      'disabled',
+      false,
+    );
+    ui.unmount();
     await act(async () => hook.result.current.review?.confirm());
-    expect(hook.save).toHaveBeenCalledTimes(3);
-    await act(async () => hook.result.current.review?.review());
-    await act(async () => hook.result.current.review?.confirm());
+    expect(hook.save).toHaveBeenLastCalledWith('brand', 'changed', files);
     expect(hook.result.current.review?.refusal).toEqual({
       file: files[1],
       reason: 'Temporary read failure',
     });
     expect(hook.completed).not.toHaveBeenCalled();
     await act(async () => hook.result.current.review?.confirm());
+    expect(hook.save).toHaveBeenCalledTimes(4);
     expect(hook.save).toHaveBeenLastCalledWith('brand', 'changed', files);
     expect(hook.completed).toHaveBeenCalledOnce();
     hook.unmount();
     const edit = setup();
-    edit.save.mockResolvedValue(selected);
+    let answer!: (result: SaveResult) => void;
+    edit.save.mockResolvedValueOnce(selected).mockReturnValueOnce(
+      new Promise((done) => {
+        answer = done;
+      }),
+    );
     await act(async () => edit.result.current.start());
-    await act(async () => edit.result.current.review?.review());
     act(() => edit.result.current.review?.toggle('design/theme.ts'));
-    expect(edit.result.current.review?.reviewed).toBeUndefined();
+    expect(edit.result.current.review?.fingerprint).toBeUndefined();
     expect(edit.result.current.review?.phase).toBe('preview');
+    // Save waits while the new list's fingerprint is asked: no save without one.
+    await act(async () => edit.result.current.review?.confirm());
+    expect(edit.save).toHaveBeenCalledTimes(2);
+    await act(async () => answer({ ...selected, preview: files.slice(1), fingerprint: 'less' }));
+    expect(edit.result.current.review?.fingerprint).toBe('less');
+    expect(edit.result.current.review?.files).toEqual(files.slice(1));
   });
   it('says the unknown-list heading once and offers reload without invisible review or a count', async () => {
     const hook = setup();
@@ -104,7 +132,7 @@ describe.each(['en', 'es'])('FU35 served review (%s)', (locale) => {
     expect(screen.getAllByText(t('studio.save.state.unknown'))).toHaveLength(1);
     expect(screen.getByRole('button', { name: t('studio.save.reload') })).toBeTruthy();
     expect(screen.queryByRole('checkbox')).toBeNull();
-    expect(screen.queryByRole('button', { name: t('studio.save.review') })).toBeNull();
+    expect(screen.queryByRole('button', { name: t('studio.save.confirm') })).toBeNull();
     expect(screen.queryByText(t('studio.save.count', { count: 0 }))).toBeNull();
   });
   it('ignores a late result after leaving and returning, and keeps partial commits out of approval', async () => {
@@ -201,7 +229,6 @@ it('escapes control characters in selectable paths and keeps the original select
           files: [],
           candidates: [path],
           toggle,
-          review: vi.fn(),
           confirm: vi.fn(),
           reload: vi.fn(),
         }}

@@ -1,86 +1,35 @@
 import {
+  type HostModulePlace,
   type HostPartSources,
   hostPartSourcesSchema,
   type StudioState,
-  type Viewer,
   viewerSchema,
 } from '@buffcore/contracts/workbench';
-import { useT } from '@buffcore/i18n/react';
-import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
-import { Panel } from '../../components/Panel.tsx';
-import { Loading } from '../../components/states.tsx';
-import { bodyText } from '../../components/styles.ts';
+import { type ReactNode, useMemo } from 'react';
 import type { StudioPage } from '../studio/types.ts';
-import { loadHostPart } from './host-part-loader.ts';
-import { type HostParts, StudioPlaces } from './places.ts';
+import { HostPartModule } from './host-part-module.tsx';
+import { type HostPart, type HostParts, type HostRail, StudioPlaces } from './places.ts';
 
-/** Loading and failures remain local to one existing place. */
-export function HostPartModule({
-  source,
-  viewer,
-  place,
-}: {
-  source: string;
-  viewer: Viewer;
-  place: keyof HostPartSources;
-}) {
-  const t = useT();
-  const names = {
-    'top.end': 'host.place.machine',
-    'agents.end': 'studio.frame.page.agents',
-    'top.below': 'host.place.usage',
-    'setup.end': 'host.place.setup',
-    'issues.top': 'host.place.issues',
-  };
-  const element = useRef<HTMLDivElement>(null);
-  const [status, setStatus] = useState<'loading' | 'ready' | 'failed'>('loading');
-  useEffect(() => {
-    let active = true;
-    // biome-ignore lint/suspicious/noConfusingVoidType: follows the host mount contract.
-    let cleanup: void | (() => void);
-    const target = element.current;
-    setStatus('loading');
-    void loadHostPart(source)
-      .then((module) => {
-        if (!active || !target) return;
-        cleanup = module.mount(target, viewer);
-        setStatus('ready');
-      })
-      .catch(() => {
-        if (!active) return;
-        target?.replaceChildren();
-        setStatus('failed');
-      });
-    return () => {
-      active = false;
-      try {
-        cleanup?.();
-      } catch {
-        /* A broken host must not break the studio. */
-      }
-      target?.replaceChildren();
-    };
-  }, [source, viewer]);
-  return (
-    <>
-      {status === 'loading' && <Loading />}
-      {status === 'failed' && <HostPartFailed name={t(names[place])} />}
-      <div ref={element} />
-    </>
-  );
-}
+export { HostPartFailed } from './host-part-module.tsx';
 
-/** The adapter owns this note even when the host module never loads. */
-export function HostPartFailed({ name }: { name: string }) {
-  const t = useT();
-  return (
-    <Panel title={name}>
-      <p role="status" style={{ ...bodyText, margin: 0 }}>
-        {t('host.failed', { name })}
-      </p>
-    </Panel>
-  );
-}
+/** What a failure note calls each module place, when the host gave no label of its own. */
+const NAMES: Record<HostModulePlace, string> = {
+  'top.end': 'host.place.machine',
+  'agents.end': 'studio.frame.page.agents',
+  'top.below': 'host.place.usage',
+  'setup.end': 'host.place.setup',
+  'issues.top': 'host.place.issues',
+  'side:prototype': 'host.place.prototype',
+  'approve:release': 'host.place.release',
+  'card:server': 'host.place.server',
+};
+/** The places whose modules get a subject; inside the studio's own cards they wear the host's badge. */
+const SUBJECT_PLACES = new Set<HostModulePlace>([
+  'side:prototype',
+  'approve:release',
+  'card:server',
+]);
+const BADGED = new Set<HostModulePlace>(['approve:release', 'card:server']);
 
 /** Only validated public viewer fields enter a module, never the state used by old React parts. */
 export function StudioHostParts({
@@ -105,30 +54,60 @@ export function StudioHostParts({
   const checked = hostPartSourcesSchema.safeParse(sources);
   const descriptors = checked.success ? JSON.stringify(checked.data) : undefined;
   const combined = useMemo(() => {
-    if (!viewer || !descriptors) return parts;
+    if (!viewer || !descriptors) return { parts };
+    const { rail, label, ...places } = JSON.parse(descriptors) as HostPartSources;
     const result: HostParts = { ...parts };
-    const entries = Object.entries(JSON.parse(descriptors) as HostPartSources);
-    for (const [place, source] of entries) {
-      const id = place as keyof HostPartSources;
-      result[id] = [
-        ...(parts?.[id] ?? []),
-        {
-          id: `module:${id}`,
-          draw: () => (
+    for (const [place, source] of Object.entries(places)) {
+      const id = place as HostModulePlace;
+      const named = Boolean(BADGED.has(id) && label);
+      const part: HostPart = {
+        id: `module:${id}`,
+        ...(BADGED.has(id) && label ? { label } : {}),
+        draw: (_state, _passed, subject) => {
+          const text =
+            SUBJECT_PLACES.has(id) && subject !== undefined ? JSON.stringify(subject) : undefined;
+          return (
             <HostPartModule
-              key={`${source}:${identity}`}
+              key={`${source}:${identity}:${text ?? ''}`}
               source={source}
               viewer={viewer}
-              place={id}
+              subject={text}
+              name={named && label ? label : NAMES[id]}
+              named={named}
             />
-          ),
+          );
         },
-      ];
+      };
+      result[id] = [...(parts?.[id] ?? []), part];
     }
-    return result;
+    // The label travels without rail entries too: the phone tab beside the prototype is named by it.
+    if (!rail?.length) return { parts: result, ...(label ? { rail: { label, entries: [] } } : {}) };
+    // Each rail entry is a page part with the entry's id; HostRailEntries draws it as a rail row.
+    const pages: HostPart[] = rail.map((entry) => ({
+      id: `rail:${entry.id}`,
+      draw: () => (
+        <HostPartModule
+          key={`${entry.source}:${identity}`}
+          source={entry.source}
+          viewer={viewer}
+          name={entry.label}
+          named
+        />
+      ),
+    }));
+    result.page = [...(parts?.page ?? []), ...pages];
+    const hostRail: HostRail = {
+      ...(label ? { label } : {}),
+      entries: rail.map(({ id, label: words, icon }) => ({
+        id: `rail:${id}`,
+        label: words,
+        ...(icon ? { icon } : {}),
+      })),
+    };
+    return { parts: result, rail: hostRail };
   }, [viewer, descriptors, parts, identity]);
   return (
-    <StudioPlaces state={state} parts={combined} page={page}>
+    <StudioPlaces state={state} parts={combined.parts} rail={combined.rail} page={page}>
       {children}
     </StudioPlaces>
   );

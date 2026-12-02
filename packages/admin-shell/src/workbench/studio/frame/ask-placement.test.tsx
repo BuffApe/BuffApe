@@ -1,0 +1,152 @@
+// Where the 0.8.42 pieces sit: Never ask inside the chosen Autopilot card, the page's primary going
+// quiet while a permission card waits, the card's answer folding, the phone's sheet naming the
+// level, and a reply's scene links as buttons.
+import type { Chat } from '@buffcore/contracts/workbench';
+import { act, cleanup, render, renderHook, screen, within } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { Button } from '../../../components/Button.tsx';
+import { QuietPrimary } from '../../../components/look.ts';
+import type { StudioActions } from '../../app/actions.ts';
+import { useAskCard } from '../../app/ask-card.ts';
+import { type LevelChoice, LevelChoiceContext } from '../../app/level-choice.tsx';
+import { LoopLocale } from '../../app/test/loop-fixture.tsx';
+import { LevelChoices } from './LevelChoices.tsx';
+import { PanelEnd } from './PanelNotice.tsx';
+import { SettingsSheet } from './SettingsSheet.tsx';
+
+afterEach(cleanup);
+
+const asking = {
+  id: '6f1d3c2e-0b1a-4c5d-8e9f-0a1b2c3d4e5f',
+  tool: 'Bash',
+  command: 'pnpm ape prototype snapshot --scene x | head',
+  parts: ['head'],
+  at: '2026-12-01T12:00:00.000Z',
+};
+
+describe('Never ask in the level choices', () => {
+  const choices = (store: LevelChoice) =>
+    render(
+      <LoopLocale>
+        <LevelChoices store={store} onLevel={() => {}} />
+      </LoopLocale>,
+    );
+
+  it('sits inside the Autopilot card while Autopilot is chosen', () => {
+    choices({ proposed: 'auto', status: 'saved', onNeverAsk: vi.fn() });
+    const card = document.querySelector('[data-level-card="auto"]') as HTMLElement;
+    expect(within(card).getByRole('button', { name: 'Autopilot' })).toBeTruthy();
+    expect(within(card).getByRole('switch', { name: 'Never ask' })).toBeTruthy();
+    expect(screen.getAllByRole('switch')).toHaveLength(1);
+  });
+
+  it('is not there under any other level', () => {
+    for (const proposed of ['guide', 'review', 'lead'] as const) {
+      choices({ proposed, status: 'saved', onNeverAsk: vi.fn() });
+      expect(screen.queryByRole('switch')).toBeNull();
+      expect(document.querySelectorAll('[data-level-card]')).toHaveLength(4);
+      cleanup();
+    }
+  });
+});
+
+describe("the page's primary while a card waits", () => {
+  it('draws a primary button as secondary, and only inside the quiet part', () => {
+    render(
+      <>
+        <Button>Allow once</Button>
+        <QuietPrimary value>
+          <Button>Approve</Button>
+        </QuietPrimary>
+        <QuietPrimary value={false}>
+          <Button>Save</Button>
+        </QuietPrimary>
+      </>,
+    );
+    const look = (name: string) => screen.getByRole('button', { name }).style.background;
+    expect(look('Allow once')).toBe('var(--brand-solid)');
+    expect(look('Approve')).not.toBe('var(--brand-solid)');
+    expect(look('Save')).toBe('var(--brand-solid)');
+  });
+});
+
+describe('the card for the chat', () => {
+  const chat = (over: Partial<Chat> = {}) =>
+    ({
+      id: 'c1',
+      page: 'prototype',
+      state: 'running',
+      messages: [{ from: 'you', text: 'go', at: asking.at }],
+      asking,
+      ...over,
+    }) as Chat;
+  const actions = (answer = vi.fn(async (): Promise<true | string> => true)) =>
+    ({ answerPermission: answer }) as unknown as StudioActions;
+
+  it('folds an answer the studio passed on, until another card or the turn ends', async () => {
+    const answer = vi.fn(async (): Promise<true | string> => true);
+    const hook = renderHook(({ c }) => useAskCard(c, undefined, actions(answer)), {
+      initialProps: { c: chat() },
+    });
+    expect(hook.result.current?.asking?.id).toBe(asking.id);
+    await act(() => hook.result.current?.onAnswer('always'));
+    expect(answer).toHaveBeenCalledWith('c1', asking.id, 'always');
+    hook.rerender({ c: chat({ asking: undefined }) });
+    expect(hook.result.current?.answered).toMatchObject({ answer: 'always', after: 1 });
+    hook.rerender({
+      c: chat({ asking: { ...asking, id: '7f1d3c2e-0b1a-4c5d-8e9f-0a1b2c3d4e5f' } }),
+    });
+    expect(hook.result.current?.answered).toBeUndefined();
+    hook.rerender({ c: chat({ asking: undefined, state: 'idle' }) });
+    expect(hook.result.current).toBeUndefined();
+  });
+
+  it('keeps the card when the studio refused the answer', async () => {
+    const hook = renderHook(() =>
+      useAskCard(chat(), undefined, actions(vi.fn(async () => 'Not waiting.'))),
+    );
+    expect(await hook.result.current?.onAnswer('once')).toBe('Not waiting.');
+    expect(hook.result.current?.answered).toBeUndefined();
+  });
+
+  it('is absent without the settings right', () => {
+    const state = { viewer: { rights: ['build'] } } as never;
+    const hook = renderHook(() => useAskCard(chat(), state, actions()));
+    expect(hook.result.current).toBeUndefined();
+  });
+});
+
+describe('the phone and the reply', () => {
+  it('names the level in words in the settings sheet, Never ask included', () => {
+    render(
+      <LoopLocale>
+        <LevelChoiceContext value={{ proposed: 'auto', status: 'saved', neverAsk: true }}>
+          <SettingsSheet
+            level="auto"
+            product={{ name: 'Notes', branch: 'main' } as never}
+            onClose={() => {}}
+            onLevel={() => {}}
+          />
+        </LevelChoiceContext>
+      </LoopLocale>,
+    );
+    expect(screen.getByRole('button', { name: 'Autopilot · Never ask' })).toBeTruthy();
+  });
+
+  it('ends a reply that changed scenes with buttons that open them', () => {
+    render(
+      <LoopLocale>
+        <ul>
+          <PanelEnd
+            agent="Claude Code"
+            end={{ seconds: 4, scenes: [{ key: 'home', title: 'Home' }] }}
+          />
+        </ul>
+      </LoopLocale>,
+    );
+    expect(screen.getByText('Changed, open in preview:')).toBeTruthy();
+    const link = screen.getByRole('link', { name: 'Open Home in the preview' });
+    expect(link.textContent).toBe('Home');
+    expect(link.style.minBlockSize).toBe('var(--control-lg)');
+  });
+});

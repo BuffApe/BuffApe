@@ -274,6 +274,32 @@
       "children": []
     }
   ],
+  "packages/cli/src/commands/change-merge-log.ts": [
+    {
+      "keys": ["log", "noLog"],
+      "children": []
+    },
+    {
+      "keys": [],
+      "children": []
+    },
+    {
+      "keys": ["noLog"],
+      "children": []
+    },
+    {
+      "keys": ["log"],
+      "children": []
+    },
+    {
+      "keys": [],
+      "children": []
+    },
+    {
+      "keys": [],
+      "children": []
+    }
+  ],
   "packages/cli/src/commands/merge-install.ts": [
     {
       "keys": ["kind", "name", "seconds", "tail"],
@@ -1123,7 +1149,6 @@
         "approval",
         "code",
         "contained",
-        "hostParts",
         "level",
         "merge",
         "mergeTimeoutMs",
@@ -1144,48 +1169,6 @@
     {
       "keys": ["'content-security-policy'", "'referrer-policy'", "'x-frame-options'"],
       "children": []
-    },
-    {
-      "keys": [
-        "command",
-        "commit",
-        "cwd",
-        "json",
-        "limits",
-        "listedOnly",
-        "onSnapshotProgress",
-        "scenes",
-        "snapshotRunId"
-      ],
-      "children": []
-    },
-    {
-      "keys": ["args", "json", "program"],
-      "children": []
-    },
-    {
-      "keys": ["changes", "scenes", "seeds"],
-      "children": []
-    },
-    {
-      "keys": [
-        "...(options.snapshotRunId ? { snapshotRunId: options.snapshotRunId } : {})",
-        "...spec",
-        "cwd",
-        "limits",
-        "onSnapshotProgress",
-        "validationCommit"
-      ],
-      "children": [
-        {
-          "keys": ["snapshotRunId"],
-          "children": []
-        },
-        {
-          "keys": [],
-          "children": []
-        }
-      ]
     },
     {
       "keys": [],
@@ -1238,7 +1221,7 @@
   ],
   "packages/cli/src/commands/ui/server-options.ts": [
     {
-      "keys": ["...input", "contained", "hostParts", "outside"],
+      "keys": ["...input", "contained", "hostParts", "outside", "theme"],
       "children": []
     }
   ],
@@ -1399,7 +1382,7 @@
     {
       "keys": [
         "...(cached\n        ? slow.facts.chats && {\n            chats: slow.facts.chats.map(({ id, summary, stored, live }) => {\n              const turn = held(id) ? stored : live;\n              return turn ? { ...summary, turn } : summary;\n            }),\n          }\n        : {\n            chats: await Promise.all(\n              store\n                .all()\n                .map(async (chat) =>\n                  chatSummary(\n                    chat,\n                    held(chat.id) ? turnFact(chat) : await liveTurnFact(store, root, chat),\n                  ),\n                ),\n            ),\n          })",
-        "...(levels\n        ? {\n            committedLevel: levels.committed,\n            effectiveLevel: levels.effective,\n            ...(levels.commit ? { levelCommit: levels.commit } : {}),\n          }\n        : {})",
+        "...(levels\n        ? {\n            committedLevel: levels.committed,\n            effectiveLevel: levels.effective,\n            ...(levels.neverAsk ? { neverAsk: true } : {}),\n            ...(levels.commit ? { levelCommit: levels.commit } : {}),\n          }\n        : {})",
         "...(release ? { release } : {})",
         "...(slow.stale.length ? { stale: slow.stale } : {})",
         "...(tree ? { plan: { ...tree.plan, ...(unsaved ? { unsaved } : {}) } } : {})",
@@ -1469,10 +1452,19 @@
         {
           "keys": [
             "...(levels.commit ? { levelCommit: levels.commit } : {})",
+            "...(levels.neverAsk ? { neverAsk: true } : {})",
             "committedLevel",
             "effectiveLevel"
           ],
           "children": [
+            {
+              "keys": ["neverAsk"],
+              "children": []
+            },
+            {
+              "keys": [],
+              "children": []
+            },
             {
               "keys": ["levelCommit"],
               "children": []
@@ -1682,6 +1674,7 @@
         "level",
         "levelCommit",
         "machine",
+        "neverAsk",
         "outside",
         "plan",
         "platforms",
@@ -2293,6 +2286,50 @@
     {
       "keys": ["count"],
       "children": []
+    }
+  ],
+  "packages/cli/src/commands/ui/snapshot-runners.ts": [
+    {
+      "keys": [
+        "command",
+        "commit",
+        "cwd",
+        "json",
+        "limits",
+        "listedOnly",
+        "onSnapshotProgress",
+        "scenes",
+        "snapshotRunId"
+      ],
+      "children": []
+    },
+    {
+      "keys": ["args", "json", "program"],
+      "children": []
+    },
+    {
+      "keys": ["changes", "scenes", "seeds"],
+      "children": []
+    },
+    {
+      "keys": [
+        "...(options.snapshotRunId ? { snapshotRunId: options.snapshotRunId } : {})",
+        "...spec",
+        "cwd",
+        "limits",
+        "onSnapshotProgress",
+        "validationCommit"
+      ],
+      "children": [
+        {
+          "keys": ["snapshotRunId"],
+          "children": []
+        },
+        {
+          "keys": [],
+          "children": []
+        }
+      ]
     }
   ],
   "packages/cli/src/commands/ui/snapshot-lock.ts": [
@@ -3363,32 +3400,6 @@
           "children": []
         }
       ]
-    }
-  ],
-  "packages/cli/src/commands/change-merge-log.ts": [
-    {
-      "keys": ["log", "noLog"],
-      "children": []
-    },
-    {
-      "keys": [],
-      "children": []
-    },
-    {
-      "keys": ["noLog"],
-      "children": []
-    },
-    {
-      "keys": ["log"],
-      "children": []
-    },
-    {
-      "keys": [],
-      "children": []
-    },
-    {
-      "keys": [],
-      "children": []
     }
   ]
 }

@@ -44,4 +44,19 @@ describe('the console settings read when it starts', () => {
       apiUrl: 'https://api.example.test',
     });
   });
+
+  it('reads them under the root of a prototype export served under another path', async () => {
+    globalThis.__APE_EXPORT__ = '/s/abc/';
+    try {
+      const asked: unknown[] = [];
+      const fetcher: typeof fetch = async (input) => {
+        asked.push(input);
+        return new Response('', { status: 404 });
+      };
+      expect(await withConsoleSettings(built, fetcher)).toEqual(built);
+      expect(asked).toEqual(['/s/abc/console.json']);
+    } finally {
+      globalThis.__APE_EXPORT__ = undefined;
+    }
+  });
 });

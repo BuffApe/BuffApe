@@ -23,13 +23,26 @@ export type Surface = (typeof SURFACES)[number];
 export const FRAMES = ['phone', 'tablet', 'desktop', 'admin'] as const;
 export type Frame = (typeof FRAMES)[number];
 
-/** Each frame in CSS pixels: a common phone, tablet and laptop, and a usual console window. */
-export const FRAME_SIZES: Record<Frame, { width: number; height: number }> = {
+export type FrameSize = { width: number; height: number };
+
+/**
+ * Each frame in CSS pixels: a common phone, tablet and desktop, and a usual console window. A
+ * product sets its own desktop frame (`prototype.frame` in `buffcore.config.ts`; `frameSizes`).
+ */
+export const FRAME_SIZES: Record<Frame, FrameSize> = {
   phone: { width: 390, height: 844 },
   tablet: { width: 820, height: 1180 },
-  desktop: { width: 1280, height: 800 },
+  desktop: { width: 1440, height: 900 },
   admin: { width: 1440, height: 900 },
 };
+
+/** The frames a product's scenes show in: the presets, with its own desktop frame when it sets one. */
+export function frameSizes(product?: {
+  prototype?: { frame?: FrameSize };
+}): Record<Frame, FrameSize> {
+  const desktop = product?.prototype?.frame;
+  return desktop ? { ...FRAME_SIZES, desktop: { ...desktop } } : FRAME_SIZES;
+}
 
 /**
  * The bare page that shows one scene in a theme, mode and language, on its surface's server

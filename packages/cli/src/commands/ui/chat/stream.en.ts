@@ -19,6 +19,12 @@ export const en = {
   'chat.lines.permission':
     'Needs your OK to read a folder outside the product: {path}. Allow it in the studio, or go on without it.',
   'chat.lines.allowed': '{by} allowed the agent to read {path}.',
+  'chat.lines.askOnce': 'Allowed once: {command}',
+  'chat.lines.askAlways': 'Always allowed in this step: {command}',
+  'chat.lines.askRefused': 'Not allowed: {command}',
+  'chat.lines.askEnded': 'Nobody answered, so this did not run: {command}',
+  'chat.ask.none': 'The agent isn’t waiting for this answer any more.',
+  'chat.ask.onceOnly': 'This one can only be allowed once.',
   'chat.allow.none': 'This message asks for no folder.',
   'chat.allow.notAbsolute': 'The studio allows only a folder named by its full path.',
   'chat.allow.missing': 'That folder isn’t there any more.',

@@ -16,7 +16,7 @@ export function levelRoute(root: string): UiRoute {
     handle: async (request) => {
       const { body, identity, hosted, level: control } = request;
       if (control) return { status: 409, body: levelElsewhere(control) };
-      const { level } = levelBody.parse(await body());
+      const { level, neverAsk } = levelBody.parse(await body());
       const person = personForTurn({ identity, hosted });
       if (!person) return { status: 403, body: { error: hostT('ui.host.private') } };
       const target = mainAgentsRoot(root);
@@ -25,9 +25,15 @@ export function levelRoute(root: string): UiRoute {
         work: {},
         level: 'guide',
       };
-      const content = await agentsFileText(target, { ...file, level });
+      // Never ask lives only with Autopilot: another level clears it, so coming back starts off.
+      const { neverAsk: saved, ...rest } = file;
+      const next =
+        level === 'auto' && (neverAsk ?? saved)
+          ? { ...rest, level, neverAsk: true }
+          : { ...rest, level };
+      const content = await agentsFileText(target, next);
       if (!request.save) {
-        await writeAgentsFile(target, { ...file, level });
+        await writeAgentsFile(target, next);
         factsChanged('levels', 'unsaved');
         if (level !== 'auto') mergeEvent('level', target);
       }

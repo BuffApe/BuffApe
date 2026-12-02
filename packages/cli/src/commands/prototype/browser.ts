@@ -15,6 +15,7 @@ import {
 } from 'playwright-core';
 import { accessDenied } from './access-denied.ts';
 import type { Size } from './checks.ts';
+import { MEDIA_WAIT, mediaReady } from './media-ready.ts';
 import { SnapshotAccessRefused } from './snapshot-refused.ts';
 
 /**
@@ -146,17 +147,21 @@ export async function animationsDone(timeout: number): Promise<void> {
 /** The longest `openScene` waits for animations to finish. */
 const ANIMATION_WAIT = 2_000;
 
+/** How long a scene page waits: for its animations, and for its fonts and pictures. */
+type Waits = { animationWait: number; mediaWait: number };
+
 /**
  * Wait until a scene page in this frame has drawn: the view rendered in the asked language, the
- * fonts loaded, two frames painted, and animations finished within their allowance. The focused element is blurred
- * first, so a field that autofocuses shows no focus ring.
+ * fonts and pictures loaded (`mediaReady`), two frames painted, and animations finished within
+ * their allowance. The focused element is blurred first, so a field that autofocuses shows no
+ * focus ring. True when fonts or pictures were still loading as their allowance ran out.
  */
 async function drawn(
   frame: Frame,
   locale: string,
   live: () => boolean,
-  animationWait: number,
-): Promise<void> {
+  { animationWait, mediaWait }: Waits,
+): Promise<boolean> {
   await frame.waitForFunction(
     (lang) =>
       document.documentElement.lang === lang &&
@@ -164,12 +169,11 @@ async function drawn(
     locale,
   );
   // An attempt that lost its page (a module failed, the page loaded again) does nothing more.
-  if (!live()) return;
-  await frame.evaluate(async () => {
-    (document.activeElement as HTMLElement | null)?.blur();
-    await document.fonts.ready;
-  });
+  if (!live()) return false;
+  await frame.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  const ready = await frame.evaluate(mediaReady, mediaWait);
   await frame.evaluate(animationsDone, animationWait);
+  return !ready;
 }
 
 /** A script or module of the page failed to load: a busy dev server dropping a request. */
@@ -188,28 +192,41 @@ export async function sceneFrames(page: Page, locale: string) {
   return frames.filter((entry) => entry !== undefined);
 }
 
-/** Wait for the current scene and its framed scenes to finish drawing. */
+/**
+ * Wait for the current scene and its framed scenes to finish drawing. True when a font or picture
+ * was still loading as its allowance ran out: the page is shot as it is.
+ */
 export async function waitForScene(
   page: Page,
   locale: string,
   {
     live = () => true,
     animationWait = ANIMATION_WAIT,
+    mediaWait = MEDIA_WAIT,
   }: {
     live?: () => boolean;
     animationWait?: number;
+    mediaWait?: number;
   } = {},
-) {
-  await drawn(page.mainFrame(), locale, live, animationWait);
+): Promise<boolean> {
+  const waits = { animationWait, mediaWait };
+  let late = await drawn(page.mainFrame(), locale, live, waits);
   for (const entry of await sceneFrames(page, locale))
-    await drawn(entry.frame, entry.locale, live, animationWait);
+    if (await drawn(entry.frame, entry.locale, live, waits)) late = true;
+  return late;
 }
 
 /**
  * Open the page (or load it again) and wait until it has drawn. A page whose script or module
  * fails to load never draws, so that ends the wait at once, not at the timeout.
  */
-async function show(page: Page, url: string, locale: string, again: boolean): Promise<void> {
+async function show(
+  page: Page,
+  url: string,
+  locale: string,
+  again: boolean,
+  mediaWait?: number,
+): Promise<boolean> {
   let lose = (_: Error) => {};
   const lost = new Promise<never>((_, reject) => {
     lose = reject;
@@ -238,13 +255,13 @@ async function show(page: Page, url: string, locale: string, again: boolean): Pr
         throw new ConnectionRefused(url);
       throw error;
     }
-    await waitForScene(page, locale, { live });
+    return waitForScene(page, locale, { live, ...(mediaWait === undefined ? {} : { mediaWait }) });
   })();
   // Whichever loses the race must not end the run as an unhandled rejection.
   drawing.catch(() => {});
   lost.catch(() => {});
   try {
-    await Promise.race([drawing, lost]);
+    return await Promise.race([drawing, lost]);
   } finally {
     over = true;
     page.off('requestfailed', watch);
@@ -255,14 +272,20 @@ async function show(page: Page, url: string, locale: string, again: boolean): Pr
  * Show a scene page and wait until it has drawn. A scene that frames a scene page (a console
  * scene with the app's `/_scene` inside, e.g. a `DeviceFrame`) waits for that page too. A page
  * whose module fails to load (a busy dev server drops requests under load) is loaded again once.
+ * True when a font or picture was still loading after `mediaWait` (`MEDIA_WAIT` unset).
  */
-export async function openScene(page: Page, url: string, locale: string): Promise<void> {
+export async function openScene(
+  page: Page,
+  url: string,
+  locale: string,
+  mediaWait?: number,
+): Promise<boolean> {
   try {
     try {
-      await show(page, url, locale, false);
+      return await show(page, url, locale, false, mediaWait);
     } catch (error) {
       if (!(error instanceof ModuleLost)) throw error;
-      await show(page, url, locale, true);
+      return await show(page, url, locale, true, mediaWait);
     }
   } catch (error) {
     // A bad iframe address is the scene's own mistake, not a load to try again.

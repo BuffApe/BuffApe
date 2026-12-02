@@ -314,7 +314,8 @@ it.each([
     expect(screen.getByText(reason).closest('[role="alert"]')).toBeTruthy();
     expect(screen.getByRole('button', { name: approve })).toHaveProperty('disabled', true);
     expect(screen.queryByText(/Approved by|Aprobado por/)).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: save }));
+    // The file list asks for itself on opening; a clean one needs no Save.
+    await waitFor(() => expect(screen.queryByRole('button', { name: save })).toBeNull());
     await waitFor(() =>
       expect(screen.getByRole('button', { name: approve })).toHaveProperty('disabled', false),
     );
@@ -367,7 +368,7 @@ it.each([
         <ServedBrand state={state} actions={studioActions(post)} />
       </LoopLocale>,
     );
-    fireEvent.click(screen.getByRole('button', { name: save }));
+    await waitFor(() => expect(screen.queryByRole('button', { name: save })).toBeNull());
     await waitFor(() =>
       expect(screen.getByRole('button', { name: approve })).toHaveProperty('disabled', false),
     );
@@ -429,7 +430,6 @@ it.each([
       </LoopLocale>
     );
     const view = render(draw());
-    fireEvent.click(screen.getByRole('button', { name: save }));
     await waitFor(() => expect(screen.queryByRole('button', { name: save })).toBeNull());
     const button = screen.getByRole('button', { name: approve });
     expect(button).toHaveProperty('disabled', true);
@@ -439,7 +439,8 @@ it.each([
     expect(post).not.toHaveBeenCalledWith('/api/approve', expect.anything());
     state.plan.themeFingerprint = 'the-current-colors';
     view.rerender(draw());
-    fireEvent.click(screen.getByRole('button', { name: save }));
+    // New colors open a fresh review, which lists itself again.
+    await waitFor(() => expect(screen.queryByRole('button', { name: save })).toBeNull());
     await waitFor(() =>
       expect(screen.getByRole('button', { name: approve })).toHaveProperty('disabled', false),
     );

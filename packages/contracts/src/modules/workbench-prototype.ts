@@ -1,11 +1,15 @@
 import { z } from 'zod';
 
-/** Only public scene identities cross the studio's on-demand read route. */
+/**
+ * Only public scene identities cross the studio's on-demand read route. `view` (the scene's view
+ * name) is read only inside the studio, to link a turn's written files to scenes; the route drops it.
+ */
 export const prototypeSceneMetadataSchema = z
   .object({
     key: z.string(),
     title: z.string(),
     surface: z.enum(['app', 'admin']),
+    view: z.string().max(200).optional(),
   })
   .strict();
 export const prototypeScenesReplySchema = z.discriminatedUnion('ok', [

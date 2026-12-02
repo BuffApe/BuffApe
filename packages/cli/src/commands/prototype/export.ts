@@ -2,12 +2,14 @@
 // file server, with no API, database or development server. A scene needs no backend (its view
 // gets everything as props, sample data included), so the export is two development builds of the
 // commit checked out: the app's scene pages (Expo's web export) at the root, and the viewer with
-// the admin's scene pages (Vite, under `prototype/`).
+// the admin's scene pages (Vite, under `prototype/`). `--base` serves it under another path.
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { cp, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { join, relative, resolve } from 'node:path';
 import { findRoot } from '../../project.ts';
+import { exportBase, ROOT_BASE, relocate, viewerBase } from './export-base.ts';
+import { t } from './messages.ts';
 import { checkedOut, git, requireCommitted } from './report.ts';
 
 /** `export.json`, at the export's root: which commit it is. */
@@ -87,7 +89,13 @@ async function requireExportFolder(out: string): Promise<void> {
  * and name the commit in its `export.json`. Development builds: production ones leave the scenes
  * and the sample data out.
  */
-export async function buildSite(root: string, out: string, exported: ExportedCommit) {
+export async function buildSite(
+  root: string,
+  out: string,
+  exported: ExportedCommit,
+  given = ROOT_BASE,
+) {
+  const base = exportBase(given);
   const admin = surfaceDir(root, 'admin');
   if (!admin) throw new Error('No admin console here: the viewer is part of it.');
   const app = surfaceDir(root, 'app');
@@ -96,7 +104,7 @@ export async function buildSite(root: string, out: string, exported: ExportedCom
   if (app) build(app, `pnpm exec expo export --platform web --dev --output-dir "${out}"`);
   build(
     admin,
-    `pnpm exec vite build --base /prototype/ --outDir "${out}/prototype" --emptyOutDir`,
+    `pnpm exec vite build --base ${viewerBase(base)} --outDir "${out}/prototype" --emptyOutDir`,
     {
       NODE_ENV: 'development',
       // The app's scene pages are on the same site, at its root.
@@ -104,20 +112,25 @@ export async function buildSite(root: string, out: string, exported: ExportedCom
     },
   );
   await arrange(out, exported, Boolean(app));
+  if (base !== ROOT_BASE) await relocate(out, Boolean(app), base);
 }
 
-/** `ape prototype export [<commit>] [--out <dir>]` */
-export async function exportCommit(text: string | undefined, options: { out?: string }) {
+/** `ape prototype export [<commit>] [--out <dir>] [--base <path>]` */
+export async function exportCommit(
+  text: string | undefined,
+  options: { out?: string; base?: string },
+) {
+  const base = exportBase(options.base);
   const root = findRoot();
   const commit = commitToExport(root, text);
   const out = resolve(options.out ?? join(root, 'dist', `prototype-${commit}`));
   const started = performance.now();
-  await buildSite(root, out, { commit, exportedAt: new Date().toISOString() });
+  await buildSite(root, out, { commit, exportedAt: new Date().toISOString() }, base);
   const seconds = Math.round((performance.now() - started) / 1000);
   console.log(
     `\nThe prototype of commit ${commit} is in ${relative(process.cwd(), out) || '.'}, in ${seconds} s.`,
   );
-  console.log(
-    'Serve that folder at the root of any static file server (e.g. python -m http.server) and open it: no API, database or development server.',
-  );
+  const serve =
+    base === ROOT_BASE ? 'exportServe' : base === './' ? 'exportServeRelative' : 'exportServeBase';
+  console.log(t(`prototype.${serve}`, { base }));
 }

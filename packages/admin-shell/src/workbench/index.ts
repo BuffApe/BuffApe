@@ -7,6 +7,7 @@ export { mountStudio, type StudioMountProps, StudioRoot } from './app/mount.tsx'
 export type { HostPart, HostParts } from './app/places.ts';
 export { StudioApp, type StudioAppProps } from './app/StudioApp.tsx';
 export { workbenchCatalog } from './catalog.ts';
+export { extendStudioTheme } from './host-theme.ts';
 export * from './studio/index.ts';
 export { theme as studioTheme } from './theme.ts';
 export * from './types.ts';

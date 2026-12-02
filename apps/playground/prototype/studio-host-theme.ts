@@ -1,0 +1,73 @@
+// A fictional host's theme ("Harbor Studio", harbor navy on cool slate), made the way a host makes
+// one: the studio's own theme with its colors replaced, light and dark. `createUiServer({ theme })`
+// takes it; the host-parts scenes draw the studio in it. The views still read only the tokens.
+import { extendStudioTheme } from '../../../packages/admin-shell/src/workbench/host-theme.ts';
+
+const light = {
+  'surface-canvas': '#f6f7fa',
+  'surface-page': '#f6f7fa',
+  'surface-panel': '#eef0f5',
+  'surface-sunken': '#eef0f5',
+  'surface-hover': '#f1f3f7',
+  'surface-pressed': '#e3e6ee',
+  'surface-selected': '#e3e6ee',
+  'surface-card': '#ffffff',
+  'text-strong': '#11152a',
+  'text-body': '#2a2f45',
+  'text-muted': '#565c73',
+  'text-subtle': '#5c6279',
+  'text-disabled': '#5c6279',
+  'text-link': '#2c3f9c',
+  'border-hairline': '#dfe2ea',
+  'border-default': '#dfe2ea',
+  'border-control': '#c5cad6',
+  'border-strong': '#c5cad6',
+  'focus-ring': '#2c3f9c',
+  'focus-ring-offset': '#f6f7fa',
+  'brand-solid': '#3346a8',
+  'brand-hover': '#3d52bd',
+  'brand-pressed': '#283a90',
+  'brand-on-solid': '#ffffff',
+  'brand-tint': '#e6e9f8',
+  'brand-tint-strong': '#d6dbf3',
+  'brand-ink': '#2c3f9c',
+  'brand-border': '#a9b4e6',
+};
+
+const dark = {
+  'surface-canvas': '#0b0d16',
+  'surface-page': '#0b0d16',
+  'surface-panel': '#10131f',
+  'surface-sunken': '#10131f',
+  'surface-hover': '#181c2b',
+  'surface-pressed': '#202536',
+  'surface-selected': '#202536',
+  'surface-overlay': '#141828',
+  'surface-card': '#141828',
+  'text-strong': '#eef0f8',
+  'text-body': '#c6cadb',
+  'text-muted': '#979cb2',
+  'text-subtle': '#8d92a8',
+  'text-disabled': '#8d92a8',
+  'text-link': '#9aa8f5',
+  'border-hairline': '#212638',
+  'border-default': '#212638',
+  'border-control': '#363c55',
+  'border-strong': '#363c55',
+  'focus-ring': '#9aa8f5',
+  'focus-ring-offset': '#0b0d16',
+  'brand-solid': '#8c9cf2',
+  'brand-hover': '#a0aef5',
+  'brand-pressed': '#7586e0',
+  'brand-on-solid': '#0b1030',
+  'brand-tint': '#161b33',
+  'brand-tint-strong': '#1e2545',
+  'brand-ink': '#9aa8f5',
+  'brand-border': '#3a4479',
+};
+
+export const harborTheme = extendStudioTheme({
+  key: 'harbor',
+  label: 'Harbor Studio',
+  color: { light, dark },
+});

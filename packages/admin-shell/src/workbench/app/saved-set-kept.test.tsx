@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { type SaveResult, studioActions } from './actions.ts';
 import type { SnapshotReply } from './prototype-snapshot.ts';
@@ -44,21 +44,21 @@ function mount(saves: SaveResult[]) {
 }
 
 describe('42b the reviewed file set survives the per-second poll', () => {
-  it('keeps the same "Save this reviewed set" button and ticked files while the file set is unchanged and the app flips between starting and running', async () => {
+  it('keeps the same "Save" button and ticked files while the file set is unchanged and the app flips between starting and running', async () => {
     const f = mount([
       { ok: false, candidates: [path], preview: [], fingerprint: 'initial' },
       { ok: false, preview: [path], fingerprint: 'reviewed' },
     ]);
     fireEvent.click(await screen.findByRole('button', { name: 'Save this step' }));
     fireEvent.click(await screen.findByRole('checkbox', { name: path }));
-    fireEvent.click(screen.getByRole('button', { name: 'I reviewed this file set' }));
-    const confirm = await screen.findByRole('button', { name: 'Save this reviewed set' });
+    const confirm = await screen.findByRole('button', { name: 'Save' });
+    await waitFor(() => expect(confirm).toHaveProperty('disabled', false));
     for (let i = 0; i < 4; i++) {
       await act(async () => {
         f.poll();
         await new Promise((resolve) => setTimeout(resolve, 40));
       });
-      expect(screen.getByRole('button', { name: 'Save this reviewed set' })).toBe(confirm);
+      expect(screen.getByRole('button', { name: 'Save' })).toBe(confirm);
       expect(screen.getByRole('checkbox', { name: path })).toHaveProperty('checked', true);
     }
     f.unmount();

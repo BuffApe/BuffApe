@@ -527,19 +527,18 @@ describe('versions, approval and comments in the served studio', () => {
     const f = await mount(
       fixture(structuredClone(state), false, [
         { ok: false, preview: ['prototype/home.tsx'], fingerprint: 'preview-hash' },
-        { ok: false, preview: ['prototype/home.tsx'], fingerprint: 'preview-hash' },
         { ok: true, files: ['prototype/home.tsx'], commit },
       ]),
     );
     fireEvent.click(screen.getByRole('button', { name: 'Record version' }));
-    await screen.findByRole('button', { name: 'I reviewed this file set' });
+    await screen.findByRole('button', { name: 'Save' });
     expect(
       f.fetch.mock.calls.some(
         ([path, init]) => path === '/api/run' && String(init?.body).includes('version:'),
       ),
     ).toBe(false);
-    fireEvent.click(screen.getByRole('button', { name: 'I reviewed this file set' }));
-    fireEvent.click(await screen.findByRole('button', { name: 'Save this reviewed set' }));
+    // One click: the list shown, with its fingerprint, is what Save commits.
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
     await waitFor(() =>
       expect(f.fetch).toHaveBeenCalledWith(
         '/api/run',
@@ -579,7 +578,7 @@ describe('versions, approval and comments in the served studio', () => {
     );
     expect(screen.getByText(/Commit first, then record the version/)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Record version' }));
-    await screen.findByRole('button', { name: 'I reviewed this file set' });
+    await screen.findByRole('button', { name: 'Save' });
     expect(screen.queryByText(/Commit first, then record the version/)).toBeNull();
     f.unmount();
   });

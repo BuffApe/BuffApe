@@ -36,7 +36,6 @@ it.each(['en', 'es'])(
       .mockResolvedValueOnce(partial)
       .mockResolvedValueOnce({ ok: true, commit: 'first', files: [kept], other: [left] })
       .mockResolvedValueOnce(rest)
-      .mockResolvedValueOnce(rest)
       .mockResolvedValueOnce({ ok: true, commit: 'second', files: [left], other: [] })
       .mockResolvedValue({ ok: true });
     render(
@@ -45,11 +44,15 @@ it.each(['en', 'es'])(
       </LoopLocale>,
     );
     const approve = () => screen.getByRole('button', { name: t('studio.loop.brand.approve') });
+    const saveShown = async () => {
+      const button = await screen.findByRole('button', { name: t('studio.save.confirm') });
+      await waitFor(() => expect(button).toHaveProperty('disabled', false));
+      fireEvent.click(button);
+    };
     expect(approve()).toHaveProperty('disabled', true);
-    fireEvent.click(screen.getByRole('button', { name: t('studio.loop.planning.save.button') }));
+    // The list asks for itself on opening: no first click.
     fireEvent.click(await screen.findByRole('checkbox', { name: left }));
-    fireEvent.click(screen.getByRole('button', { name: t('studio.save.review') }));
-    fireEvent.click(await screen.findByRole('button', { name: t('studio.save.confirm') }));
+    await saveShown();
     await waitFor(() =>
       expect(screen.queryByRole('button', { name: t('studio.save.confirm') })).toBeNull(),
     );
@@ -67,10 +70,9 @@ it.each(['en', 'es'])(
     expect(post).toHaveBeenCalledTimes(3);
     fireEvent.click(screen.getByRole('button', { name: t('studio.loop.planning.save.button') }));
     expect(await screen.findByRole('checkbox', { name: left })).toHaveProperty('checked', true);
-    fireEvent.click(screen.getByRole('button', { name: t('studio.save.review') }));
-    fireEvent.click(await screen.findByRole('button', { name: t('studio.save.confirm') }));
+    await saveShown();
     await screen.findByText(t('studio.save.state.saved'));
-    expect(post).toHaveBeenNthCalledWith(6, '/api/save', {
+    expect(post).toHaveBeenNthCalledWith(5, '/api/save', {
       step: 'brand',
       files: [left],
       fingerprint: 'rest',
@@ -124,9 +126,8 @@ it.each(['en', 'es'])(
         wrapper: Wrapper,
       });
       await act(async () => hook.result.current.onSave?.());
-      act(() => hook.result.current.review?.toggle(own));
-      act(() => hook.result.current.review?.toggle(kept));
-      await act(async () => hook.result.current.review?.review());
+      await act(async () => hook.result.current.review?.toggle(own));
+      await act(async () => hook.result.current.review?.toggle(kept));
       await act(async () => hook.result.current.review?.confirm());
       expect(hook.result.current.save?.state, step).toBe('unknown');
       expect(hook.result.current.review, step).toBeUndefined();
@@ -146,12 +147,10 @@ it.each(['en', 'es'])(
         };
         save
           .mockResolvedValueOnce(rest)
-          .mockResolvedValueOnce(rest)
           .mockResolvedValueOnce({ ok: true, files: [own], other: [], commit: 'rest' });
         await act(async () =>
           screen.getByRole('button', { name: t('studio.loop.planning.save.button') }).click(),
         );
-        await act(async () => hook.result.current.review?.review());
         await act(async () => hook.result.current.review?.confirm());
         expect(hook.result.current.save?.state).toBe('saved');
         ui.rerender(<StepNotes draft={hook.result.current} agent="Synthetic agent" />);

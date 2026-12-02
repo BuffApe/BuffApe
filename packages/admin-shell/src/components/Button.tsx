@@ -1,10 +1,10 @@
 // Button. Ported from BuffCore's design system. Components read only semantic tokens; every word is a prop
 // or comes through t().
-import type { ButtonHTMLAttributes, CSSProperties } from 'react';
+import { type ButtonHTMLAttributes, type CSSProperties, useContext } from 'react';
 import { Icon } from './Icon.tsx';
 import type { IconName } from './icons.ts';
 import { focusRing, useInteraction } from './interaction.ts';
-import { useStudioLook } from './look.ts';
+import { QuietPrimary, useStudioLook } from './look.ts';
 
 const SIZES = {
   sm: {
@@ -41,7 +41,7 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
 
 /** One primary Button per screen, at the end of the action bar. Labels are verbs. */
 export function Button({
-  variant = 'primary',
+  variant: asked = 'primary',
   size = 'md',
   icon,
   iconEnd,
@@ -56,6 +56,8 @@ export function Button({
 }: ButtonProps) {
   const [st, h] = useInteraction();
   const studio = useStudioLook();
+  const quietPrimary = useContext(QuietPrimary);
+  const variant = asked === 'primary' && quietPrimary ? 'secondary' : asked;
   const z = SIZES[size];
   const off = disabled || loading;
   const look = {

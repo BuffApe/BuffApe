@@ -3,6 +3,7 @@ import type { T } from '@buffcore/i18n';
 import { useT } from '@buffcore/i18n/react';
 import { useRef, useState } from 'react';
 import { Banner } from '../../components/Banner.tsx';
+import { QuietPrimary } from '../../components/look.ts';
 import { EmptyState, Loading } from '../../components/states.tsx';
 import { captionText } from '../../components/styles.ts';
 import { CodeDoor, useCodeDoor } from '../studio/frame/CodeDoor.tsx';
@@ -12,6 +13,7 @@ import { WaitingBanner } from '../studio/frame/WaitingBanner.tsx';
 import { PreviewChoiceContext, type SavedPreview } from '../studio/loop/PrototypeApp.tsx';
 import type { StudioPage } from '../studio/types.ts';
 import type { studioActions } from './actions.ts';
+import { canAnswerAsk, useAskCard } from './ask-card.ts';
 import { canReadAgents, useChat } from './chat.ts';
 import { frameProps, useStudioPage, useStudioTitle } from './frame.ts';
 import { StudioHostParts } from './host-parts.tsx';
@@ -53,6 +55,7 @@ function StudioSession(props: StudioAppProps) {
     setWorkChange(change);
   };
   const conversation = useChat(props, gate, page, actions, workChange, selectionGeneration);
+  const ask = useAskCard(conversation.chat, state ?? undefined, actions);
   const levels = useLevelChoice(
     {
       working: state && canReadAgents(state) ? state.agents.file?.level : undefined,
@@ -121,15 +124,20 @@ function StudioSession(props: StudioAppProps) {
     actions,
     onGo,
     platformsWanted,
+    ask,
   );
   const rights = state.viewer?.rights;
   frame.onLevel =
     !state.level && (!rights || rights === 'all' || rights.includes('settings'))
       ? levels.choose
       : undefined;
-  const choice = state.level
-    ? hostLevelChoice(levels.choice, state.level.where, state.levelCommit)
-    : levels.choice;
+  const choice = {
+    ...(state.level
+      ? hostLevelChoice(levels.choice, state.level.where, state.levelCommit)
+      : levels.choice),
+    ...(state.neverAsk ? { neverAsk: true } : {}),
+    ...(frame.onLevel ? { onNeverAsk: (on: boolean) => void actions.level('auto', on) } : {}),
+  };
   return (
     <LevelChoiceContext value={choice}>
       <StudioHostParts
@@ -237,6 +245,8 @@ function ConversationPage({
   // Only this step's own chat, once its turn has ended: a question from another chat never shows.
   const chat = conversation.chat;
   const waiting = chat.page === page && chat.state !== 'running' ? chat.waiting : undefined;
+  // While the agent's permission card waits in the chat, its answer is the one primary action.
+  const asking = chat.state === 'running' && !!chat.asking && canAnswerAsk(state, actions);
   return (
     <>
       {trouble && trouble !== 'offline' && (
@@ -246,31 +256,33 @@ function ConversationPage({
       {waiting && (
         <WaitingBanner agent={agentName} question={waiting.question} onAnswer={onAnswer} />
       )}
-      <StudioPages
-        every={every}
-        onLevel={onLevel}
-        change={workChange}
-        onChange={(change) => {
-          conversation.controls.composer.onUnqueue?.();
-          conversation.controls.composer.onChange('');
-          setWorkChange(change);
-        }}
-        state={state}
-        page={page}
-        actions={actions}
-        prototypeTurn={page === 'prototype' ? conversation.chat : undefined}
-        onComment={(text) => void conversation.send(text)}
-        onStep={async (body, text) => {
-          const generation = selectionGeneration.current;
-          const sent = await conversation.sendTo(body, text);
-          if (generation !== selectionGeneration.current) return false;
-          if (sent) {
-            if (body.work === 'coding') setWorkChange(body.change);
-            onGo(body.page as StudioPage);
-          }
-          return sent;
-        }}
-      />
+      <QuietPrimary value={asking}>
+        <StudioPages
+          every={every}
+          onLevel={onLevel}
+          change={workChange}
+          onChange={(change) => {
+            conversation.controls.composer.onUnqueue?.();
+            conversation.controls.composer.onChange('');
+            setWorkChange(change);
+          }}
+          state={state}
+          page={page}
+          actions={actions}
+          prototypeTurn={page === 'prototype' ? conversation.chat : undefined}
+          onComment={(text) => void conversation.send(text)}
+          onStep={async (body, text) => {
+            const generation = selectionGeneration.current;
+            const sent = await conversation.sendTo(body, text);
+            if (generation !== selectionGeneration.current) return false;
+            if (sent) {
+              if (body.work === 'coding') setWorkChange(body.change);
+              onGo(body.page as StudioPage);
+            }
+            return sent;
+          }}
+        />
+      </QuietPrimary>
     </>
   );
 }

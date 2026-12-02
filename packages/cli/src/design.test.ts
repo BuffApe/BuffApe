@@ -239,6 +239,31 @@ describe('a product', () => {
     expect(result.problems).toEqual([]);
     expect(result).toMatchObject({ ok: true, components: ['Card'] });
     expect(result.hash).toMatch(/^[0-9a-f]{64}$/);
+    expect(result.warnings).toEqual([]);
+  });
+
+  it('warns, without failing, when a journey names no role', async () => {
+    vi.stubEnv('LC_ALL', 'en');
+    await write(
+      'plan/journeys.md',
+      [
+        '| # | Journey | Actor | Steps |',
+        '|---|---|---|---|',
+        '| J1 | **Pay** | member | a → b |',
+        '| J2 | Refund |  | a → b |',
+      ].join('\n'),
+    );
+    await write(
+      'prototype/journeys.ts',
+      "export const J = [{ key: 'pay', role: 'app.role.member' }, { key: 'refund' }];",
+    );
+    const result = await designCheck(root);
+    expect(result.ok).toBe(true);
+    expect(result.warnings).toEqual([
+      expect.stringMatching(/^Warning plan\/journeys\.md {2}the journey Refund names no role/),
+      expect.stringMatching(/^Warning prototype\/journeys\.ts {2}the journey refund names no role/),
+    ]);
+    vi.unstubAllEnvs();
   });
 
   describe('design hints', () => {
@@ -389,6 +414,22 @@ describe('a product', () => {
       });
     });
 
+    it('notes a reference picture design/references.md names that is not there', async () => {
+      await write('refs/home-1440.png', 'picture fixture');
+      await write(
+        'design/references.md',
+        '# References\n\n- `refs/home-1440.png` (a calm home)\n- [phone](refs/gone-390.png)\n' +
+          '- [web](https://example.com/shot.png)\n- `\\\\host\\share\\shot.png`\n',
+      );
+      // Web addresses and network shares are never looked up.
+      expect(await output()).toMatchObject({
+        hints: [expect.stringMatching(/design\/references\.md:4 .*refs\/gone-390\.png/)],
+        exit: 0,
+      });
+      await rm(join(root, 'design/references.md'));
+      expect(await output()).toMatchObject({ hints: [], exit: 0 });
+    });
+
     it('advises on a font named by the theme until a product file loads it', async () => {
       await write(
         'design/theme.ts',
@@ -414,6 +455,16 @@ describe('a product', () => {
       expect(await output()).toMatchObject({ hints: [], exit: 0 });
       await rm(join(root, 'apps/app/src/styles/fonts.css'));
       await write('apps/app/assets/fonts/AcmeSans-Regular.ttf', 'bundled font fixture');
+      expect(await output()).toMatchObject({ hints: [], exit: 0 });
+      await rm(join(root, 'apps/app/assets/fonts/AcmeSans-Regular.ttf'));
+      // The console loads design/fonts/ by the file's name: a variable file counts too.
+      // Another family's file that starts with the name is not "Acme Sans".
+      await write('design/fonts/AcmeSansMono-Bold.woff2', 'design system font fixture');
+      expect(await output()).toMatchObject({
+        hints: [expect.stringContaining('design/theme.ts:3')],
+        exit: 0,
+      });
+      await write('design/fonts/AcmeSansVariable.woff2', 'design system font fixture');
       expect(await output()).toMatchObject({ hints: [], exit: 0 });
     });
 

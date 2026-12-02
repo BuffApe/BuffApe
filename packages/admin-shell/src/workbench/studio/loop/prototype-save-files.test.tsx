@@ -37,9 +37,7 @@ it.each(['en', 'es'])(
         <ServedPrototype state={state} actions={studioActions(post)} />
       </LoopLocale>,
     );
-    fireEvent.click(
-      await screen.findByRole('button', { name: t('studio.loop.planning.save.button') }),
-    );
+    // The unsaved source lists its files by itself.
     fireEvent.click(
       await screen.findByText(t('studio.save.proposedCount', { count: files.length })),
     );
@@ -57,9 +55,11 @@ it.each(['en', 'es'])(
     fireEvent.click(screen.getByRole('button', { name: t('studio.save.previous') }));
     fireEvent.click(screen.getByRole('button', { name: t('studio.save.previous') }));
     expect(screen.getByLabelText(new RegExp(`^${files[0]}`))).toHaveProperty('checked', false);
-    expect(post.mock.calls.filter(([path]) => path === '/api/save')).toHaveLength(1);
-    fireEvent.click(screen.getByRole('button', { name: t('studio.save.review') }));
-    fireEvent.click(await screen.findByRole('button', { name: t('studio.save.confirm') }));
+    // The list, then one check for the unticked file's new list; paging asks nothing.
+    expect(post.mock.calls.filter(([path]) => path === '/api/save')).toHaveLength(2);
+    const save = screen.getByRole('button', { name: t('studio.save.confirm') });
+    await waitFor(() => expect(save).toHaveProperty('disabled', false));
+    fireEvent.click(save);
     await waitFor(() =>
       expect(post).toHaveBeenLastCalledWith('/api/save', {
         step: 'prototype',
@@ -92,9 +92,6 @@ async function smallLists(locale: string) {
       <LoopLocale locale={locale}>
         <ServedPrototype state={state} actions={studioActions(post)} />
       </LoopLocale>,
-    );
-    fireEvent.click(
-      await screen.findByRole('button', { name: t('studio.loop.planning.save.button') }),
     );
     await screen.findByText(t('studio.save.proposedCount', { count: files.length }));
     expect(screen.queryByRole('button', { name: t('studio.save.previous') })).toBeNull();

@@ -20,7 +20,7 @@ export function toCss(theme: Theme, options: { selector?: string } = {}): string
   });
 
   const rules = [rule(root, fixedVars(theme))];
-  for (const mode of Object.keys(theme.color)) {
+  for (const mode of Object.keys(theme.color).filter((name) => CSS_NAME.test(name))) {
     const selector =
       mode === 'light'
         ? `${root}, ${root} [data-mode="light"]`
@@ -53,7 +53,36 @@ function fixedVars(theme: Theme): Record<string, string> {
   return vars;
 }
 
+/** A name a custom property or a `data-mode` value may have. */
+const CSS_NAME = /^[A-Za-z0-9_-]+$/;
+
+/**
+ * Whether a value stays inside its declaration: no line break or `</`, quotes and brackets closed,
+ * and no `{`, `}`, `;`, `<`, `>`, a comment or a trailing escape outside a quoted string.
+ */
+function staysInside(value: string): boolean {
+  if (/[\n\r\f]|<\//.test(value)) return false;
+  let quote = '';
+  let depth = 0;
+  for (let i = 0; i < value.length; i++) {
+    const c = value[i] as string;
+    if (c === '\\') {
+      if (i === value.length - 1) return false;
+      i++;
+    } else if (quote) {
+      if (c === quote) quote = '';
+    } else if (c === '"' || c === "'") quote = c;
+    else if ('{};<>'.includes(c) || (c === '/' && value[i + 1] === '*')) return false;
+    else if (c === '(') depth++;
+    else if (c === ')' && --depth < 0) return false;
+  }
+  return !quote && depth === 0;
+}
+
+/** A theme's own values never leave their rule: a declaration that would is left out. */
 function rule(selector: string, vars: Record<string, string>, indent = ''): string {
-  const lines = Object.entries(vars).map(([name, value]) => `${indent}  --${name}: ${value};`);
+  const lines = Object.entries(vars)
+    .filter(([name, value]) => CSS_NAME.test(name) && staysInside(String(value)))
+    .map(([name, value]) => `${indent}  --${name}: ${value};`);
   return [`${indent}${selector} {`, ...lines, `${indent}}`].join('\n');
 }

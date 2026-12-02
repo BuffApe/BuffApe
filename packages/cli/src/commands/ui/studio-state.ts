@@ -199,6 +199,7 @@ export function studioState(
         ? {
             committedLevel: levels.committed,
             effectiveLevel: levels.effective,
+            ...(levels.neverAsk ? { neverAsk: true } : {}),
             ...(levels.commit ? { levelCommit: levels.commit } : {}),
           }
         : {}),

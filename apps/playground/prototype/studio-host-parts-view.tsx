@@ -13,6 +13,8 @@ import {
 import { useDarkMode } from '../../../packages/admin-shell/src/workbench/studio/frame/layout.ts';
 import { StudioFrame } from '../../../packages/admin-shell/src/workbench/studio/frame/StudioFrame.tsx';
 import { AgentsPage } from '../../../packages/admin-shell/src/workbench/studio/loop/AgentsPage.tsx';
+import type { StudioHostMoreProps } from './studio-host-more-data.ts';
+import { StudioHostMore } from './studio-host-more-view.tsx';
 import type { StudioHostPartsProps } from './studio-host-parts-data.ts';
 import { useHostPartT } from './studio-host-parts-words.ts';
 import type { StudioHostPlacesProps } from './studio-host-places-data.ts';
@@ -24,7 +26,10 @@ const tap = () => {};
  * One view draws every host-part scene, the places in the shell and the ones at the end of Setup
  * and above Issues: a separate view per scene family would make the scene list's types too large.
  */
-export function StudioHostParts(props: StudioHostPartsProps | StudioHostPlacesProps) {
+export function StudioHostParts(
+  props: StudioHostPartsProps | StudioHostPlacesProps | StudioHostMoreProps,
+) {
+  if ('moment' in props) return <StudioHostMore {...props} />;
   return 'page' in props ? <StudioHostPlaces {...props} /> : <ShellParts {...props} />;
 }
 

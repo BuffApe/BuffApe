@@ -67,7 +67,10 @@ build time, or from source when running in the checkout.
 - Structure follows Journeys, before Prototype; the other loop steps keep their names and order.
   It asks about sections, priority, audiences and first screens, with a draft from journeys to
   correct in planning chat. `plan/structure.md` is one table and short notes for nested screens,
-  return targets, phone and wide screens. Its card, save and Next gate use `step-state.ts`.
+  return targets, phone and wide screens. Under each question, "Your app, in plain words" shows the answer
+  drawn from the file's rows, or "Answer this in the chat". A row whose first screen a planned change adds
+  (`/billing (planned, C-020)`, listed in that change's screens) shows "planned, C-020" until the route exists.
+  Its card, save and Next gate use `step-state.ts`.
   Missing files stay not started; malformed files name their problem without hiding the plan.
   Structure is navigation intent, never a grant of access or invented past approval.
   Autopilot saves it as an ordinary plan step, without an approval or signature; a reader refusal asks for help with the same words.
@@ -83,9 +86,8 @@ build time, or from source when running in the checkout.
   Prototype omits secrets, scratch paths, dependencies, build output and linked paths using the save's
   existing secret and path checks. The collapsed, scrollable list shows each proposed path's status,
   100 files at a time, with the remaining count and buttons to reach every file and untick any of them.
-  The person chooses the set, reviews its fingerprint, then confirms it; other files stay outside the save.
-  Source, selection or step changes require fresh review. Commit subjects name the step and selected file count.
-  A step reads as saved only while none of its own files is unsaved; protected or secret step edits keep it unsaved, and an empty review offers Reload file list. A failed review or save keeps the selection.
+  One click saves (0.8.42): a planning step's own unsaved files, and the Prototype step's unsaved source, list themselves with the step's files ticked, and one Save sends the server's fingerprint of the list shown. A changed tick first asks the fingerprint of the new list (Save waits for it); when the files changed since, the server answers with the new list, shown as "This changed since you looked", and one more Save commits it. A check that changed the staged files hands back the old fingerprint, so the studio asks the new list's own. Brand has no unsaved-files signal in the poll, so its page asks the server for its list once when it opens, and again when its files change (a new brand fingerprint or a finished turn); a list offering none of Brand's files counts as saved. A change in its own checkout lists its files on the first Save. Other files stay outside the save. Commit subjects name the step and selected file count.
+  A step reads as saved only while none of its own files is unsaved; protected or secret step edits keep it unsaved, and an empty list offers Reload file list. A failed check or save keeps the selection.
   Protected paths from the committed policy are omitted and refused (with no `agents.protected`, the config and the files ape writes; a list the studio cannot read refuses the save); secret and linked paths are refused. Review also binds the selected index entries. Product hooks are
   trusted and run against an isolated index. A staged-tree change is refused before main moves;
   working edits left outside a committed save are reported honestly. Refusals name a safe file when known and offer retry. Hosted saves use the viewer's Git identity; local saves use Git's user.
@@ -97,7 +99,7 @@ build time, or from source when running in the checkout.
   and previews return HTTP 200 with `ok: false`, so the studio's action transport keeps their detail.
   The real index follows the commit before post-commit runs, then is checked again for the reply, so new files in the temporary index no longer appear as staged deletions during slow post-commit checks. When a reply carries a commit that is not a plain save (a repository check left working files changed, or the commit could not be compared with them), the real index still moves to that commit by one rule: a path with nothing staged, or staged exactly as reviewed, follows the commit; any other staging is the person's own work and stays (also staging made while a check ran), in a product in a subfolder too, so the file list shows only what is really left; if Git cannot move the index, the detail names the `git reset HEAD --` to run, in the product's folder, and says so when it could not read the index. The page says "A commit exists, but it is not confirmed as saved"; Reload file list re-reads it, an empty list settles Brief, Plan and Journeys once their own files are clean (other steps start a fresh page, never Saved by that alone, even after a refused or failed reload), and the next step (Record, or Brand's approval) then needs its own saved reply.
   The save's commit is the one it moved main to, or one a `post-commit` hook amended with the same parent and files. When HEAD is anything else (a hook committed on top of the save's commit, or moved HEAD), the save answers that its commit could not be confirmed; the index may already have followed the reviewed commit before that hook ran. The message names the step to finish: in the product's folder, `git reset HEAD --` with the saved paths (it changes only staging; committing from a terminal before it could undo the save), then reload the file list and save again if it still lists them. For a prototype approval, `git checkout HEAD --` with the record's path instead: if the record then shows the approval, it is saved; otherwise approve again.
-- Prototype puts the recorded versions, check status, Compare and Approve above the app preview. Try a journey opens a picker and puts Back and Next over the app. Preview options holds Device, Data and sign-in help. Sign-in help offers Open app in new tab. Escape and choosing an action return keyboard focus to the panel's opener. Tabbing out of a popover or Compare closes it and keeps focus at the new control. A phone shows the app edge to edge. The agent's technical references are under Details. A silent app port points to Dev server. A missing home can prepare a design request for the person to send. Below the preview, Save this step commits the reviewed file set, Take snapshot checks the saved source, and Record waits for its passing proof. The [prototype connection](PROTOTYPE.md) describes readiness and framing.
+- Prototype puts the recorded versions, check status, Compare and Approve above the app preview. Try a journey opens a picker and puts Back and Next over the app. Preview options holds Device, Data and sign-in help. Sign-in help offers Open app in new tab. Escape and choosing an action return keyboard focus to the panel's opener. Tabbing out of a popover or Compare closes it and keeps focus at the new control. A phone shows the app edge to edge. The agent's technical references are under Details. A silent app port points to Dev server. A missing home can prepare a design request for the person to send. Below the preview, the unsaved source's file list and its one Save commit the chosen files, Take snapshot checks the saved source, and Record waits for its passing proof. The [prototype connection](PROTOTYPE.md) describes readiness and framing.
   Long file paths and report rows wrap within the page; wide tables scroll inside their own box and previews stack when narrow.
   Saved source refreshes after a reviewed save without a page reload. An empty source read says nothing is recorded yet; a failed read shows a fixed translated sentence, never raw errors. Slow or failed reads leave the preview open, and the controls that need the source show that it is unavailable. Polling and hiding the pane preserve the playing journey and step. The preview's heartbeat checks whether the app is still responding.
   The chat panel renders only while shown. It opens with the latest 200 messages, and Show earlier adds another page.
@@ -400,6 +402,8 @@ The address keeps the open page (`#/plan`); without one, the studio opens the ra
 
 A chat's latest turn is one fact, read from its stored record and never from a clock: running while the stored state says its run is in flight (the end line is written before autopilot's last steps, so the fact stays running until the run really ends, and a studio that lost the run repairs the state when it reads the chat), otherwise ended as finished, stopped or failed, with the studio's reason and the agent's last message. A comment never starts a turn, and a fact that says ended is never shown as Working. The panel reads the chat again on every poll, so a dropped read resumes from the record with no event shown twice, and says the studio isn't answering only after three reads in a row fail. On Work, a change whose latest turn stopped or failed shows its reason and a Retry (the panel's own send) on its card and waits under Waiting on you. Only a turn that failed before the agent started, because the studio could not identify its process, is run again by itself, once (the `retry` marker in the record); a turn that said or did anything is never run again. Claude reads each turn as one stream-json message on stdin (never plain stdin, which the CLI abandons after 3 s), so the words can be written after the turn is recorded and its process proven, however long that takes; a turn that ends with no output, call or error of the agent’s own says "Your message wasn’t sent. Send it again." (the line carries `unsent`) and the composer takes the person’s words back once.
 
+A Prototype turn that changed scenes ends with plain links that open each in the preview (at most eight): at the turn's end the studio reads the scenes (`prototype/scenes.ts`, in its bounded child, now with each scene's named view) and keeps the scenes whose view reaches a file the turn's own edit or write calls named, the way `own-scenes.ts` follows a view's imports. The end record carries their keys and titles (`end.scenes`); a link is `#/prototype?scene=<key>`, which sets the preview's scene once. The scenes route still answers key, title and surface only. Nothing readable gives no links.
+
 Each turn uses an installed Claude Code, Codex or OpenCode CLI on the host, with its
 own sign-in and permissions. BuffCore never signs anyone in. Chats and raw events
 stay in gitignored `.ape/chats/`. Coding, tests and fixes for a change share
@@ -532,7 +536,7 @@ Check the commit from your terminal with `git -C "<change worktree>" log -1 --on
 
 Claude Code keeps its settings' deny rules and uses `--allowedTools` rules per work.
 Each allowed command has the same rule for both `Bash` and `PowerShell`.
-On an uncontained studio, only Claude Code takes planning and loop turns. Each start and resume pins
+On an uncontained studio, only Claude Code takes planning and loop turns. Below Autopilot each start and resume pins
 `--permission-mode dontAsk`, so the person's `permissions.defaultMode` cannot widen it,
 and `--settings '{"disableAllHooks":true}'`, disabling user/project/plugin hooks including
 the format hook. The [session settings merge](https://code.claude.com/docs/en/settings#settings-precedence)
@@ -543,14 +547,33 @@ deny `Edit(plan/agents.md)`, `Edit(plan/**/.claude/**)`,
 Edit rules cover Write too and deny wins; `dontAsk` refuses anything that would need approval.
 Before each turn the studio also refuses any `.claude` folder beneath `plan/`, naming
 the folder, so skills planted by a different kind of turn cannot load.
-Design, validation and coding use `--permission-mode acceptEdits`.
-Every start and resume passes `--strict-mcp-config`
-without `--mcp-config`, so ambient MCP servers do not start.
+With every hook off, the limits hook included, these turns' deny rules hold the limits below: `Bash(…)` and `PowerShell(…)` prefix denies for `git push`, `curl`, `wget`, `iwr`, `irm`, `Invoke-WebRequest`, `Invoke-RestMethod`, `Start-BitsTransfer` and `ape deploy`/`ape server deploy` (bare, `pnpm` and `npx`), `Read` and `Edit` denies for `.env.prod*` and `.env.staging*`, `WebFetch`, and the secret folders' `Read` denies (`planning-limits.ts`). `dontAsk` already refuses every command outside the two; the denies also hold against the person's own allow rules (prefix forms only: `git -C x push` is refused by `dontAsk` alone). On Autopilot, planning and loop run like any other step (next section): `auto`, or `bypassPermissions` with Never ask, with the limits hook, the card, no command list and the same edit denies; the turn's settings set `disableAllHooks: false`, so the product's own hooks run too. Their instructions say to change only files under `plan/`, and the studio's save still takes only what planning owns (`Edit(plan/**)` less the denies above), so an edit elsewhere stays unsaved.
+
+#### Permissions follow the level
+
+Every Claude turn takes its mode from the level in effect (`claude-permissions.ts`); planning and loop below Autopilot keep `dontAsk` (above):
+
+| Level | Mode | Step list | A call outside it |
+|---|---|---|---|
+| You drive, Review, Lead | `acceptEdits` | yes | the turn pauses on the card |
+| Autopilot | `auto` (Claude Code's classifier) | none | the classifier decides |
+| Autopilot with Never ask | `bypassPermissions` | none | runs |
+
+- **Never ask** is a setting under Autopilot only, off by default, kept as `neverAsk: true` in `plan/agents.md` beside `level: auto`. It holds only when main's commit and the working copy both say so; choosing any other level clears it, and a generic save may not change it where a host controls the level. The level chip reads "Autopilot · Never ask" while it is on. A model Claude Code can't run in `auto` starts in `default` without a word, so its calls reach the card; the CLI's init event names the mode it really runs, and the chat then says "Auto mode isn't available for this model; the agent will ask instead."
+- **The card.** Each launch passes `--permission-prompt-tool mcp__ape_permission__ask` and an `--mcp-config` file naming the one MCP server it adds (`permission-tool.ts`, plain Node); `--disallowedTools` hides that tool from the model. The tool hands each call to the studio over the launch's own local channel (a named pipe, or a socket only its owner opens, at a random name only that launch's arguments carry; not an HTTP route), which closes with the launch. The chat ends with "Your agent wants to run", the exact command and **Allow once**, **Always allow in this step** and **Refuse** (while it waits, the page's own primary button draws as secondary; an answer folds the card to one line while the turn goes on); `POST /api/chats/:id/permission` (`{ id, answer }`, the settings right and the studio Origin, like Allow this folder) answers only the card the running launch shows now. Refused, the agent hears which part and what to run alone ("`grep` is not allowed here; run `pnpm ape prototype snapshot --scene x` alone."); unanswered for 30 minutes, or when the turn ends, it hears that nothing ran. Always allow keeps the exact parts outside the list, as `Bash(<part>)` rules, in `.claude/settings.local.json` under `apeStepAllow.<work>` (Claude Code ignores that key); the studio adds them to that step's `--allowedTools` only, and the running launch reads that list again for each later call, so a command just kept does not ask twice. "This step" is the kind of work, not the rail step: Brand and Prototype both run design turns and share one list. A download, a command the limits could not vouch for (below), a file tool's call, a here-document, a command longer than the card shows, and a command with `%`, `!`, `"` or `*` (Claude Code's wildcard, as in `Bash(node *)` or `Bash(ls:*)`) are allowed once only. The card's text is cut to the chat's limits (2,000 characters for the command, 300 for each program it names, with an ellipsis); a stored card that does not fit them is dropped when the chat is read, and the chat stays.
+- **The limits**, at every level, Never ask included: the studio's PreToolUse hook (`limits-hook.ts`, plain Node) is installed for each turn through a `--settings` file that also sets `disableAllHooks: false`, so a product's own settings can't switch it off. It refuses reading a folder of sign-ins or keys (Allow this folder's list), `ape deploy` and `ape server deploy`, `.env.production`, `.env.staging` and `.env.prod` files, and `git push` (and its plumbing, `git send-pack`), and sends a network download (`curl`, `wget`, `wget2`, `aria2c`, `certutil -urlcache`, `Invoke-WebRequest`, `iwr`, `irm`, `Invoke-RestMethod`, `Start-BitsTransfer`, `WebFetch`) to the card for Allow once. Each part of a piped or chained command is checked, with continued lines joined first (a trailing `\` in Bash, a backtick in PowerShell) and escaped letters read as letters, and so is what a part hands to another shell (`sh -c`, `bash -lc`, `cmd /c`, `powershell -Command` or `-EncodedCommand`, `pwsh -c`, `eval`), anywhere in the part (`pnpm exec sh -c …`, `env X=1 git push`, `xargs git push`), up to four shells deep, `iex`/`Invoke-Expression` included; a `git commit` or `git tag` message after `-m` and a here-document's body are words, not commands (unless an unquoted here-document runs `$(…)`; its end word is read as Bash reads it, `E"OF"` being `EOF`), git's valued options (`--git-dir x`, `--work-tree x`, `-c a=b`) are skipped to find the subcommand, and a redirection such as `2>&1` stays with its command. The refusal names the part. **The fallback** (`limit-mentions.ts`, `stdin-shells.ts`): when that check refuses and asks nothing, the hook still sends the call to the card, for Allow once only and never kept, at every level Never ask included, when the command's whole text (case ignored, continued lines joined, and read again with its quotes and escapes taken out) mentions a limit: `git` and `push` or `send-pack` anywhere in it (`git stash push` aside, so `git -c alias.p=push p` and `p=push; git $p` ask), `ape` and `deploy`, a secret folder's name (the turn's own folder taken out first), a production settings file, or a download program (the list above, plus `bitsadmin`, `Net.WebClient`, `DownloadString`, `DownloadFile`); and also when a shell or interpreter in a part's program place (`bash`, `sh`, `zsh`, `pwsh`, `powershell`, `cmd`, `node`, `python`, `perl`, `ruby` and the like, after `sudo`, `env`, `xargs` and other leaders) reads its script from standard input (no script or `-c`, `-s`, `-`, a here-document, a here-string or `<`: `echo … | sh`, `bash <<'EOF'`, `sh <<< '…'`), a shell pattern in a path could reach a secret folder or a production settings file (`limit-patterns.ts`: each word with `*`, `?`, `[…]` or `{a,b}` has its braces expanded, up to 256 words, and each path segment is tried as a pattern against those names, so `cat .env.*`, `cat ~/.ss*/id_rsa`, `cat ~/.[s]sh/id_rsa` and `cat .env.produc{t,}ion` ask, while a segment of wildcards only, `dist/*`, `src/**/*.ts`, `*.md` and a literal `.env.example` stay free; the card says "This command uses a pattern that could reach `.env.production`; the studio couldn't tell."), a here-document never reaches its end line, a part runs `iex`/`Invoke-Expression`, or the reading passes its budget (a command over 20,000 characters, 200,000 characters parsed in all, 50 ms, or more than 32 scripts handed on from one part; a script handed on twice is read once). The card says why ("This command mentions `git push`; the studio couldn't tell if it runs it.", from the chat's `asking.unsure`), and a refusal tells the agent the same. A commit message that mentions a limit therefore costs one Allow once click; the check answers in well under a second for any input, so the hook's 30-second timeout, which would let the call run, is never reached. Planning below Autopilot has no hook and keeps its deny rules only. A call the hook can't read, or any error in it, is refused (exit 2, with a plain reason). Deny rules for the secret folders (`Read(//**/.aws/**)` and the rest) back it up in every mode, planning included; for a folder name the product itself is kept under (a product in `~/secrets/…` or `…/.docker/…`), they cover that name inside the product (`Read(./**/secrets/**)`) and in the home folder only, as the hook counts it, so the product stays readable. Planning on Autopilot keeps the same edit denies as design turns (`.claude/**`, `.githooks/**`, `package.json` and the rest of the commands' files, and the chats). **Gaps:** the hook reads command text, so a determined agent can still get past it: under Never ask nothing stops it rewriting the hook script itself; a command name built at runtime from pieces (`g=gi; ${g}t push`, `git $'\x70ush'`, `$(printf gi)t push`, a name read from a file) is neither parsed nor mentioned; a recursive read names no limit in its text (`grep -rn KEY .`, `find ~ -name id_rsa -exec cat {} \;`), so text matching can't catch it; an encoded payload other than `-EncodedCommand` handed to something other than a shell's standard input (`node -e` decoding base64, a script file) is not read; and downloads through other programs (`node` with `fetch`, `git clone`, `pnpm add`, a script) are not caught.
+- Below Autopilot, these turns' instructions say a command outside the list pauses for the person, and to run each command alone, without pipes, `&&`, `;` or redirects; at every level they name the limits.
+- Design turns may run exact `pnpm format`, and delete files below `design/` or `prototype/` without asking (one delete command, alone, every path two levels down or more, never `prototype/versions`).
+- **Codex** gets the same arguments at every level, Never ask included: `codex exec` with `approval_policy="never"` (it never asks; a call its sandbox refuses fails and the agent hears why) inside the product's `default_permissions = "ape"` profile (`:workspace` writes, deny-read rules, network off). That is already its full-auto form; the studio passes no `--sandbox`, `--full-auto`, `--approve-for-me` or bypass flag, since a sandbox flag would discard the deny-read profile and a bypass removes the sandbox. The studio installs no hook in Codex, so its limits are its sandbox's: network off stops downloads, deploys and a push to a network remote; the profile denies `.env*` and key files inside the product. **Gaps:** a folder of sign-ins outside the product (`~/.aws`, `~/.gnupg`) is readable, and `git push` to a remote on a local path is not stopped.
+- **OpenCode** on Autopilot, and Autopilot with Never ask, runs `opencode run --auto` (as a contained studio does at every level): `--auto` approves every ask and keeps explicit denies, and design turns lose their command list, so nothing outside a list is refused. Below Autopilot an uncontained turn is unchanged: no `--auto`, and design turns keep their list. At every level, contained or not, its `OPENCODE_CONFIG_CONTENT` holds the limits as its own deny rules (`opencode-config.ts`): `bash` patterns for the commands above (each `<command>` and `<command> *`, after any list, since the last matching rule wins), `read` and `edit` denies for the secret folders (`*.aws/*` and the rest; for a folder name the product is kept under, only by the product's own path, `<product>/*secrets/*`, at its top, `secrets/*`, and in the home folder) and `*.env.prod*`/`*.env.staging*`, and `webfetch: deny`; OpenCode has no hook and no card, so a download is refused rather than held for a click. **Gaps:** its patterns match the command's text, so another spelling of a limit (`git -C x push`, a script that pushes) still runs, and its shell can read any file a command names.
+
+
+Every start and resume passes `--strict-mcp-config`, so ambient MCP servers do not start; the permission tool's server is the only one a launch adds.
 Claude's command lists (prefix rules use a command boundary, never `pnpm ape *`):
 
 - Every work: read-only git relies on Claude Code's own checks, without allow rules.
 - Planning and loop: `pnpm ape change` (exact list command), `pnpm ape change new`.
-- Design: `pnpm ape design check`, `pnpm ape i18n check`, `pnpm ape design diff`, `pnpm ape prototype snapshot`, `pnpm ape prototype data`, `pnpm ape prototype version`, `pnpm ape prototype export`.
+- Design: `pnpm ape design check`, `pnpm ape i18n check`, `pnpm ape design diff`, `pnpm ape prototype snapshot`, `pnpm ape prototype data`, `pnpm ape prototype version`, `pnpm ape prototype export`, `pnpm format` (exact).
 - Brand and Prototype (`work: design`) also allow exact `pnpm test`, `pnpm typecheck` and `pnpm lint` when the product declares those nonempty scripts in `package.json`, exact `pnpm ape size` when it declares a nonempty `ape` script or has the installed CLI binary, and the selected change's `doneWhen` invocations from the same change reader when they name nonempty `test`, `typecheck`, `check`, `verify` or `lint` package scripts or their colon variants. Only exact `pnpm <script>`, `pnpm run <script>` or `pnpm ape size` forms get grants, without appended arguments, except `pnpm run test --force` and `pnpm run typecheck --force` (Turbo's cache off; pnpm's own `pnpm test` rejects the flag), granted only when that script is exactly `turbo run <task>` and asked for when a result says cached; other declarations are reported as not run. No change selected adds no change commands. The prompts require running checks before finishing and reporting results or why they did not run in the existing chat. These are agent reports. OpenCode gives these steps a shell allow-list for design and declared checks; Codex retains its existing profile without a command allow-list.
 - Validation: `pnpm ape design check`, `pnpm ape i18n check`, `pnpm ape prototype data`, `pnpm ape prototype snapshot`.
 - Coding, tests and fixes, in the change's worktree: `pnpm ape manifest`, `pnpm ape i18n check`, `pnpm ape migrate` (exact), `pnpm ape migrate create`, `pnpm ape migrate down`, `pnpm ape change <id>` and `pnpm ape change <id> --check` (exact, the worktree branch's own id only), `pnpm ape change trailers`, `pnpm test`, `pnpm typecheck`, `pnpm lint`, `pnpm verify`, `pnpm coverage` and `pnpm ape coverage` (the table of each package's coverage from the last test run; run `pnpm test` first), `pnpm ape prototype data` (`--check --change <id>`: the sample data against the approved version; design and validation turns have it too), `git add`, `git commit`, `git merge main` (exact, so a conflicted catch-up's fixes chat can merge main and resolve it). A Claude coding turn's instructions name this list, and every coding turn's say that `pnpm ape add` is the person's decision: it grants what an extension reads and the hosts it calls.
@@ -564,7 +587,7 @@ For a Claude coding, tests or fixes launch, Studio sets `CLAUDE_CODE_TMPDIR` to 
 Monitor stays out of the allowed tools. The SDK's `sdk-tools.d.ts` declares `MonitorInput.command` as a shell command or script. Claude refusals in these turns carry a reason and an alternative in chat. Codex and OpenCode still report refusals when their CLI reports one, with the original wording.
 
 `package.json`, `.githooks` and `node_modules` are editable in coding worktrees. The merge holds writes to paths protected on main. Ape's git commands run without the change's hooks, and the done-when checks still run the change's code on this computer (see Work, above).
-For now, OpenCode's coding, tests and fixes turns have no command limits: its bash allow list exists only for Brand and Prototype design turns.
+For now, OpenCode's coding, tests and fixes turns have no command list, only the limits' denies: its bash allow list exists only for Brand and Prototype design turns below Autopilot.
 
 Claude Code runs a chained command only when every part is allowed on its own, so
 `git merge main; git push` is refused. No other work gets a merge rule.
@@ -672,12 +695,14 @@ the studio. Unknown measurements are never shown as healthy.
 `mountStudio(el, { token, parts })` takes optional `HostParts` from
 `@buffcore/admin-shell/workbench`: `Partial<Record<DrawPlaceId, readonly HostPart[]>>`.
 A `HostPart` has an `id`, an optional already-localized `label` (its host badge), and
-`draw(state: StudioState, passed?: unknown): ReactNode`. Parts keep registration order
+`draw(state: StudioState, passed?: unknown, subject?: unknown): ReactNode`. Only the three places
+with a subject (below) pass the third argument, as plain JSON; every other place draws with two. Parts keep registration order
 and redraw with current facts. No registration draws no elements or spacing.
 `PlaceId`, `DrawPlaceId` and `PLACE_VERSIONS` come from `@buffcore/contracts/workbench`.
 
 Every place starts at version **1**. Renaming, removing, moving or changing what a
-place passes requires a new version and upgrade notes. The nineteen place families:
+place passes requires a new version and upgrade notes; `side:prototype` is at **2**, since it moved
+beside the prototype. The nineteen place families:
 
 | Place | Where | Passed value |
 |---|---|---|
@@ -689,15 +714,15 @@ place passes requires a new version and upgrade notes. The nineteen place famili
 | `screen` | Replaces the entire frame while registered | Nothing |
 | `side:brief` | End of Brief's side column | Nothing |
 | `side:release` | Beside the release's checks | Nothing |
-| `side:prototype` | Prototype's journeys column | Nothing |
+| `side:prototype` | A column beside the prototype; on a phone a tab named with its first part's label (else the host's `label`) | Nothing; subject `{ change, version }` |
 | `side:work` | Beside the Work board | Nothing |
 | `agents.end` | End of Agents | Nothing |
 | `setup.end` | End of Setup, after its last panel | Nothing |
 | `issues.top` | Above the lists on Issues, under its banner; dormant in `ape ui` until Issues is served | Nothing |
 | `chat.end` | After messages, before the composer | Nothing |
-| `approve:<kind>` | End of the brand, prototype, release, money, data or plan approval | Its approval record when available |
+| `approve:<kind>` | End of the brand, prototype, release, money, data or plan approval | Its approval record when available; `approve:release`'s subject is `{ release, approval? }`, and `approval` is absent today: it is filled once release approval records exist |
 | `card:change` | End of each Work change card | The drawn change |
-| `card:server` | End of a server card in Releases or Live's Servers tab | The drawn server |
+| `card:server` | End of a server card in Releases or Live's Servers tab | The drawn server; the same server is its subject |
 | `costs.end` | End of Live's running costs | Nothing |
 | `dialog:host` | Hosted choice in Add a server | Nothing |
 
@@ -719,21 +744,50 @@ section "Host data for outside items".
 
 A host may pass `hostParts: { 'top.end': '/host/machine.js', 'agents.end':
 '/host/agents.js', 'top.below': '/host/usage.js' }` to `createUiServer`, with
-`signIn`. The five places a module can fill are `top.end`, `top.below`, `agents.end`,
-`setup.end` and `issues.top`; no other place is accepted. `HostPartSources` is exported from `@buffcore/contracts/workbench`.
+`signIn`. The eight places a module can fill are `top.end`, `top.below`, `agents.end`,
+`setup.end`, `issues.top`, `side:prototype`, `approve:release` and `card:server`; no other place
+is accepted. `HostPartSources` and `HostSubjects` are exported from `@buffcore/contracts/workbench`.
+The map takes two more keys:
+
+- `rail: [{ id, label, source, icon? }]`, at most eight entries with unique ids (lowercase letters,
+  digits and dashes): rows at the rail's end, drawn like the studio's own rows; each opens its
+  module on the `page` place, in the main area. `icon` names one of the studio's icons; an unknown
+  name draws the default.
+- `label`, the host's already-localized name (one line, up to 40 characters): the heading over its
+  rail entries and the badge on its modules at `approve:release` and `card:server`.
 The map is programmatic host code, never product files, environment or agent inputs.
 Only root-relative same-origin URLs are accepted; the host or proxy serves the modules.
 BuffCore neither bundles nor proxies them. The built-in page reads escaped JSON
 source descriptors; its public HTML and shared script carry no viewer or credentials.
 
-Each module exports one named `mount(element, viewer)`, optionally returning a cleanup
-function (`StudioHostPartModule` from `@buffcore/admin-shell/workbench`). It loads only
+Each module exports one named `mount(element, viewer, subject?)`, optionally returning a cleanup
+function (`StudioHostPartModule` from `@buffcore/admin-shell/workbench`). Only `side:prototype`,
+`approve:release` and `card:server` pass a subject (`HostSubjects`), as plain JSON copied from
+what the studio draws; the other places and rail pages call `mount` with two arguments. A changed
+subject cleans up and remounts that place alone; an equal subject keeps the mount. It loads only
 after authenticated state supplies a validated Viewer, including the exact rights and
 optional `own`. No state, token, request, dispatcher or private settings are arguments.
 Unchanged polls keep the mount; viewer changes, sign-out, failed state reads and
 unmount clean it up. A late import for a previous viewer is discarded. Imports and
 mount failures affect only their own place. With no sources there are no imports or
 layout changes. Existing trusted React `parts` remain supported alongside modules.
+
+### A host theme
+
+`createUiServer({ theme })` takes the same `Theme` that `studioTheme` is. Make one with
+`extendStudioTheme({ key, label, color: { light, dark }, … })` from
+`@buffcore/admin-shell/workbench`: the studio's theme with the host's tokens over it, keeping the
+studio's two set-aside checks (`extendTheme` takes starter themes only). At start every value is
+read by its kind, then the theme runs `checkTheme`; any problem refuses to start, with every problem
+listed. Modes are only the studio's (light, dark, contrast); colors are `#rrggbb`, `rgb()` or
+`rgba()`; numbers and easings are finite numbers; shadows are `none` or lengths, colors and `inset`
+separated by commas; a product token is a color, a length, a number or a shadow; token names are
+lowercase letters, digits and dashes; font families are letters, digits, spaces, dashes and
+underscores. A host's theme may set aside only the studio's own two checks (`allow:
+['control-edges', 'status-words']`); any other entry is refused. `toCss` also leaves out any
+declaration or mode name that would leave its rule, so no theme's text becomes CSS of its own. The page gets the theme as escaped JSON data; the studio's layout stays. The
+option sets tokens only: a font the studio does not ship must already be available to the
+browser, or the fallback draws. No `theme` serves the page as before.
 
 **These are trusted host modules running on the host's own page, not an isolation
 boundary.** They have the page's ordinary browser privileges. Registering a module
@@ -978,9 +1032,9 @@ Contained Codex turns keep the product's deny-read profile, network-off default,
 Contained OpenCode uses `--auto`, which retains explicit read denies, and a runtime
 `OPENCODE_CONFIG_CONTENT` overlay disables its `ape` MCP server without replacing
 the product's permissions. `--auto` approves every other ask, including folders outside the
-product and OpenCode's own `.env` ask. Outside Brand and Prototype design turns the studio sets no `bash` rule, so its shell is open:
+product and OpenCode's own `.env` ask. Outside Brand and Prototype design turns the studio sets no `bash` rule but the limits' denies, so its shell is otherwise open:
 in a contained studio the machine really is the boundary. Claude's per-work permissions, including planning's
-dontAsk and disabled hooks, remain unchanged. User-level CLI settings still apply.
+dontAsk and disabled hooks below Autopilot, remain unchanged. User-level CLI settings still apply.
 The agents' container (`ape agents run`) can set this option in a later change;
 its protected implementation is unchanged here.
 

@@ -23,6 +23,12 @@ export const es = {
   'chat.lines.permission':
     'Necesita tu permiso para leer una carpeta fuera del producto: {path}. Permítela en el estudio o continúa sin ella.',
   'chat.lines.allowed': '{by} permitió al agente leer {path}.',
+  'chat.lines.askOnce': 'Permitido una vez: {command}',
+  'chat.lines.askAlways': 'Siempre permitido en este paso: {command}',
+  'chat.lines.askRefused': 'No permitido: {command}',
+  'chat.lines.askEnded': 'Nadie respondió, así que esto no se ejecutó: {command}',
+  'chat.ask.none': 'El agente ya no espera esta respuesta.',
+  'chat.ask.onceOnly': 'Esto solo se puede permitir una vez.',
   'chat.allow.none': 'Este mensaje no pide ninguna carpeta.',
   'chat.allow.notAbsolute': 'El estudio solo permite una carpeta indicada con su ruta completa.',
   'chat.allow.missing': 'Esa carpeta ya no está.',

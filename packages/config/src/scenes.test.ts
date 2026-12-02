@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { defineScenes, ScenesError, sceneUrl } from './scenes.ts';
+import { defineScenes, FRAME_SIZES, frameSizes, ScenesError, sceneUrl } from './scenes.ts';
+
+describe('frameSizes', () => {
+  it('shows desktop scenes at 1440 by 900 unless the product sets its own frame', () => {
+    expect(frameSizes()).toBe(FRAME_SIZES);
+    expect(FRAME_SIZES.desktop).toEqual({ width: 1440, height: 900 });
+    const own = frameSizes({ prototype: { frame: { width: 1280, height: 800 } } });
+    expect(own.desktop).toEqual({ width: 1280, height: 800 });
+    expect(own.phone).toBe(FRAME_SIZES.phone);
+    expect(FRAME_SIZES.desktop.width).toBe(1440);
+  });
+});
 
 describe('sceneUrl', () => {
   const look = { theme: 'soft', mode: 'dark', locale: 'es' };

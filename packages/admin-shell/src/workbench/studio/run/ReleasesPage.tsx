@@ -58,7 +58,7 @@ function ServerCard({ s, runBy }: { s: ServerCardData; runBy?: boolean }) {
         {s.state === 'hurt' ? t('studio.later.rels.hurt') : s.note ? <D>{s.note}</D> : null}
       </span>
       {runBy && !s.here && <span style={small}>{t('studio.later.rels.youRun')}</span>}
-      <Place id="card:server" passed={s} />
+      <Place id="card:server" passed={s} subject={s} />
     </li>
   );
 }
@@ -177,7 +177,7 @@ function Ready({
           {t('studio.later.rels.approve', { v: ready.v })}
         </Button>
       </Row>
-      <Place id="approve:release" />
+      <Place id="approve:release" subject={{ release: ready.v }} />
     </Panel>
   );
 }

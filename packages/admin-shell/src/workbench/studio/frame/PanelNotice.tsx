@@ -3,6 +3,7 @@ import { Banner } from '../../../components/Banner.tsx';
 import { Button } from '../../../components/Button.tsx';
 import { Icon } from '../../../components/Icon.tsx';
 import { captionText } from '../../../components/styles.ts';
+import { PanelScenes } from './PanelScenes.tsx';
 import type { TurnControls } from './panelControls.ts';
 import { type PanelMessage, turnTime } from './panelLines.ts';
 
@@ -44,6 +45,7 @@ export function PanelEnd({
       {refused > 0 && (
         <span>· {t('studio.frame.lines.endRefused', { count: refused, agent })}</span>
       )}
+      {end.scenes && <PanelScenes scenes={end.scenes} />}
       {showUnsaved && end.unsaved && count !== 0 && (
         <>
           <span role="status">

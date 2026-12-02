@@ -1,6 +1,6 @@
 import { useT } from '@buffcore/i18n/react';
 import { Panel } from '../../../components/Panel.tsx';
-import { bodyText, monoText } from '../../../components/styles.ts';
+import { bodyText, captionText, monoText } from '../../../components/styles.ts';
 import type { StructurePageProps, StructurePlan } from './StructurePage.tsx';
 
 export function StructureFile({
@@ -36,8 +36,8 @@ function StructurePreview({ structure }: { structure: StructurePlan }) {
             ...bodyText,
             borderCollapse: 'collapse',
             inlineSize: '100%',
-            tableLayout: 'fixed',
-            overflowWrap: 'anywhere',
+            // Words stay whole; a cell too long for a phone scrolls inside the table's own frame.
+            overflowWrap: 'break-word',
           }}
         >
           <caption style={{ textAlign: 'start', paddingBlockEnd: 'var(--space-2)' }}>
@@ -72,7 +72,16 @@ function StructureRows({ rows }: { rows: StructurePlan['rows'] }) {
         <tr key={JSON.stringify([row.section, row.who, row.place])}>
           {[
             row.section,
-            row.screen,
+            row.planned ? (
+              <>
+                {row.screen}
+                <span style={{ ...captionText, display: 'block' }}>
+                  {t('studio.structure.planned', { change: row.planned })}
+                </span>
+              </>
+            ) : (
+              row.screen
+            ),
             row.who,
             row.place,
             t(row.main ? 'studio.structure.yes' : 'studio.structure.no'),

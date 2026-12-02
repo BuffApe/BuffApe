@@ -98,6 +98,8 @@ class TurnStream {
       this.resume.line(text, this.stderr.length === 0);
       const reply = this.options.reported ? adapter.reply?.(text) : undefined;
       if (reply !== undefined) this.options.reported?.(reply);
+      const notice = adapter.notice?.(text);
+      if (notice) message(chat, 'system', notice);
       if (!events.length && !/^\s*[[{]/.test(text)) {
         this.appendDiagnostic(text);
       }
@@ -123,7 +125,7 @@ class TurnStream {
         else this.file(event);
       }
       chat.state = 'running';
-      if (events.length) store.checkpoint(chat);
+      if (events.length || notice) store.checkpoint(chat);
     } catch {
       this.resume.block();
       this.result.failed = true;

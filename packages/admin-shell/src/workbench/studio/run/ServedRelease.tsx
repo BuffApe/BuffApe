@@ -234,7 +234,10 @@ export function ServedRelease({
               if (!blocked) void d.decide(() => onRun?.('deploy', { ...server }));
             }}
           />
-          <Place id="approve:release" />
+          <Place
+            id="approve:release"
+            subject={release.main ? { release: release.main } : undefined}
+          />
         </Stack>
       </WithHostSide>
     </Page>

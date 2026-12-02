@@ -112,12 +112,20 @@ export class ChatStore {
 
   /** A stored chat's text as the chat it holds; a record that is not that chat is invalid. */
   parse(id: string, text: string): Chat {
-    let chat: Chat;
+    let record: unknown;
     try {
-      chat = persistedChatSchema.parse(JSON.parse(scrubLaunchIds(text)));
+      record = JSON.parse(scrubLaunchIds(text));
     } catch {
       throw new InvalidChat(t('chat.invalid'));
     }
+    let parsed = persistedChatSchema.safeParse(record);
+    // A card that no longer fits the contract is stale: the chat stays, without it.
+    if (!parsed.success && record && typeof record === 'object' && 'asking' in record) {
+      const { asking: _stale, ...rest } = record as Record<string, unknown>;
+      parsed = persistedChatSchema.safeParse(rest);
+    }
+    if (!parsed.success) throw new InvalidChat(t('chat.invalid'));
+    const chat: Chat = parsed.data;
     if (chat.id !== id) throw new InvalidChat(t('chat.invalid'));
     return chat;
   }
