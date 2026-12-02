@@ -14,6 +14,21 @@ export const LIMIT_COMMANDS = [
   'pnpm ape server deploy',
   'npx ape deploy',
   'npx ape server deploy',
+  'npm publish',
+  // npm resolves a shortened command name: from `npm pu`, it can only mean `npm publish`.
+  'npm pu',
+  'npm pub',
+  'npm publ',
+  'npm publi',
+  'npm publis',
+  'pnpm publish',
+  'yarn publish',
+  'yarn npm publish',
+  'gh release create',
+  'gh release new',
+  'gh release upload',
+  'gh release edit',
+  'gh release delete',
 ];
 /** The production settings files the limits hook refuses (`.env.production`, `.env.prod`, `.env.staging`). */
 export const PRODUCTION_FILES = ['.env.prod*', '.env.staging*'];

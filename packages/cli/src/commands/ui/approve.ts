@@ -1,9 +1,14 @@
-import { brandApprovalBody, changePlacesApprovalBody } from '@buffcore/contracts/workbench';
+import {
+  brandApprovalBody,
+  changePlacesApprovalBody,
+  compApprovalBodySchema,
+} from '@buffcore/contracts/workbench';
 import { z } from 'zod';
 import { ApprovalRefusal } from '../approval-rules.ts';
 import { requireLegacyChange } from '../prototype/milestone-key.ts';
 import { brandResolver, prototypeArtifact, releaseArtifact } from './approval-artifact.ts';
 import { authorityFor, hostedApproval } from './approval-authority.ts';
+import { compApproval, compResolver } from './comp-approval.ts';
 import { brandApproval, prototypeApproval } from './loop-approve.ts';
 import { placesApproval } from './places-approval.ts';
 import { approveChangePlaces } from './places-change-approval.ts';
@@ -23,6 +28,7 @@ const approvalBody = z.union([
   z.discriminatedUnion('kind', [
     brandApprovalBody,
     prototypeBody,
+    compApprovalBodySchema,
     z.strictObject({ kind: z.literal('release') }),
     z.strictObject({
       kind: z.literal('places'),
@@ -58,6 +64,10 @@ export function brandApprovalRoute(root: string): UiRoute {
       const role = hosted ? identity?.viewer.role : undefined;
       if (request.kind === 'places')
         return placesApproval(root, request, signer, role, context, source);
+      if (request.kind === 'comp')
+        return context
+          ? hostedApproval(context, await compResolver(root, request.fingerprint))
+          : compApproval(root, request.fingerprint, signer, role, undefined, source);
       if (context) {
         if (request.kind === 'brand') {
           const resolve = await brandResolver(root, request.direction);

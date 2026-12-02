@@ -8,6 +8,16 @@ export * from './workbench-turn-fact.ts';
 
 const refusalReasonSchema = z.enum(['redirect', 'monitor', 'taskOutput', 'command', 'permission']);
 export type ChatRefusalReason = z.infer<typeof refusalReasonSchema>;
+/** The limits a person can never allow from the studio (secrets, deploys, production, push, publishing). */
+export const chatLimitSchema = z.enum([
+  'secrets',
+  'deploy',
+  'push',
+  'settings',
+  'publish',
+  'release',
+]);
+export type ChatLimit = z.infer<typeof chatLimitSchema>;
 
 export const chatEventSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('text'), text: z.string() }),
@@ -20,7 +30,13 @@ export const chatEventSchema = z.discriminatedUnion('kind', [
     targets: z.array(z.string()).optional(),
     refused: z.boolean().optional(),
   }),
-  z.object({ kind: z.literal('refused'), id: z.string(), reason: refusalReasonSchema.optional() }),
+  z.object({
+    kind: z.literal('refused'),
+    id: z.string(),
+    reason: refusalReasonSchema.optional(),
+    /** The studio's limits refused the call (their own sentence came back as its result). */
+    limit: chatLimitSchema.optional(),
+  }),
   z.object({ kind: z.literal('file'), path: z.string() }),
   z.object({ kind: z.literal('error'), message: z.string(), signedOut: z.boolean().optional() }),
   z.object({ kind: z.literal('done'), session: z.string().optional() }),
@@ -102,6 +118,8 @@ export const chatSchema = z.object({
           targets: z.array(z.string().max(2000)).max(50),
           refused: z.boolean().optional(),
           reason: refusalReasonSchema.optional(),
+          /** A limit refused this command at every level: the chat shows it can't be allowed here. */
+          limit: chatLimitSchema.optional(),
         })
         .optional(),
       /** A permission the studio can't grant (UX-006): what the person may allow outside the studio. */

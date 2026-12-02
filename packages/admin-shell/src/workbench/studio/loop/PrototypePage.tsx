@@ -24,12 +24,19 @@ import { canApprove, PROTO_VIEWS, type ProtoView } from './protoView.ts';
 import type { LoopMoment, LoopSample } from './types.ts';
 
 export type PrototypeSample = Pick<LoopSample, 'product' | 'proto' | 'journeys' | 'choices'>;
+/** The comp (`PrototypeComp`): shown in the app's place while `open`, else its summary below. */
+export interface CompSlot {
+  open: boolean;
+  view: ReactNode;
+  summary?: ReactNode;
+}
 export interface PrototypePageProps {
   appUrl?: string;
   home?: PrototypeAppProps;
   simple?: { checks?: PrototypeChecks };
   title?: ReactNode;
   reviewPanel?: ReactNode;
+  comp?: CompSlot;
   snapshot?: PrototypeSnapshotProps;
   onConsoleRetry?: () => void;
   sample: PrototypeSample;
@@ -115,7 +122,14 @@ export function PrototypePage(props: PrototypePageProps) {
             <span data-prototype-draft title={t('studio.prototype.draft')} style={captionText}>
               {t('studio.prototype.draft')}
             </span>
-            <PrototypeApp {...props.home} />
+            {props.comp?.open && props.comp.view}
+            <div
+              hidden={props.comp?.open || undefined}
+              style={{ display: props.comp?.open ? 'none' : 'contents' }}
+            >
+              <PrototypeApp {...props.home} />
+            </div>
+            {!props.comp?.open && props.comp?.summary}
             {/* A sibling, not the app's slot: a flip between the app's states (starting, running)
               swaps the app's tree and must not remount the review beside it. */}
             <PrototypeReview

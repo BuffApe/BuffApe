@@ -3,7 +3,7 @@
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import type { Tell } from './tells.ts';
 
 const PICTURE =
@@ -24,4 +24,31 @@ export async function missingReferences(root: string): Promise<Tell[]> {
         tells.push({ kind: 'reference', file: 'design/references.md', line: index + 1, path });
     }
   return tells;
+}
+
+/** One picture `design/references.md` lists, in its place: where it is, if on this computer. */
+export interface ReferencePicture {
+  /** The file, when the line names one on this computer that exists; a web address has none. */
+  file?: string;
+  /** Whether the file is inside the product's folder (a host serves only those). */
+  inside: boolean;
+}
+
+/** Every picture `design/references.md` lists, in its order, so screen n meets the nth. */
+export async function referencePictures(root: string): Promise<ReferencePicture[]> {
+  const file = join(root, 'design', 'references.md');
+  if (!existsSync(file)) return [];
+  const found: ReferencePicture[] = [];
+  for (const [, quoted, linked] of (await readFile(file, 'utf8')).matchAll(PICTURE)) {
+    const path = quoted ?? linked ?? '';
+    if (/^(?:https?:\/\/|\\\\|\/\/)/i.test(path)) {
+      found.push({ inside: false });
+      continue;
+    }
+    const full = /^~[/]/.test(path) ? join(homedir(), path.slice(2)) : resolve(root, path);
+    const from = relative(root, full);
+    const inside = !!from && !isAbsolute(from) && from !== '..' && !from.startsWith(`..${sep}`);
+    found.push(existsSync(full) ? { file: full, inside } : { inside });
+  }
+  return found;
 }

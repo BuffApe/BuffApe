@@ -70,6 +70,11 @@ notes name nested screens' owning sections and return targets, and the phone and
 rules. Sign-in/out and denied paths name a return or safe next destination. The template starts
 with Home and Settings, both main. Audience describes intent; existing access controls enforce it.
 
+One header line before the table says which surface comes first: `Surface: desktop` or
+`Surface: phone` (absent, desktop; Structure's **Which surface comes first?** writes it). The comp,
+the snapshot and the critique judge that surface first: desktop at the product's frame
+(`prototype.frame`, 1440 by 900 by default), phone at 390.
+
 Ask again only when sections, audiences or screen ownership change. Existing products without
 this file keep working: Structure is not started, with a draft to review before the next
 affected prototype, never invented approval. The small plan reader validates the table;

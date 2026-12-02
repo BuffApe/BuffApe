@@ -8,6 +8,10 @@ export const es: Record<keyof typeof en, string> = {
     '`{part}` no está permitido aquí: el estudio guarda y comparte el trabajo, no el agente.',
   'limits.settings':
     '`{part}` no está permitido aquí: los ajustes de producción quedan en manos de una persona.',
+  'limits.publish':
+    '`{part}` no está permitido aquí: publicar un paquete queda en manos de una persona, desde su propia terminal.',
+  'limits.release':
+    '`{part}` no está permitido aquí: publicar una versión queda en manos de una persona, desde su propia terminal.',
   'limits.download': '`{part}` descarga de la red: la persona debe permitirlo, y no lo hizo.',
   'limits.unsure.mention':
     'Este comando menciona `{mention}` y el estudio no pudo saber si lo ejecuta: la persona debe permitirlo, y no lo hizo.',

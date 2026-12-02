@@ -5,6 +5,7 @@
  * not a hole. Case does not count; line continuations are joined first, and the text is also read
  * with its quotes and escapes taken out (`'gi't pu\sh`). Plain Node only: the hook runs it.
  */
+import { VALUED_OPTIONS } from './publish-limits.ts';
 import { SECRET_FOLDERS } from './secret-folders.ts';
 
 const escaped = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -34,6 +35,23 @@ const DOWNLOAD_NAMES = [
 ];
 const DOWNLOADS = word(`(?:${DOWNLOAD_NAMES.join('|')})(?:\\.exe)?`, '(?![\\w.-])');
 
+// Publishing: a package manager and `publish` (or npm's shortened names, down to `pu`), or `gh`,
+// `release` and a verb that changes one. A path or a longer word (`src/publish.ts`,
+// `publish-docs`) is not the subcommand; nor is one asked only for its help (`publish --help`,
+// `npm help publish`), which is taken out of the text first.
+const MANAGER = /(?<![\w.-])(npm|pnpm|yarn)(?![\w-])/i;
+const PUBLISH = /(?<![\w./\\-])pu(?:b(?:l(?:i(?:sh?)?)?)?)?(?![\w./\\-])/i;
+const GH = /(?<![\w.-])gh(?![\w-])/i;
+const RELEASE = /(?<![\w./\\-])release(?![\w./\\-])/i;
+const VERBS = 'create|new|upload|edit|delete(?:-asset)?';
+const RELEASE_CHANGE = new RegExp(`(?<![\\w./\\\\-])(?:${VERBS})(?![\\w./\\\\-])`, 'i');
+const HELP = new RegExp(
+  `(?<![\\w./\\\\-])(?:(?:pu\\w*|${VERBS})\\s+(?:--help|-h)|help\\s+pu\\w*)(?=\\s*(?:$|[;&|)'"\\r\\n]))`,
+  'gi',
+);
+/** A value-taking option and its value (`--filter publish`): case counts, as `-C` is not `-c`. */
+const VALUES = new RegExp(`(?<!\\S)(?:${VALUED_OPTIONS.join('|')})(?:\\s+|=)\\S+`, 'g');
+
 const CERTUTIL = /(?<![\w.-])certutil(?:\.exe)?(?![\w-])/i;
 const URLCACHE = /[-/]urlcache(?![\w-])/i;
 
@@ -56,6 +74,10 @@ function mentionIn(text: string, cwd: string): string | undefined {
   // `git stash push` keeps work locally; any other `push` in the text still counts.
   if (GIT.test(text) && PUSH.test(text.replace(/\bstash\s+push\b/gi, ''))) return 'git push';
   if (first(APE, text) && first(DEPLOY, text)) return 'ape deploy';
+  const asked = text.replace(HELP, '').replace(VALUES, ' ');
+  const manager = MANAGER.exec(asked)?.[1];
+  if (manager && PUBLISH.test(asked)) return `${manager.toLowerCase()} publish`;
+  if (GH.test(asked) && RELEASE.test(asked) && RELEASE_CHANGE.test(asked)) return 'gh release';
   const settings = PRODUCTION.exec(text)?.[0];
   if (settings) return settings;
   const secret = first(SECRETS, withoutFolder(text, cwd))?.toLowerCase();
@@ -66,8 +88,8 @@ function mentionIn(text: string, cwd: string): string | undefined {
 }
 
 /**
- * The limit a command's text mentions, as the card names it (`git push`, `ape deploy`, `.ssh`,
- * `.env.production`, `curl`); nothing when it mentions none.
+ * The limit a command's text mentions, as the card names it (`git push`, `ape deploy`,
+ * `npm publish`, `gh release`, `.ssh`, `.env.production`, `curl`); nothing when it mentions none.
  */
 export function mentionedLimit(command: string, cwd: string): string | undefined {
   const joined = command.replace(/[\\`^]\r?\n/g, '');

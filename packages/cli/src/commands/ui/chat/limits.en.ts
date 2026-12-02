@@ -6,6 +6,10 @@ export const en = {
   'limits.push':
     '`{part}` is not allowed here: the studio saves and shares the work, not the agent.',
   'limits.settings': '`{part}` is not allowed here: production settings stay with a person.',
+  'limits.publish':
+    '`{part}` is not allowed here: publishing a package stays with a person, from their own terminal.',
+  'limits.release':
+    '`{part}` is not allowed here: publishing a release stays with a person, from their own terminal.',
   'limits.download': '`{part}` downloads from the network: the person must allow it, and did not.',
   'limits.unsure.mention':
     'This command mentions `{mention}`, and the studio couldn’t tell if it runs it: the person must allow it, and did not.',

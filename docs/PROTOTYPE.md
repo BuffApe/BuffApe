@@ -178,6 +178,26 @@ The template's Public Sans, Nunito and IBM Plex Mono fonts use the SIL Open Font
 
 The person tells the agent what to change, today in Claude Code, later in the BuffApe dashboard's chat. The agent edits views, scenes, sample data or the theme, and the viewer reloads. Each round of changes is a commit.
 
+## The comp
+
+Before the scenes, the agent draws the comp: the three deciding screens (the ones people see most,
+from the journeys and the structure) as scenes keyed `comp/<name>`. `ape prototype snapshot --scene
+'comp/*'` shoots them alone, in the first surface's frame (`Surface:` in `plan/structure.md`:
+desktop, the product's `prototype.frame`; or phone), light and dark, into
+`prototype/snapshots/comp/<commit>/`. The comp never counts toward the scenes' totals,
+completeness, reuse or versions: a whole snapshot leaves it out, and a selection that mixes comp
+and other scenes is refused. The studio's Prototype page shows **The look, on three screens**
+(each screen beside the picture `design/references.md` lists in the same place, or a neutral
+placeholder; under a host only pictures inside the product's folder are shown, since the pictures
+usually live outside the repository on the person's own computer) while no look is approved, and on request after. **Approve the look** is a person's,
+at every level: the studio's `/api/approve` (`{ kind: 'comp', fingerprint }`, the comp report's
+hash) records the approval, its commit and signer in `prototype/versions/comp.json`, saved as its
+own commit (`prototype: approve the look`) as a version approval is, and refuses an agent. Agents'
+file tools, coding commands and merged branches cannot write it, and a record not made by that
+commit does not count.
+A redrawn comp is a new look to approve. The prototype and critique skills treat the approved comp
+as the reference the scenes must match.
+
 ## Snapshots and approval
 
 A snapshot writes into its own Git-ignored `<commit>.run-<id>.<pid>/` folder and replaces

@@ -1,0 +1,294 @@
+{
+  "commit": "f04b70c3",
+  "createdAt": "2026-12-02T04:21:25.159Z",
+  "scene": [
+    "studio-comp*",
+    "studio-structure-*"
+  ],
+  "partialReason": "This report is partial because there is no earlier full report with failed scenes for this commit.",
+  "design": "a340d4edaf5c510773df77f7c05f61e67a908e0528274eb63272c5105792277b",
+  "api": "stand-in",
+  "dirty": false,
+  "themes": [
+    "playground"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "studio-structure-empty",
+      "title": "Structure · empty",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "f04b70c3/studio-structure-empty.playground.png",
+        "playground.dark": "f04b70c3/studio-structure-empty.playground.dark.png"
+      },
+      "apiCalls": false,
+      "retried": true,
+      "screenshotHashes": {
+        "playground": "c8190d19a7484be1fb651121be22134d3e80e54dda79635b6d441a702b354a77",
+        "playground.dark": "cfa50748e5b6cf43fb0377d1f699edcef544db752ab62f8a0a1183f8cf99cf88"
+      },
+      "fingerprint": "40829757c5dfbfecf49eaa09b72b578e05a92cd613af963eb8014f3b43304c64"
+    },
+    {
+      "key": "studio-structure-empty-phone",
+      "title": "Structure · empty · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "f04b70c3/studio-structure-empty-phone.playground.png",
+        "playground.dark": "f04b70c3/studio-structure-empty-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "retried": true,
+      "screenshotHashes": {
+        "playground": "f487f0f02b82949e8099735dbb1f313d909b9fc03b403471e75883c59345a814",
+        "playground.dark": "02799b602ebe37a71d23be7dac387686f5e74f40c8726fd2758de272423494d1"
+      },
+      "fingerprint": "40dd18f7abcfc70d93b98299424bfd16be5e9945a9b11469f8f245c897f0a038"
+    },
+    {
+      "key": "studio-structure-drafted",
+      "title": "Structure · drafted",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "f04b70c3/studio-structure-drafted.playground.png",
+        "playground.dark": "f04b70c3/studio-structure-drafted.playground.dark.png"
+      },
+      "apiCalls": false,
+      "retried": true,
+      "screenshotHashes": {
+        "playground": "2d233d9384abc49bfaf0c4d2c2a28c1e71c686cd47f4aec115c5f9147a058ba3",
+        "playground.dark": "3bbd7c4f880f5fa30742082c0b2d21ec1d006ce43715a835ce1e74af4534bed4"
+      },
+      "fingerprint": "c029bfeda11cd2dbb299d20b4a3c852ddad17cf3bacffcce58739aeb66deb3a5"
+    },
+    {
+      "key": "studio-structure-drafted-phone",
+      "title": "Structure · drafted · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "f04b70c3/studio-structure-drafted-phone.playground.png",
+        "playground.dark": "f04b70c3/studio-structure-drafted-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "retried": true,
+      "screenshotHashes": {
+        "playground": "19164095bb5e9750aec5ab2504dbccfc1ac9f02866b001bc87355cf5acf2198e",
+        "playground.dark": "d756a1213bb3aa158bccbecd5b7a8862ccfd50b41f3217f57158efa693aaf393"
+      },
+      "fingerprint": "5b06eb4dc72e128cc45e7a51dc1e60fd05a9dda449d1972aa311b8668b26dfb4"
+    },
+    {
+      "key": "studio-structure-saved",
+      "title": "Structure · saved",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "f04b70c3/studio-structure-saved.playground.png",
+        "playground.dark": "f04b70c3/studio-structure-saved.playground.dark.png"
+      },
+      "apiCalls": false,
+      "retried": true,
+      "screenshotHashes": {
+        "playground": "f69bea5148039d7dbba671999bd671e90797f8b1d2ec391a780e65340a36b113",
+        "playground.dark": "3f3b4eb06e81dccfdc60b22ed194e89ecf72f3034f564e056fe28e03291da422"
+      },
+      "fingerprint": "1486940b6ffcd3e8bf5a8668c8e71a1b695a6e96f55d656e99b6b9d1cce8b00a"
+    },
+    {
+      "key": "studio-structure-saved-phone",
+      "title": "Structure · saved · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "f04b70c3/studio-structure-saved-phone.playground.png",
+        "playground.dark": "f04b70c3/studio-structure-saved-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "retried": true,
+      "screenshotHashes": {
+        "playground": "4bd6f9f660221393cc2ea265eaeae91078fd15104f0f32c9e493c00377f5bf7c",
+        "playground.dark": "f806644e501bf1e774202febfab8585e31ee5c266ff45f64e32e36745026837e"
+      },
+      "fingerprint": "1e1e832461b5691e0b506f2ac8cea7b7abae2feb99e25cd2097b682c2069500f"
+    },
+    {
+      "key": "studio-structure-missing",
+      "title": "Structure · missing",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "f04b70c3/studio-structure-missing.playground.png",
+        "playground.dark": "f04b70c3/studio-structure-missing.playground.dark.png"
+      },
+      "apiCalls": false,
+      "retried": true,
+      "screenshotHashes": {
+        "playground": "b400dc43cc33e62b4664da61dbba54a75d2761a3d754b7ac516efbdc676e9a0b",
+        "playground.dark": "8c77d0c4aa54d90e116fb803c4010cf0cc2ffd2b3e2a7bc562fbc95997eafe7f"
+      },
+      "fingerprint": "1bf99546f741d331fb17e2db255e6ab69ba6da6d9f39266f7d1c2200b29ee0d0"
+    },
+    {
+      "key": "studio-structure-missing-phone",
+      "title": "Structure · missing · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "f04b70c3/studio-structure-missing-phone.playground.png",
+        "playground.dark": "f04b70c3/studio-structure-missing-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "retried": true,
+      "screenshotHashes": {
+        "playground": "928b0bce343bb5c31416aa15aab9134eefe708f412909ad0dd7e26c22b3ce381",
+        "playground.dark": "e0414705cd7cec2b48b5c141477787cc3d99ad5cc903d946d9a7a584560621ff"
+      },
+      "fingerprint": "5b76461bd644ffd39f9694d2ee38f1e0bf05e954576bab2d181f1194c7978afe"
+    },
+    {
+      "key": "studio-structure-duplicate",
+      "title": "Structure · duplicate",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "f04b70c3/studio-structure-duplicate.playground.png",
+        "playground.dark": "f04b70c3/studio-structure-duplicate.playground.dark.png"
+      },
+      "apiCalls": false,
+      "retried": true,
+      "screenshotHashes": {
+        "playground": "6f6fbe4b6fd2518d0a8ae559428496dcdc3d82f28f45b3c7f8e509bed36b97bc",
+        "playground.dark": "5bf03356a85e1cc734549e0133cfbe8a6366097388aabb7d5d7b45bf8ea666fe"
+      },
+      "fingerprint": "a9bcc887329c9c0e2f0a2e7d54ab83c6beccba940527508c3918890ecf21ad80"
+    },
+    {
+      "key": "studio-structure-duplicate-phone",
+      "title": "Structure · duplicate · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "f04b70c3/studio-structure-duplicate-phone.playground.png",
+        "playground.dark": "f04b70c3/studio-structure-duplicate-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "retried": true,
+      "screenshotHashes": {
+        "playground": "5bd6aa29e47a090ca91491dde9defce338e318ca2cf08bb5c5585f65e762ed61",
+        "playground.dark": "e07dc6030574cf190716d58f3108453bd2448d2d5a138bbeb7b52dd2356c5d2d"
+      },
+      "fingerprint": "3bab1c20f08272c142b0f49392afeee39acb8f00098c80964972e04a18ef1ccf"
+    },
+    {
+      "key": "studio-structure-long",
+      "title": "Structure · long",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "f04b70c3/studio-structure-long.playground.png",
+        "playground.dark": "f04b70c3/studio-structure-long.playground.dark.png"
+      },
+      "apiCalls": false,
+      "retried": true,
+      "screenshotHashes": {
+        "playground": "dd136c28decfbdb5264840b15a5ab4019afc41c602cd6fafaf1e9321797c9dcd",
+        "playground.dark": "90a44c79b7eb8fa8b81eaa8216210bf056119baa705e6d02ba391481a0e8358a"
+      },
+      "fingerprint": "07333d8a4953095bd932ef022699fd8feab0ab4e63e9b8b92cdcdc161e3d76a4"
+    },
+    {
+      "key": "studio-structure-long-phone",
+      "title": "Structure · long · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "f04b70c3/studio-structure-long-phone.playground.png",
+        "playground.dark": "f04b70c3/studio-structure-long-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "retried": true,
+      "screenshotHashes": {
+        "playground": "5b2d6943de5a6bf5c932af747e32976dceac35615425bd14498f3526ce37ac57",
+        "playground.dark": "846697627046c44956d351b5fdce604ed22597855f4e3d1b25ac811ba8b00781"
+      },
+      "fingerprint": "3cb16a3b1af07ed9aab8668cffe528f4099be4bd66d1eff1fbccd2b820e25fc4"
+    },
+    {
+      "key": "studio-comp",
+      "title": "Prototype · the look on three screens",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "f04b70c3/studio-comp.playground.png",
+        "playground.dark": "f04b70c3/studio-comp.playground.dark.png"
+      },
+      "apiCalls": false,
+      "retried": true,
+      "screenshotHashes": {
+        "playground": "60021a5541a951fcc3989b3bee35a070934bebdd6c1be090a166865429720ecc",
+        "playground.dark": "23d7296ff19fd67b63973517fc8949f1e89fb0d8403478fb539ab34a334c84e8"
+      },
+      "fingerprint": "006a940c4f7c128b088560334e083bf2d74cd39a69ae666bf8f76d31a5c4ea9f"
+    },
+    {
+      "key": "studio-comp-phone",
+      "title": "Prototype · the look on three screens · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "f04b70c3/studio-comp-phone.playground.png",
+        "playground.dark": "f04b70c3/studio-comp-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "70e26fe882854ec78fe4edaf380c26dafb2a4a61a30190521682f2e1bd272db4",
+        "playground.dark": "47cb94fe40503ca10a64e7bfe2b7bef769eb543766c6bb33ea0d5eafcd1333fe"
+      },
+      "fingerprint": "ebefa79d2f13e49605fbe8de9d619929df8fc7723756366c652804d9bfa233e0"
+    },
+    {
+      "key": "studio-comp-approved",
+      "title": "Prototype · the look on three screens · approved",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "f04b70c3/studio-comp-approved.playground.png",
+        "playground.dark": "f04b70c3/studio-comp-approved.playground.dark.png"
+      },
+      "apiCalls": false,
+      "retried": true,
+      "screenshotHashes": {
+        "playground": "edbe3e01cb240bdb67994bdd899357852cd01ae5fb2d0663f3fbb3958d0760a5",
+        "playground.dark": "d9f5b696234e39e7cb5fab4ea09a91ad715641604b3045a10c1b103b4a5e2aab"
+      },
+      "fingerprint": "d2d6d81c1ca6aa2437b16f2eae47fccbb5722b488f25ba4a4e789d4dfdd74bd0"
+    },
+    {
+      "key": "studio-comp-approved-phone",
+      "title": "Prototype · the look on three screens · approved · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "f04b70c3/studio-comp-approved-phone.playground.png",
+        "playground.dark": "f04b70c3/studio-comp-approved-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "430740aef6d68ab574769457a253125dfe832b515ce85e463f82282b1fc61da9",
+        "playground.dark": "05c894923e14bb77e7be865b55cc89a1f26d4beef0cb7536491ba40745e867c2"
+      },
+      "fingerprint": "17d721608c3e1564865406daab424ba0d17ef689b28c53494abc375e3c748dec"
+    }
+  ],
+  "problems": []
+}

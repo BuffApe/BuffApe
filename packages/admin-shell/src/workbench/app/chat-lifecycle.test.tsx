@@ -86,7 +86,8 @@ it('unmounts a running served panel with no polling or Working clock left', asyn
   );
   try {
     await act(async () => {});
-    expect(vi.getTimerCount()).toBe(4);
+    // The step's fresh look (its review before Save) adds one poll to the page's timers.
+    expect(vi.getTimerCount()).toBe(5);
     ui.unmount();
     expect(vi.getTimerCount()).toBe(0);
     expect(signals.every((signal) => signal.aborted)).toBe(true);

@@ -29,6 +29,19 @@ const live = new Set<TurnGuard>();
 /** A value only an open launch's own guard wrote into its arguments. */
 export const guardArgument = (arg: string) => [...live].some((guard) => guard.args.has(arg));
 
+/** A launch outside a chat (a fresh read) may quote its own code-owned values while it runs. */
+export function launchArguments(args: readonly string[]): () => void {
+  const guard: TurnGuard = {
+    level: 'lead',
+    neverAsk: false,
+    allowed: [],
+    args: new Set(args),
+    close: () => live.delete(guard),
+  };
+  live.add(guard);
+  return guard.close;
+}
+
 const script = (name: string) => {
   const suffix = import.meta.url.endsWith('.ts') ? 'ts' : 'js';
   return fileURLToPath(new URL(`./${name}.${suffix}`, import.meta.url)).replaceAll('\\', '/');

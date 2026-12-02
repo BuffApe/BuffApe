@@ -5,6 +5,7 @@ export { FU35Save } from '../../../prototype/0811/fu35d/App.tsx';
 export { FU38Preview } from '../../../prototype/0811/fu38d/App.tsx';
 export { FU43AgentSetup } from '../../../prototype/0811/fu43d/App.tsx';
 export { FU47Unavailable } from '../../../prototype/0811/fu47d/App.tsx';
+export { StudioComp } from '../../../prototype/studio-comp.tsx';
 export { StudioStart } from '../../../prototype/studio-start-view.tsx';
 export { StudioStructure } from '../../../prototype/studio-structure.tsx';
 export { StudioWork } from '../../../prototype/studio-work-view.tsx';

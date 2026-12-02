@@ -26,7 +26,10 @@ says the critique comes next, as a turn of its own.
 
 1. **Look first.** Open the desktop and 390 px screenshots from the passing snapshot (desktop scenes
    at the product's frame, `prototype.frame` in `buffcore.config.ts`, 1440 by 900 by default). View them
-   beside the reference images and approved comp the person supplied. Look for them first in
+   beside the reference images and approved comp the person supplied. The approved comp comes
+   first: `prototype/versions/comp.json` names its folder (`prototype/snapshots/comp/<commit>/`); score Look
+   against it before anything else, at the first surface's width (`Surface:` in
+   `plan/structure.md`, desktop when absent). Look for the references in
    `design/references.md` (the reference study and its pictures' paths), then in `design/` and
    `plan/`, including links in `plan/changes/`. Read only what locates the images. If
    there are no references, write "no references on file" and name the best examples you know in
@@ -138,7 +141,9 @@ for the person using the screen, not the thinnest screen.
 
 ## The report
 
-Write `design/critique.md` and keep it with the commit it reviews.
+Write `design/critique.md` and keep it with the commit it reviews. In a fresh studio turn, which is
+read-only, do not write the file: reply with the whole report below and nothing else, and the studio
+writes `design/critique.md` from your reply (a reply without this shape is not recorded).
 
 ```markdown
 # Critique · <product> · <commit>
@@ -192,7 +197,8 @@ references or write "no references on file" and name the examples. Name the appr
 ```
 
 One sentence in chat before writing the file ("The review of X across seven dimensions is in
-`design/critique.md`."), then the file. Do not paraphrase the whole report in chat.
+`design/critique.md`."), then the file. Do not paraphrase the whole report in chat. In a fresh studio
+turn the reply is the report itself, with no sentence before it.
 
 ## After the critique
 

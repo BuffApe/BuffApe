@@ -14,6 +14,7 @@ import type { Active } from './turn-state.ts';
 
 export function recordTurnEnd(run: Active, failed: boolean, unsaved?: UnsavedTurn): void {
   if (!run.launched || run.startedAt === undefined) return;
+  const startedAt = run.startedAt;
   endTurn(run.chat, run.startedAt, run.firstMessage ?? 0, failed, unsaved, run.stopped === true);
   const end = run.chat.messages.at(-1)?.end;
   if (end && !failed && !run.stopped && run.scenes?.length) end.scenes = run.scenes;
@@ -21,6 +22,7 @@ export function recordTurnEnd(run: Active, failed: boolean, unsaved?: UnsavedTur
   // The turn may have edited files: the unsaved list the studio holds is from before it.
   factsChanged('unsaved');
   delete run.startedAt;
+  if (!failed && !run.stopped) run.fresh?.afterTurn(run.chat, run.firstMessage ?? 0, startedAt);
 }
 
 /** End facts come from the studio clock and stored calls, never agent usage or timing. */

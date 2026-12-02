@@ -40,19 +40,27 @@ async function saveAssignment(root: string, { role, agent }: AgentAssignment, lo
   if (file.level !== 'auto') mergeEvent('level', root);
 }
 
+const queues = new Map<string, Promise<void>>();
+
+/** One queue per product for every write of plan/agents.md: each applies to the file the last left. */
+export function queueAgentsWrite(root: string, write: () => Promise<void>): Promise<void> {
+  const next = (queues.get(root) ?? Promise.resolve()).then(write);
+  queues.set(
+    root,
+    next.catch(() => {}),
+  );
+  return next;
+}
+
 /** The UI server checks the viewer's settings right before this handler. */
 export function agentsRoute(root: string): UiRoute {
-  // Each request applies to the file left by the preceding assignment.
-  let pending = Promise.resolve();
   return {
     method: 'POST',
     path: '/api/agents',
     right: 'settings',
     handle: async ({ body, level }) => {
       const assignment = agentAssignmentSchema.parse(await body());
-      const write = pending.then(() => saveAssignment(root, assignment, !level));
-      pending = write.catch(() => {});
-      await write;
+      await queueAgentsWrite(root, () => saveAssignment(root, assignment, !level));
       return { status: 202, body: { ok: true } };
     },
   };

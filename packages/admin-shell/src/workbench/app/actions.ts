@@ -19,6 +19,7 @@ import { z } from 'zod';
 import { readBytes } from '../studio/loop/icon-check.ts';
 import type { StudioPage } from '../studio/types.ts';
 import type { ServerForm } from '../types.ts';
+import type { FreshActions } from './fresh.ts';
 import { type SnapshotRead, type SnapshotRequest, snapshotRead } from './prototype-snapshot.ts';
 import type { QuestionChoice } from './question-choices.ts';
 
@@ -70,6 +71,8 @@ export interface StudioActions {
   prototypeScenes?: (signal?: AbortSignal) => Promise<PrototypeScenesReply>;
   go?: (page: StudioPage) => void;
   readIcon?: (signal: AbortSignal) => Promise<Blob | undefined>;
+  /** The comp's reads and its approval (`prototype-comp.ts`). */
+  comp?: import('./prototype-comp.ts').CompReads;
   uploadIcon?: (file: File) => Promise<unknown>;
   run: (id: string, server?: ServerForm) => unknown;
   stack: (action: 'start' | 'stop') => void;
@@ -81,6 +84,8 @@ export interface StudioActions {
     answer: 'once' | 'always' | 'deny',
   ) => Promise<true | string>;
   approvePrototype?: (change: string, version: number) => unknown;
+  /** Structure's Which surface comes first, written into the structure file's header. */
+  chooseSurface?: (surface: 'desktop' | 'phone') => unknown;
   approvePlaces?: (change: string, revision: string) => unknown;
   approve?: (direction: string, fingerprint: string) => unknown;
   approveRelease?: (id: string, server: ServerForm) => Promise<unknown>;
@@ -108,6 +113,8 @@ export interface StudioActions {
   retryTurn?: (chat: string) => Promise<unknown>;
   holdMerges?: (held: boolean) => Promise<unknown>;
   removeWorktree: (change: string) => Promise<unknown>;
+  /** A fresh agent's turns: the review before Save and the critique (fresh.ts). */
+  fresh?: FreshActions;
   save: (
     step: SaveStep,
     fingerprint?: string,
@@ -169,6 +176,7 @@ export function studioActions(
     },
     approvePrototype: (change, version) =>
       post('/api/approve', { kind: 'prototype', change, version }),
+    chooseSurface: (surface) => post('/api/structure/surface', { surface }),
     approvePlaces: (change, revision) =>
       post('/api/approve', { kind: 'places', change }, undefined, undefined, revision),
     approve: (direction, fingerprint) =>

@@ -108,6 +108,7 @@ export class ChatEngine {
     if (!run) return run;
     this.heldMerges.supersede(run);
     if (actor) run.person = actor;
+    run.fresh = this.options.fresh;
     run.startedAt = startedAt;
     run.firstMessage = run.chat.messages.length;
     if (run.stopped) {

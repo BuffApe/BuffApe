@@ -2,6 +2,7 @@ import type { ChatEvent, ChatRefusalReason } from '@buffcore/contracts/workbench
 import { choiceReply } from './choice-reply.ts';
 import { permissionMode } from './claude-permissions.ts';
 import { isClaudeTaskOutput } from './claude-task-output.ts';
+import { refusalLimit } from './limits.ts';
 import { buildArgs, type ChatAdapter, failure, jsonLine, object, t } from './prompt.ts';
 
 const verbs: Partial<Record<string, 'read' | 'edit' | 'write' | 'search' | 'ran'>> = {
@@ -80,9 +81,11 @@ function refusalEvents(value: unknown): ChatEvent[] {
     typeof block.tool_use_id !== 'string'
   )
     return [];
-  return permissionRefused(JSON.stringify(block.content))
-    ? [{ kind: 'refused', id: block.tool_use_id }]
-    : [];
+  const text = JSON.stringify(block.content);
+  // The studio's limits hook refused it: its own sentence is the result.
+  const limit = refusalLimit(text);
+  if (limit) return [{ kind: 'refused', id: block.tool_use_id, limit }];
+  return permissionRefused(text) ? [{ kind: 'refused', id: block.tool_use_id }] : [];
 }
 
 /** Claude's result lists the tool and input, with no structured permission decision. */

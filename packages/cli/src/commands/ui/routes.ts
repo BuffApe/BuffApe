@@ -32,16 +32,25 @@ export interface UiRequest extends MergeConfiguration, SaveConfiguration, Outsid
   body: (limit?: number) => Promise<unknown>;
 }
 
+/** The image types an answer's bytes may be sent as. */
+export type ImageType = 'image/png' | 'image/jpeg' | 'image/webp' | 'image/gif' | 'image/avif';
+
 export interface UiAnswer {
   status: number;
-  /** JSON; a Buffer is sent as a PNG image. */
+  /** JSON; a Buffer is sent as an image, PNG unless `type` names another. */
   body: unknown;
+  type?: ImageType;
 }
 
-/** A PNG answer: never cached or sniffed. */
-export function sendPng(res: ServerResponse, status: number, png: Buffer) {
+/** An image answer (PNG by default): never cached or sniffed. */
+export function sendPng(
+  res: ServerResponse,
+  status: number,
+  png: Buffer,
+  type: ImageType = 'image/png',
+) {
   res.writeHead(status, {
-    'content-type': 'image/png',
+    'content-type': type,
     'content-length': png.length,
     'cache-control': 'no-store',
     'x-content-type-options': 'nosniff',

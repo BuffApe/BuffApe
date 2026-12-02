@@ -27,6 +27,7 @@ export function PrototypeSimplePage(
   const t = useT();
   const { view, sample, preview, home, onCompare, onPair } = props;
   const focus = usePrototypeFocus(usePrototypeNarrow());
+  const comp = props.comp?.open && !view.compare;
   const showProblems =
     home && !view.reviewOnly && props.snapshot?.reply?.status === 'failed'
       ? () => {
@@ -44,8 +45,11 @@ export function PrototypeSimplePage(
               data-prototype-simple
               style={{
                 display: 'grid',
-                gridTemplateRows: 'auto minmax(calc(var(--width-margin) * .6), 1fr)',
-                blockSize: '100%',
+                // The comp is a page of its own length; the app fills the first screen.
+                gridTemplateRows: comp
+                  ? 'auto auto'
+                  : 'auto minmax(calc(var(--width-margin) * .6), 1fr)',
+                blockSize: comp ? undefined : '100%',
                 minBlockSize: 'calc(var(--width-margin) + var(--control-lg))',
               }}
             >
@@ -57,9 +61,13 @@ export function PrototypeSimplePage(
                 checks={props.simple?.checks}
                 onProblems={showProblems}
               />
+              {comp && props.comp?.view}
               <div
-                hidden={view.compare || undefined}
-                style={{ display: view.compare ? 'none' : 'grid', minBlockSize: 0 }}
+                hidden={view.compare || props.comp?.open || undefined}
+                style={{
+                  display: view.compare || props.comp?.open ? 'none' : 'grid',
+                  minBlockSize: 0,
+                }}
               >
                 {preview}
               </div>
@@ -75,6 +83,7 @@ export function PrototypeSimplePage(
                 minInlineSize: 0,
               }}
             >
+              {!props.comp?.open && props.comp?.summary}
               <PrototypeReview
                 {...props}
                 snapshotOk={(home.snapshotReady ?? home.running) && home.source !== 'missing'}

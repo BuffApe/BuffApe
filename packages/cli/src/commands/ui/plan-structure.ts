@@ -1,8 +1,10 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import type { FirstSurface } from '@buffcore/contracts/workbench';
 import { createI18n } from '@buffcore/i18n';
 import { readChanges } from '../change-file.ts';
 import { adminScreens, appScreens } from '../inventory-screens.ts';
+import { SURFACE_FIELD, SURFACE_LINE } from '../prototype/comp.ts';
 import { en } from './plan-structure.en.ts';
 import { es } from './plan-structure.es.ts';
 
@@ -27,11 +29,14 @@ const messages = createI18n({ catalogs: [{ en, es }] });
  * forbidden char | refuse             | refuse                  | refuse
  * empty line     | stay               | end table               | stay
  * # Title        | stay               | refuse                  | refuse
+ * Surface: x     | stay (once)        | refuse                  | refuse
  * | cells |      | start table        | append row              | refuse (one block)
  * plain note     | refuse             | end table, add note     | add note
  * anything else  | refuse             | refuse                  | refuse
  * Titles, rows and notes start at column 0; a row ends with an unescaped |.
  * A title is # then a space and letter/digit, with no <, > or |.
+ * The one header field is `Surface: desktop` or `Surface: phone` (which surface comes first; any
+ * case, spaces around the value trimmed); absent, desktop. Another value, or a second one, is refused.
  * A note starts with a letter/digit or - / * then a space and letter/digit;
  * it has >=3 Unicode letters/digits, no HTML tag shape, and <=1 pipe.
  * No trimming or comment stripping: unsupported lines never disappear or count as notes.
@@ -69,6 +74,7 @@ function sourceName(line: SourceLine, t: Translate) {
 function structureLines(text: string, t: Translate, numbers: Intl.NumberFormat) {
   const table: SourceLine[] = [];
   const notes: string[] = [];
+  let surface: FirstSurface | undefined;
   let state: 'before' | 'in' | 'after' = 'before';
   for (const [index, line] of text
     .replace(/^\uFEFF/, '')
@@ -80,7 +86,11 @@ function structureLines(text: string, t: Translate, numbers: Intl.NumberFormat) 
     if (line === '') {
       if (state === 'in') state = 'after';
     } else if (state === 'before' && /^# [\p{L}\p{N}][^<>|]*$/u.test(line)) {
-      // Only titles and empty lines may precede the table.
+      // Only titles, the surface and empty lines may precede the table.
+    } else if (state === 'before' && SURFACE_FIELD.test(line)) {
+      const found = SURFACE_LINE.exec(line);
+      if (surface || !found) throw new Error(t('structure.surface', { row }));
+      surface = found[1]?.toLowerCase() as FirstSurface;
     } else if (/^\|.*(?<!\\)\|$/.test(line)) {
       if (state === 'after') throw new Error(t('structure.contiguous', { row }));
       table.push(source);
@@ -92,7 +102,7 @@ function structureLines(text: string, t: Translate, numbers: Intl.NumberFormat) 
       throw new Error(t(state === 'before' ? 'structure.before' : 'structure.noteShape', { row }));
     }
   }
-  return { table, notes };
+  return { table, notes, surface: surface ?? 'desktop' };
 }
 
 const cells = (line: string) =>
@@ -188,11 +198,11 @@ export function parseStructure(text: string, screens?: readonly string[], change
   const locale = /^es(?:[-_.]|$)/i.test(process.env.LC_ALL || process.env.LANG || '') ? 'es' : 'en';
   const t: Translate = (key, values) => messages.t(locale, key, values);
   const numbers = new Intl.NumberFormat(locale);
-  const { table, notes } = structureLines(text, t, numbers);
+  const { table, notes, surface } = structureLines(text, t, numbers);
   checkColumns(table, t, numbers);
   const rows = structureRows(table, t, screens, changes);
   if (!notes.length) throw new Error(t('structure.notes'));
-  return { rows, notes };
+  return { rows, notes, surface };
 }
 
 /** Reuse the inventory's discovery; no product code is loaded and no navigation is inferred. */

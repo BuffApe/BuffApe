@@ -1,3 +1,4 @@
+import type { FirstSurface } from '@buffcore/contracts/workbench';
 import { useT } from '@buffcore/i18n/react';
 import { Badge } from '../../../components/Badge.tsx';
 import { Banner } from '../../../components/Banner.tsx';
@@ -7,6 +8,7 @@ import { ReasonButton } from './ReasonButton.tsx';
 import { nextReason, type StepDraft, StepNotes } from './SaveStep.tsx';
 import { StructureFile } from './StructurePreview.tsx';
 import { StructurePrompts } from './StructurePrompts.tsx';
+import { SurfaceChoice } from './SurfaceChoice.tsx';
 
 export interface StructurePlan {
   rows: readonly {
@@ -19,6 +21,8 @@ export interface StructurePlan {
     planned?: string;
   }[];
   notes: readonly string[];
+  /** Which surface comes first; absent, desktop. */
+  surface?: FirstSurface;
 }
 export interface StructurePageProps {
   agent: string;
@@ -29,6 +33,8 @@ export interface StructurePageProps {
   problem?: string;
   onStart?: (label: string) => void;
   onNext?: (label: string) => void;
+  /** The person's answer to Which surface comes first, kept in the structure file. */
+  onSurface?: (surface: FirstSurface) => void;
 }
 
 /** Structure describes navigation intent; planning chat writes the file, the shared save commits it. */
@@ -60,7 +66,16 @@ export function StructurePage(props: StructurePageProps) {
       {draft && progress !== 'not-started' && <StepNotes draft={draft} agent={agent} />}
       {problem && <Banner tone="error">{problem}</Banner>}
       <TwoColumns
-        main={<StructurePrompts {...props} />}
+        main={
+          <>
+            <SurfaceChoice
+              surface={structure?.surface}
+              drafted={!!structure && !problem}
+              onSurface={props.onSurface}
+            />
+            <StructurePrompts {...props} />
+          </>
+        }
         side={<StructureFile structure={structure} problem={problem} />}
       />
     </Page>

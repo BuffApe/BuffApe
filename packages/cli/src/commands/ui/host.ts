@@ -77,6 +77,8 @@ export async function routeRight(route: UiRoute, request: UiRequest): Promise<Ri
   if (route.method !== 'POST') return route.right;
   if (route.path === '/api/approve') {
     const { kind } = approvalKind.parse(await request.body());
+    // The comp is the prototype's look: whoever approves prototypes approves it.
+    if (kind === 'comp') return 'approve:prototype';
     return kind === 'places' ? 'approve:data' : `approve:${kind}`;
   }
   if (route.path === '/api/run') {

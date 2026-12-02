@@ -14,6 +14,8 @@ export const workbenchApi = {
   tokenHeader: 'x-ape-token',
   code: '/api/code',
   prototypeScenes: '/api/prototype/scenes',
+  prototypeComp: '/api/prototype/comp',
+  structureSurface: '/api/structure/surface',
   mergePreview: '/api/merge/preview',
   mergeHold: '/api/merge/hold',
   outside: '/api/outside',
@@ -32,6 +34,8 @@ export * from './workbench-approval-copy.ts';
 export * from './workbench-autopilot.ts';
 export * from './workbench-chats.ts';
 export * from './workbench-comments.ts';
+export * from './workbench-comp.ts';
+export * from './workbench-fresh.ts';
 export * from './workbench-host-parts.ts';
 export * from './workbench-outside.ts';
 export * from './workbench-places.ts';

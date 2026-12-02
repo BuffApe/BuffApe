@@ -38,7 +38,7 @@ type Session = {
   progress?: SnapshotProgress;
   result?: { scenes: number; reused?: ReusedSnapshotScene[]; withoutApi?: string[] };
 };
-type Options = Pick<UiServerOptions, 'runner' | 'stack' | 'snapshotLimits'>;
+type Options = Pick<UiServerOptions, 'runner' | 'stack' | 'snapshotLimits' | 'onFullSnapshot'>;
 /** Main keeps the runner id `snapshot`; a change in its own checkout runs on `snapshot:<change>`. */
 export const runnerId = (change: string, linked: boolean) =>
   linked ? (`snapshot:${change}` as const) : 'snapshot';
@@ -221,6 +221,8 @@ export class SnapshotSessions {
       ...(proof ? { proof } : {}),
       result,
     });
+    // Only a full run that passed starts the critique, as a fresh turn of its own.
+    if (proof) this.options.onFullSnapshot?.(source, run.files?.[0]);
   }
 
   start(source: PrototypeSource, linked: boolean, scenes?: string[]) {

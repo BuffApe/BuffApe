@@ -10,6 +10,8 @@ import { Command } from 'commander';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { readAgentsFile, writeAgentsFile } from './commands/agents-file.ts';
 import { brandFingerprint } from './commands/ui/brand-approval.ts';
+import { FreshLooks } from './commands/ui/chat/fresh.ts';
+import * as shutdownModule from './commands/ui/chat/shutdown.ts';
 import { addUiCommand, ui } from './commands/ui/index.ts';
 import { builtPage, pageScript } from './commands/ui/page.ts';
 import * as runnerModule from './commands/ui/runner.ts';
@@ -332,8 +334,16 @@ describe('the studio is the only page', () => {
         .spyOn(serverModule, 'createUiServer')
         .mockReturnValue({ once: () => undefined } as unknown as Server);
       vi.spyOn(serverModule, 'listenLocal').mockResolvedValue(7710);
+      const shutdown = vi.spyOn(shutdownModule, 'installShutdown').mockImplementation(() => {});
+      const closeFresh = vi.spyOn(FreshLooks.prototype, 'close');
       const before = { SIGINT: process.listeners('SIGINT'), SIGTERM: process.listeners('SIGTERM') };
       await ui({ studio, open: false, contained: true } as Parameters<typeof ui>[0]);
+      // Ctrl+C stops the fresh turns too, whether it waits for them or forces.
+      const handlers = shutdown.mock.calls[0]?.[0];
+      await handlers?.force();
+      expect(closeFresh).toHaveBeenCalledTimes(1);
+      await handlers?.stop();
+      expect(closeFresh).toHaveBeenCalledTimes(2);
       for (const signal of ['SIGINT', 'SIGTERM'] as const)
         for (const listener of process.listeners(signal)) {
           if (!before[signal].includes(listener)) process.removeListener(signal, listener);
@@ -354,13 +364,21 @@ describe('the studio is the only page', () => {
         '/api/agents',
         '/api/agents/check',
         '/api/prototype/scenes',
+        '/api/prototype/comp',
+        '/api/prototype/comp/picture/:name',
+        '/api/structure/surface',
         '/api/outside',
         '/api/studio',
         '/api/level',
         '/api/brand/icon',
         '/api/brand/icon',
+        '/api/fresh/:step',
+        '/api/fresh/:step/answer',
+        '/api/agents/review',
       ]);
       expect(paths).toContain('/api/chats');
+      // A passing full snapshot starts the critique as a fresh turn.
+      expect(options?.onFullSnapshot).toBeTypeOf('function');
       const script = await options?.script();
       expect(script).not.toContain('__apeStudio');
       if (studio)

@@ -27,7 +27,7 @@ import type { HostMerge } from './merge-authority.ts';
 import type { OutsideConfiguration } from './outside.ts';
 import { type HostPageOptions, pageHtml } from './page.ts';
 import { localStudioOrigin } from './prototype-origin.ts';
-import { matchRoute, sendPng, type UiRoute } from './routes.ts';
+import { type ImageType, matchRoute, sendPng, type UiRoute } from './routes.ts';
 import type { Runner } from './runner.ts';
 import { coreRoutes } from './server-core.ts';
 import { checkedUiOptions } from './server-options.ts';
@@ -38,6 +38,8 @@ import { studioT } from './studio-messages.ts';
 
 export type { Machine, Right, Viewer } from '@buffcore/contracts/workbench';
 export type { ApprovalArtifact, HostApproval, HostApprovalAnswer } from './approval-authority.ts';
+export { FreshLooks } from './chat/fresh.ts';
+export { freshRoutes } from './chat/fresh-routes.ts';
 export { chatRoutes } from './chat/routes.ts';
 export { ChatEngine, type ChatEngineOptions } from './chat/turn.ts';
 export type { HostLevel, SignIn, UiIdentity } from './host.ts';
@@ -68,6 +70,8 @@ export interface Plan {
 export interface UiServerOptions extends SaveConfiguration, OutsideConfiguration, HostPageOptions {
   turnMigrations?: TurnMigrations;
   snapshotLimits?: CommandSpec['limits'];
+  /** A full studio snapshot passed: the studio starts the critique as a fresh turn. */
+  onFullSnapshot?: (source: { change: string; checkout: string }, report?: string) => void;
   /** Required for local use; ignored when the host supplies signIn. */
   token?: string;
   /** Local recovery only; ignored completely in hosted mode. */
@@ -109,8 +113,10 @@ function send(
   });
   res.end(scrubLaunchIds(body));
 }
-const json = (res: ServerResponse, status: number, body: unknown) =>
-  Buffer.isBuffer(body) ? sendPng(res, status, body) : send(res, status, JSON.stringify(body));
+const json = (res: ServerResponse, status: number, body: unknown, type?: ImageType) =>
+  Buffer.isBuffer(body)
+    ? sendPng(res, status, body, type)
+    : send(res, status, JSON.stringify(body));
 /** The server, not yet listening. Local callers use listenLocal; a host owns its listener. */
 export function createUiServer(input: UiServerOptions): Server {
   const options = checkedUiOptions(input);
@@ -170,7 +176,7 @@ async function handleRequest(
   const { pathname: path, search } = new URL(req.url ?? '/', 'http://workbench');
   if (!options.signIn && path === migrationRoute && options.turnMigrations) {
     const answer = await options.turnMigrations.request(req, migrationSignal(res, shutdown));
-    return json(res, answer.status, answer.body);
+    return json(res, answer.status, answer.body, answer.type);
   }
   if (req.method === 'GET' && path === '/') {
     const headers = options.signIn ? {} : LOCAL_PAGE_HEADERS;
@@ -225,5 +231,5 @@ async function handleApi(
     requestRefusal(found.route, request) ??
     denied(identity.viewer, await routeRight(found.route, request));
   const answer = refusal ?? (await found.route.handle(request));
-  return json(res, answer.status, answer.body);
+  return json(res, answer.status, answer.body, answer.type);
 }

@@ -17,6 +17,7 @@ import { Place } from '../frame/Place.tsx';
 import { AgentList } from './AgentList.tsx';
 import { AgentPolicies } from './AgentPolicies.tsx';
 import { Path } from './parts.tsx';
+import { ReviewSetting, type ReviewSettingProps } from './ReviewSetting.tsx';
 import type { AgentRow, LoopSample, RoleRow } from './types.ts';
 
 type AgentsSample = Pick<LoopSample, 'product' | 'agents' | 'roles' | 'contained'>;
@@ -169,10 +170,12 @@ function Setup({
   sample,
   onSet,
   onChoose,
+  review,
 }: {
   sample: AgentsSample;
   onSet?: OnSet;
   onChoose?: () => void;
+  review?: ReviewSettingProps;
 }) {
   const t = useT();
   return (
@@ -190,6 +193,7 @@ function Setup({
           <RoleLine key={r.id} role={r} sample={sample} first={i === 0} onSet={onSet} />
         ))}
       </ul>
+      {review && <ReviewSetting {...review} />}
       <AgentPolicies />
     </Panel>
   );
@@ -231,8 +235,11 @@ export function AgentsPage({
   onAction,
   onHelp,
   onChoose,
+  review,
 }: {
   sample: AgentsSample;
+  /** The fresh look before Save, with the other agent settings. */
+  review?: ReviewSettingProps;
   onTab?: (tab: string) => void;
   top?: ReactNode;
   onSet?: OnSet;
@@ -265,7 +272,7 @@ export function AgentsPage({
       {onTab && tabs(undefined)}
       <Place id="tabs:agents" />
       <InstalledAgents sample={sample} onSet={onSet} onAction={onAction} onHelp={onHelp} />
-      <Setup sample={sample} onSet={onSet} onChoose={onChoose} />
+      <Setup sample={sample} onSet={onSet} onChoose={onChoose} review={review} />
       <Place id="agents.end" />
     </Page>
   );

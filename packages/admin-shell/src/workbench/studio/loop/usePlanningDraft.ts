@@ -2,6 +2,7 @@ import type { NewChat, StudioState } from '@buffcore/contracts/workbench';
 import { useT } from '@buffcore/i18n/react';
 import type { StudioActions } from '../../app/actions.ts';
 import { newChatFor } from '../../app/chat.ts';
+import { useFreshLook } from '../../app/fresh.ts';
 import { briefHasContent, briefProps } from '../../app/loop.ts';
 import { stepWaiting } from '../../app/loop-stage.ts';
 import type { StudioPage } from '../types.ts';
@@ -42,10 +43,17 @@ export function usePlanningDraft({ state, page, actions, onStep }: Props) {
     state.chats?.some((chat) => chat.title === step && !chat.change && chat.state === 'running') ??
     false;
   const draft = usePlanningSave(state, step, actions, writing);
+  const agentName = briefProps(state).product.agent.name;
+  const fresh = useFreshLook(
+    actions,
+    step,
+    agentName,
+    onStep && ((text: string) => onStep(newChatFor(step), text)),
+  );
   useListOnArrival(draft, step, state.plan?.unsaved, viewerCanBuild(state));
   const hasContent = planningContent(state, page);
   draft.why = writing
-    ? t('studio.loop.planning.why.writing', { agent: briefProps(state).product.agent.name })
+    ? t('studio.loop.planning.why.writing', { agent: agentName })
     : stepWaiting(state, page)
       ? t('studio.loop.planning.why.failed')
       : !hasContent
@@ -63,5 +71,6 @@ export function usePlanningDraft({ state, page, actions, onStep }: Props) {
   const onNext =
     !draft.why && onStep ? (label: string) => onStep(newChatFor(next), label) : undefined;
   const send = onStep && ((label: string) => onStep(newChatFor(step), label));
+  draft.fresh = fresh;
   return { step, draft, hasContent, writing, onNext, send };
 }

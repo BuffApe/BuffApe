@@ -16,7 +16,7 @@ const requestSchema = z.object({
 });
 /** A person-operated snapshot route; execution belongs to the captured session. */
 export function prototypeSnapshotRoute(
-  options: Pick<UiServerOptions, 'runner' | 'stack' | 'snapshotLimits'>,
+  options: Pick<UiServerOptions, 'runner' | 'stack' | 'snapshotLimits' | 'onFullSnapshot'>,
   shutdown?: AbortSignal,
 ): UiRoute & { record: (change: string) => ReviewProof } {
   const sessions = new SnapshotSessions(options, shutdown);

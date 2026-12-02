@@ -158,8 +158,10 @@ export function protoSample(
   state: StudioState,
   change: string,
   ui: PrototypeUi = {},
-  scenes: readonly PrototypeSceneMetadata[] = [],
+  listed: readonly PrototypeSceneMetadata[] = [],
 ): PrototypeSample {
+  // The comp's scenes (`comp/`) are the look's proof, never an app screen to open or list.
+  const scenes = listed.filter((scene) => !scene.key.startsWith('comp/'));
   const record = state.versions?.find((entry) => entry.change === change);
   const plan = state.plan?.changes.find((entry) => entry.id === change);
   const saved = state.work?.autopilot?.findLast(

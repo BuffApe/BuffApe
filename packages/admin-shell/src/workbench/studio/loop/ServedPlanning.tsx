@@ -35,6 +35,7 @@ export function ServedPlanning(props: Props) {
         draft={draft}
         onStart={send}
         onNext={onNext}
+        onSurface={props.actions.chooseSurface}
       />
     );
   if (step === 'brief') return <ServedBrief {...props} {...planning} />;

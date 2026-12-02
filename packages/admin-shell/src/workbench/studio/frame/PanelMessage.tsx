@@ -4,6 +4,7 @@ import { visuallyHidden } from '../../../components/field.tsx';
 import { Icon } from '../../../components/Icon.tsx';
 import { bodyText, captionText, monoText } from '../../../components/styles.ts';
 import { AgentMarkdown } from './AgentMarkdown.tsx';
+import { LimitCard } from './LimitCard.tsx';
 import { PanelEnd, PanelWarning } from './PanelNotice.tsx';
 import { PanelPermission } from './PanelPermission.tsx';
 import { PanelTool } from './PanelTool.tsx';
@@ -69,6 +70,7 @@ interface MessageProps {
 
 export function PanelMessage(props: MessageProps) {
   const { m } = props;
+  if (m.tool?.limit) return <LimitCard limit={m.tool.limit} command={m.tool.targets[0] ?? ''} />;
   if (m.tool) return <PanelTool tool={m.tool} />;
   if (m.permission)
     return (

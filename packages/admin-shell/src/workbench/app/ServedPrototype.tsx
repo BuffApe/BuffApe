@@ -8,8 +8,10 @@ import { viewerCanBuild } from '../studio/loop/usePlanningSave.ts';
 import { usePrototypeRecord } from '../studio/loop/usePrototypeRecord.ts';
 import type { StudioActions } from './actions.ts';
 import { catchUpChange } from './catch-up.ts';
+import { useFresh } from './fresh.ts';
 import { commentMessage, openPrototype, protoSample, protoView } from './prototype.ts';
 import { usePrototypeHome } from './prototype-home.ts';
+import { useServedComp } from './ServedComp.tsx';
 import { usePrototypeScenes } from './usePrototypeScenes.ts';
 import { usePrototypeSnapshot } from './usePrototypeSnapshot.ts';
 import { usePrototypeUi } from './usePrototypeUi.ts';
@@ -43,8 +45,10 @@ function usePrototypePage(props: ServedPrototypeProps): { page: Page } {
   // A missed probe can omit appUrl, including when a host set a different preview address.
   const previewUrl =
     appUrl ?? (sameAddress && running !== true ? address.url : undefined) ?? stack.app;
+  const comp = useServedComp(props.actions.comp, model.view.needsRight);
   return {
     page: {
+      comp,
       appUrl: stack.state === 'running' ? appUrl : undefined,
       simple: props.actions.prototypeHome ? { checks: prototypeChecks(model) } : undefined,
       home: props.actions.prototypeHome
@@ -82,6 +86,10 @@ function usePrototypePage(props: ServedPrototypeProps): { page: Page } {
             onSave: () => void model.recording.save(),
             onStart: model.snapshot.start,
             onStop: () => void model.snapshot.stop(),
+            critique:
+              !model.critique?.change || model.critique.change === model.change
+                ? model.critique
+                : undefined,
             onRecord: async () => {
               if (model.snapshot.reply?.linked) return;
               if (await model.snapshot.check()) void model.recording.record();
@@ -112,6 +120,7 @@ function usePrototypeModel(props: ServedPrototypeProps) {
     stack: { output: _output, ...ports },
     ...facts
   } = confirmed.current;
+  const critique = useFresh(actions, 'prototype').reply?.critique;
   const snapshot = usePrototypeSnapshot(
     actions,
     { ...facts, stack: ports },
@@ -167,6 +176,7 @@ function usePrototypeModel(props: ServedPrototypeProps) {
     source,
     home,
     snapshot: { ...snapshot, own, start: takeSnapshot },
+    critique,
   };
 }
 

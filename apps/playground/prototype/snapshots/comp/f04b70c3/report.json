@@ -1,0 +1,64 @@
+{
+  "commit": "f04b70c3",
+  "createdAt": "2026-12-02T04:12:38.458Z",
+  "design": "a340d4edaf5c510773df77f7c05f61e67a908e0528274eb63272c5105792277b",
+  "api": "stand-in",
+  "dirty": false,
+  "themes": [
+    "playground"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "scenes": [
+    {
+      "key": "comp/notes",
+      "title": "Comp · your notes",
+      "surface": "app",
+      "frame": "desktop",
+      "screenshots": {
+        "playground": "f04b70c3/comp-notes.playground.png",
+        "playground.dark": "f04b70c3/comp-notes.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "9bbb2988120eb8f7dac9f6e83abb3a7a7014d192ed5c25ecce9f4c9d30064719",
+        "playground.dark": "bb99b22677c929dcdef03efe24e56745941649750478a3b0e39edc322181ac85"
+      }
+    },
+    {
+      "key": "comp/write",
+      "title": "Comp · writing a note",
+      "surface": "app",
+      "frame": "desktop",
+      "screenshots": {
+        "playground": "f04b70c3/comp-write.playground.png",
+        "playground.dark": "f04b70c3/comp-write.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "4c4a6fa1235e3e4c33c99dd5ff45c46c659a5d9b89f53c18923da041f0ba6e0b",
+        "playground.dark": "c10d18c8fd35f07406774e47c4ea03797c33f3de22978cdd258c2098f21873b3"
+      }
+    },
+    {
+      "key": "comp/settings",
+      "title": "Comp · Settings",
+      "surface": "app",
+      "frame": "desktop",
+      "screenshots": {
+        "playground": "f04b70c3/comp-settings.playground.png",
+        "playground.dark": "f04b70c3/comp-settings.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "15e3930feaa2b3051083cd6fd67dbbe39b8b80b9d2eb1f7c33e1b8bd2aecddc8",
+        "playground.dark": "929f02c0bf439bb1cf7aa86c54ff372f71256a0f22cc3976fad13241d2cf5edc"
+      }
+    }
+  ],
+  "problems": []
+}

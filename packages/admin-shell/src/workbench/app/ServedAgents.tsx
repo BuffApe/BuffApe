@@ -69,6 +69,10 @@ export function ServedAgents({ state, actions }: { state: StudioState; actions: 
   return (
     <>
       <AgentsPage
+        review={{
+          on: state.agents.file?.review !== false,
+          onChange: blocked ? undefined : actions.fresh?.setting,
+        }}
         onChoose={() => {
           if (agents.some((agent) => agent.state === 'missing')) void discover();
         }}

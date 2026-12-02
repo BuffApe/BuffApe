@@ -5,6 +5,7 @@ import type { MergeConfiguration } from '../merge-authority.ts';
 import type { AgentTurn, Start, stopTree } from '../runner.ts';
 import type { ChatImage } from './defs.ts';
 import type { findAgents } from './find.ts';
+import type { FreshLooks } from './fresh.ts';
 import type { Install } from './install.ts';
 import type { TurnMigrations } from './migration-turn.ts';
 import type { AskTurn } from './permission-ask.ts';
@@ -37,6 +38,8 @@ export interface Active {
   scenes?: TurnScene[];
   /** The launch's permission card, while its permission tool can ask; private, never saved. */
   asks?: AskTurn;
+  /** Told when the turn ends, to start a fresh agent's review of the step. */
+  fresh?: Pick<FreshLooks, 'afterTurn'>;
 }
 export interface ChatEngineOptions extends MergeConfiguration {
   start?: Start;
@@ -46,6 +49,8 @@ export interface ChatEngineOptions extends MergeConfiguration {
   install?: Install;
   environment?: NodeJS.ProcessEnv;
   migrations?: TurnMigrations;
+  /** The studio's fresh turns: a review after a planning step's turn writes its files. */
+  fresh?: FreshLooks;
 }
 
 /** Permission answers are ordinary sends; a notice belongs only to the agent that asked. */

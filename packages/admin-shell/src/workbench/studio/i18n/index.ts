@@ -2,10 +2,14 @@
 // product's places'. One catalog, registered once beside the workbench's.
 import { workbenchApprovalCopy } from '@buffcore/contracts/workbench';
 import { type Catalog, mergeCatalogs } from '@buffcore/i18n';
+import compEn from './comp.en.ts';
+import compEs from './comp.es.ts';
 import drawnEn from './drawn.en.ts';
 import drawnEs from './drawn.es.json' with { type: 'json' };
 import frameEn from './frame.en.ts';
 import frameEs from './frame.es.json' with { type: 'json' };
+import freshEn from './fresh.en.ts';
+import freshEs from './fresh.es.json' with { type: 'json' };
 import laterEn from './later.en.ts';
 import laterEs from './later.es.json' with { type: 'json' };
 import levelsEn from './levels.en.ts';
@@ -34,6 +38,7 @@ import workEs from './work.es.json' with { type: 'json' };
 const merged = mergeCatalogs([
   workbenchApprovalCopy,
   { en: structureEn, es: structureEs },
+  { en: compEn, es: compEs },
   { en: prototypeEn, es: prototypeEs },
   { en: simpleEn, es: simpleEs },
   { en: releaseEn, es: releaseEs },
@@ -41,6 +46,7 @@ const merged = mergeCatalogs([
   { en: saveEn, es: saveEs },
   { en: drawnEn, es: drawnEs },
   { en: frameEn, es: frameEs },
+  { en: freshEn, es: freshEs },
   { en: levelsEn, es: levelsEs },
   { en: loopEn, es: loopEs },
   { en: startEn, es: startEs },

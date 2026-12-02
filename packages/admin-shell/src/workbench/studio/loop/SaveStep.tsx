@@ -7,6 +7,7 @@ import { Badge } from '../../../components/Badge.tsx';
 import { Banner } from '../../../components/Banner.tsx';
 import { Icon } from '../../../components/Icon.tsx';
 import { bodyText, captionText, monoText, panelSurface } from '../../../components/styles.ts';
+import { BesideSave, type FreshLook, freshShown } from './FreshLookPanel.tsx';
 import { ReasonButton } from './ReasonButton.tsx';
 import { ReviewedSaveView } from './ReviewedSave.tsx';
 import { fileList, fileSummary } from './ReviewedSaveFiles.tsx';
@@ -36,6 +37,8 @@ export interface StepDraft {
   why?: string;
   writing?: boolean;
   error?: string;
+  /** A fresh agent's findings, beside Save (and beside the saved step on Autopilot). */
+  fresh?: FreshLook;
 }
 
 /** Every path in the review card's collapsed, scrolling list; the summary says what they are. */
@@ -177,14 +180,15 @@ export function WritingNote({ agent }: { agent: string }) {
 
 /** A step page's drafted notes, under its header: writing first, then the save. */
 export function StepNotes({ draft, agent }: { draft: StepDraft; agent: string }) {
+  const save = draft.review ? (
+    <ReviewedSaveView save={draft.review} />
+  ) : (
+    draft.save && <SaveStep save={draft.save} agent={agent} onSave={draft.onSave} />
+  );
   return (
     <>
       {draft.writing && <WritingNote agent={agent} />}
-      {draft.review ? (
-        <ReviewedSaveView save={draft.review} />
-      ) : (
-        draft.save && <SaveStep save={draft.save} agent={agent} onSave={draft.onSave} />
-      )}
+      {freshShown(draft.fresh) ? <BesideSave look={draft.fresh} save={save} /> : save}
       {draft.error && <Banner tone="error">{draft.error}</Banner>}
     </>
   );

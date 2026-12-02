@@ -268,4 +268,20 @@ export default {
   'studio.frame.ask.refusedTold': '{agent} was told:',
   'studio.frame.ask.refusedWhy': '`{parts}` isn’t allowed here.',
   'studio.frame.ask.refusedNext': 'It goes on without it.',
+  'studio.frame.limit.title': 'This can’t be allowed here',
+  'studio.frame.limit.kind.secrets': 'Reading a folder of sign-ins or keys',
+  'studio.frame.limit.kind.settings': 'Production settings',
+  'studio.frame.limit.kind.deploy': 'Deploying',
+  'studio.frame.limit.kind.push': 'Pushing with git',
+  'studio.frame.limit.kind.publish': 'Publishing a package',
+  'studio.frame.limit.kind.release': 'Publishing a release',
+  'studio.frame.limit.next':
+    'Only a person does this. Nothing was run: copy the command and run it in your own terminal when you’re ready.',
+  'studio.frame.limit.copy': 'Copy the command',
+  'studio.frame.limit.copied': 'Command copied.',
+  'studio.frame.limit.copyFailed': 'Couldn’t copy. Select the command and copy it.',
+  'studio.frame.limit.long':
+    'This command was shortened in the chat, so it can’t be copied whole from here.',
+  'studio.frame.limit.list':
+    'Never allowed at any level: folders of sign-ins or keys, production settings, deploys, git push, publishing a package or a release.',
 };

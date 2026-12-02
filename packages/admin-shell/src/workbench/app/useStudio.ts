@@ -8,7 +8,9 @@ import {
 import { useT } from '@buffcore/i18n/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { studioActions } from './actions.ts';
+import { freshActions } from './fresh.ts';
 import { mergePreviewRead } from './merge-preview.ts';
+import { compReads } from './prototype-comp.ts';
 import { prototypeHomeRead } from './prototype-home.ts';
 import { prototypeScenesRead } from './prototype-scenes.ts';
 import type { StudioAppProps } from './StudioApp.tsx';
@@ -150,6 +152,14 @@ export function useStudio({ token, fetch = globalThis.fetch, every }: StudioAppP
       setLastRead((held) => held && { ...held, agents: { ...held.agents, found } });
     },
   );
+  actions.fresh = freshActions(fetch, headers, post);
+  // The comp's reads keep one identity; its approval posts through the latest `send`.
+  const latestSend = useRef(send);
+  latestSend.current = send;
+  const comp = useMemo(
+    () => compReads(fetch, headers, (path, body) => latestSend.current(path, body)),
+    [fetch, headers],
+  );
   return {
     state,
     gate,
@@ -159,7 +169,7 @@ export function useStudio({ token, fetch = globalThis.fetch, every }: StudioAppP
     age,
     trouble,
     detail,
-    actions,
+    actions: { ...actions, comp },
   };
 }
 

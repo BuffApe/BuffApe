@@ -146,7 +146,7 @@ async function drawn(
     : `${run.scenes.scenes.length} scenes`;
   console.log(`Snapshot of ${count}:`);
   const report = await taken(run, commit);
-  if (own && report.scene === undefined && !report.problems.length)
+  if (own && !run.comp && report.scene === undefined && !report.problems.length)
     await shareShots(root, join(dir, commit), report);
   const selected = new Set(picked.map((scene) => scene.key));
   const fresh = report.scenes.filter((scene) => selected.has(scene.key));

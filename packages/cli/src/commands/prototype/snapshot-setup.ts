@@ -14,6 +14,8 @@ import {
 } from '@buffcore/config';
 import { developmentOnly, findRoot, loadEnv, loadProduct } from '../../project.ts';
 import { loadTheme } from '../design/sources.ts';
+import { compDir, compFrame, firstSurface, isCompScene } from './comp.ts';
+import { compT } from './comp-words.ts';
 import { ownSceneKeys } from './own-scenes.ts';
 import { sceneTimeoutSeconds } from './scene-render.ts';
 import { type SceneSelection, sceneSelection } from './scene-selection.ts';
@@ -77,6 +79,8 @@ export interface SetupFlags {
 
 export interface Setup {
   root: string;
+  /** A run of the comp's scenes alone, into the comp's own folder (`comp.ts`). */
+  comp: boolean;
   own: SnapshotEnvironment | undefined;
   servers: Servers;
   scene: SceneSelection | undefined;
@@ -124,8 +128,9 @@ export async function setup(flags: SetupFlags, servers: Servers): Promise<Setup>
     await pruneShots(root);
   }
   const checkout = flags.remake ? undefined : pinSnapshotCheckout(root);
-  const progress = scene === undefined ? checkout?.progress() : undefined;
-  const [product, scenes] = await Promise.all([loadProduct(root), loadScenes(root)]);
+  const [product, all] = await Promise.all([loadProduct(root), loadScenes(root)]);
+  const { comp, scenes } = runScenes(root, all, scene);
+  const progress = scene === undefined && !comp ? checkout?.progress() : undefined;
   // A linked worktree's addresses are the run's own: they are filled in when its servers start.
   const urls: SnapshotOptions['urls'] = own
     ? ({} as SnapshotOptions['urls'])
@@ -136,16 +141,17 @@ export async function setup(flags: SetupFlags, servers: Servers): Promise<Setup>
       urls[process.name] = `http://127.0.0.1:${process.port}`;
   }
   // An unknown scene is refused before anything runs; only the surfaces snapshotted must answer.
-  const picked = pickScenes(scenes, scene);
+  const picked = pickScenes(scenes, comp ? undefined : scene);
   if (servers.own) {
     if (scene !== undefined) await servers.own.prepare(picked);
   } else if (flags.remake || scene !== undefined) await requireServers(urls, picked);
   if (process.env.APE_SNAPSHOT_VALIDATION_COMMIT !== undefined) checkout?.check();
   const ownScenes = flags.ownFirst ? await ownSceneKeys(root, picked) : undefined;
-  const dir = validationDirectory(root);
+  const dir = comp ? compDir(validationDirectory(root)) : validationDirectory(root);
   const started = performance.now();
   return {
     root,
+    comp,
     own,
     servers,
     scene,
@@ -161,12 +167,36 @@ export async function setup(flags: SetupFlags, servers: Servers): Promise<Setup>
       frames: frameSizes(product),
       urls,
       dir,
-      scene,
+      // The comp's run is whole: its own report, never a part of the scenes'.
+      scene: comp ? undefined : scene,
       sceneTimeout,
       root,
       pages: flags.pages,
       ownScenes,
     },
     seconds: () => Math.round((performance.now() - started) / 1000),
+  };
+}
+
+/**
+ * The scenes a run draws: the comp's alone (every picked scene under `comp/`, shot in the first
+ * surface's frame), or the others with the comp left out, so it never counts toward their totals,
+ * completeness or fingerprints. A selection that mixes the two is refused.
+ */
+export function runScenes(
+  root: string,
+  scenes: Scenes,
+  scene: SceneSelection | undefined,
+): { comp: boolean; scenes: Scenes } {
+  const picked = scene === undefined ? [] : pickScenes(scenes, scene);
+  const comp = picked.filter((s) => isCompScene(s.key));
+  if (comp.length && comp.length !== picked.length) throw new Error(compT('comp.mixed'));
+  if (comp.length) {
+    const frame = compFrame(firstSurface(root));
+    return { comp: true, scenes: { ...scenes, scenes: comp.map((s) => ({ ...s, frame })) } };
+  }
+  return {
+    comp: false,
+    scenes: { ...scenes, scenes: scenes.scenes.filter((s) => !isCompScene(s.key)) },
   };
 }

@@ -38,6 +38,8 @@ export const agentsFileSchema = z.object({
   level: z.enum(LEVELS).default('guide'),
   /** "Never ask": on Autopilot only, the agent runs with no permission checks but the limits. */
   neverAsk: z.boolean().optional(),
+  /** A fresh agent's read before Save on the planning steps: on unless this is `false`. */
+  review: z.boolean().optional(),
 });
 export type AgentsFile = z.infer<typeof agentsFileSchema>;
 export const agentAssignmentSchema = z.discriminatedUnion('role', [

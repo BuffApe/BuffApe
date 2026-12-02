@@ -1152,6 +1152,7 @@
         "level",
         "merge",
         "mergeTimeoutMs",
+        "onFullSnapshot",
         "plan",
         "product",
         "refreshPlan",
@@ -1164,7 +1165,12 @@
         "token",
         "turnMigrations"
       ],
-      "children": []
+      "children": [
+        {
+          "keys": ["change", "checkout"],
+          "children": []
+        }
+      ]
     },
     {
       "keys": ["'content-security-policy'", "'referrer-policy'", "'x-frame-options'"],

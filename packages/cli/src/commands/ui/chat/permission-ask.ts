@@ -139,6 +139,8 @@ function keptSince(turn: AskTurn, call: PermissionCall, card: ReturnType<typeof 
 async function ask(turn: AskTurn, call: PermissionCall, closed: AbortSignal, wait: number) {
   if (closed.aborted) return { allow: false, message: refusal(askCard(call, turn), 'ended') };
   const card = askCard(call, turn);
+  // A limit is never the person's to allow: the hook refuses it first, and so does the card.
+  if (card.limit?.decision === 'deny') return { allow: false, message: limitReason(card.limit) };
   if (keptSince(turn, call, card)) return { allow: true };
   const id = randomUUID();
   const answer = await new Promise<AskAnswer | 'ended'>((resolve) => {

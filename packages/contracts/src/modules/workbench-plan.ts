@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { approvalSchema } from './approvals.ts';
+import { firstSurfaceSchema } from './workbench-comp.ts';
 
 const changeId = z.string().regex(/^C-\d{3,}$/);
 export const changePlacesApprovalBody = z.strictObject({
@@ -120,6 +121,8 @@ export const planFactsSchema = z.object({
         }),
       ),
       notes: z.array(z.string()),
+      /** Which surface comes first (`Surface:` in its header); absent is desktop. */
+      surface: firstSurfaceSchema.optional(),
       problem: savedText.optional(),
     })
     .nullable()

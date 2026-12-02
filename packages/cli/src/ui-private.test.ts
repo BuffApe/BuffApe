@@ -129,6 +129,8 @@ describe('private studio reads', () => {
       '/api/studio': true,
       '/api/prototype/scenes': 'build',
       '/api/outside': 'read:runs',
+      '/api/prototype/comp': 'read:runs',
+      '/api/prototype/comp/picture/:name': 'read:runs',
       '/api/brand/icon': 'read:runs',
       '/api/merge/preview/:change': 'read:runs',
       '/api/comments': 'own',

@@ -99,6 +99,7 @@ export function StudioStructure({ state, structure, journeys, product }: Structu
         }
         onStart={tap}
         onNext={tap}
+        onSurface={tap}
       />
     </StudioFrame>
   );

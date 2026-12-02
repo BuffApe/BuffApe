@@ -1,8 +1,18 @@
 import { z } from 'zod';
 
 /** What an approval is of: one format for each that never passes by itself (BC-D39). */
-export const APPROVAL_KINDS = ['prototype', 'brand', 'release', 'money', 'plan', 'places'] as const;
+export const APPROVAL_KINDS = [
+  'prototype',
+  'brand',
+  'release',
+  'money',
+  'plan',
+  'places',
+  'comp',
+] as const;
 export type ApprovalKind = (typeof APPROVAL_KINDS)[number];
+/** Kinds only a person signs, at every level: an agent's signature never counts or is kept. */
+const PERSON_ONLY: readonly string[] = ['release', 'money', 'plan', 'comp'];
 
 const sha = z.string().regex(/^[0-9a-f]{40}$/);
 
@@ -14,7 +24,7 @@ export const signatureSchema = z.object({
   fingerprint: z.string().min(1),
   /** Only a signed-in host supplies role membership; local Git cannot claim it. */
   role: z.string().min(1).optional(),
-  /** Set when the studio signed at Autopilot for `by` (BC-D44): the agent whose choice this was. Release, money and plan approvals are a person's. */
+  /** Set when the studio signed at Autopilot for `by` (BC-D44): the agent whose choice this was. Release, money, plan and comp approvals are a person's. */
   agent: z.string().min(1).optional(),
 });
 export type Signature = z.infer<typeof signatureSchema>;
@@ -41,8 +51,7 @@ export const approvalSchema = z
   })
   .refine(
     ({ kind, signatures }) =>
-      !['release', 'money', 'plan'].includes(kind) ||
-      signatures.every((s) => s.agent === undefined),
+      !PERSON_ONLY.includes(kind) || signatures.every((s) => s.agent === undefined),
   );
 export type Approval = z.infer<typeof approvalSchema>;
 
@@ -81,7 +90,7 @@ export function signaturesMissing(approval: Approval, now: Date): number {
 export function signatureCount(approval: Approval, now: Date): { needed: number; signed: number } {
   const { rule, kind } = approval;
   const refused =
-    ['release', 'money', 'plan'].includes(kind) &&
+    PERSON_ONLY.includes(kind) &&
     approval.signatures.some((signature) => signature.agent !== undefined);
   const signatures = approval.signatures.filter(
     (signature) =>

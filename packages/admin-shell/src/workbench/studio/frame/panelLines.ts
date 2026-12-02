@@ -78,13 +78,14 @@ export const isRedactedTarget = (targets: readonly string[]) =>
 /**
  * The last call the agent was refused, when the person has not answered it yet: nothing from the
  * person after it, the agent not running, and no permission notice (it has its own two buttons).
+ * A call a limit refused has its own card, with nothing to ask again.
  */
 export function refusedCall(
   lines: readonly PanelMessage[],
   running: boolean | undefined,
 ): { tool: NonNullable<PanelMessage['tool']>; completed: boolean } | undefined {
   if (running) return undefined;
-  const at = lines.findLastIndex((m) => m.tool?.refused);
+  const at = lines.findLastIndex((m) => m.tool?.refused && !m.tool.limit);
   if (at < 0) return undefined;
   const after = lines.slice(at + 1);
   if (after.some((m) => m.from === 'you' || m.permission)) return undefined;

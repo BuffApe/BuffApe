@@ -1,7 +1,7 @@
 /**
  * The limits every turn keeps at every level, "Never ask" included: no reading folders of sign-ins
  * or keys, no deploy, no production settings, no `git push`, and no network download without a
- * person's click. The studio's hook (limits-hook.ts) runs this before each tool call; the
+ * person's click, and no publishing a package or a release. The studio's hook (limits-hook.ts) runs this before each tool call; the
  * permission mode never decides them. Plain Node only: the hook runs it without the CLI.
  */
 import { relative, resolve } from 'node:path';
@@ -20,10 +20,13 @@ import { mentionedLimit } from './limit-mentions.ts';
 import { patternReach } from './limit-patterns.ts';
 import { en } from './limits.en.ts';
 import { es } from './limits.es.ts';
+import { publishLimit } from './publish-limits.ts';
 import { holdsSecrets } from './secret-folders.ts';
 import { readsStdin } from './stdin-shells.ts';
 
-export type LimitKind = 'secrets' | 'deploy' | 'push' | 'settings' | 'download' | 'unsure';
+/** The limits a call is refused for at every level; a person can never allow them. */
+export type RefusedKind = 'secrets' | 'deploy' | 'push' | 'settings' | 'publish' | 'release';
+export type LimitKind = RefusedKind | 'download' | 'unsure';
 export interface Limit {
   /** `ask` sends the call to the person's Allow card; `deny` refuses it at every level. */
   decision: 'deny' | 'ask';
@@ -136,6 +139,8 @@ function wordsLimit(words: string[], cwd: string): Omit<Limit, 'part'> | undefin
     const server = next === 'server' && subcommand(words, words.indexOf('server', ape) + 1);
     if (next === 'deploy' || server === 'deploy') return { decision: 'deny', kind: 'deploy' };
   }
+  const published = publishLimit(checked);
+  if (published) return { decision: 'deny', kind: published };
   if (checked.some((word) => DOWNLOADS.test(word))) return { decision: 'ask', kind: 'download' };
   // `certutil -urlcache` fetches a URL; its other uses read local files.
   if (names.includes('certutil') && words.some((word) => /^[-/]urlcache$/i.test(word)))
@@ -218,6 +223,19 @@ export function crossedLimit(tool: string, input: unknown, cwd: string): Limit |
 }
 
 const catalogs = { en, es } as const;
+const REFUSED: RefusedKind[] = ['secrets', 'deploy', 'push', 'settings', 'publish', 'release'];
+
+/**
+ * The limit a refused call's result names: the hook's own sentence for it, in either language,
+ * came back as the result. Nothing when it names none.
+ */
+export function refusalLimit(text: string): RefusedKind | undefined {
+  return REFUSED.find((kind) =>
+    Object.values(catalogs).some((words) =>
+      text.includes(words[`limits.${kind}`].replace('`{part}`', '')),
+    ),
+  );
+}
 /** The agent's words in the turn's language (LANG), with `{name}` values filled in. */
 export function limitText(key: keyof typeof en, values: Record<string, string> = {}): string {
   const locale = (process.env.LC_ALL || process.env.LC_MESSAGES || process.env.LANG || 'en')

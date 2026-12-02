@@ -141,7 +141,9 @@ class TurnStream {
     const { chat, folder } = this.options;
     if (event.kind === 'refused') {
       const call = this.calls.get(event.id);
-      if (call) this.refuse(call, inTree(chat.work) ? event.reason : undefined);
+      // The limits refused a command: the chat shows the limit's card in place of its line.
+      if (event.limit && call?.tool?.verb === 'ran') call.tool.limit = event.limit;
+      if (call) this.refuse(call, inTree(chat.work) && !event.limit ? event.reason : undefined);
       return;
     }
     const existing = event.id ? this.calls.get(event.id) : undefined;

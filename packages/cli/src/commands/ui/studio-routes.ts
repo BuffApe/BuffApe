@@ -14,10 +14,12 @@ import { mergeRoutes } from './merge-route.ts';
 import { mergeStudio } from './merge-state.ts';
 import { outsideState } from './outside.ts';
 import { outsideRoute } from './outside-route.ts';
+import { prototypeCompRoutes } from './prototype-comp-route.ts';
 import { planPrototypeOnMain } from './prototype-main.ts';
 import { prototypeScenesRoute } from './prototype-scenes-route.ts';
 import type { UiRequest, UiRoute } from './routes.ts';
 import { saveRoute } from './save-route.ts';
+import { structureSurfaceRoute } from './structure-surface.ts';
 import { Latest } from './studio-facts.ts';
 
 type StudioBody = StudioState & Pick<UiIdentity, 'viewer' | 'machine'> & { contained: boolean };
@@ -101,6 +103,8 @@ export function studioRoutes(
     agentsRoute(root),
     agentCheckRoute(root),
     prototypeScenesRoute(root),
+    ...prototypeCompRoutes(root),
+    structureSurfaceRoute(root),
     outsideRoute,
     {
       method: 'GET',

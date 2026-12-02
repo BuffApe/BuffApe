@@ -204,5 +204,18 @@
   "studio.frame.ask.refusedTold": "A {agent} se le dijo:",
   "studio.frame.ask.refusedWhy": "`{parts}` no está permitido aquí.",
   "studio.frame.ask.refusedNext": "Sigue sin ello.",
-  "studio.frame.lines.changed": "Cambiado, abrir en la vista previa:"
+  "studio.frame.lines.changed": "Cambiado, abrir en la vista previa:",
+  "studio.frame.limit.title": "Esto no se puede permitir aquí",
+  "studio.frame.limit.kind.secrets": "Leer una carpeta de accesos o claves",
+  "studio.frame.limit.kind.settings": "Ajustes de producción",
+  "studio.frame.limit.kind.deploy": "Desplegar",
+  "studio.frame.limit.kind.push": "Hacer push con git",
+  "studio.frame.limit.kind.publish": "Publicar un paquete",
+  "studio.frame.limit.kind.release": "Publicar una versión",
+  "studio.frame.limit.next": "Solo una persona hace esto. No se ejecutó nada: copia el comando y ejecútalo en tu propia terminal cuando quieras.",
+  "studio.frame.limit.copy": "Copiar el comando",
+  "studio.frame.limit.copied": "Comando copiado.",
+  "studio.frame.limit.copyFailed": "No se pudo copiar. Selecciona el comando y cópialo.",
+  "studio.frame.limit.long": "Este comando se acortó en el chat, así que no se puede copiar entero desde aquí.",
+  "studio.frame.limit.list": "Nunca se permite en ningún nivel: carpetas de accesos o claves, ajustes de producción, despliegues, git push, publicar un paquete o una versión."
 }

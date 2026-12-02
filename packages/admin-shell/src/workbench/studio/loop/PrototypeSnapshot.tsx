@@ -1,3 +1,4 @@
+import type { FreshCritique } from '@buffcore/contracts/workbench';
 import { useT } from '@buffcore/i18n/react';
 import { Button } from '../../../components/Button.tsx';
 import { Chip } from '../../../components/Chip.tsx';
@@ -9,6 +10,7 @@ import {
   snapshotMatches,
   snapshotReadFailure,
 } from '../../app/prototype-snapshot.ts';
+import { CritiqueNote } from './CritiqueNote.tsx';
 import { RecordFeedback } from './RecordFeedback.tsx';
 import { SnapshotProblems } from './SnapshotProblems.tsx';
 import type { RecordResult } from './usePrototypeRecord.ts';
@@ -38,6 +40,8 @@ export interface PrototypeSnapshotProps {
   onStart: () => void;
   onStop: () => void;
   onRecord: () => void;
+  /** The critique a fresh agent writes after a passing full snapshot. */
+  critique?: FreshCritique;
 }
 
 /** The approved manual path, with source and execution supplied by the container. */
@@ -219,6 +223,7 @@ export function PrototypeSnapshot(props: PrototypeSnapshotProps) {
           </p>
         ))}
       </Panel>
+      {props.critique && <CritiqueNote critique={props.critique} />}
     </section>
   );
 }

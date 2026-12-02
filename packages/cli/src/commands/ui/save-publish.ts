@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { MAIN_REF } from '../main-ref.ts';
+import { COMP_FILE, COMP_SUBJECT } from '../prototype/comp-record.ts';
 import type { SaveBody } from './save-body.ts';
 import { changedByChecks, held, onHead, refFailure, unknown } from './save-failure.ts';
 import type { Git } from './save-git.ts';
@@ -24,6 +25,7 @@ export interface ApprovalMessage {
 
 export function stepMessage(step: SaveBody['step'], count: number, approval?: ApprovalMessage) {
   if (step === 'places-approval') return 'plan: approve the places';
+  if (step === 'prototype-approval' && approval?.file === COMP_FILE) return COMP_SUBJECT;
   if (step === 'prototype-approval' && approval) {
     const change = /^prototype\/versions\/(C-\d{3,})\.json$/.exec(approval.file)?.[1];
     try {

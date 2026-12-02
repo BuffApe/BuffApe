@@ -30,4 +30,9 @@ export const es = {
   'structure.empty': 'Nombra al menos una sección y su primera pantalla.',
   'structure.notes':
     'Añade notas breves para las pantallas anidadas y su regreso, teléfonos y pantallas anchas.',
+  'structure.surfaceMissing':
+    'Primero haz el borrador de la estructura; luego elige qué superficie va primero.',
+  'structure.surfaceFailed': 'No se pudo escribir la superficie. Inténtalo de nuevo.',
+  'structure.surface':
+    '{row}: escribe la línea Surface una vez, antes de la tabla, como Surface: desktop o Surface: phone.',
 };

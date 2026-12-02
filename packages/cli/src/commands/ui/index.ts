@@ -6,7 +6,10 @@ import type { Server } from 'node:http';
 import { createI18n } from '@buffcore/i18n';
 import { type Command, InvalidArgumentError } from 'commander';
 import { findRoot, loadEnv, loadProduct } from '../../project.ts';
+import { FreshLooks } from './chat/fresh.ts';
+import { freshRoutes } from './chat/fresh-routes.ts';
 import { TurnMigrations } from './chat/migration-turn.ts';
+import { agentStart } from './chat/process.ts';
 import { chatRoutes } from './chat/routes.ts';
 import { installShutdown } from './chat/shutdown.ts';
 import { ChatEngine } from './chat/turn.ts';
@@ -68,7 +71,8 @@ export async function ui(options: UiOptions): Promise<void> {
   const token = newToken();
   const code = localCode((event) => console.log(t(`ui.code.${event}`, undefined, locale)));
   const migrations = new TurnMigrations(root, env, locale);
-  const chats = new ChatEngine(root, { environment: agentEnvironment, migrations });
+  const fresh = new FreshLooks(root, agentStart(root, agentEnvironment));
+  const chats = new ChatEngine(root, { environment: agentEnvironment, migrations, fresh });
   await chats.ready;
   const stack = new Stack(root, {
     app: env.APE_APP_URL,
@@ -96,10 +100,11 @@ export async function ui(options: UiOptions): Promise<void> {
     runner,
     plan: () => plan,
     refreshPlan,
-    routes: [...routes, ...chatRoutes(chats)],
+    routes: [...routes, ...chatRoutes(chats), ...freshRoutes(fresh, root)],
+    onFullSnapshot: (source, report) => void fresh.afterSnapshot(source, report),
   });
   await openStudio(server, port, token, code, options, locale);
-  keepStudio(server, stack, chats, migrations);
+  keepStudio(server, stack, chats, migrations, fresh);
 }
 
 function keepStudio(
@@ -107,8 +112,12 @@ function keepStudio(
   stack: Stack,
   chats: ChatEngine,
   migrations: TurnMigrations,
+  fresh: FreshLooks,
 ): void {
-  server.once('close', () => chats.stopAll());
+  server.once('close', () => {
+    fresh.close();
+    void chats.stopAll();
+  });
   void stack.check();
   setInterval(() => void stack.check(), 2000).unref();
   installShutdown({
@@ -117,9 +126,13 @@ function keepStudio(
     },
     release: () => stack.release(),
     stop: async () => {
+      fresh.close();
       await Promise.all([chats.shutdown(), migrations.idle()]);
     },
-    force: () => chats.stopAll(true),
+    force: () => {
+      fresh.close();
+      return chats.stopAll(true);
+    },
   });
 }
 

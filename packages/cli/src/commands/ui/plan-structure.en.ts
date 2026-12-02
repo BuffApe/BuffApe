@@ -27,4 +27,8 @@ export const en = {
   'structure.empty': 'Name at least one section and its first screen.',
   'structure.notes':
     'Add short notes for nested screens and their return targets, phone and wide screens.',
+  'structure.surfaceMissing': 'Draft the structure first; then choose which surface comes first.',
+  'structure.surfaceFailed': 'The surface could not be written. Try again.',
+  'structure.surface':
+    '{row}: write the Surface line once, before the table, as Surface: desktop or Surface: phone.',
 };

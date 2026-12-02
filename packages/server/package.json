@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/server",
-  "version": "0.8.42",
+  "version": "0.8.43",
   "description": "The BuffCore server: `createApp`, manifest loading, Fastify plugins, the OpenAPI document, jobs and the worker.",
   "license": "Apache-2.0",
   "author": "BuffApe",

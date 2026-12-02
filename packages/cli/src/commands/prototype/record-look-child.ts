@@ -38,7 +38,10 @@ async function sceneKeys(dir: string): Promise<string[] | undefined> {
   const file = join(dir, 'prototype', 'scenes.ts');
   if (!existsSync(file)) return undefined;
   const module = await import(pathToFileURL(file).href);
-  return (module.default.scenes as { key: string }[]).map((scene) => scene.key);
+  // The comp's scenes (`comp/`) are snapshotted apart and never belong to a version's report.
+  return (module.default.scenes as { key: string }[])
+    .map((scene) => scene.key)
+    .filter((key) => !key.startsWith('comp/'));
 }
 
 try {

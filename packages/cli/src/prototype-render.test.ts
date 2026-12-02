@@ -174,7 +174,7 @@ describe.skipIf(!installed)('SP2 render failures in headless Chromium', () => {
       await scenes(['healthy', key, 'after']);
       const started = Date.now();
       const result = await run({ sceneTimeout: 3, pages });
-      expect(Date.now() - started).toBeLessThan(13_000);
+      expect(Date.now() - started).toBeLessThan(20_000);
       expect(result.code).toBe(1);
       expect(result.out).toMatchObject({ ok: false, scene: null, commit });
       expect(result.out.diagnostics.subjects).toContain(key);

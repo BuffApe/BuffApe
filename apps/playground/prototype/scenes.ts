@@ -29,6 +29,7 @@ import { accountFlows, accountScenes } from './account.ts';
 import { aiAndSwitchesFlows, aiAndSwitchesScenes } from './ai-and-switches.ts';
 import { approvalEvidenceScenes, approvalsFlows, approvalsScenes } from './approvals.ts';
 import { assistantFlows, assistantScenes } from './assistant.ts';
+import { compScenes } from './comp-scenes.ts';
 import { contentFlows, contentScenes } from './content.ts';
 import { languages, member } from './data/member.ts';
 import { accountNotes } from './data/notes.ts';
@@ -51,6 +52,7 @@ import { rightsFlows, rightsScenes } from './rights.ts';
 import { servicesFlows, servicesScenes } from './services.ts';
 import { sheetScrollScenes } from './sheet-scroll.ts';
 import { signUpFlows, signUpScenes } from './sign-up.ts';
+import { studioCompScenes } from './studio-comp.tsx';
 import { studioDesignScenes } from './studio-design.ts';
 import { studioDrawnScenes } from './studio-drawn.ts';
 import { studioHostMoreScenes } from './studio-host-more.ts';
@@ -140,6 +142,7 @@ export default defineScenes<{ app: typeof app; admin: typeof admin }>({
       props: { email: operatorEmail, onSignOut: tap, onConsole: tap },
     }),
     ...notesScenes,
+    ...compScenes,
     scene({
       key: 'settings',
       title: 'Settings',
@@ -183,6 +186,7 @@ export default defineScenes<{ app: typeof app; admin: typeof admin }>({
     ...studioStartScenes,
     ...studioPlanningScenes,
     ...studioStructureScenes,
+    ...studioCompScenes,
     ...studioDesignScenes,
     ...studioLinkScenes,
     ...studioDrawnScenes,
