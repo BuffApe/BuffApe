@@ -22,6 +22,14 @@ If they correct it, update the brief and ask them to confirm the revised read-ba
 confirmation on the `Owner confirmation` line. For ongoing work from an older brief without the
 section, use its agreed scope and suggest adding the section for the next plan.
 
+## A summary line under each heading
+
+The studio's Brief reads short first: under each `##` heading of `plan/brief.md`, write the
+section's short form as `> Summary: <one line>` and keep it current when the section changes. In
+`Who it is for`, write one per role as `> Summary: Role (app or console): what we know.`; in `Must
+do` and `Later`, one per item worth seeing first. The rest of the section stays as written: Read
+more opens it whole. A section without a summary shows its first sentence.
+
 ## Journeys from a normal day
 
 Start each journey in `plan/journeys.md` with a moment in the person's normal day,

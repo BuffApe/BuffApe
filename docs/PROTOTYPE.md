@@ -52,8 +52,9 @@ screens to it. A product's home is `prototype/home.tsx`, at `/prototype` on its 
 drawer below). The viewer's App view embeds the same home at `?embed=1` (no panel, no device
 frame), and the workbench's Prototype section opens it.
 
-The studio previews the live draft. Try a journey lists executable journeys from
-`prototype/journeys.ts` and uses their translated `role` or a matching role from the plan.
+The studio previews the live draft. Its Journeys list the plan's journeys and plays those the app
+lists in `prototype/journeys.ts` (matched by key, or else by title), with the app's others under
+their translated `role`.
 `?journey=<key>` starts at the first step. Studio previews replay the requested step from the
 journey's sample seed, using the same store and reducer as the standalone player. An unknown or
 empty journey leaves the home usable. Data shows the named seeds for `full`, `empty`, `loading`

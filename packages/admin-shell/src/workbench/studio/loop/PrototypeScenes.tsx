@@ -23,7 +23,6 @@ type WorkingProps = Pick<
   | 'onPlayer'
   | 'onData'
   | 'onMarks'
-  | 'onFullScreen'
   | 'onConsoleRetry'
 > & {
   view: ProtoView;

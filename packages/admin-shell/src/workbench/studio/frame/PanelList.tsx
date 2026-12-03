@@ -89,7 +89,9 @@ export function PanelList({ agent, simple }: { agent: ControlledAgent; simple?: 
         ) : (
           <PanelRefused {...refused} turn={agent.turn} />
         ))}
-      {agent.turn?.composer?.queued && <QueuedLine composer={agent.turn.composer} />}
+      {agent.turn?.composer?.queued && (
+        <QueuedLine composer={agent.turn.composer} agent={agent.name} />
+      )}
       {agent.turn?.cleared && <ClearedLine />}
       {agent.running &&
         (agent.turn?.stuck ? (

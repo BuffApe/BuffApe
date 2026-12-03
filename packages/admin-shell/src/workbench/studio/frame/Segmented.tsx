@@ -35,6 +35,8 @@ export interface SegmentedProps<T extends string> {
   value: T;
   options: readonly { value: T; label: ReactNode }[];
   onChange?: (value: T) => void;
+  /** Each segment a full touch target (a phone-wide studio). */
+  tall?: boolean;
 }
 
 export function Segmented<T extends string>({
@@ -42,6 +44,7 @@ export function Segmented<T extends string>({
   value,
   options,
   onChange,
+  tall,
 }: SegmentedProps<T>) {
   return (
     // biome-ignore lint/a11y/useSemanticElements: a group of toggle buttons, not a form fieldset
@@ -50,6 +53,7 @@ export function Segmented<T extends string>({
         <Segment
           key={o.value}
           on={o.value === value}
+          tall={tall}
           disabled={!onChange}
           onClick={() => onChange?.(o.value)}
         >
@@ -62,11 +66,13 @@ export function Segmented<T extends string>({
 
 function Segment({
   on,
+  tall,
   disabled,
   onClick,
   children,
 }: {
   on: boolean;
+  tall?: boolean;
   disabled: boolean;
   onClick: () => void;
   children: ReactNode;
@@ -81,6 +87,7 @@ function Segment({
       {...h}
       style={{
         ...segLook(on),
+        ...(tall ? { minBlockSize: 'var(--control-md)', minInlineSize: 'var(--control-md)' } : {}),
         ...(st.hover && !on && !disabled ? { color: 'var(--text-strong)' } : {}),
         cursor: disabled ? 'default' : 'pointer',
         ...focusRing(st.focus),

@@ -87,9 +87,6 @@ describe('the built D2 Brand and Prototype scenes', () => {
       expect(toolbar).toBeGreaterThan(0);
       expect(marks).toBeGreaterThan(toolbar);
       expect(journey).toBeGreaterThan(marks);
-      expect(html.slice(toolbar, marks)).toContain(
-        locale === 'es' ? 'Pantalla completa' : 'Full screen',
-      );
     },
   );
 

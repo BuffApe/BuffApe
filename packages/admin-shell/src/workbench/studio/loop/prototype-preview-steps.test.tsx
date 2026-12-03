@@ -88,10 +88,9 @@ function current() {
 
 it('Next tells the running app the step: no reload, no loading text, the same document', () => {
   const f = preview();
-  fireEvent.click(screen.getByRole('button', { name: /Try a journey/ }));
   fireEvent.click(screen.getByRole('button', { name: /^Write a note$/ }));
   fireEvent.click(screen.getByRole('button', { name: 'Next' }));
-  expect(screen.getByText('Step 2 of 2')).toBeTruthy();
+  expect(screen.getByText(/· Step 2 of 2$/)).toBeTruthy();
   expect(document.querySelector('iframe[data-prototype-home]')).toBe(f.frame);
   expect(f.frame.src).not.toContain('step=');
   expect(new URL(f.frame.src).searchParams.get('apeNav')).toBe(f.navigation);
@@ -122,7 +121,6 @@ it('Next tells the running app the step: no reload, no loading text, the same do
 
 it("takes a later reply's step caption, and nothing else from it", () => {
   const f = preview();
-  fireEvent.click(screen.getByRole('button', { name: /Try a journey/ }));
   fireEvent.click(screen.getByRole('button', { name: /^Write a note$/ }));
   fireEvent.click(screen.getByRole('button', { name: 'Next' }));
   f.reply({ stepCaption: { key: 'write', step: 1, text: 'Write the title.' } });
@@ -132,10 +130,10 @@ it("takes a later reply's step caption, and nothing else from it", () => {
     journeys: [{ key: 'other', title: 'Another journey', steps: 9 }],
     stepCaption: { key: 'other', step: 4, text: 'Somewhere else.' },
   });
-  expect(screen.getByText('Step 2 of 2')).toBeTruthy();
+  expect(screen.getByText(/· Step 2 of 2$/)).toBeTruthy();
   expect(screen.queryByText('Somewhere else.')).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Back' }));
-  expect(screen.getByText('Step 1 of 2')).toBeTruthy();
+  expect(screen.getByText(/· Step 1 of 2$/)).toBeTruthy();
   expect(f.shows().at(-1)).toMatchObject({ journey: 'write', step: 0 });
   expect(document.querySelector('iframe[data-prototype-home]')).toBe(f.frame);
 });
@@ -143,7 +141,7 @@ it("takes a later reply's step caption, and nothing else from it", () => {
 it('Play from the Journeys page opens that journey at step 1, by key or by its planned name', () => {
   const played = vi.fn();
   const f = preview({ play: { id: 'J2', name: 'Share a note' }, onPlayed: played });
-  expect(screen.getByText('Step 1 of 3')).toBeTruthy();
+  expect(screen.getByText(/· Step 1 of 3$/)).toBeTruthy();
   expect(f.shows()).toEqual([expect.objectContaining({ journey: 'share', step: 0 })]);
   expect(played).toHaveBeenCalled();
   expect(document.querySelector('iframe[data-prototype-home]')).toBe(f.frame);
@@ -159,7 +157,6 @@ it('forgets a Play request for a journey the app does not have', () => {
 
 it('sends the current choice again when the app says hello again on the same frame', () => {
   const f = preview();
-  fireEvent.click(screen.getByRole('button', { name: /Try a journey/ }));
   fireEvent.click(screen.getByRole('button', { name: /^Write a note$/ }));
   fireEvent.click(screen.getByRole('button', { name: 'Next' }));
   // The app reloads itself (an edit): its new document starts from the address, at no step.
@@ -168,12 +165,11 @@ it('sends the current choice again when the app says hello again on the same fra
   expect(again.shows()).toEqual([
     expect.objectContaining({ document: again.document, journey: 'write', step: 1 }),
   ]);
-  expect(screen.getByText('Step 2 of 2')).toBeTruthy();
+  expect(screen.getByText(/· Step 2 of 2$/)).toBeTruthy();
 });
 
 it('keeps a choice made while the port is stale and sends it on the next hello', () => {
   const f = preview();
-  fireEvent.click(screen.getByRole('button', { name: /Try a journey/ }));
   fireEvent.click(screen.getByRole('button', { name: /^Write a note$/ }));
   // The document went away (its port closed) before the studio heard of a new one.
   f.channel.port1.close();
@@ -185,7 +181,6 @@ it('keeps a choice made while the port is stale and sends it on the next hello',
 
 it('reloads at each step for an app that does not play show messages (an older app)', () => {
   const f = preview({}, false);
-  fireEvent.click(screen.getByRole('button', { name: /Try a journey/ }));
   fireEvent.click(screen.getByRole('button', { name: /^Write a note$/ }));
   expect(f.shows()).toEqual([]);
   const loaded = new URL(current().src).searchParams;

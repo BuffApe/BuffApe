@@ -10,8 +10,8 @@ import type { BriefSample } from '../studio/loop/BriefPage.tsx';
 import type { JourneysSample } from '../studio/loop/JourneysPage.tsx';
 import type { PlanSample } from '../studio/loop/PlanPage.tsx';
 import { agentName } from './agents.ts';
+import { briefShort } from './brief-short.ts';
 import { brandDirection } from './loop-stage.ts';
-import { questionLines } from './questions.ts';
 
 export { loopStage, railStage } from './loop-stage.ts';
 
@@ -19,16 +19,6 @@ const product = (state: StudioState) => ({
   ...state.product,
   agent: { name: agentName(state.agents.file?.default ?? 'claude') },
 });
-const section = (state: StudioState, ...names: string[]) => {
-  const entries = Object.entries(state.plan?.brief?.sections ?? {});
-  return entries.find(([key]) => names.includes(key.toLowerCase()))?.[1] ?? '';
-};
-const lines = (text: string) =>
-  text
-    .split('\n')
-    .map((line) => line.replace(/^\s*(?:[-*+]|\d+[.)])\s+/, '').trim())
-    .filter(Boolean);
-
 /** The brief reader removes template prompts, leaving empty section values. */
 export function briefHasContent(state: StudioState): boolean {
   return Object.values(state.plan?.brief?.sections ?? {}).some((answer) => Boolean(answer.trim()));
@@ -39,15 +29,7 @@ export function briefProps(state: StudioState): BriefSample {
   return {
     product: product(state),
     notThis: state.plan?.notThis ?? [],
-    brief: {
-      what: section(state, 'the idea'),
-      who: lines(section(state, 'who it is for')).map((role) => ({ role })),
-      kind: state.plan?.brief?.kind?.toUpperCase() as 'B2B' | 'B2C' | undefined,
-      earns: section(state, 'how it earns'),
-      must: lines(section(state, 'must do')),
-      later: lines(section(state, 'later', 'not this time')),
-      questions: questionLines(section(state, 'open questions', 'preguntas abiertas')),
-    },
+    brief: briefShort(state.plan?.brief),
   };
 }
 

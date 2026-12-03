@@ -191,6 +191,9 @@ export function protoSample(
       others: scenes
         .filter((scene) => scene.surface === 'app')
         .map((scene) => ({ scene: scene.key, label: scene.title })),
+      consoleOthers: scenes
+        .filter((scene) => scene.surface === 'admin')
+        .map((scene) => ({ scene: scene.key, label: scene.title })),
       versions: (record?.versions ?? []).map(versionProps),
       approved: prototypeApproval(state, change),
       comment: { component: '', screen: ui.screen ?? '', text: '' },

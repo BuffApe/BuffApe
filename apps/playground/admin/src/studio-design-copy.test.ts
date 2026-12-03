@@ -28,11 +28,6 @@ const approved = [
     'Waits for brand approval',
     'Espera la aprobación de la marca',
   ],
-  [
-    'studio.loop.fs.sealPrototype',
-    '{level, select, auto {Prototype: Autopilot can approve this} unknown {Prototype: approval is recorded here} other {Prototype: you approve}}',
-    '{level, select, auto {Prototipo: Autopilot puede aprobar esto} unknown {Prototipo: la aprobación se registra aquí} other {Prototipo: tú apruebas}}',
-  ],
   ['studio.loop.brand.refined', 'Refined from your notes.', 'Afinada con tus notas.'],
   [
     'studio.loop.proto.draftHelp',

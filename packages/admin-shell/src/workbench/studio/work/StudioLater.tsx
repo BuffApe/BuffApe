@@ -48,7 +48,6 @@ const inert = {
   onPlayer: () => {},
   onData: () => {},
   onMarks: () => {},
-  onFullScreen: () => {},
   onTab: () => {},
   onSet: () => {},
   onRun: () => {},

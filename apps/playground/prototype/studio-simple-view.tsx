@@ -1,13 +1,19 @@
 import { useT } from '@buffcore/i18n/react';
-import { useEffect, useRef } from 'react';
+import { type ReactNode, useEffect, useRef } from 'react';
 import { useDarkMode } from '../../../packages/admin-shell/src/workbench/studio/frame/layout.ts';
 import type { TurnMessage } from '../../../packages/admin-shell/src/workbench/studio/frame/panelControls.ts';
 import { StudioFrame } from '../../../packages/admin-shell/src/workbench/studio/frame/StudioFrame.tsx';
 import { PrototypePreview } from '../../../packages/admin-shell/src/workbench/studio/loop/PrototypePreview.tsx';
 import { PrototypeSimplePage } from '../../../packages/admin-shell/src/workbench/studio/loop/PrototypeSimplePage.tsx';
 import type { PrototypeSnapshotProps } from '../../../packages/admin-shell/src/workbench/studio/loop/PrototypeSnapshot.tsx';
+import {
+  PrototypeWorkspace,
+  type WorkspaceTool,
+} from '../../../packages/admin-shell/src/workbench/studio/loop/workspace-state.tsx';
+import { MarksOverlay } from '../../../packages/admin-shell/src/workbench/studio/marks/WorkspaceMarks.tsx';
+import { type MarksSample, StudioMarks } from './studio-marks-view.tsx';
 import { studioSample } from './studio-sample.ts';
-import { DrawnNotes } from './studio-simple-app.tsx';
+import { DrawnConsole, DrawnNotes } from './studio-simple-app.tsx';
 import type { SimpleData, SimpleDevice, SimpleLook, SimplePane } from './studio-simple-data.ts';
 
 const tap = () => {};
@@ -17,9 +23,16 @@ interface SceneProps {
   look: SimpleLook;
   pane: SimplePane;
   device: SimpleDevice;
+  /** Marking (0.8.45): the marks on the screen and the change list, or the queued card. */
+  marks?: { look: 'marking' | 'queued'; sample: MarksSample };
 }
 
-export function StudioSimple({ data, look, pane, device }: SceneProps) {
+export function StudioSimple({ marks, ...props }: SceneProps) {
+  if (marks) return <StudioMarks {...props} look={marks.look} sample={marks.sample} />;
+  return <SimpleScene {...props} />;
+}
+
+function SimpleScene({ data, look, pane, device }: SceneProps) {
   const t = useT();
   const dark = useDarkMode();
   const root = useRef<HTMLDivElement>(null);
@@ -59,13 +72,30 @@ export function StudioSimple({ data, look, pane, device }: SceneProps) {
           messages,
         }}
       >
-        <ScenePage data={data} look={look} device={device} />
+        <ScenePage
+          data={data}
+          look={look}
+          device={device}
+          marking={{ overlay: <MarksOverlay sheet="scene:simple" />, changes: 0 }}
+        />
       </StudioFrame>
     </div>
   );
 }
 
-export function ScenePage({ data, look, device }: Omit<SceneProps, 'pane'>) {
+/** Marking in the workspace: the marks layer over the device, the marks waiting, the first tool. */
+export interface SceneMarking {
+  overlay: ReactNode;
+  changes: number;
+  tool?: WorkspaceTool;
+}
+
+export function ScenePage({
+  data,
+  look,
+  device,
+  marking,
+}: Omit<SceneProps, 'pane' | 'marks'> & { marking?: SceneMarking }) {
   const { approved, ready } = data.versions;
   const sample = {
     ...studioSample,
@@ -77,7 +107,7 @@ export function ScenePage({ data, look, device }: Omit<SceneProps, 'pane'>) {
       })),
     },
   };
-  const playing = look === 'journey' || look === 'picker';
+  const playing = look === 'journey' || look === 'comment';
   const failed = look === 'problem';
   const journey = data.journeys
     .flatMap((group) => group.journeys)
@@ -104,41 +134,59 @@ export function ScenePage({ data, look, device }: Omit<SceneProps, 'pane'>) {
       onApprove={tap}
       onCompare={tap}
       preview={
-        <PrototypePreview
-          product={data.product.name}
-          device={device === 'phone' ? 'mobile' : device}
-          data="full"
-          dataStates={['full', 'empty', 'loading', 'error']}
-          groups={data.journeys.map((group) => ({
-            role: group.role,
-            journeys: group.journeys.map(({ id, name, steps }) => ({
-              key: id,
-              title: name,
-              steps: steps.length,
-            })),
-          }))}
-          journey={playing ? journey?.id : undefined}
-          initialMenu={look === 'picker' ? 'journeys' : look === 'options' ? 'options' : undefined}
-          onData={tap}
-          onDevice={tap}
-          onPlay={tap}
-          play={
-            playing
-              ? {
-                  step,
-                  total: data.screens.length,
-                  caption: journey?.steps[step] ?? '',
-                  onStep: tap,
-                }
-              : undefined
-          }
-          app={
-            <DrawnNotes
-              app={data.app}
-              screen={(playing ? data.screens[step] : 'saved') ?? 'saved'}
-            />
-          }
-        />
+        <PrototypeWorkspace
+          setup={{
+            console: <DrawnConsole console={data.console} />,
+            overlay: marking?.overlay,
+            changes: marking?.changes ?? 0,
+          }}
+          start={{
+            app: look === 'console' ? 'console' : 'app',
+            tool: marking?.tool ?? (look === 'comment' ? 'comment' : 'select'),
+            console: { journey: data.following.id, step: data.following.step - 1 },
+          }}
+        >
+          <PrototypePreview
+            product={data.product.name}
+            device={device === 'phone' ? 'mobile' : device}
+            data="full"
+            dataStates={['full', 'empty', 'loading', 'error']}
+            roles={data.journeys}
+            journeys={data.journeys
+              .filter((group) => group.where === 'app')
+              .flatMap((group) =>
+                group.journeys.map(({ id, name, steps }) => ({
+                  key: id,
+                  title: name,
+                  role: group.role,
+                  steps: steps.length,
+                })),
+              )}
+            journey={playing ? journey?.id : undefined}
+            ready
+            onData={tap}
+            onDevice={tap}
+            onOrientation={tap}
+            onPlay={tap}
+            play={
+              playing && journey
+                ? {
+                    title: journey.name,
+                    step,
+                    total: data.screens.length,
+                    caption: journey.steps[step] ?? '',
+                    onStep: tap,
+                  }
+                : undefined
+            }
+            app={
+              <DrawnNotes
+                app={data.app}
+                screen={(playing ? data.screens[step] : 'saved') ?? 'saved'}
+              />
+            }
+          />
+        </PrototypeWorkspace>
       }
     />
   );

@@ -106,7 +106,7 @@ function fixture() {
 
 function playStepTwo(channel = answer()) {
   const loaded = frame();
-  fireEvent.click(screen.getByRole('button', { name: 'Try a journey' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Journeys' }));
   fireEvent.click(screen.getByText(journey.title));
   fireEvent.click(screen.getByRole('button', { name: 'Next' }));
   expect(screen.getByText('Step 2 of 2')).toBeTruthy();
@@ -250,8 +250,10 @@ it('freshens the frame when the address, locale or mode changes', async () => {
   await act(async () => {});
   const channel = answer();
   const loaded = frame();
-  fireEvent.click(screen.getByRole('button', { name: 'Preview options' }));
-  fireEvent.click(screen.getByRole('button', { name: 'Empty' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Journeys' }));
+  fireEvent.change(screen.getByRole('combobox', { name: 'Sample data' }), {
+    target: { value: 'empty' },
+  });
   // A data choice is told too: the address and the document stay.
   expect(shows(channel)).toEqual([{ journey: undefined, step: undefined, data: 'empty' }]);
   expect(frame()).toBe(loaded);

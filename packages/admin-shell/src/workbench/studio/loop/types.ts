@@ -21,9 +21,6 @@ export const LOOP_MOMENTS = [
   'proto-states',
   'proto-lanes',
   'proto-drift',
-  'fs-tablet',
-  'fs-overview',
-  'fs-change',
 ] as const;
 export type LoopMoment = (typeof LOOP_MOMENTS)[number];
 
@@ -56,14 +53,36 @@ export interface BriefQuestion {
   choice?: ChoiceKey;
 }
 
+/** A section of plan/brief.md: its heading there, and its whole Markdown, to read. */
+export interface BriefPart {
+  heading: string;
+  text: string;
+}
+
+/** The sections the Brief shows short, each with its Read more. */
+export type BriefShort = 'what' | 'who' | 'kind' | 'earns' | 'must' | 'later';
+
+/**
+ * The brief, short first: each section's one-line summary (or its first sentence), Must have and
+ * Not now as items. An empty field is a section the brief does not have: it is not shown.
+ */
 export interface BriefDoc {
   what: string;
   who: readonly { role: string; where?: 'app' | 'console'; note?: string }[];
   kind?: 'B2C' | 'B2B';
+  /** The kind section's own line; without it the page says what the kind means. */
+  kindLine?: string;
   earns?: string;
   must?: readonly string[];
+  /** How many items the section holds in all, when more than `must` (its summaries). */
+  mustCount?: number;
   later?: readonly string[];
+  laterCount?: number;
   questions: readonly BriefQuestion[];
+  /** Each short section's whole text, for its Read more; none, no Read more. */
+  read?: Partial<Record<BriefShort, BriefPart>>;
+  /** Every section of plan/brief.md in order, for Read the whole brief. */
+  whole?: readonly BriefPart[];
 }
 
 export type ChoiceKey = 'length' | 'm1' | 'first' | 'list';
@@ -147,6 +166,8 @@ export interface ProtoSample {
   stepScenes: readonly string[];
   /** The app's other screens, for the overview: scene key and the name it goes by. */
   others: readonly { scene: string; label: string }[];
+  /** The console's own scenes, for the workspace's Screens. */
+  consoleOthers?: readonly { scene: string; label: string }[];
   versions: readonly { v: string; commit: string; why: string }[];
   approved: {
     by: string;
@@ -168,22 +189,6 @@ export interface ProtoSample {
   data: readonly { entity: string; fields: string; rows: readonly string[]; added?: string }[];
 }
 
-export interface FsMark {
-  n: number;
-  kind: 'area' | 'select' | 'draw';
-  where: string;
-  device: 'phone' | 'tablet' | 'desktop';
-  note: string;
-  /** Where it sits on the screen, as percentages of its width and height; an area has a size. */
-  at: { x: number; y: number; w?: number; h?: number };
-}
-
-export interface FsSample {
-  marks: readonly FsMark[];
-  text: string;
-  plan: { id: string; title: string; steps: readonly string[]; touches: readonly string[] };
-}
-
 /** Everything a loop page draws, for one sample product. */
 export interface LoopSample {
   contained?: boolean;
@@ -200,7 +205,6 @@ export interface LoopSample {
   brandPick: { id: string; why: string };
   journeys: readonly JourneyRole[];
   proto: ProtoSample;
-  fs: FsSample;
   /** The agent's panel for each moment. */
   talk: Record<LoopMoment, readonly AgentMessage[]>;
 }

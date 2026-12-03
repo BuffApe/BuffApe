@@ -63,6 +63,7 @@ function ServedBrief({ state, actions, draft, hasContent, writing, onNext, send 
       sample={sample}
       notThis={sample.notThis}
       onAddNot={send && ((line) => send(t('studio.start.not.request', { line })))}
+      onEditNot={send && ((line, to) => send(t('studio.start.not.editRequest', { line, to })))}
       level={state.effectiveLevel}
       saved={hasContent && draft.save?.state === 'saved'}
       draft={draft}

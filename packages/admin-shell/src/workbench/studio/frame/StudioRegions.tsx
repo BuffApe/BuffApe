@@ -114,7 +114,10 @@ export class StudioRegions extends Component<Props> {
           minInlineSize: 0,
           overflow: contained || narrow ? 'hidden' : undefined,
           gridTemplateRows: narrow ? 'auto minmax(0, 1fr)' : 'minmax(0, 1fr)',
-          gridTemplateColumns: narrow ? undefined : columns(layout === 'mid', showPanel),
+          // The Prototype (a contained page) folds the rail to its icons, to give the device room.
+          gridTemplateColumns: narrow
+            ? undefined
+            : columns(layout === 'mid' || contained, showPanel),
         }}
       >
         {narrow && <RegionTabs pane={pane} onPane={onPane} agent={!!panel} />}

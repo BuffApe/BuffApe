@@ -2,6 +2,7 @@ import { workbenchApi } from '@buffcore/contracts/workbench';
 import { z } from 'zod';
 import { type Access, readableFields } from './access.ts';
 import type { UiIdentity } from './host.ts';
+import { prototypeShotRoute } from './prototype-shot-route.ts';
 import { prototypeSnapshotRoute } from './prototype-snapshot.ts';
 import type { UiRoute } from './routes.ts';
 import { runRoute } from './run-route.ts';
@@ -52,6 +53,7 @@ export function coreRoutes(options: UiServerOptions, shutdown?: AbortSignal): Ui
     },
     runRoute(options, snapshot.record),
     snapshot,
+    prototypeShotRoute(options, shutdown),
     {
       method: 'POST',
       path: workbenchApi.stack,

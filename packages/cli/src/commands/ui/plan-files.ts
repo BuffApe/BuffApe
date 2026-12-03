@@ -6,6 +6,7 @@ import { type Change, readChange } from '../change-file.ts';
 import { fourAtATime, needsPrototype, readTree } from '../change-screens.ts';
 import { resolveMode } from '../design/state.ts';
 import { brandMatches, brandPreview } from './brand-approval.ts';
+import { answer, parseBrief, plain, withoutComments } from './plan-brief.ts';
 import { changeDetail } from './plan-details.ts';
 import { planHistory } from './plan-history.ts';
 import { parseJourneys } from './plan-journeys.ts';
@@ -13,9 +14,15 @@ import { readNotThis } from './plan-not.ts';
 import { structureFacts } from './plan-structure.ts';
 import { stepFiles } from './save-ownership.ts';
 
+export {
+  answer,
+  briefSection,
+  parseBrief,
+  plain,
+  planSections,
+  withoutComments,
+} from './plan-brief.ts';
 export { parseJourneys } from './plan-journeys.ts';
-
-export const withoutComments = (text: string) => text.replace(/<!--[\s\S]*?(?:-->|$)/g, '');
 
 async function rawTextAt(root: string, file: string): Promise<string | null> {
   try {
@@ -28,48 +35,6 @@ async function rawTextAt(root: string, file: string): Promise<string | null> {
 export async function textAt(root: string, file: string): Promise<string | null> {
   const text = await rawTextAt(root, file);
   return text === null ? null : withoutComments(text);
-}
-
-// The base readers' grammar, shared by bounded plan previews as well as Brief and Roadmap.
-export const answer = (text: string) =>
-  text
-    // Without a closing > the tag alternative cannot match. Keep the original code grammar.
-    .replace(
-      text.includes('>') ? /`+([^`]*)`+|<[^>]*>/g : /`+([^`]*)`+/g,
-      (_match, code: string | undefined) => code ?? '',
-    )
-    .replace(/^\s*(?:[-*+]|\d+[.)])\s*$/gm, '')
-    .trim();
-export const plain = (text: string) => {
-  const words = answer(text);
-  // The original link expression cannot match without ](. This guard changes no output.
-  return (
-    words.includes('](') ? words.replace(/!?\[([^\]]*)\]\((?:[^()]|\([^()]*\))*\)/g, '$1') : words
-  ).replace(/\*\*|__|`/g, '');
-};
-
-/** A newline wraps a paragraph or list item; only a new marker starts another item. */
-export function briefSection(text: string): string {
-  const lines: string[] = [];
-  for (const raw of plain(text).split(/\r?\n/)) {
-    const line = raw.trim();
-    const marker = /^(?:[-*+]|\d+[.)])\s+/;
-    if (marker.test(line)) lines.push(line.replace(marker, '- '));
-    else if (line && lines.at(-1)) lines[lines.length - 1] += ` ${line}`;
-    else lines.push(line);
-  }
-  return lines.join('\n').trim();
-}
-
-/** Section spelling, fences and closing hashes follow the original Brief reader. */
-export function planSections(text: string) {
-  return text
-    .split(/^##\s+/m)
-    .slice(1)
-    .map((part) => {
-      const [heading = '', ...body] = part.split(/\r?\n/);
-      return { heading: heading.trim(), body: body.join('\n') };
-    });
 }
 
 /** The base change reader's list grammar; prose never becomes an inferred step. */
@@ -95,17 +60,6 @@ export const journeyStepItems = (text: string) =>
 /** Section headings stay as written; the template's prompts are not answers. */
 export async function readBrief(root: string): Promise<PlanFacts['brief']> {
   return parseBrief(await rawTextAt(root, stepFiles.brief[0]));
-}
-
-export function parseBrief(text: string | null): PlanFacts['brief'] {
-  if (text === null) return null;
-  const sections: Record<string, string> = {};
-  for (const { heading, body } of planSections(withoutComments(text))) {
-    sections[heading] = briefSection(body);
-  }
-  const kindSection = Object.entries(sections).find(([heading]) => /b2b|b2c|kind/i.test(heading));
-  const kind = /\bb2([bc])\b/i.exec(kindSection?.[1] ?? '')?.[1]?.toLowerCase();
-  return { sections, ...(kind ? { kind: kind === 'b' ? 'b2b' : 'b2c' } : {}) };
 }
 
 /** Only actual milestone headings and their change ids; commented examples stay unanswered. */

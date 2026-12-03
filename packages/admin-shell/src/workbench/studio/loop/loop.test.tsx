@@ -12,7 +12,6 @@ import { studioCatalog } from '../i18n/index.ts';
 import { AgentsPage } from './AgentsPage.tsx';
 import { BrandPage } from './BrandPage.tsx';
 import { BriefPage } from './BriefPage.tsx';
-import { FullScreen } from './FullScreen.tsx';
 import { JourneysPage } from './JourneysPage.tsx';
 import { PlanPage } from './PlanPage.tsx';
 import { PrototypePage } from './PrototypePage.tsx';
@@ -51,10 +50,10 @@ describe('the loop’s pages', () => {
       unmount();
       return hash;
     });
-    // Re-baselined when the choice cards moved onto the card surface (the studio's places look).
+    // Re-baselined when the Brief became short first (0.8.45: sections, Read more, Who as a table).
     expect(hashes).toEqual([
-      '2f350b654bbd01bd68dd3066f3f0a402de43db820f5e8b7aad321fa9cf358f3e',
-      '42b3ee915368bae39c243f2f7740954f37e2e020357c3ea4a526969b4bfdab54',
+      '2cdae3407d82c1a304bf8b0d2f0fbbd0f6002f0de051c2615813cde1c10c1d92',
+      '8bfcf7bf4d2a18589f13b018620d882567254525d4754807f0e0421a9a37a940',
     ]);
   });
 
@@ -196,13 +195,6 @@ describe('the loop’s pages', () => {
     renderIn(<PrototypePage sample={sample} moment="proto-drift" />);
     expect(screen.getByRole('button', { name: 'Catch up' })).toBeTruthy();
     expect(screen.getByText(/Main moved on by 2/)).toBeTruthy();
-  });
-
-  it('full screen plans a change from the marks the person made', () => {
-    renderIn(<FullScreen sample={sample} moment="fs-change" />);
-    expect(screen.getByRole('heading', { name: 'Plan a change' })).toBeTruthy();
-    expect(screen.getAllByRole('listitem').length).toBeGreaterThan(3);
-    expect(screen.getByText('Prototype: you approve')).toBeTruthy();
   });
 });
 

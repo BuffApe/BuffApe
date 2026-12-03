@@ -11,6 +11,7 @@ import {
   type PrototypeAppProps,
   type SavedPreview,
 } from './PrototypeApp.tsx';
+import { PrototypeWorkspace } from './workspace-state.tsx';
 
 const base: PrototypeAppProps = {
   url: 'https://app.example.test',
@@ -158,8 +159,7 @@ describe('the embedded app attempt', () => {
       const { rerender } = render(view());
       announce();
       send({ preview: ['full'] });
-      const picker = () => screen.getByRole('button', { name: /Try|Write a note/ });
-      fireEvent.click(picker());
+      const ready = () => !!document.querySelector('[data-section="app"][data-app-ready]');
       const loaded = current();
       fireEvent.click(screen.getByRole('button', { name: /^Write a note$/ }));
       fireEvent.click(screen.getByRole('button', { name: 'Next' }));
@@ -189,7 +189,7 @@ describe('the embedded app attempt', () => {
         expect(query.has('step')).toBe(false);
         announce();
         send({ preview: ['full'] });
-        expect(picker().getAttribute('aria-disabled')).toBeNull();
+        expect(ready()).toBe(true);
         expect(defaultFrame.getAttribute('aria-hidden')).toBe('false');
         rerender(view({ source: 'failed' }));
         expect(current()).toBe(defaultFrame);
@@ -208,7 +208,7 @@ describe('the embedded app attempt', () => {
       const samePreview = reason === 'outage' || reason === 'failed source';
       expect(restored.get('journey')).toBe(samePreview ? 'write' : null);
       expect(restored.get('step')).toBe(samePreview ? '1' : null);
-      expect(picker().getAttribute('aria-disabled')).toBe('true');
+      expect(ready()).toBe(false);
       if (samePreview) {
         announce();
         const stepCaption = { key: 'write', step: 1, text: 'Write the note.' };
@@ -216,7 +216,7 @@ describe('the embedded app attempt', () => {
         expect(screen.queryByText(stepCaption.text)).toBeNull();
         send({ preview: ['full'], stepCaption });
         expect(screen.getByText(stepCaption.text)).toBeTruthy();
-        expect(picker().getAttribute('aria-disabled')).toBeNull();
+        expect(ready()).toBe(true);
       }
     },
   );
@@ -722,6 +722,41 @@ describe('the embedded app attempt', () => {
     expect(screen.getByRole('button', { name: 'Play: Write a note' })).toBeTruthy();
     mounted.unmount();
     expect(vi.getTimerCount()).toBe(0);
+  });
+  it('keeps one workspace as the app starts, stops, is refused or loses its source: the console never reloads', () => {
+    const view = (props: Partial<PrototypeAppProps>) => (
+      <LoopLocale>
+        <PrototypeWorkspace setup={{ consoleUrl: 'https://console.example.test' }}>
+          <PrototypeApp {...base} {...props} preview={{ roles: [], device: 'desktop' }} />
+        </PrototypeWorkspace>
+      </LoopLocale>
+    );
+    const mounted = render(view({ running: false }));
+    expect(screen.getByText('Your app is not running')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Console' }));
+    const console = document.querySelector('[data-workspace-console]');
+    const stage = document.querySelector('[data-workspace-screen]');
+    expect(console).toBeTruthy();
+    const same = () => {
+      expect(document.querySelector('[data-workspace-console]')).toBe(console);
+      expect(document.querySelector('[data-workspace-screen]')).toBe(stage);
+    };
+    // Starting, running and answering: only the app's slot changes.
+    mounted.rerender(view({ running: undefined }));
+    same();
+    mounted.rerender(view({ running: true }));
+    same();
+    announce(current());
+    send({ preview: ['full'] });
+    expect(document.querySelector('[data-section="app"][data-app-ready]')).toBeTruthy();
+    same();
+    for (const props of [{ frameBlocked: true }, { source: 'missing' as const }, {}]) {
+      mounted.rerender(view(props));
+      same();
+    }
+    expect(screen.getByRole('button', { name: 'Console' }).getAttribute('aria-pressed')).toBe(
+      'true',
+    );
   });
   it('F105: a missed probe while the app answered lately never says "not running"', () => {
     vi.useFakeTimers();

@@ -374,6 +374,10 @@ to another tool.
     );
     expect(await readBrief(root)).toEqual({
       sections: { 'The idea': 'A real idea.', 'B2B or B2C': 'B2B', 'How it earns': '' },
+      parts: [
+        { heading: 'The idea', summary: [], text: 'A real idea.' },
+        { heading: 'B2B or B2C', summary: [], text: 'B2B' },
+      ],
       kind: 'b2b',
     });
     put(

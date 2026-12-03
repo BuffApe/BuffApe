@@ -15,6 +15,7 @@ export const workbenchApi = {
   code: '/api/code',
   prototypeScenes: '/api/prototype/scenes',
   prototypeComp: '/api/prototype/comp',
+  prototypeShot: '/api/prototype/shot',
   structureSurface: '/api/structure/surface',
   mergePreview: '/api/merge/preview',
   mergeHold: '/api/merge/hold',
@@ -37,6 +38,7 @@ export * from './workbench-comments.ts';
 export * from './workbench-comp.ts';
 export * from './workbench-fresh.ts';
 export * from './workbench-host-parts.ts';
+export * from './workbench-marks.ts';
 export * from './workbench-outside.ts';
 export * from './workbench-places.ts';
 export * from './workbench-prototype.ts';

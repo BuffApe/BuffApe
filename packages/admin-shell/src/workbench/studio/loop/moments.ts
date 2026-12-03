@@ -51,7 +51,4 @@ export const MOMENTS: Record<LoopMoment, MomentDef> = {
   'proto-states': guide('prototype', 'prototype', { onChange: true }),
   'proto-lanes': { page: 'prototype', rail: places, level: 'guide' },
   'proto-drift': { page: 'prototype', rail: places, level: 'guide' },
-  'fs-tablet': guide('prototype', 'prototype', { onChange: true, cover: true }),
-  'fs-overview': guide('prototype', 'prototype', { onChange: true, cover: true }),
-  'fs-change': guide('prototype', 'prototype', { onChange: true, cover: true }),
 };

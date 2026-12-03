@@ -73,11 +73,7 @@ function draw(page: StudioPage, mode?: string) {
     expect(screen.getByRole('button', { name: 'Catch up' })).toHaveProperty('disabled', false);
   }
   if (mode === 'history') fireEvent.click(screen.getByRole('button', { name: 'Releases' }));
-  let scope = result.container;
-  if (mode === 'options') {
-    fireEvent.click(screen.getByRole('button', { name: 'Preview options' }));
-    scope = screen.getByRole('region', { name: 'Preview options' });
-  }
+  const scope = result.container;
   const spies = [post, go, step, send, dark, panel];
   return { ...result, scope, spies, step };
 }
@@ -126,7 +122,7 @@ function prepare(control: HTMLElement, container: HTMLElement) {
     control.getAttribute('aria-selected') !== 'true'
   )
     return;
-  const group = control.closest('fieldset, [role="tablist"]');
+  const group = control.closest('fieldset, [role="tablist"], [role="group"], [role="toolbar"]');
   const other =
     group &&
     [...group.querySelectorAll<HTMLButtonElement>('button')].find(
@@ -188,7 +184,6 @@ describe('every enabled served control acts', () => {
   it.each(BUILT_PLACES)('%s has an action, navigation, or an observable page change', (page) =>
     sweep(page),
   );
-  it('also checks Prototype preview options', () => sweep('prototype', 'options'));
   it('also checks the prototype compare controls', () => sweep('prototype', 'compare'), 90_000);
   // The whole-page sweep can exceed 15 s under the full verify's load.
   it('also checks the prototype comment controls', () => sweep('prototype', 'comment'), 90_000);

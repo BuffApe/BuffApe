@@ -60,6 +60,14 @@ Close it when done.`;
     ]);
   });
 
+  it('reads + items as a list and wraps a long heading', () => {
+    expect(markdownBlocks('+ One\n+ Two')).toEqual([{ kind: 'list', items: ['One', 'Two'] }]);
+    const long = 'x'.repeat(200);
+    render(<Markdown source={`# ${long}\n\n### ${long}`} size="read" />);
+    for (const heading of screen.getAllByRole('heading'))
+      expect(heading.style.overflowWrap).toBe('anywhere');
+  });
+
   it('shows them as text, bold as bold, and never as HTML', () => {
     const { container } = render(
       <Markdown source={`${source}\n\n<script>alert(1)</script> <b>x</b>`} />,

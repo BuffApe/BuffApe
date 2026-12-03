@@ -21,7 +21,7 @@ beforeAll(async () => {
         import { hydrateRoot } from 'react-dom/client';
         import { HydratedStudio } from './test/prototype-hydration.fixture.tsx';
         window.hydrationErrors = [];
-        hydrateRoot(document.getElementById('root'), <HydratedStudio />, {
+        hydrateRoot(document.getElementById('root'), <HydratedStudio device={window.hydratedDevice} />, {
           onRecoverableError(error) { window.hydrationErrors.push(error.message); }
         });
       `,
@@ -42,11 +42,15 @@ afterAll(async () => {
   bundler.stop();
 });
 
-it.each([390, 1440])(
-  'SSA-2 fix server-renders and hydrates the preview at %i px',
-  async (width) => {
+it.each([
+  [390, 'mobile'],
+  [390, 'desktop'],
+  [1440, 'desktop'],
+] as const)(
+  'SSA-2 fix server-renders and hydrates the preview at %i px, %s',
+  async (width, device) => {
     expect(typeof window).toBe('undefined');
-    const markup = renderToString(<HydratedStudio />);
+    const markup = renderToString(<HydratedStudio device={device} />);
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     try {
       await page.setContent(`<!doctype html><html lang="en" data-mode="light"><head><style>
@@ -55,19 +59,21 @@ it.each([390, 1440])(
       const preview = page.locator('[data-preview-device]');
       const original = await preview.elementHandle();
       const border = () => preview.evaluate((node) => getComputedStyle(node).borderTopWidth);
-      const expected = width === 390 ? '0px' : '1px';
-      expect(await preview.getAttribute('data-preview-device')).toBe('desktop');
+      // A phone-wide studio shows a phone's app without a bezel from the first paint; a desktop
+      // keeps its bezel at every width.
+      const bare = width === 390 && device === 'mobile';
+      const expected = bare ? '0px' : '1px';
+      expect(await preview.getAttribute('data-preview-device')).toBe(device);
       expect(await border()).toBe(expected);
 
+      await page.addScriptTag({ content: `window.hydratedDevice = '${device}';` });
       await page.addScriptTag({ content: script });
       await page
         .locator(
           `[data-prototype-layout-known][data-layout="${width === 390 ? 'narrow' : 'wide'}"]`,
         )
         .waitFor();
-      expect(await preview.getAttribute('data-preview-device')).toBe(
-        width === 390 ? 'unframed' : 'desktop',
-      );
+      expect(await preview.getAttribute('data-preview-device')).toBe(bare ? 'unframed' : device);
       expect(await preview.evaluate((node, start) => node === start, original)).toBe(true);
       expect(await border()).toBe(expected);
       expect(await page.evaluate(() => Reflect.get(window, 'hydrationErrors'))).toEqual([]);

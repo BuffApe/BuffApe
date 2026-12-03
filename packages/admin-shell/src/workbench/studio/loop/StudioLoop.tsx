@@ -7,14 +7,13 @@ import type { FrameLayout } from '../types.ts';
 import { AgentsPage } from './AgentsPage.tsx';
 import { BrandPage } from './BrandPage.tsx';
 import { BriefPage } from './BriefPage.tsx';
-import { FullScreen } from './FullScreen.tsx';
 import { JourneysPage } from './JourneysPage.tsx';
 import { MOMENTS } from './moments.ts';
 import { PlanPage } from './PlanPage.tsx';
 import { PrototypePage } from './PrototypePage.tsx';
 import { PROTO_VIEWS } from './protoView.ts';
 import { StartPage } from './StartPage.tsx';
-import type { LoopMoment, LoopSample } from './types.ts';
+import type { BriefShort, LoopMoment, LoopSample } from './types.ts';
 
 const inert = {
   onAction: () => {},
@@ -37,7 +36,6 @@ const inert = {
   onPlayer: () => {},
   onData: () => {},
   onMarks: () => {},
-  onFullScreen: () => {},
   onTab: () => {},
   onSet: () => {},
   onRun: () => {},
@@ -64,9 +62,15 @@ export interface StudioLoopProps {
   appUrl?: string;
   /** Forces the frame's layout; otherwise it measures the width it has. */
   layout?: FrameLayout;
+  /** The Brief's Not this project lines, and a section open to read. */
+  brief?: { notThis?: readonly string[]; reading?: BriefShort | 'whole' };
 }
 
-function MomentPage({ moment, sample }: Pick<StudioLoopProps, 'moment' | 'sample'>) {
+function MomentPage({
+  moment,
+  sample,
+  brief,
+}: Pick<StudioLoopProps, 'moment' | 'sample' | 'brief'>) {
   const level = MOMENTS[moment].level;
   switch (moment) {
     case 'fresh':
@@ -75,7 +79,18 @@ function MomentPage({ moment, sample }: Pick<StudioLoopProps, 'moment' | 'sample
       return <AgentsPage {...inert} sample={sample} />;
     case 'brief':
     case 'autopilot':
-      return <BriefPage {...inert} sample={sample} level={level} />;
+      return (
+        <BriefPage
+          {...inert}
+          sample={sample}
+          level={level}
+          notThis={brief?.notThis}
+          reading={brief?.reading}
+          onAnswer={brief ? inert.onAction : undefined}
+          onAddNot={inert.onAction}
+          onEditNot={inert.onAction}
+        />
+      );
     case 'plan':
       return <PlanPage {...inert} sample={sample} />;
     case 'brand':
@@ -84,16 +99,12 @@ function MomentPage({ moment, sample }: Pick<StudioLoopProps, 'moment' | 'sample
       return <BrandPage {...inert} sample={sample} level={level} picked={sample.brandPick.id} />;
     case 'journeys':
       return <JourneysPage {...inert} sample={sample} />;
-    case 'fs-tablet':
-    case 'fs-overview':
-    case 'fs-change':
-      return <FullScreen sample={sample} moment={moment} />;
     default:
       return <PrototypePage {...inert} sample={sample} view={PROTO_VIEWS[moment]} />;
   }
 }
 
-export function StudioLoop({ moment, sample, layout, appUrl }: StudioLoopProps) {
+export function StudioLoop({ moment, sample, layout, appUrl, brief }: StudioLoopProps) {
   const t = useT();
   const dark = useDarkMode();
   const def = MOMENTS[moment];
@@ -123,7 +134,7 @@ export function StudioLoop({ moment, sample, layout, appUrl }: StudioLoopProps) 
         messages: sample.talk[moment],
       }}
     >
-      <MomentPage moment={moment} sample={sample} />
+      <MomentPage moment={moment} sample={sample} brief={brief} />
     </StudioFrame>
   );
 }

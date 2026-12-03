@@ -8,7 +8,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { controlStyle, FieldHelp, fieldLabel } from './field.tsx';
+import { controlStyle, FieldHelp, fieldLabel, visuallyHidden } from './field.tsx';
 
 type TextareaExtras = Pick<
   TextareaHTMLAttributes<HTMLTextAreaElement>,
@@ -27,6 +27,8 @@ export interface TextAreaProps extends TextareaExtras {
   mono?: boolean;
   /** Grow with the text, up to a third of the containing panel, then scroll. */
   autoGrow?: boolean;
+  /** Keep the label for screen readers only (a mark's note, under its own heading). */
+  labelHidden?: boolean;
   id?: string;
   style?: CSSProperties;
 }
@@ -95,7 +97,15 @@ function AreaInput({
 }
 
 /** A labeled box for a few lines of text. Grows by hand unless autoGrow is enabled. */
-export function TextArea({ label, help, error, id, style, ...props }: TextAreaProps) {
+export function TextArea({
+  label,
+  help,
+  error,
+  id,
+  style,
+  labelHidden = false,
+  ...props
+}: TextAreaProps) {
   const autoId = useId();
   const fid = id ?? autoId;
   return (
@@ -108,7 +118,7 @@ export function TextArea({ label, help, error, id, style, ...props }: TextAreaPr
         ...style,
       }}
     >
-      <label htmlFor={fid} style={fieldLabel}>
+      <label htmlFor={fid} style={labelHidden ? visuallyHidden : fieldLabel}>
         {label}
       </label>
       <AreaInput {...props} id={fid} help={help} error={error} />

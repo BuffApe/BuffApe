@@ -26,9 +26,10 @@ describe.each(['en', 'es'])('%s: levels the page cannot confirm', (locale) => {
     expect(row(dialog, 'effective')).toBe(t('studio.level.level.auto'));
     goTo('brief');
     expect(screen.queryByText(t('studio.loop.brief.onAuto'))).toBeTruthy();
+    // The rail's seals (folded to icons on the Prototype) show Autopilot's door.
+    expect(door().length).toBeGreaterThan(0);
     goTo('prototype');
     expect(screen.queryAllByText(t('studio.level.agentSeal')).length).toBeGreaterThan(2);
-    expect(door().length).toBeGreaterThan(0);
     // The server answers without level facts.
     server.fields = false;
     server.reset('guide');
@@ -43,7 +44,6 @@ describe.each(['en', 'es'])('%s: levels the page cannot confirm', (locale) => {
     expect(bar()).not.toContain(t('studio.frame.level.auto'));
     expect(row(dialog, 'proposed')).toBe(t('studio.level.unknown'));
     expect(dialog.querySelectorAll('[aria-pressed="true"]')).toHaveLength(0);
-    expect(door()).toHaveLength(0);
     // The pages say so too: no agent seal on Prototype or Brand, no Autopilot wording on Brief.
     expect(screen.queryByText(t('studio.level.agentSeal'))).toBeNull();
     expect(screen.queryAllByText(t('studio.level.sealUnknown')).length).toBeGreaterThan(2);
@@ -51,6 +51,7 @@ describe.each(['en', 'es'])('%s: levels the page cannot confirm', (locale) => {
     expect(screen.queryByText(t('studio.level.agentSeal'))).toBeNull();
     goTo('brief');
     expect(screen.queryByText(t('studio.loop.brief.onAuto'))).toBeNull();
+    expect(door()).toHaveLength(0);
     // A read that works again shows the server's levels.
     server.fields = true;
     await waitFor(() => expect(row(dialog, 'committed')).toBe(t('studio.level.level.guide')));

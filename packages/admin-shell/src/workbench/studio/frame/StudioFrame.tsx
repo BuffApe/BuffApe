@@ -6,7 +6,7 @@ import { StudioLook } from '../../../components/look.ts';
 import { usePlaces } from '../../app/places.ts';
 import type { FrameLayout, StudioFrameProps, StudioPage } from '../types.ts';
 import { AgentPanel } from './AgentPanel.tsx';
-import { PrototypeFrameNarrow, useLayout } from './layout.ts';
+import { PrototypeFrameNarrow, StudioPaneContext, useLayout } from './layout.ts';
 import { useMachine } from './machine.ts';
 import { HostPage, Place } from './Place.tsx';
 import type { ControlledAgent } from './panelControls.ts';
@@ -142,7 +142,11 @@ function Body({
         );
   const page = (
     <PageColumn contained={prototype}>
-      <PrototypeFrameNarrow value={prototype ? narrow : undefined}>{children}</PrototypeFrameNarrow>
+      <StudioPaneContext.Provider value={setPane}>
+        <PrototypeFrameNarrow value={prototype ? narrow : undefined}>
+          {children}
+        </PrototypeFrameNarrow>
+      </StudioPaneContext.Provider>
     </PageColumn>
   );
   return (
@@ -197,7 +201,7 @@ function frameRail(props: StudioFrameProps, layout: FrameLayout, go: (page: Stud
       reviewer={props.reviewer}
       page={props.page}
       product={props.product}
-      collapsed={layout === 'mid'}
+      collapsed={layout === 'mid' || (layout === 'wide' && props.page === 'prototype')}
       block={layout === 'narrow'}
       onGo={go}
     />

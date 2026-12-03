@@ -12,11 +12,21 @@ export interface SheetProps {
   children: ReactNode;
   footer?: ReactNode;
   manageFocus?: boolean;
+  /** A line under the title (where the text comes from). */
+  sub?: ReactNode;
+  /** Read: text to read, at about 68 characters a line and the reading size, on any screen. */
+  size?: 'form' | 'read';
 }
 
 const card: CSSProperties = {
   ...overlayCard,
   maxHeight: 'calc(100dvh - var(--space-6) * 2)',
+};
+const reading: CSSProperties = {
+  ...card,
+  // The measure plus the card's own padding: the text sets the width, not the page.
+  width: 'calc(68ch + 2 * var(--space-6))',
+  fontSize: 'var(--font-size-body-lg)',
 };
 const header: CSSProperties = {
   display: 'flex',
@@ -98,6 +108,8 @@ export function Sheet({
   children,
   footer,
   manageFocus,
+  sub,
+  size = 'form',
 }: SheetProps) {
   const t = useT();
   const { ref, onKeyDown } = useDialog(onClose, true, manageFocus);
@@ -111,10 +123,17 @@ export function Sheet({
         aria-label={title}
         tabIndex={-1}
         onKeyDown={onKeyDown}
-        style={card}
+        style={size === 'read' ? reading : card}
       >
-        <div style={header}>
-          <h2 style={dialogTitle}>{title}</h2>
+        <div style={sub ? { ...header, alignItems: 'flex-start' } : header}>
+          {sub ? (
+            <div style={{ flex: 1, minWidth: 0, display: 'grid', gap: 'var(--space-1)' }}>
+              <h2 style={dialogTitle}>{title}</h2>
+              {sub}
+            </div>
+          ) : (
+            <h2 style={dialogTitle}>{title}</h2>
+          )}
           <IconButton icon="x" label={closeLabel ?? t('admin.common.close')} onClick={onClose} />
         </div>
         <SheetBody hasFooter={Boolean(footer)}>{children}</SheetBody>

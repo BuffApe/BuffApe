@@ -1,6 +1,6 @@
 // The workbench's page and JSON API: local Host/token guards, or the host's sign-in per request.
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
-import type { AddressInfo } from 'node:net';
+import type { AddressInfo, Socket } from 'node:net';
 import type { PlannedChange } from '@buffcore/admin-shell/workbench';
 import { workbenchApi } from '@buffcore/contracts/workbench';
 import { migrationRoute } from '../migrate-create-protocol.ts';
@@ -151,10 +151,21 @@ export function createUiServer(input: UiServerOptions): Server {
   });
   const key = options.runner.cwd ? runnerKey(options.runner.cwd) : undefined;
   server.on('listening', () => localListener(options, (server.address() as AddressInfo).port));
+  // A browser opens spare connections it may never send a request on. close() ends those at once
+  // (Node ends only the idle ones), so it never waits on them, and a server started again on the
+  // same port answers the tab's next load.
+  const unused = new Set<Socket>();
+  server.on('connection', (socket) => {
+    unused.add(socket);
+    socket.once('close', () => unused.delete(socket));
+  });
+  server.on('request', (req) => unused.delete(req.socket));
   const close = server.close;
   server.close = function (callback) {
     shutdown.abort();
-    return close.call(this, callback);
+    const closing = close.call(this, callback);
+    for (const socket of unused) socket.destroy();
+    return closing;
   };
   if (key) snapshotRunners.set(key, options.runner);
   const launcher = key ? registerHostLaunched(key, options.hostLaunched === true) : () => {};

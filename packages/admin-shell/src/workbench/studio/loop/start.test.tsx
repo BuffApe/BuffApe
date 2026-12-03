@@ -94,41 +94,57 @@ describe('the start page', () => {
 
 describe('Not this project', () => {
   it('shows an empty list in words, a list as written, and a long line wrapped', () => {
-    const { rerender } = renderIn(<NotThisCard lines={[]} />);
+    const { rerender } = renderIn(<NotThisCard name="Notes" lines={[]} />);
     expect(screen.getByText('Nothing yet. Add a line for anything you never want.')).toBeTruthy();
     const translator = createI18n({ catalogs: [adminCatalog, studioCatalog], locale: 'en' });
     const long = 'x'.repeat(300);
     rerender(
       <I18nProvider translator={translator}>
-        <NotThisCard lines={['No ads, ever.', long]} />
+        <NotThisCard name="Notes" lines={['No ads, ever.', long]} />
       </I18nProvider>,
     );
-    expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual([
-      'No ads, ever.',
-      long,
-    ]);
-    expect(screen.getAllByRole('listitem')[1]?.style.overflowWrap).toBe('anywhere');
-    expect(screen.getByText(/Agents read this and quote a line/)).toBeTruthy();
+    expect(screen.getByText('No ads, ever.')).toBeTruthy();
+    expect(screen.getByText(long).style.overflowWrap).toBe('anywhere');
+    expect(screen.getByText(/What Notes will not do/)).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Not this project' })).toBeTruthy();
   });
 
-  it('adds a trimmed line and clears the field; an empty line cannot be added', () => {
+  it('adds a trimmed line from Add a line and closes the field; an empty line cannot be added', () => {
     const onAdd = vi.fn();
-    renderIn(<NotThisCard lines={[]} onAdd={onAdd} />);
+    renderIn(<NotThisCard name="Notes" lines={[]} onAdd={onAdd} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Add a line' }));
     const add = screen.getByRole('button', { name: 'Add' });
     const field = screen.getByRole('textbox', { name: 'Add a line' });
     expect(add).toHaveProperty('disabled', true);
     fireEvent.change(field, { target: { value: '  No ads  ' } });
     fireEvent.click(add);
     expect(onAdd).toHaveBeenCalledWith('No ads');
-    expect((field as HTMLInputElement).value).toBe('');
+    expect(screen.queryByRole('textbox')).toBeNull();
   });
 
   it('starts with a line being typed and cannot add without a handler', () => {
-    renderIn(<NotThisCard lines={[]} typing="No ads" />);
+    renderIn(<NotThisCard name="Notes" lines={[]} typing="No ads" />);
     expect((screen.getByRole('textbox', { name: 'Add a line' }) as HTMLInputElement).value).toBe(
       'No ads',
     );
     expect(screen.getByRole('button', { name: 'Add' })).toHaveProperty('disabled', true);
+  });
+
+  it('edits a line as a request to the agent: new words only, Cancel keeps it', () => {
+    const onEdit = vi.fn();
+    renderIn(<NotThisCard name="Notes" lines={['No ads', 'No sale']} onEdit={onEdit} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Edit: No sale' }));
+    const field = screen.getByRole('textbox', { name: 'The line, as it should read' });
+    const ask = screen.getByRole('button', { name: 'Ask for the change' });
+    expect(ask).toHaveProperty('disabled', true);
+    fireEvent.change(field, { target: { value: 'No sale of notes, ever ' } });
+    fireEvent.click(ask);
+    expect(onEdit).toHaveBeenCalledWith('No sale', 'No sale of notes, ever');
+    expect(screen.queryByRole('textbox')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Edit: No ads' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(screen.getByText('No ads')).toBeTruthy();
+    expect(onEdit).toHaveBeenCalledTimes(1);
   });
 });
 

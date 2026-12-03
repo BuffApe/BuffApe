@@ -77,6 +77,7 @@ it('shows an authored Brief and its Not this project lines, and sends additions 
   expect(screen.queryByRole('heading', { name: 'What are we building?' })).toBeNull();
   expect(screen.getByText('No advertising')).toBeTruthy();
   expect(screen.getByText('No public profiles')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Add a line' }));
   change('Add a line', 'No sale of notes');
   fireEvent.click(screen.getByRole('button', { name: 'Add' }));
   await waitFor(() =>
@@ -88,6 +89,24 @@ it('shows an authored Brief and its Not this project lines, and sends additions 
   expect(
     api.fetch.mock.calls.filter(([, init]) => init?.method === 'POST').map(([path]) => path),
   ).toEqual(['/api/chats', '/api/chats/chat-0/send']);
+});
+
+it('sends an edit of a Not this project line to the Brief chat as a request', async () => {
+  window.history.replaceState(null, '', '#/brief');
+  const state = loopFacts();
+  if (!state.plan) throw new Error('Missing fixture plan');
+  state.plan.notThis = ['No advertising'];
+  const api = loopApi(state);
+  render(<StudioRoot token="local" fetch={api.fetch as typeof globalThis.fetch} locale="en" />);
+  await screen.findByRole('heading', { name: 'Loop product: the brief' });
+  fireEvent.click(screen.getByRole('button', { name: 'Edit: No advertising' }));
+  change('The line, as it should read', 'No advertising of any kind');
+  fireEvent.click(screen.getByRole('button', { name: 'Ask for the change' }));
+  await waitFor(() =>
+    expect(api.chats.get('chat-0')?.messages[0]?.text).toBe(
+      'In plan/not-this.md, change the line “No advertising” to: No advertising of any kind',
+    ),
+  );
 });
 
 it('keeps an empty Brief with a prior chat and draws its empty Not this project card', async () => {

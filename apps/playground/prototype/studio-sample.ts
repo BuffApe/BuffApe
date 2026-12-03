@@ -9,7 +9,6 @@ import type {
   RoleRow,
 } from '../admin/src/prototype/views.ts';
 import { studioDirections } from './studio-sample-brand.ts';
-import { studioFs } from './studio-sample-fs.ts';
 import { studioJourneys } from './studio-sample-journeys.ts';
 import { studioProto } from './studio-sample-proto.ts';
 import { studioTalk } from './studio-sample-talk.ts';
@@ -209,6 +208,5 @@ export const studioSample: LoopSample = {
   brandPick: studioDirections.pick,
   journeys: studioJourneys,
   proto: studioProto,
-  fs: studioFs,
   talk: studioTalk,
 };

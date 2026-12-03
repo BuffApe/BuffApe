@@ -5,6 +5,7 @@
 import type { SceneInput } from '@buffcore/config';
 import type * as admin from '../admin/src/prototype/views.ts';
 import type { LoopMoment } from '../admin/src/prototype/views.ts';
+import { studioBriefScenes } from './studio-brief.ts';
 import { studioSample } from './studio-sample.ts';
 
 /** The moments and what the states panel calls them, in the order a person walks them. */
@@ -24,18 +25,19 @@ const MOMENTS: readonly [LoopMoment, string][] = [
   ['proto-states', 'The prototype’s data states'],
   ['proto-lanes', 'Prototype lanes'],
   ['proto-drift', 'A lane behind Main'],
-  ['fs-tablet', 'Full screen, on a tablet'],
-  ['fs-overview', 'Full screen, every screen'],
-  ['fs-change', 'Planning a change, full screen'],
 ];
 
-export const studioLoopScenes: SceneInput<{ admin: typeof admin }>[] = MOMENTS.map(
-  ([moment, title], i) => ({
-    key: `studio-${moment}`,
-    title: `${String(i + 1).padStart(2, '0')} · ${title}`,
-    surface: 'admin',
-    group: 'Workbench studio',
-    view: 'StudioLoop',
-    props: { moment, sample: studioSample },
-  }),
-);
+export const studioLoopScenes: SceneInput<{ admin: typeof admin }>[] = [
+  ...MOMENTS.map(
+    ([moment, title], i): SceneInput<{ admin: typeof admin }> => ({
+      key: `studio-${moment}`,
+      title: `${String(i + 1).padStart(2, '0')} · ${title}`,
+      surface: 'admin',
+      group: 'Workbench studio',
+      view: 'StudioLoop',
+      props: { moment, sample: studioSample },
+    }),
+  ),
+  // The Brief with a long brief (one list here: another spread in scenes.ts passes TS2590).
+  ...studioBriefScenes,
+];

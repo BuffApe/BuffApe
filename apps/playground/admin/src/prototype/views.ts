@@ -171,7 +171,6 @@ export type {
   Direction,
   ExtensionsSample,
   ExtItem,
-  FsSample,
   Issue,
   IssuesSample,
   JourneyRole,

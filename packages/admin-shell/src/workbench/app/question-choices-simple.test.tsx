@@ -83,7 +83,7 @@ it('two quick clicks while a new Brief chat is being sent make exactly one reque
     }
     return Response.json(url.startsWith('/api/chats') ? base : saved);
   });
-  render(
+  const ui = render(
     <StudioApp
       token="local"
       fetch={fetch as typeof globalThis.fetch}
@@ -104,6 +104,9 @@ it('two quick clicks while a new Brief chat is being sent make exactly one reque
     expect(sends).toEqual([JSON.stringify({ text: request })]);
     for (const button of current) expect(button).toHaveProperty('disabled', true);
   } finally {
+    // Unmounted first, so the studio's 20 ms polls stop: `await act(async …)` returns only once
+    // React has no work left, and those polls give it new work on every pass of a slow machine.
+    ui.unmount();
     await act(async () => {
       pending.resolve(true);
     });

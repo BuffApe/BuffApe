@@ -8,23 +8,18 @@ import { LevelChoices } from '../frame/LevelChoices.tsx';
 import { LEVELS } from '../types.ts';
 import { BrandPage } from './BrandPage.tsx';
 import { BriefPage } from './BriefPage.tsx';
-import { PlanPanel } from './FsPlan.tsx';
 import { ServedBrand } from './ServedBrand.tsx';
 
 const words = {
   en: {
     auto: 'Autopilot can approve this',
     person: 'You approve',
-    prototypeAuto: 'Prototype: Autopilot can approve this',
-    prototypePerson: 'Prototype: you approve',
     waitAuto: 'Waits for Autopilot or a person to approve the brand',
     waitPerson: 'Waits for your approval of the brand',
   },
   es: {
     auto: 'Autopilot puede aprobar esto',
     person: 'Tú apruebas',
-    prototypeAuto: 'Prototipo: Autopilot puede aprobar esto',
-    prototypePerson: 'Prototipo: tú apruebas',
     waitAuto: 'Espera a que Autopilot o una persona apruebe la marca',
     waitPerson: 'Espera tu aprobación de la marca',
   },
@@ -46,15 +41,6 @@ describe.each(['en', 'es'] as const)('%s: approval words follow the current leve
       </LoopLocale>,
     );
     expect(screen.getAllByText(level === 'auto' ? w.auto : w.person)).toHaveLength(2);
-  });
-
-  it.each(LEVELS)('names the prototype approver in a full-screen plan at %s', (level) => {
-    render(
-      <LoopLocale locale={locale}>
-        <PlanPanel fs={studioSample.fs} base="C-003 v2" level={level} />
-      </LoopLocale>,
-    );
-    expect(screen.getByText(level === 'auto' ? w.prototypeAuto : w.prototypePerson)).toBeTruthy();
   });
 
   it.each(LEVELS)('names the brand approval awaited by Journeys at %s', (level) => {
@@ -80,21 +66,6 @@ describe.each(['en', 'es'] as const)('%s: approval words follow the current leve
     expect(
       screen.getByText(
         locale === 'en' ? 'Waits for brand approval' : 'Espera la aprobación de la marca',
-      ),
-    ).toBeTruthy();
-  });
-
-  it('keeps the full-screen seal neutral without a level', () => {
-    render(
-      <LoopLocale locale={locale}>
-        <PlanPanel fs={studioSample.fs} base="C-003 v2" />
-      </LoopLocale>,
-    );
-    expect(
-      screen.getByText(
-        locale === 'en'
-          ? 'Prototype: approval is recorded here'
-          : 'Prototipo: la aprobación se registra aquí',
       ),
     ).toBeTruthy();
   });

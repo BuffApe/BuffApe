@@ -35,7 +35,6 @@ const inert = {
   onFocus: () => {},
   onData: () => {},
   onMarks: () => {},
-  onFullScreen: () => {},
   onJourney: () => {},
   onPlayer: () => {},
   onBuild: () => {},

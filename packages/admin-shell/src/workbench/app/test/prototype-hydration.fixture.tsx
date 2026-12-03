@@ -7,10 +7,15 @@ import { studioCatalog } from '../../studio/i18n/index.ts';
 
 const translator = createI18n({ catalogs: [adminCatalog, studioCatalog], locale: 'en' });
 
-export function HydratedStudio() {
+export function HydratedStudio({ device = 'desktop' }: { device?: 'mobile' | 'desktop' }) {
   return (
     <I18nProvider translator={translator}>
-      <StudioSimple data={simpleData} look="ready" pane="page" device="desktop" />
+      <StudioSimple
+        data={simpleData}
+        look="ready"
+        pane="page"
+        device={device === 'mobile' ? 'phone' : device}
+      />
     </I18nProvider>
   );
 }

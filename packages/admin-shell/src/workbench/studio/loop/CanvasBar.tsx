@@ -7,7 +7,6 @@ import { Tabs } from '../../../components/Tabs.tsx';
 import { ControlReason } from './ControlReason.tsx';
 import { group, row } from './parts.tsx';
 import type { DataState, ProtoView } from './protoView.ts';
-import { ReasonButton } from './ReasonButton.tsx';
 import { TabletOrientation } from './TabletOrientation.tsx';
 
 const DATA: readonly DataState[] = ['full', 'empty', 'loading', 'error'];
@@ -19,12 +18,11 @@ interface Props {
   onFocus?: (focus: ProtoView['focus']) => void;
   onData?: (data: DataState) => void;
   onMarks?: (on: boolean) => void;
-  onFullScreen?: () => void;
 }
 
 /** All canvas controls use the page's width; marks and playback sit below. */
 export function CanvasBar(props: Props) {
-  const { view, onDevice, onFocus, onData, onMarks, onFullScreen } = props;
+  const { view, onDevice, onFocus, onData, onMarks } = props;
   const t = useT();
   return (
     <div style={{ display: 'grid', gap: 'var(--space-2)' }}>
@@ -49,17 +47,6 @@ export function CanvasBar(props: Props) {
           onChange={(value) => onData?.(value as DataState)}
           options={DATA.map((s) => ({ value: s, label: t(`studio.loop.proto.data.${s}`) }))}
         />
-        <span style={{ flex: 1 }} />
-        <ReasonButton
-          size="sm"
-          variant="secondary"
-          icon="eye"
-          disabled={!onFullScreen}
-          why={!onFullScreen ? t('studio.loop.design.why.unavailable') : undefined}
-          onClick={onFullScreen}
-        >
-          {t('studio.loop.proto.fullScreen')}
-        </ReasonButton>
       </div>
       <TabletOrientation view={view} onOrientation={props.onOrientation} />
       <CanvasStatus view={view} onMarks={onMarks} />

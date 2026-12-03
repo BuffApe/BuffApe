@@ -12,7 +12,8 @@ import type { HomeSource } from '../../app/prototype-home.ts';
 import { pageMode } from '../frame/layout.ts';
 import { PrototypeAppView } from './PrototypeAppView.tsx';
 import { PrototypeAttempt } from './PrototypeAttempt.tsx';
-import { PrototypePreview } from './PrototypePreview.tsx';
+import type { PrototypePreviewProps } from './PrototypePreview.tsx';
+import { PreviewSlot } from './PrototypePreviewSlot.tsx';
 import { type AppStatus, PrototypeUnavailable } from './PrototypeUnavailable.tsx';
 import {
   type PlayableJourney,
@@ -46,6 +47,8 @@ export type Props = PrototypeAppProps & {
     roles: readonly JourneyRole[];
     device?: ProtoView['device'];
     onDevice?: (device: NonNullable<ProtoView['device']>) => void;
+    orientation?: ProtoView['orientation'];
+    onOrientation?: (orientation: NonNullable<ProtoView['orientation']>) => void;
   };
 };
 
@@ -96,26 +99,66 @@ export function PrototypeApp(props: Props) {
           : blocked
             ? 'blocked'
             : undefined;
-  if (status || !address || !framed)
-    return (
-      <UnavailablePreview
+  const unavailable = !!status || !address || !framed;
+  const shownHref = props.running && (status !== 'refused' || local) ? href?.href : undefined;
+  const body =
+    status || !address || !framed ? (
+      !props.preview && (
+        <UnavailablePreview {...props} status={status ?? 'blocked'} href={shownHref} />
+      )
+    ) : (
+      <PlayableApp
+        key={identity}
         {...props}
-        status={status ?? 'blocked'}
-        href={props.running && (status !== 'refused' || local) ? href?.href : undefined}
+        previewIdentity={previewIdentity}
+        address={framed.href}
+        given={address.href}
+        href={href?.href ?? address.href}
+        locale={locale}
+        mode={mode}
       />
     );
+  if (!props.preview) return body;
+  // One workspace whatever the app's state: only the app's slot changes, the console stays put.
   return (
-    <PlayableApp
-      key={identity}
-      {...props}
-      previewIdentity={previewIdentity}
-      address={framed.href}
-      given={address.href}
-      href={href?.href ?? address.href}
-      locale={locale}
-      mode={mode}
-    />
+    <PreviewSlot
+      live={!unavailable}
+      waiting={waiting(
+        { ...props, preview: props.preview },
+        status ?? (unavailable ? 'blocked' : 'loading'),
+        unavailable ? shownHref : (href?.href ?? address?.href),
+      )}
+    >
+      {body}
+    </PreviewSlot>
   );
+}
+
+/** What the workspace shows while the app is not running in it (or has not answered yet). */
+function waiting(
+  props: Props & { preview: NonNullable<Props['preview']> },
+  status: AppStatus,
+  href: string | undefined,
+): PrototypePreviewProps {
+  return {
+    product: props.product,
+    roles: props.preview.roles,
+    journeys: [],
+    app: (
+      <PrototypeUnavailable
+        status={status}
+        quiet
+        product={props.product}
+        onDev={props.onDev}
+        href={href}
+      />
+    ),
+    ready: false,
+    device: props.preview.device ?? 'mobile',
+    orientation: props.preview.orientation,
+    onDevice: props.preview.onDevice,
+    onOrientation: props.preview.onOrientation,
+  };
 }
 
 function UnavailablePreview({
@@ -123,33 +166,20 @@ function UnavailablePreview({
   href,
   ...props
 }: Props & { status: AppStatus; href?: string }) {
-  const app = (
-    <PrototypeUnavailable
-      status={status}
-      quiet={!!props.preview}
-      product={props.product}
-      onDev={props.onDev}
-      href={href}
-    />
-  );
-  if (props.preview)
-    return (
-      <PrototypePreview
-        product={props.product}
-        groups={[]}
-        app={app}
-        ready={false}
-        device={props.preview.device ?? 'mobile'}
-        onDevice={props.preview.onDevice}
-      />
-    );
   return (
     <PrototypeAppView
       title={props.product}
       ready={false}
       journeys={[]}
       onPlay={() => {}}
-      app={app}
+      app={
+        <PrototypeUnavailable
+          status={status}
+          product={props.product}
+          onDev={props.onDev}
+          href={href}
+        />
+      }
       reviewPanel={props.reviewPanel?.(
         false,
         !!(props.snapshotReady ?? props.running) && status !== 'missing',
@@ -200,7 +230,7 @@ function PlayableApp(props: LoadedProps) {
   const [asGiven, setAsGiven] = useState(false);
   const useGivenAddress = useCallback(() => setAsGiven(true), []);
   const container = useRef<HTMLDivElement>(null);
-  if (!navigation) return <UnavailablePreview {...props} status="loading" />;
+  if (!navigation) return props.preview ? null : <UnavailablePreview {...props} status="loading" />;
   const navigate = (choice: Choice, shown: boolean) => {
     setRestore(false);
     props.onPlayed?.();

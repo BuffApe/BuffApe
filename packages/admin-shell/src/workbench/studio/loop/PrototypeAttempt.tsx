@@ -1,10 +1,11 @@
-import { type ReactNode, useEffect, useMemo } from 'react';
-import { groupJourneys } from './ProtoJourneys.tsx';
+import { type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import type { Choice, LoadedProps, Navigation, Props } from './PrototypeApp.tsx';
 import { PrototypeAppFrame } from './PrototypeAppFrame.tsx';
 import { PrototypeAppView } from './PrototypeAppView.tsx';
-import { PrototypePreview } from './PrototypePreview.tsx';
+import { useShowPreview } from './PrototypePreviewSlot.tsx';
+import type { DataState } from './protoView.ts';
 import { usePrototypeFrame } from './usePrototypeFrame.ts';
+import type { StageShow } from './workspace-state.tsx';
 
 export function PrototypeAttempt({
   navigation,
@@ -111,6 +112,7 @@ function frameAddress(props: LoadedProps, navigation: Navigation, previewing: bo
   return url;
 }
 
+/** The running app's part of the workspace, shown in the slot above it (PrototypePreviewSlot). */
 function LivePreview({
   app,
   product,
@@ -137,43 +139,60 @@ function LivePreview({
   const step = current && requested < current.steps ? requested : 0;
   const caption = model.stepCaption;
   const data = navigation.data ?? 'full';
-  return (
-    <PrototypePreview
-      product={product}
-      app={app}
-      ready={ready}
-      href={ready ? href : undefined}
-      groups={groupJourneys(journeys, preview.roles)}
-      left={model.left}
-      journey={selected?.key}
-      device={preview.device ?? 'mobile'}
-      onDevice={preview.onDevice}
-      dataStates={model.preview}
-      data={!selected && model.preview?.includes(data) ? data : undefined}
-      onPlay={play}
-      onData={(choice) => {
-        if (model.alive() && model.preview?.includes(choice)) onNavigate({ data: choice });
-      }}
-      play={
-        current && (model.preview || opening)
-          ? {
-              step,
-              total: current.steps,
-              caption: caption?.key === current.key && caption.step === step ? caption.text : '',
-              pending: !ready,
-              onStep: (next) => {
-                if (
-                  selected &&
-                  model.preview &&
-                  model.alive() &&
-                  next >= 0 &&
-                  next < selected.steps
-                )
-                  onNavigate({ journey: selected, step: next, overlay: true });
-              },
-            }
-          : undefined
-      }
-    />
-  );
+  // One step mover for as long as the app runs: what draws over the stage keeps its hold on it.
+  const latest = useRef({ selected, model, onNavigate, preview });
+  useLayoutEffect(() => {
+    latest.current = { selected, model, onNavigate, preview };
+  });
+  const onStep = useCallback((next: number) => {
+    const { selected, model, onNavigate } = latest.current;
+    if (selected && model.preview && model.alive() && next >= 0 && next < selected.steps)
+      onNavigate({ journey: selected, step: next, overlay: true });
+  }, []);
+  const partAt = useCallback((x: number, y: number) => latest.current.model.partAt(x, y), []);
+  // A mark in the change list shows its device, and its journey step or sample data, again.
+  const onShow = useCallback((place: StageShow) => {
+    const { model, onNavigate, preview } = latest.current;
+    preview.onDevice?.(place.device);
+    if (place.device === 'tablet') preview.onOrientation?.(place.orientation ?? 'portrait');
+    if (!model.alive()) return;
+    const journey = model.journeys?.find((entry) => entry.key === place.journey);
+    const data = (place.data ?? 'full') as DataState;
+    if (journey) onNavigate({ journey, step: place.step ?? 0, overlay: true });
+    else if (!place.journey && model.preview?.includes(data)) onNavigate({ data });
+  }, []);
+  useShowPreview({
+    product,
+    app,
+    ready,
+    href: ready ? href : undefined,
+    roles: preview.roles,
+    journeys,
+    left: model.left,
+    journey: selected?.key,
+    device: preview.device ?? 'mobile',
+    orientation: preview.orientation,
+    onDevice: preview.onDevice,
+    onOrientation: preview.onOrientation,
+    dataStates: model.preview,
+    data: !selected && model.preview?.includes(data) ? data : undefined,
+    onPlay: play,
+    partAt,
+    onShow,
+    onData: (choice) => {
+      if (model.alive() && model.preview?.includes(choice)) onNavigate({ data: choice });
+    },
+    play:
+      current && (model.preview || opening)
+        ? {
+            title: current.title,
+            step,
+            total: current.steps,
+            caption: caption?.key === current.key && caption.step === step ? caption.text : '',
+            pending: !ready,
+            onStep,
+          }
+        : undefined,
+  });
+  return null;
 }

@@ -128,20 +128,4 @@ export const studioTalk: Record<LoopMoment, AgentMessage[]> = {
       'C-006’s lane branched at 1.0.1. C-012 and C-005 have merged since, so what you see is C-006 on the old Main. Catch up merges Main into its branch, then runs the checks.',
     ),
   ],
-  'fs-tablet': [
-    agent(
-      'The prototype blown up like a design tool: journeys on the left, the device in the middle, tools on top.',
-    ),
-  ],
-  'fs-overview': [
-    agent('Overview lays every screen of the app out in order. Click one to play it.'),
-  ],
-  'fs-change': [
-    you(
-      'Support wants a count of today’s notes at a glance, and a way to read a long note without opening it.',
-    ),
-    agent(
-      'I planned C-011 from your marks and your words only. Nothing is built until you say so.',
-    ),
-  ],
 };

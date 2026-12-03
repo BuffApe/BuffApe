@@ -5,7 +5,7 @@ import type { JourneyRole } from '../admin/src/prototype/views.ts';
 import { studioJourneys } from './studio-sample-journeys.ts';
 
 /** Each look is one drawn moment of the step. */
-export type SimpleLook = 'ready' | 'picker' | 'journey' | 'options' | 'problem';
+export type SimpleLook = 'ready' | 'journey' | 'console' | 'comment' | 'problem';
 
 /** The device the preview shows (wide screens; a phone shows the app itself). */
 export type SimpleDevice = 'phone' | 'tablet' | 'desktop';
@@ -32,6 +32,14 @@ export interface SimpleData {
     suggested: string;
     notes: readonly { title: string; preview: string }[];
   };
+  /** The console's journey followed by hand, and its step (from 1). */
+  following: { id: string; step: number };
+  console: {
+    title: string;
+    menu: readonly string[];
+    heading: string;
+    rows: readonly { title: string; detail: string }[];
+  };
   /** How many problems the checks found. */
   problems: number;
   problem: { path: string; line: number; message: string };
@@ -50,6 +58,17 @@ export const simpleData: SimpleData = {
   problem: { path: 'prototype/scenes.ts', line: 16, message: 'Text overflows in notes-many.' },
   journeys: studioJourneys,
   playing: { id: 'first-note', step: 3 },
+  following: { id: 'find-notes', step: 2 },
+  console: {
+    title: 'Notes console',
+    menu: ['Today', 'Support', 'Notes', 'People', 'Settings'],
+    heading: 'Pick the account',
+    rows: [
+      { title: 'Noor Haddad', detail: '7 notes · last one today' },
+      { title: 'Sam Okafor', detail: '1 note · last one on Monday' },
+      { title: 'Lena Berg', detail: 'No notes yet' },
+    ],
+  },
   screens: ['welcome', 'empty', 'write', 'suggest', 'saved'],
   app: {
     title: 'Notes',

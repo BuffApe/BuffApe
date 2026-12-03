@@ -33,9 +33,12 @@ it('draws thin scroll bars in the theme colors only, for every panel inside the 
     ([, value]) => value?.trim(),
   );
   expect(colors.length).toBeGreaterThan(2);
+  // A part is a token, transparent, or a mix of two tokens (whose parentheses hold spaces).
   for (const value of colors)
-    for (const part of value?.split(/\s+(?![^(]*\))/) ?? [])
-      expect(part).toMatch(/^(?:var\(--[a-z-]+\)|transparent)$/);
+    for (const part of value?.match(/color-mix\((?:[^()]|\([^()]*\))*\)|\S+/g) ?? [])
+      expect(part).toMatch(
+        /^(?:var\(--[a-z-]+\)|transparent|color-mix\(in srgb, var\(--[a-z-]+\) \d+%, var\(--[a-z-]+\)\))$/,
+      );
   expect(STUDIO_SCROLLBARS).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i);
 });
 

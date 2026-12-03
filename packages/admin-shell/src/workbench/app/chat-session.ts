@@ -1,4 +1,9 @@
-import { type Chat, chatSchema, workbenchApi } from '@buffcore/contracts/workbench';
+import {
+  type Attachment,
+  type Chat,
+  chatSchema,
+  workbenchApi,
+} from '@buffcore/contracts/workbench';
 import { useCallback, useRef, useState } from 'react';
 import type { StudioAppProps } from './StudioApp.tsx';
 import { endedChat } from './turn-fact.ts';
@@ -12,7 +17,11 @@ export { usePolling } from './usePolling.ts';
 /** Keep a local echo until a different stored user message arrives, independent of history length. */
 export function useEcho(
   chat: Chat,
-  post: (text: string, waitForRefresh?: false) => Promise<boolean>,
+  post: (
+    text: string,
+    waitForRefresh?: false,
+    attachments?: readonly Attachment[],
+  ) => Promise<boolean>,
 ) {
   const [echo, setEcho] = useState<{
     id: string;
@@ -25,7 +34,11 @@ export function useEcho(
   const clear = useCallback((text: string) => {
     setEcho((current) => (current?.text === text ? undefined : current));
   }, []);
-  const send = async (text: string, waitForRefresh?: false) => {
+  const send = async (
+    text: string,
+    waitForRefresh?: false,
+    attachments?: readonly Attachment[],
+  ) => {
     if (chat.state === 'running' || sending.current?.id === chat.id || pending) return false;
     const request = { id: chat.id };
     sending.current = request;
@@ -38,7 +51,12 @@ export function useEcho(
     };
     setEcho(next);
     try {
-      if (await (waitForRefresh === false ? post(text, false) : post(text))) return true;
+      const posted = attachments
+        ? post(text, waitForRefresh, attachments)
+        : waitForRefresh === false
+          ? post(text, false)
+          : post(text);
+      if (await posted) return true;
     } catch {
       // A refused or interrupted send leaves the composer draft available for retry.
     } finally {

@@ -42,6 +42,13 @@ export const planFactsSchema = z.object({
     .object({
       sections: z.record(z.string(), z.string()),
       kind: z.enum(['b2b', 'b2c']).optional(),
+      /**
+       * Each answered section in file order: its `> Summary:` lines (the studio's short form) and
+       * its whole Markdown, for reading. Shown as text, never as HTML.
+       */
+      parts: z
+        .array(z.object({ heading: z.string(), summary: z.array(z.string()), text: z.string() }))
+        .optional(),
     })
     .nullable(),
   milestones: z.array(z.object({ name: z.string(), changes: z.array(z.string()) })),

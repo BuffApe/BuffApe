@@ -1,4 +1,5 @@
-import type { Chat } from '@buffcore/contracts/workbench';
+import type { Attachment, Chat } from '@buffcore/contracts/workbench';
+import type { Mark } from '../marks/marks.ts';
 import type { StudioAgentPanel } from '../types.ts';
 import type { PanelMessage } from './panelLines.ts';
 
@@ -45,7 +46,27 @@ export interface TurnControls {
     onUnqueue?: () => void;
     context?: string;
     focus?: number;
+    /** The card of a message of marks while it waits for the turn to end. */
+    card?: MarksCard;
+    /** Sends one message of marks now, or queues it as one card while a turn runs. */
+    onMarks?: (message: MarksMessage) => void;
   };
+}
+
+/** What the queued card of a message of marks shows. */
+export interface MarksCard {
+  change: string;
+  version: string;
+  marks: readonly Mark[];
+  pictures: number;
+}
+/** One message for every mark: its words, a picture of each marked screen, and its card. */
+export interface MarksMessage {
+  text: string;
+  attachments: readonly Attachment[];
+  card: MarksCard;
+  /** Called once it went: the sheet is cleared. */
+  sent: () => void;
 }
 
 export type AskAnswer = 'once' | 'always' | 'deny';

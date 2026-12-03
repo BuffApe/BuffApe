@@ -24,6 +24,8 @@ export interface PlanningData {
   answer?: boolean;
   talk: readonly AgentMessage[];
   facts: StudioState;
+  /** The commands the pages show as code (Plan's foot names `ape add`), so the data check reads them. */
+  code: readonly string[];
 }
 export type StudioPlanningProps = PlanningData & { state: PlanningState };
 
@@ -123,6 +125,7 @@ export function planningData(state: PlanningState): PlanningData {
     ...definition,
     sample: definition.sample ?? sample,
     talk: definition.talk ?? [],
+    code: ['ape add'],
     facts: {
       product: sample.product,
       agents: { file: null, found: [] },

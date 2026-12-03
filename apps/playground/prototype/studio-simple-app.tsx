@@ -125,3 +125,43 @@ export function DrawnNotes({ screen, app }: { screen: Screen; app: SimpleData['a
     </>
   );
 }
+
+/** The console the team uses, as the sample draws it: its menu and the screen a step shows. */
+export function DrawnConsole({ console: drawn }: { console: SimpleData['console'] }) {
+  return (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'calc(var(--width-margin) * .5) minmax(0, 1fr)',
+        blockSize: '100%',
+        background: 'var(--surface-page)',
+      }}
+    >
+      <nav
+        style={{
+          display: 'grid',
+          alignContent: 'start',
+          gap: 'var(--space-2)',
+          padding: 'var(--space-4)',
+          borderInlineEnd: 'var(--border-width-hairline) solid var(--border-hairline)',
+        }}
+      >
+        <strong style={{ ...line, color: 'var(--text-strong)' }}>{drawn.title}</strong>
+        {drawn.menu.map((item) => (
+          <span key={item} style={captionText}>
+            {item}
+          </span>
+        ))}
+      </nav>
+      <div style={{ padding: 'var(--space-6)', display: 'grid', gap: 'var(--space-3)' }}>
+        <div style={heading}>{drawn.heading}</div>
+        {drawn.rows.map((row) => (
+          <Card key={row.title}>
+            <strong style={{ ...line, color: 'var(--text-strong)' }}>{row.title}</strong>
+            <span style={captionText}>{row.detail}</span>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}

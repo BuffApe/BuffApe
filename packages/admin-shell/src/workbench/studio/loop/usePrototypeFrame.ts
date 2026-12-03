@@ -5,6 +5,7 @@ import {
   type PrototypeShow,
   watchPrototypeDocument,
 } from './prototype-document.ts';
+import type { PrototypePart } from './prototype-part.ts';
 import { useAddressRetry, useExpiredRetry } from './prototype-retry.ts';
 
 /** The session owns document changes; React only publishes its current navigation's answer. */
@@ -73,5 +74,8 @@ export function usePrototypeFrame(
     /** Sends the choice to the running app; false when it could not, and the frame must reload. */
     show: (choice: PrototypeShow) => session.current?.show(choice) ?? false,
     fail: (status?: FrameFailure) => session.current?.fail(status),
+    /** The part of the running app at (x, y) of its page: a name and a box, or undefined. */
+    partAt: (x: number, y: number) =>
+      session.current?.partAt(x, y) ?? Promise.resolve<PrototypePart | undefined>(undefined),
   };
 }

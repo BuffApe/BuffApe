@@ -112,8 +112,11 @@ export function useChat(
   const scope = chatScope(page, change);
   const id = selected[scope] ?? (state && openChatFor(state, page, change)?.id);
   const { chat, trouble, refresh } = useChatRead(props, id);
-  const send: StudioActions['send'] = async (id, text) => {
-    const result = await actions.send(id, text, false);
+  const send: StudioActions['send'] = async (id, text, _wait, attachments) => {
+    // Only a message of marks carries pictures; every other send keeps its three arguments.
+    const result = await (attachments
+      ? actions.send(id, text, false, attachments)
+      : actions.send(id, text, false));
     void refresh();
     return result;
   };
@@ -139,12 +142,13 @@ export function useChat(
       ? t(`studio.work.reason.${prerequisite.status}`)
       : undefined;
   const blocked = isUnready(state, active.agent) || !!blockingReason;
-  const echo = useEcho(active, async (text, waitForRefresh) => {
+  const echo = useEcho(active, async (text, waitForRefresh, attachments) => {
     if (blockingReason) return false;
     if (active.work === 'coding')
       return sendTo({ page, work: 'coding', change: active.change }, text);
     const target = id ?? (await newChat())?.id;
     if (!target) return false;
+    if (attachments) return !!(await send(target, text, waitForRefresh, attachments));
     return !!(await (waitForRefresh === false ? send(target, text, false) : send(target, text)));
   });
   const rights = state?.viewer?.rights;
@@ -158,7 +162,8 @@ export function useChat(
   const draft = useTurnDraft(
     id || `page:${scope}`,
     blocked ? 'failed' : echo.chat.state,
-    echo.send,
+    (text, attachments) =>
+      attachments ? echo.send(text, undefined, attachments) : echo.send(text),
     {
       owner: props.fetch ?? globalThis.fetch,
       fallback: `page:${scope}`,

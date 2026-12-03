@@ -430,8 +430,9 @@ async function fixture(
 }
 type StudioBrowserPage = Awaited<ReturnType<Browser['newPage']>>;
 const appFrame = (page: StudioBrowserPage) => page.frameLocator('[data-prototype-home]');
+/** The workspace once the running app answered and listed what it plays. */
 const readyPicker = (page: StudioBrowserPage) =>
-  page.locator('[data-journey-picker]:enabled:not([aria-disabled="true"])');
+  page.locator('[data-section="app"][data-app-ready]');
 async function paneChallenge(page: StudioBrowserPage) {
   const frame = await (await page.locator('[data-prototype-home]').elementHandle())?.contentFrame();
   if (!frame) throw new Error('No app frame');
@@ -484,10 +485,13 @@ const focusedName = (page: StudioBrowserPage) =>
     );
   });
 
+/** The journeys: on the left of a wide studio, in a sheet from the foot bar of a phone-wide one. */
 async function showJourneys(page: StudioBrowserPage) {
-  const picker = readyPicker(page);
-  await picker.waitFor();
-  if ((await picker.getAttribute('aria-expanded')) !== 'true') await picker.click();
+  await readyPicker(page).waitFor();
+  const foot = page.locator('[data-workspace-foot]');
+  const sheet = page.getByRole('dialog', { name: 'Journeys and screens' });
+  if ((await foot.count()) && !(await sheet.count()))
+    await foot.getByRole('button', { name: 'Journeys' }).click();
 }
 
 async function touchTargets(buttons: ReturnType<StudioBrowserPage['locator']>, width: number) {
@@ -1144,11 +1148,9 @@ describe('the product home inside the actual studio frame, across two real origi
         if (font === 'wide')
           await f.page.addStyleTag({ content: '* { font-family: monospace !important; }' });
         expect(await picker.count()).toBe(1);
-        await picker.focus();
-        await f.page.keyboard.press('Enter');
+        // The journeys are on the left: no menu to open first.
         const first = f.page.locator('[data-journey-choice]').first();
         await first.waitFor();
-        expect(await first.getAttribute('title')).toBe(await first.textContent());
         await first.click();
         await appFrame(f.page).locator('[data-real-screen="sign-in"]').waitFor();
         const player = f.page.locator('[data-preview-player]');
@@ -1399,6 +1401,17 @@ describe('the product home inside the actual studio frame, across two real origi
   it('keeps the full-height preview in the first screen across locales and text sizes', async () => {
     const f = await fixture('notes');
     try {
+      // A plan with more journeys than the left side has room for.
+      const plan = f.state.plan;
+      if (plan)
+        plan.journeys = [
+          ...(plan.journeys ?? []),
+          ...['Guest', 'Editor', 'Viewer'].map((role) => ({
+            role,
+            where: 'app' as const,
+            names: ['First', 'Second', 'Third', 'Fourth'].map((n) => `${role} ${n}`),
+          })),
+        ];
       await f.page.setViewportSize({ width: 1440, height: 900 });
       for (const locale of ['en', 'es', 'en-XA']) {
         for (const scale of [100, 125]) {
@@ -1408,11 +1421,28 @@ describe('the product home inside the actual studio frame, across two real origi
             content: `html { font-size: ${scale}% !important; } * { font-family: monospace !important; }`,
           });
           const box = await f.page.locator('[data-preview-device]').boundingBox();
-          const bar = await f.page.locator('[data-prototype-header]').boundingBox();
+          const bar = await f.page.locator('[data-workspace-bar]').boundingBox();
           expect(box?.height).toBeGreaterThan(500);
           expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(900);
           expect(box?.y).toBeGreaterThan((bar?.y ?? 0) + (bar?.height ?? 0));
           expect(await f.page.evaluate(() => document.documentElement.scrollWidth)).toBe(1440);
+          // The workspace fits the window: the list scrolls inside, the sample data stays at
+          // its foot, and a journey's step bar shows under the device.
+          await f.page.locator('[data-journey-choice]').first().click();
+          await f.page.locator('[data-preview-player]').waitFor();
+          for (const part of [
+            '[data-section="app"]',
+            '[data-workspace-left] select',
+            '[data-preview-player]',
+          ]) {
+            const shown = await f.page.locator(part).boundingBox();
+            expect((shown?.y ?? 0) + (shown?.height ?? 0), part).toBeLessThanOrEqual(900);
+          }
+          expect(
+            await f.page
+              .locator('[data-workspace-list]')
+              .evaluate((list) => list.scrollHeight > list.clientHeight),
+          ).toBe(true);
         }
       }
     } finally {
@@ -1440,7 +1470,7 @@ describe('the product home inside the actual studio frame, across two real origi
               const frame = await handle?.contentFrame();
               if (!frame) throw new Error('No Notes home');
               await frame.locator('[data-testid="prototype-app"]').waitFor();
-              const row = await f.page.locator('[data-prototype-header]').boundingBox();
+              const row = await f.page.locator('[data-workspace-bar]').boundingBox();
               const parentContrast = await unreadableText(f.page);
               const appContrast = await unreadableText(frame);
               expect(appContrast).toEqual([]);
@@ -1461,7 +1491,7 @@ describe('the product home inside the actual studio frame, across two real origi
               });
             }
             if (width === 1280) {
-              const row = await f.page.locator('[data-prototype-header]').boundingBox();
+              const row = await f.page.locator('[data-workspace-bar]').boundingBox();
               expect((row?.y ?? 0) + (row?.height ?? 0)).toBeLessThanOrEqual(800);
             }
           }
@@ -1830,7 +1860,6 @@ describe('the product home inside the actual studio frame, across two real origi
       await f.open();
       await readyPicker(f.page).waitFor();
       expect(await f.page.getByText('The app needs its own tab', { exact: true }).count()).toBe(0);
-      await f.page.getByRole('button', { name: 'Preview options' }).click();
       await f.page.getByRole('button', { name: 'Trouble signing in?', exact: true }).click();
       await f.page.getByText('The app needs its own tab', { exact: true }).waitFor();
       expect(await f.page.locator('[data-prototype-home]').count()).toBe(1);
@@ -1845,27 +1874,26 @@ describe('the product home inside the actual studio frame, across two real origi
     }
   });
 
-  it('SS-A review: the phone journey sheet wraps Tab both ways and Escape restores the picker', async () => {
+  it('SS-A review: the phone journey sheet keeps Tab inside it and Escape restores its opener', async () => {
     const f = await fixture('notes');
     try {
       await f.page.setViewportSize({ width: 390, height: 844 });
       await f.open();
-      const picker = readyPicker(f.page);
-      await picker.waitFor();
-      await picker.press('Enter');
-      const sheet = f.page.getByRole('dialog', { name: 'Try a journey' });
-      const close = sheet.getByRole('button', { name: 'Close' });
-      const last = sheet.locator('[data-journey-choice]').last();
+      await readyPicker(f.page).waitFor();
+      const opener = f.page
+        .locator('[data-workspace-foot]')
+        .getByRole('button', { name: 'Journeys' });
+      await opener.press('Enter');
+      const sheet = f.page.getByRole('dialog', { name: 'Journeys and screens' });
       await sheet.waitFor();
-      await f.page.keyboard.press('Shift+Tab');
-      expect(await last.evaluate((node) => node === document.activeElement)).toBe(true);
-      await f.page.keyboard.press('Tab');
-      expect(await close.evaluate((node) => node === document.activeElement)).toBe(true);
-      await f.page.keyboard.press('Shift+Tab');
-      expect(await last.evaluate((node) => node === document.activeElement)).toBe(true);
+      const inside = () => sheet.evaluate((node) => node.contains(document.activeElement));
+      for (const key of ['Shift+Tab', 'Tab', 'Shift+Tab', 'Shift+Tab']) {
+        await f.page.keyboard.press(key);
+        expect(await inside()).toBe(true);
+      }
       await f.page.keyboard.press('Escape');
       await sheet.waitFor({ state: 'hidden' });
-      expect(await picker.evaluate((node) => node === document.activeElement)).toBe(true);
+      expect(await opener.evaluate((node) => node === document.activeElement)).toBe(true);
     } finally {
       await f.close();
     }
@@ -1878,9 +1906,6 @@ describe('the product home inside the actual studio frame, across two real origi
           'Next',
           'Back',
           'one step',
-          'picker',
-          'data',
-          'help',
           'Compare',
           'heading',
           'ready version',
@@ -1893,7 +1918,7 @@ describe('the product home inside the actual studio frame, across two real origi
   )(
     'SS-A focus rule 1: advances focus when $control becomes unavailable at $width px',
     async ({ width, control }) => {
-      const f = await fixture(['picker', 'data', 'help'].includes(control) ? 'notes' : 'ready');
+      const f = await fixture('ready');
       try {
         const { page } = f;
         const record = loopFacts().versions?.[0];
@@ -1903,14 +1928,13 @@ describe('the product home inside the actual studio frame, across two real origi
         record.versions.push({ ...latest, version: 3 });
         f.state.versions = [record];
         await page.setViewportSize({ width, height: 900 });
-        if (['picker', 'data', 'help'].includes(control)) await page.clock.install();
         await f.open();
         await readyPicker(page).waitFor();
-        const picker = page.locator('[data-journey-picker]');
-        const options = page.getByRole('button', { name: 'Preview options' });
+        // With nothing after it, focus goes to the workspace bar's first control.
+        const toolbar = page.locator('[data-workspace-bar] button').first();
         const compare = page.getByRole('button', { name: 'Compare', exact: true });
         const player = page.getByRole('region', { name: 'The journey playing' });
-        let destination = picker;
+        let destination = toolbar;
         if (control === 'Next' || control === 'Back' || control === 'one step') {
           await showJourneys(page);
           await page.locator('[data-journey-choice="j1"]').press('Enter');
@@ -1927,12 +1951,23 @@ describe('the product home inside the actual studio frame, across two real origi
             )?.contentFrame();
             if (!frame) throw new Error('No app frame');
             await frame.goto(frame.url(), { waitUntil: 'domcontentloaded' });
-            await player.getByText('Step 1 of 1').waitFor();
+            await player.getByText(/Step 1 of 1$/).waitFor();
             expect(await next.isDisabled()).toBe(true);
             expect(await back.isDisabled()).toBe(true);
+            // A phone's foot bar keeps Changes after the step's buttons.
+            if (width === 390) destination = page.getByRole('button', { name: 'Changes' });
           } else {
             const activated = control === 'Next' ? next : back;
-            destination = control === 'Next' ? back : next;
+            // Focus goes on to the next control still there: Play after Back on a wide studio,
+            // Changes after Next in a phone's foot bar.
+            destination =
+              control === 'Next'
+                ? width === 390
+                  ? page.getByRole('button', { name: 'Changes' })
+                  : back
+                : width === 390
+                  ? next
+                  : player.getByRole('button', { name: 'Play the steps' });
             await activated.press('Enter');
             await readyPicker(page).waitFor();
             expect(await activated.isDisabled()).toBe(true);
@@ -1975,7 +2010,7 @@ describe('the product home inside the actual studio frame, across two real origi
             f.state.stack,
           );
           await expect.poll(() => snapshot.isDisabled()).toBe(true);
-          destination = readyPicker(page);
+          destination = toolbar;
         } else if (control === 'pair') {
           await compare.press('Enter');
           const from = page.getByRole('combobox', { name: 'Compare from' });
@@ -1986,41 +2021,6 @@ describe('the product home inside the actual studio frame, across two real origi
           );
           await expect.poll(() => from.isDisabled()).toBe(true);
           destination = page.getByRole('button', { name: /Close compare/ });
-        } else {
-          if (control === 'picker') {
-            await showJourneys(page);
-            const choice = page.locator('[data-journey-choice]').first();
-            await choice.focus();
-            expect(await hasFocus(choice)).toBe(true);
-            destination =
-              width === 390
-                ? page
-                    .getByRole('dialog', { name: 'Try a journey' })
-                    .getByRole('button', { name: 'Close' })
-                : options;
-          } else {
-            await options.press('Enter');
-            const helpItem = page.getByRole('button', { name: 'Trouble signing in?' });
-            if (control === 'data') {
-              const full = page.getByRole('button', { name: 'Full', exact: true });
-              await full.focus();
-              expect(await hasFocus(full)).toBe(true);
-              destination = helpItem;
-            } else {
-              await helpItem.press('Enter');
-              const help = page.getByRole('dialog', { name: 'Trouble signing in?' });
-              await help.getByRole('link', { name: 'Open app in new tab' }).focus();
-              destination = help.getByRole('button', { name: 'Close' });
-            }
-          }
-          f.hangNextDocument();
-          const frame = await (
-            await page.locator('[data-prototype-home]').elementHandle()
-          )?.contentFrame();
-          if (!frame) throw new Error('No app frame');
-          await frame.goto(frame.url(), { waitUntil: 'domcontentloaded' });
-          await page.clock.runFor(12_000);
-          await page.getByText('The app did not load here', { exact: true }).waitFor();
         }
         expect
           .soft(
@@ -2039,9 +2039,6 @@ describe('the product home inside the actual studio frame, across two real origi
     [390, 1440].flatMap((width) =>
       (
         [
-          ['Try a journey', 'Try a journey'],
-          ['Preview options', 'Preview options'],
-          ['Preview options', 'Trouble signing in?'],
           ['Compare', 'Compare the versions'],
           ['Compare v1 with v3', 'Compare the versions'],
         ] as const
@@ -2060,22 +2057,8 @@ describe('the product home inside the actual studio frame, across two real origi
         expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
         const trigger = page.getByRole('button', { name: opener, exact: true });
         await clickWithoutFocus(trigger, width === 390);
-        if (panel === 'Trouble signing in?') {
-          const options = page.getByRole(width === 390 ? 'dialog' : 'region', {
-            name: 'Preview options',
-          });
-          await options.waitFor();
-          expect(await hasFocus(options)).toBe(true);
-          await clickWithoutFocus(
-            page.getByRole('button', { name: panel, exact: true }),
-            width === 390,
-          );
-        }
-        const modal =
-          panel === 'Trouble signing in?' || (width === 390 && panel !== 'Compare the versions');
-        const content = page.getByRole(modal ? 'dialog' : 'region', { name: panel });
+        const content = page.getByRole('region', { name: panel });
         await content.waitFor();
-        if (panel === 'Trouble signing in?') expect(await hasFocus(content)).toBe(true);
         await page.keyboard.press('Escape');
         await expect.poll(() => content.count(), { timeout: 900 }).toBe(0);
         expect(await hasFocus(trigger)).toBe(true);
@@ -2086,9 +2069,6 @@ describe('the product home inside the actual studio frame, across two real origi
   );
 
   it.each([
-    ['Try a journey', 'journeys'],
-    ['Preview options', 'options'],
-    ['Preview options', 'signin'],
     ['Compare', 'compare'],
     ['Compare v1 with v3', 'compare'],
   ])(
@@ -2127,90 +2107,6 @@ describe('the product home inside the actual studio frame, across two real origi
     },
   );
 
-  it('SSA-2 returns focus when the Preview options opener closes the panel', async () => {
-    const f = await fixture('notes');
-    try {
-      const { page } = f;
-      await page.setViewportSize({ width: 1440, height: 900 });
-      await f.open();
-      const opener = page.getByRole('button', { name: 'Preview options', exact: true });
-      const options = page.getByRole('region', { name: 'Preview options', exact: true });
-      await clickWithoutFocus(opener, false);
-      await options.getByRole('button', { name: 'Trouble signing in?' }).focus();
-      await clickWithoutFocus(opener, false);
-      expect(await options.count()).toBe(0);
-      expect(await hasFocus(opener)).toBe(true);
-      for (const width of [390, 1440]) {
-        await page.setViewportSize({ width, height: 900 });
-        await waitForLayout(page, width);
-        expect(await hasFocus(opener)).toBe(true);
-      }
-    } finally {
-      await f.close();
-    }
-  });
-
-  it.each([390, 1440])(
-    'SSA-2 fix returns focus after an outside pointer click at %i px',
-    async (width) => {
-      const f = await fixture('notes');
-      try {
-        const { page } = f;
-        await page.setViewportSize({ width, height: 900 });
-        await f.open();
-        const opener = page.getByRole('button', { name: 'Preview options', exact: true });
-        const options = page.locator('#studio-prototype-panel-options');
-        await opener.click();
-        await options.waitFor();
-        expect(await hasFocus(options)).toBe(true);
-        if (width === 390) await page.touchscreen.tap(8, 8);
-        else
-          await page
-            .getByRole('region', { name: 'Versions and approval' })
-            .getByRole('status')
-            .click();
-        expect(await options.count()).toBe(0);
-        await expect.poll(() => hasFocus(opener)).toBe(true);
-
-        if (width === 1440) {
-          await opener.click();
-          const theme = page.getByRole('button', { name: 'Dark mode', exact: true });
-          await theme.click();
-          await page.evaluate(() => new Promise<void>((done) => setTimeout(done, 0)));
-          expect(await options.count()).toBe(0);
-          expect(await hasFocus(theme)).toBe(true);
-        }
-      } finally {
-        await f.close();
-      }
-    },
-  );
-
-  it('SSA-2 last fix restores the Preview options opener after a canceled outside touch', async () => {
-    const f = await fixture('notes');
-    try {
-      const { page } = f;
-      await page.setViewportSize({ width: 390, height: 900 });
-      await f.open();
-      const opener = page.getByRole('button', { name: 'Preview options', exact: true });
-      const options = page.getByRole('dialog', { name: 'Preview options', exact: true });
-      await opener.tap();
-      expect(await hasFocus(options)).toBe(true);
-
-      const touch = await page.context().newCDPSession(page);
-      await touch.send('Input.dispatchTouchEvent', {
-        type: 'touchStart',
-        touchPoints: [{ x: 8, y: 8 }],
-      });
-      expect(await options.count()).toBe(0);
-      expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
-      await touch.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
-      await expect.poll(() => hasFocus(opener)).toBe(true);
-    } finally {
-      await f.close();
-    }
-  });
-
   it('SSA-2 keeps the same iframe, typed draft and scroll through both layout switches', async () => {
     const f = await fixture('notes');
     try {
@@ -2218,8 +2114,9 @@ describe('the product home inside the actual studio frame, across two real origi
       await page.setViewportSize({ width: 1440, height: 640 });
       await f.open();
       await readyPicker(page).waitFor();
-      await page.getByRole('button', { name: 'Preview options' }).click();
-      await page.getByRole('button', { name: 'Full', exact: true }).click();
+      const data = page.getByRole('combobox', { name: 'Sample data' });
+      await data.selectOption('empty');
+      await data.selectOption('full');
       const field = appFrame(page).getByRole('textbox', { name: 'Write a note' });
       await appFrame(page).getByText('Groceries for Sunday', { exact: true }).waitFor();
       await field.click();
@@ -2275,13 +2172,12 @@ describe('the product home inside the actual studio frame, across two real origi
       expect(await hasFocus(composer)).toBe(true);
       await agentTab.press('Home');
       expect(await hasFocus(pageTab)).toBe(true);
-      const options = page.getByRole('button', { name: 'Preview options' });
-      await options.press('Enter');
-      await page.keyboard.press('Escape');
+      const tool = page.getByRole('button', { name: 'Select: use the app (V)' });
+      await tool.focus();
       for (const width of [1440, 390]) {
         await page.setViewportSize({ width, height: 900 });
         await waitForLayout(page, width);
-        expect(await hasFocus(options)).toBe(true);
+        expect(await hasFocus(tool)).toBe(true);
       }
       expect(await pageTab.getAttribute('aria-selected')).toBe('true');
       expect(await page.getByRole('tabpanel', { name: 'Page' }).isVisible()).toBe(true);
@@ -2386,13 +2282,12 @@ describe('the product home inside the actual studio frame, across two real origi
       await expect.poll(() => hasFocus(composer)).toBe(true);
       const pageTab = page.getByRole('tab', { name: 'Page' });
       await pageTab.tap();
-      const options = page.getByRole('button', { name: 'Preview options' });
-      await options.press('Enter');
-      await page.keyboard.press('Escape');
+      const tool = page.getByRole('button', { name: 'Select: use the app (V)' });
+      await tool.focus();
       await page.setViewportSize({ width: 1440, height: 900 });
       await waitForLayout(page, 1440);
       await composer.waitFor();
-      expect(await hasFocus(options)).toBe(true);
+      expect(await hasFocus(tool)).toBe(true);
       await page.setViewportSize({ width: 390, height: 900 });
       await waitForLayout(page, 390);
       expect(await pageTab.getAttribute('aria-selected')).toBe('true');
@@ -2533,12 +2428,7 @@ describe('the product home inside the actual studio frame, across two real origi
   });
 
   it('SS-A focus rule 2: leaves, escapes and chooses across every panel at 390 and 1440 px', async () => {
-    const cases = [
-      'Try a journey',
-      'Preview options',
-      'Trouble signing in?',
-      'Compare the versions',
-    ] as const;
+    const cases = ['Compare the versions'] as const;
     for (const width of [390, 1440]) {
       for (const name of cases) {
         const f = await fixture('notes');
@@ -2551,24 +2441,15 @@ describe('the product home inside the actual studio frame, across two real origi
           record.versions.push({ ...latest, version: 3 });
           f.state.versions = [record];
           await page.setViewportSize({ width, height: 900 });
-          const modal =
-            name === 'Trouble signing in?' || (width === 390 && name !== 'Compare the versions');
           for (const action of ['Escape', 'choose', 'Tab', 'Shift+Tab'] as const) {
             await f.open();
             await readyPicker(page).waitFor();
-            const label =
-              name === 'Compare the versions'
-                ? action === 'Escape'
-                  ? 'Compare v1 with v3'
-                  : 'Compare'
-                : name === 'Trouble signing in?'
-                  ? 'Preview options'
-                  : name;
-            const trigger = page.getByRole('button', { name: label, exact: true });
+            const trigger = page.getByRole('button', {
+              name: action === 'Escape' ? 'Compare v1 with v3' : 'Compare',
+              exact: true,
+            });
             await trigger.press('Enter');
-            if (name === 'Trouble signing in?')
-              await page.getByRole('button', { name }).press('Enter');
-            const panel = page.getByRole(modal ? 'dialog' : 'region', { name });
+            const panel = page.getByRole('region', { name });
             await panel.waitFor();
             const buttons = panel.getByRole('button');
             let destination = trigger;
@@ -2576,52 +2457,15 @@ describe('the product home inside the actual studio frame, across two real origi
               await buttons.first().focus();
               await page.keyboard.press('Escape');
             } else if (action === 'choose') {
-              if (name === 'Trouble signing in?') {
-                const popup = page.waitForEvent('popup');
-                await panel.getByRole('link', { name: 'Open app in new tab' }).press('Enter');
-                await (await popup).close();
-              } else if (name === 'Try a journey') {
-                destination = page.locator('[data-journey-picker]');
-                const frame = page.locator('[data-prototype-home]');
-                const address = await frame.getAttribute('src');
-                await panel.locator('[data-journey-choice]').first().press('Enter');
-                // The running app is told the journey: no reload, and the picker keeps focus.
-                await page.locator('[data-preview-player]').waitFor();
-                expect.soft(await frame.getAttribute('src')).toBe(address);
-                expect.soft(await destination.isEnabled()).toBe(true);
-              } else {
-                await (name === 'Preview options'
-                  ? panel.getByRole('button', { name: 'Empty' })
-                  : buttons.last()
-                ).press('Enter');
-              }
-            } else if (modal) {
-              // Tab stays in a modal. Move focus as a host control can when the modal loses its scope.
-              destination = page.getByRole('button', { name: 'Approve', exact: true });
-              await buttons.first().focus();
-              await destination.focus();
+              await buttons.last().press('Enter');
             } else if (action === 'Shift+Tab') {
-              if (name === 'Compare the versions') {
-                await panel.getByRole('combobox', { name: 'Compare from' }).focus();
-              } else {
-                await buttons.first().focus();
-                await page.keyboard.press('Shift+Tab');
-                expect.soft(await hasFocus(trigger), `${width} px / ${name} / trigger`).toBe(true);
-              }
-              destination =
-                name === 'Preview options'
-                  ? readyPicker(page)
-                  : page.getByRole('button', { name: 'Approve', exact: true });
+              await panel.getByRole('combobox', { name: 'Compare from' }).focus();
+              destination = page.getByRole('button', { name: 'Approve', exact: true });
               await page.keyboard.press('Shift+Tab');
             } else {
               await buttons.last().focus();
               await page.keyboard.press('Tab');
-              destination =
-                name === 'Try a journey'
-                  ? page.getByRole('button', { name: 'Preview options' })
-                  : name === 'Preview options'
-                    ? page.locator('[data-prototype-home]')
-                    : page.getByRole('button', { name: 'Take snapshot', exact: true });
+              destination = page.getByRole('button', { name: 'Take snapshot', exact: true });
             }
             const outcome = `${width} px / ${name} / ${action}`;
             await expect.poll(() => panel.count(), { message: outcome, timeout: 800 }).toBe(0);
@@ -2656,34 +2500,6 @@ describe('the product home inside the actual studio frame, across two real origi
       await f.close();
     }
   });
-
-  it.each([390, 1440])(
-    'SS-A review: preview options has the drawn rows at %i px',
-    async (width) => {
-      const f = await fixture('notes');
-      try {
-        await f.page.setViewportSize({ width, height: 900 });
-        await f.open();
-        await readyPicker(f.page).waitFor();
-        await f.page.getByRole('button', { name: 'Preview options' }).click();
-        const menu = f.page.getByRole(width === 390 ? 'dialog' : 'region', {
-          name: 'Preview options',
-        });
-        const buttons = await menu.getByRole('button').allTextContents();
-        expect(buttons.filter(Boolean)).toEqual([
-          ...(width === 1440 ? ['Phone', 'Tablet', 'Desktop'] : []),
-          'Full',
-          'Empty',
-          'Loading',
-          'Could not load',
-          'Trouble signing in?',
-        ]);
-        expect(await menu.getByRole('link').count()).toBe(0);
-      } finally {
-        await f.close();
-      }
-    },
-  );
 
   it.each(['', 'journey=', 'journey=unknown'])(
     'the app home stays usable for an absent or unknown journey: %s',
@@ -2799,9 +2615,11 @@ describe('the product home inside the actual studio frame, across two real origi
       expect(
         await frame.evaluate((element) => getComputedStyle(element).borderBlockStartWidth),
       ).toBe('0px');
+      // The device choice stays at phone width, as icons at the touch size.
+      await touchTargets(f.page.getByRole('group', { name: 'Device' }).getByRole('button'), 390);
       await showJourneys(f.page);
-      const journeys = f.page.getByRole('dialog', { name: 'Try a journey' });
-      await journeys.getByRole('heading', { name: 'For Member' }).waitFor();
+      const journeys = f.page.getByRole('dialog', { name: 'Journeys and screens' });
+      await journeys.locator('[data-journey-choice]').first().waitFor();
       await touchTargets(journeys.getByRole('button'), 390);
       await journeys.locator('[data-journey-choice]').first().click();
       const player = f.page.getByRole('region', { name: 'The journey playing' });
@@ -2814,11 +2632,6 @@ describe('the product home inside the actual studio frame, across two real origi
       expect(bar.y).toBeGreaterThanOrEqual(device.y + device.height);
       expect(bar.x + bar.width).toBeLessThanOrEqual(390);
       expect(await f.page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
-      await f.page.getByRole('button', { name: 'Preview options' }).click();
-      const options = f.page.getByRole('dialog', { name: 'Preview options' });
-      expect(await options.getByRole('region', { name: 'Device' }).count()).toBe(0);
-      await touchTargets(options.getByRole('button'), 390);
-      await options.getByRole('button', { name: 'Close' }).click();
       await f.page.getByRole('tab', { name: 'Agent' }).click();
       await touchTargets(f.page.getByRole('button', { name: 'Send' }), 390);
     } finally {
@@ -2833,24 +2646,17 @@ describe('the product home inside the actual studio frame, across two real origi
       await f.open();
       await readyPicker(f.page).waitFor();
       const preview = f.page.locator('[data-preview-device]');
-      const options = f.page.getByRole('button', { name: 'Preview options' });
-      await options.click();
-      await f.page.getByRole('button', { name: 'Tablet', exact: true }).click();
+      const devices = f.page.getByRole('group', { name: 'Device' });
+      await devices.getByRole('button', { name: 'Tablet', exact: true }).click();
       expect(await preview.getAttribute('data-preview-device')).toBe('tablet');
-      await options.click();
-      await f.page.getByRole('button', { name: 'Desktop', exact: true }).click();
+      await devices.getByRole('button', { name: 'Desktop', exact: true }).click();
       const device = await preview.boundingBox();
       expect(await preview.getAttribute('data-preview-device')).toBe('desktop');
-      expect(device?.height).toBeGreaterThan(440);
-      for (const [label, data] of [
-        ['Empty', 'empty'],
-        ['Loading', 'loading'],
-        ['Could not load', 'error'],
-        ['Full', 'full'],
-      ]) {
+      // The journeys take the left, so the desktop is zoomed into the room beside them.
+      expect(device?.height).toBeGreaterThan(400);
+      for (const data of ['empty', 'loading', 'error', 'full']) {
         const address = await f.page.locator('[data-prototype-home]').getAttribute('src');
-        await options.click();
-        await f.page.getByRole('button', { name: label, exact: true }).click();
+        await f.page.getByRole('combobox', { name: 'Sample data' }).selectOption(data);
         await readyPicker(f.page).waitFor();
         // The running app is told the seed: the same document, its address unchanged.
         expect(await f.page.locator('[data-prototype-home]').getAttribute('src')).toBe(address);

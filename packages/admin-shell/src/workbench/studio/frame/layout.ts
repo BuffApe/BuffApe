@@ -32,6 +32,10 @@ export function useLayout(forced?: FrameLayout, viewportFallback = false) {
 }
 
 export const PrototypeFrameNarrow = createContext<boolean | undefined>(undefined);
+/** Shows one of the frame's panes on a phone-wide studio (the agent's, for the page's Changes). */
+export const StudioPaneContext = createContext<((pane: 'page' | 'agent') => void) | undefined>(
+  undefined,
+);
 
 export function usePrototypeNarrow() {
   const viewport = useNarrow(NARROW_BELOW);

@@ -2,12 +2,14 @@
 // and how the three regions sit at each width, English, Spanish and en-XA (no plain English).
 import { createI18n } from '@buffcore/i18n';
 import { I18nProvider } from '@buffcore/i18n/react';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { useContext } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { adminCatalog } from '../../../i18n/index.ts';
 import { plainEnglish } from '../../../test/helpers.tsx';
 import { studioCatalog } from '../i18n/index.ts';
 import type { StudioFrameProps } from '../types.ts';
+import { StudioPaneContext } from './layout.ts';
 import { StudioFrame } from './StudioFrame.tsx';
 
 const props: StudioFrameProps = {
@@ -168,6 +170,33 @@ describe('the agent’s panel and the widths', () => {
     expect(screen.queryByText('Milestones, changes, extensions')).toBeNull();
     // Every row is still reachable, by its name.
     expect(screen.getByRole('button', { name: 'Journeys' })).toBeTruthy();
+  });
+
+  it('folds the rail to its icons on the Prototype at full width, to give the device room', () => {
+    renderFrame({ layout: 'wide', page: 'prototype', rail: { form: 'loop', stage: 'prototype' } });
+    expect(screen.getByRole('navigation', { name: 'The loop' }).style.width).toBe(
+      'var(--width-rail-collapsed)',
+    );
+    cleanup();
+    renderFrame({ layout: 'wide' });
+    expect(screen.getByRole('navigation', { name: 'The loop' }).style.width).toBe(
+      'var(--width-rail)',
+    );
+  });
+
+  it('lets the page show the agent’s pane on a phone (the Prototype’s Changes)', () => {
+    function Changes() {
+      const show = useContext(StudioPaneContext);
+      return (
+        <button type="button" onClick={() => show?.('agent')}>
+          Changes
+        </button>
+      );
+    }
+    renderFrame({ layout: 'narrow', children: <Changes /> });
+    expect(screen.queryByRole('complementary')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Changes' }));
+    expect(screen.getByRole('complementary', { name: 'Your agent' })).toBeTruthy();
   });
 
   it('makes the three regions tabs on a phone, so the loop and the agent are reachable', () => {

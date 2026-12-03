@@ -67,7 +67,6 @@ function DesignPage({ page, sample, save, approval, view }: StudioDesignProps) {
       onDevice={tap}
       onFocus={tap}
       onMarks={tap}
-      onFullScreen={tap}
       onAction={tap}
     />
   );

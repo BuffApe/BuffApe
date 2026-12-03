@@ -9,6 +9,7 @@ import {
   prototypePlayer,
   prototypeReply,
 } from './prototype-bridge.ts';
+import { type PrototypePart, partAsker } from './prototype-part.ts';
 /** What the studio asks the framed app to show: a journey at a step, or a preview data state. */
 export type PrototypeShow = { journey?: string; step?: number; data?: string };
 /** silent: a hello and then no reply and no beat. reply: the app's reply was refused whole (see cause). */
@@ -57,6 +58,8 @@ type Input = {
  * show() on a player document    -> kept as the wanted choice; sent on the current port once alive
  * Hello again (the app reloaded) -> the wanted choice is sent again on the new port once alive
  * show() otherwise, or failed    -> false: nothing kept, the caller reloads the frame instead
+ * partAt() while alive           -> one ask on the current port; its answer (a name, a box) or none
+ * partAt() otherwise; new hello  -> undefined at once; a waiting ask settles undefined (stale port)
  * A nonce is not a capability: even one copied into name/storage cannot renew via window messages.
  * Only that hello's port carries replies/beats; the app closes it and clears its nonce on pagehide.
  */
@@ -75,7 +78,9 @@ export function watchPrototypeDocument(input: Input) {
   let sent: PrototypeShow | undefined;
   let deadline = 0;
   let timer: ReturnType<typeof setTimeout>;
+  const parts = partAsker();
   const revoke = () => {
+    parts.cancel();
     if (port) {
       port.onmessage = null;
       port.close();
@@ -165,6 +170,7 @@ export function watchPrototypeDocument(input: Input) {
       if (port !== current || phase === 'failed' || phase === 'closed') return;
       // Expiry turns controls off, but a valid late proof on this document's port can revive it.
       lapsed();
+      if (parts.receive(message.data, expected)) return;
       if (prototypePlayer(message.data, expected)) {
         player = true;
         return;
@@ -267,9 +273,15 @@ export function watchPrototypeDocument(input: Input) {
   document.addEventListener('visibilitychange', visibility);
   input.publish({});
   renew(PROTOTYPE_WAIT);
+  /** Asks the running app which part is at (x, y) of its page; undefined when it cannot say. */
+  const partAt = (x: number, y: number): Promise<PrototypePart | undefined> =>
+    port && nonce && alive()
+      ? parts.ask(port, { navigation: input.navigation, document: nonce }, x, y)
+      : Promise.resolve(undefined);
   return {
     alive,
     show,
+    partAt,
     fail,
     timedOutSilently: () => timedOutSilently,
     close: () => {

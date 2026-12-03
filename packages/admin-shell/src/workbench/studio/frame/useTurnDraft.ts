@@ -1,5 +1,6 @@
+import type { Attachment } from '@buffcore/contracts/workbench';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { TurnControls } from './panelControls.ts';
+import type { MarksCard, MarksMessage, TurnControls } from './panelControls.ts';
 
 type Draft = {
   value: string;
@@ -8,6 +9,12 @@ type Draft = {
   context?: string;
   answerKey?: string;
   focus?: number;
+  /** A message of marks: its pictures, its card while it waits, what to do once it went. */
+  attachments?: readonly Attachment[];
+  card?: MarksCard;
+  sent?: () => void;
+  /** What was in the box before a message of marks took the queue: it comes back after. */
+  typed?: string;
 };
 type Cell = { draft: Draft; restored?: string };
 type Status = 'running' | 'idle' | 'failed';
@@ -25,7 +32,7 @@ const studios = new WeakMap<object, Map<string, Cell>>();
 export function useTurnDraft(
   key: string,
   status: Status,
-  send: (text: string) => Promise<boolean>,
+  send: (text: string, attachments?: readonly Attachment[]) => Promise<boolean>,
   options: Options = {},
 ) {
   const cell = draftCell(options.owner ?? globalThis.fetch, key, options.fallback);
@@ -44,24 +51,43 @@ export function useTurnDraft(
     active.current = cell;
     return () => {
       active.current = undefined;
-      cell.draft = { ...cell.draft, queued: false };
+      cell.draft = unqueued(cell.draft);
     };
   }, [cell]);
-  const submit = async (text: string) => {
+  const submit = async (text: string, given?: Draft) => {
     if (active.current !== cell || pending.current || status === 'running') return false;
     pending.current = true;
-    const draft = current();
+    const draft = given ?? current();
     // The words move into the chat at once (shown as sending), so the box clears now. A refused
     // or interrupted send never loses them: they come back first, then anything typed meanwhile.
-    update({ value: '' });
+    // A message of marks leaves the box the words that were in it before the marks took over.
+    update({ value: draft.card ? (draft.typed ?? '') : '' });
     let ok = false;
     try {
-      ok = await send(draft.context ? `${draft.context}\n\n${text}` : text);
+      const words = draft.context ? `${draft.context}\n\n${text}` : text;
+      ok = await (draft.attachments ? send(words, draft.attachments) : send(words));
+      if (ok) draft.sent?.();
       return ok && active.current === cell;
     } finally {
       pending.current = false;
-      if (!ok) update({ ...draft, queued: false, value: withTyped(draft.value, current().value) });
+      // A message of marks that did not go: its marks are still listed, the box kept its words.
+      if (!ok && !draft.card)
+        update({ ...draft, queued: false, value: withTyped(draft.value, current().value) });
     }
+  };
+  /** One message of marks: sent now, or, while a turn runs, queued as one card. */
+  const marks = (message: MarksMessage) => {
+    const base = unqueued(current());
+    const next = {
+      ...base,
+      ...message,
+      value: message.text,
+      typed: base.value,
+      context: undefined,
+    };
+    if (status === 'running') return update({ ...next, queued: true, queueTurn: options.turn });
+    // Sent from the draft it makes: a send that cannot start leaves the box as it was.
+    void submit(message.text, next);
   };
   useQueue(status, options, current, update, submit);
   useEffect(() => {
@@ -70,7 +96,7 @@ export function useTurnDraft(
     cell.restored = options.turn;
     if (!current().value) update({ ...current(), value: options.unsent });
   });
-  const composer = composerFor(current, update, status, options.turn);
+  const composer = { ...composerFor(current, update, status, options.turn), onMarks: marks };
   const answer = (context: string, key?: string) =>
     update({
       ...current(),
@@ -108,9 +134,18 @@ function useQueue(
     const draft = current();
     const sameTurn = draft.queueTurn === options.turn;
     if (!draft.queued || (status === 'running' && sameTurn)) return;
-    update({ ...draft, queued: false });
-    if (sameTurn && status === 'idle' && options.succeeded) void submit(draft.value.trim());
+    const goes = sameTurn && status === 'idle' && options.succeeded;
+    // A queued message goes whole (a message of marks keeps its pictures); else it is let go.
+    update(goes ? { ...draft, queued: false } : unqueued(draft));
+    if (goes) void submit(draft.value.trim());
   });
+}
+
+/** Out of the queue; a message of marks gives the box back what was in it (the marks stay listed). */
+function unqueued(draft: Draft): Draft {
+  if (!draft.card) return { ...draft, queued: false };
+  const { card: _card, attachments: _attachments, sent: _sent, typed, ...rest } = draft;
+  return { ...rest, value: typed ?? '', queued: false };
 }
 
 function draftCell(owner: object, key: string, fallback?: string): Cell {
@@ -141,6 +176,6 @@ function composerFor(
       if (status === 'running' && current().value.trim())
         update({ ...current(), queued: true, queueTurn: turn });
     },
-    onUnqueue: () => update({ ...current(), queued: false }),
+    onUnqueue: () => update(unqueued(current())),
   };
 }

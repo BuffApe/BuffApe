@@ -1,10 +1,11 @@
 import type { Chat } from '@buffcore/contracts/workbench';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { StudioApp } from './StudioApp.tsx';
 import { LoopLocale, loopFacts } from './test/loop-fixture.tsx';
 
 const busy = "The agent is still working on this. Your words are kept; send them when it's done.";
+const sendingLabel = 'Sending';
 const chat = (): Chat => ({
   id: 'brief',
   title: 'brief',
@@ -160,14 +161,18 @@ it.each([false, true])(
     fireEvent.change(box, { target: { value: text } });
     fireEvent.click(screen.getByRole('button', { name: 'Send' }));
     expect(screen.getAllByText(text, { selector: 'p' })).toHaveLength(fresh ? 1 : 2);
+    expect(screen.getByText(sendingLabel)).toBeTruthy();
     await waitFor(() => expect(resolve).toBeTypeOf('function'));
     f.current.messages.push({ from: 'you', text, at: '2026-11-06T13:00:00.000Z' });
     f.current.state = 'running';
-    await act(async () => resolve(Response.json({ ok: true })));
-    await waitFor(() => expect(box).toHaveProperty('value', ''));
-    await waitFor(() =>
-      expect(screen.getAllByText(text, { selector: 'p' })).toHaveLength(fresh ? 1 : 2),
-    );
+    // Settled by waiting for what the page shows, never by `await act(async …)`: act returns only
+    // once React has no work left, and the studio's 25 ms polls give it new work on every slow pass.
+    resolve(Response.json({ ok: true }));
+    await waitFor(() => {
+      expect(screen.queryByText(sendingLabel)).toBeNull();
+      expect(screen.getAllByText(text, { selector: 'p' })).toHaveLength(fresh ? 1 : 2);
+    });
+    expect(box).toHaveProperty('value', '');
     expect(
       within(screen.getByRole('complementary', { name: 'Your agent' })).getAllByText(text),
     ).toHaveLength(fresh ? 1 : 2);
@@ -183,9 +188,7 @@ it('opens Plan from the address and preserves navigation across a remount', asyn
   ui.unmount();
   mount(f, window.location.hash);
   expect(await screen.findByRole('textbox', { name: 'About: Brand' })).toBeTruthy();
-  await act(async () => {
-    window.location.hash = '#/plan';
-  });
+  window.location.hash = '#/plan';
   expect(await screen.findByRole('heading', { name: '1 milestone, 1 change' })).toBeTruthy();
 });
 
@@ -310,7 +313,7 @@ it('empties the box the moment Send is pressed and shows the words as sending, t
   expect(box).toHaveProperty('value', '');
   const words = await screen.findByText('Make it calmer');
   expect(words.closest('li')?.textContent).toContain('Sending');
-  await act(async () => answer(Response.json({ error: busy }, { status: 403 })));
+  answer(Response.json({ error: busy }, { status: 403 }));
   await waitFor(() => expect(box).toHaveProperty('value', 'Make it calmer'));
   await screen.findByText(busy);
 });
@@ -325,7 +328,7 @@ it('never loses the words of a failed send: they come back first, then what was 
   fireEvent.keyDown(box, { key: 'Enter' });
   expect(box).toHaveProperty('value', '');
   fireEvent.change(box, { target: { value: 'And warmer' } });
-  await act(async () => answer(Response.json({ error: busy }, { status: 403 })));
+  answer(Response.json({ error: busy }, { status: 403 }));
   await screen.findByText(busy);
-  expect(box).toHaveProperty('value', 'Make it calmer\n\nAnd warmer');
+  await waitFor(() => expect(box).toHaveProperty('value', 'Make it calmer\n\nAnd warmer'));
 });

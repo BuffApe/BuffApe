@@ -19,6 +19,10 @@ const browser = vi.hoisted(() => ({
 }));
 vi.mock('./commands/prototype/browser.ts', () => ({
   PageLoadError: class extends Error {},
+  // The marks' picture route imports it; no test here takes a picture.
+  launchBrowser: async () => {
+    throw new Error('no browser in this test');
+  },
   browserSession: () => ({
     get: async () => ({ version: () => 'fixture' }),
     close: async () => {},

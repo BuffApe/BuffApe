@@ -35,6 +35,9 @@ export const en = {
   'ui.compare.unexpected':
     'The comparison failed unexpectedly. Run pnpm ape prototype versions --json. If that fails, check the change’s file in prototype/versions/. If the versions look right, report the comparison failure.',
   'ui.snapshot.noChange': 'There is no change selected for a snapshot.',
+  'ui.shot.invalid': 'The studio asked for a picture it cannot take.',
+  'ui.shot.notRunning': 'The app is not running, so its marked screen cannot be shot.',
+  'ui.shot.failed': 'The marked screen could not be shot: {reason}',
   'ui.snapshot.readFailed': 'Git could not read the saved source.',
   'ui.snapshot.proof':
     'Record version needs unchanged passing snapshot proof for this change, saved source and checkout. Save the review files and take a new snapshot if needed.',

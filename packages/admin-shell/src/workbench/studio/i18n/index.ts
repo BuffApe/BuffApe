@@ -16,6 +16,8 @@ import levelsEn from './levels.en.ts';
 import levelsEs from './levels.es.json' with { type: 'json' };
 import loopEn from './loop.en.ts';
 import loopEs from './loop.es.json' with { type: 'json' };
+import marksEn from './marks.en.ts';
+import marksEs from './marks.es.json' with { type: 'json' };
 import prototypeEn from './prototype.en.ts';
 import prototypeEs from './prototype.es.json' with { type: 'json' };
 import questionsEn from './questions.en.ts';
@@ -34,6 +36,8 @@ import structureEn from './structure.en.ts';
 import structureEs from './structure.es.ts';
 import workEn from './work.en.ts';
 import workEs from './work.es.json' with { type: 'json' };
+import workspaceEn from './workspace.en.ts';
+import workspaceEs from './workspace.es.json' with { type: 'json' };
 
 const merged = mergeCatalogs([
   workbenchApprovalCopy,
@@ -49,10 +53,12 @@ const merged = mergeCatalogs([
   { en: freshEn, es: freshEs },
   { en: levelsEn, es: levelsEs },
   { en: loopEn, es: loopEs },
+  { en: marksEn, es: marksEs },
   { en: startEn, es: startEs },
   { en: laterEn, es: laterEs },
   { en: snapshotEn, es: snapshotEs },
   { en: workEn, es: workEs },
+  { en: workspaceEn, es: workspaceEs },
 ]);
 
 export const studioCatalog: Catalog = { ...merged, en: merged.en ?? frameEn };

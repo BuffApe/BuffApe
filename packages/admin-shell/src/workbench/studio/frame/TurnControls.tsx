@@ -3,6 +3,7 @@ import { Banner } from '../../../components/Banner.tsx';
 import { Button } from '../../../components/Button.tsx';
 import { Icon } from '../../../components/Icon.tsx';
 import { bodyText, monoText } from '../../../components/styles.ts';
+import { QueuedChanges } from '../marks/QueuedChanges.tsx';
 import type { TurnControls } from './panelControls.ts';
 import { turnTime } from './panelLines.ts';
 
@@ -137,8 +138,16 @@ export function Unready({ agent, turn }: { agent: string; turn: TurnControls }) 
   );
 }
 
-export function QueuedLine({ composer }: { composer: NonNullable<TurnControls['composer']> }) {
+export function QueuedLine({
+  composer,
+  agent,
+}: {
+  composer: NonNullable<TurnControls['composer']>;
+  agent: string;
+}) {
   const t = useT();
+  if (composer.card)
+    return <QueuedChanges card={composer.card} agent={agent} onUnqueue={composer.onUnqueue} />;
   return (
     <li style={{ display: 'grid', gap: 'var(--space-1)', justifyItems: 'end' }}>
       <p

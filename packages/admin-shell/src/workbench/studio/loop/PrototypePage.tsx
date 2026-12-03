@@ -1,6 +1,6 @@
 // The product app first; saved review below it, and the existing scenes last.
 import { useT } from '@buffcore/i18n/react';
-import type { ReactNode } from 'react';
+import { type ReactNode, useMemo } from 'react';
 import { IsolatedFrames } from '../../../components/frame-isolation.tsx';
 import { Page } from '../../../components/Page.tsx';
 import { Loading } from '../../../components/states.tsx';
@@ -22,6 +22,7 @@ import { prototypeAddress } from './prototype-bridge.ts';
 import { PROTOTYPE_HOME_LAYOUT } from './prototype-home-layout.ts';
 import { canApprove, PROTO_VIEWS, type ProtoView } from './protoView.ts';
 import type { LoopMoment, LoopSample } from './types.ts';
+import { PrototypeWorkspace, type WorkspaceSetup } from './workspace-state.tsx';
 
 export type PrototypeSample = Pick<LoopSample, 'product' | 'proto' | 'journeys' | 'choices'>;
 /** The comp (`PrototypeComp`): shown in the app's place while `open`, else its summary below. */
@@ -59,15 +60,17 @@ export interface PrototypePageProps {
   onPlayer?: (action: 'play' | 'next' | 'start') => void;
   onData?: (data: ProtoView['data']) => void;
   onMarks?: (on: boolean) => void;
-  onFullScreen?: () => void;
   onCatchUp?: () => void;
   onAction?: (action: string) => void;
   level?: Level | null;
+  /** What marking adds to the workspace: the overlay over the device, the marks' count, the tool. */
+  workspace?: Pick<WorkspaceSetup, 'overlay' | 'changes' | 'tool' | 'onTool'>;
 }
 
 export function PrototypePage(props: PrototypePageProps) {
   const { sample, moment, view: suppliedView, onApprove } = props;
   const t = useT();
+  const setup = useWorkspaceSetup(props);
   const source = suppliedView ?? (moment ? PROTO_VIEWS[moment] : undefined);
   const view = source && {
     ...source,
@@ -80,10 +83,18 @@ export function PrototypePage(props: PrototypePageProps) {
         {...props}
         view={view}
         preview={
-          <PrototypeApp
-            {...props.home}
-            preview={{ roles: sample.journeys, device: view.device, onDevice: props.onDevice }}
-          />
+          <PrototypeWorkspace setup={setup}>
+            <PrototypeApp
+              {...props.home}
+              preview={{
+                roles: sample.journeys,
+                device: view.device,
+                onDevice: props.onDevice,
+                orientation: view.orientation,
+                onOrientation: props.onOrientation,
+              }}
+            />
+          </PrototypeWorkspace>
         }
       />
     );
@@ -155,6 +166,25 @@ export function PrototypePage(props: PrototypePageProps) {
         <Place id="approve:prototype" />
       </Page>
     </HostSide>
+  );
+}
+
+/** What the page gives the workspace, kept while none of it changes (the stage reads it). */
+function useWorkspaceSetup({ sample, home, workspace }: PrototypePageProps): WorkspaceSetup {
+  const { consoleUrl, others, consoleOthers } = sample.proto;
+  const { overlay, changes, tool, onTool } = workspace ?? {};
+  const appUrl = home?.url;
+  return useMemo(
+    () => ({
+      overlay,
+      changes,
+      tool,
+      onTool,
+      appUrl,
+      consoleUrl,
+      screens: { app: others, console: consoleOthers ?? [] },
+    }),
+    [overlay, changes, tool, onTool, appUrl, consoleUrl, others, consoleOthers],
   );
 }
 

@@ -6,6 +6,7 @@ import type { PrototypeChecks } from '../studio/loop/PrototypeVersionBar.tsx';
 import { useDesignApproval } from '../studio/loop/useDesignApproval.ts';
 import { viewerCanBuild } from '../studio/loop/usePlanningSave.ts';
 import { usePrototypeRecord } from '../studio/loop/usePrototypeRecord.ts';
+import { useWorkspaceMarks } from '../studio/marks/WorkspaceMarks.tsx';
 import type { StudioActions } from './actions.ts';
 import { catchUpChange } from './catch-up.ts';
 import { useFresh } from './fresh.ts';
@@ -48,6 +49,9 @@ function usePrototypePage(props: ServedPrototypeProps): { page: Page } {
   const previewUrl =
     appUrl ?? (sameAddress && running !== true ? address.url : undefined) ?? stack.app;
   const comp = useServedComp(props.actions.comp, model.view.needsRight);
+  const { change, view, locale } = model;
+  const marking = { change, version: view.version, locale, shoot: props.actions.markShot };
+  const workspace = useWorkspaceMarks(props.actions.prototypeHome ? marking : undefined);
   // One object per request, so the preview tries it once, not on every render.
   const name = props.journey ? model.planned(props.journey) : undefined;
   const play = useMemo(
@@ -72,6 +76,7 @@ function usePrototypePage(props: ServedPrototypeProps): { page: Page } {
             onDev: () => props.actions.go?.('dev'),
           }
         : undefined,
+      workspace,
       sample: model.sample,
       level: level ?? null,
       view: feedbackView(model.view, model.recording, model.signing, model.t),

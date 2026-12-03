@@ -1,5 +1,6 @@
 import type { SceneInput } from '@buffcore/config';
 import type * as admin from '../admin/src/prototype/views.ts';
+import { studioMarksScenes } from './studio-marks.ts';
 import {
   type SimpleDevice,
   type SimpleLook,
@@ -8,10 +9,10 @@ import {
 } from './studio-simple-data.ts';
 
 const looks: readonly [SimpleLook, string][] = [
-  ['ready', 'A version is ready: Approve is the one button'],
-  ['picker', 'Try a journey: the picker, grouped by who it is for'],
-  ['journey', 'A journey playing: Back and Next under the preview'],
-  ['options', 'The preview’s menu: data and sign-in help'],
+  ['ready', 'A version is ready: Approve is the one button, the journeys on the left'],
+  ['journey', 'A journey playing: its steps on the left, the step bar under the device'],
+  ['console', 'The console: a staff journey followed by hand, the app kept as it was'],
+  ['comment', 'The Comment tool chosen: the line above the device says what a click does'],
   ['problem', 'The checks found a problem: the agent is fixing it'],
 ];
 
@@ -41,4 +42,5 @@ export const studioSimpleScenes: SceneInput<{ admin: typeof admin }>[] = [
   scene('ready', 'page', false, 'a tablet in the frame', 'tablet', 'tablet'),
   scene('ready', 'page', false, 'a desktop in the frame', 'desktop', 'desktop'),
   scene('ready', 'agent', true, 'the agent’s reply, plain words first', 'ready-agent-phone'),
+  ...studioMarksScenes,
 ];

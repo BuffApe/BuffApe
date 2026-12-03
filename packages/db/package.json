@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/db",
-  "version": "0.8.44",
+  "version": "0.8.45",
   "description": "Database layer for BuffCore: MikroORM entities, up and down migrations, seeds, encrypted fields and search.",
   "license": "Apache-2.0",
   "author": "BuffApe",

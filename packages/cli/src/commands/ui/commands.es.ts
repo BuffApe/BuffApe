@@ -39,6 +39,10 @@ export const es = {
   'ui.compare.unexpected':
     'La comparación falló de forma inesperada. Ejecuta pnpm ape prototype versions --json. Si ese comando falla, revisa el archivo del cambio en prototype/versions/. Si las versiones son correctas, informa del fallo de la comparación.',
   'ui.snapshot.noChange': 'No hay ningún cambio seleccionado para una instantánea.',
+  'ui.shot.invalid': 'El estudio pidió una imagen que no se puede tomar.',
+  'ui.shot.notRunning':
+    'La app no está en marcha, así que no se puede capturar la pantalla marcada.',
+  'ui.shot.failed': 'No se pudo capturar la pantalla marcada: {reason}',
   'ui.snapshot.readFailed': 'Git no pudo leer el código guardado.',
   'ui.snapshot.proof':
     'Registrar versión necesita una prueba de captura válida y sin cambios para este cambio, código guardado y copia de trabajo. Guarda los archivos de revisión y toma una nueva captura si es necesario.',

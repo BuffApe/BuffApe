@@ -31,6 +31,7 @@ describe('the cards on the pages', () => {
       </I18nProvider>,
     );
     expect(screen.getByText('Not this project')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Add a line' }));
     fireEvent.change(screen.getByRole('textbox', { name: 'Add a line' }), {
       target: { value: 'No ads' },
     });

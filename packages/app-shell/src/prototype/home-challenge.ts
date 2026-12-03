@@ -1,4 +1,5 @@
 import { prototypeNavigation, prototypeStudioOrigin } from './home-bridge.ts';
+import { partAnswer, partAt, prototypePartAsk } from './home-part.ts';
 import { type PrototypeShow, prototypeShow } from './home-show.ts';
 
 /** Strict, small request schema; no actions or credentials, only an echoed document challenge. */
@@ -91,6 +92,12 @@ export function prototypeInbox(): PrototypeInbox | undefined {
     next.reply?.(nonce);
   };
   channel.port1.onmessage = (event) => {
+    const ask = prototypePartAsk(event.data, next);
+    if (ask && next.nonce) {
+      const expected = { navigation: next.navigation, nonce: next.nonce };
+      next.port.postMessage(partAnswer(expected, ask, partAt(ask.x, ask.y)));
+      return;
+    }
     const choice = prototypeShow(event.data, next);
     if (choice) next.show?.(choice);
   };

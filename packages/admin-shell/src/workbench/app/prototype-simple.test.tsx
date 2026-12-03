@@ -203,7 +203,7 @@ it('keeps Prototype replies readable and folds only the details they carry', () 
   expect(screen.getByRole('button', { name: 'Send' }).style.background).toBe('var(--surface-page)');
 });
 
-it('uses the picker, sample choices and overlay callbacks from the real preview', () => {
+it('uses the journeys, sample choices and step callbacks from the real preview', () => {
   const onPlay = vi.fn();
   const onData = vi.fn();
   const onDevice = vi.fn();
@@ -213,68 +213,78 @@ it('uses the picker, sample choices and overlay callbacks from the real preview'
       product="Example"
       app={<p>Sample screen</p>}
       device="mobile"
-      groups={[{ role: 'Member', journeys: [{ key: 'write', title: 'Write a note', steps: 3 }] }]}
+      roles={[]}
+      journeys={[
+        { key: 'write', title: 'Write a note', role: 'Member', steps: 3 },
+        { key: 'share', title: 'Share a note', role: 'Member', steps: 2 },
+      ]}
       journey="write"
       data="full"
       dataStates={['full', 'empty']}
       onPlay={onPlay}
       onData={onData}
       onDevice={onDevice}
-      play={{ step: 1, total: 3, caption: 'Write the title', onStep }}
+      play={{ title: 'Write a note', step: 1, total: 3, caption: 'Write the title', onStep }}
     />,
     { wrapper: LoopLocale },
   );
-  const picker = screen.getByRole('button', { name: 'Write a note' });
-  fireEvent.click(picker);
-  const group = () => within(screen.getByRole('region', { name: 'For Member' }));
-  const journey = group().getByRole('button', { name: 'Write a note' });
-  expect(journey.getAttribute('aria-current')).toBe('true');
+  const group = within(screen.getByRole('region', { name: 'Member · Customer app' }));
+  const journey = group.getByRole('button', { name: /Write a note/ });
+  expect(journey.getAttribute('aria-expanded')).toBe('true');
   fireEvent.click(journey);
-  expect(onPlay).toHaveBeenCalledWith('write');
-  expect(screen.queryByRole('region', { name: 'For Member' })).toBeNull();
+  expect(onPlay).not.toHaveBeenCalled();
+  fireEvent.click(group.getByRole('button', { name: /Share a note/ }));
+  expect(onPlay).toHaveBeenCalledWith('share');
+  // The open journey's steps jump straight to a step.
+  fireEvent.click(group.getByRole('button', { name: 'Step 3: Step 3' }));
+  expect(onStep).toHaveBeenLastCalledWith(2);
 
-  const options = screen.getByRole('button', { name: 'Preview options' });
-  fireEvent.click(options);
-  expect(screen.getByRole('button', { name: 'Loading' })).toHaveProperty('disabled', true);
-  fireEvent.click(screen.getByRole('button', { name: 'Empty' }));
+  const data = screen.getByRole('combobox', { name: 'Sample data' });
+  expect(Array.from((data as HTMLSelectElement).options, (o) => o.value)).toEqual([
+    'full',
+    'empty',
+  ]);
+  fireEvent.change(data, { target: { value: 'empty' } });
   expect(onData).toHaveBeenCalledWith('empty');
-  fireEvent.click(options);
-  fireEvent.click(screen.getByRole('button', { name: 'Tablet' }));
+  fireEvent.click(screen.getByRole('button', { name: /Tablet/ }));
   expect(onDevice).toHaveBeenCalledWith('tablet');
   const bar = screen.getByRole('region', { name: 'The journey playing' });
   const overlay = within(bar);
-  expect(overlay.getByText('Step 2 of 3')).toBeTruthy();
+  expect(overlay.getByText('Write a note · Step 2 of 3')).toBeTruthy();
   // The step bar is its own row after the device frame, never laid over the app inside it.
   const device = document.querySelector('[data-preview-device]');
   expect(bar.closest('[data-preview-device]')).toBeNull();
   expect(device?.compareDocumentPosition(bar)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   expect(bar.style.position).not.toBe('absolute');
+  onStep.mockClear();
   fireEvent.click(overlay.getByRole('button', { name: 'Back' }));
   fireEvent.click(overlay.getByRole('button', { name: 'Next' }));
   expect(onStep.mock.calls).toEqual([[0], [2]]);
 });
 
-it.each([
-  [[{ role: 'Member', journeys: [{ key: 'write', title: 'Write a note', steps: 3 }] }]],
-  [[]],
-])('lists what the studio left out of the journey picker (%j groups)', (groups) => {
-  render(
-    <PrototypePreview
-      product="Example"
-      app={<p>Sample screen</p>}
-      device="mobile"
-      groups={groups}
-      left={[
-        { reason: 'duplicate', key: 'write' },
-        { reason: 'limit', count: 130, limit: 128 },
-      ]}
-      onPlay={vi.fn()}
-    />,
-    { wrapper: LoopLocale },
-  );
-  fireEvent.click(screen.getByRole('button', { name: /Try|Write a note/ }));
-  expect(
-    screen.getByText('Journey ‘write’ repeats another journey’s key, so it is left out.'),
-  ).toBeTruthy();
-  expect(screen.getByText('The app listed 130 journeys; the studio shows up to 128.')).toBeTruthy();
-});
+it.each([[[{ key: 'write', title: 'Write a note', steps: 3 }]], [[]]])(
+  'lists what the studio left out of the journeys (%j)',
+  (journeys) => {
+    render(
+      <PrototypePreview
+        product="Example"
+        app={<p>Sample screen</p>}
+        device="mobile"
+        roles={[]}
+        journeys={journeys}
+        left={[
+          { reason: 'duplicate', key: 'write' },
+          { reason: 'limit', count: 130, limit: 128 },
+        ]}
+        onPlay={vi.fn()}
+      />,
+      { wrapper: LoopLocale },
+    );
+    expect(
+      screen.getByText('Journey ‘write’ repeats another journey’s key, so it is left out.'),
+    ).toBeTruthy();
+    expect(
+      screen.getByText('The app listed 130 journeys; the studio shows up to 128.'),
+    ).toBeTruthy();
+  },
+);

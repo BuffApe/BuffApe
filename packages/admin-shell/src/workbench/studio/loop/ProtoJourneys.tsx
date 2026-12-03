@@ -7,30 +7,8 @@ import { Icon } from '../../../components/Icon.tsx';
 import { Panel } from '../../../components/Panel.tsx';
 import { Select } from '../../../components/Select.tsx';
 import { bodyText, captionText } from '../../../components/styles.ts';
-import type { PreviewGroup } from './PrototypePreviewToolbar.tsx';
 import { row } from './parts.tsx';
-import type { PlayableJourney } from './prototype-bridge.ts';
-import type { JourneyRole, LoopSample } from './types.ts';
-
-export function plannedJourney(roles: readonly JourneyRole[], journey: PlayableJourney) {
-  const matches = roles.flatMap((group) =>
-    group.journeys.flatMap((entry) =>
-      entry.id === journey.key || entry.name === journey.title ? [{ role: group.role, entry }] : [],
-    ),
-  );
-  return matches.length === 1 ? matches[0] : undefined;
-}
-
-export function groupJourneys(journeys: readonly PlayableJourney[], roles: readonly JourneyRole[]) {
-  const groups = new Map<string | undefined, PlayableJourney[]>();
-  for (const journey of journeys) {
-    const role = journey.role || plannedJourney(roles, journey)?.role;
-    const group = groups.get(role) ?? [];
-    group.push(journey);
-    groups.set(role, group);
-  }
-  return Array.from(groups, ([role, journeys]): PreviewGroup => ({ role, journeys }));
-}
+import type { LoopSample } from './types.ts';
 
 function StepList({ steps, step }: { steps: readonly string[]; step: number }) {
   return (

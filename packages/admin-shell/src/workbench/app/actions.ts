@@ -1,6 +1,7 @@
 import { approvalSchema } from '@buffcore/contracts/approvals';
 import {
   type AgentAssignment,
+  type Attachment,
   allowFolderAnswer,
   type Chat,
   chatSchema,
@@ -8,7 +9,9 @@ import {
   foundAgentSchema,
   type LEVELS,
   type MarkBuiltBody,
+  type MarkShotBody,
   type MergePreview,
+  markShotAnswer,
   type NewChat,
   type PrototypeScenesReply,
   permissionAnswerReply,
@@ -90,7 +93,14 @@ export interface StudioActions {
   approve?: (direction: string, fingerprint: string) => unknown;
   approveRelease?: (id: string, server: ServerForm) => Promise<unknown>;
   catchUp?: (change: string) => Promise<unknown>;
-  send: (id: string, text: string, waitForRefresh?: false) => Promise<boolean>;
+  send: (
+    id: string,
+    text: string,
+    waitForRefresh?: false,
+    attachments?: readonly Attachment[],
+  ) => Promise<boolean>;
+  /** A picture of the running app at one screen and device, with its marks drawn. */
+  markShot?: (body: MarkShotBody) => Promise<Attachment | undefined>;
   newChat: (body: NewChat) => Promise<Chat | undefined>;
   /** A person's "Allow this folder" on the chat's notice at `at`: true, or the refusal sentence. */
   allowFolder?: (id: string, at: number) => Promise<true | string>;
@@ -186,12 +196,19 @@ export function studioActions(
       if (signed.success && signed.data.kind === 'release') return post('/api/run', { id, server });
     },
     catchUp: (change) => post('/api/worktree', { change, action: 'catch-up' }),
-    send: async (id, text, waitForRefresh) => {
+    send: async (id, text, waitForRefresh, attachments) => {
       const path = `/api/chats/${id}/send`;
+      const body = attachments?.length ? { text, attachments } : { text };
       const answer = await (waitForRefresh === false
-        ? post(path, { text }, undefined, false)
-        : post(path, { text }));
+        ? post(path, body, undefined, false)
+        : post(path, body));
       return sendAck.safeParse(answer).success;
+    },
+    markShot: async (body) => {
+      const answer = markShotAnswer.safeParse(
+        await post(workbenchApi.prototypeShot, body, undefined, false),
+      );
+      return answer.success ? { kind: 'image', ...answer.data } : undefined;
     },
     allowFolder: async (id, at) => {
       const answer = await post(`/api/chats/${id}/allow-folder`, { at }, undefined, false);
