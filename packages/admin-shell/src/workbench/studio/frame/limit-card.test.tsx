@@ -60,6 +60,8 @@ describe('the limit card', () => {
     ['release', 'gh release create v1', 'Publishing a release'],
     ['push', 'git push origin main', 'Pushing with git'],
     ['deploy', 'pnpm ape deploy', 'Deploying'],
+    ['approval', 'cp x.json prototype/versions/comp.json', 'Writing an approval record'],
+    ['commit', 'git commit -m "x"', 'Committing from a design step on Autopilot'],
   ] as const)('names the %s limit', async (limit, command, name) => {
     await panel([limited(limit, command)]);
     expect(screen.getByText(name)).toBeTruthy();

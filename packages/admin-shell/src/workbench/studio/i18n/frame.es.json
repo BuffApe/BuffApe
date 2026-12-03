@@ -81,6 +81,7 @@
   "studio.frame.agent.defaultLine": "Agente por defecto",
   "studio.frame.settings": "Ajustes",
   "studio.frame.settings.person": "Algunas decisiones siempre esperan a una persona. El nivel dice cuáles.",
+  "studio.frame.settings.host": "Tu anfitrión inicia los agentes y aplica sus límites.",
   "studio.frame.agent.working": "Trabajando",
   "studio.frame.panel.title": "Tu agente",
   "studio.frame.panel.where": "Agente por defecto · en {where}",
@@ -212,10 +213,12 @@
   "studio.frame.limit.kind.push": "Hacer push con git",
   "studio.frame.limit.kind.publish": "Publicar un paquete",
   "studio.frame.limit.kind.release": "Publicar una versión",
+  "studio.frame.limit.kind.approval": "Escribir un registro de aprobación",
+  "studio.frame.limit.kind.commit": "Hacer un commit desde un paso de diseño en Piloto automático",
   "studio.frame.limit.next": "Solo una persona hace esto. No se ejecutó nada: copia el comando y ejecútalo en tu propia terminal cuando quieras.",
   "studio.frame.limit.copy": "Copiar el comando",
   "studio.frame.limit.copied": "Comando copiado.",
   "studio.frame.limit.copyFailed": "No se pudo copiar. Selecciona el comando y cópialo.",
   "studio.frame.limit.long": "Este comando se acortó en el chat, así que no se puede copiar entero desde aquí.",
-  "studio.frame.limit.list": "Nunca se permite en ningún nivel: carpetas de accesos o claves, ajustes de producción, despliegues, git push, publicar un paquete o una versión."
+  "studio.frame.limit.list": "Nunca se permite en ningún nivel: carpetas de accesos o claves, ajustes de producción, despliegues, git push, publicar un paquete o una versión, escribir un registro de aprobación. En Piloto automático, un paso de diseño no hace commits."
 }

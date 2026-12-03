@@ -2,7 +2,7 @@
 // small "why" that explains an unavailable control in place. English and Spanish.
 import { createI18n } from '@buffcore/i18n';
 import { I18nProvider } from '@buffcore/i18n/react';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { adminCatalog } from '../../../i18n/index.ts';
@@ -59,6 +59,16 @@ describe.each(['en', 'es'])('%s: settings, level chip and why', (locale) => {
         fireEvent.click(row);
         expect(onGo).toHaveBeenLastCalledWith(id);
       }
+    });
+
+    it('says the host applies the limits only when the host starts the agents', () => {
+      sheet();
+      expect(screen.queryByText(t('studio.frame.settings.host'))).toBeNull();
+      cleanup();
+      sheet({ product: { ...product, hostLaunched: true } });
+      const dialog = screen.getByRole('dialog', { name: t('studio.frame.settings') });
+      expect(within(dialog).getByText(t('studio.frame.settings.host'))).toBeTruthy();
+      expect(within(dialog).getByText(t('studio.frame.settings.person'))).toBeTruthy();
     });
 
     it('lists only the pages the host built, and names the machine when the host does', () => {

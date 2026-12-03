@@ -8,7 +8,10 @@ export * from './workbench-turn-fact.ts';
 
 const refusalReasonSchema = z.enum(['redirect', 'monitor', 'taskOutput', 'command', 'permission']);
 export type ChatRefusalReason = z.infer<typeof refusalReasonSchema>;
-/** The limits a person can never allow from the studio (secrets, deploys, production, push, publishing). */
+/**
+ * The limits a person can never allow from the studio (secrets, deploys, production, push,
+ * publishing, writing an approval record, and a design turn's commit on Autopilot).
+ */
 export const chatLimitSchema = z.enum([
   'secrets',
   'deploy',
@@ -16,6 +19,8 @@ export const chatLimitSchema = z.enum([
   'settings',
   'publish',
   'release',
+  'approval',
+  'commit',
 ]);
 export type ChatLimit = z.infer<typeof chatLimitSchema>;
 

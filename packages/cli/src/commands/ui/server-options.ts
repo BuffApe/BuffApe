@@ -17,6 +17,7 @@ export function checkedUiOptions(input: UiServerOptions): UiServerOptions {
   return {
     ...input,
     contained: input.contained === true,
+    hostLaunched: input.hostLaunched === true,
     hostParts: checkedHostParts(input.hostParts, signedIn),
     outside: checkedOutside(input.outside, signedIn),
     theme: checkedTheme(input.theme),

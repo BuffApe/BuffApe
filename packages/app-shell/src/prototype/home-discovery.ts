@@ -1,9 +1,10 @@
 import type { T } from '@buffcore/i18n';
-import { useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Platform } from 'react-native';
 import { previewData, previewSeed, readyMessage } from './home-bridge.ts';
 import { prototypeInbox } from './home-challenge.ts';
 import { watchPrototypeHeartbeat } from './home-heartbeat.ts';
+import type { PrototypeShow } from './home-show.ts';
 import type { PrototypeHomeState, PrototypePlay, PrototypePreviewData } from './home-types.ts';
 
 /** The current hello's port carries only public discovery and liveness; it grants no action. */
@@ -45,6 +46,16 @@ export function usePrototypeReady<State extends string>(
       // get animation frames, even when document.hidden is false. Snapshots have their own browser.
       if (inbox.nonce !== nonce) return;
       stop();
+      // In the studio's preview, first say this home plays the studio's show messages.
+      if (preview)
+        inbox.port.postMessage(
+          JSON.stringify({
+            type: 'ape:prototype:player',
+            version: 2,
+            navigation: inbox.navigation,
+            document: nonce,
+          }),
+        );
       inbox.port.postMessage(message);
       stop = watchPrototypeHeartbeat(inbox, nonce);
     };
@@ -55,4 +66,20 @@ export function usePrototypeReady<State extends string>(
       stop();
     };
   }, [embedded, journeys, t, preview, states, play]);
+}
+
+/** While the studio's preview drives the player, take its show messages on the private port. */
+export function usePrototypePlayer(enabled: boolean, onShow: (choice: PrototypeShow) => void) {
+  const latest = useRef(onShow);
+  latest.current = onShow;
+  useEffect(() => {
+    if (Platform.OS !== 'web' || !enabled) return;
+    const inbox = prototypeInbox();
+    if (!inbox) return;
+    const show = (choice: PrototypeShow) => latest.current(choice);
+    inbox.show = show;
+    return () => {
+      if (inbox.show === show) inbox.show = undefined;
+    };
+  }, [enabled]);
 }

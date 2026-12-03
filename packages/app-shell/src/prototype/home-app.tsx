@@ -11,8 +11,8 @@ import { useT } from '@buffcore/i18n/react';
 import { Button, Text } from '@buffcore/ui';
 import { useRef, useState } from 'react';
 import { Platform, useWindowDimensions, View } from 'react-native';
-import { prototypeNavigation, studioPreview } from './home-bridge.ts';
-import { usePrototypeReady } from './home-discovery.ts';
+import { previewSeed, prototypeNavigation, studioPreview } from './home-bridge.ts';
+import { usePrototypePlayer, usePrototypeReady } from './home-discovery.ts';
 import { applyStep, journeyLook, replayJourney } from './home-journey.ts';
 import { HomePanel } from './home-panel.tsx';
 import { EmbeddedPlayer } from './home-player.tsx';
@@ -135,6 +135,30 @@ export function PrototypeHome<
     setPlay({ key: journey.key, step });
     onLook(journeyLook(baseLook.current, journey, step));
   };
+
+  // The studio's preview player: a step or a data choice, shown at once without a reload.
+  // A data choice and another journey both start from the look before any journey changed it.
+  const resting = useRef<PrototypeLook>(look);
+  if (!play) resting.current = look;
+  const showLook = (next: PrototypeLook) => {
+    if (next.mode !== look.mode || next.locale !== look.locale || next.scale !== look.scale)
+      onLook(next);
+  };
+  usePrototypePlayer(parentPlayer, (choice) => {
+    if (!('journey' in choice)) {
+      const seeded = 'data' in choice && previewSeed(states, previewStates, choice.data);
+      restart(seeded || start);
+      return showLook(resting.current);
+    }
+    const journey = journeys.find((candidate) => candidate.key === choice.journey);
+    if (!journey) return;
+    const step = choice.step < journey.steps.length ? choice.step : 0;
+    if (play?.key !== journey.key) baseLook.current = resting.current;
+    setStarted(journey.base);
+    setPage(replayJourney(seed(journey.base), journey, step, reduce));
+    setPlay({ key: journey.key, step });
+    showLook(journeyLook(baseLook.current, journey, step));
+  });
 
   const takeOver = () => {
     setPlay(null);

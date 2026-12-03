@@ -166,6 +166,7 @@ describe('private studio reads', () => {
       viewer: reviewer,
       machine,
       contained: true,
+      hostLaunched: false,
       product: f.state.product,
       appUrl: '',
       plan: f.state.plan,

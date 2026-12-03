@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import {
   type FrameAnswer,
   type FrameFailure,
+  type PrototypeShow,
   watchPrototypeDocument,
 } from './prototype-document.ts';
 import { useAddressRetry, useExpiredRetry } from './prototype-retry.ts';
@@ -69,6 +70,8 @@ export function usePrototypeFrame(
     cause: current?.value.cause,
     recoverable: current?.value.recoverable,
     alive: () => session.current?.alive() ?? false,
+    /** Sends the choice to the running app; false when it could not, and the frame must reload. */
+    show: (choice: PrototypeShow) => session.current?.show(choice) ?? false,
     fail: (status?: FrameFailure) => session.current?.fail(status),
   };
 }

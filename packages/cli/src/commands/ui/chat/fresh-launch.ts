@@ -11,7 +11,7 @@ import { AGENT_DEFS } from './defs.ts';
 import { openFreshSettings, settingDenies } from './fresh-settings.ts';
 import { scrubLaunchIds } from './launch-ids.ts';
 import { claudeAdapter } from './parse-claude.ts';
-import { COMMENT_PATH } from './permissions.ts';
+import { COMMENT_PATH, PLANNING_SETTINGS } from './permissions.ts';
 import { PLANNING_LIMITS } from './planning-limits.ts';
 import { jsonLine } from './prompt.ts';
 import { launchArguments } from './turn-guard.ts';
@@ -34,6 +34,11 @@ export interface FreshLaunch {
   checks?: boolean;
   /** The person's home, whose Claude settings give their denies and sign-in (tests set it). */
   home?: string;
+  /**
+   * The host's launcher starts the turn (host-launched.ts): only arguments a 0.8.41 launch carried,
+   * so no settings file and no `--setting-sources=`; the launcher decides which settings load.
+   */
+  host?: boolean;
 }
 
 export interface FreshResult {
@@ -54,7 +59,7 @@ export function freshArgs(launch: FreshLaunch, settings: string): string[] {
     '--permission-mode',
     'dontAsk',
     // No user, project or local settings: their allow rules could widen what dontAsk runs.
-    '--setting-sources=',
+    ...(launch.host ? [] : ['--setting-sources=']),
     '--settings',
     settings,
     '--allowedTools',
@@ -68,7 +73,7 @@ export function freshArgs(launch: FreshLaunch, settings: string): string[] {
     `Read(//**/${COMMENT_PATH}/**)`,
     ...secretReads(launch.folder),
     ...PLANNING_LIMITS,
-    ...settingDenies(launch.folder, launch.home),
+    ...(launch.host ? [] : settingDenies(launch.folder, launch.home)),
     ...turnOverrides('claude', { model: launch.model, effort: launch.effort }).args,
     ...turn.stdin,
   ];
@@ -84,7 +89,10 @@ export interface FreshRun {
 export function runFresh(start: Start, launch: FreshLaunch): FreshRun {
   const started = Date.now();
   const seconds = () => Math.max(0, Math.floor((Date.now() - started) / 1000));
-  const settings = openFreshSettings(launch.home);
+  // Hooks stay off through the inline JSON a 0.8.41 planning launch carried too.
+  const settings = launch.host
+    ? { value: PLANNING_SETTINGS, close: () => {} }
+    : openFreshSettings(launch.home);
   const args = freshArgs(launch, settings.value);
   const allowed = launchArguments(args);
   const release = () => {

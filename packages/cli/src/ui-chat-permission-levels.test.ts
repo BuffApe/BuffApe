@@ -193,7 +193,9 @@ describe('planning and loop turns follow the level too', () => {
             expect(call('Read', { file_path: '.env.production' })).toBe('deny');
             expect(call('WebFetch', { url: 'https://example.test' })).toBe('ask');
             const settings = JSON.parse(readFileSync(guard.settings as string, 'utf8'));
-            expect(settings.hooks.PreToolUse[0].hooks[0].command).toMatch(new RegExp(` ${work}$`));
+            expect(settings.hooks.PreToolUse[0].hooks[0].command).toMatch(
+              new RegExp(` ${work} auto$`),
+            );
           } else {
             const file = (path: string) => planningOutcome(args, guard, root, { path });
             expect(file('.env.production')).toBe('refused');
@@ -215,10 +217,11 @@ describe("a launch's guard", () => {
     expect(settings.disableAllHooks).toBe(false);
     const command: string = settings.hooks.PreToolUse[0].hooks[0].command;
     expect(settings.hooks.PreToolUse[0].matcher).toBe('*');
-    const [, node, hook, work] = /^"([^"]+)" "([^"]+)" (\w+)$/.exec(command) ?? [];
+    const [, node, hook, work, level] = /^"([^"]+)" "([^"]+)" (\w+) (\w+)$/.exec(command) ?? [];
     expect(work).toBe('design');
+    expect(level).toBe('auto');
     const run = (call: unknown) =>
-      spawnSync(node as string, [hook as string, work as string], {
+      spawnSync(node as string, [hook as string, work as string, level as string], {
         input: JSON.stringify(call),
         encoding: 'utf8',
       }).stdout;
@@ -227,6 +230,13 @@ describe("a launch's guard", () => {
     ).toMatchObject({
       hookSpecificOutput: { permissionDecision: 'deny' },
     });
+    // A design turn on Autopilot, "Never ask" included, makes no commit and writes no approval.
+    for (const shell of ['git commit -m x', 'echo {} > prototype/versions/comp.json'])
+      expect(
+        JSON.parse(run({ tool_name: 'Bash', tool_input: { command: shell } })),
+        shell,
+      ).toMatchObject({ hookSpecificOutput: { permissionDecision: 'deny' } });
+    expect(run({ tool_name: 'Bash', tool_input: { command: 'git log --oneline' } })).toBe('');
     const mcp = JSON.parse(readFileSync(guard.mcp as string, 'utf8'));
     expect(mcp.mcpServers.ape_permission.args[0]).toMatch(/permission-tool\.ts$/);
     expect(guardArgument(guard.settings as string)).toBe(true);

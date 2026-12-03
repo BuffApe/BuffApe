@@ -10,7 +10,7 @@ import {
 const looks: readonly [SimpleLook, string][] = [
   ['ready', 'A version is ready: Approve is the one button'],
   ['picker', 'Try a journey: the picker, grouped by who it is for'],
-  ['journey', 'A journey playing: Back and Next over the preview'],
+  ['journey', 'A journey playing: Back and Next under the preview'],
   ['options', 'The preview’s menu: data and sign-in help'],
   ['problem', 'The checks found a problem: the agent is fixing it'],
 ];

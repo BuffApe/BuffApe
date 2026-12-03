@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Level } from '@buffcore/contracts/workbench';
 import { effectiveLevel, effectiveNeverAsk } from '../../agents-file.ts';
+import { hostLaunched } from './host-launched.ts';
 import { type AskTurn, askPerson } from './permission-ask.ts';
 import { openPermissionChannel } from './permission-channel.ts';
 import { isPlanning } from './permissions.ts';
@@ -14,8 +15,13 @@ import type { Active } from './turn-state.ts';
 export interface TurnGuard {
   level: Level;
   neverAsk: boolean;
-  /** Settings with the limits hook; absent on planning below Autopilot, which disables every hook. */
+  /**
+   * Settings with the limits hook; absent on planning below Autopilot, which disables every hook,
+   * and when the host's launcher starts the turn (host-launched.ts): the host applies the limits.
+   */
   settings?: string;
+  /** The host's launcher starts this turn: no settings, MCP config or prompt tool, ever. */
+  host?: boolean;
   /** The MCP config that serves the permission prompt tool; absent where `settings` is. */
   mcp?: string;
   /** The rules this launch passed to `--allowedTools`, filled by the arguments. */
@@ -51,7 +57,8 @@ const script = (name: string) => {
  * Opens a Claude launch's guard: the level and "Never ask" read now, and the limits hook in a
  * settings file and the permission tool's channel, in a folder of the launch's own that closes
  * with it. The hook runs before every call at every level, Never ask included; only planning below
- * Autopilot, which runs `dontAsk` with every hook off, gets neither (deny rules hold its limits).
+ * Autopilot, which runs `dontAsk` with every hook off, gets neither (deny rules hold its limits),
+ * and no turn of a product whose host launches its turns, as in 0.8.41 (the host applies them).
  */
 export function openTurnGuard(run: Active, root: string, save: () => void): TurnGuard {
   const guard: TurnGuard = {
@@ -62,7 +69,8 @@ export function openTurnGuard(run: Active, root: string, save: () => void): Turn
     close: () => {},
   };
   live.add(guard);
-  if (isPlanning(run.chat.work) && guard.level !== 'auto') {
+  if (hostLaunched(root)) guard.host = true;
+  if (guard.host || (isPlanning(run.chat.work) && guard.level !== 'auto')) {
     guard.close = () => live.delete(guard);
     return guard;
   }
@@ -85,7 +93,8 @@ export function openTurnGuard(run: Active, root: string, save: () => void): Turn
   const channel = openPermissionChannel((call) => askPerson(turn, call, closed.signal));
   guard.settings = join(folder, 'settings.json');
   guard.mcp = join(folder, 'mcp.json');
-  const command = `"${node}" "${hook}" ${run.chat.work}`;
+  // The work and the level are code-owned words: the hook holds some limits only on some turns.
+  const command = `"${node}" "${hook}" ${run.chat.work} ${guard.level}`;
   writeFileSync(
     guard.settings,
     JSON.stringify({

@@ -36,14 +36,26 @@ const DOWNLOAD_NAMES = [
 const DOWNLOADS = word(`(?:${DOWNLOAD_NAMES.join('|')})(?:\\.exe)?`, '(?![\\w.-])');
 
 // Publishing: a package manager and `publish` (or npm's shortened names, down to `pu`), or `gh`,
-// `release` and a verb that changes one. A path or a longer word (`src/publish.ts`,
+// `release` and a verb that changes one, or `gh api`, a repository's releases and a method or
+// field that changes one. A path or a longer word (`src/publish.ts`,
 // `publish-docs`) is not the subcommand; nor is one asked only for its help (`publish --help`,
 // `npm help publish`), which is taken out of the text first.
-const MANAGER = /(?<![\w.-])(npm|pnpm|yarn)(?![\w-])/i;
+const MANAGER = /(?<![\w.-])(npm|pnpm|yarn|bun|lerna|changeset)s?(?![\w-])/i;
 const PUBLISH = /(?<![\w./\\-])pu(?:b(?:l(?:i(?:sh?)?)?)?)?(?![\w./\\-])/i;
 const GH = /(?<![\w.-])gh(?![\w-])/i;
 const RELEASE = /(?<![\w./\\-])release(?![\w./\\-])/i;
 const VERBS = 'create|new|upload|edit|delete(?:-asset)?';
+const API = /(?<![\w.-])api(?![\w.-])/i;
+const RELEASES = /(?<![\w-])repos\/\S*\/releases(?![\w-])/i;
+const METHOD = /(?<!\S)(?:-X\s*|--method[\s=]+)(\w+)/gi;
+const CHANGES =
+  /(?<![\w-])(?:post|patch|put|delete)(?![\w-])|(?<!\S)(?:-[fF]|--(?:raw-)?field|--input)(?![\w-])/i;
+/** A method named that changes; with none named, fields (gh's POST) or a changing verb at all. */
+const apiChange = (text: string) => {
+  const methods = [...text.matchAll(METHOD)].map((match) => (match[1] as string).toUpperCase());
+  if (!methods.length) return CHANGES.test(text);
+  return methods.some((method) => method !== 'GET' && method !== 'HEAD');
+};
 const RELEASE_CHANGE = new RegExp(`(?<![\\w./\\\\-])(?:${VERBS})(?![\\w./\\\\-])`, 'i');
 const HELP = new RegExp(
   `(?<![\\w./\\\\-])(?:(?:pu\\w*|${VERBS})\\s+(?:--help|-h)|help\\s+pu\\w*)(?=\\s*(?:$|[;&|)'"\\r\\n]))`,
@@ -78,6 +90,8 @@ function mentionIn(text: string, cwd: string): string | undefined {
   const manager = MANAGER.exec(asked)?.[1];
   if (manager && PUBLISH.test(asked)) return `${manager.toLowerCase()} publish`;
   if (GH.test(asked) && RELEASE.test(asked) && RELEASE_CHANGE.test(asked)) return 'gh release';
+  if (GH.test(text) && API.test(text) && RELEASES.test(text) && apiChange(text))
+    return 'gh api releases';
   const settings = PRODUCTION.exec(text)?.[0];
   if (settings) return settings;
   const secret = first(SECRETS, withoutFolder(text, cwd))?.toLowerCase();

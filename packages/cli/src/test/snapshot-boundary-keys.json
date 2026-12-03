@@ -1149,6 +1149,7 @@
         "approval",
         "code",
         "contained",
+        "hostLaunched",
         "level",
         "merge",
         "mergeTimeoutMs",
@@ -1227,7 +1228,7 @@
   ],
   "packages/cli/src/commands/ui/server-options.ts": [
     {
-      "keys": ["...input", "contained", "hostParts", "outside", "theme"],
+      "keys": ["...input", "contained", "hostLaunched", "hostParts", "outside", "theme"],
       "children": []
     }
   ],
@@ -1309,6 +1310,7 @@
         "...(options.level?.where.trim() ? { level: options.level } : {})",
         "body",
         "contained",
+        "hostLaunched",
         "hosted",
         "identity",
         "merge",
@@ -1677,6 +1679,7 @@
         "committedLevel",
         "contained",
         "effectiveLevel",
+        "hostLaunched",
         "level",
         "levelCommit",
         "machine",
@@ -1727,7 +1730,16 @@
           "keys": ["body", "status"],
           "children": [
             {
-              "keys": ["...checked", "contained", "level", "machine", "outside", "plan", "viewer"],
+              "keys": [
+                "...checked",
+                "contained",
+                "hostLaunched",
+                "level",
+                "machine",
+                "outside",
+                "plan",
+                "viewer"
+              ],
               "children": []
             }
           ]

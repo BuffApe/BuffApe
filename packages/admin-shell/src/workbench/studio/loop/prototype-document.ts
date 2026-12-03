@@ -6,8 +6,11 @@ import {
   prototypeHeartbeat,
   prototypeHello,
   prototypeNavigationId,
+  prototypePlayer,
   prototypeReply,
 } from './prototype-bridge.ts';
+/** What the studio asks the framed app to show: a journey at a step, or a preview data state. */
+export type PrototypeShow = { journey?: string; step?: number; data?: string };
 /** silent: a hello and then no reply and no beat. reply: the app's reply was refused whole (see cause). */
 export type FrameFailure = 'failed' | 'cookies' | 'silent' | 'reply';
 export type FrameAnswer = Partial<PrototypeDiscovery> & {
@@ -49,6 +52,11 @@ type Input = {
  * Error/refused reply or hello    -> failed / revoke port+nonce / off / cancel
  * Failed/closed + hello or beat   -> unchanged; restart needs a new session
  * Disposal                        -> closed / revoke port+nonce / off / cancel
+ * Player note on that port      -> this document plays show messages (an older app sends none)
+ * Later reply on that port      -> only its step caption is taken; journeys and controls unchanged
+ * show() on a player document    -> kept as the wanted choice; sent on the current port once alive
+ * Hello again (the app reloaded) -> the wanted choice is sent again on the new port once alive
+ * show() otherwise, or failed    -> false: nothing kept, the caller reloads the frame instead
  * A nonce is not a capability: even one copied into name/storage cannot renew via window messages.
  * Only that hello's port carries replies/beats; the app closes it and clears its nonce on pagehide.
  */
@@ -61,6 +69,10 @@ export function watchPrototypeDocument(input: Input) {
   let timedOutSilently = false;
   let phase: 'waiting' | 'alive' | 'expired' | 'failed' | 'closed' = 'waiting';
   let published = false;
+  /** This document said it plays show messages; the choice it should show; what was sent to it. */
+  let player = false;
+  let wanted: PrototypeShow | undefined;
+  let sent: PrototypeShow | undefined;
   let deadline = 0;
   let timer: ReturnType<typeof setTimeout>;
   const revoke = () => {
@@ -141,6 +153,8 @@ export function watchPrototypeDocument(input: Input) {
     forgiven = false;
     discovery = undefined;
     published = false;
+    player = false;
+    sent = undefined;
     nonce = prototypeNavigationId();
     port = hello.port;
     input.publish({});
@@ -151,7 +165,17 @@ export function watchPrototypeDocument(input: Input) {
       if (port !== current || phase === 'failed' || phase === 'closed') return;
       // Expiry turns controls off, but a valid late proof on this document's port can revive it.
       lapsed();
-      const reply = discovery === undefined ? prototypeReply(message.data, expected) : undefined;
+      if (prototypePlayer(message.data, expected)) {
+        player = true;
+        return;
+      }
+      // Once the journeys are known, only a later reply is read as one; heartbeats skip that parse.
+      const reply =
+        discovery === undefined ||
+        (typeof message.data === 'string' && message.data.includes('"ape:prototype:reply"'))
+          ? prototypeReply(message.data, expected)
+          : undefined;
+      if (reply && discovery !== undefined) return caption(reply);
       if (reply && 'cause' in reply) return fail('reply', reply.cause);
       if (reply) {
         answered = true;
@@ -159,6 +183,7 @@ export function watchPrototypeDocument(input: Input) {
         if (phase === 'alive') {
           published = true;
           input.publish(discovery);
+          flush();
         }
         return;
       }
@@ -173,6 +198,7 @@ export function watchPrototypeDocument(input: Input) {
         published = true;
         input.publish(discovery);
       }
+      flush();
     };
     current.start();
     try {
@@ -190,12 +216,60 @@ export function watchPrototypeDocument(input: Input) {
       fail();
     }
   };
+  /**
+   * A later reply (the app re-sends one when its step changes) updates only the step caption: the
+   * journeys, liveness and controls stay as the first reply and the beats made them. A refused
+   * later reply is ignored, as before.
+   */
+  const caption = (reply: NonNullable<ReturnType<typeof prototypeReply>>) => {
+    if (!discovery || !('discovery' in reply)) return;
+    const { stepCaption: old, ...rest } = discovery;
+    const next = reply.discovery.stepCaption;
+    if (JSON.stringify(old) === JSON.stringify(next)) return;
+    discovery = next ? { ...rest, stepCaption: next } : rest;
+    if (published) input.publish(discovery);
+  };
+  /** Sends the wanted choice once to the current document, when it is alive and plays them. */
+  const flush = () => {
+    if (!wanted || sent === wanted || !player || !port || !nonce) return;
+    if (phase !== 'alive' || discovery === undefined) return;
+    const choice = wanted;
+    try {
+      port.postMessage(
+        JSON.stringify({
+          type: 'ape:prototype:show',
+          version: 2,
+          navigation: input.navigation,
+          document: nonce,
+          ...(choice.journey ? { journey: choice.journey, step: choice.step ?? 0 } : {}),
+          ...(!choice.journey && choice.data ? { data: choice.data } : {}),
+        }),
+      );
+      sent = choice;
+    } catch {
+      // A port that cannot carry it: the next hello's port gets the wanted choice.
+    }
+  };
+  /**
+   * Tells the app which journey and step, or which data, to show, without a reload. It goes only
+   * on the private port of the document whose hello passed the origin check. The choice is kept:
+   * sent now when that document is alive, else (its port gone stale while it reloads) on the next
+   * hello's port. False when the session failed or closed, or the document does not play show
+   * messages (an older app): the caller reloads the frame at that choice instead.
+   */
+  const show = (choice: PrototypeShow) => {
+    if (phase === 'failed' || phase === 'closed' || !player) return false;
+    wanted = choice;
+    flush();
+    return true;
+  };
   window.addEventListener('message', receive);
   document.addEventListener('visibilitychange', visibility);
   input.publish({});
   renew(PROTOTYPE_WAIT);
   return {
     alive,
+    show,
     fail,
     timedOutSilently: () => timedOutSilently,
     close: () => {

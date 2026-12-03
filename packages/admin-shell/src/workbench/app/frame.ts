@@ -75,7 +75,11 @@ export function frameProps(state: StudioState, ui: StudioUi): Omit<StudioFramePr
   const level = state.agents.file?.level ?? 'guide';
   return {
     onSend: ui.onSend,
-    product: { ...state.product, agent: footLine(state, ui.t) },
+    product: {
+      ...state.product,
+      agent: footLine(state, ui.t),
+      ...(state.hostLaunched ? { hostLaunched: true } : {}),
+    },
     level,
     onLevel: (value) => ui.actions.level(value),
     rail: { form: 'loop', stage: 'brief' },

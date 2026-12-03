@@ -241,8 +241,14 @@ it('uses the picker, sample choices and overlay callbacks from the real preview'
   fireEvent.click(options);
   fireEvent.click(screen.getByRole('button', { name: 'Tablet' }));
   expect(onDevice).toHaveBeenCalledWith('tablet');
-  const overlay = within(screen.getByRole('region', { name: 'The journey playing' }));
+  const bar = screen.getByRole('region', { name: 'The journey playing' });
+  const overlay = within(bar);
   expect(overlay.getByText('Step 2 of 3')).toBeTruthy();
+  // The step bar is its own row after the device frame, never laid over the app inside it.
+  const device = document.querySelector('[data-preview-device]');
+  expect(bar.closest('[data-preview-device]')).toBeNull();
+  expect(device?.compareDocumentPosition(bar)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  expect(bar.style.position).not.toBe('absolute');
   fireEvent.click(overlay.getByRole('button', { name: 'Back' }));
   fireEvent.click(overlay.getByRole('button', { name: 'Next' }));
   expect(onStep.mock.calls).toEqual([[0], [2]]);

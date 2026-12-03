@@ -1,4 +1,5 @@
 import { prototypeNavigation, prototypeStudioOrigin } from './home-bridge.ts';
+import { type PrototypeShow, prototypeShow } from './home-show.ts';
 
 /** Strict, small request schema; no actions or credentials, only an echoed document challenge. */
 export function prototypeChallenge(
@@ -43,6 +44,8 @@ export type PrototypeInbox = {
   nonce?: string;
   counter: number;
   reply?: (nonce: string) => void;
+  /** The studio's preview player: what to show, read from this document's private port only. */
+  show?: (choice: PrototypeShow) => void;
   close: () => void;
 };
 let inbox: PrototypeInbox | undefined;
@@ -86,6 +89,10 @@ export function prototypeInbox(): PrototypeInbox | undefined {
     next.nonce = nonce;
     next.counter = 0;
     next.reply?.(nonce);
+  };
+  channel.port1.onmessage = (event) => {
+    const choice = prototypeShow(event.data, next);
+    if (choice) next.show?.(choice);
   };
   window.addEventListener('message', receive);
   window.addEventListener('pagehide', next.close);

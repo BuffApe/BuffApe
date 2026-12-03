@@ -22,6 +22,8 @@ export interface UiRequest extends MergeConfiguration, SaveConfiguration, Outsid
   readonly stop?: AbortSignal;
   /** Supplied only by createUiServer, never by the request body or product. */
   readonly contained?: boolean;
+  /** The host's launcher starts the turns; supplied only by createUiServer. */
+  readonly hostLaunched?: boolean;
   req: IncomingMessage;
   /**
    * The path's `:name` segments, decoded: one may hold a `/` (from `%2F`), so a handler checks it

@@ -63,6 +63,8 @@ const platformSchema = z.object({
 export const studioStateSchema = z.object({
   /** A host-owned machine boundary, supplied by the server rather than product state. */
   contained: z.boolean().optional(),
+  /** The host's own launcher starts the agent's turns and applies the limits; from the server. */
+  hostLaunched: z.boolean().optional(),
   viewer: viewerSchema.optional(),
   machine: machineSchema.optional(),
   product: z.object({ name: z.string(), branch: z.string() }),

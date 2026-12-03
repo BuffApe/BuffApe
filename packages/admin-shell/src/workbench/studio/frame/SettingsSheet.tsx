@@ -18,6 +18,16 @@ const heading = {
   fontWeight: 'var(--weight-bold)',
 } as const;
 
+const note = {
+  ...captionText,
+  fontWeight: 'var(--weight-regular)',
+  margin: 0,
+  padding: '0 var(--space-3)',
+  display: 'flex',
+  gap: 'var(--space-2)',
+  alignItems: 'center',
+} as const;
+
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section aria-label={title} style={{ display: 'grid', gap: 'var(--space-1)' }}>
@@ -86,20 +96,16 @@ export function SettingsSheet({
             </span>
             <Icon name="chevron-right" size="var(--icon-sm)" />
           </Row>
-          <p
-            style={{
-              ...captionText,
-              fontWeight: 'var(--weight-regular)',
-              margin: 0,
-              padding: '0 var(--space-3)',
-              display: 'flex',
-              gap: 'var(--space-2)',
-              alignItems: 'center',
-            }}
-          >
+          <p style={note}>
             <Icon name="shield-check" size="var(--icon-sm)" />
             <span>{t('studio.frame.settings.person')}</span>
           </p>
+          {product.hostLaunched && (
+            <p style={note}>
+              <Icon name="lock" size="var(--icon-sm)" />
+              <span>{t('studio.frame.settings.host')}</span>
+            </p>
+          )}
         </Section>
         {computer.length > 0 && (
           <Section title={machine.name}>

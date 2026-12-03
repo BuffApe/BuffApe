@@ -33,7 +33,13 @@ export interface PrototypeAppProps {
   previewIdentity?: string;
   product: string;
   onDev?: () => void;
+  /** A journey Play asked for on another page: selected at its first step once the app lists it. */
+  play?: PlayRequest;
+  /** The request was taken (or another choice was made), so it is not played again. */
+  onPlayed?: () => void;
 }
+/** A planned journey: the app's journey with this key, or else with this title, is played. */
+export type PlayRequest = { id: string; name?: string };
 export type Props = PrototypeAppProps & {
   reviewPanel?: (ready: boolean, snapshotOk: boolean) => ReactNode;
   preview?: {
@@ -195,10 +201,12 @@ function PlayableApp(props: LoadedProps) {
   const useGivenAddress = useCallback(() => setAsGiven(true), []);
   const container = useRef<HTMLDivElement>(null);
   if (!navigation) return <UnavailablePreview {...props} status="loading" />;
-  const navigate = (choice: Choice) => {
+  const navigate = (choice: Choice, shown: boolean) => {
     setRestore(false);
+    props.onPlayed?.();
     if (identity && selection) selection.current = { identity, choice };
-    setNavigation({ ...choice, id: prototypeNavigationId() });
+    // A choice the running app was told keeps the document (no reload); any other loads anew.
+    setNavigation({ ...choice, id: shown ? navigation.id : prototypeNavigationId() });
   };
   return (
     <div ref={container} style={{ display: 'contents' }}>
@@ -208,8 +216,8 @@ function PlayableApp(props: LoadedProps) {
         address={asGiven ? props.given : props.address}
         onSwitch={useGivenAddress}
         navigation={navigation}
-        onNavigate={(choice) => {
-          navigate(choice);
+        onNavigate={(choice, shown) => {
+          navigate(choice, shown);
           if (!props.preview)
             container.current
               ?.querySelector('[data-section="app"]')

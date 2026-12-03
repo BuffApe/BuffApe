@@ -76,6 +76,8 @@ export interface StudioProduct {
   branch: string;
   /** Where the work runs, when a host names it; on a person's own computer, none: "This computer". */
   machine?: string;
+  /** The host's own launcher starts the agent's turns and applies their limits. */
+  hostLaunched?: boolean;
   agent: AgentCard;
 }
 

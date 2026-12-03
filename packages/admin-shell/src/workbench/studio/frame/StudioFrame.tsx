@@ -13,6 +13,7 @@ import type { ControlledAgent } from './panelControls.ts';
 import { AppUrl } from './RealApp.tsx';
 import { StudioRail } from './StudioRail.tsx';
 import { type Pane, StudioRegions } from './StudioRegions.tsx';
+import { STUDIO_SCROLLBARS } from './scrollbars.ts';
 import { TopBar } from './TopBar.tsx';
 
 const WIDE = { narrow: false };
@@ -25,7 +26,12 @@ export function StudioFrame(props: StudioFrameProps) {
   if (host?.parts?.screen?.length) return <Place id="screen" />;
   if (props.cover) {
     return (
-      <div ref={ref} style={{ height: '100%', background: 'var(--surface-canvas)' }}>
+      <div
+        ref={ref}
+        data-studio-frame
+        style={{ height: '100%', background: 'var(--surface-canvas)' }}
+      >
+        <style>{STUDIO_SCROLLBARS}</style>
         {children}
       </div>
     );
@@ -33,6 +39,7 @@ export function StudioFrame(props: StudioFrameProps) {
   return (
     <div
       ref={ref}
+      data-studio-frame
       data-layout={layout}
       data-prototype-layout={props.page === 'prototype' ? '' : undefined}
       data-prototype-layout-known={props.page === 'prototype' && known ? '' : undefined}
@@ -47,6 +54,7 @@ export function StudioFrame(props: StudioFrameProps) {
         color: 'var(--text-body)',
       }}
     >
+      <style>{STUDIO_SCROLLBARS}</style>
       <StudioLook value={layout === 'narrow' ? NARROW : WIDE}>
         <FrameTop props={props} layout={layout} />
         <Body props={props} layout={layout}>

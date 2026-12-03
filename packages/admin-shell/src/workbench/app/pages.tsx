@@ -60,6 +60,13 @@ export function StudioPages(props: StudioPagesProps) {
     pickJourney(id);
     props.actions.go?.('prototype');
   };
+  const onPlayed = () => pickJourney(undefined);
+  // A Play request lives only until the person leaves Prototype, so it never starts later.
+  const shown = useRef(props.page);
+  useEffect(() => {
+    if (shown.current === 'prototype' && props.page !== 'prototype') pickJourney(undefined);
+    shown.current = props.page;
+  }, [props.page]);
   return (
     <>
       <AutoChoices
@@ -87,6 +94,7 @@ export function StudioPages(props: StudioPagesProps) {
         onChange={props.onChange ?? pickChange}
         journey={journey}
         onPlay={onPlay}
+        onPlayed={onPlayed}
         server={server}
         onServer={onServer}
         iconSrc={iconSrc}
@@ -101,6 +109,7 @@ type PageRouteProps = StudioPagesProps & {
   onChange: (change?: string) => void;
   journey?: string;
   onPlay: (id: string) => void;
+  onPlayed: () => void;
   server: ServerForm;
   onServer: (server: ServerForm) => void;
   iconSrc?: string;
@@ -135,6 +144,7 @@ function PageRoute(props: PageRouteProps) {
         onComment={onComment}
         onStep={onStep}
         journey={journey}
+        onPlayed={props.onPlayed}
       />
     );
   // Fresh means chats known to be none; chats the viewer cannot read are unknown, so the Brief.

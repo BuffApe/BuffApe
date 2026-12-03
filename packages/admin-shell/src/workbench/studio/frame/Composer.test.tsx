@@ -20,7 +20,7 @@ function composer(send = vi.fn(), running?: boolean) {
 }
 
 describe('composer keyboard', () => {
-  it('keeps the draft until success, blocks double sends, and preserves words typed meanwhile', async () => {
+  it('clears the box at once, blocks double sends, and puts failed words back before words typed meanwhile', async () => {
     let resolve!: (result: boolean) => void;
     const send = vi.fn(
       () =>
@@ -30,25 +30,34 @@ describe('composer keyboard', () => {
     );
     const { input } = composer(send);
     fireEvent.keyDown(input, { key: 'Enter' });
-    expect(input).toHaveProperty('value', '  My brief  ');
+    expect(input).toHaveProperty('value', '');
     expect(screen.getByRole('button', { name: 'Send' })).toHaveProperty('disabled', true);
     fireEvent.keyDown(input, { key: 'Enter' });
     expect(send).toHaveBeenCalledOnce();
     fireEvent.change(input, { target: { value: 'More words' } });
-    await act(async () => resolve(true));
-    expect(input).toHaveProperty('value', 'More words');
+    await act(async () => resolve(false));
+    expect(input).toHaveProperty('value', '  My brief  \n\nMore words');
   });
 
-  it.each([false, true])('keeps the draft on refusal (rejected promise: %s)', async (reject) => {
-    const send = vi.fn(() =>
-      reject ? Promise.reject(new Error('refused')) : Promise.resolve(false),
-    );
-    const { input } = composer(send);
-    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Send' })));
-    expect(input).toHaveProperty('value', '  My brief  ');
-  });
+  it.each([false, true])(
+    'gives the words back on refusal (rejected promise: %s)',
+    async (reject) => {
+      let settle!: () => void;
+      const send = vi.fn(
+        () =>
+          new Promise<boolean>((done, fail) => {
+            settle = () => (reject ? fail(new Error('refused')) : done(false));
+          }),
+      );
+      const { input } = composer(send);
+      fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+      expect(input).toHaveProperty('value', '');
+      await act(async () => settle());
+      expect(input).toHaveProperty('value', '  My brief  ');
+    },
+  );
 
-  it('clears only after an asynchronous success', async () => {
+  it('stays clear after an asynchronous success', async () => {
     const { input } = composer(vi.fn(async () => true));
     await act(async () => fireEvent.keyDown(input, { key: 'Enter' }));
     expect(input).toHaveProperty('value', '');

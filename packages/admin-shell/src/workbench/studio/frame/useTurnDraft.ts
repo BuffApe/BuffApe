@@ -51,19 +51,16 @@ export function useTurnDraft(
     if (active.current !== cell || pending.current || status === 'running') return false;
     pending.current = true;
     const draft = current();
+    // The words move into the chat at once (shown as sending), so the box clears now. A refused
+    // or interrupted send never loses them: they come back first, then anything typed meanwhile.
+    update({ value: '' });
+    let ok = false;
     try {
-      const ok = await send(draft.context ? `${draft.context}\n\n${text}` : text);
-      if (active.current !== cell) return false;
-      if (
-        ok &&
-        current().value === draft.value &&
-        current().answerKey === draft.answerKey &&
-        current().context === draft.context
-      )
-        update({ value: '' });
-      return ok;
+      ok = await send(draft.context ? `${draft.context}\n\n${text}` : text);
+      return ok && active.current === cell;
     } finally {
       pending.current = false;
+      if (!ok) update({ ...draft, queued: false, value: withTyped(draft.value, current().value) });
     }
   };
   useQueue(status, options, current, update, submit);
@@ -93,6 +90,11 @@ export function useTurnDraft(
   /** Put the cursor in the box as it is, with no question context (the agent's own question). */
   const focus = () => update({ ...current(), focus: (current().focus ?? 0) + 1 });
   return { composer, send: submit, answer, focus };
+}
+
+/** The words of a failed send, then a blank line and what the person typed while it was sending. */
+export function withTyped(failed: string, typed: string) {
+  return typed ? `${failed}\n\n${typed}` : failed;
 }
 
 function useQueue(

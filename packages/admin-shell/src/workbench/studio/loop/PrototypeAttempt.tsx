@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect, useMemo } from 'react';
 import { groupJourneys } from './ProtoJourneys.tsx';
 import type { Choice, LoadedProps, Navigation, Props } from './PrototypeApp.tsx';
 import { PrototypeAppFrame } from './PrototypeAppFrame.tsx';
@@ -13,34 +13,49 @@ export function PrototypeAttempt({
   ...props
 }: LoadedProps & {
   navigation: Navigation;
-  onNavigate: (choice: Choice) => void;
+  /** `shown`: the running app was told by a message, so the frame keeps its document. */
+  onNavigate: (choice: Choice, shown: boolean) => void;
   onSwitch: () => void;
 }) {
-  const search = new URLSearchParams({
-    embed: '1',
-    apeNav: navigation.id,
-    locale: props.locale,
-    mode: props.mode,
-    ...(navigation.journey ? { journey: navigation.journey.key } : {}),
-    ...(props.preview ? { studioPreview: '1' } : {}),
-    ...(props.preview && navigation.journey ? { stepCaption: '1' } : {}),
-    ...(navigation.step !== undefined ? { step: String(navigation.step) } : {}),
-    ...(navigation.data ? { data: navigation.data } : {}),
-  }).toString();
-  const url = new URL(props.address);
-  url.search = search;
   const model = usePrototypeFrame(
-    url.origin,
+    new URL(props.address).origin,
     navigation.id,
     props.address !== props.given ? onSwitch : undefined,
     // One missed probe is not "not running" while the app answered lately.
     props.running === false && props.snapshotReady ? undefined : props.running,
   );
+  // The address is fixed for each document the frame loads (a navigation, or a retry of it), with
+  // the choice of that moment; a later choice the running app was told leaves it, so no reload.
+  const previewing = !!props.preview;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new document takes the current choice
+  const url = useMemo(
+    () => frameAddress(props, navigation, previewing),
+    [props.address, props.locale, props.mode, previewing, navigation.id, model.frameKey],
+  );
   const ready = model.journeys !== undefined;
+  // In the studio's preview a running app is told the choice; elsewhere the frame reloads with it.
+  const go = (choice: Choice) =>
+    onNavigate(
+      choice,
+      !!props.preview &&
+        model.show({ journey: choice.journey?.key, step: choice.step, data: choice.data }),
+    );
   const play = (key: string) => {
     const journey = model.journeys?.find((candidate) => candidate.key === key);
-    if (journey && model.alive()) onNavigate({ journey, overlay: model.preview !== undefined });
+    if (journey && model.alive()) go({ journey, overlay: model.preview !== undefined });
   };
+  // Play on another page: once the running app lists its journeys, that one starts at step 1.
+  const asked = props.play;
+  const listed = model.journeys;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: once per request and journey list
+  useEffect(() => {
+    if (!asked || !listed || !model.alive()) return;
+    const journey =
+      listed.find((candidate) => candidate.key === asked.id) ??
+      listed.find((candidate) => !!asked.name && candidate.title === asked.name);
+    if (journey) go({ journey, step: 0, overlay: model.preview !== undefined });
+    else props.onPlayed?.();
+  }, [asked, listed]);
   const app = (
     <PrototypeAppFrame
       key={model.frameKey}
@@ -62,7 +77,8 @@ export function PrototypeAttempt({
       <LivePreview
         {...props}
         preview={props.preview}
-        {...{ app, model, navigation, onNavigate, play }}
+        {...{ app, model, navigation, play }}
+        onNavigate={go}
       />
     );
   return (
@@ -78,6 +94,21 @@ export function PrototypeAttempt({
       reviewPanel={props.reviewPanel?.(ready, true)}
     />
   );
+}
+
+function frameAddress(props: LoadedProps, navigation: Navigation, previewing: boolean) {
+  const url = new URL(props.address);
+  url.search = new URLSearchParams({
+    embed: '1',
+    apeNav: navigation.id,
+    locale: props.locale,
+    mode: props.mode,
+    ...(navigation.journey ? { journey: navigation.journey.key } : {}),
+    ...(previewing ? { studioPreview: '1', stepCaption: '1' } : {}),
+    ...(navigation.step !== undefined ? { step: String(navigation.step) } : {}),
+    ...(navigation.data ? { data: navigation.data } : {}),
+  }).toString();
+  return url;
 }
 
 function LivePreview({

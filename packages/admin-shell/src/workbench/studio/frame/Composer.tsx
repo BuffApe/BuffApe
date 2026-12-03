@@ -8,6 +8,7 @@ import { TextArea } from '../../../components/TextArea.tsx';
 import type { ControlledAgent } from './panelControls.ts';
 import { ReasonButton } from './ReasonButton.tsx';
 import { Unready } from './TurnControls.tsx';
+import { withTyped } from './useTurnDraft.ts';
 
 interface ComposerProps {
   agent: ControlledAgent;
@@ -91,23 +92,21 @@ function useDraft({ agent, onSend }: ComposerProps) {
     )
       return;
     if (agent.running) return agent.turn?.composer?.onQueue?.();
-    const clear = (result: unknown) => {
-      if (result !== false) setDraft('');
+    // The words leave the box at once; a refused send puts them back before anything typed since.
+    // A served composer (agent.turn.composer) clears and restores its own draft.
+    const words = draft;
+    if (!agent.turn?.composer) setLocal('');
+    const restore = () => {
+      if (!agent.turn?.composer) setLocal((current) => withTyped(words, current));
     };
     const result = onSend(draft.trim());
-    if (!(result instanceof Promise)) return clear(result);
+    if (!(result instanceof Promise)) return result === false ? restore() : undefined;
     sending.current = true;
     setPending(true);
     void result
-      .then(
-        (result) => {
-          if (result !== false) {
-            if (!agent.turn?.composer) setLocal((current) => (current === draft ? '' : current));
-            // The served container clears its own draft, including sends made by its queue.
-          }
-        },
-        () => {},
-      )
+      .then((result) => {
+        if (result === false) restore();
+      }, restore)
       .finally(() => {
         sending.current = false;
         setPending(false);

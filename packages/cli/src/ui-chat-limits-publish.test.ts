@@ -226,3 +226,81 @@ describe('the hook, the chat card and the deny rules', () => {
     expect(bash('npm --prefix $(echo publish)')).toMatchObject({ decision: 'ask' });
   });
 });
+
+describe('bun, lerna, changesets and gh api releases', () => {
+  const MORE = [
+    'bun publish',
+    'lerna publish',
+    'lerna publish from-package --yes',
+    'changeset publish',
+    'bunx changeset publish',
+    'npx @changesets/cli publish',
+    'pnpm changeset publish',
+    'yarn lerna publish',
+  ];
+  const API = [
+    'gh api repos/o/r/releases -f tag_name=v1',
+    'gh api -X POST repos/o/r/releases',
+    'gh api -XPATCH repos/{owner}/{repo}/releases/1',
+    'gh api --method=DELETE /repos/o/r/releases/1',
+    'gh api --method put repos/o/r/releases/1',
+    'gh api repos/o/r/releases/1 -F draft=false',
+    'gh api repos/o/r/releases --raw-field name=x',
+    'gh api https://uploads.github.com/repos/o/r/releases/1/assets?name=a.tgz --input a.tgz',
+    'gh -R o/r api -H Accept:x -X post repos/o/r/releases/generate-notes',
+    'gh api repos/o/r/%72eleases -f tag_name=v1',
+  ];
+
+  it.each(MORE)('refuses `%s` in every wrapper', (command) => {
+    for (const shaped of wrappers(command))
+      expect(read(shaped), shaped[1]).toMatchObject({ decision: 'deny', kind: 'publish' });
+  });
+
+  it.each(API)('refuses `%s` in every wrapper', (command) => {
+    for (const shaped of wrappers(command))
+      expect(read(shaped), shaped[1]).toMatchObject({ decision: 'deny', kind: 'release' });
+  });
+
+  it('names publishing a release in the refusal', () => {
+    const limit = bash('gh api -X POST repos/o/r/releases');
+    expect(limitReason(limit as NonNullable<typeof limit>)).toContain('publishing a release');
+  });
+
+  it('their reads, other calls and help still run', () => {
+    for (const command of [
+      'gh api repos/o/r/releases',
+      'gh api repos/o/r/releases/latest',
+      'gh api -X GET repos/o/r/releases -f per_page=5',
+      'gh api --method HEAD repos/o/r/releases/1',
+      'gh api repos/o/r/releases --jq .[0].tag_name',
+      'gh api repos/o/r/pulls -f title=x',
+      'gh api -X POST repos/o/r/issues -f title=release',
+      'bun publish --help',
+      'bun install',
+      'bun run build',
+      'lerna run build',
+      'lerna list',
+      'changeset version',
+      'changeset status',
+      'pnpm changeset',
+    ])
+      expect(bash(command), command).toBeUndefined();
+  });
+
+  it('the fail-safe sends shapes the parse misses to the card', () => {
+    for (const [command, mention] of [
+      ['gh api $(echo -X POST) repos/o/r/releases', 'gh api releases'],
+      ['bun $(echo publish)', 'bun publish'],
+      ['lerna $(echo publish)', 'lerna publish'],
+    ] as const)
+      expect(bash(command), command).toMatchObject({ decision: 'ask', mention });
+    // A method the reading cannot know is not a read.
+    expect(bash('m=GET; gh api -X $m repos/o/r/releases')).toMatchObject({ kind: 'release' });
+    expect(mentionedLimit('gh api -X GET repos/o/r/releases -f per_page=5', cwd)).toBeUndefined();
+  });
+
+  it('OpenCode and planning turns deny the package commands by prefix', () => {
+    for (const command of ['bun publish', 'lerna publish', 'changeset publish'])
+      expect(LIMIT_COMMANDS).toContain(command);
+  });
+});

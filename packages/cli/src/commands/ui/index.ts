@@ -8,6 +8,7 @@ import { type Command, InvalidArgumentError } from 'commander';
 import { findRoot, loadEnv, loadProduct } from '../../project.ts';
 import { FreshLooks } from './chat/fresh.ts';
 import { freshRoutes } from './chat/fresh-routes.ts';
+import { hostLaunchedEnv } from './chat/host-launched.ts';
 import { TurnMigrations } from './chat/migration-turn.ts';
 import { agentStart } from './chat/process.ts';
 import { chatRoutes } from './chat/routes.ts';
@@ -60,12 +61,22 @@ function openBrowser(url: string): void {
     .unref();
 }
 
+/**
+ * The environment `ape ui` was started with, copied before the product's `.env` is loaded (it is
+ * what agent turns get), then the product's settings. Only that copy can turn on the host-launched
+ * mode: a value an agent writes into the product's `.env` never counts.
+ */
+export function uiEnvironment(root: string) {
+  const agentEnvironment = { ...process.env };
+  const env = loadEnv(root);
+  return { agentEnvironment, env, hostLaunched: hostLaunchedEnv(agentEnvironment) };
+}
+
 export async function ui(options: UiOptions): Promise<void> {
   const locale = options.lang === undefined ? undefined : uiLocale(options.lang);
   if (options.studio) console.log(t('ui.studio.noop', undefined, locale));
   const root = findRoot();
-  const agentEnvironment = { ...process.env };
-  const env = loadEnv(root);
+  const { agentEnvironment, env, hostLaunched } = uiEnvironment(root);
   const { name } = await loadProduct(root);
   const port = options.port ? Number(options.port) : defaultStudioPort(env.APE_API_PORT);
   const token = newToken();
@@ -92,6 +103,8 @@ export async function ui(options: UiOptions): Promise<void> {
   const server = createUiServer({
     turnMigrations: migrations,
     contained: false,
+    // A host that starts `ape ui` under its own trusted launcher sets APE_HOST_LAUNCHED=1.
+    hostLaunched,
     token,
     code,
     product: name,

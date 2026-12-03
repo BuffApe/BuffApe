@@ -51,11 +51,17 @@ export function PrototypePreview({ app, play, ...props }: PrototypePreviewProps)
     >
       <style>{previewBorder}</style>
       <PreviewToolbar {...props} narrow={narrow} />
+      {/* The step bar has its own row under the device, so it never covers the app. */}
       <div
         style={{
           display: 'grid',
-          gridTemplate: 'minmax(0, 1fr) / minmax(0, 1fr)',
+          gridTemplateRows: play
+            ? `${desktop ? 'minmax(0, auto)' : 'minmax(0, 1fr)'} auto`
+            : 'minmax(0, 1fr)',
+          gridTemplateColumns: 'minmax(0, 1fr)',
+          alignContent: 'start',
           justifyItems: 'center',
+          rowGap: 'var(--space-2)',
           minBlockSize: 0,
           padding: narrow ? 0 : 'var(--space-3)',
         }}
@@ -85,14 +91,21 @@ export function PrototypePreview({ app, play, ...props }: PrototypePreviewProps)
           }}
         >
           <div style={{ blockSize: '100%', overflow: 'auto' }}>{app}</div>
-          {play && <PreviewPlayer {...play} />}
         </section>
+        {play && <PreviewPlayer {...play} narrow={narrow} />}
       </div>
     </div>
   );
 }
 
-function PreviewPlayer({ step, total, caption, pending, onStep }: PreviewPlay) {
+function PreviewPlayer({
+  step,
+  total,
+  caption,
+  pending,
+  onStep,
+  narrow,
+}: PreviewPlay & { narrow: boolean }) {
   const t = useT();
   const { locale } = useLocale();
   const rtl = isRtl(locale);
@@ -100,10 +113,12 @@ function PreviewPlayer({ step, total, caption, pending, onStep }: PreviewPlay) {
     <section
       data-prototype-focus-group
       aria-label={t('simple.player')}
+      data-preview-player
       style={{
-        position: 'absolute',
-        insetInline: 'var(--space-3)',
-        insetBlockEnd: 'var(--space-3)',
+        boxSizing: 'border-box',
+        inlineSize: narrow ? 'calc(100% - var(--space-4))' : '100%',
+        maxInlineSize: 'calc(var(--space-6) * 24)',
+        marginBlockEnd: narrow ? 'var(--space-2)' : 0,
         display: 'grid',
         gridTemplateColumns: 'auto minmax(0, 1fr) auto',
         alignItems: 'center',
@@ -111,8 +126,7 @@ function PreviewPlayer({ step, total, caption, pending, onStep }: PreviewPlay) {
         padding: 'var(--space-2)',
         background: 'var(--surface-panel)',
         border: 'var(--border-width-hairline) solid var(--border-default)',
-        borderRadius: 'var(--radius-overlay)',
-        boxShadow: 'var(--shadow-overlay)',
+        borderRadius: 'var(--radius-panel)',
       }}
     >
       <Button

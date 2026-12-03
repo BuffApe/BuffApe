@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { PrototypeTestChannel } from '../../../../app-shell/test/prototype-channel.ts';
 import { StudioFrame } from '../studio/frame/StudioFrame.tsx';
 import { studioActions } from './actions.ts';
+import { StudioPages } from './pages.tsx';
 import type { SnapshotReply } from './prototype-snapshot.ts';
 import { ServedPrototype } from './ServedPrototype.tsx';
 import { LoopLocale, loopFacts } from './test/loop-fixture.tsx';
@@ -54,9 +55,19 @@ function answer() {
       }),
     );
   act(() => {
+    send({ type: 'ape:prototype:player' });
     send({ type: 'ape:prototype:reply', journeys: [journey], preview: ['full', 'empty'] });
     send({ type: 'ape:prototype:heartbeat', counter: 1 });
   });
+  return channel;
+}
+
+/** What the studio told the running app on its private port, in order. */
+function shows(channel: PrototypeTestChannel) {
+  return channel.port2.postMessage.mock.calls
+    .map(([data]) => JSON.parse(String(data)))
+    .filter((message) => message.type === 'ape:prototype:show')
+    .map(({ journey, step, data }) => ({ journey, step, data }));
 }
 
 function fixture() {
@@ -73,7 +84,7 @@ function fixture() {
   actions.prototypeHome = async () => true;
   actions.approvePrototype = vi.fn(async () => ({}));
   actions.go = vi.fn();
-  function draw(facts = state, locale = 'en') {
+  function draw(facts = state, locale = 'en', played?: { journey: string; onPlayed: () => void }) {
     return (
       <LoopLocale locale={locale}>
         <StudioFrame
@@ -85,7 +96,7 @@ function fixture() {
           dark={false}
           agent={{ name: 'Agent', about: '', messages: [] }}
         >
-          <ServedPrototype state={facts} actions={actions} />
+          <ServedPrototype state={facts} actions={actions} {...played} />
         </StudioFrame>
       </LoopLocale>
     );
@@ -93,18 +104,84 @@ function fixture() {
   return { state, actions, draw };
 }
 
-function playStepTwo() {
-  answer();
+function playStepTwo(channel = answer()) {
+  const loaded = frame();
   fireEvent.click(screen.getByRole('button', { name: 'Try a journey' }));
   fireEvent.click(screen.getByText(journey.title));
-  answer();
   fireEvent.click(screen.getByRole('button', { name: 'Next' }));
-  answer();
   expect(screen.getByText('Step 2 of 2')).toBeTruthy();
+  // Each choice is a message to the running app: the same document, no reload, no loading text.
+  expect(frame()).toBe(loaded);
+  expect(screen.queryByText('Loading your app…')).toBeNull();
+  expect(shows(channel).slice(-2)).toEqual([
+    { journey: 'write', step: 0, data: undefined },
+    { journey: 'write', step: 1, data: undefined },
+  ]);
   return frame();
 }
 
 afterEach(() => vi.useRealTimers());
+
+function pages(f: ReturnType<typeof fixture>, page: 'journeys' | 'prototype' | 'brief') {
+  return (
+    <LoopLocale>
+      <StudioFrame
+        page={page}
+        layout="narrow"
+        product={{ ...f.state.product, agent: { name: 'Agent', line: '' } }}
+        level="guide"
+        rail={{ form: 'places' }}
+        dark={false}
+        agent={{ name: 'Agent', about: '', messages: [] }}
+      >
+        <StudioPages state={f.state} page={page} actions={f.actions} />
+      </StudioFrame>
+    </LoopLocale>
+  );
+}
+
+it('plays the journey Play picked on the Journeys page, at its first step', async () => {
+  const f = fixture();
+  const { rerender } = render(pages(f, 'journeys'));
+  fireEvent.click(screen.getAllByRole('button', { name: 'Play it' })[0] as HTMLElement);
+  expect(f.actions.go).toHaveBeenCalledWith('prototype');
+  rerender(pages(f, 'prototype'));
+  await act(async () => {});
+  answer();
+  expect(screen.getByText('Step 1 of 2')).toBeTruthy();
+});
+
+it('forgets a Play request once the person leaves Prototype before it was played', async () => {
+  const f = fixture();
+  const { rerender } = render(pages(f, 'journeys'));
+  fireEvent.click(screen.getAllByRole('button', { name: 'Play it' })[0] as HTMLElement);
+  rerender(pages(f, 'prototype'));
+  await act(async () => {});
+  rerender(pages(f, 'brief'));
+  rerender(pages(f, 'prototype'));
+  await act(async () => {});
+  const channel = answer();
+  expect(screen.queryByText(/^Step \d/)).toBeNull();
+  expect(shows(channel)).toEqual([]);
+});
+
+it('opens with the journey Play asked for selected at its first step, once', async () => {
+  const { state, draw } = fixture();
+  const onPlayed = vi.fn();
+  const { rerender } = render(draw(state, 'en', { journey: 'write', onPlayed }));
+  await act(async () => {});
+  const channel = answer();
+  expect(screen.getByText('Step 1 of 2')).toBeTruthy();
+  expect(onPlayed).toHaveBeenCalled();
+  // A poll's render keeps the same request: it is not played again.
+  rerender(
+    draw({ ...state, stack: { ...state.stack, output: 'GET /' } }, 'en', {
+      journey: 'write',
+      onPlayed,
+    }),
+  );
+  expect(shows(channel)).toEqual([{ journey: 'write', step: 0, data: undefined }]);
+});
 
 it('keeps the playing iframe, its navigation and its step through output, probe misses, and a hidden pane', async () => {
   vi.useFakeTimers();
@@ -116,8 +193,6 @@ it('keeps the playing iframe, its navigation and its step through output, probe 
   const expectPlaying = () => {
     expect(frame()).toBe(playing);
     expect(address().searchParams.get('apeNav')).toBe(navigation);
-    expect(address().searchParams.get('journey')).toBe('write');
-    expect(address().searchParams.get('step')).toBe('1');
     expect(screen.getByText('Step 2 of 2')).toBeTruthy();
   };
   rerender(draw({ ...state, stack: { ...state.stack, output: 'GET /prototype' } }));
@@ -173,11 +248,15 @@ it('freshens the frame when the address, locale or mode changes', async () => {
   const { state, draw } = fixture();
   const { rerender } = render(draw());
   await act(async () => {});
-  answer();
+  const channel = answer();
+  const loaded = frame();
   fireEvent.click(screen.getByRole('button', { name: 'Preview options' }));
   fireEvent.click(screen.getByRole('button', { name: 'Empty' }));
-  expect(address().searchParams.get('data')).toBe('empty');
-  const first = playStepTwo();
+  // A data choice is told too: the address and the document stay.
+  expect(shows(channel)).toEqual([{ journey: undefined, step: undefined, data: 'empty' }]);
+  expect(frame()).toBe(loaded);
+  expect(address().searchParams.has('data')).toBe(false);
+  const first = playStepTwo(channel);
   const moved = { ...state, appUrl: 'https://other.example.test' };
   rerender(draw(moved));
   const second = frame();

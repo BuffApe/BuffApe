@@ -10,6 +10,10 @@ export const en = {
     '`{part}` is not allowed here: publishing a package stays with a person, from their own terminal.',
   'limits.release':
     '`{part}` is not allowed here: publishing a release stays with a person, from their own terminal.',
+  'limits.approval':
+    '`{part}` is not allowed here: approval records are written only by the studio, when a person approves.',
+  'limits.commit':
+    '`{part}` is not allowed here: on Autopilot the studio saves a design step’s work; the agent makes no commit.',
   'limits.download': '`{part}` downloads from the network: the person must allow it, and did not.',
   'limits.unsure.mention':
     'This command mentions `{mention}`, and the studio couldn’t tell if it runs it: the person must allow it, and did not.',

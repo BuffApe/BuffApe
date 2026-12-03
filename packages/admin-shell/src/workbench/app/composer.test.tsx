@@ -298,3 +298,34 @@ it('opens the phone Agent tab before focusing an answer in this chat', async () 
     vi.unstubAllGlobals();
   }
 });
+
+it('empties the box the moment Send is pressed and shows the words as sending, then gives them back with the reason on refusal', async () => {
+  const f = fixture();
+  let answer!: (response: Response) => void;
+  f.onSend(() => new Promise<Response>((done) => (answer = done)));
+  mount(f);
+  const box = await input();
+  fireEvent.change(box, { target: { value: 'Make it calmer' } });
+  fireEvent.keyDown(box, { key: 'Enter' });
+  expect(box).toHaveProperty('value', '');
+  const words = await screen.findByText('Make it calmer');
+  expect(words.closest('li')?.textContent).toContain('Sending');
+  await act(async () => answer(Response.json({ error: busy }, { status: 403 })));
+  await waitFor(() => expect(box).toHaveProperty('value', 'Make it calmer'));
+  await screen.findByText(busy);
+});
+
+it('never loses the words of a failed send: they come back first, then what was typed meanwhile', async () => {
+  const f = fixture();
+  let answer!: (response: Response) => void;
+  f.onSend(() => new Promise<Response>((done) => (answer = done)));
+  mount(f);
+  const box = await input();
+  fireEvent.change(box, { target: { value: 'Make it calmer' } });
+  fireEvent.keyDown(box, { key: 'Enter' });
+  expect(box).toHaveProperty('value', '');
+  fireEvent.change(box, { target: { value: 'And warmer' } });
+  await act(async () => answer(Response.json({ error: busy }, { status: 403 })));
+  await screen.findByText(busy);
+  expect(box).toHaveProperty('value', 'Make it calmer\n\nAnd warmer');
+});

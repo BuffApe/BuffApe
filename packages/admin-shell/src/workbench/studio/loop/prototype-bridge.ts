@@ -245,6 +245,28 @@ export function prototypeReady(
   return reply && 'discovery' in reply ? reply.discovery : undefined;
 }
 
+const player = z.strictObject({
+  type: z.literal('ape:prototype:player'),
+  version: z.literal(2),
+  navigation: z.string().uuid(),
+  document: z.string().uuid(),
+});
+/**
+ * The app says, on its private port and before its reply, that it plays the studio's show
+ * messages. An app without it (an older app-shell) is reloaded at each step instead.
+ */
+export function prototypePlayer(
+  data: unknown,
+  expected: { navigation: string; document: string },
+): boolean {
+  const answer = player.safeParse(payload(data, 512));
+  return (
+    answer.success &&
+    answer.data.navigation === expected.navigation &&
+    answer.data.document === expected.document
+  );
+}
+
 /** Heartbeats renew an existing proof; they never discover journeys or enable a waiting frame. */
 export function prototypeHeartbeat(
   data: unknown,

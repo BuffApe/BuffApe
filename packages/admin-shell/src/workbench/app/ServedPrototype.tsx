@@ -1,6 +1,6 @@
 import type { Chat, NewChat } from '@buffcore/contracts/workbench';
 import { useLocale, useT } from '@buffcore/i18n/react';
-import { type ComponentProps, useEffect, useRef, useState } from 'react';
+import { type ComponentProps, useEffect, useMemo, useRef, useState } from 'react';
 import { PrototypePage } from '../studio/loop/PrototypePage.tsx';
 import type { PrototypeChecks } from '../studio/loop/PrototypeVersionBar.tsx';
 import { useDesignApproval } from '../studio/loop/useDesignApproval.ts';
@@ -26,6 +26,8 @@ interface ServedPrototypeProps {
   onComment?: (text: string) => void;
   onStep?: (body: NewChat, text: string) => void;
   journey?: string;
+  /** The journey Play asked for was played here, so the page forgets the request. */
+  onPlayed?: () => void;
   prototypeTurn?: Pick<Chat, 'work' | 'state' | 'change'>;
 }
 
@@ -46,6 +48,12 @@ function usePrototypePage(props: ServedPrototypeProps): { page: Page } {
   const previewUrl =
     appUrl ?? (sameAddress && running !== true ? address.url : undefined) ?? stack.app;
   const comp = useServedComp(props.actions.comp, model.view.needsRight);
+  // One object per request, so the preview tries it once, not on every render.
+  const name = props.journey ? model.planned(props.journey) : undefined;
+  const play = useMemo(
+    () => (props.journey ? { id: props.journey, name } : undefined),
+    [props.journey, name],
+  );
   return {
     page: {
       comp,
@@ -60,6 +68,7 @@ function usePrototypePage(props: ServedPrototypeProps): { page: Page } {
             source: model.home,
             previewIdentity: JSON.stringify([stack.app, model.change]),
             product: props.state.product.name,
+            ...(play ? { play, onPlayed: props.onPlayed } : {}),
             onDev: () => props.actions.go?.('dev'),
           }
         : undefined,
@@ -177,6 +186,7 @@ function usePrototypeModel(props: ServedPrototypeProps) {
     home,
     snapshot: { ...snapshot, own, start: takeSnapshot },
     critique,
+    planned: (id: string) => journeys.find((entry) => entry.id === id)?.name,
   };
 }
 

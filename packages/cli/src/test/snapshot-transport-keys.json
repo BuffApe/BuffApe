@@ -45,6 +45,7 @@
     "committedLevel": null,
     "contained": null,
     "effectiveLevel": null,
+    "hostLaunched": null,
     "machine": {
       "name": null,
       "short": null

@@ -96,6 +96,7 @@ export default {
   'studio.frame.agent.defaultLine': 'Default agent',
   'studio.frame.settings': 'Settings',
   'studio.frame.settings.person': 'Some decisions always wait for a person. The level lists them.',
+  'studio.frame.settings.host': 'Your host starts the agents and applies their limits.',
 
   // The agent's panel
   'studio.frame.panel.title': 'Your agent',
@@ -275,6 +276,8 @@ export default {
   'studio.frame.limit.kind.push': 'Pushing with git',
   'studio.frame.limit.kind.publish': 'Publishing a package',
   'studio.frame.limit.kind.release': 'Publishing a release',
+  'studio.frame.limit.kind.approval': 'Writing an approval record',
+  'studio.frame.limit.kind.commit': 'Committing from a design step on Autopilot',
   'studio.frame.limit.next':
     'Only a person does this. Nothing was run: copy the command and run it in your own terminal when you’re ready.',
   'studio.frame.limit.copy': 'Copy the command',
@@ -283,5 +286,5 @@ export default {
   'studio.frame.limit.long':
     'This command was shortened in the chat, so it can’t be copied whole from here.',
   'studio.frame.limit.list':
-    'Never allowed at any level: folders of sign-ins or keys, production settings, deploys, git push, publishing a package or a release.',
+    'Never allowed at any level: folders of sign-ins or keys, production settings, deploys, git push, publishing a package or a release, writing an approval record. On Autopilot, a design step makes no commit.',
 };

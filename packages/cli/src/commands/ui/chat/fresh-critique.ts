@@ -11,6 +11,7 @@ import { type FreshRun, runFresh, stopFresh } from './fresh-launch.ts';
 import { critiquePrompt, critiqueText } from './fresh-prompts.ts';
 import { passingFullReport } from './fresh-report.ts';
 import type { FreshStore } from './fresh-store.ts';
+import { hostLaunched } from './host-launched.ts';
 import { plainPath } from './store.ts';
 
 export interface CritiqueSource {
@@ -90,7 +91,8 @@ export class CritiqueTurns {
     keep(() => this.store.saveCritique({ ...record, state: 'running' }));
     const folder = source.checkout;
     const prompt = critiquePrompt(report);
-    const run = runFresh(this.start, { folder, prompt, checks: true, ...choice });
+    const host = hostLaunched(this.root);
+    const run = runFresh(this.start, { folder, prompt, checks: true, host, ...choice });
     this.run = { ...run, key };
     void run.result.then(({ text, seconds }) => {
       this.run = undefined;

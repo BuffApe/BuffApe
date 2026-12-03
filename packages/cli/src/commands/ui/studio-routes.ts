@@ -27,6 +27,7 @@ export const studioAccess = {
   viewer: true,
   machine: true,
   contained: true,
+  hostLaunched: true,
   product: true,
   appUrl: true,
   plan: true,
@@ -111,7 +112,7 @@ export function studioRoutes(
       path: '/api/studio',
       readable: true,
       handle: async (request) => {
-        const { identity, hosted, approval, level, contained = false } = request;
+        const { identity, hosted, approval, level, contained = false, hostLaunched } = request;
         const current = await merged(await state({ identity, hosted, approval, level }), request);
         const context = authorityFor({ identity, approval });
         const checked = context
@@ -126,6 +127,7 @@ export function studioRoutes(
               viewer: identity?.viewer,
               machine: identity?.machine,
               contained,
+              hostLaunched: hostLaunched === true,
               level,
               outside: outsideState(request.outside),
             },

@@ -1,5 +1,6 @@
 import type { IncomingMessage, Server, ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
+import { hostLaunched as isHostLaunched } from './chat/host-launched.ts';
 import type { UiIdentity } from './host.ts';
 import { localStudioOrigin } from './prototype-origin.ts';
 import { bodyOf, type UiRequest } from './routes.ts';
@@ -28,11 +29,15 @@ export function requestContext(
   let body: Promise<unknown> | undefined;
   const disconnected = new AbortController();
   req.once('aborted', () => disconnected.abort());
+  // A host may pass a runner without a folder (or none): no folder is in the mode then.
+  const folder = options.runner?.cwd;
   return {
     req,
     identity,
     hosted: Boolean(options.signIn),
     contained: options.contained === true,
+    // On only while this server's product folder is in the mode (an empty runner folder never is).
+    hostLaunched: folder ? isHostLaunched(folder) : false,
     ...(options.approval ? { approval: options.approval } : {}),
     ...(options.level?.where.trim() ? { level: options.level } : {}),
     save: options.save,

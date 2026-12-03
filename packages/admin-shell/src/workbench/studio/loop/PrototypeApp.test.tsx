@@ -51,9 +51,17 @@ function nonce(frame = current()): string {
   return typeof data === 'string' ? JSON.parse(data).document : crypto.randomUUID();
 }
 const ports = new WeakMap<HTMLIFrameElement, PrototypeTestPort>();
+const studioPorts = new WeakMap<HTMLIFrameElement, PrototypeTestPort>();
+/** The show messages the studio sent on the frame's private port, in order. */
+function shows(frame = current()) {
+  return (studioPorts.get(frame)?.postMessage.mock.calls ?? [])
+    .map(([data]) => JSON.parse(String(data)))
+    .filter((message) => message.type === 'ape:prototype:show');
+}
 function announce(frame = current(), origin = 'https://app.example.test') {
   const channel = new PrototypeTestChannel();
   ports.set(frame, channel.port1);
+  studioPorts.set(frame, channel.port2);
   act(() =>
     window.dispatchEvent(
       new MessageEvent('message', {
@@ -92,6 +100,15 @@ function send(
         new MessageEvent('message', { data: JSON.stringify(data), origin, source }),
       );
     else {
+      if (data.type === 'ape:prototype:reply')
+        port.postMessage(
+          JSON.stringify({
+            type: 'ape:prototype:player',
+            version: 2,
+            navigation,
+            document: data.document,
+          }),
+        );
       port.postMessage(JSON.stringify(data));
       if (data.type === 'ape:prototype:reply')
         port.postMessage(
@@ -143,12 +160,17 @@ describe('the embedded app attempt', () => {
       send({ preview: ['full'] });
       const picker = () => screen.getByRole('button', { name: /Try|Write a note/ });
       fireEvent.click(picker());
+      const loaded = current();
       fireEvent.click(screen.getByRole('button', { name: /^Write a note$/ }));
-      announce();
-      send({ preview: ['full'] });
       fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+      // The running app is told each choice; the same document stays, its address unchanged.
+      expect(current()).toBe(loaded);
       const previous = new URL(current().src).searchParams;
-      expect(previous.get('step')).toBe('1');
+      expect(previous.has('step')).toBe(false);
+      expect(shows(loaded).map(({ journey, step }) => [journey, step])).toEqual([
+        ['write', 0],
+        ['write', 1],
+      ]);
 
       rerender(view({}, false));
       if (reason === 'outage' || reason === 'missing source' || reason === 'failed source') {

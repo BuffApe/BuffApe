@@ -101,6 +101,17 @@ window.name or sessionStorage; window heartbeat messages grant nothing. Every ne
 the old proof immediately. Old, future or missing nonces and repeated or decreasing counters never renew a lease.
 Hidden pauses heartbeats and the studio's deadlines; pagehide closes the port and clears the nonce, and unmount stops sending.
 An expired preview offers the app's own tab while waiting for a late answer. A new studio attempt waits eleven seconds for hello.
+In the studio's preview the studio drives the player over the same port. Before its reply the
+home says it plays (`ape:prototype:player`); choosing a journey, Back, Next and a sample-data choice
+then each send one `ape:prototype:show` message (the current navigation and nonce, and a journey
+key with a step, or a data state; at most 512 characters, read strictly) to the document whose
+hello passed, and the app replays its own journey or seed at once, with no reload. The app answers
+with a fresh reply, from which the studio takes only the step caption. The studio keeps the latest
+choice: when the app says hello again on the same frame (it reloaded itself after an edit), or a
+choice was made while its port had gone stale, the new document gets that choice once it is alive.
+An app that does not say it plays (an older app-shell) is reloaded at each choice instead. The
+frame reloads only for a new address, language or mode, or a retry, and then opens at the
+current choice.
 No records, actions or credentials cross this connection; readiness grants no recording or approval right.
 The iframe uses `allow-scripts allow-same-origin`, with no forms, popups, downloads or top navigation;
 the app must have a different origin and authority (a scheme-only address change is refused, since

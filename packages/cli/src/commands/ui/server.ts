@@ -6,6 +6,7 @@ import { workbenchApi } from '@buffcore/contracts/workbench';
 import { migrationRoute } from '../migrate-create-protocol.ts';
 import { MilestoneVersionsPending } from '../prototype/milestone-key.ts';
 import type { HostApproval } from './approval-authority.ts';
+import { registerHostLaunched } from './chat/host-launched.ts';
 import { scrubLaunchIds } from './chat/launch-ids.ts';
 import type { TurnMigrations } from './chat/migration-turn.ts';
 import { exchangeCode, type LocalCode } from './code.ts';
@@ -83,6 +84,13 @@ export interface UiServerOptions extends SaveConfiguration, OutsideConfiguration
   mergeTimeoutMs?: number;
   /** Host-owned isolation boundary; never inferred from product inputs. */
   contained?: boolean;
+  /**
+   * The host's own trusted launcher starts the agent's turns: they launch as in 0.8.41, with no
+   * per-turn settings, MCP config, permission prompt tool or socket, and the host applies the
+   * limits (chat/host-launched.ts). For the product folder of `runner.cwd`, which it needs; one
+   * mode per folder, so the last server created for a folder decides it. Off by default.
+   */
+  hostLaunched?: boolean;
   product: string;
   script: () => Promise<string>;
   stack: Stack;
@@ -149,8 +157,10 @@ export function createUiServer(input: UiServerOptions): Server {
     return close.call(this, callback);
   };
   if (key) snapshotRunners.set(key, options.runner);
+  const launcher = key ? registerHostLaunched(key, options.hostLaunched === true) : () => {};
   server.once('close', () => {
     shutdown.abort();
+    launcher();
     if (key && snapshotRunners.get(key) === options.runner) snapshotRunners.delete(key);
   });
   return server;

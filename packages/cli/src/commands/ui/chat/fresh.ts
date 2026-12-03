@@ -19,6 +19,7 @@ import { type FreshLaunch, type FreshRun, runFresh, stopFresh } from './fresh-la
 import { parseFindings, reviewPrompt, reviewStepOf, stepChoice } from './fresh-prompts.ts';
 import { prototypeTurn } from './fresh-report.ts';
 import { FreshStore } from './fresh-store.ts';
+import { hostLaunched } from './host-launched.ts';
 
 type Choice = Pick<FreshLaunch, 'model' | 'effort'>;
 
@@ -68,7 +69,12 @@ export class FreshLooks {
   private review(step: ReviewStep, choice: Choice): void {
     const record = { agent: 'claude' as const, at: new Date().toISOString(), findings: [] };
     keep(() => this.store.saveReview(step, { ...record, state: 'running' }));
-    const run = runFresh(this.start, { folder: this.root, prompt: reviewPrompt(step), ...choice });
+    const run = runFresh(this.start, {
+      folder: this.root,
+      prompt: reviewPrompt(step),
+      host: hostLaunched(this.root),
+      ...choice,
+    });
     this.runs.set(step, run);
     void run.result.then(({ text, seconds }) => {
       this.runs.delete(step);

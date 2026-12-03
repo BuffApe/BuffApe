@@ -66,6 +66,24 @@ it('keeps the rail at the running step while the files advance, without changing
   expect(frameProps(state, ui).rail).toEqual({ form: 'loop', stage: 'brand' });
 });
 
+it('tells the settings when the host starts the agents, and says nothing otherwise', () => {
+  const ui = {
+    page: 'brief' as const,
+    dark: false,
+    panelOpen: true,
+    onGo: vi.fn(),
+    onDark: vi.fn(),
+    onPanel: vi.fn(),
+    actions: { level: vi.fn() },
+    t: (key: string) => key,
+  };
+  expect(frameProps({ ...facts, hostLaunched: true }, ui).product.hostLaunched).toBe(true);
+  expect(frameProps(facts, ui).product).not.toHaveProperty('hostLaunched');
+  expect(frameProps({ ...facts, hostLaunched: false }, ui).product).not.toHaveProperty(
+    'hostLaunched',
+  );
+});
+
 it.each(['en', 'es'])('maps the running signal and truthful composer hints in %s', (locale) => {
   const t = createI18n({ catalogs: [studioCatalog], locale }).forLocale(locale);
   const ui = {

@@ -153,7 +153,8 @@ const close = (server: Server) =>
   });
 function wire(origin: string, navigation: string | null) {
   return `<script>
-    const wireChannel=new MessageChannel(); window.pr1Port=wireChannel.port1;
+    const wireChannel=new MessageChannel(); window.pr1Port=wireChannel.port1; window.pr1Shown=[];
+    wireChannel.port1.onmessage=e=>window.pr1Shown.push(e.data);
     window.pr1Send=data=>{window.pr1Port.postMessage(data);let d;try{d=JSON.parse(data)}catch{return};
       if(d.type==='ape:prototype:reply')window.pr1Port.postMessage(JSON.stringify({...d,type:'ape:prototype:heartbeat',journeys:undefined,counter:1}));};
     const hello=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
@@ -532,14 +533,15 @@ describe('the product home inside the actual studio frame, across two real origi
         await showJourneys(page);
         await page.locator('[data-journey-choice="first-note"]').click();
         const iframe = page.locator('[data-prototype-home]');
-        const overlay = page.locator('[data-preview-device] > section');
+        const overlay = page.locator('[data-preview-player]');
         const caption = overlay.getByText('The empty page invites the first note.', {
           exact: true,
         });
         await overlay.getByRole('button', { name: 'Next' }).click();
         await caption.waitFor();
         const previous = new URL((await iframe.getAttribute('src')) ?? '');
-        expect(previous.searchParams.get('step')).toBe('1');
+        // Next was told to the running app: the address still holds the document's first choice.
+        expect(previous.searchParams.has('step')).toBe(false);
         expect(await f.probeFrame()).toBe(true);
 
         hold = true;
@@ -988,7 +990,7 @@ describe('the product home inside the actual studio frame, across two real origi
       }
     },
   );
-  it('accepts an interactive document only on its current hello port; Play requires a fresh hello and nonce', async () => {
+  it('accepts an interactive document only on its current hello port; Play is told on that port, with no reload', async () => {
     const f = await fixture('preload');
     try {
       await f.page.clock.install();
@@ -1011,6 +1013,12 @@ describe('the product home inside the actual studio frame, across two real origi
         origin: f.studioOrigin,
       });
       expect(await readyPicker(f.page).count()).toBe(0);
+      // This document plays the studio's show messages, as a current prototype home says.
+      const { navigation, document } = JSON.parse(old);
+      await channelReply(
+        frame,
+        JSON.stringify({ type: 'ape:prototype:player', version: 2, navigation, document }),
+      );
       await channelReply(frame, old);
       await showJourneys(f.page);
       await f.page.getByRole('button', { name: 'Only executable journey' }).waitFor();
@@ -1030,14 +1038,27 @@ describe('the product home inside the actual studio frame, across two real origi
       expect(
         await f.page.getByRole('button', { name: 'Take snapshot', exact: true }).isEnabled(),
       ).toBe(true);
+      const address = await f.page.locator('[data-prototype-home]').getAttribute('src');
       await f.page.getByRole('button', { name: 'Only executable journey' }).click();
-      const next = await current();
-      await channelReply(next, old);
-      expect(await readyPicker(f.page).count()).toBe(0);
-      const fresh = await next.evaluate(
-        () => (window as unknown as { readyData: string }).readyData,
+      // The same document is told the journey on its private port: no reload, hello or nonce.
+      await frame.waitForFunction(
+        () => (window as unknown as { pr1Shown: string[] }).pr1Shown.length > 0,
       );
-      await channelReply(next, fresh);
+      const shown = await frame.evaluate(
+        () => (window as unknown as { pr1Shown: string[] }).pr1Shown,
+      );
+      expect(shown.map((data) => JSON.parse(data))).toEqual([
+        {
+          type: 'ape:prototype:show',
+          version: 2,
+          navigation: JSON.parse(old).navigation,
+          document: JSON.parse(old).document,
+          journey: 'only',
+          step: 0,
+        },
+      ]);
+      expect(await f.page.locator('[data-prototype-home]').getAttribute('src')).toBe(address);
+      expect(frame.isDetached()).toBe(false);
       await showJourneys(f.page);
       await f.page.locator('[data-journey-choice="only"]').waitFor();
     } finally {
@@ -1112,7 +1133,7 @@ describe('the product home inside the actual studio frame, across two real origi
     ['en', 'wide'],
     ['es', 'wide'],
   ])(
-    '%s (%s font): one picker, with bounded Back and Next over the live app',
+    '%s (%s font): one picker, with bounded Back and Next under the live app, never reloading it',
     async (locale, font) => {
       const f = await fixture();
       try {
@@ -1130,21 +1151,31 @@ describe('the product home inside the actual studio frame, across two real origi
         expect(await first.getAttribute('title')).toBe(await first.textContent());
         await first.click();
         await appFrame(f.page).locator('[data-real-screen="sign-in"]').waitFor();
-        const player = f.page.locator('[data-preview-device] > section');
+        const player = f.page.locator('[data-preview-player]');
         const next = player.getByRole('button', { name: locale === 'en' ? 'Next' : 'Siguiente' });
         const back = player.getByRole('button', { name: locale === 'en' ? 'Back' : 'Atrás' });
         await back.waitFor();
         expect(await back.isDisabled()).toBe(true);
+        const frame = f.page.locator('[data-prototype-home]');
+        const address = await frame.getAttribute('src');
+        const device = await f.page.locator('[data-preview-device]').boundingBox();
+        const bar = await player.boundingBox();
+        if (!device || !bar) throw new Error('No device or step bar');
+        // The step bar sits under the device frame, never over the app.
+        expect(bar.y).toBeGreaterThanOrEqual(device.y + device.height);
         await next.click();
         await appFrame(f.page).locator('[data-error]').waitFor();
         await back.click();
+        // Back is a message to the same document: wait for it to replay the first step.
+        await expect.poll(() => appFrame(f.page).locator('[data-error]').count()).toBe(0);
         await appFrame(f.page).locator('[data-real-screen="sign-in"]').waitFor();
-        expect(await appFrame(f.page).locator('[data-error]').count()).toBe(0);
         await next.click();
         await appFrame(f.page).locator('[data-error]').waitFor();
         await next.click();
         await appFrame(f.page).locator('[data-real-screen="home"]').waitFor();
         expect(await next.isDisabled()).toBe(true);
+        expect(await frame.getAttribute('src')).toBe(address);
+        expect(await f.page.getByText(/Loading your app|Cargando tu app/).count()).toBe(0);
         expect(await appFrame(f.page).locator('[data-testid="prototype-player"]').count()).toBe(0);
         expect(await f.page.evaluate(() => window.pr1Writes)).toEqual([]);
       } finally {
@@ -1754,7 +1785,8 @@ describe('the product home inside the actual studio frame, across two real origi
       const iframe = page.locator('[data-prototype-home]');
       const original = await iframe.elementHandle();
       const src = await iframe.getAttribute('src');
-      expect(new URL(src ?? '').searchParams.get('journey')).toBeTruthy();
+      // The journey plays in the same document: its step bar shows, under the app.
+      await page.locator('[data-preview-player]').waitFor();
       await page.evaluate(
         (stack) => window.pr1Update({ stack: { ...stack, output: 'GET /' } }),
         f.state.stack,
@@ -2550,27 +2582,13 @@ describe('the product home inside the actual studio frame, across two real origi
                 await (await popup).close();
               } else if (name === 'Try a journey') {
                 destination = page.locator('[data-journey-picker]');
-                const reload = Promise.withResolvers<void>();
-                const started = Promise.withResolvers<void>();
-                const journey = (url: URL) =>
-                  url.origin === f.appOrigin && url.searchParams.has('journey');
-                await page.route(journey, async (route) => {
-                  started.resolve();
-                  await reload.promise;
-                  await route.continue();
-                });
-                try {
-                  await panel.locator('[data-journey-choice]').first().press('Enter');
-                  await started.promise;
-                  await expect.poll(() => destination.isEnabled()).toBe(false);
-                  expect.soft(await hasFocus(destination)).toBe(true);
-                  await page.keyboard.press('Enter');
-                  await page.keyboard.press('Space');
-                  expect.soft(await destination.getAttribute('aria-expanded')).toBe('false');
-                } finally {
-                  reload.resolve();
-                  await page.unrouteAll({ behavior: 'wait' });
-                }
+                const frame = page.locator('[data-prototype-home]');
+                const address = await frame.getAttribute('src');
+                await panel.locator('[data-journey-choice]').first().press('Enter');
+                // The running app is told the journey: no reload, and the picker keeps focus.
+                await page.locator('[data-preview-player]').waitFor();
+                expect.soft(await frame.getAttribute('src')).toBe(address);
+                expect.soft(await destination.isEnabled()).toBe(true);
               } else {
                 await (name === 'Preview options'
                   ? panel.getByRole('button', { name: 'Empty' })
@@ -2630,7 +2648,7 @@ describe('the product home inside the actual studio frame, across two real origi
       await f.open(locale);
       await showJourneys(f.page);
       await f.page.locator('[data-journey-choice="first-note"]').click();
-      const overlay = f.page.locator('[data-preview-device] > section');
+      const overlay = f.page.locator('[data-preview-player]');
       await overlay.getByText(first, { exact: true }).waitFor();
       await overlay.getByRole('button', { name: locale === 'en' ? 'Next' : 'Siguiente' }).click();
       await overlay.getByText(second, { exact: true }).waitFor();
@@ -2786,9 +2804,16 @@ describe('the product home inside the actual studio frame, across two real origi
       await journeys.getByRole('heading', { name: 'For Member' }).waitFor();
       await touchTargets(journeys.getByRole('button'), 390);
       await journeys.locator('[data-journey-choice]').first().click();
-      const player = frame.getByRole('region', { name: 'The journey playing' });
+      const player = f.page.getByRole('region', { name: 'The journey playing' });
       await player.waitFor();
       await touchTargets(player.getByRole('button'), 390);
+      // At phone width too the step bar is under the app, not over it, and fits the width.
+      const device = await frame.boundingBox();
+      const bar = await player.boundingBox();
+      if (!device || !bar) throw new Error('No device or step bar');
+      expect(bar.y).toBeGreaterThanOrEqual(device.y + device.height);
+      expect(bar.x + bar.width).toBeLessThanOrEqual(390);
+      expect(await f.page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
       await f.page.getByRole('button', { name: 'Preview options' }).click();
       const options = f.page.getByRole('dialog', { name: 'Preview options' });
       expect(await options.getByRole('region', { name: 'Device' }).count()).toBe(0);
@@ -2823,11 +2848,12 @@ describe('the product home inside the actual studio frame, across two real origi
         ['Could not load', 'error'],
         ['Full', 'full'],
       ]) {
+        const address = await f.page.locator('[data-prototype-home]').getAttribute('src');
         await options.click();
         await f.page.getByRole('button', { name: label, exact: true }).click();
         await readyPicker(f.page).waitFor();
-        const src = await f.page.locator('[data-prototype-home]').getAttribute('src');
-        expect(new URL(src ?? '').searchParams.get('data')).toBe(data);
+        // The running app is told the seed: the same document, its address unchanged.
+        expect(await f.page.locator('[data-prototype-home]').getAttribute('src')).toBe(address);
         if (data === 'error')
           await appFrame(f.page).getByText('The notes did not load. Try again.').waitFor();
         if (data === 'empty')
