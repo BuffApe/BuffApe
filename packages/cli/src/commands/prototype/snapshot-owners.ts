@@ -39,8 +39,16 @@ export function parseLsof(text: string): number[] {
     .map((line) => Number(line.slice(1)));
 }
 
-/** `pid ppid` pairs, one per line, from either platform's process table. */
-export function descendants(table: string, root: number): Set<number> {
+/**
+ * `pid ppid` pairs, one per line, from either platform's process table. With `starts` (each
+ * process's start, in milliseconds), a child counts only when it started at or after its parent:
+ * Windows keeps a dead parent's id on its children, and that id can be given to a later process.
+ */
+export function descendants(
+  table: string,
+  root: number,
+  starts?: ReadonlyMap<number, number>,
+): Set<number> {
   const children = new Map<number, number[]>();
   for (const line of table.split(/\r?\n/)) {
     const [pid, parent] = line.trim().split(/\s+/).map(Number);
@@ -49,7 +57,12 @@ export function descendants(table: string, root: number): Set<number> {
     children.set(parent, [...(children.get(parent) ?? []), pid]);
   }
   const tree = new Set([root]);
-  for (const pid of tree) for (const child of children.get(pid) ?? []) tree.add(child);
+  const later = (child: number, parent: number) => {
+    const [mine, theirs] = [starts?.get(child), starts?.get(parent)];
+    return mine === undefined || theirs === undefined || mine >= theirs;
+  };
+  for (const pid of tree)
+    for (const child of children.get(pid) ?? []) if (later(child, pid)) tree.add(child);
   return tree;
 }
 

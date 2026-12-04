@@ -9,6 +9,8 @@ import { afterAll, beforeAll, expect, it, vi } from 'vitest';
 import { loadScenes, snapshot } from './commands/prototype/snapshot-command.ts';
 import { isLinkedCheckout } from './commands/prototype/snapshot-env.ts';
 import { descendants } from './commands/prototype/snapshot-owners.ts';
+import { snapshotProgressDirectory } from './commands/prototype/validation.ts';
+import { playgroundRun } from './test/playground-run-lock.ts';
 import { chromiumInstalled } from './test/prototype-browser.ts';
 
 vi.setConfig({ testTimeout: 600_000, hookTimeout: 600_000 });
@@ -57,7 +59,11 @@ afterAll(() => {
 
 it.skipIf(!chromiumInstalled || !linked)(
   'draws a playground admin scene from its own servers and reports the memory one run uses',
-  async () => {
+  () => playgroundRun(root, drawOne),
+);
+
+async function drawOne() {
+  {
     where.root = root;
     const scene = (await loadScenes(root)).scenes.find((one) => one.surface === 'admin');
     expect(scene).toBeDefined();
@@ -67,6 +73,13 @@ it.skipIf(!chromiumInstalled || !linked)(
     }).trim();
     folder = join(root, 'prototype', 'snapshots', commit);
     const before = existsSync(folder);
+    // A run that fails keeps its finished scenes in the journal: one this test made goes too.
+    const prefix = execFileSync('git', ['rev-parse', '--show-prefix'], {
+      cwd: root,
+      encoding: 'utf8',
+    });
+    const journal = snapshotProgressDirectory(root, prefix.trim());
+    const journaled = existsSync(journal);
     let peak = 0;
     // Sampled without blocking: a blocked event loop would starve the run's own readiness checks.
     let sampling = false;
@@ -109,6 +122,7 @@ it.skipIf(!chromiumInstalled || !linked)(
     process.stderr.write(`ROW41 peak memory of one run: ${Math.round(peak / 1024 / 1024)} MB\n`);
     expect(peak).toBeGreaterThan(0);
     if (!before) rmSync(folder, { recursive: true, force: true });
+    if (!journaled) rmSync(journal, { recursive: true, force: true });
     process.exitCode = undefined;
-  },
-);
+  }
+}

@@ -276,3 +276,8 @@ export function saveRoute(root: string): UiRoute {
   };
   return route;
 }
+
+/** The files a save's preview names, when it names them. */
+export function saveFiles(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((file) => typeof file === 'string');
+}

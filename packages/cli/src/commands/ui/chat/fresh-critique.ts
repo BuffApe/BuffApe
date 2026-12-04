@@ -7,8 +7,9 @@ import { join } from 'node:path';
 import { type AgentsFile, CRITIQUE_FILE } from '@buffcore/contracts/workbench';
 import { factsChanged } from '../merge-events.ts';
 import type { Start, stopTree } from '../runner.ts';
+import { freshReady } from './fresh-codex.ts';
 import { type FreshRun, runFresh, stopFresh } from './fresh-launch.ts';
-import { critiquePrompt, critiqueText } from './fresh-prompts.ts';
+import { critiquePrompt, critiqueText, secretNote } from './fresh-prompts.ts';
 import { passingFullReport } from './fresh-report.ts';
 import type { FreshStore } from './fresh-store.ts';
 import { hostLaunched } from './host-launched.ts';
@@ -61,7 +62,8 @@ export class CritiqueTurns {
     const pending = { source, ...(report && REPORT.test(report) ? { report } : {}) };
     const key = keyOf(pending);
     if (this.closed || (key && (this.store.critiqued(key) || this.run?.key === key))) return false;
-    if (this.agent() !== 'claude') return false;
+    // An agent with no fresh read-only turn (OpenCode) leaves the critique to a person.
+    if (!freshReady(this.agent(), source.checkout)) return false;
     if (this.run) {
       this.queued = pending;
       return false;
@@ -77,13 +79,15 @@ export class CritiqueTurns {
 
   private begin(pending: Pending, key: string): void {
     const settings = this.settings();
+    const agent = this.agent();
+    if (!freshReady(agent, pending.source.checkout)) return;
     const choice = {
       ...(settings?.model?.validation ? { model: settings.model.validation } : {}),
       ...(settings?.effort?.validation ? { effort: settings.effort.validation } : {}),
     };
     const { source, report } = pending;
     const record = {
-      agent: 'claude' as const,
+      agent,
       at: new Date().toISOString(),
       ...(source.change ? { change: source.change } : {}),
       ...(report ? { report } : {}),
@@ -92,11 +96,13 @@ export class CritiqueTurns {
     const folder = source.checkout;
     const prompt = critiquePrompt(report);
     const host = hostLaunched(this.root);
-    const run = runFresh(this.start, { folder, prompt, checks: true, host, ...choice });
+    const run = runFresh(this.start, { agent, folder, prompt, checks: true, host, ...choice });
     this.run = { ...run, key };
-    void run.result.then(({ text, seconds }) => {
+    void run.result.then(({ text, seconds, secret }) => {
       this.run = undefined;
       if (this.closed) return;
+      // The file only, never the value: the answer itself is gone.
+      if (secret) console.warn(secretNote(secret));
       const body = text === undefined ? undefined : critiqueText(text);
       const written = !!body && keep(() => writeCritique(folder, body));
       if (written && key) keep(() => this.store.markCritiqued(key));

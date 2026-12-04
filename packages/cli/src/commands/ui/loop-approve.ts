@@ -1,4 +1,4 @@
-import { approvalHolds, isAgentChoice } from '@buffcore/contracts/approvals';
+import { approvalHolds, isAgentChoice, type Signature } from '@buffcore/contracts/approvals';
 import { createI18n } from '@buffcore/i18n';
 import type { themes } from '@buffcore/tokens';
 import { ApprovalRefusal, ruleT } from '../approval-rules.ts';
@@ -123,6 +123,7 @@ export async function prototypeApproval(
   role?: string,
   agent?: string,
   source?: SaveSource,
+  ai?: Signature['ai'],
 ) {
   let stage: 'unchecked' | 'unexpected' = 'unexpected';
   try {
@@ -162,7 +163,17 @@ export async function prototypeApproval(
     const approve = (write = true) =>
       held
         ? record
-        : approveVersion(root, request.change, request.version, by, new Date(), role, agent, write);
+        : approveVersion(
+            root,
+            request.change,
+            request.version,
+            by,
+            new Date(),
+            role,
+            agent,
+            write,
+            ai,
+          );
     const body = await savePrototypeApproval(root, request.change, approve, by, agent, source);
     return { status: 201, body };
   } catch (error) {

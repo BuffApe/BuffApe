@@ -1,17 +1,22 @@
 // The snapshot: every scene (or one) in every theme, mode and language, checked and screenshotted,
 // from the development servers that are running; or a committed report's screenshots made again.
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { FRAME_SIZES, type Scene, type Scenes, SURFACES } from '@buffcore/config';
 import { PSEUDO_LOCALES } from '@buffcore/i18n';
+import { checkTheme } from '@buffcore/tokens';
 import { browserSession } from './browser.ts';
 import { intlWords } from './checks.ts';
 import { locale } from './messages.ts';
 import { renderRetries, type SnapshotReport } from './report.ts';
 import type { Run } from './scene.ts';
 import { pickScenes, type SceneSelection } from './scene-selection.ts';
+import { afterFullRun, type Selector, selectForRun } from './selector-run.ts';
+import { sceneCheckFiles } from './snapshot-check-files.ts';
 import { previousSnapshot } from './snapshot-completion.ts';
+import { sceneData, sha256 } from './snapshot-hashes.ts';
 import { snapshotInputs } from './snapshot-inputs.ts';
+import { runMatrix } from './snapshot-matrix.ts';
 import {
   type SnapshotProgress,
   type SnapshotProgressSource,
@@ -36,6 +41,10 @@ export interface SnapshotOptions {
   commit: string;
   /** `prototype/snapshots/`: the screenshots go in `<commit>/` there. */
   dir: string;
+  /** `--full`: every theme, mode and pseudo-locale; else the floor unless a shared input changed. */
+  full?: boolean | undefined;
+  /** The selector (S3c): the CLI passes its real turns, a test a fake; unset, none is asked. */
+  selector?: Selector | undefined;
   /** Scene keys or prefix patterns to snapshot; undefined selects every scene. */
   scene?: SceneSelection | undefined;
   sceneTimeout?: number | undefined;
@@ -105,7 +114,15 @@ export async function takeSnapshot(options: SnapshotOptions): Promise<SnapshotRe
   recoverForRun(options.dir);
   const picked = pickScenes(options.scenes, options.scene);
   const run = runOf(options);
-  return writeRun(options, run, picked);
+  const report = await writeRun(options, run, picked);
+  if (options.scene === undefined) afterFullRun(options, report);
+  return report;
+}
+
+/** The code that draws and checks a scene (S1's in-place looks included), even for a scene with no fingerprint. */
+async function drawingCode() {
+  const bytes = await Promise.all(sceneCheckFiles().map((file) => readFile(file)));
+  return sha256(JSON.stringify(bytes.map((data) => sha256(data))));
 }
 
 async function writeRun(options: SnapshotOptions, run: Run, picked: readonly Scene[]) {
@@ -130,6 +147,12 @@ async function writeRun(options: SnapshotOptions, run: Run, picked: readonly Sce
           options.environment,
         )
       : undefined;
+    // The floor, or the full matrix (S3b); the inputs above don't depend on which.
+    Object.assign(run, runMatrix(options.full, inputs?.parts?.(), options.root, run.commit));
+    // Before drawing: the selector's picks join the floor (S3c).
+    await selectForRun(options, run);
+    if (options.scene !== undefined || !run.looks.some((theme) => checkTheme(theme).length))
+      await inputs?.prepare(options.prepare);
     const write = (remaining: readonly Scene[], progress?: SnapshotProgress) =>
       inSnapshotFolder(
         options.dir,
@@ -138,7 +161,13 @@ async function writeRun(options: SnapshotOptions, run: Run, picked: readonly Sce
         (out) =>
           writeSnapshot(
             options,
-            { ...run, out, saveScene: progress?.draw, session, hasAsset: inputs?.hasAsset },
+            {
+              ...run,
+              out,
+              saveScene: progress?.draw,
+              session,
+              coversRequest: inputs?.coversRequest,
+            },
             picked,
             remaining,
             progress,
@@ -151,15 +180,26 @@ async function writeRun(options: SnapshotOptions, run: Run, picked: readonly Sce
           previous?.check();
         },
       );
-    if (previous || !options.progress) return await write(picked);
+    // Without the inputs every picture shares (public values, settings, tools), nothing is kept.
+    // The studio can issue review proof: its pictures come from this run or a committed ancestor.
+    if (!options.progress || !inputs?.shared || options.runId) return await write(picked);
+    // `--scene` keeps a journal too: a scene's entry serves any run of the same source that draws it.
+    const all = options.scenes.scenes;
     return await withSnapshotProgress(
       options.progress,
       async () => {
         return [
-          picked,
-          picked.map(({ surface, frame }) => [surface, run.frames[frame]]),
+          // Each picked scene's own definition is bound to its entry; other scenes only by name.
+          all.map(({ key, surface, frame }) => [key, surface, run.frames[frame]]),
           picked.length ? await browserVersion() : null,
           run.looks,
+          run.redraw?.size || run.extraLooks?.size
+            ? [
+                run.matrix,
+                [...(run.redraw ?? [])],
+                [...(run.extraLooks ?? [])].map(([k, v]) => [k, [...v]]),
+              ]
+            : run.matrix,
           run.fontTheme,
           options.locales,
           SURFACES,
@@ -167,12 +207,28 @@ async function writeRun(options: SnapshotOptions, run: Run, picked: readonly Sce
           options.artifacts?.['data.json'],
           options.sceneTimeout,
           locale(),
-          [...(inputs?.fingerprints ?? [])],
+          await drawingCode(),
+          inputs?.shared ?? null,
         ];
       },
-      picked,
+      {
+        all,
+        picked,
+        inputs: new Map(
+          picked.map((scene) => [
+            scene.key,
+            [
+              sceneData(scene),
+              inputs?.surfaces?.get(scene.surface) ?? null,
+              inputs?.fingerprints.get(scene.key) ?? null,
+              inputs?.reuse.get(scene.key) ?? null,
+            ],
+          ]),
+        ),
+      },
       run.commit,
       write,
+      () => inputs?.runtime(),
     );
   } finally {
     await session?.close();
@@ -188,10 +244,24 @@ export async function remakeScreenshots(options: SnapshotOptions & { report: Sna
   recoverSnapshots(options.dir);
   const { report } = options;
   const keys = new Set(report.scenes.map((s) => s.key));
-  const picked = pickScenes(options.scenes, options.scene).filter((s) => keys.has(s.key));
+  // Each scene's own looks: a floor scene's, or a full one's (reused, or from an older report).
+  const matrixOf = new Map(report.scenes.map((s) => [s.key, s.matrix ?? 'full']));
+  const extraLooks = new Map(report.scenes.map((s) => [s.key, new Set(s.extraLooks ?? [])]));
+  const scenes = pickScenes(options.scenes, options.scene).filter((s) => keys.has(s.key));
   const run = { ...runOf({ ...options, commit: report.commit }), photosOnly: true };
   await mkdir(run.out, { recursive: true });
-  const snapped = await snapAll(picked, run, undefined, { pages: options.pages });
+  const picked: Scene[] = [];
+  const snapped: Awaited<ReturnType<typeof snapAll>> = [];
+  for (const matrix of ['floor', 'full'] as const) {
+    const group = scenes.filter((scene) => matrixOf.get(scene.key) === matrix);
+    if (!group.length) continue;
+    picked.push(...group);
+    snapped.push(
+      ...(await snapAll(group, { ...run, matrix, extraLooks }, undefined, {
+        pages: options.pages,
+      })),
+    );
+  }
   return {
     screenshots: snapped.flatMap((s) => Object.values(s.screenshots)),
     retried: picked.filter((_, i) => snapped[i]?.retried).map((scene) => scene.key),

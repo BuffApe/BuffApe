@@ -42,6 +42,7 @@ import { addUiCommand } from './commands/ui/index.ts';
 import { upgrade, upgradeT } from './commands/upgrade.ts';
 import { addUploadsCommand } from './commands/uploads-orphans.ts';
 import { addWhoCommand } from './commands/who.ts';
+import { addWorktreesCommand } from './commands/worktrees-command.ts';
 import { BUFFCORE_RELEASE } from './version.ts';
 
 const program = new Command('ape')
@@ -174,6 +175,7 @@ addCatalogCommands(program);
 addServicesCommand(program);
 addAgentsCommand(program);
 addTurnCommand(program);
+addWorktreesCommand(program);
 
 const lang = program.command('i18n').description('Translations');
 lang

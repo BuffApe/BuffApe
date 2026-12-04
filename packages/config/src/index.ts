@@ -48,6 +48,7 @@ export {
   type Frame,
   type FrameSize,
   frameSizes,
+  type LayoutException,
   type Scene,
   type SceneInput,
   type Scenes,

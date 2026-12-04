@@ -242,6 +242,7 @@ function versionHandlers(model: PrototypeModel): Partial<Page> {
         )
           void signing.approve(() => actions.approvePrototype?.(change, number(view.version)));
       }),
+    onReopen: actions.reopenPrototype && (() => void actions.reopenPrototype?.(change)),
     onRecord: change && !model.snapshot.reply?.linked ? () => void recording.record() : undefined,
     onCompare: compare,
     onPair: sample.proto.versions.length >= 3 ? compare : undefined,

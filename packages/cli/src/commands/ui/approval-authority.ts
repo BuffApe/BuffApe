@@ -3,6 +3,7 @@ import {
   type ApprovalKind,
   approvalHolds,
   approvalSchema,
+  type Signature,
 } from '@buffcore/contracts/approvals';
 import { type Viewer, viewerSchema } from '@buffcore/contracts/workbench';
 import { createI18n } from '@buffcore/i18n';
@@ -24,8 +25,11 @@ export type HostApproval = (
   input: Readonly<{
     viewer: Readonly<Viewer>;
     artifact: ApprovalArtifact;
-    action: 'approve' | 'check';
+    /** `reopen` (S4): a person reopens an AI approval; a host that cannot answers not allowed. */
+    action: 'approve' | 'check' | 'reopen';
     agent?: string;
+    /** An AI approval (S4): the approver's model and reason, for the host to keep on its signature. */
+    ai?: Signature['ai'];
     signal: AbortSignal;
   }>,
 ) => Promise<HostApprovalAnswer>;
@@ -35,6 +39,7 @@ export type ApprovalContext = Readonly<{
   approval: HostApproval;
   viewer: Readonly<Viewer>;
   agent?: string;
+  ai?: Signature['ai'];
 }>;
 export function authorityFor(
   source: {
@@ -160,6 +165,7 @@ async function bounded(
             artifact,
             action,
             ...(context.agent ? { agent: context.agent } : {}),
+            ...(context.ai ? { ai: context.ai } : {}),
             signal: controller.signal,
           }),
         ),

@@ -18,6 +18,14 @@ import {
 import { freshSnapshot, snapshotStudio } from './test/autopilot-snapshot.ts';
 import { snapshotRunView as runView } from './test/snapshot-diagnostics.ts';
 
+// S4: the approver turn is its own tests' (ai-approval.test.ts); here it approves.
+vi.mock('./commands/ui/autopilot-ai-approve.ts', () => ({
+  aiApprove: async () => ({
+    agent: 'claude',
+    ai: { model: 'sonnet-5.5', reason: 'Looks finished.' },
+  }),
+}));
+
 const engines: ReturnType<typeof fixtureEngine>[] = [];
 beforeEach(() => vi.stubEnv('LC_ALL', 'en'));
 const studios: ReturnType<typeof snapshotStudio>[] = [];
@@ -356,6 +364,7 @@ it('stops before a snapshot or a recorded version when a person already approved
     ...first,
     by: 'other@example.test',
     agent: undefined,
+    ai: undefined,
   });
   put(f.root, 'prototype/versions/C-001.json', JSON.stringify(record));
   commit(f.root);

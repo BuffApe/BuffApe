@@ -8,6 +8,9 @@ import type { Frame, Surface } from '@buffcore/config';
 import type { PrototypeProblem } from '@buffcore/contracts/prototype';
 import { hostGitBytes } from '../safe-git.ts';
 import type { LoadFailure } from './scene-errors.ts';
+import type { SelectorRecord } from './selector.ts';
+import { MISSES_FILE } from './selector-misses.ts';
+import type { Matrix, MatrixReason } from './snapshot-matrix.ts';
 import { recoverSnapshots } from './snapshot-storage.ts';
 
 export interface SnapshotHint {
@@ -42,6 +45,14 @@ export interface SnapshotReport {
   api?: 'stand-in';
   themes: string[];
   locales: string[];
+  /** The looks the run drew (S3b): absent in an older report, which drew the full matrix. */
+  matrix?: Matrix;
+  /** Why it drew them: the default, `--full`, or a shared input changed since the last full report. */
+  matrixReason?: MatrixReason;
+  /** The shared inputs (F113c) of the last full report: this one's own when it is full. */
+  fullInputs?: string;
+  /** The selector's turns, picks with reasons, drops, or why it didn't run (S3c); absent: not asked. */
+  selector?: SelectorRecord;
   scenes: {
     key: string;
     title: string;
@@ -66,6 +77,10 @@ export interface SnapshotReport {
     scriptError?: LoadFailure;
     /** The ancestor snapshot's folder (its source commit). */
     reusedFrom?: string;
+    /** The looks this scene was drawn in (a reused scene keeps its own); absent: full. */
+    matrix?: Matrix;
+    /** The looks the selector added beyond the floor for this scene (S3c), `<theme>.<mode>.<locale>`. */
+    extraLooks?: string[];
   }[];
   /** The ancestor commit that holds the exact report used for every reused scene. */
   reuseReport?: string;
@@ -155,7 +170,11 @@ export function unsavedEntries(dir: string, output: string): string[] {
     .toString('utf8')
     .split('\0')
     .filter(
-      (entry) => entry !== '' && !(entry.startsWith('?? ') && entry.slice(3).startsWith(output)),
+      (entry) =>
+        entry !== '' &&
+        !(entry.startsWith('?? ') && entry.slice(3).startsWith(output)) &&
+        // The selector's misses (S3c) are learning, not work: committed or not, never unsaved.
+        entry.slice(3) !== `${output}${MISSES_FILE}`,
     );
 }
 

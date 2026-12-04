@@ -9,6 +9,7 @@ import type { Browser, Page } from 'playwright-core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as driver from './commands/prototype/browser.ts';
 import { snapshot } from './commands/prototype/snapshot-command.ts';
+import { oneHeavyBrowserSuite } from './test/playground-run-lock.ts';
 
 const product = vi.hoisted(() => ({ root: '', url: '' }));
 vi.mock('./project.ts', async (original) => ({
@@ -25,6 +26,7 @@ const installed = await driver.launchBrowser().then(
 );
 
 describe.skipIf(!installed)('SP2 render failures in headless Chromium', () => {
+  oneHeavyBrowserSuite();
   let server: ChildProcess;
   let commit: string;
   let browsers: Browser[];

@@ -12,6 +12,7 @@ import { unsavedPaths } from '../change-merge-clean.ts';
 import { mainCommit } from '../main-ref.ts';
 import type { MergeAuthority } from '../prototype/merge-approval.ts';
 import { hostGit } from '../safe-git.ts';
+import { sweepAfterMerge } from '../worktree-sweep.ts';
 import { hostMergeAuthority } from './approval-artifact.ts';
 import { authorityFor } from './approval-authority.ts';
 import { protectAutoLinks } from './autopilot-links.ts';
@@ -90,6 +91,7 @@ export async function automaticMerge(
     ),
     authority,
   );
+  if (result.ok) sweepAfterMerge(root);
   if (state.refusal) throw state.refusal;
   const mainDirty = state.mainDirty;
   if (mainDirty && !result.ok && result.reason === 'dirty')

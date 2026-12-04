@@ -6,6 +6,7 @@ import type { Server } from 'node:http';
 import { createI18n } from '@buffcore/i18n';
 import { type Command, InvalidArgumentError } from 'commander';
 import { findRoot, loadEnv, loadProduct } from '../../project.ts';
+import { startSweeps } from '../worktree-sweep.ts';
 import { FreshLooks } from './chat/fresh.ts';
 import { freshRoutes } from './chat/fresh-routes.ts';
 import { hostLaunchedEnv } from './chat/host-launched.ts';
@@ -85,6 +86,8 @@ export async function ui(options: UiOptions): Promise<void> {
   const fresh = new FreshLooks(root, agentStart(root, agentEnvironment));
   const chats = new ChatEngine(root, { environment: agentEnvironment, migrations, fresh });
   await chats.ready;
+  // Merged, clean, unused change worktrees go now and after each merge.
+  startSweeps(root);
   const stack = new Stack(root, {
     app: env.APE_APP_URL,
     admin: env.APE_ADMIN_URL,

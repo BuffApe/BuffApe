@@ -185,7 +185,15 @@ export default {
   'studio.later.wt.inMain': 'In main',
   'studio.later.wt.conflict': 'Conflicts with main',
   'studio.later.wt.foot':
-    'Merge state is found without a checkout. A worktree can be removed only when it is clean and merged into main. Never loses work.',
+    'Merge state is found without a checkout. A worktree is removed after each merge and when the studio starts, only when it is clean, merged into main and unused. Never loses work.',
+  'studio.later.wt.kept.inUse': 'Kept: a turn or another program is using it.',
+  'studio.later.wt.kept.unknown': 'Kept: it could not be removed safely. Check its status.',
+  'studio.later.wt.others': 'Other worktrees',
+  'studio.later.wt.branch': 'Branch',
+  'studio.later.wt.path': 'Folder',
+  'studio.later.wt.detached': 'No branch',
+  'studio.later.wt.othersFoot':
+    'Not a change’s, so the studio leaves them alone. To remove the merged, clean, unused ones, run',
 
   // A plan revision
   'studio.later.rev.crumb': 'Plan · {v}',

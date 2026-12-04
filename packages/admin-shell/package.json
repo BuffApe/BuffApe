@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/admin-shell",
-  "version": "0.8.46",
+  "version": "0.8.47",
   "description": "The React DOM admin console for a BuffCore product, with its prototype viewer.",
   "license": "Apache-2.0",
   "author": "BuffApe",

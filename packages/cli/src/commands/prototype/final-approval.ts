@@ -1,4 +1,4 @@
-import { approvalHolds, approvalSchema } from '@buffcore/contracts/approvals';
+import { approvalHolds, approvalSchema, isAiSignature } from '@buffcore/contracts/approvals';
 import type {
   ApprovalOperation,
   ApprovalRequest,
@@ -215,6 +215,8 @@ function decide(
     const artifact = evaluation.ask?.[index];
     if (!artifact) break;
     if (!answer.allowed) return refused('ui.authority.refused');
+    // A milestone's approval is a person's: a host's AI signature never grants one (S4).
+    if (answer.approval?.signatures.some(isAiSignature)) return refused('ui.authority.refused');
     if (answer.approval && binds(answer, artifact, now))
       return Object.freeze({
         kind: 'granted',

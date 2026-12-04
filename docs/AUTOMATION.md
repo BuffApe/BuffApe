@@ -7,7 +7,8 @@ How BuffCore lets AI run the day-to-day work of a business while people keep the
 ## The five pieces
 
 The studio's development levels are separate from business automation dials. The studio delegates
-only pre-production loop choices to Autopilot. A plan approval is a person's at every level;
+only pre-production loop choices to Autopilot. A plan approval is a person's at every level, except that Autopilot may approve a prototype
+version through a fresh approver turn (an AI approval, [WORKBENCH.md](WORKBENCH.md));
 release, money and production actions still wait for a person. The behavior and recorded choices
 are in [WORKBENCH.md](WORKBENCH.md).
 

@@ -1,4 +1,5 @@
 import type { ChildProcess } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { isAbsolute, join } from 'node:path';
@@ -108,6 +109,17 @@ async function codexSetup(): Promise<boolean> {
   if (!isAbsolute(home)) return false;
   try {
     return elevated(await readFile(join(home, 'config.toml'), 'utf8'));
+  } catch {
+    return false;
+  }
+}
+
+/** The same check at once, for a fresh Codex turn (fresh-codex.ts): Codex's config only. */
+export function codexElevated(): boolean {
+  const home = process.env.CODEX_HOME || join(homedir(), '.codex');
+  if (!isAbsolute(home)) return false;
+  try {
+    return elevated(readFileSync(join(home, 'config.toml'), 'utf8'));
   } catch {
     return false;
   }

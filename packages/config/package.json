@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/config",
-  "version": "0.8.46",
+  "version": "0.8.47",
   "description": "TypeScript, Biome and Vitest presets, the environment schema helper and `defineProduct` for BuffCore products.",
   "license": "Apache-2.0",
   "author": "BuffApe",

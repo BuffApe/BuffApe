@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { docLocale, docSizeWarnings, isProcessDoc } from './size-docs.ts';
 
 /** Source files stay under this many lines (AGENTS.md: small files, one job each). */
 export const MAX_LINES = 300;
@@ -31,14 +32,16 @@ export function checkSizes(files: readonly { path: string; text: string }[]): Si
   return report;
 }
 
-/** The size report of the repository at `dir`: its tracked source files, and new ones not ignored. */
-export function sizeReport(dir: string): SizeReport {
-  const listed = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], {
+/** The repository's tracked files, and new ones not ignored. */
+const listFiles = (dir: string): string[] =>
+  execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], {
     cwd: dir,
     encoding: 'utf8',
-  });
+  }).split('\n');
+
+/** The size report of the repository at `dir`: its tracked source files, and new ones not ignored. */
+export function sizeReport(dir: string, listed: readonly string[] = listFiles(dir)): SizeReport {
   const files = listed
-    .split('\n')
     .filter((path) => SOURCE.test(path))
     .flatMap((path) => {
       try {
@@ -50,9 +53,25 @@ export function sizeReport(dir: string): SizeReport {
   return checkSizes(files);
 }
 
-/** `ape size`: fail when a source file in this repository passes the limit. */
+/** The process documents among `listed`, with their sizes in bytes. */
+function docFiles(dir: string, listed: readonly string[]) {
+  return listed.filter(isProcessDoc).flatMap((path) => {
+    try {
+      return [{ path, bytes: statSync(join(dir, path)).size }];
+    } catch {
+      return []; // deleted, still in the index
+    }
+  });
+}
+
+/**
+ * `ape size`: warn (never fail) on process documents past their size, and fail when a source file
+ * in this repository passes the limit.
+ */
 export function size(dir = process.cwd()): void {
-  const { over, pending } = sizeReport(dir);
+  const listed = listFiles(dir);
+  const { over, pending } = sizeReport(dir, listed);
+  for (const line of docSizeWarnings(docFiles(dir, listed), docLocale())) console.log(line);
   if (pending.length > 0) {
     const files = pending.length === 1 ? '1 file' : `${pending.length} files`;
     console.log(`${files} over ${MAX_LINES} lines waiting to be split (marked "${PENDING}").`);

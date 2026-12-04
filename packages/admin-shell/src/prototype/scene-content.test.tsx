@@ -118,6 +118,7 @@ it('keeps the runtime Suspense fallback loading and signals only after the view 
   }
   const result = draw(Waiting);
   expect(screen.queryByText('Actual console content')).toBeNull();
+  expect(result.container.querySelector('[data-prototype-pending]')).toBeTruthy();
   expect(result.postMessage).toHaveBeenCalledWith(message('loading'), '*');
   expect(result.postMessage).not.toHaveBeenCalledWith(message('ready'), '*');
   await act(async () => {
@@ -125,6 +126,7 @@ it('keeps the runtime Suspense fallback loading and signals only after the view 
     resolve();
   });
   expect(screen.getByText('Actual console content')).toBeTruthy();
+  expect(result.container.querySelector('[data-prototype-pending]')).toBeNull();
   await waitFor(() => expect(result.postMessage).toHaveBeenCalledWith(message('ready'), '*'));
   expect(result.container.querySelector(':scope > div')?.innerHTML).toBe(
     '<p>Actual console content</p>',

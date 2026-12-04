@@ -141,6 +141,18 @@ describe('unsavedWork', () => {
     expect(unsavedWork(f.root)).toBe(true);
   });
 
+  it('never counts the selector misses file, committed or not (S3c)', () => {
+    const f = repository();
+    f.put('prototype/snapshots/selector-misses.json', '{"misses":[]}\n');
+    expect(unsavedWork(f.root)).toBe(false);
+    f.git('add', '.');
+    f.git('commit', '-qm', 'misses');
+    f.put('prototype/snapshots/selector-misses.json', '{"misses":[1]}\n');
+    expect(unsavedWork(f.root)).toBe(false);
+    f.git('add', '.');
+    expect(unsavedWork(f.root)).toBe(false);
+  });
+
   it('sees the whole repository for a product in a subfolder, and only its own snapshot folder', () => {
     const f = repository('apps/product');
     f.put('prototype/snapshots/abc1234/report.json', '{}\n');

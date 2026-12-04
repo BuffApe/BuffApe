@@ -101,6 +101,7 @@
       "autopilotMergeHeld": null,
       "clashes": [],
       "merging": null,
+      "others": [],
       "worktrees": []
     }
   },

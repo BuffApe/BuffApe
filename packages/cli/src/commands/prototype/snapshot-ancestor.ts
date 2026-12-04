@@ -78,6 +78,8 @@ export function findAncestor(
       '--format=%H',
       '--name-only',
       '--no-renames',
+      // A commit that only removes old reports (`ape prototype prune`) holds no report to reuse.
+      '--diff-filter=d',
       '--diff-merges=first-parent',
       '--relative',
       '--no-notes',

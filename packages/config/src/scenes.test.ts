@@ -63,6 +63,22 @@ describe('defineScenes', () => {
     expect(result.flows).toHaveLength(1);
   });
 
+  it('keeps a scene’s layout exceptions and refuses one without a reason', () => {
+    const allowed = {
+      kind: 'overlap',
+      element: 'Badge',
+      reason: 'The badge sits on the avatar.',
+    } as const;
+    const scene = { key: 'e', title: 'E', surface: 'app', view: 'Empty', props: {} } as const;
+    const kept = defineScenes<Views>({ scenes: [{ ...scene, layoutExceptions: [allowed] }] });
+    expect(kept.scenes[0]?.layoutExceptions).toEqual([allowed]);
+    expect(() =>
+      defineScenes<Views>({
+        scenes: [{ ...scene, layoutExceptions: [{ kind: 'gap', reason: ' ' }] }],
+      }),
+    ).toThrow(/sets aside a layout hint without a reason/);
+  });
+
   it('checks each scene’s props against its view', () => {
     defineScenes<Views>({
       scenes: [

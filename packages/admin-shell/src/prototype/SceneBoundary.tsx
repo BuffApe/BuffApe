@@ -32,6 +32,7 @@ export function SceneBoundary({ children, sceneKey }: { children: ReactNode; sce
         fallback={
           <>
             <SceneSignal sceneKey={sceneKey} status="loading" />
+            <span hidden data-prototype-pending />
             <Loading />
           </>
         }

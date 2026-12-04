@@ -66,7 +66,8 @@ export const en = {
   'prototype.remade': 'remade',
   'prototype.problems': '{count} problem(s)',
   'prototype.sceneResult': '  {title}: {result}{retry}',
-  'prototype.drawFallbacks': 'Full-page fallbacks: {looks} looks, {scenes} scenes.',
+  'prototype.drawFallbacks':
+    'Full-page fallbacks in the scenes drawn this run: {looks} looks, {scenes} scenes.',
   'prototype.sceneFailed': 'Scene "{scene}" failed{retry}: {detail}',
   'prototype.serverUnavailable':
     'Server "{server}" is not answering for scene "{scene}". {status}.',
@@ -232,6 +233,25 @@ export const en = {
     'Two snapshots are already running in this repository. Take this one when one has finished.',
   'prototype.ownFirstHelp':
     "draw the scenes this branch changed before the others (the report's order stays)",
+  'prototype.belowFloor':
+    'This snapshot has a scene drawn in fewer looks than its matrix needs (the floor: the product’s theme, light and dark, its languages and en-XA), or a floor scene in a full report. Take the snapshot again with ape prototype snapshot (with --full for a full report).',
+  'prototype.selectorSkipped':
+    'No looks were added beyond the floor: {why}. This snapshot draws the floor alone.',
+  'prototype.selectorAdded':
+    'The selector added {count, plural, one {# pick} other {# picks}} beyond the floor; report.json lists them in selector.',
+  'prototype.selector.agent-unsupported':
+    'the selector runs only with Claude Code or Codex ({agent} is set in plan/agents.md and has no read-only turn)',
+  'prototype.selector.codex-sandbox':
+    'Codex’s elevated Windows sandbox is not set up (set it up once in Codex, then try again)',
+  'prototype.selector.ci': 'this is a CI or test run',
+  'prototype.selector.host': 'the host starts every agent turn, so this run cannot',
+  'prototype.selector.launch': 'the agent could not be started',
+  'prototype.selector.failed': 'the agent turn failed',
+  'prototype.selector.timeout': 'the agent turn took longer than {seconds} seconds',
+  'prototype.selector.secret': 'the agent’s answer quoted a value from {file}, so it was dropped',
+  'prototype.selector.shape': 'the agent answered out of shape',
+  'prototype.fullHelp':
+    'draw every theme, mode and pseudo-locale (the full matrix), not only the floor',
   'prototype.pagesHelp':
     'scene pages open at once, 1 to 4 (default uses cores and free memory, up to 2 with admin scenes)',
   'prototype.invalidPages': '--pages must be a whole number from 1 to {max}.',
@@ -250,4 +270,6 @@ export const en = {
     'Serve that folder at {base} of any static file server and open it there: no API, database or development server.',
   'prototype.exportServeRelative':
     'Serve that folder under any path of any static file server and open it there: no API, database or development server.',
+  'prototype.milestoneFull':
+    'A milestone needs every scene drawn in the full matrix: take a full report of this commit (ape prototype snapshot --full, which reuses what it can) and record it.',
 };

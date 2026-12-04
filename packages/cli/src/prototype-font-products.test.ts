@@ -16,6 +16,7 @@ import { launchBrowser, waitForScene } from './commands/prototype/browser.ts';
 import * as fontChecks from './commands/prototype/fonts.ts';
 import { adviceBudget } from './commands/prototype/scene-render.ts';
 import { loadScenes } from './commands/prototype/snapshot-command.ts';
+import { oneHeavyBrowserSuite } from './test/playground-run-lock.ts';
 import { chromiumInstalled, smallScenes } from './test/prototype-browser.ts';
 import { exportWeb, patchScaffoldMetro, serveWeb, startWeb } from './test/prototype-web.ts';
 
@@ -422,6 +423,7 @@ it('recycles a context before opening the ninth scene', async () => {
 });
 
 describe.skipIf(!chromiumInstalled)('bundled fonts on actual prototype scenes', () => {
+  oneHeavyBrowserSuite();
   let dir: string;
   let browser: Browser;
   beforeAll(async () => {

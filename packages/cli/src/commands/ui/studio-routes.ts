@@ -17,6 +17,7 @@ import { outsideRoute } from './outside-route.ts';
 import { prototypeCompRoutes } from './prototype-comp-route.ts';
 import { planPrototypeOnMain } from './prototype-main.ts';
 import { prototypeScenesRoute } from './prototype-scenes-route.ts';
+import { reopenRoute } from './reopen-route.ts';
 import type { UiRequest, UiRoute } from './routes.ts';
 import { saveRoute } from './save-route.ts';
 import { structureSurfaceRoute } from './structure-surface.ts';
@@ -101,6 +102,7 @@ export function studioRoutes(
     ...mergeRoutes(root),
     saveRoute(root),
     brandApprovalRoute(root),
+    reopenRoute(root),
     agentsRoute(root),
     agentCheckRoute(root),
     prototypeScenesRoute(root),

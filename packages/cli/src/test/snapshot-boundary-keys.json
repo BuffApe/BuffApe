@@ -415,6 +415,10 @@
       "children": []
     },
     {
+      "keys": ["git"],
+      "children": []
+    },
+    {
       "keys": ["detail", "ok", "reason"],
       "children": []
     },
@@ -425,7 +429,7 @@
   ],
   "packages/cli/src/commands/prototype/snapshot-command.ts": [
     {
-      "keys": ["json", "pages", "remake", "scene", "sceneTimeout"],
+      "keys": ["full", "json", "pages", "remake", "scene", "sceneTimeout"],
       "children": []
     },
     {
@@ -503,6 +507,7 @@
         "prepare",
         "progress",
         "runId",
+        "selector",
         "serverExit"
       ],
       "children": [
@@ -621,6 +626,18 @@
       "children": []
     },
     {
+      "keys": ["ok", "record"],
+      "children": []
+    },
+    {
+      "keys": ["change"],
+      "children": []
+    },
+    {
+      "keys": [],
+      "children": []
+    },
+    {
       "keys": ["input", "output"],
       "children": []
     },
@@ -653,7 +670,7 @@
       "children": []
     },
     {
-      "keys": ["ok", "record", "records"],
+      "keys": ["note", "ok", "record", "records"],
       "children": []
     },
     {
@@ -2217,6 +2234,10 @@
     },
     {
       "keys": ["agent"],
+      "children": []
+    },
+    {
+      "keys": ["...context", "agent", "ai"],
       "children": []
     },
     {

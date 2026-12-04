@@ -1,13 +1,20 @@
 import { createInterface } from 'node:readline/promises';
-import { approvalHolds, type PrototypeVersions } from '@buffcore/contracts/approvals';
+import {
+  approvalHolds,
+  isAiSignature,
+  type PrototypeVersions,
+} from '@buffcore/contracts/approvals';
 import type { Command } from 'commander';
 import { findRoot } from '../../project.ts';
 import { ruleT } from '../approval-rules.ts';
 import { type JsonResult, printJson } from '../json.ts';
+import { reopenAndSave } from '../ui/reopen-route.ts';
 import { captureCompareCommand, printCommandFailure } from '../ui/snapshot-diagnostics-command.ts';
 import { compareVersions, sameWords } from './compare.ts';
 import { parseVersion } from './compare-failure.ts';
+import { noCritique } from './critique-gate.ts';
 import { number, t } from './messages.ts';
+import { reopenT } from './reopen-messages.ts';
 import { git } from './report.ts';
 import { refuseOlder } from './supersede.ts';
 import {
@@ -53,7 +60,7 @@ async function run<T extends JsonResult>(
   }
 }
 
-function printVersions(records: VersionRow[]): void {
+export function printVersions(records: VersionRow[]): void {
   for (const record of records)
     for (const version of record.versions) {
       console.log(
@@ -63,7 +70,9 @@ function printVersions(records: VersionRow[]): void {
           approved:
             version.version === record.approved?.version &&
             approvalHolds(record.approved.approval, new Date())
-              ? t('prototype.mark')
+              ? record.approved.approval.signatures.some(isAiSignature)
+                ? reopenT('reopen.aiMark')
+                : t('prototype.mark')
               : '',
           commit: version.commit,
           why: version.why,
@@ -72,6 +81,26 @@ function printVersions(records: VersionRow[]): void {
     }
   const refusal = records.find((record) => record.approvalRefusal)?.approvalRefusal;
   if (refusal) console.log(refusal);
+}
+
+/** A person reopens an AI approval (S4): the version waits for a person's approval again. */
+export async function reopen(change: string): Promise<void> {
+  return run(
+    {},
+    async () => {
+      if (!process.stdin.isTTY || !process.stdout.isTTY) throw new Error(t('prototype.person'));
+      const root = findRoot();
+      let by = '';
+      try {
+        by = git(root, ['config', 'user.email']);
+      } catch {
+        // No identity: the shared write refuses with its own sentence.
+      }
+      // The same isolated commit as the studio's Reopen, saying who and when.
+      return { ok: true, record: await reopenAndSave(root, change, by) };
+    },
+    () => console.log(reopenT('reopen.done', { change })),
+  );
 }
 
 /** Presence is checked at the terminal door; the shared write has no terminal dependency. */
@@ -150,6 +179,7 @@ export function addVersionCommands(prototype: Command): void {
     .option('--version <n>', t('prototype.numberHelp'))
     .option('--json', t('prototype.jsonHelp'))
     .action(approve);
+  prototype.command('reopen <change>').description(reopenT('reopen.help')).action(reopen);
   prototype
     .command('versions [change]')
     .description(t('prototype.versionsHelp'))
@@ -171,23 +201,34 @@ export function addVersionCommands(prototype: Command): void {
     .action(compareCommand);
 }
 
-type Recorded = { ok: true; record?: PrototypeVersions; records?: PrototypeVersions[] };
+type Recorded = {
+  ok: true;
+  record?: PrototypeVersions;
+  records?: PrototypeVersions[];
+  /** Said when no critique is on file: recorded, not refused. */
+  note?: string;
+};
 
 /** One change answers `record`, as before; several answer `records`, in the order named. */
 function makeVersion(changes: string[], flags: Flags): Promise<void> {
   return run(
     flags,
     async (): Promise<Recorded> => {
-      const records = await recordFromCommand(findRoot(), changes, flags.why ?? '');
+      const root = findRoot();
+      const records = await recordFromCommand(root, changes, flags.why ?? '');
       const [record] = records;
-      if (changes.length === 1 && record) return { ok: true, record };
-      return { ok: true, records };
+      const answer: Recorded =
+        changes.length === 1 && record ? { ok: true, record } : { ok: true, records };
+      const note = noCritique(root);
+      if (note) answer.note = note;
+      return answer;
     },
-    ({ record, records = record ? [record] : [] }) => {
+    ({ record, records = record ? [record] : [], note }) => {
       for (const { change, versions } of records)
         console.log(
           t('prototype.recorded', { change, version: number(versions.at(-1)?.version ?? 0) }),
         );
+      if (note) console.log(note);
     },
   );
 }

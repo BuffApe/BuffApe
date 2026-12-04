@@ -152,7 +152,12 @@ export interface Worktree {
   behind: number;
   merge: 'clean' | 'conflict' | 'merged' | 'unknown';
   dirty: boolean | number;
+  /** A merged worktree the last sweep kept: in use, or its removal failed. */
+  kept?: 'inUse' | 'unknown';
 }
+
+/** A worktree that is no change's (a builder's, say). */
+export type OtherWorktree = { path: string; branch?: string };
 
 export interface Clash {
   a: string;
@@ -179,6 +184,7 @@ export interface WorkView {
     clash?: Clash;
     clashes?: readonly Clash[];
     worktrees: readonly Worktree[];
+    others?: readonly OtherWorktree[];
   };
   /** Who codes and who validates, for the line under the title. */
   coder: string;

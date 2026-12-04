@@ -54,3 +54,19 @@ export const removeLinks = (top: string) => walk(top, false);
  * cannot delete without `core.longpaths`.
  */
 export const emptyCheckout = (top: string) => walk(top, true);
+
+/**
+ * A checkout's top `node_modules`, emptied and removed without following a link. Nothing happens
+ * when it is missing; a link there is removed as itself; a folder whose real path is not its own
+ * (a junction a listing calls a folder) throws.
+ */
+export async function removePackages(top: string): Promise<void> {
+  const folder = join(top, 'node_modules');
+  const entry = await lstat(folder).catch(() => undefined);
+  if (!entry) return;
+  if (entry.isSymbolicLink()) return removeLink(folder);
+  if (!same(realpathSync.native(folder), join(realpathSync.native(top), 'node_modules')))
+    throw new Error('linked folder');
+  await walk(folder, true);
+  await rmdir(folder);
+}

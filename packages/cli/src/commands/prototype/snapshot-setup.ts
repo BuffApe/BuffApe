@@ -75,6 +75,8 @@ export interface SetupFlags {
   sceneTimeout?: number;
   remake?: boolean;
   pages?: number;
+  /** `--full`: the full matrix. */
+  full?: boolean;
 }
 
 export interface Setup {
@@ -101,6 +103,7 @@ export interface Setup {
     | 'sceneTimeout'
     | 'root'
     | 'pages'
+    | 'full'
     | 'ownScenes'
   >;
   seconds(): number;
@@ -130,7 +133,7 @@ export async function setup(flags: SetupFlags, servers: Servers): Promise<Setup>
   const checkout = flags.remake ? undefined : pinSnapshotCheckout(root);
   const [product, all] = await Promise.all([loadProduct(root), loadScenes(root)]);
   const { comp, scenes } = runScenes(root, all, scene);
-  const progress = scene === undefined && !comp ? checkout?.progress() : undefined;
+  const progress = comp ? undefined : checkout?.progress();
   // A linked worktree's addresses are the run's own: they are filled in when its servers start.
   const urls: SnapshotOptions['urls'] = own
     ? ({} as SnapshotOptions['urls'])
@@ -172,6 +175,7 @@ export async function setup(flags: SetupFlags, servers: Servers): Promise<Setup>
       sceneTimeout,
       root,
       pages: flags.pages,
+      full: flags.full,
       ownScenes,
     },
     seconds: () => Math.round((performance.now() - started) / 1000),

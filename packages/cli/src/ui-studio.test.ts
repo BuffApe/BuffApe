@@ -361,6 +361,8 @@ describe('the studio is the only page', () => {
         '/api/worktree',
         '/api/save',
         '/api/approve',
+        // S4: a person reopens an AI approval.
+        '/api/prototype/reopen',
         '/api/agents',
         '/api/agents/check',
         '/api/prototype/scenes',

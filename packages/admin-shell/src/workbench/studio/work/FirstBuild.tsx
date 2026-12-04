@@ -9,7 +9,7 @@ import { DataList } from '../../../components/DataList.tsx';
 import { Panel } from '../../../components/Panel.tsx';
 import { D, Mono, muted, Row, small, useTx } from './parts.tsx';
 import { Steps } from './Steps.tsx';
-import type { Clash, FirstQueue, Worktree } from './types.ts';
+import type { Clash, FirstQueue, OtherWorktree, Worktree } from './types.ts';
 
 export function ClashWarning({
   clash,
@@ -107,6 +107,7 @@ export function OneAtATime({ q }: { q: FirstQueue }) {
 }
 
 function Branch({ w }: { w: Worktree }) {
+  const t = useT();
   return (
     <span style={{ display: 'grid' }}>
       <Mono>{w.change}</Mono>
@@ -118,6 +119,7 @@ function Branch({ w }: { w: Worktree }) {
           <Mono>{w.path}</Mono>
         </span>
       )}
+      {w.kept && <span style={small}>{t(`studio.later.wt.kept.${w.kept}`)}</span>}
     </span>
   );
 }
@@ -192,6 +194,39 @@ export function Worktrees({ list, where }: { list: readonly Worktree[]; where: s
       />
       <span style={small}>
         {t('studio.later.wt.foot')} <D>git merge-tree</D>
+      </span>
+    </Panel>
+  );
+}
+
+/** Worktrees that are no change's, read-only: `ape worktrees clean` removes the merged ones. */
+export function OtherWorktrees({ list }: { list: readonly OtherWorktree[] }) {
+  const t = useT();
+  return (
+    <Panel title={t('studio.later.wt.others')}>
+      <DataList
+        label={t('studio.later.wt.others')}
+        cols={[
+          { k: t('studio.later.wt.branch'), w: 'minmax(0,1fr)' },
+          { k: t('studio.later.wt.path'), w: 'minmax(0,2fr)' },
+        ]}
+        rows={list.map((w) => ({
+          id: w.path,
+          cells: [
+            {
+              v: w.branch ?? '',
+              el: w.branch ? (
+                <Mono>{w.branch}</Mono>
+              ) : (
+                <span style={muted}>{t('studio.later.wt.detached')}</span>
+              ),
+            },
+            { v: w.path, el: <Mono>{w.path}</Mono> },
+          ],
+        }))}
+      />
+      <span style={small}>
+        {t('studio.later.wt.othersFoot')} <D>ape worktrees clean</D>
       </span>
     </Panel>
   );

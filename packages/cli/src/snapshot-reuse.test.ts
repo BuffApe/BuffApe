@@ -1,12 +1,14 @@
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { defineScenes, FRAME_SIZES, type Scene } from '@buffcore/config';
 import { themes } from '@buffcore/tokens';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { SnapshotReport } from './commands/prototype/report.ts';
 import { snapshotContents } from './commands/prototype/review-snapshot.ts';
 import type { Run } from './commands/prototype/scene.ts';
+import { MISSES_FILE } from './commands/prototype/selector-misses.ts';
+import type { SelectorInput } from './commands/prototype/selector-prompt.ts';
 import { remakeScreenshots, takeSnapshot } from './commands/prototype/snapshot.ts';
 import { requireReusedScenes } from './commands/prototype/snapshot-reuse.ts';
 import { sharedShotsDir, shareShots } from './commands/prototype/snapshot-shared-shots.ts';
@@ -14,7 +16,30 @@ import { hostGitSync } from './commands/safe-git.ts';
 import { savedSnapshotResult } from './commands/ui/prototype-review.ts';
 
 vi.setConfig({ testTimeout: 120_000, hookTimeout: 120_000 });
-const render = vi.hoisted(() => ({ keys: [] as string[], browser: '140', api: new Set<string>() }));
+// Extra files counted as the snapshot's own code, as its message catalogs are.
+const checkFiles = vi.hoisted(() => ({ extra: [] as string[] }));
+vi.mock('./commands/prototype/snapshot-check-files.ts', async (original) => {
+  const actual = await original<typeof import('./commands/prototype/snapshot-check-files.ts')>();
+  return { sceneCheckFiles: () => [...actual.sceneCheckFiles(), ...checkFiles.extra] };
+});
+const render = vi.hoisted(() => ({
+  keys: [] as string[],
+  browser: '140',
+  api: new Set<string>(),
+  locked: '',
+  /** The mode the fixture's contrast problem names (S3c's misses). */
+  mode: undefined as string | undefined,
+}));
+vi.mock('node:fs/promises', async (original) => {
+  const fs = await original<typeof import('node:fs/promises')>();
+  return {
+    ...fs,
+    readFile: (...args: Parameters<typeof fs.readFile>) =>
+      String(args[0]) === render.locked
+        ? Promise.reject(Object.assign(new Error('Sharing violation'), { code: 'EBUSY' }))
+        : fs.readFile(...args),
+  };
+});
 vi.mock('./commands/prototype/browser.ts', async (original) => ({
   ...(await original<typeof import('./commands/prototype/browser.ts')>()),
   browserSession: () => ({
@@ -39,7 +64,15 @@ vi.mock('./commands/prototype/scene.ts', () => ({
       cut: key === 'plain-0' ? ['fixture'] : [],
       problems:
         key === 'plain-0' && !run.photosOnly
-          ? [{ check: 'contrast', scene: key, theme: 'fixture', detail: 'Faint text' }]
+          ? [
+              {
+                check: 'contrast',
+                scene: key,
+                theme: 'fixture',
+                ...(render.mode ? { mode: render.mode } : {}),
+                detail: 'Faint text',
+              },
+            ]
           : [],
       hints:
         key === 'plain-0' && !run.photosOnly
@@ -97,6 +130,26 @@ const screenshot = (report: SnapshotReport, key: string) =>
   join(out, entry(report, key)?.screenshots.fixture as string);
 const saveReport = (report: SnapshotReport) => writeFileSync(saved(report), JSON.stringify(report));
 
+function sceneRoute() {
+  put(
+    'app/node_modules/@buffcore/app-shell/package.json',
+    '{"exports":{"./prototype":"./view.js"}}',
+  );
+  put(
+    'app/node_modules/@buffcore/app-shell/view.js',
+    'export const createScene = ({ views }) => (name) => views[name]();',
+  );
+  put(
+    'app/src/prototype/scene.tsx',
+    [
+      "import { createScene } from '@buffcore/app-shell/prototype';",
+      "import scenes from '../../../prototype/scenes.ts';",
+      "import * as views from './views.ts';",
+      'export const render = createScene({ scenes, views });',
+    ].join('\n'),
+  );
+}
+
 beforeEach(() => {
   top = mkdtempSync(join(tmpdir(), 'ape-ancestor-'));
   root = join(top, 'nested', 'site');
@@ -110,14 +163,7 @@ beforeEach(() => {
   put('design/theme.ts', 'export const theme = { version: 1 };');
   put('app/package.json', '{}');
   put('admin/package.json', '{}');
-  put(
-    'app/src/prototype/scene.tsx',
-    [
-      "import catalog from '../../../prototype/scenes.ts';",
-      "import * as views from './views.ts';",
-      'export const render = (name: keyof typeof views) => [views[name], catalog];',
-    ].join('\n'),
-  );
+  sceneRoute();
   put(
     'app/src/prototype/views.ts',
     [
@@ -151,11 +197,13 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  checkFiles.extra.length = 0;
+  render.locked = '';
   vi.restoreAllMocks();
   rmSync(top, { recursive: true, force: true });
 });
 
-it('redraws the surface with a changed stylesheet, catalog, JSON file or image', async () => {
+it('redraws both surfaces for CSS and only the owning view for a catalog, JSON file or image', async () => {
   commit();
   const first = (await snapshot()).report;
   expect(first.scenes.every((scene) => scene.fingerprint && scene.screenshotHashes)).toBe(true);
@@ -170,18 +218,18 @@ it('redraws the surface with a changed stylesheet, catalog, JSON file or image',
     put(path, bytes);
     commit();
     const next = await snapshot();
-    const changedSurface = scene === 'skin' ? 'admin' : 'app';
-    const redrawn = defaults.filter((item) => item.surface === changedSurface);
+    const redrawn = scene === 'skin' ? defaults : defaults.filter((item) => item.key === scene);
     expect(next.drawn).toEqual(redrawn.map((item) => item.key).sort());
     expect(next.report.scenes.filter((row) => row.reusedFrom)).toHaveLength(
       defaults.length - redrawn.length,
     );
     expect(entry(next.report, scene)?.fingerprint).not.toBe(entry(previous, scene)?.fingerprint);
-    const kept = changedSurface === 'admin' ? 'plain-0' : 'skin';
-    expect(entry(next.report, kept)?.reusedFrom).toBe(previous.commit);
-    expect(readFileSync(screenshot(next.report, kept))).toEqual(
-      readFileSync(screenshot(previous, kept)),
-    );
+    if (scene !== 'skin') {
+      expect(entry(next.report, 'plain-0')?.reusedFrom).toBe(previous.commit);
+      expect(readFileSync(screenshot(next.report, 'plain-0'))).toEqual(
+        readFileSync(screenshot(previous, 'plain-0')),
+      );
+    }
     expect(next.report.problems).toEqual(first.problems);
     expect(next.report.hints).toEqual(first.hints);
     expect(entry(next.report, 'plain-0')?.cut).toEqual(['fixture']);
@@ -206,6 +254,239 @@ it('draws three of many scenes, including with the isolated post-merge output di
   );
 });
 
+it('redraws every scene for a shared part: an initializer, a re-export, design/, the store, the shell, the scene page', async () => {
+  const scenes = [picked('plain', 'Plain'), picked('skin', 'Skin', 'admin')];
+  put('app/src/prototype/locale.ts', "globalThis.language = 'en'; export const Locale = () => 1;");
+  put('design/notes.md', 'Original design');
+  put('prototype/store.ts', 'export const store = { version: 1 };');
+  commit();
+  await snapshot(scenes);
+  commit('save');
+  // The control: an edit to one view's own leaf redraws only its scene; the console's is reused.
+  put('app/src/prototype/plain.ts', 'export const Plain = () => 2;');
+  commit();
+  expect((await snapshot(scenes)).drawn).toEqual(['plain']);
+  commit('save');
+  const shell = 'app/node_modules/@buffcore/app-shell/view.js';
+  const page = 'app/src/prototype/scene.tsx';
+  for (const [file, code] of [
+    ['app/src/prototype/locale.ts', "globalThis.language = 'es'; export const Locale = () => 1;"],
+    ['app/src/prototype/plain.ts', "export { title as Plain } from './label.ts';"],
+    ['design/notes.md', 'Edited design'],
+    ['prototype/store.ts', 'export const store = { version: 2 };'],
+    [
+      shell,
+      `${readFileSync(join(root, shell), 'utf8')}
+// a shell change`,
+    ],
+    [
+      page,
+      `${readFileSync(join(root, page), 'utf8')}
+// a scene page change`,
+    ],
+  ] as const) {
+    put('app/src/prototype/label.ts', 'export const title = () => 1;');
+    put(file, code);
+    commit();
+    expect((await snapshot(scenes)).drawn).toEqual(['plain', 'skin']);
+    commit('save');
+  }
+});
+
+it('never reuses a scene whose props hold a function across commits', async () => {
+  const press = {
+    key: 'press',
+    title: 'press',
+    view: 'Plain',
+    surface: 'app',
+    props: { version: 1, onPress: () => {} },
+  } as const;
+  const scenes = [picked('plain', 'Plain'), press];
+  commit();
+  await snapshot(scenes);
+  commit('save');
+  put('notes.txt', 'an unrelated edit');
+  commit();
+  const next = await snapshot(scenes);
+  // A function's text can stay the same while its helpers change: it is drawn again.
+  expect(next.drawn).toEqual(['press']);
+  expect(entry(next.report, 'press')?.fingerprint).toBeUndefined();
+  expect(entry(next.report, 'plain')?.reusedFrom).toBeDefined();
+});
+
+it('redraws every scene when the snapshot code or the words of its catalogs change', async () => {
+  const { sceneCheckFiles } = await vi.importActual<
+    typeof import('./commands/prototype/snapshot-check-files.ts')
+  >('./commands/prototype/snapshot-check-files.ts');
+  const names = sceneCheckFiles().map((file) => basename(file));
+  for (const name of ['messages', 'messages.en', 'snapshot-inputs', 'snapshot-scene-inputs'])
+    expect(names).toContain(`${name}.ts`);
+  const words = join(mkdtempSync(join(tmpdir(), 'ape-catalog-')), 'messages.ts');
+  writeFileSync(words, "export const es = { 'prototype.x': 'Uno' };");
+  checkFiles.extra.push(words);
+  const scenes = [picked('plain', 'Plain'), picked('skin', 'Skin', 'admin')];
+  commit();
+  await snapshot(scenes);
+  commit('save');
+  expect((await snapshot(scenes)).drawn).toEqual([]);
+  writeFileSync(words, "export const es = { 'prototype.x': 'Dos' };");
+  expect((await snapshot(scenes)).drawn).toEqual(['plain', 'skin']);
+  rmSync(dirname(words), { recursive: true, force: true });
+});
+
+it('binds the initialization of routes discovered by Expo', async () => {
+  const scenes = [picked('plain', 'Plain'), picked('skin', 'Skin', 'admin')];
+  put(
+    'app/src/app/other.tsx',
+    'import "../runtime.ts"; export default function Other() { return null; }',
+  );
+  put('app/src/runtime.ts', 'globalThis.shared = 1;');
+  commit();
+  await snapshot(scenes);
+  commit('save');
+  expect((await snapshot(scenes)).drawn).toEqual([]);
+  put('app/src/runtime.ts', 'globalThis.shared = 2;');
+  expect((await snapshot(scenes)).drawn).toEqual(['plain', 'skin']);
+});
+
+it('redraws both surfaces if a stock resolver sees an alternate platform file or an unknown loader', async () => {
+  const scenes = [picked('plain', 'Plain'), picked('skin', 'Skin', 'admin')];
+  put(
+    'app/src/prototype/plain.ts',
+    "import { text } from './label'; export const Plain = () => text;",
+  );
+  put('app/src/prototype/label.ts', 'export const text = 1;');
+  commit();
+  await snapshot(scenes);
+  commit('save');
+  const alternate = 'app/src/prototype/label.web.ts';
+  put(alternate, 'export const text = 1;');
+  expect((await snapshot(scenes)).drawn).toEqual(['plain', 'skin']);
+  rmSync(join(root, alternate));
+  put('app/metro.config.cjs', 'module.exports = { resolver: {} };');
+  expect((await snapshot(scenes)).drawn).toEqual(['plain', 'skin']);
+});
+
+it('refuses to publish when a resolution candidate appears during capture', async () => {
+  const scenes = [picked('plain', 'Plain'), picked('skin', 'Skin', 'admin')];
+  put(
+    'app/src/prototype/plain.ts',
+    "import { text } from './label'; export const Plain = () => text;",
+  );
+  put('app/src/prototype/label.ts', 'export const text = 1;');
+  commit();
+  const original = (await snapshot(scenes)).report;
+  await expect(
+    takeSnapshot({
+      ...options(scenes),
+      prepare: async () => put('app/src/prototype/label.web.ts', 'export const text = 1;'),
+    }),
+  ).rejects.toThrow('The checkout changed during the run');
+  expect(JSON.parse(readFileSync(saved(original), 'utf8'))).toEqual(original);
+});
+
+it('refuses publication when server verification changes an input', async () => {
+  const scenes = [picked('plain', 'Plain')];
+  commit();
+  const original = (await snapshot(scenes)).report;
+  await expect(
+    takeSnapshot({
+      ...options(scenes),
+      beforeReport: async () => put('app/src/prototype/plain.ts', 'export const Plain = () => 2;'),
+    }),
+  ).rejects.toThrow('The checkout changed during the run');
+  expect(JSON.parse(readFileSync(saved(original), 'utf8'))).toEqual(original);
+});
+
+it('publishes a fresh draw when an unused public file stays locked', async () => {
+  const scenes = [picked('skin', 'Skin', 'admin')];
+  const file = 'admin/public/nested/unused.txt';
+  put(file, 'locked');
+  commit();
+  await snapshot(scenes);
+  commit('save');
+  render.locked = join(root, file);
+  const { drawn, report } = await snapshot(scenes);
+  expect(drawn).toEqual(['skin']);
+  expect(report.scenes[0]?.fingerprint).toBeUndefined();
+  await expect(
+    takeSnapshot({
+      ...options(scenes),
+      beforeReport: async () => put(file, 'changed while locked'),
+    }),
+  ).rejects.toThrow('The checkout changed during the run');
+  expect(JSON.parse(readFileSync(saved(report), 'utf8'))).toEqual(report);
+});
+
+it.each(['jsnext:main', 'jsnext'])(
+  'binds the Vite entry selected by %s ahead of main',
+  async (field) => {
+    const scenes = [picked('skin', 'Skin', 'admin')];
+    const pkg = 'admin/node_modules/fixture-tone';
+    put(`${pkg}/package.json`, JSON.stringify({ main: './main.js', [field]: './vite.js' }));
+    put(`${pkg}/main.js`, 'export default "blue";');
+    put(`${pkg}/vite.js`, 'export default "red";');
+    put(
+      'admin/src/prototype/skin.ts',
+      'import tone from "fixture-tone"; export const Skin = () => tone;',
+    );
+    commit();
+    await snapshot(scenes);
+    commit('save');
+    expect((await snapshot(scenes)).drawn).toEqual([]);
+    put(`${pkg}/vite.js`, 'export default "green";');
+    expect((await snapshot(scenes)).drawn).toEqual(['skin']);
+  },
+);
+
+it.each([
+  { 'react-native': './native.js', module: './web.js', main: './native.js' },
+  { exports: { 'react-native': './native.js', browser: './web.js', default: './native.js' } },
+])('binds the Metro web entry in %j', async (manifest) => {
+  const scenes = [picked('plain', 'Plain')];
+  const pkg = 'app/node_modules/fixture-tone';
+  put(join(pkg, 'package.json'), JSON.stringify(manifest));
+  put(join(pkg, 'native.js'), 'export default "blue";');
+  put(join(pkg, 'web.js'), 'export default "red";');
+  put(
+    'app/src/prototype/plain.ts',
+    'import tone from "fixture-tone"; export const Plain = () => tone;',
+  );
+  commit();
+  await snapshot(scenes);
+  commit('save');
+  expect((await snapshot(scenes)).drawn).toEqual([]);
+  put(join(pkg, 'web.js'), 'export default "green";');
+  expect((await snapshot(scenes)).drawn).toEqual(['plain']);
+});
+
+it('redraws when Expo overrides the stock web resolver fields', async () => {
+  const scenes = [picked('plain', 'Plain')];
+  commit();
+  await snapshot(scenes);
+  commit('save');
+  render.keys.length = 0;
+  await takeSnapshot({
+    ...options(scenes),
+    environment: { EXPO_METRO_NO_MAIN_FIELD_OVERRIDE: '1' },
+  });
+  expect(render.keys).toEqual(['plain']);
+});
+
+it('redraws pre-upgrade surface fingerprints and replaces them with the current comparison', async () => {
+  const scenes = [picked('plain', 'Plain'), picked('skin', 'Skin', 'admin')];
+  commit();
+  const first = (await snapshot(scenes)).report;
+  const selected = await takeSnapshot({ ...options(scenes), scene: ['plain', 'skin'] });
+  first.scenes = selected.scenes;
+  saveReport(first);
+  commit('save older report');
+  const refreshed = await snapshot(scenes);
+  expect(refreshed.drawn).toEqual(['plain', 'skin']);
+  commit('save upgraded report');
+  expect((await snapshot(scenes)).drawn).toEqual([]);
+});
+
 it('keeps the catalog’s executable imports while hashing each scene’s plain data separately', async () => {
   const scenes = [picked('plain', 'Plain'), picked('skin', 'Skin', 'admin')];
   put('prototype/scenes.ts', "import './shared.css'; export default { scenes: [], flows: [] };");
@@ -215,7 +496,7 @@ it('keeps the catalog’s executable imports while hashing each scene’s plain 
   commit('save');
   put('prototype/shared.css', 'div { color: blue }');
   commit();
-  expect((await snapshot(scenes)).drawn).toEqual(['plain']);
+  expect((await snapshot(scenes)).drawn).toEqual(['plain', 'skin']);
 });
 
 it('redraws changed or missing screenshot evidence and disregards the working report', async () => {
@@ -252,7 +533,10 @@ it('redraws an API scene and an old entry without the API flag', async () => {
 it.each([
   ['computed import', 'export const Dynamic = (name: string) => import(name);'],
   ['indirect loader', 'export const Dynamic = () => (() => {}).constructor("return 1");'],
-])('redraws every scene on the surface with an unresolved %s', async (_kind, code) => {
+  ['deferred import', 'export const Dynamic = () => import("./plain.ts");'],
+  ['bundler glob', 'export const Dynamic = () => import.meta.glob("./*.ts");'],
+  ['missing import', 'export { Dynamic } from "./missing.ts";'],
+])('redraws both surfaces with an unmodelled %s', async (_kind, code) => {
   const scenes = [
     picked('plain', 'Plain'),
     picked('dynamic', 'Dynamic'),
@@ -264,15 +548,12 @@ it.each([
   );
   put('app/src/prototype/dynamic.ts', code);
   commit();
-  const first = (await snapshot(scenes)).report;
-  expect(entry(first, 'plain')?.fingerprint).toBeUndefined();
-  expect(entry(first, 'dynamic')?.fingerprint).toBeUndefined();
-  expect(entry(first, 'skin')?.fingerprint).toMatch(/^[a-f0-9]{64}$/);
+  await snapshot(scenes);
   commit('save');
-  expect((await snapshot(scenes)).drawn).toEqual(['dynamic', 'plain']);
+  expect((await snapshot(scenes)).drawn).toEqual(['dynamic', 'plain', 'skin']);
 });
 
-it('redraws for browser, viewport, theme and design changes and when remaking', async () => {
+it('redraws for browser, viewport, lockfile, theme and design changes and when remaking', async () => {
   const scenes = [picked('plain', 'Plain'), picked('skin', 'Skin', 'admin')];
   commit();
   const first = (await snapshot(scenes, out, 'base')).report;
@@ -290,6 +571,9 @@ it('redraws for browser, viewport, theme and design changes and when remaking', 
     FRAME_SIZES.phone.width = width;
   }
   expect((await snapshot(scenes, out, 'next')).drawn).toEqual(['plain', 'skin']);
+  put('pnpm-lock.yaml', 'lockfileVersion: 9.0\n');
+  expect((await snapshot(scenes, out, 'base')).drawn).toEqual(['plain', 'skin']);
+  rmSync(join(root, 'pnpm-lock.yaml'));
   put('design/theme.ts', 'export const theme = { version: 2 };');
   // Resolved theme values alone are insufficient: the source is a shared input.
   expect((await snapshot(scenes, out, 'base')).drawn).toEqual(['plain', 'skin']);
@@ -465,4 +749,64 @@ it('redraws only the scene whose shared shot has other bytes than the committed 
   const next = await snapshot(scenes);
   expect(next.drawn).toEqual(['plain-2']);
   expect(entry(next.report, 'plain-1')?.reusedFrom).toBe(first.commit);
+});
+
+// The selector (S3c), with a fake in place of the agent turns.
+const selecting = (picks: { scene: string; reason: string }[], seen: SelectorInput[] = []) =>
+  vi.fn(async (_: string, input: SelectorInput) => {
+    seen.push(input);
+    return {
+      turns: [],
+      picks: picks.map((pick) => ({ ...pick, turn: 1 as const })),
+      dropped: [],
+      floor: [...input.floor],
+    };
+  });
+
+it('draws a scene the selector picked again instead of copying it', async () => {
+  const scenes = [picked('plain-0', 'Plain'), picked('plain-1', 'Plain')];
+  commit();
+  await snapshot(scenes);
+  commit('save');
+  put('notes.txt', 'an unrelated edit');
+  commit();
+  render.keys.length = 0;
+  const selector = selecting([{ scene: 'plain-1', reason: 'Its list grew.' }]);
+  const report = await takeSnapshot({ ...options(scenes), selector });
+  expect(report.matrix).toBe('floor');
+  expect(render.keys).toEqual(['plain-1']);
+  expect(entry(report, 'plain-0')?.reusedFrom).toBeDefined();
+  expect(report.selector?.picks).toEqual([{ scene: 'plain-1', reason: 'Its list grew.', turn: 1 }]);
+});
+
+it('writes a full run’s misses and gives them to the next selector run', async () => {
+  const scenes = [picked('plain-0', 'Plain'), picked('plain-1', 'Plain')];
+  commit();
+  await snapshot(scenes);
+  commit('save');
+  put('notes.txt', 'an unrelated edit');
+  commit();
+  await takeSnapshot({ ...options(scenes), selector: selecting([]) });
+  commit('floor');
+  // plain-0 changes, so the full run draws it and finds the problem in its contrast look.
+  const changed = [picked('plain-0', 'Plain', 'app', 2), scenes[1] as (typeof scenes)[number]];
+  render.mode = 'contrast';
+  try {
+    await takeSnapshot({ ...options(changed), full: true, selector: selecting([]) });
+  } finally {
+    render.mode = undefined;
+  }
+  const misses = JSON.parse(readFileSync(join(out, MISSES_FILE), 'utf8')).misses;
+  expect(misses).toEqual([
+    expect.objectContaining({
+      scene: 'plain-0',
+      check: 'contrast',
+      theme: 'fixture',
+      mode: 'contrast',
+    }),
+  ]);
+  commit('full');
+  const seen: SelectorInput[] = [];
+  await takeSnapshot({ ...options(changed), selector: selecting([], seen) });
+  expect(seen[0]?.misses).toEqual(misses);
 });

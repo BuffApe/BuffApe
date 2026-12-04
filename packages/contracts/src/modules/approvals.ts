@@ -26,6 +26,14 @@ export const signatureSchema = z.object({
   role: z.string().min(1).optional(),
   /** Set when the studio signed at Autopilot for `by` (BC-D44): the agent whose choice this was. Release, money, plan and comp approvals are a person's. */
   agent: z.string().min(1).optional(),
+  /**
+   * An AI approval (S4): a fresh approver turn signed this prototype version at Autopilot, never a
+   * person. `agent` names the approver's CLI agent; here its model and its one-line reason.
+   */
+  ai: z
+    .object({ model: z.string().min(1).optional(), reason: z.string().trim().min(1).max(300) })
+    .strict()
+    .optional(),
 });
 export type Signature = z.infer<typeof signatureSchema>;
 
@@ -52,8 +60,15 @@ export const approvalSchema = z
   .refine(
     ({ kind, signatures }) =>
       !PERSON_ONLY.includes(kind) || signatures.every((s) => s.agent === undefined),
+  )
+  // Only a prototype version is approved by AI, and an AI approval always names its agent.
+  .refine(({ kind, signatures }) =>
+    signatures.every((s) => !s.ai || (kind === 'prototype' && s.agent !== undefined)),
   );
 export type Approval = z.infer<typeof approvalSchema>;
+
+/** Whether a signature is an AI approval (S4), shown and audited apart from a person's. */
+export const isAiSignature = (signature: Signature): boolean => signature.ai !== undefined;
 
 /** A studio choice can be replaced. A person's signature, including a partial rule, cannot. */
 export const isAgentChoice = (approval: Approval | undefined): boolean =>
@@ -134,6 +149,11 @@ export type PrototypeVersion = z.infer<typeof prototypeVersionSchema>;
 const versionApprovalSchema = z.object({
   version: z.number().int().positive(),
   approval: approvalSchema,
+  /** Set when a person reopened this AI approval (S4): who and when. */
+  reopened: z
+    .object({ by: z.string().min(1), at: z.iso.datetime() })
+    .strict()
+    .optional(),
 });
 
 /**
@@ -159,7 +179,9 @@ export const milestonePrototypeVersionSchema = prototypeVersionSchema
     covers: z.array(z.string().regex(/^C-\d{3,}$/)),
     approval: approvalSchema.optional(),
   })
-  .strict();
+  .strict()
+  // A milestone's approval is a person's: never an AI approval (S4).
+  .refine(({ approval }) => !approval?.signatures.some((s) => s.ai !== undefined));
 export type MilestonePrototypeVersion = z.infer<typeof milestonePrototypeVersionSchema>;
 
 /** `prototype/versions/milestones/M-NNN.json`: history, with each approval kept on its version. */

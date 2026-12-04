@@ -94,8 +94,11 @@ describe('the snapshot keeps the comp apart', () => {
       inputsFingerprint(
         {
           fingerprints: new Map(list.map(({ key }) => [key, `fp:${key}`])),
+          reuse: new Map(),
           same: async () => true,
-          hasAsset: () => false,
+          coversRequest: () => false,
+          prepare: async () => {},
+          runtime: () => undefined,
         },
         list,
         undefined,

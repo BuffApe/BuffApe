@@ -46,4 +46,39 @@ export const es = {
   'auto.revert':
     '{change} está en main, pero no se conoce un comando seguro para deshacer este tipo de integración; revisa main antes de continuar.',
   'auto.failed': 'no se pudo confirmar la acción. Comprueba su resultado antes de continuar.',
+  'auto.ai.floor':
+    'esta versión espera a una persona: su informe no dibujó el mínimo en cada escena.',
+  'auto.ai.selector':
+    'esta versión espera a una persona: su informe no dice si el selector se ejecutó.',
+  'auto.ai.checks': 'esta versión espera a una persona: una comprobación de su informe no pasó.',
+  'auto.ai.critique':
+    'esta versión espera a una persona: design/critique.md no revisa este commit.',
+  'auto.ai.p0': 'esta versión espera a una persona: la crítica señala un P0.',
+  'auto.ai.agreement':
+    'esta versión espera a una persona: el segundo turno del selector añadió aspectos que no se dibujaron, o no respondió.',
+  'auto.ai.agent':
+    'esta versión espera a una persona: el aprobador solo funciona con Claude Code o Codex ({agent} está elegido para validar y no tiene un turno de solo lectura).',
+  'auto.ai.codex-sandbox':
+    'esta versión espera a una persona: el sandbox elevado de Windows de Codex no está configurado (configúralo una vez en Codex y vuelve a intentarlo).',
+  'auto.ai.ci':
+    'esta versión espera a una persona: en pruebas o en CI no se ejecuta ningún turno de aprobación.',
+  'auto.ai.launch': 'esta versión espera a una persona: el turno de aprobación no pudo empezar.',
+  'auto.ai.failed': 'esta versión espera a una persona: el turno de aprobación falló.',
+  'auto.ai.timeout':
+    'esta versión espera a una persona: el turno de aprobación tardó más de {seconds} segundos.',
+  'auto.ai.shape':
+    'esta versión espera a una persona: la respuesta del aprobador no tiene la forma pedida.',
+  'auto.ai.builder':
+    'esta versión espera a una persona: el aprobador no pudo demostrar que no es el agente que hizo el cambio.',
+  'auto.ai.declined': 'esta versión espera a una persona: el aprobador la rechazó ({reason}).',
+  'auto.ai.critic':
+    'esta versión espera a una persona: el turno de crítica del estudio para este informe no terminó ({why}).',
+  'auto.ai.secret':
+    'esta versión espera a una persona: la respuesta del aprobador citaba un valor de {file}, así que se descartó.',
+  'auto.ai.why.secret': 'su respuesta citaba un valor de {file} y se descartó',
+  'auto.ai.why.ci': 'pruebas o CI',
+  'auto.ai.why.launch': 'no pudo empezar',
+  'auto.ai.why.failed': 'falló',
+  'auto.ai.why.timeout': 'tardó demasiado',
+  'auto.ai.why.shape': 'su respuesta no tenía la forma pedida',
 };

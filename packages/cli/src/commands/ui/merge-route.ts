@@ -9,6 +9,7 @@ import {
   removeWorktree,
 } from '../change-merge.ts';
 import { hostGit } from '../safe-git.ts';
+import { sweepAfterMerge } from '../worktree-sweep.ts';
 import { hostMergeAuthority } from './approval-artifact.ts';
 import { authorityFor, authorityMessage } from './approval-authority.ts';
 import { catchUpOne } from './catch-up.ts';
@@ -132,6 +133,7 @@ async function personMerge(
     ends,
     change,
   );
+  if (result.ok) sweepAfterMerge(root);
   return {
     status: result.ok ? 200 : result.status === 'pending' ? 202 : 409,
     body:

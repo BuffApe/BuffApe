@@ -84,6 +84,8 @@ export type SceneInput<V extends SceneViews> = {
        * viewer's scale menu, once picked, shows it at that scale instead.
        */
       scale?: number;
+      /** Layout hints this scene shows on purpose, each with why (`LayoutException`). */
+      layoutExceptions?: readonly LayoutException[];
       view: N;
       /** Sample props: synthetic data only, never copied from real people. */
       props: PropsOf<NonNullable<V[S]>[N]>;
@@ -100,8 +102,21 @@ export interface Scene {
   /** The viewer's rail group, as plain words; when unset, the surface's own. */
   group?: string;
   scale?: number;
+  layoutExceptions?: readonly LayoutException[];
   view: string;
   props: unknown;
+}
+
+/**
+ * A layout hint of `ape prototype snapshot` that a scene shows on purpose: an overlap, an edge
+ * off its siblings', a sibling's padding or a gap off the spacing scale. `element` (words of the
+ * element the hint names) sets aside only that one; without it, every hint of the kind.
+ */
+export interface LayoutException {
+  kind: 'overlap' | 'edge' | 'padding' | 'gap';
+  element?: string;
+  /** Why it is meant: the review reads it. */
+  reason: string;
 }
 
 /** Scenes in the order a person meets them, each step with a caption. */
@@ -131,6 +146,8 @@ export function defineScenes<
   for (const scene of input.scenes) {
     if (keys.has(scene.key)) problems.push(`two scenes are called "${scene.key}"`);
     keys.add(scene.key);
+    if (scene.layoutExceptions?.some((one) => !one.reason.trim()))
+      problems.push(`scene "${scene.key}" sets aside a layout hint without a reason`);
   }
   const flows = input.flows ?? [];
   const flowKeys = new Set<string>();

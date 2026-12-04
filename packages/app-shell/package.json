@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/app-shell",
-  "version": "0.8.46",
+  "version": "0.8.47",
   "description": "The Expo app shell for a BuffCore product: sign-in, settings, themes, live sessions and push.",
   "license": "Apache-2.0",
   "author": "BuffApe",

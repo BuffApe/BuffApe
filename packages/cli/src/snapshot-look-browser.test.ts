@@ -12,6 +12,7 @@ import { renderScene } from './commands/prototype/scene-render.ts';
 import { snapshotEnvironment } from './commands/prototype/snapshot-env.ts';
 import { snapshotServers } from './commands/prototype/snapshot-servers.ts';
 import { loadScenes } from './commands/prototype/snapshot-setup.ts';
+import { oneHeavyBrowserSuite } from './test/playground-run-lock.ts';
 import { chromiumInstalled } from './test/prototype-browser.ts';
 
 const root = resolve(import.meta.dirname, '../../../apps/playground');
@@ -50,6 +51,8 @@ async function reloadArm(browser: Browser, scene: Scene, run: Run) {
     return { problems: found.problems, screenshots: found.screenshots, late, looks };
   });
 }
+
+oneHeavyBrowserSuite();
 
 it.skipIf(process.env.CI === undefined && !chromiumInstalled)(
   'matches main’s full navigations on the playground, including autofocus, dark, contrast and RTL',

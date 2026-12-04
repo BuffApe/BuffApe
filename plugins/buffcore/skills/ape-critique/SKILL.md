@@ -37,11 +37,17 @@ says the critique comes next, as a turn of its own.
 2. Write two or three plain sentences about what you see: rhythm, density, contrast and whether the
    screens feel like one app. Record the **Look** score now, before opening `design/DESIGN.md` or
    reading any contract text, including the written directions in `ape-design-system`.
-3. Then read the brief (`plan/brief.md`), the core and alternate paths (`plan/journeys.md`), and the
-   design contract (`design/DESIGN.md`).
+3. Then read only what the change touches, by heading: list the headings of the brief
+   (`plan/brief.md`), the core and alternate paths (`plan/journeys.md`) and the design contract
+   (`design/DESIGN.md`) with `grep -n '^## '`, then read the sections the change's screens and
+   journeys touch, plus DESIGN.md's Direction, Voice, Color roles, Typography and Layout, spacing
+   and density. Never read these files whole.
 4. Review the working prototype, its store and seeds, the snapshot report, `ape design check` and
    `ape prototype data`. Use journey tests or the panel replay to see each path run.
    Use the design check's advisory hints on repeated UI patterns, narrow layouts and unloaded theme fonts to locate details to review.
+   Read the snapshot's layout hints first (`hints` in `report.json`, the lines that start "Layout
+   hint"): overlaps, edges a few pixels off their siblings', a sibling's odd padding or gaps, and
+   space off the spacing scale. The Detail and craft pass below confirms or dismisses each one.
 5. Read the change's "What the person using it will ask" section and the questions pass's answers
    (`ape-prototype`). Find the element named for each question on each screen the change adds or changes.
 6. Score the remaining six dimensions using that evidence.
@@ -83,6 +89,25 @@ For a long label, long value or wrapped title, name the screen and say what to s
 The 90/10: alignment, leading, numbers on their baseline, 44px targets, the cut-off at 390, the
 focus ring, the long name, the date in the reader's language. Cite the element and, where you can,
 the screenshot or the line.
+
+**The spacing and layout pass.** Look at each screenshot at 1440 and at 390 for these, in order:
+
+- **Padding inside** cards, rows, sheets and controls: the same component has the same padding
+  everywhere, and text never sits closer to an edge than to its neighbours.
+- **Gaps between sections:** a larger gap between groups than inside one, the same step for the
+  same relationship on every screen, and nothing floating halfway.
+- **Shared edges and the grid:** titles, fields, cards and lists start on the same edge; a box a
+  few pixels off its siblings is a slip; columns line up across rows.
+- **Siblings that should match:** cards in a list, buttons in a row and items in a menu share size,
+  padding and alignment, unless one is meant to lead.
+- **Crowding and emptiness:** at 390, nothing touches, wraps awkwardly or loses its padding; at
+  1440, the content is not lost in empty space or stretched past a readable width.
+
+Each finding names the screenshot, the element and the spacing token that should apply (the
+theme's `space-*` steps, `design/DESIGN.md`'s layout rules). Then go through the snapshot's layout
+hints: confirm each one you see in the screenshot as a finding, or dismiss it with the reason (meant,
+or not visible). A meant one the scene should mark with `layoutExceptions` in
+`prototype/scenes.ts`, with the reason; say so under Fix as a P1.
 
 - 0–4: visible tape and string. 5–6: most screens clean, a few ragged. 7–8: polished, an expert finds
   two or three misses. 9–10: nothing to apologise for.
@@ -141,9 +166,12 @@ for the person using the screen, not the thinnest screen.
 
 ## The report
 
-Write `design/critique.md` and keep it with the commit it reviews. In a fresh studio turn, which is
+Write `design/critique.md` as the current review only: replace the whole file, never append to it.
+Older reviews stay in git history. A recheck of the P0s edits that same report (it strikes the fixed
+ones through) instead of adding a new one. In a fresh studio turn, which is
 read-only, do not write the file: reply with the whole report below and nothing else, and the studio
-writes `design/critique.md` from your reply (a reply without this shape is not recorded).
+writes `design/critique.md` from your reply, replacing the file the same way (a reply without this
+shape is not recorded).
 
 ```markdown
 # Critique · <product> · <commit>
@@ -174,7 +202,8 @@ references or write "no references on file" and name the examples. Name the appr
 …
 
 ## Detail and craft · 6/10
-…
+<evidence; then the spacing and layout pass: each finding with its screenshot, element and token,
+and each layout hint of the snapshot confirmed or dismissed with the reason>
 
 ## Journeys and functionality · 5/10
 …
@@ -208,7 +237,13 @@ turn the reply is the report itself, with no sentence before it.
 2. Rerun the critique only when the person asks, or when the fixes changed the look or a journey.
 3. The prototype's version is recorded only after the P0s are fixed (the fixes are another snapshot
    and another review). A person approves the commit. The critique is advice, never approval.
-4. Update `design/critique.md`; keep it with the commit it reviewed.
+   `ape prototype version` refuses while `design/critique.md` marks an open P0, naming it: any line
+   that starts with P0 (the Fix list's `- **P0**`) or marks one (`[P0]`, `| P0 |`), as the Autopilot
+   approver reads it. Write P0 nowhere else. Once one is fixed, strike it through and say how:
+   `- ~~**P0** <what>~~ <how it was fixed>`. Commit the critique, then take the snapshot again: the
+   version reads the critique in the commit it records. With no critique on file the version is
+   recorded and the command says so.
+4. Update `design/critique.md` in place: one report, the current one; git keeps the older ones.
 
 ## Hard rules
 

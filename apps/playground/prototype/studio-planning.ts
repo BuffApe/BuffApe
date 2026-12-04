@@ -20,4 +20,15 @@ export const studioPlanningScenes = states.map(([state, title]) => ({
   group: 'Workbench studio',
   view: 'StudioPlanning',
   props: { state, ...planningData(state) },
+  ...(state.startsWith('writing-')
+    ? {
+        layoutExceptions: [
+          {
+            kind: 'gap' as const,
+            element: 'written now',
+            reason: 'The pulsing dot sits after the text at a gap in em, set by the type.',
+          },
+        ],
+      }
+    : {}),
 })) satisfies SceneInput<{ admin: typeof admin }>[];

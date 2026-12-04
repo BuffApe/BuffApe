@@ -1,201 +1,52 @@
-import { existsSync, readdirSync } from 'node:fs';
-import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
-import { parseEnv } from 'node:util';
+import { existsSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import type { Scene, Surface } from '@buffcore/config';
-import { SURFACES } from '@buffcore/config';
-import { pageOptions } from './browser.ts';
-import { surfaceDir } from './export.ts';
+import { SURFACES, sceneUrl } from '@buffcore/config';
 import { locale } from './messages.ts';
-import { references } from './milestone-references.ts';
-import { isStock } from './milestone-stock.ts';
 import type { Run } from './scene.ts';
-import { loaders, type SurfaceEntry } from './snapshot-bundle.ts';
-import { dependencyVersion, snapshotDependencies } from './snapshot-dependencies.ts';
+import { dependencyVersion, pathIn, snapshotDependencies } from './snapshot-dependencies.ts';
 import { plainData, sha256 } from './snapshot-hashes.ts';
-
-const CHECKS = [
-  'browser',
-  'checks',
-  'fonts',
-  'font-samples',
-  'full-shot',
-  'measure',
-  'media-ready',
-  'module-errors',
-  'readable',
-  'scene',
-  'scene-check',
-  'scene-load',
-  'scene-look',
-  'scene-ready',
-  'scene-render',
-  'snapshot-recovery',
-  'snapshot-requests',
-  'snapshot-themes',
-];
-const SURFACE_ROOTS = {
-  admin: ['src/main.tsx', 'src/prototype/index.tsx'],
-  app: ['src/app/_scene.tsx', 'src/app/_layout.tsx', 'src/prototype/scene.tsx', 'src/fonts.ts'],
-} as const;
-const SETTINGS = [
-  'package.json',
-  'tsconfig.json',
-  'jsconfig.json',
-  'app.json',
-  'index.html',
-  'public/console.json',
-  '.env',
-  '.env.local',
-  '.env.development',
-  '.env.development.local',
-];
-const existing = (dir: string, paths: readonly string[]) =>
-  paths.map((path) => join(dir, path)).filter(existsSync);
-const TOOLCHAINS = ['vite.config', 'metro.config', 'babel.config', 'postcss.config', 'app.config']
-  .flatMap((name) => ['ts', 'js', 'mts', 'mjs', 'cts', 'cjs'].map((ext) => `${name}.${ext}`))
-  .concat(['.babelrc', '.babelrc.json', '.postcssrc', '.postcssrc.json']);
-// The in-repository dev configs use the same resolvers as the product templates.
-const BUNDLED_TOOLCHAINS: Readonly<Record<string, string>> = {
-  'apps/admin/vite.config.ts': '0fe0ec6d310d92e37ab052f230ecb6b9ff7a19241061300eebf85920018a6638',
-  'apps/app/metro.config.js': 'd2261b4852313fdf42fa63d97d162c691cc89757df4de8ecdff1d8bac939b117',
-  'apps/app/babel.config.js': '51ba161016afa8ae07b41bb4305f1c6e71ff30d007e58fbebe0cf383bbce67c0',
-};
-
-/** esbuild can model the shipped surface configuration. A product loader may resolve differently. */
-async function toolchains(
-  dir: string,
-  surface: Surface,
-  read: ReturnType<typeof snapshotDependencies>['read'],
-) {
-  try {
-    const files = existing(dir, TOOLCHAINS);
-    for (const file of files) {
-      const name = `apps/${surface}/${relative(dir, file)}`;
-      const text = (await read(file)).toString('utf8').replaceAll('\r\n', '\n');
-      if (!isStock(name, text) && BUNDLED_TOOLCHAINS[name] !== sha256(text)) return;
-    }
-    return files;
-  } catch {
-    return;
-  }
-}
-
-/** A product inside a workspace uses the enclosing lockfile when it has none of its own. */
-function lockfile(root: string): string[] {
-  for (let dir = root; ; dir = dirname(dir)) {
-    const files = existing(dir, ['pnpm-lock.yaml', 'package-lock.json', 'yarn.lock']);
-    if (files.length || dirname(dir) === dir) return files;
-  }
-}
-
-const publicEnvironment = (env: Record<string, string | undefined>) =>
-  Object.entries(env)
-    .filter(([key]) => /^(VITE_|EXPO_PUBLIC_)/.test(key))
-    .sort();
-
-async function settingHashes(
-  root: string,
-  files: string[],
-  dependencies: ReturnType<typeof snapshotDependencies>,
-) {
-  return Promise.all(
-    files.map(async (file) => {
-      const name = relative(root, file);
-      if (!/^\.env(?:\.|$)/.test(basename(file))) return [name, await dependencies.digest(file)];
-      await dependencies.digest(file);
-      const environment = publicEnvironment(
-        parseEnv((await dependencies.read(file)).toString('utf8')),
-      );
-      if (environment.some(([, value]) => value?.includes('$'))) throw new Error();
-      return [name, sha256(JSON.stringify(environment))];
-    }),
-  );
-}
+import { metroInputs } from './snapshot-metro-inputs.ts';
+import type { RequestCoverage } from './snapshot-requests.ts';
+import { sceneCandidates, sceneGraph, scenePage } from './snapshot-scene-inputs.ts';
+import { matchesBytes } from './snapshot-served-inputs.ts';
+import {
+  designFont,
+  lockfile,
+  publicEnvironment,
+  sharedSettings,
+  surfaceEntry,
+} from './snapshot-surface-inputs.ts';
+import { surfaceFile, viteRequests } from './snapshot-vite-inputs.ts';
 
 export interface SnapshotInputs {
+  /** Broad binding for completing or resuming the same run. */
   fingerprints: ReadonlyMap<string, string>;
+  /** Each scene's own fingerprint: the files its view imports and the shared parts (F113d). */
+  reuse: ReadonlyMap<string, string>;
+  /** What every scene's picture depends on beyond its own surface (public values, settings, tools). */
+  shared?: string;
+  /** The inputs every scene shares (F113c), once compared: a change draws the full matrix. */
+  parts?(): string | undefined;
+  /** Each readable surface's own inputs: its settings and the files its views load. */
+  surfaces?: ReadonlyMap<Surface, string>;
   same(): Promise<boolean>;
-  hasAsset(scene: Scene, url: URL): boolean;
+  coversRequest: RequestCoverage;
+  prepare: (launch?: (scenes: readonly Scene[]) => Promise<void>) => Promise<void>;
+  runtime(force?: boolean, surface?: Surface): string | undefined;
 }
 
-type Dependencies = ReturnType<typeof snapshotDependencies>;
 interface SurfaceInputs {
   dir: string;
   hash: string;
-  assets: ReadonlySet<string>;
-  /** Where the console serves `design/fonts/` (`<base>_fonts/<name>`), and that folder. */
-  fonts?: { path: string; dir: string };
-}
-
-/** The design system's font files the console serves under `_fonts/`, as its Vite plugin lists them. */
-function designFonts(root: string) {
-  const dir = join(root, 'design', 'fonts');
-  try {
-    return readdirSync(dir, { withFileTypes: true })
-      .filter((entry) => entry.isFile() && /\.(?:woff2?|ttf|otf)$/i.test(entry.name))
-      .map((entry) => join(dir, entry.name))
-      .sort();
-  } catch {
-    return [];
-  }
-}
-
-/** The HTML can load public fonts or images without a JavaScript import. */
-async function pageAssets(dir: string, read: Dependencies['read']) {
-  const page = join(dir, 'index.html');
-  if (!existsSync(page)) return [];
-  const links = references('page', (await read(page)).toString('utf8'), page);
-  if (typeof links === 'string') throw new Error();
-  const publicDir = join(dir, 'public');
-  return links.flatMap(([kind, url]) => {
-    if (kind !== 'page' || /^(?:[\w+.-]+:|\/\/|#)/.test(url)) return [];
-    const file = resolve(
-      publicDir,
-      decodeURIComponent(url.split(/[?#]/, 1)[0] ?? '').replace(/^\//, ''),
-    );
-    const path = relative(publicDir, file);
-    if (isAbsolute(path) || path === '..' || path.startsWith(`..${sep}`)) return [];
-    return loaders[extname(file).toLowerCase()] === 'file' && existsSync(file) ? [file] : [];
-  });
-}
-
-async function surfaceEntry(root: string, surface: Surface, dependencies: Dependencies) {
-  const dir = surfaceDir(root, surface);
-  const registry = dir && join(dir, 'src', 'prototype', 'views.ts');
-  if (!dir || !registry || !existsSync(registry)) return;
-  const configuration = await toolchains(dir, surface, dependencies.read);
-  if (!configuration) return;
-  const page = await pageAssets(dir, dependencies.read).catch(() => undefined);
-  if (!page) return;
-  const assets = [...page, ...(surface === 'admin' ? designFonts(root) : [])];
-  const entry: SurfaceEntry = {
-    surface,
-    dir,
-    registry,
-    roots: [...existing(dir, SURFACE_ROOTS[surface]), ...existing(root, ['design/theme.ts'])],
-  };
-  const settings = await settingHashes(
-    root,
-    [...existing(dir, SETTINGS), ...configuration, ...assets],
-    dependencies,
-  ).catch(() => undefined);
-  if (settings) return { entry, settings, assets };
-}
-
-function hasSurfaceAsset(surface: SurfaceInputs | undefined, url: URL) {
-  if (!surface) return false;
-  const path = decodeURIComponent(url.pathname);
-  const { fonts } = surface;
-  if (fonts && path.startsWith(fonts.path))
-    return surface.assets.has(join(fonts.dir, path.slice(fonts.path.length)));
-  if (path.startsWith('/@fs/')) return surface.assets.has(resolve(path.slice(5)));
-  const metroAsset = url.searchParams.get('unstable_path');
-  if (path === '/assets/' && metroAsset)
-    return surface.assets.has(resolve(surface.dir, metroAsset));
-  return (
-    surface.assets.has(resolve(surface.dir, `.${path}`)) ||
-    surface.assets.has(resolve(surface.dir, 'public', `.${path}`))
-  );
+  graph: Awaited<ReturnType<typeof sceneGraph>>;
+  settings: unknown;
+  pageAssets: string[];
+  vite: ReturnType<typeof viteRequests> | undefined;
+  whole: boolean;
+  document: string | undefined;
+  /** Where the console serves `design/fonts/` (`<base>_fonts/<name>`). */
+  fonts?: string;
 }
 
 /** The console's `_fonts/` under the base its address names (`/`, or `/s/abc/`). */
@@ -204,50 +55,189 @@ function fontPath(address: string) {
   return `${base.endsWith('/') ? base : `${base}/`}_fonts/`;
 }
 
-/** The surface loads its whole view registry. Scene definitions still identify individual scenes. */
 export async function snapshotInputs(
   root: string,
   scenes: readonly Scene[],
   run: Run,
   browser: () => Promise<string>,
   design?: string,
-  /** What the fingerprint reads public values from: the process's, or a linked run's own. */
   environment: Record<string, string | undefined> = process.env,
 ): Promise<SnapshotInputs> {
-  const dependencies = snapshotDependencies(root, join(root, 'prototype', 'scenes.ts'));
+  let version: string | undefined;
+  const browserVersion = async () => (version ??= await browser());
+  const read = () => readInputs(root, scenes, run, browserVersion, design, environment);
+  const start = await read();
+  return {
+    ...start,
+    async same() {
+      // A fresh walk sees added resolution candidates and settings that were absent at the start.
+      return (await start.same()) && start.signature() === (await read()).signature();
+    },
+  };
+}
+
+async function readInputs(
+  root: string,
+  scenes: readonly Scene[],
+  run: Run,
+  browser: () => Promise<string>,
+  design: string | undefined,
+  environment: Record<string, string | undefined>,
+) {
+  const catalog = join(root, 'prototype', 'scenes.ts');
+  const dependencies = snapshotDependencies(root, catalog);
+  const catalogBytes = existsSync(catalog) && (await dependencies.digest(catalog));
   const inputs = new Map<Surface, SurfaceInputs>();
   const fingerprints = new Map<string, string>();
-  const result = {
+  const surfaces = new Map<Surface, string>();
+  const candidates = sceneCandidates(root, scenes, run, dependencies);
+  let metro: ReturnType<typeof metroInputs> | undefined;
+  const probes: { scene: Scene; read: () => Promise<unknown>; hash: () => string | undefined }[] =
+    [];
+  const result: Omit<SnapshotInputs, 'same'> & {
+    signature(): string;
+    same(): Promise<boolean>;
+  } = {
     fingerprints,
-    same: dependencies.same,
-    hasAsset: (scene: Scene, url: URL) => hasSurfaceAsset(inputs.get(scene.surface), url),
+    surfaces,
+    reuse: candidates.reuse,
+    parts: () => candidates.parts,
+    signature: () => JSON.stringify([[...fingerprints], candidates.signature, catalogBytes]),
+    same: async () =>
+      (await dependencies.same()) &&
+      (await metro?.same()) !== false &&
+      (await inputs.get('admin')?.vite?.same()) !== false,
+    runtime: (force?: boolean, surface?: Surface) => {
+      const app = metro?.hash();
+      if (surface === 'app') return app;
+      const vite = inputs.get('admin')?.vite?.hash(force);
+      if (surface === 'admin') return vite;
+      return app ? sha256(JSON.stringify([vite, app])) : vite;
+    },
+    coversRequest: (async (scene, url, kind, response) => {
+      const surface = inputs.get(scene.surface);
+      const assets = candidates.assets.get(scene.key);
+      if (!surface || !assets) return false;
+      if (scene.surface === 'app' && metro && ['document', 'websocket'].includes(kind))
+        return metro.covers(url, kind, response);
+      if (kind === 'document') {
+        if (url.pathname !== '/_scene') return false;
+        return (
+          surface.vite?.tracks(url, kind, response) ?? matchesBytes(surface.document, response)
+        );
+      }
+      if (metro && scene.surface === 'app' && url.pathname === '/assets/') {
+        const path = url.searchParams.get('unstable_path');
+        const file = path && resolve(surface.dir, path);
+        if (!file || url.searchParams.size !== 1 || !assets.has(file)) return false;
+        return matchesBytes(await dependencies.digest(file), response);
+      }
+      const font = surface.fonts && designFont(root, surface.fonts, url, assets);
+      if (font) return matchesBytes(await dependencies.digest(font), response);
+      const file = kind !== 'websocket' && surfaceFile(surface.dir, url, assets);
+      if (file) {
+        if (
+          surface.vite &&
+          ['script', 'stylesheet'].includes(kind) &&
+          !pathIn(join(surface.dir, 'public'), file)
+        )
+          return !!response?.ok();
+        return matchesBytes(await dependencies.digest(file), response);
+      }
+      if (scene.surface === 'app') return metro?.covers(url, kind, response) ?? false;
+      if (kind === 'script' && !response?.ok()) return false;
+      return surface.vite?.tracks(url, kind, response) ?? false;
+    }) satisfies RequestCoverage,
+    async prepare(launch?: (scenes: readonly Scene[]) => Promise<void>) {
+      if (!probes.length) return;
+      await launch?.(probes.map(({ scene }) => scene));
+      await Promise.all(
+        probes.map(async ({ scene, read, hash }) => {
+          await read();
+          if (!hash())
+            for (const candidate of scenes)
+              if (candidate.surface === scene.surface) candidates.reuse.delete(candidate.key);
+        }),
+      );
+    },
   };
   for (const surface of new Set(scenes.map((scene) => scene.surface))) {
+    if (surface === 'app' && environment.EXPO_METRO_NO_MAIN_FIELD_OVERRIDE) continue;
     const setup = await surfaceEntry(root, surface, dependencies);
     if (!setup) continue;
-    const files = await dependencies.walk(setup.entry);
-    if (files)
+    const walked = await dependencies.walk(setup.entry);
+    if (walked) {
+      const graph = await sceneGraph(
+        root,
+        catalog,
+        setup.entry,
+        walked,
+        dependencies,
+        run.locales,
+        !!setup.vite,
+      );
+      const first = scenes.find((scene) => scene.surface === surface);
+      // An owned server fills its address during launch, after the graph is resolved.
+      const page = new URL('http://127.0.0.1');
+      const readAfterLaunch = (read: () => Promise<unknown>) => async () => {
+        if (!first) return;
+        page.href = sceneUrl(run.urls[surface], first.key, {
+          theme: run.product,
+          mode: 'light',
+          locale: run.first,
+        });
+        return read();
+      };
+      const vite =
+        setup.vite &&
+        graph &&
+        viteRequests(
+          setup.entry.dir,
+          setup.vite.runtime,
+          new Set(graph.setup.map(([file]) => resolve(root, file))),
+          new Set(setup.assets),
+          setup.vite.files,
+          page,
+        );
       inputs.set(surface, {
         dir: setup.entry.dir,
-        hash: sha256(JSON.stringify([setup.settings, files])),
-        assets: new Set([...setup.assets, ...files.map(([file]) => resolve(root, file))]),
-        ...(surface === 'admin' && {
-          fonts: { path: fontPath(run.urls.admin), dir: join(root, 'design', 'fonts') },
-        }),
+        hash: sha256(JSON.stringify([setup.settings, walked.files])),
+        graph,
+        vite,
+        whole: setup.metro,
+        document: setup.document,
+        settings: setup.settings,
+        pageAssets: setup.assets,
+        ...(surface === 'admin' && { fonts: fontPath(run.urls.admin) }),
       });
+      if (first && vite)
+        probes.push({ scene: first, read: readAfterLaunch(vite.prepare), hash: vite.proof });
+      if (setup.metro && graph && first) {
+        metro = metroInputs(
+          setup.entry.dir,
+          dirname(lockfile(root)[0] ?? join(root, 'package.json')),
+          page,
+        );
+        probes.push({ scene: first, read: readAfterLaunch(metro.prepare), hash: metro.hash });
+      }
+    }
   }
-  if (!inputs.size) return result;
+  for (const [surface, { hash }] of inputs) surfaces.set(surface, hash);
+  if (!scenes.length) return result;
   const common = await sharedSettings(root, dependencies).catch(() => undefined);
   if (!common) return result;
   const shared = sharedFingerprint(run, await browser(), common, design, environment);
+  result.shared = shared;
+  if (!inputs.size) return result;
+  await candidates.compare(inputs, shared);
   for (const scene of scenes) {
     const surface = inputs.get(scene.surface);
     if (!surface || typeof scene.view !== 'string' || !plainData(scene)) continue;
-    // Each scene holds its own frame's size, in one key order: a new desktop frame re-shoots
-    // only the scenes shown in it.
-    const { width, height } = run.frames[scene.frame];
-    const page = pageOptions({ width, height });
-    fingerprints.set(scene.key, sha256(JSON.stringify([shared, surface.hash, scene, page])));
+    // Each scene holds its own frame's size: a new desktop frame re-shoots only its scenes.
+    fingerprints.set(
+      scene.key,
+      sha256(JSON.stringify([shared, surface.hash, scene, scenePage(run, scene)])),
+    );
   }
   return result;
 }
@@ -265,7 +255,7 @@ function sharedFingerprint(
 ) {
   return sha256(
     JSON.stringify([
-      'snapshot-inputs-v4',
+      'snapshot-inputs-v5',
       dependencyVersion,
       browser,
       run.looks,
@@ -281,17 +271,4 @@ function sharedFingerprint(
       common,
     ]),
   );
-}
-
-async function sharedSettings(root: string, dependencies: ReturnType<typeof snapshotDependencies>) {
-  const ext = import.meta.url.endsWith('.ts') ? '.ts' : '.js';
-  const checks = [...CHECKS.map((name) => name + ext), 'drawn-text.js'];
-  // The root `.env` is not a file input: `loadEnv` puts its values into the environment the
-  // fingerprint reads, so main (which has one) and a worktree (which has none) agree.
-  const settings = SETTINGS.filter((name) => !name.startsWith('.env'));
-  const files = [...existing(root, [...settings, 'buffcore.config.ts']), ...lockfile(root)];
-  return Promise.all([
-    Promise.all(checks.map((file) => dependencies.digest(resolve(import.meta.dirname, file)))),
-    settingHashes(root, files, dependencies),
-  ]);
 }

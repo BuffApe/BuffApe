@@ -10,6 +10,14 @@ export const fu35Scenes = states.flatMap((state) =>
     view: 'FU35Save' as const,
     frame,
     props: { state },
+    layoutExceptions: [
+      {
+        kind: 'gap' as const,
+        element: 'input ""',
+        reason:
+          'The file checkbox keeps the browser’s own margin (15 px to its name, not 16); a drawing, left as drawn.',
+      },
+    ],
   })),
 ) satisfies SceneInput<{ admin: typeof admin }>[];
 export const fu35Flows: Flow[] = [

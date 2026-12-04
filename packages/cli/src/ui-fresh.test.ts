@@ -55,6 +55,10 @@ describe('the review before Save', () => {
     expect(launch?.args).not.toContain('the-steps-own-session');
     expect(promptText(launch?.input ?? '')).toContain('plan/journeys.md');
     expect(promptText(launch?.input ?? '')).toContain('plan/brief.md');
+    // The earlier steps' files are read by section, headings first, never whole.
+    expect(promptText(launch?.input ?? '')).toContain(
+      'read only the sections this step depends on',
+    );
     expect(fresh.read('journeys').review?.state).toBe('running');
     await answer(launch, `Here you are:\n\`\`\`json\n${nine}\n\`\`\``);
     const review = fresh.read('journeys').review;
@@ -226,11 +230,31 @@ describe('the critique as its own turn', () => {
     expect(start).not.toHaveBeenCalled();
   });
 
-  it('leaves it to a person when validation is not Claude', async () => {
+  it('runs the critique as Codex’s own read-only turn when Codex is set for validation', async () => {
     await mkdir(join(root, 'plan'));
     await writeFile(
       join(root, 'plan/agents.md'),
       '---\ndefault: claude\nwork:\n  validation: codex\n---\n',
+    );
+    const { start, launches } = fakeAgent();
+    const fresh = new FreshLooks(root, start, vi.fn());
+    expect(fresh.afterSnapshot(source(), 'prototype/snapshots/abc1234')).toBe(true);
+    expect(launches[0]?.args.slice(0, 3)).toEqual(['exec', 'codex', 'exec']);
+    expect(launches[0]?.args).toEqual(
+      expect.arrayContaining(['--ephemeral', '--ignore-user-config']),
+    );
+    expect(launches[0]?.args).not.toContain('resume');
+    expect(launches[0]?.input).toContain('ape-critique');
+    await answer(launches[0], CRITIQUE);
+    expect(await readFile(join(root, 'design/critique.md'), 'utf8')).toBe(`${CRITIQUE}\n`);
+    expect(fresh.read('prototype').critique).toMatchObject({ state: 'done', agent: 'codex' });
+  });
+
+  it('leaves it to a person when validation is an agent with no read-only turn', async () => {
+    await mkdir(join(root, 'plan'));
+    await writeFile(
+      join(root, 'plan/agents.md'),
+      '---\ndefault: claude\nwork:\n  validation: opencode\n---\n',
     );
     const { start } = fakeAgent();
     expect(new FreshLooks(root, start, vi.fn()).afterSnapshot(source())).toBe(false);

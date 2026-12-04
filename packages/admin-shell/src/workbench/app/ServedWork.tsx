@@ -1,7 +1,7 @@
 import type { NewChat, StudioState } from '@buffcore/contracts/workbench';
 import { useT } from '@buffcore/i18n/react';
 import { type ReactNode, type RefObject, useLayoutEffect, useRef, useState } from 'react';
-import { ClashWarning, OneAtATime, Worktrees } from '../studio/work/FirstBuild.tsx';
+import { ClashWarning, OneAtATime, OtherWorktrees, Worktrees } from '../studio/work/FirstBuild.tsx';
 import { Stack } from '../studio/work/parts.tsx';
 import type { Wait, WorkChange, WorkUi } from '../studio/work/types.ts';
 import { Waiting } from '../studio/work/Waiting.tsx';
@@ -256,7 +256,8 @@ function WorkFooter({
     !cards?.length &&
     !first?.queue &&
     !first?.clashes?.length &&
-    !first?.worktrees.length
+    !first?.worktrees.length &&
+    !first?.others?.length
   )
     return null;
   return (
@@ -279,6 +280,14 @@ function WorkFooter({
             {t('studio.later.wt.title')}
           </summary>
           <Worktrees list={first.worktrees} where={t('studio.frame.rail.computerShort')} />
+        </details>
+      )}
+      {!!first?.others?.length && (
+        <details>
+          <summary style={{ minBlockSize: 'var(--target)', cursor: 'pointer' }}>
+            {t('studio.later.wt.others')}
+          </summary>
+          <OtherWorktrees list={first.others} />
         </details>
       )}
     </Stack>

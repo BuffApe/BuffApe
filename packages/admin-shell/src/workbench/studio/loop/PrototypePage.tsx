@@ -44,6 +44,8 @@ export interface PrototypePageProps {
   moment?: LoopMoment;
   view?: ProtoView;
   onApprove?: () => void;
+  /** Reopen an AI approval (S4): a person's, at every level. */
+  onReopen?: () => void;
   onCompare?: (a: string, b: string) => void;
   onPair?: (a: string, b: string) => void;
   onComment?: (comment: PrototypeComment) => void;

@@ -1,5 +1,6 @@
 import type { ApprovalRule, MilestonePrototypeVersion } from '@buffcore/contracts/approvals';
 import { shownFiles, UNSHOWN } from '../shown-files.ts';
+import { meetsFull } from './ai-approval.ts';
 import type {
   ApprovalRequest,
   ApprovalResult,
@@ -23,6 +24,7 @@ import {
   inputsUnchanged,
   MAX_FILES,
 } from './milestone-source.ts';
+import { versionSnapshot } from './version-snapshot.ts';
 
 type Blocked = Extract<InputVerdict, object>['blocked'];
 
@@ -157,6 +159,14 @@ export function use(
       unread = true;
     } else if (state === 'revision' && !unread) reason = refused('prototype.fullSnapshot');
     if (state !== 'eligible') continue;
+    // S4: a milestone's approval takes only a version whose report drew every scene in full.
+    if (
+      purpose === 'sign' &&
+      !read(`full:${version.commit}`, () => fullReport(root(request), version))
+    ) {
+      reason = refused('prototype.milestoneFull');
+      continue;
+    }
     // Additions alone keep only an already completed grant; a partial version needs its exact set.
     const exact = lives.every(
       (live) => JSON.stringify(live.covers) === JSON.stringify(frozen[index]?.covers),
@@ -235,6 +245,16 @@ function versionState(
   if (verdicts.includes('unavailable')) return UNAVAILABLE;
   return verdicts.includes('revision') ? 'revision' : 'eligible';
 }
+
+/** Whether the version's own report drew every scene in the full matrix (read errors: no). */
+function fullReport(rootPath: string, version: MilestonePrototypeVersion): boolean {
+  try {
+    return meetsFull(versionSnapshot(rootPath, version.commit, version).report);
+  } catch {
+    return false;
+  }
+}
+const root = (request: ApprovalRequest) => request.root;
 
 const sameBrief = (frozen: MilestoneMembership, live: MilestoneMembership, id: string) => {
   const before = frozen.members.find((entry) => entry.change.id === id);

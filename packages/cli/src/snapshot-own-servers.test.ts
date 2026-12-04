@@ -162,6 +162,31 @@ describe('servers', () => {
     }
   });
 
+  it('records the servers as soon as they start, before they answer', async () => {
+    put(fixture.linked, 'admin/wait.cjs', 'setInterval(() => {}, 1000);');
+    put(
+      fixture.linked,
+      'admin/package.json',
+      JSON.stringify({ name: 'admin', scripts: { dev: 'node wait.cjs' } }),
+    );
+    const record = join(fixture.linked, 'servers.json');
+    const { servers } = start({ record, readyMs: 15_000 });
+    // Never ready: a hard kill while it starts must still leave its real server in the record,
+    // even where the shell starts it only after the first recording (POSIX's quick `ps`).
+    const prepared = servers.prepare([scene('admin')]);
+    const failed = expect(prepared).rejects.toThrow();
+    const recorded = () =>
+      existsSync(record) ? (JSON.parse(readFileSync(record, 'utf8')) as { command: string }[]) : [];
+    let pending = true;
+    void prepared.catch(() => {}).finally(() => (pending = false));
+    await vi.waitFor(
+      () => expect(recorded().some((entry) => entry.command.includes('wait.cjs'))).toBe(true),
+      { timeout: 12_000, interval: 100 },
+    );
+    expect(pending).toBe(true);
+    await failed;
+  }, 60_000);
+
   it('fails when a server ends before it answers, naming it and its exit code', async () => {
     put(fixture.linked, 'admin/exit.cjs', 'process.exit(7);');
     put(

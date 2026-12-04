@@ -15,6 +15,7 @@ import { addPrototypeCommand } from './commands/prototype/index.ts';
 import { t } from './commands/prototype/messages.ts';
 import { shortCommit } from './commands/prototype/report.ts';
 import { readModel } from './commands/prototype/sample-data.ts';
+import type { Run } from './commands/prototype/scene.ts';
 import { takeSnapshot } from './commands/prototype/snapshot.ts';
 import { approve } from './commands/prototype/version-commands.ts';
 import {
@@ -60,8 +61,18 @@ vi.mock('./commands/prototype/record-look-read.ts', async (original) => {
 // The snapshot's own naming and report writing run for real; only the browser is replaced.
 vi.mock('./commands/prototype/snapshot-runner.ts', async (original) => ({
   ...(await original<typeof import('./commands/prototype/snapshot-runner.ts')>()),
-  snapAll: async (scenes: readonly { key: string }[]) =>
-    scenes.map(({ key }) => ({ screenshots: { neutral: `${key}.png` }, problems: [] })),
+  // Each scene photographed in every look its run's matrix photographs (S3b's version check).
+  snapAll: async (scenes: readonly { key: string }[], run: Run) => {
+    const { drawnLooks } = await import('./commands/prototype/snapshot-matrix.ts');
+    const { lookKey, photographed } = await import('./commands/prototype/snapshot-themes.ts');
+    const looks = drawnLooks(run)
+      .filter(({ theme, mode }) => photographed(theme.key, mode, run.product))
+      .map(({ theme, mode }) => lookKey(theme.key, mode));
+    return scenes.map(({ key }) => ({
+      screenshots: Object.fromEntries(looks.map((look) => [look, `${key}.${look}.png`])),
+      problems: [],
+    }));
+  },
 }));
 vi.mock('./project.ts', async (original) => ({
   ...(await original<typeof import('./project.ts')>()),
@@ -992,7 +1003,8 @@ describe('several changes from one snapshot', { timeout: 15_000 }, () => {
   it('records each change named, deriving the look once', async () => {
     const result = await record('C-013', 'C-012', 'C-014');
     expect(result.code).toBe(0);
-    expect(Object.keys(result.out)).toEqual(['ok', 'records']);
+    // With no critique on file the answer carries a note: recorded, not refused.
+    expect(Object.keys(result.out)).toEqual(['ok', 'records', 'note']);
     expect(result.out.records.map((r: Waiting) => r.change)).toEqual(['C-013', 'C-012', 'C-014']);
     expect(state.derivations).toBe(1);
     const [version] = readVersions(state.root, 'C-012').versions;
@@ -1004,7 +1016,11 @@ describe('several changes from one snapshot', { timeout: 15_000 }, () => {
 
   it('answers one change with the shape it always had', async () => {
     const result = await record('C-012');
-    expect(result.out).toEqual({ ok: true, record: readVersions(state.root, 'C-012') });
+    expect(result.out).toEqual({
+      ok: true,
+      record: readVersions(state.root, 'C-012'),
+      note: expect.stringMatching(/^No critique on file/),
+    });
   });
 
   it('prints one line for each change recorded', async () => {
@@ -1016,7 +1032,11 @@ describe('several changes from one snapshot', { timeout: 15_000 }, () => {
       from: 'user',
     });
     process.exitCode = undefined;
-    expect(lines).toEqual(['Recorded C-012 v1.', 'Recorded C-013 v1.']);
+    expect(lines).toEqual([
+      'Recorded C-012 v1.',
+      'Recorded C-013 v1.',
+      expect.stringMatching(/^No critique on file/),
+    ]);
   });
 
   it.each([

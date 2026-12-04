@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, expect, it, vi } from 'vitest';
 import { commandT } from './commands/ui/commands.ts';
 import type { Stack } from './commands/ui/stack.ts';
@@ -35,13 +38,21 @@ it('SP2 forwards every selected scene through the studio snapshot route', async 
   ]);
 });
 
-it('keeps studio Record and Approve closed after a selected run completes a failed report', async () => {
+it('keeps studio Record and Approve closed after a selected run completes an edited failed report', async () => {
   const f = await manualSnapshotFixture();
   f.completeSelection();
   f.failed(true);
   await f.start();
   expect(await f.finish()).toMatchObject({ status: 'failed', recordable: false });
 
+  const folder = `prototype/snapshots/${f.git('rev-parse', '--short', 'HEAD')}`;
+  const reportFile = join(f.root, folder, 'report.json');
+  const edited = JSON.parse(readFileSync(reportFile, 'utf8'));
+  const picture = 'substituted picture';
+  const screenshotHashes = { light: createHash('sha256').update(picture).digest('hex') };
+  edited.scenes[0].screenshotHashes = screenshotHashes;
+  f.put(`${folder}/home.png`, picture);
+  f.put(`${folder}/report.json`, JSON.stringify(edited));
   f.failed(false);
   await f.call('/api/prototype/snapshot', {
     action: 'start',
@@ -51,6 +62,9 @@ it('keeps studio Record and Approve closed after a selected run completes a fail
   });
   const completed = await f.finish();
   expect(completed).toMatchObject({ status: 'passed', result: { scenes: 2 } });
+  expect(JSON.parse(readFileSync(reportFile, 'utf8')).scenes[0]).toMatchObject({
+    screenshotHashes,
+  });
   f.commit();
   expect.soft(completed.proof).toBeUndefined();
   expect.soft((await f.read()).recordable).toBe(false);

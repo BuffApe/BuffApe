@@ -151,14 +151,13 @@ function lookSafetyProof() {
       );
 
       it('keeps later-look request facts and opens the next scene in another context', async () => {
-        const run = await runFor('request-candidate');
+        // Every request is covered by the scene's inputs but the dark look's picture.
+        const run = {
+          ...(await runFor('request-candidate')),
+          coversRequest: (_scene: unknown, url: URL) => url.pathname !== '/look.svg',
+        };
         const before = visits.length;
-        const result = await snapScene(
-          browser,
-          scene('requests'),
-          { ...run, hasAsset: () => false },
-          signal(),
-        );
+        const result = await snapScene(browser, scene('requests'), run, signal());
         const next = await snapScene(browser, scene('fresh'), run, signal());
         expect(result).toMatchObject({ apiCalls: true, untrackedRequests: true });
         expect(next).toMatchObject({ apiCalls: true, untrackedRequests: false });

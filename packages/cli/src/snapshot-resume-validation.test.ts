@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { testEnv } from '@buffcore/server/testing';
 import { themes } from '@buffcore/tokens';
 import { afterEach, expect, it, vi } from 'vitest';
+import type { SnapshotReport } from './commands/prototype/report.ts';
 import { snapshotProgressDirectory, validationDirectory } from './commands/prototype/validation.ts';
 import { checkAfterMerge, postMergeRun } from './commands/ui/post-merge.ts';
 import { startChild } from './commands/ui/runner.ts';
@@ -21,11 +22,16 @@ function snapshotFiles(dir: string) {
     .sort()
     .map((name) => {
       const bytes = readFileSync(join(dir, name));
+      if (name !== 'report.json') return [name, bytes];
+      const report = JSON.parse(bytes.toString()) as SnapshotReport;
+      // A resumed picture keeps its broad binding. Compare its actual pixels and report coverage.
       return [
         name,
-        name === 'report.json'
-          ? Buffer.from(bytes.toString().replace(/"createdAt": "[^"]+"/, '"createdAt": "time"'))
-          : bytes,
+        {
+          ...report,
+          createdAt: '',
+          scenes: report.scenes.map((scene) => ({ ...scene, fingerprint: undefined })),
+        },
       ];
     });
 }
@@ -39,6 +45,14 @@ it.skipIf(!chromiumInstalled).each([false, true])(
     put(root, 'prototype/scenes.ts', `export default ${JSON.stringify(scenes)};`);
     put(root, 'prototype/data/examples.ts', 'export const examples = [{ id: "one" }];');
     writeBrand(root, 'neutral', { ...themes.neutral, key: 'fixture' });
+    const html = `<!doctype html><html><div id="root"><div style="width:40px;height:40px"></div></div><script>
+const params = new URLSearchParams(location.search);
+document.documentElement.lang = params.get('locale');
+document.querySelector('#root div').style.background = params.get('key') === 'fu1-1' ? '#274460' : '#354c2d';
+</script></html>`;
+    put(root, 'app/package.json', '{}');
+    put(root, 'app/src/prototype/views.ts', 'export const V = () => null;');
+    put(root, 'app/index.html', html);
 
     const requested = new Set<string>();
     let stopped = true;
@@ -51,12 +65,8 @@ it.skipIf(!chromiumInstalled).each([false, true])(
         if (changeSource && !requested.has(key)) put(root, 'src/app.ts', 'export default {};');
       }
       requested.add(key);
-      const color = key === 'fu1-1' ? '#274460' : '#354c2d';
-      const locale = url.searchParams.get('locale');
       response.setHeader('content-type', 'text/html');
-      response.end(
-        `<!doctype html><html lang="${locale}"><div id="root"><div style="width:40px;height:40px;background:${color}"></div></div>`,
-      );
+      response.end(html);
     });
     const controller = new AbortController();
     let workbench: Awaited<ReturnType<typeof studio>> | undefined;

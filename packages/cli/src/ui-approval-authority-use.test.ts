@@ -50,6 +50,15 @@ import {
 import { snapshotStudio } from './test/autopilot-snapshot.ts';
 import { brandDesign } from './test/brand-fixture.ts';
 
+// S4: Autopilot's prototype approval goes through a fresh critique and approver turn; its own
+// tests are ai-approval*.test.ts and ui-autopilot-ai.test.ts. Here the approver approves.
+vi.mock('./commands/ui/autopilot-ai-approve.ts', () => ({
+  aiApprove: async () => ({
+    agent: 'claude',
+    ai: { model: 'sonnet-5.5', reason: 'Looks finished.' },
+  }),
+}));
+
 vi.setConfig({ testTimeout: 120_000, hookTimeout: 120_000 });
 
 const servers: Server[] = [];

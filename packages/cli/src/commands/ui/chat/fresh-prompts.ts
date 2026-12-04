@@ -96,3 +96,6 @@ export function critiqueText(text: string): string | undefined {
     return;
   return `${body.slice(0, 200_000)}\n`;
 }
+
+/** Why a fresh turn's answer was dropped: the secret file it quoted, never the value. */
+export const secretNote = (file: string) => t('fresh.secret', { file });

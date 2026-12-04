@@ -78,7 +78,11 @@ function PrototypeInfo({
   onChange,
   onAction,
   onCatchUp,
-}: Pick<PrototypePageProps, 'sample' | 'onBuild' | 'onChange' | 'onAction' | 'onCatchUp'> & {
+  onReopen,
+}: Pick<
+  PrototypePageProps,
+  'sample' | 'onBuild' | 'onChange' | 'onAction' | 'onCatchUp' | 'onReopen'
+> & {
   view: ProtoView;
 }) {
   const { proto } = sample;
@@ -101,6 +105,7 @@ function PrototypeInfo({
           version={view.version}
           onBuild={onBuild}
           onChange={onChange}
+          onReopen={onReopen}
         />
       ) : view.live || view.reviewOnly ? null : (
         <ChoiceCard

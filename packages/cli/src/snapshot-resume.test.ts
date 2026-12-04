@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import {
   cpSync,
   existsSync,
@@ -31,7 +32,23 @@ const fixture = vi.hoisted(() => ({
   url: 'http://127.0.0.1:1',
   finding: true,
   photo: true,
+  apiCalls: false,
+  untrackedRequests: false,
 }));
+
+// The bindings the journal made, so a test can forge an entry with a valid checksum.
+const bindings = vi.hoisted(() => new Map<string, string>());
+vi.mock('./commands/prototype/snapshot-progress-entry.ts', async (original) => {
+  const actual = await original<typeof import('./commands/prototype/snapshot-progress-entry.ts')>();
+  return {
+    ...actual,
+    sceneBinding: (...args: Parameters<typeof actual.sceneBinding>) => {
+      const binding = actual.sceneBinding(...args);
+      bindings.set(args[2], binding);
+      return binding;
+    },
+  };
+});
 
 vi.mock('node:fs/promises', async (original) => {
   const actual = await original<typeof fs>();
@@ -75,6 +92,8 @@ vi.mock('./commands/prototype/scene.ts', () => ({
     const file = `${key}.fixture.png`;
     if (fixture.photo) writeFileSync(join(run.out, file), Buffer.from([0x89, 0x50, key.length]));
     return {
+      apiCalls: key === 'first' && fixture.apiCalls,
+      untrackedRequests: key === 'first' && fixture.untrackedRequests,
       screenshots: fixture.photo ? { fixture: `${run.commit}/${file}` } : {},
       problems:
         key === (process.env.FIXTURE_MORE_SCENES ? 'fourth' : 'third') &&
@@ -91,6 +110,9 @@ vi.mock('./commands/prototype/scene.ts', () => ({
   },
 }));
 
+// Each test runs several snapshots; at this machine's load one can pass 5 s.
+vi.setConfig({ testTimeout: 15_000 });
+
 const sceneSource = (...keys: string[]) =>
   `export default ${JSON.stringify({
     scenes: keys.map((key) => ({ key, title: key, surface: 'app', frame: 'phone', props: {} })),
@@ -106,6 +128,8 @@ beforeEach(() => {
   fixture.browserVersion = '140.0.0.0';
   fixture.finding = true;
   fixture.photo = true;
+  fixture.apiCalls = false;
+  fixture.untrackedRequests = false;
   fixture.design = 'blue';
   fixture.theme = 'fixture';
   fixture.locales = ['en'];
@@ -174,6 +198,69 @@ async function interrupted() {
   expect(readdirSync(join(progress(), '0')).sort()).toEqual(['first.fixture.png', 'result.json']);
   expect(existsSync(join(progress(), '1', 'result.json'))).toBe(false);
 }
+
+function replaceJournalPicture(field?: 'apiCalls' | 'untrackedRequests') {
+  const identity = readFileSync(join(progress(), 'progress.json'), 'utf8');
+  const dir = join(progress(), '0');
+  const marker = join(dir, 'result.json');
+  const { result } = JSON.parse(readFileSync(marker, 'utf8'));
+  if (field) result[field] = true;
+  const forged = Buffer.from([0x89, 0x50, 99]);
+  writeFileSync(join(dir, 'first.fixture.png'), forged);
+  const binding = bindings.get('first') ?? '';
+  expect(JSON.parse(binding).slice(0, 3)).toEqual([identity, 0, 'first']);
+  const checksum = createHash('sha256')
+    .update(binding)
+    .update(JSON.stringify(result))
+    .update(createHash('sha256').update(forged).digest('hex'))
+    .digest('hex');
+  writeFileSync(marker, JSON.stringify({ checksum, result }));
+}
+
+it('resumes a journal picture with a recomputed checksum in the terminal (the forge is valid)', async () => {
+  await interrupted();
+  replaceJournalPicture();
+  fixture.fail = '';
+  fixture.finding = false;
+  expect(await run()).toMatchObject({ drawn: ['second', 'third'] });
+});
+
+it('redraws a journal picture with a recomputed checksum when Studio can issue proof', async () => {
+  await interrupted();
+  replaceJournalPicture();
+  vi.stubEnv('APE_SNAPSHOT_RUN_ID', '99999999-9999-4999-8999-999999999999');
+  fixture.fail = '';
+  fixture.finding = false;
+  expect(await run()).toMatchObject({
+    code: 0,
+    drawn: ['first', 'second', 'third'],
+    continuation: [],
+  });
+  expect(readFileSync(join(published(), 'first.fixture.png'))).toEqual(
+    Buffer.from([0x89, 0x50, 5]),
+  );
+});
+
+it.each(['apiCalls', 'untrackedRequests'] as const)(
+  'redraws a journaled %s scene from an older run',
+  async (field) => {
+    await interrupted();
+    replaceJournalPicture(field);
+    fixture.fail = '';
+    expect(await run()).toMatchObject({ drawn: ['first', 'second', 'third'], continuation: [] });
+  },
+);
+
+it.each(['apiCalls', 'untrackedRequests'] as const)(
+  'never journals a scene with %s',
+  async (field) => {
+    fixture[field] = true;
+    expect(await run()).toMatchObject({ code: 2, drawn: ['first', 'second'] });
+    expect(existsSync(join(progress(), '0', 'result.json'))).toBe(false);
+    fixture.fail = '';
+    expect(await run()).toMatchObject({ drawn: ['first', 'second', 'third'], continuation: [] });
+  },
+);
 
 function files(dir: string) {
   return readdirSync(dir)
@@ -284,6 +371,34 @@ it.each([
   expect(existsSync(join(progress(), '0', 'result.json'))).toBe(false);
 });
 
+it.each(['scene-check', 'scene-look'])(
+  'starts over when the drawing code changes (%s, from the in-place looks)',
+  async (name) => {
+    await interrupted();
+    const read = vi.mocked(fs.readFile).getMockImplementation();
+    const changed = async (...args: Parameters<typeof fs.readFile>) => {
+      const text = await (read as typeof fs.readFile)(...args);
+      return String(args[0]).endsWith(`${name}.ts`)
+        ? Buffer.from(`${String(text)}\n// changed`)
+        : text;
+    };
+    vi.mocked(fs.readFile).mockImplementation(changed as typeof fs.readFile);
+    fixture.fail = '';
+    expect(await run()).toMatchObject({ drawn: ['first', 'second', 'third'], continuation: [] });
+  },
+);
+
+it.each(['VITE_FIXTURE', 'EXPO_PUBLIC_FIXTURE'])(
+  'starts over when a public value (%s) changes, even for a scene with no fingerprint',
+  async (name) => {
+    vi.stubEnv(name, 'one');
+    await interrupted();
+    vi.stubEnv(name, 'two');
+    fixture.fail = '';
+    expect(await run()).toMatchObject({ drawn: ['first', 'second', 'third'], continuation: [] });
+  },
+);
+
 it('starts over when only the commit changes', async () => {
   fixture.photo = false;
   expect(await run()).toMatchObject({ code: 2, drawn: ['first', 'second'] });
@@ -347,10 +462,7 @@ it('compares the contents of a dirty file on the same commit', async () => {
   expect(await run()).toMatchObject({ code: 2, drawn: ['first'], continuation: [] });
 });
 
-it.each([
-  ['--remake', { remake: true }, ['first']],
-  ['--scene', { scene: 'third' }, ['third']],
-] as const)('leaves full-run progress alone for %s', async (_name, flags, drawn) => {
+function seedReport() {
   put(
     fixture.root,
     'prototype/snapshots/seed/report.json',
@@ -363,16 +475,46 @@ it.each([
   commit(fixture.root);
   // The scene drawn alone is the one with the finding, which would make the run fail.
   fixture.finding = false;
+}
+
+it('leaves full-run progress alone for --remake', async () => {
+  seedReport();
   await interrupted();
   const before = files(join(progress(), '0'));
   const identity = readFileSync(join(progress(), 'progress.json'));
   vi.mocked(fs.readFile).mockClear();
-  expect(await run(flags)).toMatchObject({ code: 0, drawn, continuation: [] });
+  expect(await run({ remake: true })).toMatchObject({
+    code: 0,
+    drawn: ['first'],
+    continuation: [],
+  });
   expect(
     vi.mocked(fs.readFile).mock.calls.filter(([path]) => String(path).startsWith(progress())),
   ).toEqual([]);
   expect(files(join(progress(), '0'))).toEqual(before);
   expect(readFileSync(join(progress(), 'progress.json'))).toEqual(identity);
+});
+
+it('--scene over a subset keeps the other scenes entries and resumes its own', async () => {
+  seedReport();
+  await interrupted();
+  const before = files(join(progress(), '0'));
+  const identity = readFileSync(join(progress(), 'progress.json'));
+  // A subset that includes the finished scene draws only the rest of the subset.
+  fixture.fail = 'third';
+  expect(await run({ scene: 'first,third' })).toMatchObject({ code: 2, drawn: ['third'] });
+  fixture.fail = '';
+  expect(await run({ scene: 'third' })).toMatchObject({ code: 0, drawn: ['third'] });
+  expect(files(join(progress(), '0'))).toEqual(before);
+  expect(readFileSync(join(progress(), 'progress.json'))).toEqual(identity);
+  expect(existsSync(join(progress(), '2'))).toBe(false);
+  // The full run still finds the first scene; the subset's published scene is drawn again.
+  expect(await run()).toMatchObject({
+    code: 0,
+    drawn: ['second', 'third'],
+    continuation: ['Continuing from scene 2 of 3: 1 scene was already finished.'],
+  });
+  expect(existsSync(progress())).toBe(false);
 });
 
 it('starts fresh with cyclic props and bigint on the same dirty checkout', async () => {
@@ -392,17 +534,50 @@ it('starts fresh with cyclic props and bigint on the same dirty checkout', async
   expect(JSON.parse(readFileSync(join(published(), 'report.json'), 'utf8')).dirty).toBe(true);
 });
 
-it('retries a timed-out scene, finishes the other scenes, and clears the journal', async () => {
+it.each([
+  [
+    'handlers, by their source text',
+    '{ step: "one", onPress: () => {}, list: [function tap() {}] }',
+    ['second', 'third'],
+  ],
+  ['a bound handler, never', '{ onPress: (() => {}).bind(null) }', ['first', 'second', 'third']],
+] as const)('resumes scenes whose props hold %s', async (_name, props, drawn) => {
+  const source = sceneSource('first', 'second', 'third').replace(
+    'export default ',
+    'const definition = ',
+  );
+  put(
+    fixture.root,
+    'prototype/scenes.ts',
+    `${source}\ndefinition.scenes[0].props = ${props};\nexport default definition;`,
+  );
+  commit(fixture.root);
+  expect(await run()).toMatchObject({ code: 2, drawn: ['first', 'second'] });
+  fixture.fail = '';
+  expect(await run()).toMatchObject({ drawn });
+});
+
+it('keeps the finished scenes of a run whose scene failed both tries; the next draws only that one', async () => {
   fixture.timedOut = 'first';
   fixture.fail = '';
   expect(await run()).toMatchObject({ code: 1, drawn: ['first', 'first', 'second', 'third'] });
   expect(existsSync(join(progress(), '0', 'result.json'))).toBe(false);
+  expect(existsSync(join(progress(), '1', 'result.json'))).toBe(true);
   fixture.timedOut = '';
   expect(await run()).toMatchObject({
     code: 1,
-    drawn: ['first', 'second', 'third'],
-    continuation: [],
+    drawn: ['first'],
+    continuation: ['Continuing from scene 1 of 3: 2 scenes were already finished.'],
   });
+  // Every scene drawn (the finding is a check's, not a failure to draw): the journal is done.
+  expect(existsSync(progress())).toBe(false);
+  const report = JSON.parse(readFileSync(join(published(), 'report.json'), 'utf8'));
+  expect(report.scenes.map((scene: { key: string }) => scene.key)).toEqual([
+    'first',
+    'second',
+    'third',
+  ]);
+  expect(report.problems.map((problem: { check: string }) => problem.check)).toEqual(['contrast']);
 });
 
 it.each([

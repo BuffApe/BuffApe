@@ -9,6 +9,10 @@ A product is built change by change. The plan lives in the repository: `plan/bri
 
 Before the first plan, if idea or journey notes are in one sibling folder, ask the person to replace `../<folder>` in `{"permissions":{"additionalDirectories":["../<folder>"]}}` with that folder and merge it into the git-ignored `.claude/settings.local.json` themselves, keeping existing settings. This lets Claude Code read and change files in that folder. Or, after a refused read, the person presses Allow this folder in the agent panel.
 
+## Read by section
+
+Planning a change reads only what it needs. For `plan/brief.md`, `plan/journeys.md`, `plan/roadmap.md`, `design/DESIGN.md` and `design/screens.md`, list the headings first (`grep -n '^## ' plan/brief.md`), then read the sections the change touches: its milestone, its journeys and their people, the brief's sections on its scope. Read a whole file only when it is short or the change is about all of it, such as writing the brief itself.
+
 ## Read-back, before the plan and journeys
 
 In Brief, ask "What does it replace in their day?" Treat everything under "what they already use"
@@ -104,6 +108,8 @@ For work finished without a `Change` trailer, set `doneIn` to the quoted commit 
 A change with no screens (an extension or a backend change, never a `design` change) says so with `noScreens: true` in the header, beside `touches` and with no `screens` listed. It is coded with no prototype once main commits it. The line takes effect only once main commits it and the change has no prototype versions; Autopilot's automatic save of a step that changes whether a change needs its prototype waits for a person's own save (merging a coding branch that adds the line is not checked yet). A change with prototype versions, or any other value, keeps the prototype step.
 
 Then the goal, the scope, the screens, what the person using it will ask and the data in plain words. "What the person using it will ask" is filled at planning, one bullet each, for every screen the change adds or changes ("does not apply" with a reason is allowed): who enters or is reached, and can they be seen by name; from what data, and how it is kept up to date; what it costs; what each control does. The prototype answers them (`ape-prototype`'s questions pass) and the critique checks the answers. A `hosting` change (a new service, a bigger size, more copies) also says the services and sizes it adds (the `ape-add-service` skill). Keep each change small enough for one branch. Name what exists by its manifest name, so `ape change` can find it.
+
+Keep a change file under about 15 KB (`ape size` warns past it): what was built and when is in git, so a shipped change keeps no running log of rounds, `Built` lists or answered questions.
 
 ## Using it
 

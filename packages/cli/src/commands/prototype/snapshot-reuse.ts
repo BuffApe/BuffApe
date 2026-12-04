@@ -5,6 +5,7 @@ import { type GitRead, type SnapshotReport, snapshotsDir } from './report.ts';
 import type { Run } from './scene.ts';
 import { type Ancestor, findAncestor, readAncestor } from './snapshot-ancestor.ts';
 import { sha256Pattern } from './snapshot-hashes.ts';
+import { covers, drawnLooks, type Matrix } from './snapshot-matrix.ts';
 import { shotSources } from './snapshot-shared-shots.ts';
 import { boundShots, copyShots, type ReportScene, shotStem, shotsMatch } from './snapshot-shots.ts';
 import { lookKey, photographed } from './snapshot-themes.ts';
@@ -23,12 +24,14 @@ const eligible = (scene: ReportScene | undefined, fingerprint: string | undefine
   sha256Pattern.test(fingerprint) &&
   scene.fingerprint === fingerprint;
 
-const photoLooks = (run: Run) =>
-  run.looks.flatMap((theme) =>
-    Object.keys(theme.color)
-      .filter((mode) => photographed(theme.key, mode, run.product))
-      .map((mode) => lookKey(theme.key, mode)),
-  );
+/** The looks a scene drawn in `matrix` was photographed in. */
+const photoLooks = (run: Run, matrix: Matrix | undefined) => [
+  ...new Set(
+    drawnLooks({ ...run, matrix })
+      .filter(({ theme, mode }) => photographed(theme.key, mode, run.product))
+      .map(({ theme, mode }) => lookKey(theme.key, mode)),
+  ),
+];
 
 function copiedScene(scene: ReportScene, commit: string, from: string): ReportScene {
   const copied = {
@@ -51,20 +54,23 @@ export async function reuseScenes(
   run: Run,
   picked: readonly Scene[],
   remaining: readonly Scene[],
-  fingerprints: ReadonlyMap<string, string>,
+  candidates: ReadonlyMap<string, string>,
 ) {
   const scenes = new Map<string, ReportScene>();
-  const ancestor =
-    fingerprints.size && remaining.length ? findAncestor(root, run.commit) : undefined;
+  const ancestor = candidates.size && remaining.length ? findAncestor(root, run.commit) : undefined;
   if (!ancestor) return { scenes, ancestor };
   const from = ancestor.report.commit;
   const old = new Map(ancestor.report.scenes.map((scene) => [scene.key, scene]));
-  const looks = photoLooks(run);
   const sources = shotSources(root, from, ancestor.hash);
   const stems = picked.map((scene) => shotStem(scene.key).toLowerCase());
   for (const scene of remaining) {
+    // A scene the selector picked is drawn again, never copied.
+    if (run.redraw?.has(scene.key)) continue;
     const candidate = old.get(scene.key);
-    if (!candidate || !eligible(candidate, fingerprints.get(scene.key))) continue;
+    if (!candidate || !eligible(candidate, candidates.get(scene.key))) continue;
+    // A floor scene serves a floor run only; a full one serves either.
+    if (!covers(candidate.matrix, run.matrix)) continue;
+    const looks = photoLooks(run, candidate.matrix ?? 'full');
     if (
       candidate.title !== scene.title ||
       candidate.surface !== scene.surface ||

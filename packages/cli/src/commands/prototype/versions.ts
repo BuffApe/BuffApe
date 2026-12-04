@@ -15,6 +15,7 @@ import {
   type PrototypeVersion,
   type PrototypeVersions,
   prototypeVersionsSchema,
+  type Signature,
 } from '@buffcore/contracts/approvals';
 import {
   approvalRule,
@@ -23,13 +24,16 @@ import {
   ApprovalRefusal as VersionRefusal,
 } from '../approval-rules.ts';
 import { readChanges } from '../change-file.ts';
+import { openP0Refusal } from './critique-gate.ts';
 import { t } from './messages.ts';
 import { MilestoneVersionsPending, requireLegacyChange } from './milestone-key.ts';
 import { approvedIn, pickVersion } from './pick-version.ts';
 import { appendVersion, isWhy, recordText, requireCleanCheckout } from './record-checkout.ts';
 import { refuseUnsavedVersion, requireSavedLook, requireSavedSnapshot } from './record-look.ts';
+import { reopenT } from './reopen-messages.ts';
 import { git } from './report.ts';
 import { requireReviewProof, snapshotSource } from './review-snapshot.ts';
+import { meetsFloor } from './snapshot-matrix.ts';
 import { requireReusedScenes } from './snapshot-reuse.ts';
 import { requireFinishedReport } from './snapshot-trust.ts';
 import { personHeld, signNewest } from './supersede.ts';
@@ -150,6 +154,7 @@ async function provenSnapshot(root: string) {
   }
   const commit = snapshotSource(root, saved.report);
   requireFinishedReport(saved.report, saved.snapshot);
+  if (!meetsFloor(saved.report)) throw new VersionRefusal(t('prototype.belowFloor'));
   requireSavedSnapshot(saved.report);
   requireReusedScenes(root, saved.report, true);
   await requireSavedLook(root, commit, saved.report, saved.model);
@@ -176,6 +181,9 @@ export async function recordVersions(
   const known = await requireRecordable(root, changes);
   if (!isWhy(why)) throw new VersionRefusal(t('prototype.why'));
   requireCleanCheckout(root, standing ? { recording: changes, known } : undefined);
+  // The critique on file, in the clean checkout: an open P0 holds every change back.
+  const p0 = openP0Refusal(root);
+  if (p0) throw new VersionRefusal(p0);
   const { commit, fingerprints } = await provenSnapshot(root);
   for (const change of changes)
     namedRefusal(changes, change, () => requireReviewProof(root, change, commit, fingerprints));
@@ -215,6 +223,7 @@ export function approveVersion(
   role?: string,
   agent?: string,
   write = true,
+  ai?: Signature['ai'],
 ): PrototypeVersions {
   return update(
     root,
@@ -237,6 +246,8 @@ export function approveVersion(
             fingerprint,
             ...(role ? { role } : {}),
             ...(agent === undefined ? {} : { agent }),
+            // An AI approval (S4) always names its agent; a person's never carries `ai`.
+            ...(ai && agent !== undefined ? { ai } : {}),
           },
           approvalRule(root, 'prototype'),
         );
@@ -258,3 +269,27 @@ export function approveVersion(
 
 export const approvedVersion = (root: string, change: string, now = new Date()) =>
   approvedIn(readVersions(root, change), change, now);
+
+/** A person reopens an AI approval (S4), at any level: it moves to `superseded`; the version waits. */
+export function reopenVersion(
+  root: string,
+  change: string,
+  by: string,
+  now: Date,
+  write = true,
+): PrototypeVersions {
+  return update(
+    root,
+    change,
+    (record) => {
+      const held = record.approved;
+      if (!held?.approval.signatures.some((s) => s.ai))
+        throw new VersionRefusal(reopenT('reopen.none', { change }));
+      if (!by.trim()) throw new VersionRefusal(t('prototype.identity'));
+      const reopened = { by: by.trim(), at: now.toISOString() };
+      record.superseded = [...(record.superseded ?? []), { ...held, reopened }];
+      delete record.approved;
+    },
+    write,
+  );
+}

@@ -1,9 +1,11 @@
-import { writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { existsSync } from 'node:fs';
+import { lstat, readdir, writeFile } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
 import type { Scene } from '@buffcore/config';
 import { checkTheme } from '@buffcore/tokens';
 import { HOST_GIT_MAX_BUFFER } from '../safe-git.ts';
 import { t } from './messages.ts';
+import { withoutComments } from './milestone-tokens.ts';
 import { ownFirst } from './own-scenes.ts';
 import type { SnapshotReport } from './report.ts';
 import type { Run, SceneResult } from './scene.ts';
@@ -15,6 +17,8 @@ import {
   keptScenes,
   type PreviousSnapshot,
   partialReason,
+  reuseFingerprint,
+  runtimeHash,
   stagePreviousFiles,
 } from './snapshot-completion.ts';
 import { identicalProblems } from './snapshot-identical.ts';
@@ -23,6 +27,38 @@ import type { SnapshotProgress } from './snapshot-progress.ts';
 import { reuseScenes, sceneFacts } from './snapshot-reuse.ts';
 import { snapAll } from './snapshot-runner.ts';
 import { hashShots, type ReportScene } from './snapshot-shots.ts';
+
+export async function snapshotFiles(folder: string) {
+  if (!existsSync(folder)) return [];
+  if (!(await lstat(folder)).isDirectory()) throw new Error();
+  const paths: string[] = [];
+  for (const file of await readdir(folder, { recursive: true, withFileTypes: true })) {
+    if (file.isDirectory()) continue;
+    if (!file.isFile()) throw new Error();
+    paths.push(join(file.parentPath, file.name));
+  }
+  return paths.sort();
+}
+
+/** Expo Router discovers these modules even though nobody imports them by name. */
+export async function expoRoutes(dir: string) {
+  const paths = await Promise.all(
+    ['app', 'src/app'].map((folder) => snapshotFiles(join(dir, folder))),
+  );
+  return paths.flat().filter((file) => /\.[jt]sx?$/.test(file) && !/\+api\.[jt]sx?$/.test(file));
+}
+
+export async function appBootstrap(dir: string, read: (file: string) => Promise<Buffer>) {
+  const manifest = await read(resolve(dir, 'package.json'));
+  const { main } = JSON.parse(manifest.toString('utf8'));
+  if (main === undefined || main === 'expo-router/entry') return;
+  if (main !== 'index.ts' && main !== './index.ts') throw new Error();
+  const boot = resolve(dir, main);
+  const source = withoutComments((await read(boot)).toString('utf8'), false)?.trim();
+  const stock = /^import ['"]\.\/src\/themes\.ts['"];?\s*import ['"]expo-router\/entry['"];?$/;
+  if (!source || !stock.test(source)) throw new Error();
+  return boot;
+}
 
 export async function writeSnapshot(
   options: SnapshotOptions,
@@ -58,13 +94,10 @@ export async function writeSnapshot(
     progress,
     inputs,
   );
-  const { scenes, problems, hints } = await collectScenes(
-    run,
-    picked,
-    draw,
-    kept,
-    inputs?.fingerprints,
-  );
+  const runtime = runtimeHash(inputs, run);
+  if (runtime !== draw.runtime && (draw.reuse?.scenes.size || remaining.length < picked.length))
+    throw new SnapshotCheckoutChanged(run.commit, run.commit);
+  const { scenes, problems, hints } = await collectScenes(run, picked, draw, kept, inputs);
   problems.push(...themeProblems);
   const all = options.scenes.scenes;
   const dirty = options.dirty?.() !== false;
@@ -82,6 +115,12 @@ export async function writeSnapshot(
           inputs,
         );
   if (selection !== undefined && reason === undefined) {
+    // Local completion can retain pictures for the terminal report. Only a full run can
+    // supply new reuse evidence, so keep the broad binding on its locally retained entries.
+    for (const scene of scenes) {
+      const broad = inputs?.fingerprints.get(scene.key);
+      if (!scene.reusedFrom && scene.fingerprint && broad) scene.fingerprint = broad;
+    }
     const order = new Map(all.map(({ key }, index) => [key, index]));
     scenes.sort((a, b) => (order.get(a.key) ?? 0) - (order.get(b.key) ?? 0));
   }
@@ -99,18 +138,22 @@ export async function writeSnapshot(
     dirty: dirty || (!!kept?.scenes.length && previous?.report?.dirty !== false),
     themes: run.looks.map((t) => t.key),
     locales: run.locales as string[],
+    matrix: run.matrix ?? 'full',
+    ...(run.matrixReason ? { matrixReason: run.matrixReason } : {}),
+    ...(run.fullInputs ? { fullInputs: run.fullInputs } : {}),
+    ...(run.selector ? { selector: run.selector } : {}),
     scenes,
     problems,
     ...(hints.length ? { hints } : {}),
   };
   const reuseReport = draw.reuse?.ancestor?.ref ?? previous?.report?.reuseReport;
   if (reuseReport && scenes.some((scene) => scene.reusedFrom)) report.reuseReport = reuseReport;
-  if (inputs?.fingerprints.size && !(await inputs.same()))
-    throw new SnapshotCheckoutChanged(run.commit, run.commit);
   await options.beforeReport?.();
   await writeReport(run.out, report, run.checkCheckout);
   for (const [name, value] of Object.entries(options.artifacts ?? {}))
     await writeFile(join(run.out, name), `${JSON.stringify(value, null, 2)}\n`);
+  if (inputs && (!(await inputs.same()) || runtime !== runtimeHash(inputs, run)))
+    throw new SnapshotCheckoutChanged(run.commit, run.commit);
   return report;
 }
 
@@ -123,9 +166,21 @@ async function drawResults(
   progress?: SnapshotProgress,
   inputs?: SnapshotInputs,
 ) {
+  const runtime = runtimeHash(inputs, run);
   const reuse =
-    options.scene === undefined && inputs?.fingerprints.size && options.root
-      ? await reuseScenes(options.root, run, picked, remaining, inputs.fingerprints)
+    options.scene === undefined && inputs?.reuse.size && options.root
+      ? await reuseScenes(
+          options.root,
+          run,
+          picked,
+          remaining,
+          new Map(
+            picked.flatMap((scene) => {
+              const fingerprint = reuseFingerprint(inputs, scene);
+              return fingerprint ? [[scene.key, fingerprint]] : [];
+            }),
+          ),
+        )
       : undefined;
   // The change's own scenes are drawn first when the run names them; the report keeps its order.
   const own = options.ownScenes;
@@ -142,7 +197,7 @@ async function drawResults(
   const warmScenes = new Set(firstOnSurface.values());
   if (themeFailed) {
     console.log(t('prototype.noRender'));
-    return { reuse, results: new Map<string, SceneResult>() };
+    return { reuse, runtime, results: new Map<string, SceneResult>(), fresh: new Set<string>() };
   }
   await options.prepare?.(drawing);
   const drawn = await snapAll(
@@ -154,15 +209,20 @@ async function drawResults(
   const order = progress ? uncopied : drawing;
   const snapped = progress ? await progress.collect(order, run) : drawn;
   // Each result belongs to the scene it was drawn for, whatever order the scenes were drawn in.
-  return { reuse, results: new Map(order.map(({ key }, i) => [key, snapped[i]])) };
+  return {
+    reuse,
+    runtime,
+    results: new Map(order.map(({ key }, i) => [key, snapped[i]])),
+    fresh: new Set(options.scene === undefined ? drawing.map(({ key }) => key) : []),
+  };
 }
 
 async function collectScenes(
   run: Run,
   picked: readonly Scene[],
-  { reuse, results }: Awaited<ReturnType<typeof drawResults>>,
+  { reuse, results, fresh }: Awaited<ReturnType<typeof drawResults>>,
   kept: ReturnType<typeof keptScenes>,
-  fingerprints: SnapshotInputs['fingerprints'] | undefined,
+  inputs: SnapshotInputs | undefined,
 ) {
   const hints = [...(kept?.hints ?? [])];
   const problems = [...(kept?.problems ?? [])];
@@ -186,6 +246,9 @@ async function collectScenes(
       screenshots: result.screenshots,
     };
     if (result.cut?.length) scene.cut = result.cut;
+    if (run.matrix === 'floor') scene.matrix = 'floor';
+    const extra = run.matrix === 'floor' ? run.extraLooks?.get(key) : undefined;
+    if (extra?.size) scene.extraLooks = [...extra];
     if (typeof result.apiCalls === 'boolean') scene.apiCalls = result.apiCalls;
     if (result.retried) scene.retried = true;
     if (result.retryError) scene.retryError = result.retryError;
@@ -193,7 +256,8 @@ async function collectScenes(
     if (result.scriptError) scene.scriptError = result.scriptError;
     const hashes = await hashShots(run.out, run.commit, scene);
     if (hashes) scene.screenshotHashes = hashes;
-    const fingerprint = fingerprints?.get(key);
+    const candidate = fresh.has(key) && reuseFingerprint(inputs, scene);
+    const fingerprint = candidate || inputs?.fingerprints.get(key);
     if (hashes && fingerprint && result.untrackedRequests === false)
       scene.fingerprint = fingerprint;
     scenes.push(scene);

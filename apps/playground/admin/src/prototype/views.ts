@@ -16,7 +16,7 @@ import {
   type StudioLoopProps,
   StudioLoop as StudioLoopView,
 } from '@buffcore/admin-shell/workbench';
-import { createElement } from 'react';
+import { createElement, lazy } from 'react';
 import {
   type StudioDrawnProps,
   StudioDrawn as StudioDrawnView,
@@ -228,9 +228,16 @@ export { FU36Levels } from '../../../prototype/0811/fu36d/App.tsx';
 export { FU39Work } from '../../../prototype/0811/fu39d/App.tsx';
 export { FU48Targets } from '../../../prototype/0811/fu48d/App.tsx';
 export { StudioPlanning } from '../../../prototype/studio-planning-view.tsx';
-export { AutoChoiceScene } from './AutoChoiceScene.tsx';
-export { DisclosureScene } from './DisclosureScene.tsx';
-export { SheetScrollScene } from './SheetScrollScene.tsx';
+// Load isolated views on demand so a scene requests only its own view's code.
+export const AutoChoiceScene = lazy(() =>
+  import('./AutoChoiceScene.tsx').then((m) => ({ default: m.AutoChoiceScene })),
+);
+export const DisclosureScene = lazy(() =>
+  import('./DisclosureScene.tsx').then((m) => ({ default: m.DisclosureScene })),
+);
+export const SheetScrollScene = lazy(() =>
+  import('./SheetScrollScene.tsx').then((m) => ({ default: m.SheetScrollScene })),
+);
 
 import { StudioDesign as StudioDesignView } from '../../../prototype/studio-design-view.tsx';
 export const StudioDesign = (props: Parameters<typeof StudioDesignView>[0]) =>
@@ -248,7 +255,9 @@ export { StudioHostParts } from '../../../prototype/studio-host-parts-view.tsx';
 export { StudioPolish } from '../../../prototype/studio-polish-view.tsx';
 export { StudioSimple } from '../../../prototype/studio-simple-view.tsx';
 
-export { ApprovalEvidenceScene } from './ApprovalEvidenceScene.tsx';
+export const ApprovalEvidenceScene = lazy(() =>
+  import('./ApprovalEvidenceScene.tsx').then((m) => ({ default: m.ApprovalEvidenceScene })),
+);
 
 import { PR1Scene } from '../../../prototype/0815/pr1/Scene.tsx';
 export const PR1Prototype = (props: Parameters<typeof PR1Scene>[0]) =>

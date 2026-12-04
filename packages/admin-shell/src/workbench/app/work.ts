@@ -79,6 +79,7 @@ export function workView(state: StudioState, actions?: Pick<StudioActions, 'merg
     validator: agents ? (agents.work.validation ?? agents.default) : '',
     first: {
       worktrees: trees,
+      others: work?.others ?? [],
       clashes: work?.clashes ?? [],
       queue: work?.merging ? { merging: work.merging } : undefined,
     },

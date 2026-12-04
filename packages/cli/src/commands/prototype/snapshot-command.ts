@@ -1,5 +1,6 @@
 // `ape prototype snapshot [--scene <key>] [--remake] [--json]`, against the development servers
 // that are running (`ape dev`).
+
 import { join, relative } from 'node:path';
 import type { Scene } from '@buffcore/config';
 import { findRoot } from '../../project.ts';
@@ -24,6 +25,7 @@ import {
 } from './report.ts';
 import type { FallbackCounter } from './scene-look.ts';
 import type { SceneSelection } from './scene-selection.ts';
+import { cliSelector } from './selector-run.ts';
 import { remakeScreenshots, takeSnapshot } from './snapshot.ts';
 import { SnapshotAccessRefused } from './snapshot-refused.ts';
 import type { SnapshotServers } from './snapshot-servers.ts';
@@ -49,6 +51,8 @@ export interface SnapshotFlags extends Pick<SetupFlags, 'ownFirst'> {
   remake?: boolean;
   /** Scene pages open at once, 1 to 4 (`--pages`); unset, the cores and the free memory say. */
   pages?: number;
+  /** `--full`: every theme, mode and pseudo-locale, not only the floor (S3b). */
+  full?: boolean;
   json?: boolean;
 }
 
@@ -134,6 +138,8 @@ async function taken(run: Setup, commit: string, onFallback: FallbackCounter) {
     // Asked again after the scenes are drawn: an edit made while they were drawn counts too.
     dirty: () => unsaved || unsavedWork(root),
     runId: runId && /^[a-f0-9-]{36}$/.test(runId) ? runId : undefined,
+    // Fresh, read-only agent turns pick looks beyond the floor (S3c); never the turn running this.
+    selector: cliSelector(root),
     artifacts: { 'data.json': model, ...(design ? { 'design.json': design } : {}) },
   });
 }

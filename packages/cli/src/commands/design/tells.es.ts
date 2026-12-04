@@ -19,4 +19,8 @@ export const es: typeof en = {
     'Aviso {file}  el recorrido {journey} no nombra un rol: di para quién es, una de las personas de plan/journeys.md.',
   'design.reference':
     'La imagen de referencia {path} no está en este equipo. Vuelve a capturarla o quita su línea.',
+  'design.contractSize':
+    'Aviso design/DESIGN.md  {size} KB, más de unos {limit} KB: deja en el contrato solo sus reglas y pasa las especificaciones de cada pantalla a design/screens.md, una sección "## <pantalla>" por pantalla.',
+  'design.sectionSize':
+    'Aviso design/DESIGN.md  la sección "{heading}" tiene {size} KB, más de unos {limit} KB: pasa las especificaciones de cada pantalla a design/screens.md, una sección "## <pantalla>" por pantalla.',
 };

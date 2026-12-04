@@ -6,9 +6,11 @@ import type { en } from './messages.en.ts';
 import { t } from './messages.ts';
 import type { SnapshotReport } from './report.ts';
 import type { Run } from './scene.ts';
+import { SnapshotCheckoutChanged } from './snapshot-checkout.ts';
 import { SnapshotRefused } from './snapshot-env.ts';
 import { sha256 } from './snapshot-hashes.ts';
 import type { SnapshotInputs } from './snapshot-inputs.ts';
+import { requireReusedScenes } from './snapshot-reuse.ts';
 import { boundShots, hashShots } from './snapshot-shots.ts';
 import { lookKey, photographed } from './snapshot-themes.ts';
 
@@ -42,7 +44,27 @@ export function inputsFingerprint(
 ) {
   if (!scenes.length || !inputs || scenes.some((scene) => !inputs.fingerprints.has(scene.key)))
     return;
-  return sha256(JSON.stringify([api, data, [...inputs.fingerprints]]));
+  const runtime = inputs.runtime();
+  return sha256(
+    JSON.stringify([api, data, [...inputs.fingerprints], ...(runtime ? [runtime] : [])]),
+  );
+}
+
+export function runtimeHash(inputs: SnapshotInputs | undefined, run: Run) {
+  try {
+    return inputs?.runtime(true);
+  } catch {
+    throw new SnapshotCheckoutChanged(run.commit, run.commit);
+  }
+}
+
+export function reuseFingerprint(
+  inputs: SnapshotInputs | undefined,
+  { key, surface }: Pick<Scene, 'key' | 'surface'>,
+) {
+  const hash = inputs?.reuse.get(key);
+  const runtime = inputs?.runtime(false, surface);
+  return hash && runtime ? sha256(JSON.stringify([hash, runtime])) : hash;
 }
 
 export function keptScenes(report: SnapshotReport | undefined, selected: ReadonlySet<string>) {
@@ -110,6 +132,14 @@ export async function partialReason(
       .filter((mode) => photographed(theme.key, mode, run.product))
       .map((mode) => lookKey(theme.key, mode)),
   );
+  if (old.reuseReport !== undefined || old.scenes.some((scene) => scene.reusedFrom)) {
+    try {
+      if (!run.root) return 'prototype.partialEvidence';
+      requireReusedScenes(run.root, old, false);
+    } catch {
+      return 'prototype.partialEvidence';
+    }
+  }
   for (const scene of old.scenes) {
     if (picked.has(scene.key)) continue;
     const shots = boundShots(run.commit, scene);
@@ -117,7 +147,9 @@ export async function partialReason(
       !shots ||
       shots.length !== looks.length ||
       scene.apiCalls !== false ||
-      scene.fingerprint !== inputs?.fingerprints.get(scene.key)
+      !scene.fingerprint ||
+      (scene.fingerprint !== inputs?.fingerprints.get(scene.key) &&
+        scene.fingerprint !== reuseFingerprint(inputs, scene))
     )
       return 'prototype.partialEvidence';
     const hashes = await hashShots(run.out, run.commit, scene);

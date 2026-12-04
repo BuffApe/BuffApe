@@ -142,7 +142,12 @@ export async function manualSnapshotFixture(
           );
           const picked = selected.length > 1 ? selected : (selected[0] ?? null);
           const scene = selectedCompletes ? null : picked;
-          const keys = selectedCompletes ? ['home', 'notes-empty'] : ['home'];
+          const scenes = (selectedCompletes ? ['home', 'notes-empty'] : ['home']).map((key) => ({
+            key,
+            screenshots: failed && key === 'notes-empty' ? {} : { light: `${key}.png` },
+          }));
+          if (picked && selectedCompletes && existsSync(reportFile))
+            scenes[0] = JSON.parse(readFileSync(reportFile, 'utf8')).scenes[0];
           const problems =
             failed || reportFailed
               ? [{ scene: 'notes-empty', detail: 'contrast', check: 'contrast' }]
@@ -154,10 +159,7 @@ export async function manualSnapshotFixture(
               createdAt: new Date().toISOString(),
               dirty: false,
               ...(scene === null ? {} : { scene }),
-              scenes: keys.map((key) => ({
-                key,
-                screenshots: failed && key === 'notes-empty' ? {} : { light: `${key}.png` },
-              })),
+              scenes,
               problems,
             }),
             cwd,
@@ -289,10 +291,9 @@ export async function manualSnapshotFixture(
       return realpathSync.native(tree);
     },
     changeReport: () => {
-      const path = reportFile;
-      const report = JSON.parse(readFileSync(path, 'utf8'));
+      const report = JSON.parse(readFileSync(reportFile, 'utf8'));
       report.design = 'changed';
-      writeFileSync(path, JSON.stringify(report));
+      writeFileSync(reportFile, JSON.stringify(report));
     },
   };
 }

@@ -82,4 +82,9 @@ export default {
   'studio.prototype.sceneHelp': 'Review the saved screens before approving a version.',
   'studio.prototype.browse': 'Browse scenes',
   'studio.prototype.signInHelp': 'Trouble signing in?',
+  'studio.loop.proto.aiApproval': 'Approved by AI',
+  'studio.loop.proto.rec.ai': 'AI ({model}): {reason}',
+  'studio.loop.proto.reopen': 'Reopen',
+  'studio.loop.proto.reopenHelp':
+    'A person reopens an AI approval; the version then waits for a person.',
 } satisfies Record<string, string>;

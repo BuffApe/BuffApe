@@ -225,6 +225,7 @@ function prototypeApproval(state: StudioState, change: string) {
     ...(signature?.agent
       ? { agent: signature.agent, forYou: choiceForViewer(signature.by, state.viewer) }
       : {}),
+    ...(signature?.ai ? { ai: signature.ai } : {}),
     at: signature?.at ?? '',
     commit: signature?.commit ?? '',
     fingerprint: signature?.fingerprint ?? '',

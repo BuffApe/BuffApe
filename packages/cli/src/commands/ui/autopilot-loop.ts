@@ -12,13 +12,14 @@ import {
 } from '../prototype/versions.ts';
 import { brandResolver, hostedVersions, prototypeArtifact } from './approval-artifact.ts';
 import { artifactCurrent, authorityFor, hostedApproval, judge } from './approval-authority.ts';
+import { aiApprove } from './autopilot-ai-approve.ts';
 import { AutoAsk, autoPerson, autoT } from './autopilot-person.ts';
 import { readAutoChoices } from './autopilot-records.ts';
 import type { TurnPerson } from './chat/person.ts';
 import { publishSave } from './host-save.ts';
 import { brandApproval, prototypeApproval } from './loop-approve.ts';
 import { readPlan } from './plan-files.ts';
-import { studioSave } from './save-route.ts';
+import { saveFiles, studioSave } from './save-route.ts';
 import { runPrototypeSnapshot } from './server.ts';
 import { diagnosticsText } from './snapshot-view.ts';
 import { prototypeChange } from './studio-state.ts';
@@ -234,8 +235,9 @@ async function approvePrototype(
   const version = pickVersion(record);
   const screen = versionSnapshot(root, version.commit, version).report.scenes[0]?.key;
   if (!allowed()) throw new AutoAsk(autoT('auto.failed'));
+  const decision = await aiApprove(root, change, version, chat, allowed);
   const result = context
-    ? await hostedApproval(context, () =>
+    ? await hostedApproval({ ...context, agent: decision.agent, ai: decision.ai }, () =>
         prototypeArtifact(root, change, version.version, true, true),
       )
     : await prototypeApproval(
@@ -243,8 +245,9 @@ async function approvePrototype(
         { change: record.change, version: version.version },
         actor.by,
         actor.role,
-        chat.agent,
+        decision.agent,
         person,
+        decision.ai,
       );
   if (result.status !== 201)
     throw new AutoAsk(
@@ -293,8 +296,4 @@ export async function automaticLoop(
       throw new AutoAsk(autoT('auto.failed'));
   }
   return { step, agent: chat.agent, by: actor.by, at: new Date().toISOString(), commit, ...detail };
-}
-
-function saveFiles(value: unknown): value is string[] {
-  return Array.isArray(value) && value.every((file) => typeof file === 'string');
 }

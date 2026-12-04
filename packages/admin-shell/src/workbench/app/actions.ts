@@ -87,6 +87,8 @@ export interface StudioActions {
     answer: 'once' | 'always' | 'deny',
   ) => Promise<true | string>;
   approvePrototype?: (change: string, version: number) => unknown;
+  /** A person reopens an AI approval (S4). */
+  reopenPrototype?: (change: string) => unknown;
   /** Structure's Which surface comes first, written into the structure file's header. */
   chooseSurface?: (surface: 'desktop' | 'phone') => unknown;
   approvePlaces?: (change: string, revision: string) => unknown;
@@ -186,6 +188,7 @@ export function studioActions(
     },
     approvePrototype: (change, version) =>
       post('/api/approve', { kind: 'prototype', change, version }),
+    reopenPrototype: (change) => post('/api/prototype/reopen', { change }),
     chooseSurface: (surface) => post('/api/structure/surface', { surface }),
     approvePlaces: (change, revision) =>
       post('/api/approve', { kind: 'places', change }, undefined, undefined, revision),

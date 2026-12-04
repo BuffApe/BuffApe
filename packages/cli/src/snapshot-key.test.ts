@@ -22,6 +22,9 @@ import {
 import { deploy, evidence, prove, studio } from './test/snapshot-evidence-fixture.ts';
 import { snapshotEnvironment } from './test/snapshot-runner.ts';
 
+// Each test runs a real snapshot; under a full parallel run one can pass 5 s.
+vi.setConfig({ testTimeout: 15_000 });
+
 afterEach(clearProducts);
 async function shares(root: string, alias: string) {
   expect(snapshotFiles(alias)).toEqual(snapshotFiles(root));

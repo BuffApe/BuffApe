@@ -13,4 +13,8 @@ export const en = {
     'Warning {file}  the journey {journey} names no role: say who it is for, one of the people in plan/journeys.md.',
   'design.reference':
     'The reference picture {path} is not on this computer. Capture it again, or remove its line.',
+  'design.contractSize':
+    'Warning design/DESIGN.md  {size} KB, over about {limit} KB: keep the contract to its rules and move per-screen specs into design/screens.md, one "## <screen>" section each.',
+  'design.sectionSize':
+    'Warning design/DESIGN.md  the section "{heading}" is {size} KB, over about {limit} KB: move per-screen specs into design/screens.md, one "## <screen>" section each.',
 };

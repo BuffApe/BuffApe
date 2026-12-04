@@ -55,5 +55,9 @@
   "studio.prototype.scenes": "Pantallas",
   "studio.prototype.sceneHelp": "Revisa las pantallas guardadas antes de aprobar una versión.",
   "studio.prototype.browse": "Ver pantallas",
-  "studio.prototype.signInHelp": "¿Problemas para iniciar sesión?"
+  "studio.prototype.signInHelp": "¿Problemas para iniciar sesión?",
+  "studio.loop.proto.aiApproval": "Aprobada por IA",
+  "studio.loop.proto.rec.ai": "IA ({model}): {reason}",
+  "studio.loop.proto.reopen": "Reabrir",
+  "studio.loop.proto.reopenHelp": "Una persona reabre una aprobación de IA; la versión espera entonces a una persona."
 }

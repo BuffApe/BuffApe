@@ -30,8 +30,12 @@ export const workFactsSchema = z.object({
       merge: mergeState,
       dirty: z.number().int(),
       revision: z.string().optional(),
+      /** A merged worktree the last sweep kept: in use, or its removal failed. */
+      kept: z.enum(['inUse', 'unknown']).optional(),
     }),
   ),
+  /** Worktrees that are no change's (a builder's, say), shown read-only. Absent on older studios. */
+  others: z.array(z.object({ path: z.string(), branch: z.string().optional() })).optional(),
   clashes: z.array(
     z.object({
       a: z.string(),

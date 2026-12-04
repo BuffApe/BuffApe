@@ -16,9 +16,19 @@ import type { RunAddresses, SnapshotEnvironment } from './snapshot-env.ts';
 import { type Owners, portOwner, systemOwners } from './snapshot-owners.ts';
 import { serverDown } from './snapshot-recovery.ts';
 import { SnapshotAccessRefused, SnapshotRefused } from './snapshot-refused.ts';
+import {
+  forgetServers,
+  processTable,
+  reapServers,
+  recordServers,
+  serverTrees,
+} from './snapshot-server-record.ts';
+import { gitFolders } from './snapshot-slots.ts';
 
 /** A cold Metro start is the slow one. */
 const READY_MS = 180_000;
+/** How often the servers' trees are recorded again while they start. */
+const STARTING_MS = 2_000;
 const LOOPBACK = '127.0.0.1';
 
 /** A port the system gave, held open until `close`. */
@@ -93,6 +103,17 @@ export interface Dependencies {
   owners?: Owners;
   listen?: Listen;
   readyMs?: number;
+  /** Where the servers' processes are recorded; by default beside the worktree's snapshot lock. */
+  record?: string | undefined;
+}
+
+/** The record beside the worktree's lock, or none outside Git. */
+function recordFile(root: string) {
+  try {
+    return join(gitFolders(root).worktree, 'ape-snapshot-servers.json');
+  } catch {
+    return undefined;
+  }
 }
 
 /** What the command asks of a run's servers. */
@@ -113,8 +134,26 @@ export function snapshotServers(
   root: string,
   environment: SnapshotEnvironment,
   urls: Run['urls'],
-  { owners = systemOwners, listen, readyMs = READY_MS }: Dependencies = {},
+  {
+    owners = systemOwners,
+    listen,
+    readyMs = READY_MS,
+    record = recordFile(root),
+  }: Dependencies = {},
 ): SnapshotServers {
+  let beat: ReturnType<typeof setInterval> | undefined;
+  // Each server's whole tree, written again with the heartbeat: a hard kill cannot stop them.
+  // One write at a time, in order: an older process table never replaces a newer one.
+  let recording = Promise.resolve();
+  let stopped = false;
+  const write = async () => {
+    if (!record || stopped) return;
+    const roots = [...children.values()].flatMap((child) => (child.pid ? [child.pid] : []));
+    const table = await processTable().catch(() => undefined);
+    // Once stopped, the record is forgotten and stays so.
+    if (table && !stopped) recordServers(record, serverTrees(table, roots));
+  };
+  const remember = () => (recording = recording.then(write, write));
   const children = new Map<string, ChildProcess>();
   const exits = new Map<string, { code?: number; signal?: string }>();
   let api: Awaited<ReturnType<typeof standIn>> | undefined;
@@ -133,6 +172,8 @@ export function snapshotServers(
   };
 
   async function begin() {
+    // The worktree's lock is held: what an earlier run recorded is left over from a hard kill.
+    if (record) await reapServers(record, root).catch(() => {});
     installFilesRead = installFiles(root);
     installed = bytes(installFilesRead);
     api = await standIn();
@@ -219,7 +260,19 @@ export function snapshotServers(
       // Both surfaces the product has: an admin scene can load the app's address and the other way round.
       const need = SURFACES.filter((surface) => !children.has(surface) && uiFolder(root, surface));
       for (const surface of need) launch(surface);
-      await Promise.all(need.map(ready));
+      // Recorded at once and every few seconds while they start (a kill during a cold start leaves
+      // them too; a shell's children may not exist yet at once), then again when ready.
+      await remember().catch(() => {});
+      beat ??= setInterval(() => void remember().catch(() => {}), 60_000);
+      beat.unref();
+      const starting = setInterval(() => void remember().catch(() => {}), STARTING_MS);
+      starting.unref();
+      try {
+        await Promise.all(need.map(ready));
+      } finally {
+        clearInterval(starting);
+      }
+      await remember().catch(() => {});
     },
     check() {
       for (const server of children.keys()) if (exits.has(server)) throw down(server);
@@ -235,8 +288,11 @@ export function snapshotServers(
     kill,
     exit: (server) => exits.get(server),
     async stop() {
+      stopped = true;
       process.removeListener('exit', kill);
+      clearInterval(beat);
       for (const child of children.values()) stopTree(child, process.platform !== 'win32');
+      if (record) forgetServers(record);
       await api?.close();
     },
   };

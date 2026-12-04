@@ -266,6 +266,29 @@ describe('a product', () => {
     vi.unstubAllEnvs();
   });
 
+  it('warns, without failing, when the contract or one of its sections grows past its size', async () => {
+    vi.stubEnv('LC_ALL', 'en');
+    const spec = 'The field sits 32 px into a 44 px tap on the inbox screen.\n'.repeat(300);
+    await write('design/DESIGN.md', `${designDoc}\n## Components, screen by screen\n\n${spec}`);
+    const section = await designCheck(root);
+    expect(section.ok).toBe(true);
+    expect(section.warnings).toEqual([
+      expect.stringMatching(
+        /^Warning design\/DESIGN\.md {2}the section "Components, screen by screen" is 17 KB, over about 15 KB: move per-screen specs into design\/screens\.md/,
+      ),
+    ]);
+    const part = (heading: string) => `## ${heading}\n\n${'A rule. '.repeat(1750)}\n`;
+    await write('design/DESIGN.md', `${designDoc}\n${['One', 'Two', 'Three'].map(part).join('')}`);
+    const whole = await designCheck(root);
+    expect(whole.ok).toBe(true);
+    expect(whole.warnings).toEqual([
+      expect.stringMatching(
+        /^Warning design\/DESIGN\.md {2}\d+ KB, over about 40 KB: keep the contract to its rules/,
+      ),
+    ]);
+    vi.unstubAllEnvs();
+  });
+
   describe('design hints', () => {
     beforeEach(async () => {
       await write('buffcore.config.ts', 'export default {};');

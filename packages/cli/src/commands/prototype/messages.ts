@@ -71,7 +71,8 @@ const es: typeof en = {
   'prototype.remade': 'regenerada',
   'prototype.problems': '{count} problema(s)',
   'prototype.sceneResult': '  {title}: {result}{retry}',
-  'prototype.drawFallbacks': 'Recargas completas: {looks} apariencias, {scenes} escenas.',
+  'prototype.drawFallbacks':
+    'Recargas completas en las escenas dibujadas en esta ejecución: {looks} apariencias, {scenes} escenas.',
   'prototype.sceneFailed': 'La escena "{scene}" falló{retry}: {detail}',
   'prototype.serverUnavailable':
     'El servidor "{server}" no responde para la escena "{scene}". {status}.',
@@ -247,6 +248,27 @@ const es: typeof en = {
     'Ya se están tomando dos capturas en este repositorio. Toma esta cuando termine una.',
   'prototype.ownFirstHelp':
     'dibuja primero las escenas que cambió esta rama (el informe conserva su orden)',
+  'prototype.belowFloor':
+    'Esta captura tiene una escena dibujada en menos aspectos de los que necesita su matriz (la base: el tema del producto, claro y oscuro, sus idiomas y en-XA), o una escena de la base en un informe completo. Toma la captura de nuevo con ape prototype snapshot (con --full para un informe completo).',
+  'prototype.selectorSkipped':
+    'No se añadieron aspectos además de la base: {why}. Esta captura dibuja solo la base.',
+  'prototype.selectorAdded':
+    'El selector añadió {count, plural, one {# elección} other {# elecciones}} además de la base; report.json las lista en selector.',
+  'prototype.selector.agent-unsupported':
+    'el selector solo funciona con Claude Code o Codex (plan/agents.md indica {agent}, que no tiene un turno de solo lectura)',
+  'prototype.selector.codex-sandbox':
+    'el sandbox elevado de Windows de Codex no está configurado (configúralo una vez en Codex y vuelve a intentarlo)',
+  'prototype.selector.ci': 'es una ejecución de CI o de pruebas',
+  'prototype.selector.host':
+    'el anfitrión inicia cada turno de agente, así que esta ejecución no puede',
+  'prototype.selector.secret':
+    'la respuesta del agente citaba un valor de {file}, así que se descartó',
+  'prototype.selector.launch': 'no se pudo iniciar el agente',
+  'prototype.selector.failed': 'el turno del agente falló',
+  'prototype.selector.timeout': 'el turno del agente tardó más de {seconds} segundos',
+  'prototype.selector.shape': 'el agente respondió con una forma no válida',
+  'prototype.fullHelp':
+    'dibuja todos los temas, modos y pseudoidiomas (la matriz completa), no solo la base',
   'prototype.pagesHelp':
     'páginas de escena abiertas a la vez, de 1 a 4 (por defecto, según los núcleos y la memoria libre, hasta 2 con escenas de administración)',
   'prototype.invalidPages': '--pages debe ser un número entero de 1 a {max}.',
@@ -266,6 +288,8 @@ const es: typeof en = {
     'Sirve esa carpeta en {base} de cualquier servidor de archivos estáticos y ábrela ahí: sin API, base de datos ni servidor de desarrollo.',
   'prototype.exportServeRelative':
     'Sirve esa carpeta bajo cualquier ruta de cualquier servidor de archivos estáticos y ábrela ahí: sin API, base de datos ni servidor de desarrollo.',
+  'prototype.milestoneFull':
+    'Un hito necesita cada escena dibujada en la matriz completa: toma un informe completo de este commit (ape prototype snapshot --full, que reutiliza lo que puede) y regístralo.',
 };
 /** The locale the prototype's words are shown in (also for the lists inside them). */
 export const locale = () =>

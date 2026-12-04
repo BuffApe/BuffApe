@@ -5,6 +5,7 @@ import { mergingChange } from '../change-merge.ts';
 import { fourAtATime } from '../change-screens.ts';
 import { mainCommit } from '../main-ref.ts';
 import { hostGit } from '../safe-git.ts';
+import { keptAfterSweep, linkedTrees } from '../worktree-sweep.ts';
 import { autoChoiceFacts } from './autopilot-facts.ts';
 import { mergeHeld, mergeHoldPathAsync } from './merge-hold.ts';
 import { mergedBranches } from './merged-branches.ts';
@@ -138,8 +139,12 @@ async function facts(
 }
 
 /** Never checks out a branch or writes HEAD/the index. The injectable Git runner also tests old Git. */
-export async function listWorktrees(root: string, git: Git = gitAt(root)): Promise<Worktree[]> {
-  const listed = trees(await git(['worktree', 'list', '--porcelain', '-z']));
+export async function listWorktrees(
+  root: string,
+  git: Git = gitAt(root),
+  listing?: string,
+): Promise<Worktree[]> {
+  const listed = trees(listing ?? (await git(['worktree', 'list', '--porcelain', '-z'])));
   if (!listed.length) return [];
   const [main, supported] = await Promise.all([
     mainCommit(root, (cwd, args) => git(args, cwd)).catch(() => undefined),
@@ -150,13 +155,29 @@ export async function listWorktrees(root: string, git: Git = gitAt(root)): Promi
   return fourAtATime(listed, (tree) => facts(root, tree, git, main, merged));
 }
 
+/** A merged worktree still here says why the last sweep kept it. */
+function withKept(root: string, tree: Worktree): Worktree {
+  const kept = tree.merge === 'merged' ? keptAfterSweep(root, tree.path) : undefined;
+  return kept === 'inUse' || kept === 'unknown' ? { ...tree, kept } : tree;
+}
+
+/** Every linked worktree that is no change's, by path and branch, from the listing already read. */
+function otherWorktrees(listing: string) {
+  return linkedTrees(listing)
+    .filter((tree) => !tree.change)
+    .map(({ path, branch }) => ({ path, ...(branch ? { branch } : {}) }));
+}
+
 /** Only changes with an active, unmerged worktree take part in clash warnings. */
 export async function workFacts(
   root: string,
   hostedAuthority = false,
 ): Promise<WorkFacts | undefined> {
   try {
-    const worktrees = await listWorktrees(root);
+    // One listing serves both readers, so a refresh reads it no more often than before.
+    const git = gitAt(root);
+    const listing = await git(['worktree', 'list', '--porcelain', '-z']);
+    const worktrees = (await listWorktrees(root, git, listing)).map((tree) => withKept(root, tree));
     const changes = (await readChanges(root)).changes;
     const active = worktrees.filter((tree) => tree.merge !== 'merged');
     const inFlight = await Promise.all(
@@ -181,6 +202,7 @@ export async function workFacts(
       worktrees,
       clashes: warnings,
       merging: await mergingChange(root),
+      others: otherWorktrees(listing),
       autopilotMergeHeld: mergeHeld(await mergeHoldPathAsync(root)),
       ...(autopilot?.length ? { autopilot } : {}),
     };

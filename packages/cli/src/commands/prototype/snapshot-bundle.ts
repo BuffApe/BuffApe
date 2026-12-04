@@ -1,7 +1,8 @@
 import { isBuiltin } from 'node:module';
 import { dirname, extname, join } from 'node:path';
 import type { Surface } from '@buffcore/config';
-import { build, type Loader, type PluginBuild } from 'esbuild';
+import { build, type Loader, type Metafile, type PluginBuild, transform } from 'esbuild';
+import { inProse, tokenize } from './milestone-tokens.ts';
 import { catalogForWalk } from './snapshot-catalog.ts';
 
 export const loaders: Record<string, Loader> = {
@@ -26,6 +27,7 @@ export interface SurfaceEntry {
   dir: string;
   registry: string;
   roots: string[];
+  routes: string[];
 }
 
 const namespace = 'snapshot-inputs';
@@ -67,8 +69,20 @@ function projectCatalog(
 }
 
 function metroWeb(builder: PluginBuild, dir: string) {
-  builder.onResolve({ filter: /^react-native$/ }, ({ kind }) =>
-    builder.resolve('react-native-web', { kind, resolveDir: dir }),
+  // The stock Metro resolver gives the app one copy of each of its React singletons.
+  builder.onResolve(
+    {
+      filter:
+        /^(?:react|react-dom|react-native|react-native-web|react-native-unistyles|react-native-svg)(?:\/|$)/,
+    },
+    ({ path, kind, pluginData }) => {
+      if (pluginData === metroEmpty) return;
+      return builder.resolve(path === 'react-native' ? 'react-native-web' : path, {
+        kind,
+        resolveDir: dir,
+        pluginData: metroEmpty,
+      });
+    },
   );
   // Stock Metro stubs Node builtins on the web when there is no browser implementation.
   builder.onResolve({ filter: /^node:/ }, ({ path }) => {
@@ -107,12 +121,12 @@ export function bundleSurface(
   read: (file: string) => Promise<Buffer>,
   unproven: Set<string>,
 ) {
-  const { surface, registry, roots } = entry;
+  const { surface, registry, roots, routes } = entry;
   const app = surface === 'app';
   return build({
     absWorkingDir: root,
     stdin: {
-      contents: [registry, ...roots]
+      contents: [...new Set([registry, ...roots, ...routes])]
         .map((file, index) => `export * as __snapshotRoot${index} from ${JSON.stringify(file)};`)
         .join('\n'),
       resolveDir: root,
@@ -120,10 +134,13 @@ export function bundleSurface(
     bundle: true,
     format: 'esm',
     platform: 'browser',
-    conditions: app ? ['react-native'] : ['development', 'module'],
-    mainFields: app ? ['react-native', 'browser', 'main'] : undefined,
+    conditions: app ? [] : ['development', 'module'],
+    mainFields: app
+      ? ['browser', 'module', 'main']
+      : ['browser', 'module', 'jsnext:main', 'jsnext', 'main'],
     define: { 'import.meta.env.DEV': 'true', __DEV__: 'true' },
     jsx: 'automatic',
+    jsxDev: !app,
     ignoreAnnotations: true,
     loader: loaders,
     logLevel: 'silent',
@@ -137,7 +154,61 @@ export function bundleSurface(
     plugins: [surfacePlugin(catalog, entry, read, unproven)],
     resolveExtensions: app
       ? ['.web.tsx', '.web.ts', '.web.jsx', '.web.js', '.tsx', '.ts', '.jsx', '.js', '.json']
-      : undefined,
+      : ['.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json'],
     write: false,
   });
+}
+export type Imports = Metafile['inputs'][string]['imports'];
+export type SourceFiles = { read(file: string): Promise<Buffer> };
+
+export async function code(file: string, deps: SourceFiles, format?: 'esm') {
+  return (
+    await transform((await deps.read(file)).toString('utf8'), {
+      loader: loaders[extname(file).toLowerCase()],
+      jsx: 'preserve',
+      ...(format ? { format } : {}),
+    })
+  ).code;
+}
+
+// esbuild prints top-level import and export declarations at column zero. Check token ranges
+// too: identical lines inside a template literal are not declarations.
+export function reexports(source: string) {
+  const tokens = tokenize(source, true);
+  if (!tokens) return;
+  const pattern = /^export (\*|\{[\w$\s,]+}) from ("[^"\\\n]+");$/gm;
+  return [...source.matchAll(pattern)].filter(({ index }) => !inProse(tokens.prose, index));
+}
+
+/** Isolate initialization and re-export wiring without running the module. */
+export async function moduleEffects(file: string, deps: SourceFiles) {
+  const source = await code(file, deps, 'esm');
+  const original = (await deps.read(file)).toString('utf8');
+  const named = /\bexport\s*[{*]/.test(original) ? reexports(await code(file, deps)) : [];
+  const stars = reexports(source);
+  if (!named || !stars) return;
+  const tokens = tokenize(source, true);
+  if (!tokens) return;
+  const list = [...source.matchAll(/^export \{[\w$\s,]+};$/gm)].filter(
+    ({ index }) => !inProse(tokens.prose, index),
+  );
+  const body = source.split('');
+  for (const { index, 0: statement } of [...stars, ...list])
+    body.fill(' ', index, index + statement.length);
+  const { code: effects } = await transform(body.join(''), {
+    loader: 'jsx',
+    jsx: 'transform',
+    treeShaking: true,
+    ignoreAnnotations: true,
+    minifySyntax: true,
+  });
+  // A retained directive, declaration, or instruction is a shared effect.
+  return {
+    initializes: effects.split('\n').some((line) => !!line && !line.startsWith('import ')),
+    exports: [...named, ...list].map(([statement]) => statement),
+    defaultOnly:
+      !named.length &&
+      list.length === 1 &&
+      /^export \{\s+[\w$]+ as default\s+};$/.test(list[0]?.[0] ?? ''),
+  };
 }

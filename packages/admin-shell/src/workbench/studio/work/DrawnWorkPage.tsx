@@ -8,7 +8,7 @@ import { Icon } from '../../../components/Icon.tsx';
 import { Page } from '../../../components/Page.tsx';
 import { Place, WithHostSide } from '../frame/Place.tsx';
 import { Segmented } from '../frame/Segmented.tsx';
-import { ClashWarning, OneAtATime, Worktrees } from './FirstBuild.tsx';
+import { ClashWarning, OneAtATime, OtherWorktrees, Worktrees } from './FirstBuild.tsx';
 import { D, Mono, Row, Seal, Stack, strong, useTx } from './parts.tsx';
 import { Queue } from './Queue.tsx';
 import { Board } from './Swimlanes.tsx';
@@ -221,6 +221,7 @@ function WorkContent({
         <>
           {view.first.queue && <OneAtATime q={view.first.queue} />}
           <Worktrees list={view.first.worktrees} where={where} />
+          {!!view.first.others?.length && <OtherWorktrees list={view.first.others} />}
         </>
       )}
     </Stack>

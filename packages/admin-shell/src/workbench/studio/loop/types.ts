@@ -177,6 +177,8 @@ export interface ProtoSample {
     file: string;
     agent?: string;
     forYou?: boolean;
+    /** An AI approval (S4): the approver's model and reason; never a person's. */
+    ai?: { model?: string; reason: string };
   };
   comment: { component: string; screen: string; text: string };
   lanes: readonly Lane[];

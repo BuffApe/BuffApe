@@ -11,6 +11,15 @@ import { commit, fixtureEngine, git } from './test/autopilot-fixture.ts';
 import { snapshotStudio } from './test/autopilot-snapshot.ts';
 import { clearHostSaves, hostSaveFixture, viewer } from './test/host-save-fixture.ts';
 
+// S4: Autopilot's prototype approval goes through a fresh critique and approver turn; its own
+// tests are ai-approval*.test.ts and ui-autopilot-ai.test.ts. Here the approver approves.
+vi.mock('./commands/ui/autopilot-ai-approve.ts', () => ({
+  aiApprove: async () => ({
+    agent: 'claude',
+    ai: { model: 'sonnet-5.5', reason: 'Looks finished.' },
+  }),
+}));
+
 afterEach(clearHostSaves);
 vi.setConfig({ testTimeout: 30_000, hookTimeout: 30_000 });
 it.each(['saved', 'not_saved', 'pending'] as const)(

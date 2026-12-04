@@ -7,6 +7,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { findRoot } from '../../project.ts';
 import { printJson } from '../json.ts';
+import { contractSizeWarnings } from './contract-size.ts';
 import { journeyRoleWarnings } from './journey-roles.ts';
 import { missingReferences } from './references.ts';
 import { type DesignProblem, outsideComponents, rawValues } from './rules.ts';
@@ -34,7 +35,7 @@ export interface DesignCheckResult {
   /** The product's own components, by name. */
   components: string[];
   problems: DesignProblem[];
-  /** Advice that never fails the check: journeys that name no role. */
+  /** Advice that never fails the check: journeys that name no role, a contract grown too big. */
   warnings: string[];
 }
 
@@ -261,7 +262,7 @@ export async function designCheck(
     files: [...scanned.map((f) => fromRoot(root, f)), DESIGN, MANIFEST],
     components: components.map(componentName),
     problems,
-    warnings: await journeyRoleWarnings(root),
+    warnings: [...(await journeyRoleWarnings(root)), ...(await contractSizeWarnings(root))],
   };
 }
 

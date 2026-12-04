@@ -44,4 +44,37 @@ export const en = {
   'auto.revert':
     '{change} is on main, but no safe command to undo this kind of merge is known; look at main before continuing.',
   'auto.failed': 'the action could not be confirmed. Check its result before continuing.',
+  'auto.ai.floor':
+    'this version waits for a person: its report did not draw the floor for every scene.',
+  'auto.ai.selector':
+    'this version waits for a person: its report does not say whether the selector ran.',
+  'auto.ai.checks': 'this version waits for a person: a check in its report did not pass.',
+  'auto.ai.critique':
+    'this version waits for a person: design/critique.md does not review this commit.',
+  'auto.ai.p0': 'this version waits for a person: the critique names a P0.',
+  'auto.ai.agreement':
+    'this version waits for a person: the second selector turn added looks that were not drawn, or did not answer.',
+  'auto.ai.agent':
+    'this version waits for a person: the approver runs only with Claude Code or Codex ({agent} is set for validation and has no read-only turn).',
+  'auto.ai.codex-sandbox':
+    'this version waits for a person: Codex’s elevated Windows sandbox is not set up (set it up once in Codex, then try again).',
+  'auto.ai.ci': 'this version waits for a person: no approver turn runs in tests or CI.',
+  'auto.ai.launch': 'this version waits for a person: the approver turn could not start.',
+  'auto.ai.failed': 'this version waits for a person: the approver turn failed.',
+  'auto.ai.timeout':
+    'this version waits for a person: the approver turn took longer than {seconds} seconds.',
+  'auto.ai.shape': 'this version waits for a person: the approver answered out of shape.',
+  'auto.ai.builder':
+    'this version waits for a person: the approver could not prove it is not the agent that built the change.',
+  'auto.ai.declined': 'this version waits for a person: the approver declined ({reason}).',
+  'auto.ai.critic':
+    "this version waits for a person: the studio's critique turn for this report did not finish ({why}).",
+  'auto.ai.secret':
+    'this version waits for a person: the approver’s answer quoted a value from {file}, so it was dropped.',
+  'auto.ai.why.secret': 'its answer quoted a value from {file} and was dropped',
+  'auto.ai.why.ci': 'tests or CI',
+  'auto.ai.why.launch': 'it could not start',
+  'auto.ai.why.failed': 'it failed',
+  'auto.ai.why.timeout': 'it took too long',
+  'auto.ai.why.shape': 'its answer was out of shape',
 };

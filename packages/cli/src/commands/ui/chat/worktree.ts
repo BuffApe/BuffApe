@@ -1,5 +1,6 @@
+import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { mkdir, readdir } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { type PrototypeVersions, prototypeVersionsSchema } from '@buffcore/contracts/approvals';
 import type { Chat, Viewer } from '@buffcore/contracts/workbench';
@@ -18,12 +19,31 @@ const git = async (root: string, args: string[], maxBuffer = 1024 * 1024) =>
   (await hostGit(root, args, { maxBuffer })).trim();
 
 /**
- * A product's worktree (it has a lockfile) without its packages gets them. pnpm writes
- * node_modules/.modules.yaml only when an install finishes, so a failed one is tried again.
+ * A product's worktree (it has a lockfile) gets its packages when it has none, or when its
+ * lockfile or workspace file changed since its last install (a catch-up merged main's, say). pnpm
+ * writes node_modules/.modules.yaml only when an install finishes, so a failed one is tried again;
+ * ape then writes the hash of what it installed from in node_modules/.ape-lockfile.
  */
 async function installed(path: string, install: Install): Promise<void> {
+  if (!existsSync(join(path, 'pnpm-lock.yaml'))) return;
   const done = join(path, 'node_modules', '.modules.yaml');
-  if (existsSync(join(path, 'pnpm-lock.yaml')) && !existsSync(done)) await install(path);
+  const stamp = join(path, 'node_modules', '.ape-lockfile');
+  const want = await lockHash(path);
+  const had = await readFile(stamp, 'utf8').catch(() => undefined);
+  if (existsSync(done) && had === want) return;
+  await install(path);
+  // Written as a new file, never through a link left in its place; a failed write only means the
+  // next turn installs again.
+  await rm(stamp, { force: true })
+    .then(() => writeFile(stamp, want, { flag: 'wx' }))
+    .catch(() => {});
+}
+
+async function lockHash(path: string): Promise<string> {
+  const hash = createHash('sha256');
+  for (const name of ['pnpm-lock.yaml', 'pnpm-workspace.yaml'])
+    hash.update(name).update(await readFile(join(path, name)).catch(() => Buffer.alloc(0)));
+  return hash.digest('hex');
 }
 
 /**

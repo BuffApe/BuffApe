@@ -98,10 +98,17 @@ async function drawn(
   live: () => boolean,
   { animationWait, mediaWait, readyWait, onMedia }: Waits,
 ): Promise<boolean> {
+  // A lazy view still loading (`data-prototype-pending`) has not drawn yet.
   await frame.waitForFunction(
-    (lang) =>
-      document.documentElement.lang === lang &&
-      (document.getElementById('root')?.childElementCount ?? 0) > 0,
+    (lang) => {
+      const root = document.getElementById('root');
+      return (
+        document.documentElement.lang === lang &&
+        !!root &&
+        root.childElementCount > 0 &&
+        !root.querySelector('[data-prototype-pending]')
+      );
+    },
     locale,
     readyWait === undefined ? undefined : { timeout: readyWait },
   );

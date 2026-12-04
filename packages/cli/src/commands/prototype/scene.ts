@@ -16,10 +16,18 @@ import { describe, readText } from './readable.ts';
 import type { SnapshotHint } from './report.ts';
 import { freshLoadsAgree, type LastLook, lookEvidence, type SceneCheck } from './scene-check.ts';
 import type { LoadFailure } from './scene-errors.ts';
+import { addLayoutHints } from './scene-layout.ts';
 import { type FallbackCounter, LookMoveFailed, sceneLookLoader } from './scene-look.ts';
 import { renderScene, requireNoErrorOverlay, SceneTimeoutError } from './scene-render.ts';
+import type { SelectorRecord } from './selector.ts';
+import { drawnLooks, type Matrix, type MatrixReason } from './snapshot-matrix.ts';
 import type { SnapshotProgress } from './snapshot-progress.ts';
-import { type SceneRequestFacts, sceneRequests } from './snapshot-requests.ts';
+import {
+  type RequestCoverage,
+  type SceneRequestFacts,
+  sceneRequests,
+  settleRequests,
+} from './snapshot-requests.ts';
 import { shotName } from './snapshot-shots.ts';
 import { lookKey, photographed } from './snapshot-themes.ts';
 
@@ -48,10 +56,19 @@ export interface Run {
   session?: ReturnType<typeof browserSession> | undefined;
   requests?: SceneRequestFacts;
   onFallback?: FallbackCounter | undefined;
-  hasAsset?: ((scene: Scene, url: URL) => boolean) | undefined;
+  coversRequest?: RequestCoverage | undefined;
   saveScene?: SnapshotProgress['draw'] | undefined;
   /** The first full-run scene on each surface, even when that scene has already finished. */
   warmScenes?: ReadonlySet<string> | undefined;
+  /** The looks drawn (`snapshot-matrix.ts`); unset, the full matrix. */
+  matrix?: Matrix | undefined;
+  /** Why, and the shared inputs of the last full report, for `report.json`. */
+  matrixReason?: MatrixReason | undefined;
+  fullInputs?: string | undefined;
+  /** The selector (S3c): its record, the scenes it drew again and the looks it added, by scene. */
+  selector?: SelectorRecord | undefined;
+  redraw?: ReadonlySet<string> | undefined;
+  extraLooks?: ReadonlyMap<string, ReadonlySet<string>> | undefined;
   /** Only the screenshots, no checks: `--remake` making a committed report's screenshots again. */
   photosOnly?: boolean;
   /** How a server the run started itself ended, if it has: read before `.ape/dev.json`. */
@@ -80,6 +97,8 @@ interface Found {
   cut: string[];
   problems: PrototypeProblem[];
   hints: SnapshotHint[];
+  /** Layout hints (`scene-layout.ts`), apart from the font advice a late scene drops. */
+  layout?: SnapshotHint[];
   /** The color pairs already reported, by theme and mode. */
   pairs: Set<string>;
 }
@@ -92,18 +111,24 @@ export async function warmSurface(browser: Browser, scene: Scene, run: Run, sign
     scene.key,
     run.sceneTimeout,
     async (page) => {
-      if (run.requests) sceneRequests(page, run, scene);
+      const requests = run.requests && sceneRequests(page, run, scene);
       const look = { theme: run.product, mode: 'light', locale: run.first };
       await openScene(page, sceneUrl(run.urls[scene.surface], scene.key, look), run.first);
+      await requests?.finish();
     },
     signal,
     run,
   );
 }
 
+/** The facts a scene attempt has drawn with: a second attempt (a retry) is not tracked. */
+const attempts = new WeakSet<SceneRequestFacts>();
+
 /** One scene in every theme, mode and language: its screenshots and its problems. */
 export async function snapScene(browser: Browser, scene: Scene, run: Run, signal: AbortSignal) {
   const requests = run.requests ?? { apiCalls: false, untrackedRequests: false };
+  if (attempts.has(requests)) requests.untrackedRequests = true;
+  attempts.add(requests);
   const attempt = { ...run, requests };
   let moved = false;
   let started = performance.now();
@@ -127,8 +152,11 @@ export async function snapScene(browser: Browser, scene: Scene, run: Run, signal
     // Something an earlier look left behind changed a checked one: draw every look fresh.
     run.onFallback?.('scene');
     const { checks: _, ...fresh } = await drawScene(browser, scene, attempt, signal);
+    await settleRequests(requests);
     return { ...fresh, ...requests };
   }
+  // Every load's requests, check loads included, are checked against the scene's fingerprint.
+  await settleRequests(requests);
   return { ...drawn, ...requests };
 }
 
@@ -145,7 +173,7 @@ function drawScene(
     scene.key,
     run.sceneTimeout,
     async (page, advise) => {
-      sceneRequests(page, run, scene);
+      const requests = sceneRequests(page, run, scene);
       let moves = 0;
       const show = sceneLookLoader(page, onMove && run.onFallback, Boolean(onMove), () => {
         moves++;
@@ -168,49 +196,42 @@ function drawScene(
       const declared = run.photosOnly
         ? undefined
         : run.looks.find((theme) => theme.key === run.fontTheme);
-      for (const theme of run.looks) {
-        for (const mode of Object.keys(theme.color)) {
-          for (const locale of run.locales) {
-            const look = { theme: theme.key, mode, locale };
-            if (
-              run.photosOnly &&
-              !(locale === run.first && photographed(theme.key, mode, run.product))
-            )
-              continue;
-            const url = sceneUrl(run.urls[scene.surface], scene.key, look);
-            const mediaWait = late.length ? LATE_WAIT : undefined;
-            const before = moves;
-            const lateNow = await show(url, locale, mediaWait);
-            last = { look, url, mediaWait, late: lateNow };
-            const photoMoved =
-              moves > before && locale === run.first && photographed(theme.key, mode, run.product);
-            if (lateNow)
-              if (!late.length)
-                late.push({
-                  scene: scene.key,
-                  ...look,
-                  detail: t('prototype.mediaLate', {
-                    scene: scene.key,
-                    seconds: MEDIA_WAIT / 1000,
-                  }),
-                });
-            await checkLook(page, look, run, found).catch((error: unknown) => {
-              throw pageGone(error) ? new PageLoadError(String(error), { cause: error }) : error;
+      for (const { theme, mode, locale } of drawnLooks(run, scene.key)) {
+        const look = { theme: theme.key, mode, locale };
+        if (run.photosOnly && !(locale === run.first && photographed(theme.key, mode, run.product)))
+          continue;
+        const url = sceneUrl(run.urls[scene.surface], scene.key, look);
+        const mediaWait = late.length ? LATE_WAIT : undefined;
+        const before = moves;
+        requests.look();
+        const lateNow = await show(url, locale, mediaWait);
+        last = { look, url, mediaWait, late: lateNow };
+        const photoMoved =
+          moves > before && locale === run.first && photographed(theme.key, mode, run.product);
+        if (lateNow)
+          if (!late.length)
+            late.push({
+              scene: scene.key,
+              ...look,
+              detail: t('prototype.mediaLate', {
+                scene: scene.key,
+                seconds: MEDIA_WAIT / 1000,
+              }),
             });
-            if (photoMoved)
-              photo = { last, evidence: await lookEvidence(page, last, run, scene, checkLook) };
-            if (theme === declared) {
-              const details = await advise(
-                async (timeLeft) => (await watchFonts(page, scene.key, theme)?.(timeLeft)) ?? [],
-              );
-              if (!details) found.hints.length = 0;
-              else
-                for (const detail of details)
-                  found.hints.push({ scene: scene.key, ...look, detail });
-            }
-            await requireNoErrorOverlay(page);
-          }
+        await checkLook(page, look, run, found).catch((error: unknown) => {
+          throw pageGone(error) ? new PageLoadError(String(error), { cause: error }) : error;
+        });
+        if (photoMoved)
+          photo = { last, evidence: await lookEvidence(page, last, run, scene, checkLook) };
+        if (theme === declared) {
+          const details = await advise(
+            async (timeLeft) => (await watchFonts(page, scene.key, theme)?.(timeLeft)) ?? [],
+          );
+          if (!details) found.hints.length = 0;
+          else
+            for (const detail of details) found.hints.push({ scene: scene.key, ...look, detail });
         }
+        await requireNoErrorOverlay(page);
       }
       const { screenshots, cut, problems } = found;
       // A scene with a look moved in place proves its last look against a fresh load, and its
@@ -220,7 +241,8 @@ function drawScene(
         checks.push({ last, evidence: await lookEvidence(page, last, run, scene, checkLook) });
         if (photo && photo.last !== last) checks.push(photo);
       }
-      return { screenshots, cut, problems, hints: [...found.hints, ...late], checks };
+      const hints = [...found.hints, ...(found.layout ?? []), ...late];
+      return { screenshots, cut, problems, hints, checks };
     },
     signal,
     run,
@@ -252,6 +274,10 @@ export async function checkLook(
     const where = { surface, locale, first: run.first, data: found.data, intl: run.intl };
     for (const [check, detail] of pageProblems(measured, where))
       found.problems.push({ check, scene, theme, locale, detail });
+    // Layout doesn't change with the mode either; measured in the first language.
+    found.layout ??= [];
+    const shown = run.looks.find((t) => t.key === theme);
+    if (locale === run.first) await addLayoutHints(page, found.scene, shown, look, found.layout);
   }
   // A theme can change a box's size, so what sticks out is looked for in every mode.
   for (const detail of clippedEdges(measured.edges))

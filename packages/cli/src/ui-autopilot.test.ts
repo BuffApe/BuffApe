@@ -19,6 +19,14 @@ import {
 import { snapshotStudio } from './test/autopilot-snapshot.ts';
 import { brandDesign } from './test/brand-fixture.ts';
 
+// S4: the approver turn is its own tests' (ai-approval.test.ts); here it approves.
+vi.mock('./commands/ui/autopilot-ai-approve.ts', () => ({
+  aiApprove: async () => ({
+    agent: 'claude',
+    ai: { model: 'sonnet-5.5', reason: 'Looks finished.' },
+  }),
+}));
+
 const engines: ReturnType<typeof fixtureEngine>[] = [];
 beforeEach(() => vi.stubEnv('LC_ALL', 'en'));
 const studios: ReturnType<typeof snapshotStudio>[] = [];

@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import type { Surface } from '@buffcore/config';
 import { surfaceDir } from './export.ts';
+import { viteFsFile } from './vite-fs-path.ts';
 
 export interface LoadContext {
   root?: string | undefined;
@@ -59,9 +60,7 @@ export function loadLocation(root: string, input: string, context: LoadContext):
     const base = devRoot(context, input);
     if (!base) return url.origin;
     const pathname = decodeURIComponent(url.pathname);
-    const file = pathname.startsWith('/@fs/')
-      ? pathname.slice(5).replace(/^\/([a-z]:\/)/i, '$1')
-      : resolve(base, `.${pathname}`);
+    const file = viteFsFile(pathname) ?? resolve(base, `.${pathname}`);
     const path = relative(root, file);
     if (!isAbsolute(path) && path !== '..' && !path.startsWith(`..${sep}`) && existsSync(file))
       return path.replaceAll('\\', '/');

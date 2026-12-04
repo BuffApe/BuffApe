@@ -199,6 +199,25 @@ describe('Work from studio facts', () => {
     expect(state).toEqual(before);
   });
 
+  it('says why a merged worktree was kept and lists other worktrees read-only', () => {
+    const state = facts();
+    if (!state.work?.worktrees[2]) throw new Error('fixture');
+    state.work.worktrees[2].kept = 'inUse';
+    state.work.others = [
+      { path: '/repo/.ape/worktrees/W1', branch: 'w1/build' },
+      { path: '/repo/detached' },
+    ];
+    expect(studioStateSchema.parse(state).work?.others).toHaveLength(2);
+    const { container } = draw(state);
+    expect(container.textContent).toContain('Kept: a turn or another program is using it.');
+    const others = screen.getByText('Other worktrees', { selector: 'summary' });
+    expect(others.closest('details')?.open).toBe(false);
+    for (const text of ['w1/build', '/repo/.ape/worktrees/W1', 'No branch', 'ape worktrees clean'])
+      expect(screen.getAllByText(text).length).toBeGreaterThan(0);
+    const panel = others.closest('details') as HTMLElement;
+    expect(within(panel).queryByRole('button', { name: /remove|clean/i })).toBeNull();
+  });
+
   it('keeps worktree facts in a collapsed section and shows both clash ids', () => {
     const { container } = draw(facts());
     const worktrees = screen.getByText('Worktrees', { selector: 'summary' });

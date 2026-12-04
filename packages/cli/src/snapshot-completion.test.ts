@@ -12,6 +12,9 @@ import { snapshot } from './commands/prototype/snapshot-command.ts';
 import { recordVersion } from './commands/prototype/versions.ts';
 import { clearProducts, commit, git, product, put } from './test/change-environment-fixture.ts';
 
+// Each test runs several snapshots; at this machine's load one can pass 5 s.
+vi.setConfig({ testTimeout: 15_000 });
+
 const world = vi.hoisted(() => ({
   root: '',
   browser: '140',
@@ -148,7 +151,11 @@ it('completes the same report from multiple selections and Record accepts it', a
   expect(completed).toMatchObject({ problems: [], inputsFingerprint: first.inputsFingerprint });
   expect(completed.scene).toBeUndefined();
   expect(completed.scenes.map((scene) => scene.key)).toEqual(keys);
-  expect(completed.scenes[1]).toEqual(first.scenes[1]);
+  expect(completed.scenes[1]).toEqual({
+    ...first.scenes[1],
+    fingerprint: expect.stringMatching(/^[a-f0-9]{64}$/),
+  });
+  expect(completed.scenes[1]?.fingerprint).not.toBe(first.scenes[1]?.fingerprint);
   commit(world.root);
   expect((await record()).versions[0]).toMatchObject({ commit: head });
 }, 60_000);
@@ -196,6 +203,18 @@ it.each([
     'a retained screenshot with changed bytes',
     'screenshots could not be verified',
     () => writeFileSync(join(world.root, folder, 'healthy.fixture.png'), 'Changed picture'),
+  ],
+  [
+    'a reuse claim in the editable report without a committed ancestor',
+    'screenshots could not be verified',
+    () => {
+      const old = report();
+      const healthy = old.scenes.find((scene) => scene.key === 'healthy');
+      if (!healthy) throw new Error('Missing retained scene');
+      healthy.reusedFrom = 'aaaaaaa';
+      old.reuseReport = 'a'.repeat(40);
+      saveReport(old);
+    },
   ],
 ] as const)('keeps the rerun partial with %s', async (_case, reason, change) => {
   expect((await run()).code).toBe(1);
