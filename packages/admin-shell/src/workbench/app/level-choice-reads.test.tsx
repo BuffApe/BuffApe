@@ -1,7 +1,8 @@
-import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { levelHarness } from './test/level-harness.tsx';
 import { levelServer } from './test/level-server.ts';
+import { settle } from './test/settle.ts';
 
 // What the level surfaces say when a read reports unknown, after a partial save, for a viewer who
 // may not read the agents' file, and on the Brief page.
@@ -67,10 +68,10 @@ describe.each(['en', 'es'])('%s: levels the page cannot confirm', (locale) => {
       release = done;
     });
     mount(server);
-    await act(async () => {});
+    await settle();
     expect(screen.queryByRole('button', { name: barName })).toBeNull();
     expect(door()).toHaveLength(0);
-    await act(async () => release());
+    await settle(async () => release());
     const dialog = await openSheet();
     expect(row(dialog, 'effective')).toBe(t('studio.level.level.auto'));
   });
@@ -105,10 +106,10 @@ describe.each(['en', 'es'])('%s: levels the page cannot confirm', (locale) => {
     await waitFor(() => expect(server.committed).toBe('auto'));
     // The post-save refresh waits for the old read, then asks again with the new facts.
     expect(server.calls.mock.calls.filter(([path]) => path === '/api/studio')).toHaveLength(reads);
-    await act(async () => release());
+    await settle(async () => release());
     await within(dialog).findByText(t('studio.level.status.saved'));
     expect(row(dialog, 'effective')).toBe(t('studio.level.level.auto'));
-    await act(async () => {});
+    await settle();
     expect(row(dialog, 'committed')).toBe(t('studio.level.level.auto'));
     expect(row(dialog, 'effective')).toBe(t('studio.level.level.auto'));
     expect(within(dialog).getByText(t('studio.level.status.saved'))).toBeTruthy();
@@ -123,7 +124,7 @@ describe.each(['en', 'es'])('%s: levels the page cannot confirm', (locale) => {
     server.delay = 150;
     const seen = new Set<string | null | undefined>();
     for (let i = 0; i < 20; i++) {
-      await act(async () => new Promise((done) => setTimeout(done, 40)));
+      await settle(async () => new Promise((done) => setTimeout(done, 40)));
       seen.add(row(dialog, 'effective'));
     }
     expect([...seen]).toEqual([t('studio.level.level.auto')]);
@@ -187,7 +188,7 @@ describe.each(['en', 'es'])('%s: levels the page cannot confirm', (locale) => {
     const dialog = await openSheet();
     press(dialog, 'auto');
     await within(dialog).findByText(t('studio.level.status.refused'));
-    await act(async () => {});
+    await settle();
     expect(within(dialog).getAllByText(refusal)).toHaveLength(1);
     expect(screen.getAllByText(refusal)).toHaveLength(1);
   });
@@ -299,7 +300,7 @@ describe.each(['en', 'es'])('%s: levels the page cannot confirm', (locale) => {
       goTo('brief');
       press(dialog, 'auto');
       await within(dialog).findByText(t('studio.level.status.refused'));
-      await act(async () => {});
+      await settle();
       expect(refused.working).toBe('auto');
       expect(onAuto()).toBeNull();
     });

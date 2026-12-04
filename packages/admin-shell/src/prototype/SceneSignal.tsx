@@ -1,3 +1,4 @@
+import { SCENE_LOOK_ATTR, SCENE_LOOK_REUSABLE } from '@buffcore/contracts/prototype';
 import { useEffect, useLayoutEffect, useReducer, useRef } from 'react';
 import { SCENE_STATUS } from './scene-status.ts';
 
@@ -42,6 +43,16 @@ export function SceneSignal({ sceneKey, status }: { sceneKey: string; status: St
 }
 
 /** This sibling commits only when the view's Suspense/error boundary commits its content. */
-export function ReadySignal({ sceneKey }: { sceneKey: string }) {
+export function ReadySignal({ sceneKey, search }: { sceneKey: string; search: string }) {
+  useLayoutEffect(() => {
+    const html = document.documentElement;
+    html.setAttribute(SCENE_LOOK_ATTR, search);
+    // Any view can move in place: the snapshot checks each scene against a fresh load.
+    html.setAttribute(SCENE_LOOK_REUSABLE, '');
+    return () => {
+      html.removeAttribute(SCENE_LOOK_ATTR);
+      html.removeAttribute(SCENE_LOOK_REUSABLE);
+    };
+  }, [search]);
   return <SceneSignal sceneKey={sceneKey} status="ready" />;
 }

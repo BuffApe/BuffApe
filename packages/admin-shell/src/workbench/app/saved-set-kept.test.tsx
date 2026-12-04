@@ -1,9 +1,10 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { type SaveResult, studioActions } from './actions.ts';
 import type { SnapshotReply } from './prototype-snapshot.ts';
 import { ServedPrototype } from './ServedPrototype.tsx';
 import { LoopLocale, loopFacts } from './test/loop-fixture.tsx';
+import { settle } from './test/settle.ts';
 
 const source = { change: 'C-001', checkout: 'sample/notes', commit: 'a'.repeat(40), dirty: false };
 const path = 'prototype/snapshots/aaaaaaa/report.json';
@@ -54,7 +55,7 @@ describe('42b the reviewed file set survives the per-second poll', () => {
     const confirm = await screen.findByRole('button', { name: 'Save' });
     await waitFor(() => expect(confirm).toHaveProperty('disabled', false));
     for (let i = 0; i < 4; i++) {
-      await act(async () => {
+      await settle(async () => {
         f.poll();
         await new Promise((resolve) => setTimeout(resolve, 40));
       });

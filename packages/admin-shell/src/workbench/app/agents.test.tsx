@@ -1,7 +1,7 @@
 import { agentAssignmentSchema, type Chat, type StudioState } from '@buffcore/contracts/workbench';
 import { createI18n } from '@buffcore/i18n';
 import { I18nProvider } from '@buffcore/i18n/react';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { adminCatalog } from '../../i18n/index.ts';
 import { workbenchCatalog } from '../catalog.ts';
@@ -10,6 +10,7 @@ import { studioActions } from './actions.ts';
 import { agentRows, footLine, roleRows } from './agents.ts';
 import { newChatFor, openChatFor, panelFor } from './chat.ts';
 import { StudioApp } from './StudioApp.tsx';
+import { settle } from './test/settle.ts';
 
 const state: StudioState = {
   product: { name: 'Fixture', branch: 'fixture' },
@@ -134,7 +135,7 @@ describe('the live studio agent', () => {
     const { translator } = mount(f.fetch);
     const composer = await screen.findByRole('textbox', { name: 'About: Brief' });
     fireEvent.change(composer, { target: { value: 'These notes must survive' } });
-    await act(() => translator.instance.changeLanguage('es'));
+    await settle(() => translator.instance.changeLanguage('es'));
     expect((screen.getByRole('textbox', { name: /^Sobre:/ }) as HTMLTextAreaElement).value).toBe(
       'These notes must survive',
     );

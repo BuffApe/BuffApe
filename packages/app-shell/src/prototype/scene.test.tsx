@@ -1,6 +1,7 @@
 import { defineScenes } from '@buffcore/config';
+import { SCENE_LOOK_ATTR, SCENE_LOOK_CHANGE } from '@buffcore/contracts/prototype';
 import { themes } from '@buffcore/tokens';
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import { useLayoutEffect } from 'react';
 import { Appearance } from 'react-native';
 import { UnistylesRuntime } from 'react-native-unistyles';
@@ -59,6 +60,40 @@ function preview(keys: readonly string[]) {
 }
 
 describe('an app scene page', () => {
+  it('remounts the view for the whole query and applies the next look before marking it', () => {
+    const initialUrl = location.href;
+    const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    onTestFinished(() => {
+      history.replaceState(null, '', initialUrl);
+      scroll.mockRestore();
+    });
+    history.replaceState(null, '', '/_scene?key=sign-in');
+    const Scene = createScene({ scenes, views });
+    render(<Scene scene="sign-in" />);
+    const html = document.documentElement;
+    const input = screen.getByLabelText('Email');
+    input.focus();
+    expect(html.getAttribute(SCENE_LOOK_ATTR)).toBe('?key=sign-in');
+    const show = (query: string) =>
+      act(() => {
+        history.replaceState(history.state, '', query);
+        window.dispatchEvent(new Event(SCENE_LOOK_CHANGE));
+      });
+    show('?key=sign-in&ignored=1');
+    expect(input.isConnected).toBe(false);
+    const remounted = screen.getByLabelText('Email');
+    expect(remounted).not.toBe(input);
+    expect(document.activeElement).toBe(remounted);
+    expect(html.getAttribute(SCENE_LOOK_ATTR)).toBe(location.search);
+    show('?key=sign-in-big&theme=soft&mode=contrast&locale=ar-XB&scale=1.2');
+    expect(UnistylesRuntime.setTheme).toHaveBeenLastCalledWith('soft-contrast');
+    expect(UnistylesRuntime.getTheme('soft-contrast').scale).toBe(1.2);
+    expect(html.lang).toBe('ar-XB');
+    expect(html.dir).toBe('rtl');
+    expect(html.getAttribute(SCENE_LOOK_ATTR)).toBe(location.search);
+    expect(scroll).toHaveBeenCalledTimes(2);
+  });
+
   it('uses dark tokens in the first commit of a dark scene view', () => {
     const commits: string[] = [];
     const theme = UnistylesRuntime.themeName;

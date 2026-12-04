@@ -1,9 +1,10 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import en from '../studio/i18n/work.en.ts';
 import es from '../studio/i18n/work.es.json';
 import { StudioApp } from './StudioApp.tsx';
 import { LoopLocale, loopApi, loopFacts } from './test/loop-fixture.tsx';
+import { settle } from './test/settle.ts';
 
 function mount(locale: 'en' | 'es' = 'en', clash = false) {
   const state = loopFacts();
@@ -70,7 +71,7 @@ it.each(['en', 'es'] as const)(
       true,
     );
     const sent = f.fetch.mock.calls.filter(([path]) => path.endsWith('/send')).length;
-    await act(async () => {
+    await settle(async () => {
       fireEvent.keyDown(box, { key: 'Enter' });
     });
     expect(f.fetch.mock.calls.filter(([path]) => path.endsWith('/send'))).toHaveLength(sent);

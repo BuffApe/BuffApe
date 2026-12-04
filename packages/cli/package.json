@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/cli",
-  "version": "0.8.45",
+  "version": "0.8.46",
   "description": "The `ape` command: create, dev, migrate, seed, prototype, deploy and a local MCP server for coding agents.",
   "license": "Apache-2.0",
   "author": "BuffApe",

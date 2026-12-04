@@ -1,7 +1,8 @@
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { StudioApp } from './StudioApp.tsx';
 import { LoopLocale, loopApi, loopFacts } from './test/loop-fixture.tsx';
+import { settle } from './test/settle.ts';
 
 async function mount(locale = 'en', listChats = true) {
   window.history.replaceState(null, '', '#/brief');
@@ -67,7 +68,7 @@ describe('the loop uses the destination page chat', () => {
   it('shares chat creation across double presses and before summaries arrive', async () => {
     const f = await mount('en', false);
     const button = screen.getByRole('button', { name: 'Looks right. Make the plan' });
-    await act(async () => {
+    await settle(async () => {
       fireEvent.click(button);
       fireEvent.click(button);
     });

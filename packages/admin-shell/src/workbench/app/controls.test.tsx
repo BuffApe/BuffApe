@@ -60,19 +60,18 @@ function draw(page: StudioPage, mode?: string) {
     );
   }
   const result = render(<Harness />);
+  // draw() runs once per control swept, so it finds its controls cheaply (see named()).
   if (mode === 'release-ready')
-    fireEvent.change(screen.getByRole('textbox', { name: 'SSH destination' }), {
+    fireEvent.change(screen.getByLabelText('SSH destination'), {
       target: { value: 'owner@192.0.2.10' },
     });
-  if (mode === 'compare') fireEvent.click(screen.getByRole('button', { name: 'Compare' }));
+  if (mode === 'compare') fireEvent.click(named('Compare'));
   if (mode === 'comment') {
-    fireEvent.click(screen.getByRole('button', { name: 'Comment' }));
-    expect(screen.getByRole('button', { name: 'Send comment' })).toBeTruthy();
+    fireEvent.click(named('Comment'));
+    expect(named('Send comment')).toBeTruthy();
   }
-  if (mode === 'drift') {
-    expect(screen.getByRole('button', { name: 'Catch up' })).toHaveProperty('disabled', false);
-  }
-  if (mode === 'history') fireEvent.click(screen.getByRole('button', { name: 'Releases' }));
+  if (mode === 'drift') expect(named('Catch up')).toHaveProperty('disabled', false);
+  if (mode === 'history') fireEvent.click(named('Releases'));
   const scope = result.container;
   const spies = [post, go, step, send, dark, panel];
   return { ...result, scope, spies, step };
@@ -103,6 +102,20 @@ const enabled = (container: HTMLElement) =>
   );
 const name = (el: HTMLElement) =>
   el.getAttribute('aria-label') ?? el.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+
+/**
+ * The one button with this name. getByRole works out every element's accessible name and style:
+ * about 0.2 s a call on the prototype page here, seconds on a slow runner. Called once per control
+ * swept, it took the comment sweep past its timeout on GitHub's runners.
+ */
+function named(label: string) {
+  const found = [...document.body.querySelectorAll<HTMLButtonElement>('button')].filter(
+    (el) => name(el) === label,
+  );
+  const [only] = found;
+  if (!only || found.length > 1) throw new Error(`${found.length} buttons named ${label}`);
+  return only;
+}
 
 /** Selected tabs and sizes are exercised after selecting a sibling, so their change is observable. */
 function prepare(control: HTMLElement, container: HTMLElement) {

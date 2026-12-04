@@ -60,6 +60,7 @@ export interface SnapshotOptions {
   /** A linked worktree's run draws against a stand-in API: the report says so. */
   api?: 'stand-in' | undefined;
   serverExit?: Run['serverExit'];
+  onFallback?: Run['onFallback'];
   /** Scene pages open at once (`--pages`); undefined is `pagesFor` the cores and the free memory. */
   pages?: number | undefined;
   /** Keys of the scenes drawn before the others (the change's own); the report keeps its order. */
@@ -88,6 +89,7 @@ function runOf(options: SnapshotOptions): Run {
     commit,
     out: join(options.dir, commit),
     serverExit: options.serverExit,
+    onFallback: options.onFallback,
   };
 }
 

@@ -1,8 +1,9 @@
 import type { Chat } from '@buffcore/contracts/workbench';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { StudioApp } from './StudioApp.tsx';
 import { LoopLocale, loopFacts } from './test/loop-fixture.tsx';
+import { settle } from './test/settle.ts';
 
 const question = 'Which feels closer to your app, Warm or Bold?';
 const waiting = { question, at: '2026-12-01T10:00:00.000Z', turn: 'turn-1' };
@@ -77,7 +78,7 @@ it('quotes the question of this stepâ€™s own chat, two lines at most, and goes o
     expect(document.activeElement).toBe(box);
     expect(f.fetch.mock.calls.filter(([, init]) => init?.method === 'POST')).toEqual([]);
     fireEvent.change(box, { target: { value: 'Warm' } });
-    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Send' })));
+    await settle(async () => fireEvent.click(screen.getByRole('button', { name: 'Send' })));
     // The answer goes as the person wrote it: the agent already has its own question.
     expect(f.sent).toEqual(['Warm']);
     await waitFor(() => expect(banner()).toBeNull());
@@ -102,7 +103,7 @@ it('shows nothing while the turn runs, without a question, or for another stepâ€
   const elsewhere = fixture([chat('brief'), chat('plan', { waiting })]);
   ui = mount(elsewhere, '#/brief');
   await screen.findByRole('textbox', { name: 'About: Brief' });
-  await act(() => new Promise((resolve) => setTimeout(resolve, 100)));
+  await settle(() => new Promise((resolve) => setTimeout(resolve, 100)));
   expect(banner()).toBeNull();
   ui.unmount();
 });

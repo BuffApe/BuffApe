@@ -9,14 +9,17 @@ import {
   type BrowserContext,
   type BrowserContextOptions,
   chromium,
-  type Frame,
   type Page,
   type Request,
 } from 'playwright-core';
 import { accessDenied } from './access-denied.ts';
 import type { Size } from './checks.ts';
-import { MEDIA_WAIT, mediaReady } from './media-ready.ts';
+import { collectLoadedGarbage } from './loaded-garbage.ts';
+import type { MediaState } from './media-ready.ts';
+import { waitForScene } from './scene-ready.ts';
 import { SnapshotAccessRefused } from './snapshot-refused.ts';
+
+export { animationsDone, sceneFrames, waitForScene } from './scene-ready.ts';
 
 /**
  * The one command that installs the browser, anywhere (a product has no playwright-core of its
@@ -114,107 +117,8 @@ export async function openPage(browser: Browser, frame: Size, timeout = 120_000)
   }
 }
 
-/**
- * Runs inside the page (Playwright sends its source): paints two frames, then resolves when the
- * animations have finished, so a sheet fading in is not caught half way, or after `timeout` ms.
- * An animation that never ends (a spinner) is not waited for. Chromium paints no frame in a framed
- * page from another origin while it is off screen, so the wait for a paint ends after a second.
- */
-export async function animationsDone(timeout: number): Promise<void> {
-  const frames = () =>
-    new Promise((done) => {
-      requestAnimationFrame(() => requestAnimationFrame(done));
-      setTimeout(done, 1_000);
-    });
-  const end = performance.now() + timeout;
-  await frames();
-  while (performance.now() < end) {
-    const running = document
-      .getAnimations()
-      .filter(
-        (a) => a.playState === 'running' && a.effect?.getComputedTiming().endTime !== Infinity,
-      );
-    if (running.length === 0) return;
-    const wait = Math.max(end - performance.now(), 0);
-    await Promise.race([
-      Promise.allSettled(running.map((a) => a.finished)),
-      new Promise((done) => setTimeout(done, wait)),
-    ]);
-    await frames();
-  }
-}
-
-/** The longest `openScene` waits for animations to finish. */
-const ANIMATION_WAIT = 2_000;
-
-/** How long a scene page waits: for its animations, and for its fonts and pictures. */
-type Waits = { animationWait: number; mediaWait: number };
-
-/**
- * Wait until a scene page in this frame has drawn: the view rendered in the asked language, the
- * fonts and pictures loaded (`mediaReady`), two frames painted, and animations finished within
- * their allowance. The focused element is blurred first, so a field that autofocuses shows no
- * focus ring. True when fonts or pictures were still loading as their allowance ran out.
- */
-async function drawn(
-  frame: Frame,
-  locale: string,
-  live: () => boolean,
-  { animationWait, mediaWait }: Waits,
-): Promise<boolean> {
-  await frame.waitForFunction(
-    (lang) =>
-      document.documentElement.lang === lang &&
-      (document.getElementById('root')?.childElementCount ?? 0) > 0,
-    locale,
-  );
-  // An attempt that lost its page (a module failed, the page loaded again) does nothing more.
-  if (!live()) return false;
-  await frame.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
-  const ready = await frame.evaluate(mediaReady, mediaWait);
-  await frame.evaluate(animationsDone, animationWait);
-  return !ready;
-}
-
 /** A script or module of the page failed to load: a busy dev server dropping a request. */
 class ModuleLost extends Error {}
-
-/** The console can show an app scene in an iframe of its own. */
-export async function sceneFrames(page: Page, locale: string) {
-  const frames = await Promise.all(
-    (await page.$$('iframe')).map(async (iframe, index) => {
-      const src = new URL((await iframe.getAttribute('src')) ?? '', page.url());
-      if (src.pathname !== '/_scene') return;
-      const frame = await iframe.contentFrame();
-      if (frame) return { frame, index, locale: src.searchParams.get('locale') ?? locale };
-    }),
-  );
-  return frames.filter((entry) => entry !== undefined);
-}
-
-/**
- * Wait for the current scene and its framed scenes to finish drawing. True when a font or picture
- * was still loading as its allowance ran out: the page is shot as it is.
- */
-export async function waitForScene(
-  page: Page,
-  locale: string,
-  {
-    live = () => true,
-    animationWait = ANIMATION_WAIT,
-    mediaWait = MEDIA_WAIT,
-  }: {
-    live?: () => boolean;
-    animationWait?: number;
-    mediaWait?: number;
-  } = {},
-): Promise<boolean> {
-  const waits = { animationWait, mediaWait };
-  let late = await drawn(page.mainFrame(), locale, live, waits);
-  for (const entry of await sceneFrames(page, locale))
-    if (await drawn(entry.frame, entry.locale, live, waits)) late = true;
-  return late;
-}
 
 /**
  * Open the page (or load it again) and wait until it has drawn. A page whose script or module
@@ -226,6 +130,7 @@ async function show(
   locale: string,
   again: boolean,
   mediaWait?: number,
+  onMedia?: (media: MediaState) => void,
 ): Promise<boolean> {
   let lose = (_: Error) => {};
   const lost = new Promise<never>((_, reject) => {
@@ -246,6 +151,7 @@ async function show(
   page.on('requestfailed', watch);
   const drawing = (async () => {
     try {
+      await collectLoadedGarbage(page);
       await (again ? page.reload({ waitUntil: 'load' }) : page.goto(url, { waitUntil: 'load' }));
     } catch (error) {
       if (
@@ -255,7 +161,11 @@ async function show(
         throw new ConnectionRefused(url);
       throw error;
     }
-    return waitForScene(page, locale, { live, ...(mediaWait === undefined ? {} : { mediaWait }) });
+    return waitForScene(page, locale, {
+      live,
+      onMedia,
+      ...(mediaWait === undefined ? {} : { mediaWait }),
+    });
   })();
   // Whichever loses the race must not end the run as an unhandled rejection.
   drawing.catch(() => {});
@@ -279,13 +189,14 @@ export async function openScene(
   url: string,
   locale: string,
   mediaWait?: number,
+  onMedia?: (media: MediaState) => void,
 ): Promise<boolean> {
   try {
     try {
-      return await show(page, url, locale, false, mediaWait);
+      return await show(page, url, locale, false, mediaWait, onMedia);
     } catch (error) {
       if (!(error instanceof ModuleLost)) throw error;
-      return await show(page, url, locale, true, mediaWait);
+      return await show(page, url, locale, true, mediaWait, onMedia);
     }
   } catch (error) {
     // A bad iframe address is the scene's own mistake, not a load to try again.

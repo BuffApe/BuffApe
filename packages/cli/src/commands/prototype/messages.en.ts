@@ -66,6 +66,7 @@ export const en = {
   'prototype.remade': 'remade',
   'prototype.problems': '{count} problem(s)',
   'prototype.sceneResult': '  {title}: {result}{retry}',
+  'prototype.drawFallbacks': 'Full-page fallbacks: {looks} looks, {scenes} scenes.',
   'prototype.sceneFailed': 'Scene "{scene}" failed{retry}: {detail}',
   'prototype.serverUnavailable':
     'Server "{server}" is not answering for scene "{scene}". {status}.',

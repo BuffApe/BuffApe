@@ -1,5 +1,14 @@
 import { z } from 'zod';
 
+/** A rendered prototype scene's status, sent to its embedding window. */
+export const SCENE_STATUS = 'buffcore:prototype-scene';
+/** A snapshot asks the scene page to read its new query after history.replaceState. */
+export const SCENE_LOOK_CHANGE = 'buffcore:prototype-look-change';
+/** The exact URL query of the committed look. */
+export const SCENE_LOOK_ATTR = 'data-scene-look';
+/** The shell remounts its view for a look change; the snapshot checks each scene against a load. */
+export const SCENE_LOOK_REUSABLE = 'data-scene-look-reusable';
+
 /**
  * What a snapshot's `report.json` says the checks found (PROTOTYPE.md): written by `ape prototype
  * snapshot` and committed, read by whoever reviews a commit's prototype.

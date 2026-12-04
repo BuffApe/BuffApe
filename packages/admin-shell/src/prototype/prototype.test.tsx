@@ -1,8 +1,9 @@
+import { SCENE_LOOK_ATTR, SCENE_LOOK_CHANGE } from '@buffcore/contracts/prototype';
 import { type Catalog, checkCatalogs } from '@buffcore/i18n';
 import { useT } from '@buffcore/i18n/react';
 import { extendTheme, themes } from '@buffcore/tokens';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { createPrototype, type PrototypeScenes, prototypeCatalog } from './index.ts';
 
 const scenes: PrototypeScenes = {
@@ -88,6 +89,50 @@ function open(
 
 const frame = () => document.querySelector('iframe') as HTMLIFrameElement;
 const query = () => Object.fromEntries(new URL(frame().src, 'http://admin.test').searchParams);
+
+it('remounts a console look on a URL change and marks the committed query', () => {
+  const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+  onTestFinished(() => scroll.mockRestore());
+  const start = '?key=people&locale=en&mode=light';
+  open(`/_scene${start}`);
+  const html = document.documentElement;
+  const initial = screen.getByText('3 people');
+  expect(html.getAttribute(SCENE_LOOK_ATTR)).toBe(start);
+  const show = (query: string) =>
+    act(() => {
+      history.replaceState(history.state, '', query);
+      window.dispatchEvent(new Event(SCENE_LOOK_CHANGE));
+    });
+  show('?key=people&locale=ar-XB&mode=contrast');
+  expect(initial.isConnected).toBe(false);
+  expect(html.getAttribute(SCENE_LOOK_ATTR)).toBe(location.search);
+  expect(html.lang).toBe('ar-XB');
+  expect(html.dir).toBe('rtl');
+  expect(html.dataset.mode).toBe('contrast');
+  expect(scroll).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'instant' });
+  show('?key=missing&locale=en&mode=light');
+  expect(html.hasAttribute(SCENE_LOOK_ATTR)).toBe(false);
+});
+
+it('keeps the view mounted when the router changes the look of the same scene', () => {
+  window.history.replaceState(null, '', '/_scene?key=people&locale=en&mode=light');
+  const Prototype = createPrototype({
+    product: { name: 'demo', locales: ['en'] },
+    scenes,
+    views: { People },
+    theme: warm,
+    catalogs,
+  });
+  const view = render(<Prototype />);
+  const initial = screen.getByText('3 people');
+  const next = '?key=people&locale=en&mode=contrast';
+  history.replaceState(history.state, '', `/_scene${next}`);
+  view.rerender(<Prototype />);
+  // A remount of the whole look here made each router step about 80 ms slower.
+  expect(screen.getByText('3 people')).toBe(initial);
+  expect(document.documentElement.dataset.mode).toBe('contrast');
+  expect(document.documentElement.getAttribute(SCENE_LOOK_ATTR)).toBe(next);
+});
 
 describe('the prototype viewer', () => {
   it('lists the app, the app and admin scenes and the flows, and shows a chosen scene in its frame', () => {

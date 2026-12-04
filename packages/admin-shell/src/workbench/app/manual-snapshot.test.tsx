@@ -1,10 +1,11 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { type SaveResult, studioActions } from './actions.ts';
 import type { SnapshotReply } from './prototype-snapshot.ts';
 import { ServedPrototype } from './ServedPrototype.tsx';
 import { studioPost } from './studio-post.ts';
 import { LoopLocale, loopFacts } from './test/loop-fixture.tsx';
+import { settle } from './test/settle.ts';
 
 /** The list's one Save, once the ticked files' fingerprint is known. */
 async function saveShown(locale: string) {
@@ -222,7 +223,7 @@ describe.each(['en', 'es'])('%s served manual snapshot', (locale) => {
       if (dirty) expect(screen.queryByRole('button', { name: save })).toBeNull();
       else expect(screen.getByRole('button', { name: save })).toHaveProperty('disabled', false);
       fireEvent.click(screen.getByRole('button', { name: record }));
-      await act(async () => {});
+      await settle();
       const sent = () =>
         f.post.mock.calls.filter(
           ([path, body]) =>
@@ -233,7 +234,7 @@ describe.each(['en', 'es'])('%s served manual snapshot', (locale) => {
       expect(sent()).toEqual([]);
       if (!dirty) {
         fireEvent.click(screen.getByRole('button', { name: take }));
-        await act(async () => {});
+        await settle();
         expect(sent()).toEqual([
           [
             '/api/prototype/snapshot',
@@ -381,7 +382,7 @@ describe.each(['en', 'es'])('%s served manual snapshot', (locale) => {
       { ...source, checkout: 'other' },
     ]) {
       f.poll({ source, proof, status: 'passed' });
-      await act(async () => {});
+      await settle();
       expect(screen.getByRole('button', { name: record })).toHaveProperty('disabled', true);
     }
     f.poll({ source, proof: source, recordable: true, status: 'passed' });
@@ -489,7 +490,7 @@ it('ignores a late passing recheck after a newer poll invalidates proof', async 
   await waitFor(() =>
     expect(screen.getByRole('button', { name: 'Record version' })).toHaveProperty('disabled', true),
   );
-  await act(async () => finish(passed));
+  await settle(async () => finish(passed));
   expect(f.post.mock.calls.some(([path]) => path === '/api/run')).toBe(false);
   f.unmount();
 });
@@ -519,7 +520,7 @@ it('records after the reviewed save when the studio refreshes while the recheck 
       files: ['source.ts'],
     }),
   );
-  await act(async () => {
+  await settle(async () => {
     await new Promise((resolve) => setTimeout(resolve, 100));
   });
   f.poll(passed);

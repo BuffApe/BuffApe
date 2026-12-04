@@ -1,7 +1,8 @@
-import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { levelHarness } from './test/level-harness.tsx';
 import { levelServer } from './test/level-server.ts';
+import { settle } from './test/settle.ts';
 
 // FU36 fixes 10 and 11: the last save's answer (its words, its lifecycle) and the Brief page's
 // banner. The levels come only from reads; the answer is kept until the next save or until a
@@ -24,7 +25,7 @@ describe.each(['en', 'es'])('%s: the answer of the last level save', (locale) =>
   const polls = async (server: ReturnType<typeof levelServer>, count = 3) => {
     const at = reads(server);
     await waitFor(() => expect(reads(server)).toBeGreaterThanOrEqual(at + count));
-    await act(async () => {});
+    await settle();
   };
 
   it('W: a refusal says why under the status and on the bar, with the sheet closed, and Retry keeps it', async () => {
@@ -77,7 +78,7 @@ describe.each(['en', 'es'])('%s: the answer of the last level save', (locale) =>
     expect(within(dialog).getByText(t('studio.level.status.pending'))).toBeTruthy();
     fireEvent.keyDown(dialog, { key: 'Escape' });
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-    await act(async () => release());
+    await settle(async () => release());
     const cue = t('studio.level.bar.refused', { level: t('studio.frame.level.guide') });
     await waitFor(() => expect(bar()).toContain(cue));
     // A screen reader hears it too: the button is named by its level and the cue.
@@ -142,7 +143,7 @@ describe.each(['en', 'es'])('%s: the answer of the last level save', (locale) =>
         server.reset('guide');
         await waitFor(() => expect(within(dialog).queryByText(status)).toBeNull());
         server.reset('auto');
-        await act(async () => {});
+        await settle();
         await new Promise((done) => setTimeout(done, 120));
         expect(within(dialog).queryByText(status)).toBeNull();
       }
@@ -215,7 +216,7 @@ describe.each(['en', 'es'])('%s: the answer of the last level save', (locale) =>
       await waitFor(() => expect(server.working).toBe('guide'));
       // Restored before any read answers.
       server.working = 'auto';
-      await act(async () => release());
+      await settle(async () => release());
       await within(dialog).findByText(t('studio.level.status.refused'));
       await polls(server);
       refusalHolds(dialog, 'guide', 'auto');
@@ -332,7 +333,7 @@ describe.each(['en', 'es'])('%s: the answer of the last level save', (locale) =>
       await waitFor(() => expect(server.working).toBe('auto'));
       server.failRead = failed;
       hold = false;
-      await act(async () => release());
+      await settle(async () => release());
       await within(dialog).findByText(t('studio.level.status.refused'));
       // The refusal first shows beside the read made right after the save. When that read
       // fails, the levels held from before the save were dropped when it started: not confirmed.

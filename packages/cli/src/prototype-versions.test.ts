@@ -514,7 +514,7 @@ describe('one approval', () => {
     const record = await recordVersion(state.root, 'C-012', 'Later');
     expect(record.versions).toHaveLength(2);
     expect(record.approved?.version).toBe(1);
-  });
+  }, 15_000);
 
   it('marks the approved version in the terminal list', async () => {
     await recordVersion(state.root, 'C-012', 'First draft');
@@ -572,7 +572,7 @@ describe('one approval', () => {
     await approve('C-012', { version: '1' });
     expect(process.exitCode).toBe(1);
     expect(errors).toHaveBeenCalledWith('C-012 already approved at v2.');
-  });
+  }, 15_000);
 
   it('replaces a held approval with the newest version, keeping every version recorded', async () => {
     tty(true, true);
@@ -635,10 +635,11 @@ describe('one approval', () => {
     vi.spyOn(console, 'log').mockImplementation(() => {});
     await approve('C-012', { version: '1' });
     expect(readVersions(state.root, 'C-012').approved?.version).toBe(1);
-  });
+  }, 15_000);
 });
 
-describe('rule signatures at the terminal', () => {
+// Several real git commits each: past the 5 s default on a loaded machine.
+describe('rule signatures at the terminal', { timeout: 15_000 }, () => {
   it('records a signature, allows the next person to sign, and marks approval only when it holds', async () => {
     tty(true, true);
     await recordVersion(state.root, 'C-012', 'Draft');
@@ -911,7 +912,7 @@ describe('comparison and MCP', () => {
     });
     expect(compareVersions(state.root, 'C-012', 1).changes).toEqual(result.out.changes);
     expect(await command('compare', 'C-012', '99', '--json')).toMatchObject({ code: 1 });
-  });
+  }, 15_000);
 
   it('offers version, versions, compare and change-based data, with no approve tool', () => {
     const args = (name: string, input: Record<string, unknown>) => COMMAND_TOOLS[name]?.args(input);
@@ -963,7 +964,8 @@ describe('comparison and MCP', () => {
 // A record read as loose JSON, for the hand edits below.
 type Waiting = ReturnType<typeof JSON.parse>;
 
-describe('several changes from one snapshot', () => {
+// Several real git commits each: past the 5 s default on a loaded machine.
+describe('several changes from one snapshot', { timeout: 15_000 }, () => {
   const file = (change: string) => join(state.root, 'prototype', 'versions', `${change}.json`);
   const record = (...changes: string[]) =>
     command('version', ...changes, '--why', 'One snapshot', '--json');

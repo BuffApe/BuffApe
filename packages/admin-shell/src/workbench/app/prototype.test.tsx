@@ -1,10 +1,11 @@
 import type { Chat, StudioState } from '@buffcore/contracts/workbench';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { canApprove } from '../studio/loop/protoView.ts';
 import type { SaveResult } from './actions.ts';
 import { StudioRoot } from './mount.tsx';
 import { commentMessage, openPrototype, protoSample, protoView } from './prototype.ts';
+import { settle } from './test/settle.ts';
 
 const at = '2026-11-03T12:34:00.000Z';
 const commit = 'a'.repeat(40);
@@ -432,7 +433,7 @@ describe('versions, approval and comments in the served studio', () => {
           .some((element) => element.closest('[role="status"]')),
       ).toBe(true),
     );
-    await act(async () => {
+    await settle(async () => {
       await new Promise((done) => setTimeout(done, 60));
     });
     expect(

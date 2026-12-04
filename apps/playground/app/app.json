@@ -9,6 +9,7 @@
     "ios": { "bundleIdentifier": "com.buffape.playground", "supportsTablet": true },
     "android": { "package": "com.buffape.playground" },
     "web": { "bundler": "metro", "output": "single" },
+    "experiments": { "tsconfigPaths": false },
     "plugins": ["expo-router", "expo-secure-store", "expo-localization"]
   }
 }

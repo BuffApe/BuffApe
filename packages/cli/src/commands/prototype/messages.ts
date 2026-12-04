@@ -71,6 +71,7 @@ const es: typeof en = {
   'prototype.remade': 'regenerada',
   'prototype.problems': '{count} problema(s)',
   'prototype.sceneResult': '  {title}: {result}{retry}',
+  'prototype.drawFallbacks': 'Recargas completas: {looks} apariencias, {scenes} escenas.',
   'prototype.sceneFailed': 'La escena "{scene}" falló{retry}: {detail}',
   'prototype.serverUnavailable':
     'El servidor "{server}" no responde para la escena "{scene}". {status}.',

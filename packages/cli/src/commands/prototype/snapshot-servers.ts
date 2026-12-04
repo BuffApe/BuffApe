@@ -227,7 +227,10 @@ export function snapshotServers(
         throw new SnapshotRefused(t('prototype.installChanged'));
     },
     async verify() {
-      for (const [surface, child] of children) await owned(surface as 'admin' | 'app', child);
+      const checks = await Promise.allSettled(
+        [...children].map(([surface, child]) => owned(surface as 'admin' | 'app', child)),
+      );
+      for (const check of checks) if (check.status === 'rejected') throw check.reason;
     },
     kill,
     exit: (server) => exits.get(server),

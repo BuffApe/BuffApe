@@ -4,6 +4,13 @@ One section per release (a git tag). **Upgrade notes** list anything that breaks
 
 ## Unreleased
 
+## v0.8.46 (2026-12-03)
+
+- Prototype snapshots draw a scene's later looks in place, on the same page. Each scene starts in a fresh browser context and then checks its last look against a fresh load; when the picture or findings differ, the scene is drawn again with full loads. The terminal counts full-page fallbacks of looks and scenes. Every load now blurs a field that autofocuses late before the picture, so a scene's focus ring no longer depends on timing; this changes earlier pictures only where that ring came and went. A view that takes the focus back after the blur keeps it, as a plain load shows it. Limits: code above the scene page that reads the look or storage once at boot is not rechecked per look, and scenes whose pictures vary between loads always redraw fresh.
+- On Linux (and likely macOS), the app's first page after its Metro server starts (in `ape dev` and in a prototype snapshot's warm-up) no longer fails with HTTP 500 "Failed to collapse": a new product's `apps/app/app.json` turns off Expo's tsconfig `paths` resolver (`"experiments": { "tsconfigPaths": false }`), which tripped on the app's tsconfig extending the root one. No product tsconfig declares `paths`.
+
+  **Upgrade notes** (every product): on Linux (and likely macOS), add `"experiments": { "tsconfigPaths": false }` under `expo` in `apps/app/app.json`. Leave it out if your app relies on tsconfig `paths`.
+
 ## v0.8.45 (2026-12-03)
 
 - The studio's Prototype is a workspace: along the top, the change and its version (Compare, Approve), **Customer app | Console**, **Mobile | Tablet | Desktop** (Rotate for a tablet) and the tools **Select | Comment | Draw | Area**; on the left, **Journeys** (from `plan/journeys.md`, by who does them and in which app, joined to the journeys the running app plays; the open one lists its steps to jump to) and **Screens**, with the sample data at the foot; in the middle, the app in its device, zoomed to fit, with a line saying what you see and the step bar (Back, the step, Play, Next) under it. The console is a second frame at the stack's admin address: switching keeps each one's step and never reloads the other. The rail folds to its icons on this page. At phone width a phone's app takes the page (a tablet or a desktop is drawn in its bezel, zoomed to fit), the device choice shows as icons, and a bar sits at the app's foot (Journeys, Back, the step, Next, Changes); on a touch screen the Comment hint says tap. The preview's Try a journey and Preview options menus, the canvas's Full screen button and the drawn-only full-screen scenes are gone.

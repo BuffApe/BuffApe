@@ -189,8 +189,8 @@ it('withdraws a previous success signal when the runtime Suspense boundary hides
 it('renders no DOM node or snapshot markup for ReadySignal itself', async () => {
   const postMessage = vi.fn();
   vi.spyOn(window, 'parent', 'get').mockReturnValue({ postMessage } as unknown as Window);
-  const result = render(<ReadySignal sceneKey="console" />);
+  const result = render(<ReadySignal sceneKey="console" search="?key=console" />);
   expect(result.container.childNodes).toHaveLength(0);
-  expect(renderToStaticMarkup(<ReadySignal sceneKey="console" />)).toBe('');
+  expect(renderToStaticMarkup(<ReadySignal sceneKey="console" search="?key=console" />)).toBe('');
   await waitFor(() => expect(postMessage).toHaveBeenCalledWith(message('ready'), '*'));
 });

@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/modules",
-  "version": "0.8.45",
+  "version": "0.8.46",
   "description": "The BuffCore modules (identity, audit, events, AI gateway, content and more), one entry each.",
   "license": "Apache-2.0",
   "author": "BuffApe",

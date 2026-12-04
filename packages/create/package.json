@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/create",
-  "version": "0.8.45",
+  "version": "0.8.46",
   "description": "Create a BuffCore product with npm create @buffcore.",
   "license": "Apache-2.0",
   "author": "BuffApe",

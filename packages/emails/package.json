@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/emails",
-  "version": "0.8.45",
+  "version": "0.8.46",
   "description": "React Email layout and the core email templates for BuffCore.",
   "license": "Apache-2.0",
   "author": "BuffApe",

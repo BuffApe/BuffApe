@@ -1,9 +1,10 @@
 // One admin scene at /_scene?key&theme&mode&locale: only its view, with its sample props, in the
 // asked theme, mode and language. No sign-in and no API calls: the view gets everything as props.
+import { SCENE_LOOK_CHANGE } from '@buffcore/contracts/prototype';
 import { type Catalog, createI18n } from '@buffcore/i18n';
 import { I18nProvider, useT } from '@buffcore/i18n/react';
 import type { Theme } from '@buffcore/tokens';
-import { type ComponentType, useMemo } from 'react';
+import { type ComponentType, useLayoutEffect, useMemo, useState } from 'react';
 import { EmptyState } from '../components/states.tsx';
 import type { PrototypeScene } from './model.ts';
 import { PageLook } from './PageLook.tsx';
@@ -27,7 +28,23 @@ function Missing({ sceneKey }: { sceneKey: string }) {
   return <EmptyState icon="circle-help" title={t('admin.prototype.missing', { key: sceneKey })} />;
 }
 
-export function AdminScene({ scenes, views, theme, themes, catalogs, search }: AdminSceneProps) {
+export function AdminScene(props: AdminSceneProps) {
+  const [moved, setMoved] = useState<string>();
+  useLayoutEffect(() => {
+    const read = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      setMoved(window.location.search);
+    };
+    window.addEventListener(SCENE_LOOK_CHANGE, read);
+    return () => window.removeEventListener(SCENE_LOOK_CHANGE, read);
+  }, []);
+  // Only a move in place draws the look afresh, as a full load would. The router's own changes keep
+  // the page mounted and remount the view when the scene changes: remounting the whole look there
+  // made every scene the studio or a check steps through about 80 ms slower.
+  return <SceneLook {...props} key={moved} search={moved ?? props.search} />;
+}
+
+function SceneLook({ scenes, views, theme, themes, catalogs, search }: AdminSceneProps) {
   const params = new URLSearchParams(search);
   const key = params.get('key') ?? '';
   const locale = params.get('locale') ?? 'en';
@@ -45,7 +62,7 @@ export function AdminScene({ scenes, views, theme, themes, catalogs, search }: A
           {scene && View ? (
             <SceneBoundary key={key} sceneKey={key}>
               <View {...(scene.props as object)} />
-              <ReadySignal sceneKey={key} />
+              <ReadySignal sceneKey={key} search={search} />
             </SceneBoundary>
           ) : (
             <>

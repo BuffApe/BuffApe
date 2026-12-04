@@ -14,8 +14,10 @@ import { MEDIA_WAIT } from './media-ready.ts';
 import { t } from './messages.ts';
 import { describe, readText } from './readable.ts';
 import type { SnapshotHint } from './report.ts';
+import { freshLoadsAgree, type LastLook, lookEvidence, type SceneCheck } from './scene-check.ts';
 import type { LoadFailure } from './scene-errors.ts';
-import { renderScene, requireNoErrorOverlay } from './scene-render.ts';
+import { type FallbackCounter, LookMoveFailed, sceneLookLoader } from './scene-look.ts';
+import { renderScene, requireNoErrorOverlay, SceneTimeoutError } from './scene-render.ts';
 import type { SnapshotProgress } from './snapshot-progress.ts';
 import { type SceneRequestFacts, sceneRequests } from './snapshot-requests.ts';
 import { shotName } from './snapshot-shots.ts';
@@ -45,6 +47,7 @@ export interface Run {
   out: string;
   session?: ReturnType<typeof browserSession> | undefined;
   requests?: SceneRequestFacts;
+  onFallback?: FallbackCounter | undefined;
   hasAsset?: ((scene: Scene, url: URL) => boolean) | undefined;
   saveScene?: SnapshotProgress['draw'] | undefined;
   /** The first full-run scene on each surface, even when that scene has already finished. */
@@ -100,13 +103,57 @@ export async function warmSurface(browser: Browser, scene: Scene, run: Run, sign
 
 /** One scene in every theme, mode and language: its screenshots and its problems. */
 export async function snapScene(browser: Browser, scene: Scene, run: Run, signal: AbortSignal) {
+  const requests = run.requests ?? { apiCalls: false, untrackedRequests: false };
+  const attempt = { ...run, requests };
+  let moved = false;
+  let started = performance.now();
+  let result: Awaited<ReturnType<typeof drawScene>>;
+  try {
+    result = await drawScene(browser, scene, attempt, signal, () => {
+      moved = true;
+    });
+  } catch (error) {
+    signal.throwIfAborted();
+    if (!(error instanceof LookMoveFailed) && (!moved || error instanceof SceneTimeoutError))
+      throw error;
+    // The failed document may have changed storage or cookies. Replay the scene in a new
+    // context so its earlier full loads establish the same state as a run using only goto.
+    run.onFallback?.('scene');
+    started = performance.now();
+    result = await drawScene(browser, scene, attempt, signal);
+  }
+  const { checks, ...drawn } = result;
+  if (!(await freshLoadsAgree(browser, scene, attempt, signal, checks, started, checkLook))) {
+    // Something an earlier look left behind changed a checked one: draw every look fresh.
+    run.onFallback?.('scene');
+    const { checks: _, ...fresh } = await drawScene(browser, scene, attempt, signal);
+    return { ...fresh, ...requests };
+  }
+  return { ...drawn, ...requests };
+}
+
+function drawScene(
+  browser: Browser,
+  scene: Scene,
+  run: Run,
+  signal: AbortSignal,
+  onMove?: () => void,
+) {
   return renderScene(
     browser,
     run.frames[scene.frame],
     scene.key,
     run.sceneTimeout,
     async (page, advise) => {
-      const requests = sceneRequests(page, run, scene);
+      sceneRequests(page, run, scene);
+      let moves = 0;
+      const show = sceneLookLoader(page, onMove && run.onFallback, Boolean(onMove), () => {
+        moves++;
+        onMove?.();
+      });
+      let last: LastLook | undefined;
+      // The last photographed look drawn in place: its saved picture is checked as well.
+      let photo: SceneCheck | undefined;
       const found: Found = {
         scene,
         data: dataWords(scene.props),
@@ -131,7 +178,13 @@ export async function snapScene(browser: Browser, scene: Scene, run: Run, signal
             )
               continue;
             const url = sceneUrl(run.urls[scene.surface], scene.key, look);
-            if (await openScene(page, url, locale, late.length ? LATE_WAIT : undefined))
+            const mediaWait = late.length ? LATE_WAIT : undefined;
+            const before = moves;
+            const lateNow = await show(url, locale, mediaWait);
+            last = { look, url, mediaWait, late: lateNow };
+            const photoMoved =
+              moves > before && locale === run.first && photographed(theme.key, mode, run.product);
+            if (lateNow)
               if (!late.length)
                 late.push({
                   scene: scene.key,
@@ -144,6 +197,8 @@ export async function snapScene(browser: Browser, scene: Scene, run: Run, signal
             await checkLook(page, look, run, found).catch((error: unknown) => {
               throw pageGone(error) ? new PageLoadError(String(error), { cause: error }) : error;
             });
+            if (photoMoved)
+              photo = { last, evidence: await lookEvidence(page, last, run, scene, checkLook) };
             if (theme === declared) {
               const details = await advise(
                 async (timeLeft) => (await watchFonts(page, scene.key, theme)?.(timeLeft)) ?? [],
@@ -158,7 +213,14 @@ export async function snapScene(browser: Browser, scene: Scene, run: Run, signal
         }
       }
       const { screenshots, cut, problems } = found;
-      return { screenshots, cut, problems, hints: [...found.hints, ...late], ...requests };
+      // A scene with a look moved in place proves its last look against a fresh load, and its
+      // last photographed moved look when that is another one.
+      const checks: SceneCheck[] = [];
+      if (moves > 0 && last) {
+        checks.push({ last, evidence: await lookEvidence(page, last, run, scene, checkLook) });
+        if (photo && photo.last !== last) checks.push(photo);
+      }
+      return { screenshots, cut, problems, hints: [...found.hints, ...late], checks };
     },
     signal,
     run,
@@ -166,7 +228,7 @@ export async function snapScene(browser: Browser, scene: Scene, run: Run, signal
 }
 
 /** The scene page as it shows one look: photographed when it is reviewed, and checked. */
-async function checkLook(
+export async function checkLook(
   page: Page,
   look: { theme: string; mode: string; locale: string },
   run: Run,

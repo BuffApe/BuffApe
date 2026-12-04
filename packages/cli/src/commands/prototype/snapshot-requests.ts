@@ -19,7 +19,11 @@ const apiPath = (url: URL) => /^\/api(?:\/|$)/i.test(url.pathname);
 /** Context requests include iframes, workers and requests that fail before receiving a response. */
 export function sceneRequests(
   page: Page,
-  { urls, hasAsset, requests: found = { apiCalls: false, untrackedRequests: false } }: Run,
+  {
+    urls,
+    hasAsset,
+    requests: found = { apiCalls: false, untrackedRequests: false },
+  }: Pick<Run, 'urls' | 'hasAsset' | 'requests'>,
   scene: Scene,
 ) {
   const api = urls.api ? origin(new URL(urls.api)) : undefined;

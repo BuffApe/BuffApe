@@ -1,10 +1,11 @@
 import { existsSync, rmSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 import { FRAME_SIZES, type Scene, SURFACES } from '@buffcore/config';
 import { themes } from '@buffcore/tokens';
 import { expect, it, vi } from 'vitest';
 import * as bundle from './commands/prototype/snapshot-bundle.ts';
 import { loadScenes } from './commands/prototype/snapshot-command.ts';
+import * as dependencies from './commands/prototype/snapshot-dependencies.ts';
 import { plainData } from './commands/prototype/snapshot-hashes.ts';
 import { snapshotInputs } from './commands/prototype/snapshot-inputs.ts';
 
@@ -21,6 +22,18 @@ it('fingerprints real scenes with one walk per surface, through the shells and R
   });
   expect(sample).toHaveLength(4);
   const walk = vi.spyOn(bundle, 'bundleSurface');
+  const readDependencies = dependencies.snapshotDependencies;
+  const digested = new Set<string>();
+  vi.spyOn(dependencies, 'snapshotDependencies').mockImplementationOnce((...args) => {
+    const reader = readDependencies(...args);
+    return {
+      ...reader,
+      digest(file) {
+        digested.add(basename(file));
+        return reader.digest(file);
+      },
+    };
+  });
   const inputs = await snapshotInputs(
     root,
     sample,
@@ -40,6 +53,9 @@ it('fingerprints real scenes with one walk per surface, through the shells and R
   );
   expect(walk.mock.calls.map(([, , entry]) => entry.surface).sort()).toEqual(['admin', 'app']);
   expect([...inputs.fingerprints.keys()].sort()).toEqual(sample.map(({ key }) => key).sort());
+  expect([...digested]).toEqual(
+    expect.arrayContaining(['media-ready.ts', 'scene-look.ts', 'scene-ready.ts']),
+  );
   const results = await Promise.all(walk.mock.results.map(({ value }) => value));
   for (const [i, result] of results.entries()) {
     const surface = walk.mock.calls[i]?.[2].surface;

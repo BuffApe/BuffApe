@@ -433,7 +433,7 @@
       "children": []
     },
     {
-      "keys": ["...options", "commit", "report"],
+      "keys": ["...options", "commit", "onFallback", "report"],
       "children": []
     },
     {
@@ -499,6 +499,7 @@
         "design",
         "dirty",
         "environment",
+        "onFallback",
         "prepare",
         "progress",
         "runId",
@@ -591,6 +592,14 @@
     },
     {
       "keys": [],
+      "children": []
+    },
+    {
+      "keys": ["look", "scene"],
+      "children": []
+    },
+    {
+      "keys": ["looks", "scenes"],
       "children": []
     }
   ],

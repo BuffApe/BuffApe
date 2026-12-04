@@ -14,7 +14,7 @@ import { configuredSnapshotRedact } from '../ui/snapshot-redaction.ts';
 import { accessDenied } from './access-denied.ts';
 import { readModel } from './data.ts';
 import { MAX_SHOT_HEIGHT } from './full-shot.ts';
-import { t } from './messages.ts';
+import { number, t } from './messages.ts';
 import {
   newestReport,
   renderRetries,
@@ -22,6 +22,7 @@ import {
   shortCommit,
   unsavedWork,
 } from './report.ts';
+import type { FallbackCounter } from './scene-look.ts';
 import type { SceneSelection } from './scene-selection.ts';
 import { remakeScreenshots, takeSnapshot } from './snapshot.ts';
 import { SnapshotAccessRefused } from './snapshot-refused.ts';
@@ -52,7 +53,11 @@ export interface SnapshotFlags extends Pick<SetupFlags, 'ownFirst'> {
 }
 
 /** Snapshot (or remake) as the flags say; the screenshots, report and data model on disk. */
-async function snapshotted(flags: SnapshotFlags, hints: Set<string>): Promise<RawSnapshotResult> {
+async function snapshotted(
+  flags: SnapshotFlags,
+  hints: Set<string>,
+  onFallback: FallbackCounter,
+): Promise<RawSnapshotResult> {
   const servers: Servers = {};
   // A signal takes the run's servers down and frees its locks, then ends the process.
   const unhook = exitOnSignals(() => {
@@ -60,7 +65,7 @@ async function snapshotted(flags: SnapshotFlags, hints: Set<string>): Promise<Ra
     servers.locks?.release();
   });
   try {
-    return await drawn(flags, hints, servers);
+    return await drawn(flags, hints, servers, onFallback);
   } finally {
     unhook();
     await servers.own?.stop();
@@ -69,13 +74,13 @@ async function snapshotted(flags: SnapshotFlags, hints: Set<string>): Promise<Ra
 }
 
 /** `--remake`: the last committed snapshot's screenshots, drawn again. */
-async function remade(run: Setup): Promise<RawSnapshotResult> {
+async function remade(run: Setup, onFallback: FallbackCounter): Promise<RawSnapshotResult> {
   const { root, dir, scene, options } = run;
   requireCommitted(root, 'the screenshots are made again from the commit checked out');
   const report = await newestReport(root);
   if (!report) throw new Error('No snapshot here to make again: run ape prototype snapshot.');
   console.log(`Making the screenshots of snapshot ${report.commit} again:`);
-  const made = await remakeScreenshots({ ...options, commit: report.commit, report });
+  const made = await remakeScreenshots({ ...options, commit: report.commit, report, onFallback });
   const folder = relative(root, join(dir, report.commit)).replaceAll('\\', '/');
   const base = { folder, commit: report.commit, scene: scene ?? null, remade: true };
   return {
@@ -93,7 +98,7 @@ async function remade(run: Setup): Promise<RawSnapshotResult> {
 }
 
 /** The snapshot itself: every scene (or the ones asked for), then its report. */
-async function taken(run: Setup, commit: string) {
+async function taken(run: Setup, commit: string, onFallback: FallbackCounter) {
   const { root, own, servers, scene, checkout, urls } = run;
   const unsaved = unsavedWork(root);
   const design = await designState(root);
@@ -105,6 +110,7 @@ async function taken(run: Setup, commit: string) {
   return takeSnapshot({
     ...run.options,
     commit,
+    onFallback,
     checkCheckout: servers.own
       ? () => {
           checkout?.check();
@@ -136,16 +142,17 @@ async function drawn(
   flags: SnapshotFlags,
   hints: Set<string>,
   servers: Servers,
+  onFallback: FallbackCounter,
 ): Promise<RawSnapshotResult> {
   const run = await setup(flags, servers);
-  if (flags.remake) return remade(run);
+  if (flags.remake) return remade(run, onFallback);
   const { root, own, scene, picked, dir } = run;
   const commit = shortCommit(root, run.checkout?.head);
   const count = scene
     ? `scene ${Array.isArray(scene) ? scene.join(', ') : scene}`
     : `${run.scenes.scenes.length} scenes`;
   console.log(`Snapshot of ${count}:`);
-  const report = await taken(run, commit);
+  const report = await taken(run, commit, onFallback);
   if (own && !run.comp && report.scene === undefined && !report.problems.length)
     await shareShots(root, join(dir, commit), report);
   const selected = new Set(picked.map((scene) => scene.key));
@@ -223,7 +230,21 @@ function printNotes(
 /** `ape prototype snapshot`: needs `ape dev` running. Fails (exit 1) when a check fails. */
 export async function snapshot(flags: SnapshotFlags = {}): Promise<void> {
   const hints = new Set<string>();
-  const captured = await captureSnapshotCommand(() => snapshotted(flags, hints), findRoot);
+  const fallbacks = { look: 0, scene: 0 };
+  const countFallback: FallbackCounter = (kind) => {
+    fallbacks[kind]++;
+  };
+  const captured = await captureSnapshotCommand(
+    () => snapshotted(flags, hints, countFallback),
+    findRoot,
+  );
+  if (!flags.json && fallbacks.look + fallbacks.scene > 0)
+    console.log(
+      t('prototype.drawFallbacks', {
+        looks: number(fallbacks.look),
+        scenes: number(fallbacks.scene),
+      }),
+    );
   if (captured.kind !== 'passed') {
     printCommandFailure(captured, flags.json, console.log);
     const note = captured.kind === 'failed' && !flags.json ? cutNote(captured.metadata?.cut) : '';
