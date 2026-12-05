@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/payments",
-  "version": "0.8.47",
+  "version": "0.8.48",
   "description": "An extension: the product's plans and one-off payments through Stripe Checkout, the customer portal to change or cancel, failed payments in the console; test mode by default.",
   "license": "Apache-2.0",
   "author": "BuffApe",

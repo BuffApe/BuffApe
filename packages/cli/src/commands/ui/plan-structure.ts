@@ -1,4 +1,3 @@
-import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { FirstSurface } from '@buffcore/contracts/workbench';
 import { createI18n } from '@buffcore/i18n';
@@ -7,6 +6,7 @@ import { adminScreens, appScreens } from '../inventory-screens.ts';
 import { SURFACE_FIELD, SURFACE_LINE } from '../prototype/comp.ts';
 import { en } from './plan-structure.en.ts';
 import { es } from './plan-structure.es.ts';
+import { readInside } from './real-file.ts';
 
 export interface StructureRow {
   section: string;
@@ -207,13 +207,10 @@ export function parseStructure(text: string, screens?: readonly string[], change
 
 /** Reuse the inventory's discovery; no product code is loaded and no navigation is inferred. */
 export async function readStructure(root: string) {
-  const text = await readFile(join(root, 'plan/structure.md'), 'utf8').catch(
-    (error: NodeJS.ErrnoException) => {
-      if (error.code === 'ENOENT') return null;
-      throw error;
-    },
-  );
-  if (text === null) return null;
+  // Missing, or a link, hard link or junction leading out of the product: no structure to show.
+  const read = await readInside(join(root, 'plan/structure.md'), [root]);
+  if (!read) return null;
+  const text = read.bytes.toString('utf8');
   const [app, admin, planned] = await Promise.all([
     appScreens(root, root),
     adminScreens(root, root),

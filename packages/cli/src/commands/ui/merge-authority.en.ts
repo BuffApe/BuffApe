@@ -7,7 +7,14 @@ export const en = {
   'ui.merge.stopped':
     'The last merge of this change ended without an answer (the studio stopped). Merge again.',
   'ui.merge.pending': 'Waiting for the host to merge.',
-  'ui.merge.since': 'Waiting for the host to merge. Asked {at}.',
+  'ui.merge.since':
+    'Waiting for the host to merge. Asked {at}, {hours, plural, =0 {{minutes, plural, one {# minute} other {# minutes}}} one {# hour} other {# hours}} ago.',
+  'ui.merge.settleRefused': 'The host could not settle this merge request. Reason: {code}.',
+  'ui.merge.settleHeld':
+    'Autopilot merges are held, so the host could not settle this merge request.',
+  'ui.merge.withdrawn': 'The merge request was withdrawn. The change can be merged again.',
+  'ui.merge.notWithdrawn':
+    'There is no merge request to withdraw, or main already holds the change.',
   'ui.merge.refused': 'The host did not merge this change. Reason: {code}.',
   'ui.merge.error': 'The host merge could not be confirmed. Check its result before continuing.',
   'ui.merge.timeout': 'The host did not answer in time. Check its result before continuing.',

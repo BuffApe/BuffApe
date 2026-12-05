@@ -6,6 +6,12 @@ import type { StudioActions } from './actions.ts';
 /** The container passes these callbacks to WorkPage; views do not perform network requests. */
 export const workCallbacks = (actions: StudioActions) => ({ onMerge: actions.merge });
 
+/** Only an Autopilot wait can be withdrawn; a person's own merge request stays theirs. */
+export const withdrawable = (state: StudioState, change: string) =>
+  state.work?.merges?.some(
+    (entry) => entry.change === change && entry.kind === 'waiting' && entry.automatic,
+  ) === true;
+
 /**
  * Only the selected change's latest recorded version can satisfy coding's prerequisite, unless the
  * change's header says it has no screens: then it is ready with no version (the server's coding

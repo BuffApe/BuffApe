@@ -942,6 +942,36 @@ merge through Work or `ape change merge`. Hosted writers pass their final write 
 the same publication lock as a local automatic merge. A held automatic queue entry is withdrawn when
 publication is refused or a person merges it. A hosted Autopilot success must come through `publish`.
 
+**A queue that merges later settles through `settleHostMerge`.** `publish` lives in the hook's
+call, so a queue in another process cannot reach it. An Autopilot ask carries `claim`, a random
+secret for that one ask, given to the host; the studio's record keeps only its SHA-256 and compares
+in constant time. When its queue has merged the change, the host's own process calls
+`settleHostMerge(root, { change, head, claim, outcome: 'merged' })`, or `outcome: 'not_merged'` with
+a code when it gives up; no HTTP route reaches it. `outcome: 'check'` runs the same gate under the
+same lock, writes nothing and answers `{ status: 'ready' }` when a `merged` settle would pass now
+(main aside), so a queue checks just before its final write. It answers
+`{ status: 'merged' | 'not_merged' }`, or `{ status: 'refused', code, detail }` when the claim is
+not the waiting Autopilot claim for that change and head, the branch moved, Autopilot merges are
+held, the saved level is not Autopilot, `plan/agents.md` or the hold file changed since the ask
+(any edit counts, and any settle refused for that, `check` and `not_merged` too, withdraws the claim so Autopilot asks again), or (for `merged`) main
+does not hold that exact head; a record it cannot write answers `merge_record_failed`, and the
+host may call again, as for `merge_publication_lock` when the publication lock stays busy. A merged settlement records what
+`publish` records; the next read records the merge and starts the Snapshot. Main holding the head
+is not enough on its own: the host writes main, so that shows a write, not one that respected a
+person's hold.
+
+A waiting Autopilot claim ends, unless main already holds its head, when a person turns the hold on
+(`writeMergeHold`, under the hold's lock), changes the level away from Autopilot, presses Stop on
+that change's chat (also when Stop only asks to confirm and the person cancels), or withdraws it (`POST /api/merge/withdraw { change }`, right `build`, the merge preview's Withdraw
+button, shown only on an Autopilot wait, marked `automatic: true` in the read's `work.merges`). A person's own waiting merge is not withdrawn. Every wait shows how long it has waited.
+After any of these, the host's settle answers `merge_settle_unknown`: the host drops that queue
+entry and must not write main for it; to merge the change it waits for the studio to ask again
+(Autopilot after a later turn, or the person's Merge). A queue that runs `outcome: 'check'` just
+before its final write does not merge a claim already withdrawn; one withdrawn between the check
+and the write is still possible. If its queue merged the change anyway, the studio shows it
+as Git shows it, like a merge made at a terminal: the change reads as merged in Work, with no host
+line, receipt, Autopilot record or Snapshot; a person runs `ape prototype snapshot` on main.
+
 **The host owns the atomic queue decision and the live rights check.** It must reject stale heads
 and bases, and must not call `mergeOne` itself: BuffCore holds its lock. `merge` may be called
 again for the same change and head: on the next merge after a refusal or after main is rewound

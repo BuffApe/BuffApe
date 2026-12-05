@@ -159,6 +159,7 @@ describe('ape build server', () => {
       id: ID,
       commit: SHA,
       containers: [{ name: 'counter', image: `shop-counter:${SHA}`, id: CONTAINER_ID }],
+      systemPackages: {},
     });
     expect(release.here.save).not.toHaveBeenCalled();
     expect(release.calls).toHaveLength(5);
@@ -198,6 +199,7 @@ describe('ape build server', () => {
           id: ID,
           commit: SHA,
           containers: [{ name: 'counter', image: `shop-counter:${SHA}`, id: CONTAINER_ID }],
+          systemPackages: {},
         }),
       ],
     ]);
@@ -223,6 +225,7 @@ describe('ape build server', () => {
       id: ID,
       commit: SHA,
       containers: [],
+      systemPackages: {},
     });
     expect(f.here.buildFolder).not.toHaveBeenCalled();
   });
@@ -509,6 +512,7 @@ describe('portable image config digests', () => {
           {
             now: () => new Date('2026-11-03T00:00:00Z'),
             log: () => {},
+            readPackages: () => '',
             read: async () => `api=https://192.0.2.10\narch=amd64\ndeploy_key=${key}\n`,
             run: async (_command, input) => {
               const script = String(input);

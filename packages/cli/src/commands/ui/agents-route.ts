@@ -8,6 +8,7 @@ import { readAgentsFile, writeAgentsFile } from '../agents-file.ts';
 import { supportedChoices } from './chat/supported-choices.ts';
 import { modelForAgent } from './chat/turn-overrides.ts';
 import { factsChanged, mergeEvent } from './merge-events.ts';
+import { afterLevel } from './merge-withdraw.ts';
 import type { UiRoute } from './routes.ts';
 
 async function saveAssignment(root: string, { role, agent }: AgentAssignment, local: boolean) {
@@ -38,6 +39,7 @@ async function saveAssignment(root: string, { role, agent }: AgentAssignment, lo
   await writeAgentsFile(root, file);
   factsChanged('levels', 'unsaved');
   if (file.level !== 'auto') mergeEvent('level', root);
+  await afterLevel(root);
 }
 
 const queues = new Map<string, Promise<void>>();

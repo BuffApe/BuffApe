@@ -10,6 +10,7 @@ import { createGzip } from 'node:zlib';
 import type { ProductConfig } from '@buffcore/config';
 import { builtImage, containersOf } from '../services/compose.ts';
 import { stopTree } from '../ui/runner.ts';
+import { packagesFailed } from './system-packages.ts';
 
 /** The Dockerfile's name inside the build context (added to the commit's files). */
 export const DOCKERFILE = 'ape.Dockerfile';
@@ -167,12 +168,22 @@ export async function buildImages(
   where: { root: string; workspace: string; sha: string; platform: string },
   product: ProductConfig,
   { text, source }: { text: string; source: string },
-  { json, log, tag = source }: { json: boolean; log: (line: string) => void; tag?: string },
+  {
+    json,
+    log,
+    tag = source,
+    packages = [],
+  }: { json: boolean; log: (line: string) => void; tag?: string; packages?: readonly string[] },
 ) {
   const { root, workspace, sha, platform } = where;
   const image = `${product.name}:${tag}`;
   log('Building the image...');
-  await here.build(workspace, sha, text, image, platform, json);
+  try {
+    await here.build(workspace, sha, text, image, platform, json);
+  } catch (error) {
+    if (!packages.length) throw error;
+    throw new Error(`${(error as Error).message} ${packagesFailed(packages)}`);
+  }
   const containers = containersOf(product.processes).filter((c) => c.build);
   const tags = [image];
   for (const c of containers) {

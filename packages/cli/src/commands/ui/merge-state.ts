@@ -18,6 +18,12 @@ const shown = (at: string) =>
     new Date(at),
   );
 
+/** How long a wait has lasted, in whole minutes under two hours and whole hours after. */
+export const waited = (at: string, now = Date.now()) => {
+  const minutes = Math.max(0, Math.floor((now - Date.parse(at)) / 60_000));
+  return { minutes, hours: minutes < 120 ? 0 : Math.floor(minutes / 60) };
+};
+
 /**
  * Git's own "no" (a numeric exit code) is an answer; a Git that did not answer (a timeout, a
  * failed spawn) throws, so the read is unknown rather than a quiet change.
@@ -60,10 +66,11 @@ export async function mergeEntries(
       ...(!merged && timeout !== undefined && asksAgain(pending, timeout)
         ? { again: true as const }
         : {}),
+      ...(!merged && pending.automatic ? { automatic: true as const } : {}),
       at: pending.askedAt,
       detail: merged
         ? mergeT('ui.merge.observed', { head: pending.head.slice(0, 12) })
-        : mergeT('ui.merge.since', { at: shown(pending.askedAt) }),
+        : mergeT('ui.merge.since', { at: shown(pending.askedAt), ...waited(pending.askedAt) }),
     });
   }
   for (const done of record.outcomes) {

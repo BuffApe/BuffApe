@@ -55,6 +55,21 @@ const names = (root: string, processes: ProductProcess[] = [], env = block(4394)
   devProcesses(root, processes, env).map((p) => [p.name, p.command]);
 
 describe('ape dev', () => {
+  it("refuses .env's debugging options with hardening on, before starting anything", async () => {
+    fixture.root = product('buffcore.config.ts', 'src/server.ts');
+    writeFileSync(
+      join(fixture.root, 'buffcore.config.ts'),
+      "export default { name: 'fixture', hardening: { refuseDebugOptions: true } };",
+    );
+    writeFileSync(join(fixture.root, '.env'), 'NODE_OPTIONS=--inspect-brk=0\n');
+    vi.stubEnv('APE_DEV_SERVICES', 'external');
+    vi.stubEnv('NODE_OPTIONS', '');
+    vi.stubEnv('LC_ALL', 'en');
+    fixture.spawn.mockClear();
+    await expect(dev()).rejects.toThrow(".env's NODE_OPTIONS carries Node's debugging or dump");
+    expect(fixture.spawn).not.toHaveBeenCalled();
+  });
+
   it('records exits and logs one capped line with only that process’s last ten redacted lines', async () => {
     fixture.root = product('buffcore.config.ts', 'src/server.ts', 'src/jobs.ts');
     writeFileSync(

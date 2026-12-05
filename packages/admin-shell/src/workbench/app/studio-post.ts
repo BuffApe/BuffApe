@@ -111,7 +111,8 @@ export function studioPost(
           if (path === '/api/level') await read();
           return result;
         }
-        if (path === '/api/merge' && res.status === 409 && typeof result.detail === 'string') {
+        const mergeDoor = path === '/api/merge' || path === '/api/merge/withdraw';
+        if (mergeDoor && res.status === 409 && typeof result.detail === 'string') {
           await read();
           return result;
         }
@@ -146,7 +147,10 @@ function successfulNotice(
   setDetail: (update: (notice: Notice | undefined) => Notice | undefined) => void,
 ) {
   const sent = /^\/api\/chats\/([^/]+)\/send$/.exec(path)?.[1];
-  if (path === '/api/merge' && typeof result.detail === 'string')
+  if (
+    (path === '/api/merge' || path === '/api/merge/withdraw') &&
+    typeof result.detail === 'string'
+  )
     setDetail(() => ({
       text: result.detail as string,
       merge: status === 202 ? 'waiting' : 'outcome',
@@ -175,7 +179,9 @@ function failureNotice(
     text,
     chat: chatNotice(path),
     busy: path.endsWith('/send') && status === 409,
-    ...(path === '/api/merge' && status === 409 ? { merge: 'outcome' as const } : {}),
+    ...((path === '/api/merge' || path === '/api/merge/withdraw') && status === 409
+      ? { merge: 'outcome' as const }
+      : {}),
   };
 }
 

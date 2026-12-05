@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { defaultMergeTools, locked, type MergeResult, type MergeTools } from '../change-merge.ts';
 import type { MainPublicationCheck } from '../change-merge-delegate.ts';
 import {
@@ -101,6 +101,8 @@ async function requestMerge(
   checkMain?: MainPublicationCheck,
 ): Promise<MergeResult> {
   if (await alreadyMerged(root, facts)) return mergeWaiting();
+  // Autopilot's ask names itself to the host with a secret; the record keeps only its hash.
+  const secret = holdFile ? randomBytes(32).toString('base64url') : undefined;
   const claim: PendingMerge = {
     change: facts.change,
     head: facts.head,
@@ -109,7 +111,10 @@ async function requestMerge(
     // The base this merge verified, not a fresh read: a host merge landing meanwhile must not become
     // the claim's main, or the wait could never be observed (currentMerge checks main again).
     main: facts.base,
-    ...(holdFile && { automatic: true as const }),
+    ...(secret && {
+      automatic: true as const,
+      claimHash: createHash('sha256').update(secret).digest('hex'),
+    }),
   };
   if (holdFile && mergeHeld(holdFile)) return heldMerge(facts.head);
   if (!updateRecord(root, ask(saw, claim))) return mergeWaiting();
@@ -119,7 +124,7 @@ async function requestMerge(
         facts,
         signal,
         () => current() && artifact() && current() && !(holdFile && mergeHeld(holdFile)),
-        holdFile ? { root, path: holdFile, claim } : undefined,
+        holdFile && secret ? { root, path: holdFile, claim, secret } : undefined,
         current,
         checkMain,
       )

@@ -41,7 +41,9 @@ it('keeps the legacy delegated Autopilot candidate and permits an explicit Merge
     expect(host).toHaveBeenCalledTimes(2);
     for (const [input] of host.mock.calls) {
       const keys = ['base', 'candidate', 'change', 'checks', 'head', 'publish', 'signal', 'viewer'];
-      if (input.agent) keys.unshift('agent');
+      // Only Autopilot's call carries the settle claim (PM1); a person's Merge never does.
+      if (input.agent) keys.unshift('agent', 'claim');
+      keys.sort();
       expect(Object.keys(input).sort()).toEqual(keys);
       expect(git(f.root, 'show', '-s', '--format=%s', input.candidate)).toBe(
         `Merge commit '${f.head}' into HEAD`,

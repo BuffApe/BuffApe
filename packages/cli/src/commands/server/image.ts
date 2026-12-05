@@ -4,6 +4,7 @@
 // what the API's package depends on, and carries the admin console's files, and the web app's, for
 // the server to copy.
 import { createHash } from 'node:crypto';
+import { packagesLabel, systemPackageLines } from './system-packages.ts';
 
 /** Node 24.20.0, the newest 24 at least two weeks old when S32 was built, by its digest. */
 export const NODE_IMAGE =
@@ -42,6 +43,8 @@ export interface ImagePlan {
    * dependencies. A product installed from the registry runs BuffCore's built JavaScript.
    */
   sources?: boolean;
+  /** Debian packages the API's own programs need (`server.systemPackages`); none, no lines. */
+  systemPackages?: readonly string[];
 }
 
 /** A folder in the image: `/app` and the workspace path under it. */
@@ -65,7 +68,7 @@ ${store}
 
 /** The Dockerfile, without its label. */
 function body(plan: ImagePlan): string {
-  const { name, commit, pnpm, dirs, packages, sources } = plan;
+  const { name, commit, pnpm, dirs, packages, sources, systemPackages } = plan;
   return `# ${name}'s image, from ape deploy: the commit ${commit}, built on the developer's computer and
 # loaded on the server, never pushed to a registry. Only what the API's package depends on is
 # installed; the admin console and the web app are built in stages of their own and only their
@@ -96,7 +99,7 @@ FROM ${NODE_IMAGE}
 # No package manager in a release: it installs nothing, and deploy refuses development tooling.
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /opt/yarn-* \\
  && cd /usr/local/bin && rm -f npm npx corepack yarn yarnpkg
-COPY --from=${DOCKER_CLI_IMAGE} /usr/local/bin/docker /usr/local/bin/docker
+${systemPackageLines(systemPackages)}COPY --from=${DOCKER_CLI_IMAGE} /usr/local/bin/docker /usr/local/bin/docker
 COPY --from=api /src /app
 COPY --from=console /src/${dirs.admin}/dist ${CONSOLE_DIR}
 ${dirs.app ? `COPY --from=web ${WEB_DIR} ${WEB_DIR}\n` : ''}WORKDIR ${at('/app', dirs.product)}
@@ -107,15 +110,15 @@ USER node
 }
 
 /**
- * The Dockerfile and its source: a hash of everything the image is made from (the commit and the
- * versions above). The image carries it as a label, so deploy sees when the server
+ * The Dockerfile and its source: a hash of everything the image is made from (the commit, the
+ * versions above and the system packages). The image carries it as a label, so deploy sees when the server
  * already runs exactly this.
  */
 export function dockerfile(plan: ImagePlan): { text: string; source: string } {
   const text = body(plan);
   const source = createHash('sha256').update(text).digest('hex').slice(0, 16);
   return {
-    text: `${text}LABEL ape.product="${plan.name}" ape.source="${source}"\n`,
+    text: `${text}LABEL ape.product="${plan.name}" ape.source="${source}"${packagesLabel(plan.systemPackages)}\n`,
     source,
   };
 }

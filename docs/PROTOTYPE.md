@@ -207,6 +207,19 @@ hash) records the approval, its commit and signer in `prototype/versions/comp.js
 own commit (`prototype: approve the look`) as a version approval is, and refuses an agent. Agents'
 file tools, coding commands and merged branches cannot write it, and a record not made by that
 commit does not count.
+Under a host's approval authority (`createUiServer({ approval })`) **Approve the look** asks the host
+once, with `action: 'approve'` and the artifact `{ kind: 'comp', version: null, commit, fingerprint }`
+(the commit checked out, the comp report's hash). The host answers as for the other kinds: refuse
+with a code, accept with `approval: null` (pending), or return the approval, kind `comp`, whose
+signatures name that commit and fingerprint and the viewer, never an `agent` or `ai`; the studio
+records it in `comp.json` by its own approval commit, so the host writes nothing else. A caller with
+an agent or an AI approver is refused before the host is asked. The comp read then asks the host
+(`action: 'check'`, the artifact named by the record's first signature's commit) before it says
+approved; a refusal, error or 5-second timeout shows the look not approved, with the reason in
+`approvalRefusal`, which the page shows where the look waits. Comp pictures are read only from an
+opened regular file with one link whose real path (links and junctions followed) is inside the
+product's folder (a shot: inside the comp snapshot folder; a
+reference the person's own studio lists outside the folder keeps working there). On Linux the studio also checks the open file's own path (`/proc/self/fd`); on Windows and macOS it can only check the path again, so a local process that swaps a folder back and forth several times within microseconds of the read is a remaining race.
 A redrawn comp is a new look to approve. The prototype and critique skills treat the approved comp
 as the reference the scenes must match.
 

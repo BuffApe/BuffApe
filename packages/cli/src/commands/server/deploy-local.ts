@@ -11,6 +11,7 @@ import { deployScript, parseState, stateScript } from './deploy-script.ts';
 import { intakeWarnings } from './deploy-warnings.ts';
 import { SCRIPT_COMMAND } from './script.ts';
 import { here, type RemoteRead, type RemoteRun } from './ssh.ts';
+import { imagePackages, type PackageReader } from './system-packages.ts';
 
 export interface LocalDeployOptions {
   /** The approval file. */
@@ -23,6 +24,8 @@ export interface LocalDeployDeps {
   read?: RemoteRead;
   now?: () => Date;
   log?: (line: string) => void;
+  /** Reads the image's system packages (`system-packages.ts`); this machine's Docker when unset. */
+  readPackages?: PackageReader;
 }
 
 /** `ape deploy --local`. Answers how it ended, as `ape deploy` does. */
@@ -65,6 +68,13 @@ export async function deployLocal(
       ),
     );
     printIntakeWarnings(result.warnings, log);
+    // What the approved image holds, read by its ID once the deploy proved that is what runs; a
+    // failed read is said and leaves null, never a guess.
+    try {
+      result.systemPackages = await imagePackages(approval.image, deps.readPackages);
+    } catch (error) {
+      log(error instanceof Error ? error.message : String(error));
+    }
     log(`Deployed: ${state.api} runs the approved image and answers healthy.`);
     return end({ result: 'deployed' });
   } catch (error) {

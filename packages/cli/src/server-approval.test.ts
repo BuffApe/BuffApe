@@ -18,6 +18,7 @@ import {
 } from './commands/server/deploy-script.ts';
 import { SCRIPT_COMMAND } from './commands/server/script.ts';
 import { StepFailed } from './commands/server/ssh.ts';
+import { PACKAGES_LABEL, type PackageReader } from './commands/server/system-packages.ts';
 
 /** A made-up signing key, and its public half as the server's settings hold it. */
 function keys() {
@@ -95,7 +96,7 @@ describe('ape deploy --local', () => {
   /** A local deploy with the machine's shell stubbed: what it read and ran. */
   async function local(
     text: string | null,
-    opts: { key?: string; fails?: number; output?: string } = {},
+    opts: { key?: string; fails?: number; output?: string; readPackages?: PackageReader } = {},
   ) {
     const path = join(dir, `approval-${Math.random()}.json`);
     if (text !== null) writeFileSync(path, text);
@@ -107,6 +108,7 @@ describe('ape deploy --local', () => {
       {
         now: () => NOW,
         log: () => {},
+        readPackages: opts.readPackages ?? (() => ''),
         read: async (command, input) => {
           read.push(input);
           expect(command).toBe(SCRIPT_COMMAND);
@@ -135,6 +137,39 @@ describe('ape deploy --local', () => {
       image: IMAGE,
       error: null,
     });
+  });
+
+  it("records the approved image's system packages by its ID after the deploy, or null", async () => {
+    const asked: string[][] = [];
+    const readPackages = (args: string[]) => {
+      asked.push(args);
+      return args[0] === 'image' ? 'openssh-client\n' : 'openssh-client\t1:9.2p1-2+deb12u3\n';
+    };
+    const { result } = await local(file(), { readPackages });
+    expect(result.systemPackages).toEqual({ 'openssh-client': '1:9.2p1-2+deb12u3' });
+    expect(asked[0]).toEqual([
+      'image',
+      'inspect',
+      '--format',
+      `{{index .Config.Labels "${PACKAGES_LABEL}"}}`,
+      IMAGE,
+    ]);
+    expect(asked[1]).toContain('--pull=never');
+    expect(asked[1]).toContain(IMAGE);
+    // A refused or failed deploy reads nothing and records none: the ID check runs first.
+    for (const fails of [SCRIPT_EXIT.notApproved, SCRIPT_EXIT.rolledBack]) {
+      asked.length = 0;
+      const ended = await local(file(), { readPackages, fails });
+      expect(ended.result.systemPackages).toBeNull();
+      expect(asked).toEqual([]);
+    }
+    expect((await local(file())).result.systemPackages).toEqual({});
+    const down = await local(file(), {
+      readPackages: () => {
+        throw new Error('Cannot connect to the Docker daemon');
+      },
+    });
+    expect(down.result).toMatchObject({ result: 'deployed', systemPackages: null });
   });
 
   it('includes orphan warnings in local deploy results too', async () => {

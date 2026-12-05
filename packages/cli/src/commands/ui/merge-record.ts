@@ -67,7 +67,7 @@ export const ask =
       : undefined;
 
 /** A queued automatic result is observable only after its guarded write returned success. */
-const published =
+export const published =
   (claim: PendingMerge) =>
   (record: StudioRecord): StudioRecord | undefined =>
     record.pending.some((entry) => same(entry, claim))

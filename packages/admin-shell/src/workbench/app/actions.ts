@@ -124,6 +124,8 @@ export interface StudioActions {
   /** Sends a stopped turn's last message again, as the panel's Retry does. */
   retryTurn?: (chat: string) => Promise<unknown>;
   holdMerges?: (held: boolean) => Promise<unknown>;
+  /** Ends a wait the host never answered (a person's own choice). */
+  withdrawMerge?: (change: string) => Promise<unknown>;
   removeWorktree: (change: string) => Promise<unknown>;
   /** A fresh agent's turns: the review before Save and the critique (fresh.ts). */
   fresh?: FreshActions;
@@ -251,6 +253,7 @@ export function studioActions(
         }
       : undefined,
     holdMerges: (held) => post(workbenchApi.mergeHold, { held }),
+    withdrawMerge: (change) => post('/api/merge/withdraw', { change }),
     removeWorktree: (change) => post('/api/worktree', { change, action: 'remove' }),
     save: async (step, fingerprint, files, change) => {
       const answer = await post('/api/save', {

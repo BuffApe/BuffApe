@@ -157,3 +157,20 @@ it('never opens or lists a comp scene as the app screen', () => {
   expect(sample.proto.scenes.app).toBe('home');
   expect(sample.proto.others.map((other) => other.scene)).toEqual(['home']);
 });
+
+it("shows a host's refusal where the look waits, in the host's words (HC1)", () => {
+  render(
+    <LoopLocale locale="en">
+      <PrototypeComp
+        surface="desktop"
+        width={1440}
+        screens={screens}
+        references={[]}
+        approved={false}
+        why="Your host did not allow this approval."
+        onApprove={() => {}}
+      />
+    </LoopLocale>,
+  );
+  expect(screen.getByText('Your host did not allow this approval.')).toBeTruthy();
+});

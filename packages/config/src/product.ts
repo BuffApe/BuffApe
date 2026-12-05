@@ -4,8 +4,10 @@
  */
 import { z } from 'zod';
 import { type AgentLimits, agentProblems } from './agents.ts';
+import type { Hardening } from './debug-options.ts';
 import { type ExtensionGrant, grantProblems } from './extension-grants.ts';
 import { type ProductProcess, processProblems } from './processes.ts';
+import { type ServerConfig, serverProblems } from './server.ts';
 
 export type { ExtensionGrant } from './extension-grants.ts';
 
@@ -101,6 +103,8 @@ export interface ProductConfig {
   signIn?: SignInConfig;
   /** What runs beside the API: Node processes (a worker) and containers (`processes.ts`). */
   processes?: readonly ProductProcess[];
+  /** Debugging and dump options refused at start, and core dumps on a server (`debug-options.ts`). */
+  hardening?: Hardening;
   /** What machines (API keys, MCP clients) and agents may receive (CONNECT.md). */
   connect?: ConnectConfig;
   /**
@@ -118,6 +122,8 @@ export interface ProductConfig {
   agents?: AgentLimits;
   /** How the prototype shows its scenes (PROTOTYPE.md). */
   prototype?: PrototypeConfig;
+  /** What the server image holds beyond BuffCore's own: Debian system packages (`server.ts`). */
+  server?: ServerConfig;
 }
 
 export interface PrototypeConfig {
@@ -267,11 +273,14 @@ export function defineProduct(config: ProductConfig): ProductConfig {
     if (hours !== null && !(hours > 0)) problems.push(`${kind} sessions need a length above zero`);
   }
   problems.push(...processProblems(config.processes ?? []));
+  for (const [key, value] of Object.entries(config.hardening ?? {}))
+    if (typeof value !== 'boolean') problems.push(`hardening.${key} is true or false`);
   problems.push(...grantProblems(config.extensions ?? {}));
   problems.push(...catalogProblems(config.catalog));
   problems.push(...proxyProblems(config.trustedProxies));
   if (config.agents) problems.push(...agentProblems(config.agents));
   problems.push(...prototypeProblems(config.prototype));
+  problems.push(...serverProblems(config.server));
   if (problems.length > 0) {
     throw new ProductConfigError(
       `buffcore.config.ts:\n${problems.map((p) => `  ${p}`).join('\n')}`,

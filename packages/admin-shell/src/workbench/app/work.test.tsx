@@ -10,7 +10,7 @@ import { studioActions } from './actions.ts';
 import { StudioRoot } from './mount.tsx';
 import { StudioPages } from './pages.tsx';
 import { releaseProps } from './run.ts';
-import { workView } from './work.ts';
+import { withdrawable, workView } from './work.ts';
 
 /** What the Release page's post-merge snapshot row reads from this state. */
 const snapshotRow = (state: StudioState) =>
@@ -142,6 +142,21 @@ describe('Work from studio facts', () => {
     for (const tree of state.work?.worktrees ?? []) tree.merge = 'merged';
     state.runs['post-merge'] = { state: 'passed' };
     expect(workView(state).waiting).toHaveLength(1);
+  });
+  it("offers Withdraw only for Autopilot's wait, never for a person's own merge request", () => {
+    const state = facts();
+    const waiting = {
+      change: 'C-001',
+      head: 'a'.repeat(40),
+      kind: 'waiting' as const,
+      at: '2026-11-12T10:00:00.000Z',
+      detail: 'Waiting for the host to merge.',
+    };
+    if (state.work) state.work.merges = [waiting];
+    expect(withdrawable(state, 'C-001')).toBe(false);
+    if (state.work) state.work.merges = [{ ...waiting, automatic: true }];
+    expect(withdrawable(state, 'C-001')).toBe(true);
+    expect(withdrawable(state, 'C-002')).toBe(false);
   });
   it('offers a waiting change its Merge again only once the wait is marked old enough', () => {
     const state = facts();

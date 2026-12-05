@@ -22,7 +22,7 @@ import {
   stateScript,
 } from './commands/server/deploy-script.ts';
 import { intakeWarnings } from './commands/server/deploy-warnings.ts';
-import { composeFile, otherProducts } from './commands/server/files.ts';
+import { composeFile, hardeningMark, otherProducts } from './commands/server/files.ts';
 import { dockerfile } from './commands/server/image.ts';
 import { SCRIPT_COMMAND, setupScript } from './commands/server/script.ts';
 import { StepFailed, here as shellHere } from './commands/server/ssh.ts';
@@ -263,7 +263,7 @@ function stubbed(
     },
   };
   const said = (running: string) =>
-    `${answer(running)}${server.services ? `services=${server.services}\n` : ''}${server.commit ? `commit=${server.commit}\n` : ''}`;
+    `${answer(running)}${server.services ? `services=${server.services}\nhardening=${hardeningMark(undefined)}\n` : ''}${server.commit ? `commit=${server.commit}\n` : ''}`;
   const deps = {
     root: product,
     local: here,
@@ -879,6 +879,7 @@ describe('ape deploy', () => {
       'product',
       'commit',
       'image',
+      'systemPackages',
       'error',
       'warnings',
       'ms',

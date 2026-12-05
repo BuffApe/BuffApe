@@ -358,6 +358,7 @@ describe('the studio is the only page', () => {
         '/api/merge',
         '/api/merge/preview/:change',
         '/api/merge/hold',
+        '/api/merge/withdraw',
         '/api/worktree',
         '/api/save',
         '/api/approve',

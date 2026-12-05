@@ -12,6 +12,7 @@ import { ApprovalRefusal, approvalRule, signApproval } from '../approval-rules.t
 import { loadTheme } from '../design/sources.ts';
 import { themeHash } from '../design/state.ts';
 import { type ThemeSources, themeSources } from '../design/theme-sources.ts';
+import { readInsideSync } from './real-file.ts';
 
 export class BrandChanged extends ApprovalRefusal {}
 
@@ -39,7 +40,9 @@ export async function brandFingerprint(
 ): Promise<string> {
   const sources = snapshot?.sources ?? themeSources(root);
   const theme = snapshot?.theme ?? (await loadTheme(root, sources));
-  const design = readFileSync(join(root, 'design', 'DESIGN.md'), 'utf8').replace(/\r\n/g, '\n');
+  const read = readInsideSync(join(root, 'design', 'DESIGN.md'), [root]);
+  if (!read) throw new Error('design/DESIGN.md');
+  const design = read.toString('utf8').replace(/\r\n/g, '\n');
   const hash = createHash('sha256')
     .update(JSON.stringify({ theme: themeHash(theme), design, sources: sources.files }))
     .digest('hex');

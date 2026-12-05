@@ -1,13 +1,15 @@
 import { randomUUID } from 'node:crypto';
 import { lstatSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
 import { t } from '../change-merge.en.ts';
 import { lockText, mergeLockName, reclaimDeadLock } from '../change-merge-lock.ts';
 import { hostGit, hostGitSync, localGitEnv } from '../safe-git.ts';
 import { autoT } from './autopilot-person.ts';
 import { mergeHeldCode, mergeMessage } from './merge-authority.ts';
+import { withdrawWaiting } from './merge-claims.ts';
 import { mergeEvent } from './merge-events.ts';
+import { mergeHoldName } from './merge-hold-name.ts';
 
 export const heldMerge = (head?: string) => ({
   ok: false as const,
@@ -17,7 +19,7 @@ export const heldMerge = (head?: string) => ({
   head,
 });
 
-export const mergeHoldName = 'ape-autopilot-merge-hold';
+export { mergeHoldName };
 
 /** Both local and hosted Autopilot run the actual write inside this gate. */
 export function publishAutomatic<T>(
@@ -34,13 +36,23 @@ export function publishAutomatic<T>(
   });
 }
 
+/** Each product root seen per hold file: turning the hold on withdraws their waiting claims. */
+const holdRoots = new Map<string, Set<string>>();
+function known(root: string, common: string): string {
+  const path = join(common, mergeHoldName);
+  const roots = holdRoots.get(resolve(path)) ?? new Set<string>();
+  roots.add(resolve(root));
+  holdRoots.set(resolve(path), roots);
+  return path;
+}
+
 export function mergeHoldPath(root: string): string | undefined {
   try {
     const common = hostGitSync(root, ['rev-parse', '--path-format=absolute', '--git-common-dir'], {
       timeout: 10_000,
       env: localGitEnv,
     }).trim();
-    if (common) return join(common, mergeHoldName);
+    if (common) return known(root, common);
   } catch {
     // Git did not identify the repository. Its state cannot grant permission to merge.
   }
@@ -55,7 +67,7 @@ export async function mergeHoldPathAsync(root: string): Promise<string | undefin
         env: localGitEnv,
       })
     ).trim();
-    if (common) return join(common, mergeHoldName);
+    if (common) return known(root, common);
   } catch {
     // Git did not identify the repository. Its state cannot grant permission to merge.
   }
@@ -144,8 +156,12 @@ export async function mergePublication<T>(path: string, action: () => Promise<T>
   }
 }
 
+/**
+ * Turning the hold on withdraws, under the same lock, the waiting Autopilot claims of every product
+ * root this process has seen for the file (a settle also refuses a hold written after its ask).
+ */
 export async function writeMergeHold(path: string, held: boolean): Promise<void> {
-  await mergePublication(path, () => {
+  await mergePublication(path, async () => {
     const temporary = `${path}.${randomUUID()}.tmp`;
     try {
       writeFileSync(temporary, held ? 'on\n' : 'off\n', { flag: 'wx', mode: 0o600 });
@@ -154,6 +170,9 @@ export async function writeMergeHold(path: string, held: boolean): Promise<void>
     } finally {
       rmSync(temporary, { force: true });
     }
+    if (held)
+      for (const root of holdRoots.get(resolve(path)) ?? [])
+        await withdrawWaiting(root).catch(() => 0);
   });
 }
 

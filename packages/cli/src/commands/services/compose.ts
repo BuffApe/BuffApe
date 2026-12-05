@@ -34,7 +34,7 @@ function imageLines(product: string, c: ContainerProcess, where: Where): string[
 }
 
 /** One container's service. */
-function service(product: string, c: ContainerProcess, where: Where): string {
+function service(product: string, c: ContainerProcess, where: Where, coreDumps: boolean): string {
   const server = where === 'server';
   const count = c.count ?? 1;
   return [
@@ -53,6 +53,8 @@ function service(product: string, c: ContainerProcess, where: Where): string {
     `    mem_limit: ${c.size.memoryMb}m`,
     ...(server && count > 1 ? [`    scale: ${count}`] : []),
     ...(server ? ['    restart: unless-stopped'] : []),
+    // On a server a crash writes no core dump unless the product keeps them (hardening.coreDumps).
+    ...(server && !coreDumps ? ['    ulimits: { core: 0 }'] : []),
   ].join('\n');
 }
 
@@ -61,10 +63,11 @@ export function containerServices(
   product: string,
   processes: readonly ProductProcess[] | undefined,
   where: Where,
+  coreDumps = false,
 ): { services: string[]; volumes: string[] } {
   const containers = containersOf(processes);
   return {
-    services: containers.map((c) => service(product, c, where)),
+    services: containers.map((c) => service(product, c, where, coreDumps)),
     volumes: containers
       .filter((c) => c.volume)
       .map((c) => `  ${c.name}:\n    name: ${volumeName(product, c.name)}`),

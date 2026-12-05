@@ -9,6 +9,16 @@ const es: typeof en = {
   'build.server.name': '{name} no es un nombre aceptado por setup.',
   'build.server.inspect': 'No se pudo leer el ID de la imagen {image}.',
   'build.server.made': 'Imagen creada {image}: {id}',
+  'build.server.packages':
+    'buffcore.config.ts: {problems}. No se creó nada: corrige server.systemPackages y ejecútalo otra vez.',
+  'build.server.packagesFailed':
+    'La imagen no se creó. Instala paquetes del sistema ({names}): si la salida de arriba muestra un fallo de apt-get o de "ape: the system package", revisa esos nombres en Debian. No se crea ninguna imagen sin ellos.',
+  'build.server.versionsRun':
+    'No se pudieron leer las versiones de los paquetes del sistema en {image}: Docker dijo {cause}. ¿Está Docker en marcha y la imagen en esta máquina?',
+  'build.server.label':
+    'La etiqueta ape.system-packages de la imagen {image} nombra {name}, que no es un nombre de paquete de Debian: no se leyeron las versiones de sus paquetes del sistema.',
+  'build.server.versionsMissing':
+    '{name} no está instalado en {image} con ese nombre: nombra cada paquete del sistema por su propio nombre en Debian, no por uno que otro paquete provee.',
   'build.server.flags': '--local, --builder y --simulator son solo para ape build ios.',
   'build.server.platformOnly': '--platform es solo para ape build server.',
   'build.server.platform': 'solo server: la plataforma de la imagen (predeterminada: linux/amd64)',

@@ -6,11 +6,14 @@ import { List, Mono } from './parts.tsx';
 export function MergePreviewPanel({
   preview,
   onMerge,
+  onWithdraw,
   merging,
   stale,
 }: {
   preview: MergePreview | null | undefined;
   onMerge?: () => void;
+  /** Only while the host has not answered this change's merge request. */
+  onWithdraw?: () => void;
   merging: boolean;
   stale: boolean;
 }) {
@@ -50,6 +53,16 @@ export function MergePreviewPanel({
           onClick={onMerge}
         >
           {t('studio.work.merge.confirm')}
+        </Button>
+      )}
+      {onWithdraw && (
+        <Button
+          variant="secondary"
+          style={{ minBlockSize: 'var(--target)', minInlineSize: 'var(--target)' }}
+          disabled={merging}
+          onClick={onWithdraw}
+        >
+          {t('studio.work.merge.withdraw')}
         </Button>
       )}
     </>

@@ -7,6 +7,7 @@ import {
   stopBody,
 } from '@buffcore/contracts/workbench';
 import type { z } from 'zod';
+import { withdrawAutopilotClaims } from '../merge-withdraw.ts';
 import type { UiAnswer, UiRequest, UiRoute } from '../routes.ts';
 import { allowFolderRoute } from './allow-folder-route.ts';
 import { readSendBody } from './attachments.ts';
@@ -149,6 +150,8 @@ function stopRoute(engine: ChatEngine): UiRoute {
     forChat(engine, async (chat, request) => {
       const body = await parsedBody(request, stopBody);
       const result = await engine.stop(chat.id, body.confirm === true);
+      // Stop ends Autopilot's waiting merge for this change too (main not holding it).
+      if (chat.change) await withdrawAutopilotClaims(engine.root, [chat.change]).catch(() => 0);
       return result === 'confirm'
         ? {
             status: 202,

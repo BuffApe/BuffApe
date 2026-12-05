@@ -108,6 +108,7 @@ export default {
   'studio.work.merge.tooLarge': 'Some details are too large to preview.',
   'studio.work.merge.snapshot': 'When required, a prototype snapshot runs on main after merging.',
   'studio.work.merge.confirm': 'Merge change',
+  'studio.work.merge.withdraw': 'Withdraw merge request',
   'studio.work.version': 'Prototype version {version}',
   'studio.work.status.no-change': 'Choose a change first',
   'studio.work.status.missing': 'Create this change’s prototype',

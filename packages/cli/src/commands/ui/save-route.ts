@@ -9,6 +9,7 @@ import { autoProtection } from './autopilot-protection.ts';
 import { requestRefusal } from './host.ts';
 import { HostSaveRefusal, type SaveSource } from './host-save.ts';
 import { factsChanged, mergeEvent } from './merge-events.ts';
+import { afterLevel } from './merge-withdraw.ts';
 import type { UiRoute } from './routes.ts';
 import { reviewedStep, type SaveBody, saveBody } from './save-body.ts';
 import { saveBuildCompletion } from './save-build-completion.ts';
@@ -152,7 +153,10 @@ export async function studioSave(
     if (body.step === 'level') factsChanged('levels');
     // Automatic saves already wake parked work when their turn finishes.
     if (!automatic && result.ok) {
-      if (body.step === 'level' && effectiveLevel(root) !== 'auto') mergeEvent('level', root);
+      if (body.step === 'level' && effectiveLevel(root) !== 'auto') {
+        mergeEvent('level', root);
+        await afterLevel(root);
+      }
       mergeEvent('save', root);
     }
     return result;

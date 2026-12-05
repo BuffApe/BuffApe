@@ -37,6 +37,13 @@ export interface DeployResult {
   commit: string | null;
   /** The image's ID (`sha256:…`): the one built, or the one approved; null when none was. */
   image: string | null;
+  /**
+   * The system packages' installed versions in the image deployed (`server.systemPackages`), by
+   * name: `{}` for none. `--local` reads them from the approved image (its label names the list);
+   * `unchanged` from the image this computer built last time, when still here. Null when they
+   * couldn't be read, or nothing was built (refused).
+   */
+  systemPackages: Record<string, string> | null;
   /** What went wrong, in a sentence; null when it worked. */
   error: string | null;
   /** Unrevoked key counts (expired too), or an explicit unchecked warning; no credentials. */
@@ -53,6 +60,7 @@ export function tracking() {
     product: '',
     commit: null,
     image: null,
+    systemPackages: null,
     error: null,
     warnings: [{ kind: 'intake-unchecked' }],
     ms: 0,

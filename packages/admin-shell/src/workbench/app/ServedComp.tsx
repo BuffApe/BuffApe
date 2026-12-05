@@ -32,6 +32,7 @@ export function useServedComp(
       references={reply.references.map((name) => (name ? pictures[name] : undefined))}
       approved={reply.approved}
       approvedBy={reply.approval?.signatures[0]?.by}
+      why={reply.approvalRefusal}
       needsRight={needsRight}
       result={signing.result}
       onApprove={

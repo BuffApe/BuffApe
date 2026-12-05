@@ -21,6 +21,7 @@ import { backupKey } from '@buffcore/modules/ops';
 import type { StorageEnv } from '@buffcore/storage';
 import { findRoot, loadProduct } from '../../project.ts';
 import { apiFolder, composeFile } from '../dev.ts';
+import { refuseDebugStart } from '../hardening.ts';
 import { surfaceDir } from '../prototype/export.ts';
 import { containersOf } from '../services/compose.ts';
 import { deployKey } from './approval.ts';
@@ -158,6 +159,7 @@ export async function planFor(
     services,
     ...(containers.length ? { containers } : {}),
     push: isEnabled(product, 'push'),
+    ...(product.hardening ? { hardening: product.hardening } : {}),
     ...(surfaceDir(root, 'app') ? { web: true } : {}),
   };
 }
@@ -173,6 +175,8 @@ export function settingsFor(path: string, plan: ServerPlan) {
     );
   }
   const file = parseEnv(readFileSync(path, 'utf8')) as Record<string, string | undefined>;
+  // The services read NODE_OPTIONS from this file before any code runs: refused before it is written.
+  refuseDebugStart(plan.hardening, { [path]: file.NODE_OPTIONS });
   const missing = BUCKET.filter((key) => !file[key]);
   if (missing.length)
     throw new Error(

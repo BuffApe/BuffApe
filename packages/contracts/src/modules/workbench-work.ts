@@ -58,6 +58,8 @@ export const workFactsSchema = z.object({
         kind: z.enum(['waiting', 'merged', 'refused']),
         /** A wait that has outlasted the ask: an explicit Merge may ask the host once more. */
         again: z.literal(true).optional(),
+        /** An Autopilot wait, which a person may withdraw; absent on a person's own merge. */
+        automatic: z.literal(true).optional(),
         at: z.iso.datetime(),
         detail: z.string(),
       }),

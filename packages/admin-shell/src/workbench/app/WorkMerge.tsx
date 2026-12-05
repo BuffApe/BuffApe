@@ -10,11 +10,13 @@ export function WorkMerge({
   revision,
   read,
   merge,
+  withdraw,
 }: {
   change: string;
   revision: string;
   read: NonNullable<StudioActions['previewMerge']>;
   merge?: StudioActions['merge'];
+  withdraw?: StudioActions['withdrawMerge'];
 }) {
   const [shown, show] = useState<{ revision: string; preview: MergePreview | null }>();
   const [merging, setMerging] = useState(false);
@@ -34,12 +36,21 @@ export function WorkMerge({
       setMerging(false);
     }
   };
+  const end = async () => {
+    setMerging(true);
+    try {
+      await withdraw?.(change);
+    } finally {
+      setMerging(false);
+    }
+  };
   return (
     <MergePreviewPanel
       preview={shown?.preview}
       stale={shown !== undefined && shown.revision !== revision}
       merging={merging}
       onMerge={merge && confirm}
+      onWithdraw={withdraw && end}
     />
   );
 }

@@ -4,6 +4,7 @@ import { personForTurn } from './chat/person.ts';
 import { hostT, levelElsewhere } from './host.ts';
 import { publishSave } from './host-save.ts';
 import { factsChanged, mergeEvent } from './merge-events.ts';
+import { afterLevel } from './merge-withdraw.ts';
 import type { UiRoute } from './routes.ts';
 import { studioSave } from './save-route.ts';
 
@@ -49,6 +50,7 @@ export function levelRoute(root: string): UiRoute {
             }
           : undefined,
       );
+      if (level !== 'auto') await afterLevel(target);
       return { status: result.ok ? 202 : 409, body: result };
     },
   };

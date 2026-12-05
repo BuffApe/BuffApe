@@ -207,8 +207,8 @@ describe('the comp page reads', () => {
       },
     ]);
     const shot = await compPicture(root, 'screen-1-dark');
-    expect(readFileSync(shot ?? '', 'utf8')).toBe('comp/list:dawn.dark');
-    expect(readFileSync((await compPicture(root, 'reference-0')) ?? '', 'utf8')).toBe('ref');
+    expect(String(shot?.bytes)).toBe('comp/list:dawn.dark');
+    expect(String((await compPicture(root, 'reference-0'))?.bytes)).toBe('ref');
     expect(await compPicture(root, 'reference-1')).toBeUndefined();
     expect(await compPicture(root, '../report.json')).toBeUndefined();
   });
@@ -292,7 +292,7 @@ it('a host shows only reference pictures inside the product folder; the local st
     expect((await compReply(root)).references).toEqual(['reference-0', 'reference-1']);
     expect((await compReply(root, true)).references).toEqual([null, 'reference-1']);
     expect(await compPicture(root, 'reference-0', true)).toBeUndefined();
-    expect(readFileSync((await compPicture(root, 'reference-1', true)) ?? '', 'utf8')).toBe('near');
+    expect(String((await compPicture(root, 'reference-1', true))?.bytes)).toBe('near');
   } finally {
     rmSync(outside, { recursive: true, force: true });
   }

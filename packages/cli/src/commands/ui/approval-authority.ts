@@ -95,7 +95,9 @@ export function approvalBound(
       (s) =>
         s.fingerprint !== artifact.fingerprint ||
         (s.agent !== undefined &&
-          (approval.rule !== undefined || !['brand', 'prototype'].includes(approval.kind))),
+          (approval.rule !== undefined || !['brand', 'prototype'].includes(approval.kind))) ||
+        // The look is a person's at every level: no agent's or AI's signature on a comp grant.
+        (approval.kind === 'comp' && s.ai !== undefined),
     )
   )
     return false;
@@ -215,8 +217,11 @@ export async function judge(
   let artifact: ApprovalArtifact;
   try {
     const found = resolve();
-    if (!['brand', 'prototype', 'release', 'places'].includes(found.kind))
+    if (!['brand', 'prototype', 'release', 'places', 'comp'].includes(found.kind))
       return refused('approval_authority_invalid');
+    // Approve the look is a person's: an agent, an Autopilot turn or an AI approver never asks.
+    if (found.kind === 'comp' && (context.agent !== undefined || context.ai !== undefined))
+      return refused('approval_person_only');
     artifact = Object.freeze({
       ...found,
       version: found.version ? Object.freeze({ ...found.version }) : null,

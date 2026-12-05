@@ -1907,6 +1907,38 @@
         },
         {
           "keys": ["body", "status"],
+          "children": [
+            {
+              "keys": ["detail", "ok"],
+              "children": []
+            }
+          ]
+        },
+        {
+          "keys": ["body", "status"],
+          "children": [
+            {
+              "keys": ["detail", "ok"],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": ["handle", "method", "path", "right"],
+      "children": [
+        {
+          "keys": ["body", "status"],
+          "children": [
+            {
+              "keys": ["error"],
+              "children": []
+            }
+          ]
+        },
+        {
+          "keys": ["body", "status"],
           "children": []
         }
       ]

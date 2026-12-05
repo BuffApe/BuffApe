@@ -17,12 +17,12 @@ export async function askHost(
   facts: MergeFacts,
   signal: AbortSignal | undefined,
   current: () => boolean,
-  automatic: { root: string; path: string; claim: PendingMerge } | undefined,
+  automatic: { root: string; path: string; claim: PendingMerge; secret: string } | undefined,
   permitted: () => boolean = () => true,
   checkMain?: MainPublicationCheck,
 ) {
   if (!automatic) return { answer: await callMerge(authority, facts, 'person', signal, current) };
-  const { root, path, claim } = automatic;
+  const { root, path, claim, secret } = automatic;
   const hold = new AbortController();
   let waiting = true;
   let eligible = true;
@@ -70,7 +70,7 @@ export async function askHost(
   const timer = setInterval(inspect, 50);
   try {
     const ends = signal ? AbortSignal.any([signal, hold.signal]) : hold.signal;
-    const answer = await callMerge(authority, facts, publish, ends, current);
+    const answer = await callMerge(authority, facts, publish, ends, current, secret);
     inspect();
     eligible = answer.status === 'pending' && !publicationRefusal;
     return {

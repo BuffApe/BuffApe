@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/affiliates",
-  "version": "0.8.47",
+  "version": "0.8.48",
   "description": "Affiliate links, seller of record and a commission ledger; silent by default.",
   "license": "Apache-2.0",
   "author": "BuffApe",

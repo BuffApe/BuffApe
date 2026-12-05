@@ -95,6 +95,27 @@ export function approveComp(root: string, signer: CompSigner, write = true): Com
   return record;
 }
 
+/**
+ * A host authority's grant for the comp the page showed, recorded as the studio's own record: only
+ * a person's signatures (no agent, no AI) on this comp's pictures. Writes it when `write`.
+ */
+export function compGrantRecord(root: string, approval: Approval, write = true): CompRecord {
+  const comp = newestComp(root);
+  if (!comp) throw new ApprovalRefusal(compT('comp.missing'));
+  if (!comp.report.scenes.length) throw new ApprovalRefusal(compT('comp.empty'));
+  if (compApproved(readCompApproval(root), comp)) throw new ApprovalRefusal(compT('comp.approved'));
+  if (
+    approval.kind !== 'comp' ||
+    approval.signatures.some((s) => s.agent !== undefined || s.ai !== undefined)
+  )
+    throw new ApprovalRefusal(compT('comp.person'));
+  if (approval.signatures.some((s) => s.fingerprint !== comp.fingerprint))
+    throw new ApprovalRefusal(compT('comp.changed'));
+  const record = { folder: comp.folder, approval };
+  if (write) writeRecord(root, record);
+  return record;
+}
+
 function writeRecord(root: string, record: CompRecord) {
   const file = join(root, COMP_FILE);
   mkdirSync(join(root, 'prototype', 'versions'), { recursive: true });

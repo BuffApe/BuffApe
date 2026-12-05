@@ -13,12 +13,13 @@ import { sweepAfterMerge } from '../worktree-sweep.ts';
 import { hostMergeAuthority } from './approval-artifact.ts';
 import { authorityFor, authorityMessage } from './approval-authority.ts';
 import { catchUpOne } from './catch-up.ts';
-import { mergeContext, mergeWaiting } from './merge-authority.ts';
+import { mergeContext, mergeT, mergeWaiting } from './merge-authority.ts';
 import { delegatedTools, waitingMerge } from './merge-delegation.ts';
 import { factsChanged } from './merge-events.ts';
 import { MergePublicationLockError } from './merge-hold.ts';
 import { mergePreviewRoutes } from './merge-preview-route.ts';
 import { beginLocalMerge, endLocalMerge } from './merge-record.ts';
+import { withdrawMerge } from './merge-withdraw.ts';
 import { checkAfterMerge } from './post-merge.ts';
 import type { UiRequest, UiRoute } from './routes.ts';
 import { identityEnv } from './save-git.ts';
@@ -41,6 +42,20 @@ export function mergeRoutes(root: string): UiRoute[] {
   return [
     personMergeRoute(root),
     ...mergePreviewRoutes(root),
+    {
+      // A person ends a wait the host never answered, so it cannot hold Autopilot for good.
+      method: 'POST',
+      path: '/api/merge/withdraw',
+      right: 'build',
+      handle: async ({ body }) => {
+        const parsed = mergeBody.safeParse(await body());
+        if (!parsed.success) return { status: 400, body: { error: t('change.merge.invalid') } };
+        const done = await withdrawMerge(root, parsed.data.change).catch(() => false);
+        return done
+          ? { status: 200, body: { ok: true, detail: mergeT('ui.merge.withdrawn') } }
+          : { status: 409, body: { ok: false, detail: mergeT('ui.merge.notWithdrawn') } };
+      },
+    },
     {
       method: 'POST',
       path: '/api/worktree',

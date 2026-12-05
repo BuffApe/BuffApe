@@ -102,6 +102,7 @@
   "studio.work.merge.tooLarge": "Algunos detalles son demasiado grandes para la vista previa.",
   "studio.work.merge.snapshot": "Cuando se requiere, se genera una captura del prototipo en main después de la integración.",
   "studio.work.merge.confirm": "Integrar cambio",
+  "studio.work.merge.withdraw": "Retirar solicitud de integración",
   "studio.work.version": "Versión {version} del prototipo",
   "studio.work.status.no-change": "Primero elige un cambio",
   "studio.work.status.missing": "Crea el prototipo de este cambio",

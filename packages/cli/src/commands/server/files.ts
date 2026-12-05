@@ -2,7 +2,12 @@
 // file, the backup cron and the settings file only root reads (Caddy's configuration is
 // `caddyfile.ts`). Pure functions of the plan, so a test reads exactly what a server gets. The
 // product's containers' services are `../services/compose.ts`'s, the same as in development.
-import type { ContainerProcess, ProcessSize } from '@buffcore/config';
+import {
+  type ContainerProcess,
+  type Hardening,
+  type ProcessSize,
+  refuseDebugImport,
+} from '@buffcore/config';
 import { containerServices } from '../services/compose.ts';
 
 /** Where the API listens on the server, on 127.0.0.1 only: Caddy is the way in. */
@@ -37,9 +42,19 @@ export interface ServerPlan {
   web?: boolean;
   /** The web app's origin when it isn't the console's: the console shows it in a preview frame. */
   appOrigin?: string;
+  /** `hardening` from buffcore.config.ts: the debug guard, and core dumps (off unless `coreDumps`). */
+  hardening?: Hardening;
   /** What the console reads when it starts (`/console.json`): its addresses and environment. */
   console?: { apiUrl: string; appUrl: string; environment: string };
 }
+
+/**
+ * The `hardening` a compose file was written for, on its own comment line (`# ape.hardening: `):
+ * deploy refuses a server whose file says otherwise, or nothing (one from before hardening).
+ */
+export const hardeningMark = (h: Hardening | undefined) =>
+  `refuseDebugOptions=${h?.refuseDebugOptions === true} coreDumps=${h?.coreDumps === true}`;
+export const HARDENING_LINE = '# ape.hardening: ';
 
 /** The stack's folder on the server. */
 export const stackDir = (name: string) => `/srv/${name}`;
@@ -70,12 +85,18 @@ const list = (items: string[]) => `[${items.map((item) => JSON.stringify(item)).
  * the product's TypeScript as it is (its built-in type stripping); BuffCore's packages are JavaScript
  * (in BuffCore's own repository, TypeScript the image runs through tsx: `image.ts`).
  */
-function appService({ name, entry, size, count = 1 }: ServerPlan['services'][number]): string {
+function appService(
+  { name, entry, size, count = 1 }: ServerPlan['services'][number],
+  refuseDebug: boolean,
+): string {
   const health = `fetch('http://127.0.0.1:${API_PORT}/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))`;
   return [
     `  ${name}:`,
     '    <<: *app',
-    `    command: ${list(['node', entry])}`,
+    // With hardening.refuseDebugOptions, a module that needs no file refuses Node's debugging
+    // and dump options before the entry loads (`debug-options.ts` in @buffcore/config).
+    // --disable-sigusr1: no signal turns the inspector on in a running process either.
+    `    command: ${list(['node', ...(refuseDebug ? ['--disable-sigusr1', `--import=${refuseDebugImport()}`] : []), entry])}`,
     // A declared size is its limit; without one it runs unlimited, as before sizes.
     ...(size ? [`    cpus: ${size.cpus}`, `    mem_limit: ${size.memoryMb}m`] : []),
     ...(count > 1 ? [`    scale: ${count}`] : []),
@@ -95,12 +116,15 @@ function appService({ name, entry, size, count = 1 }: ServerPlan['services'][num
 export function composeFile(plan: ServerPlan): string {
   const { name, images } = plan;
   const db = dbName(name);
-  const containers = containerServices(name, plan.containers, 'server');
+  const coreDumps = plan.hardening?.coreDumps === true;
+  const containers = containerServices(name, plan.containers, 'server', coreDumps);
+  const refuseDebug = plan.hardening?.refuseDebugOptions === true;
   return `# ${name}'s production stack, from ape server setup (run it again to change this file).
 # Every service shares the host's network and listens on 127.0.0.1 only, except Caddy on 80 and
 # 443, so the firewall alone decides what reaches the server; the product's containers have a
 # network of their own and publish their port on 127.0.0.1 only. The settings and secrets are in
 # .env beside this file, which only root reads; the containers get none of them.
+${HARDENING_LINE}${hardeningMark(plan.hardening)}
 name: ${name}
 
 x-logs: &logs
@@ -120,7 +144,12 @@ x-app: &app
   network_mode: host
   env_file: .env
   restart: unless-stopped
-  depends_on:
+${
+  coreDumps
+    ? ''
+    : `  ulimits: { core: 0 } # a crash writes no core dump of the process's memory (hardening.coreDumps)
+`
+}  depends_on:
     postgres: { condition: service_healthy }
     redis: { condition: service_healthy }
 
@@ -160,7 +189,7 @@ services:
     volumes: [./Caddyfile:/etc/caddy/Caddyfile:ro, ./admin:/srv/admin:ro, ./app:/srv/app:ro, caddy:/data]
     restart: unless-stopped
 
-${[...plan.services.map(appService), ...containers.services].join('\n\n')}
+${[...plan.services.map((s) => appService(s, refuseDebug)), ...containers.services].join('\n\n')}
 
   # One-off commands, run by root only: docker compose run --rm ape <command> (the backup cron,
   # ape deploy's migrations). Backups run pg_dump in the Postgres image above, so that versions

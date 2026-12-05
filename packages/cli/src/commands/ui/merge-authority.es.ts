@@ -8,7 +8,16 @@ export const es = {
   'ui.merge.stopped':
     'La última integración de este cambio terminó sin respuesta (el estudio se detuvo). Vuelve a integrar.',
   'ui.merge.pending': 'Esperando a que el anfitrión integre el cambio.',
-  'ui.merge.since': 'Esperando a que el anfitrión integre el cambio. Solicitado {at}.',
+  'ui.merge.since':
+    'Esperando a que el anfitrión integre el cambio. Solicitado {at}, hace {hours, plural, =0 {{minutes, plural, one {# minuto} other {# minutos}}} one {# hora} other {# horas}}.',
+  'ui.merge.settleRefused':
+    'El anfitrión no pudo resolver esta solicitud de integración. Motivo: {code}.',
+  'ui.merge.settleHeld':
+    'Las integraciones de Autopilot están en pausa, así que el anfitrión no pudo resolver esta solicitud.',
+  'ui.merge.withdrawn':
+    'Se retiró la solicitud de integración. El cambio se puede volver a integrar.',
+  'ui.merge.notWithdrawn':
+    'No hay ninguna solicitud de integración que retirar, o main ya contiene el cambio.',
   'ui.merge.refused': 'El anfitrión no integró este cambio. Motivo: {code}.',
   'ui.merge.error':
     'No se pudo confirmar la integración del anfitrión. Revisa el resultado antes de continuar.',

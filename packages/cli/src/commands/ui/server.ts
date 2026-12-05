@@ -46,6 +46,11 @@ export { ChatEngine, type ChatEngineOptions } from './chat/turn.ts';
 export type { HostLevel, SignIn, UiIdentity } from './host.ts';
 export type { HostSave, HostSaveAnswer, HostSaveInput } from './host-save.ts';
 export type { HostMerge, HostMergeAnswer, HostMergeInput } from './merge-authority.ts';
+export {
+  type HostMergeSettled,
+  type HostMergeSettlement,
+  settleHostMerge,
+} from './merge-settle.ts';
 export type { AnswerResult, HostOutside, HostOutsideReadInput } from './outside.ts';
 export { pageScript } from './page.ts';
 export { readProductPlan } from './product-plan.ts';

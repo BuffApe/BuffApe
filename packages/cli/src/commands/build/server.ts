@@ -4,6 +4,11 @@ import { buildImages, type Local, local } from '../server/build.ts';
 import { imagePlan, workspaceOf } from '../server/deploy.ts';
 import { dockerfile } from '../server/image.ts';
 import { type ImageReader, imageIdOf } from '../server/image-id.ts';
+import {
+  type PackageReader,
+  packageVersions,
+  systemPackagesOf,
+} from '../server/system-packages.ts';
 import { type Runner, shell } from './runner.ts';
 import { t } from './server-text.ts';
 
@@ -20,6 +25,8 @@ export interface ServerBuildResult {
   id: string;
   commit: string;
   containers: { name: string; image: string; id: string }[];
+  /** The system packages' installed versions in the image (`server.systemPackages`); `{}` for none. */
+  systemPackages: Record<string, string>;
 }
 
 export interface ServerBuildDeps {
@@ -28,6 +35,7 @@ export interface ServerBuildDeps {
   run?: Runner;
   log?: (line: string) => void;
   readImage?: ImageReader;
+  readPackages?: PackageReader;
 }
 
 /** Only a failure after the build starts is exit 1; preparation failures are refusals (2). */
@@ -55,7 +63,13 @@ export async function buildServer(
   const workspace = workspaceOf(root);
   const commit = here.commit(workspace);
   if (commit.changed) throw new Error(t('build.server.changed'));
-  const docker = dockerfile(imagePlan(root, workspace, { name: product.name, commit: commit.sha }));
+  const systemPackages = systemPackagesOf(product);
+  const plan = imagePlan(root, workspace, {
+    name: product.name,
+    commit: commit.sha,
+    systemPackages,
+  });
+  const docker = dockerfile(plan);
   const info = run('docker info --format "{{.ServerVersion}}"', {
     cwd: workspace,
     capture: true,
@@ -69,6 +83,7 @@ export async function buildServer(
       json: Boolean(options.json),
       log,
       tag: commit.sha,
+      packages: systemPackages,
     });
     const images = [];
     for (const image of tags) images.push({ image, id: await imageId(image, deps.readImage) });
@@ -76,6 +91,12 @@ export async function buildServer(
       ...(images[0] as { image: string; id: string }),
       commit: commit.sha,
       containers: images.slice(1).map((image, i) => ({ name: built.names[i] as string, ...image })),
+      systemPackages: await packageVersions(
+        tags[0] as string,
+        systemPackages,
+        where.platform,
+        deps.readPackages,
+      ),
     };
   } catch (error) {
     throw new ServerBuildFailed(error instanceof Error ? error.message : String(error));

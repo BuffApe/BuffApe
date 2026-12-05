@@ -21,6 +21,8 @@ export type HostMergeInput = MergeFacts &
     signal: AbortSignal;
     /** Run the final write here, including when publishing a queued request. */
     publish: HostPublish;
+    /** Autopilot's ask only: names it to `settleHostMerge` when a queue merges it later. */
+    claim?: string;
   }>;
 export type HostMergeAnswer =
   | { status: 'merged'; head: string; receipt: string }
@@ -58,7 +60,11 @@ const reserved: Record<string, keyof typeof en> = {
   merge_not_observed: 'ui.merge.unobserved',
   merge_record_failed: 'ui.merge.record',
   merge_publication_lock: 'ui.merge.publicationLock',
+  merge_settle_invalid: 'ui.merge.settleRefused',
+  merge_settle_unknown: 'ui.merge.settleRefused',
 };
+export const reservedCode = (code: string) =>
+  Object.hasOwn(reserved, code) || code === mergeHeldCode;
 export const mergeHeldCode = 'autopilot_merge_held';
 export const mergeMessage = (code: string) =>
   mergeT(Object.hasOwn(reserved, code) ? (reserved[code] as keyof typeof en) : 'ui.merge.refused', {
@@ -160,10 +166,7 @@ function validated(value: unknown, head: string): HostMergeAnswer {
   const parsed = answerSchema.safeParse(value);
   if (!parsed.success || (parsed.data.status === 'merged' && parsed.data.head !== head))
     return refused('merge_authority_invalid');
-  if (
-    parsed.data.status === 'not_merged' &&
-    (Object.hasOwn(reserved, parsed.data.code) || parsed.data.code === mergeHeldCode)
-  )
+  if (parsed.data.status === 'not_merged' && reservedCode(parsed.data.code))
     return refused('merge_authority_invalid');
   return parsed.data;
 }
@@ -199,6 +202,7 @@ export async function callMerge(
   publication: 'person' | HostPublish,
   signal?: AbortSignal,
   current: () => boolean = () => true,
+  claim?: string,
 ): Promise<HostMergeAnswer> {
   try {
     if (signal?.aborted) return refused('merge_authority_error');
@@ -206,6 +210,7 @@ export async function callMerge(
       ...immutableFacts(facts),
       viewer: context.viewer,
       ...(context.agent ? { agent: context.agent } : {}),
+      ...(claim ? { claim } : {}),
     };
     if (!current()) return refused('merge_artifact_changed');
     let published = false;

@@ -28,6 +28,8 @@ export interface PrototypeCompProps {
   approved: boolean;
   /** Who approved it (git's user.email), once approved. */
   approvedBy?: string;
+  /** Why the look is not approved: a host's refusal, in the words the other approvals show. */
+  why?: string;
   needsRight?: 'approve';
   result?: DesignResult;
   onApprove?: () => void;
@@ -128,6 +130,7 @@ function ScreenPicture({ screen, dark }: { screen: CompScreen; dark: boolean }) 
 function CompActions({
   approved,
   approvedBy,
+  why,
   needsRight,
   result,
   onApprove,
@@ -147,7 +150,7 @@ function CompActions({
         <span style={captionText}>
           {approved
             ? t('studio.comp.approvedBy', { by: approvedBy ?? '' })
-            : (result?.output ?? t('studio.comp.change'))}
+            : (result?.output ?? why ?? t('studio.comp.change'))}
         </span>
       }
       primary={

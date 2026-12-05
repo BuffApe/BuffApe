@@ -1,5 +1,14 @@
 export type { AgentLimits } from './agents.ts';
 export {
+  DEBUG_OPTION,
+  debugOptionsIn,
+  debugStartOptions,
+  type Hardening,
+  nodeOptionsWords,
+  refuseDebugImport,
+  refusedMessage,
+} from './debug-options.ts';
+export {
   type CoreEnv,
   coreEnvSchema,
   defineEnv,
@@ -58,3 +67,4 @@ export {
   type Surface,
   sceneUrl,
 } from './scenes.ts';
+export { type ServerConfig, SYSTEM_PACKAGE, serverProblems } from './server.ts';

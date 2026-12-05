@@ -1,20 +1,10 @@
-// `ape deploy <ssh destination>`: the product's image (and each container's with a Dockerfile)
-// built from the commit, loaded on a server `ape server setup` prepared, then the server's steps: a backup, migrations (BuffCore's first),
-// restart and health, and the previous image again when the new one fails its health check
-// (ARCHITECTURE's environments and deployment). A server already running this exact image is left
-// as it is. The image is `image.ts`; the steps on the server, `deploy-script.ts`; `--local`,
-// `deploy-local.ts`; how it ends, `deploy-result.ts`.
-import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { dirname, join, relative } from 'node:path';
 import type { ProductConfig } from '@buffcore/config';
 import { findRoot, loadProduct } from '../../project.ts';
 import { t as buildText } from '../build/server-text.ts';
-import { apiFolder } from '../dev.ts';
 import type { CatalogDeps } from '../extension/catalog-cache.ts';
 import { refuseUnreviewed } from '../extension/catalog-commands.ts';
 import { printIntakeWarnings } from '../intake-text.ts';
-import { surfaceDir } from '../prototype/export.ts';
 import { buildImages, type Local, local } from './build.ts';
 import { checkDeploy } from './deploy-chain.ts';
 import { DeployRefused, type DeployResult, outcomeOf, tracking } from './deploy-result.ts';
@@ -28,10 +18,12 @@ import {
   stateScript,
 } from './deploy-script.ts';
 import { intakeWarnings } from './deploy-warnings.ts';
-import { stackDir } from './files.ts';
+import { hardeningMark, stackDir } from './files.ts';
 import { dockerfile, type ImagePlan } from './image.ts';
+import { type ImageReader, imageIdOf } from './image-id.ts';
 import { SCRIPT_COMMAND } from './script.ts';
 import { type Output, type RemoteRead, type RemoteRun, ssh, sshRead } from './ssh.ts';
+import { type PackageReader, packageVersions, systemPackagesOf } from './system-packages.ts';
 
 export interface DeployOptions {
   /** The SSH key, as `ssh -i`. */
@@ -40,66 +32,9 @@ export interface DeployOptions {
   json?: boolean;
 }
 
-const readJson = (file: string) =>
-  JSON.parse(readFileSync(file, 'utf8')) as {
-    name?: string;
-    packageManager?: string;
-    dependencies?: Record<string, string>;
-  };
+import { imagePlan, workspaceOf } from './deploy-plan.ts';
 
-/** The folder with the lockfile: the product's, or the repository the product sits in. */
-export function workspaceOf(root: string): string {
-  for (let dir = root; ; dir = dirname(dir)) {
-    if (existsSync(join(dir, 'pnpm-lock.yaml'))) return dir;
-    if (dirname(dir) === dir) throw new Error(`No pnpm-lock.yaml in ${root} or above.`);
-  }
-}
-
-/** The image's plan: where the product, its API, its console and its web app are, and what they're called. */
-export function imagePlan(
-  root: string,
-  workspace: string,
-  site: Pick<ImagePlan, 'name' | 'commit'>,
-): ImagePlan {
-  const from = (dir: string) => relative(workspace, dir).replaceAll('\\', '/') || '.';
-  const product = from(root);
-  const api = from(join(root, apiFolder(root)));
-  const admin = surfaceDir(root, 'admin');
-  if (!admin) throw new Error(`No admin console in ${root} (admin/ or apps/admin/).`);
-  const app = surfaceDir(root, 'app');
-  const apiPackage = readJson(join(workspace, api, 'package.json'));
-  if (!apiPackage.dependencies?.['@buffcore/cli']) {
-    throw new Error(
-      `${api}/package.json must list @buffcore/cli in its dependencies: the server runs one-off commands with its ape (Node runs the API and processes), and the image installs only what the API's package depends on.`,
-    );
-  }
-  const pnpm = /^pnpm@(\d+\.\d+\.\d+)/.exec(
-    readJson(join(workspace, 'package.json')).packageManager ?? '',
-  );
-  if (!pnpm) throw new Error(`${workspace}/package.json must name pnpm in packageManager.`);
-  const names = {
-    product: readJson(join(root, 'package.json')).name,
-    api: apiPackage.name,
-    admin: readJson(join(admin, 'package.json')).name,
-    app: app && readJson(join(app, 'package.json')).name,
-  };
-  if (!names.product || !names.api || !names.admin || (app && !names.app))
-    throw new Error("The product's, API's, console's and web app's package.json need names.");
-  return {
-    ...site,
-    pnpm: pnpm[1] as string,
-    dirs: { product, api, admin: from(admin), ...(app ? { app: from(app) } : {}) },
-    packages: {
-      product: names.product,
-      api: names.api,
-      admin: names.admin,
-      ...(names.app ? { app: names.app } : {}),
-    },
-    ...(apiPackage.dependencies?.['@buffcore/cli']?.startsWith('workspace:')
-      ? { sources: true }
-      : {}),
-  };
-}
+export { imagePlan, workspaceOf };
 
 /** The stack's own services, which setup adds beside the product's. */
 const STACK = ['postgres', 'redis', 'caddy', 'ape'];
@@ -109,8 +44,8 @@ const STACK = ['postgres', 'redis', 'caddy', 'ape'];
  * a process added or removed since needs setup again, or it would quietly not run (or keep running).
  */
 export function checkStack(
-  product: Pick<ProductConfig, 'processes'>,
-  state: Pick<ServerState, 'services'>,
+  product: Pick<ProductConfig, 'processes' | 'hardening'>,
+  state: Pick<ServerState, 'services' | 'hardening'>,
   destination: string,
 ): void {
   if (!state.services) return;
@@ -127,6 +62,12 @@ export function checkStack(
       `${destination} runs other processes than buffcore.config.ts declares (${differ.join('; ')}): run ape server setup there again, then deploy. Nothing was changed.`,
     );
   }
+  // A file from before hardening has no mark: it lacks the core-file limit every product now gets.
+  const wanted = hardeningMark(product.hardening);
+  if ((state.hardening ?? '') !== wanted)
+    throw new DeployRefused(
+      `${destination}'s compose file was written for ${state.hardening ? `other hardening (${state.hardening})` : 'a BuffCore without hardening'}, and buffcore.config.ts now asks for ${wanted}: run ape server setup there again, then deploy. Nothing was changed.`,
+    );
 }
 
 export interface DeployDeps {
@@ -139,6 +80,10 @@ export interface DeployDeps {
   catalog?: CatalogDeps;
   /** Local checks before building; tests can stand in for git and pnpm as for Docker. */
   checks?: typeof checkDeploy;
+  /** Reads a local image's ID (`image-id.ts`); Docker when unset. */
+  readImage?: ImageReader;
+  /** Reads the built image's system package versions (`system-packages.ts`); Docker when unset. */
+  readPackages?: PackageReader;
 }
 
 /**
@@ -168,6 +113,13 @@ export async function deploy(
     log(`Deploying ${name} at ${commit.sha.slice(0, 12)} to ${destination} (${state.api}).`);
     if (state.running === docker.source) {
       log(`${destination} already runs this image: nothing to change.`);
+      result.systemPackages = await runningPackages(
+        `${name}:${docker.source}`,
+        name,
+        plan,
+        deps,
+        ask,
+      );
       await run(SCRIPT_COMMAND, healthScript(name, state));
       printIntakeWarnings(result.warnings, log);
       return end({ result: 'unchanged' });
@@ -178,7 +130,14 @@ export async function deploy(
     const { tags, built } = await buildImages(here, where, product, docker, {
       json: Boolean(options.json),
       log,
+      packages: plan.systemPackages,
     });
+    result.systemPackages = await packageVersions(
+      tags[0] as string,
+      plan.systemPackages ?? [],
+      where.platform,
+      deps.readPackages,
+    );
     log(`Sending the image${tags.length > 1 ? 's' : ''} to ${destination}...`);
     await run(LOAD_COMMAND, here.save(tags));
     const tag = tags[0] as string;
@@ -218,7 +177,13 @@ async function prepareDeploy(
   const ask = (deps.read ?? sshRead)(destination, identity);
   const state = parseState(await ask(SCRIPT_COMMAND, stateScript(name)), destination, name);
   checkStack(product, state, destination);
-  const plan = imagePlan(root, workspace, { name, commit: commit.sha });
+  let systemPackages: string[];
+  try {
+    systemPackages = systemPackagesOf(product);
+  } catch (error) {
+    throw new DeployRefused((error as Error).message);
+  }
+  const plan = imagePlan(root, workspace, { name, commit: commit.sha, systemPackages });
   if (plan.dirs.app && !state.web)
     throw new DeployRefused(
       `${destination}'s web server doesn't serve the web app yet (setup before ape deploy shipped it): run ape server setup there again, then deploy. Nothing was changed.`,
@@ -245,4 +210,27 @@ export function doneLines(
           `  ${sshTo} sudo docker compose -f ${stackDir(name)}/compose.yml run --rm ape owner add <email>`,
         ]),
   ];
+}
+
+/**
+ * An unchanged deploy's versions: the image this computer built for the server last time, only
+ * when it is still here and its ID is the one the server runs (a rebuild of the same source may
+ * hold newer packages); null otherwise, never a guess.
+ */
+async function runningPackages(
+  image: string,
+  name: string,
+  plan: ImagePlan,
+  deps: DeployDeps,
+  ask: RemoteRead,
+) {
+  const names = plan.systemPackages ?? [];
+  if (!names.length) return {};
+  try {
+    const running = (await ask(SCRIPT_COMMAND, imageIdScript(name))).trim();
+    if (!running || running !== (await imageIdOf(image, deps.readImage))) return null;
+    return await packageVersions(image, names, undefined, deps.readPackages);
+  } catch {
+    return null;
+  }
 }

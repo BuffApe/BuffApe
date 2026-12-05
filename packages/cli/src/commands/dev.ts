@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { parseEnv } from 'node:util';
 import {
   type CoreEnv,
+  type Hardening,
   isContainer,
   type NodeProcess,
   type ProductConfig,
@@ -13,6 +14,7 @@ import { devAddresses, devPorts, findRoot, loadEnv, loadProduct, uiFolder } from
 import { clearExpoCache } from './dev-expo-cache.ts';
 import { watchDevOutput } from './dev-output.ts';
 import { watchDevReady } from './dev-ready.ts';
+import { refuseDebugStart } from './hardening.ts';
 import { claimBlock } from './port-claims.ts';
 import { containersOf, devCompose } from './services/compose.ts';
 import { runComposeUp } from './services/compose-up.ts';
@@ -140,7 +142,13 @@ export function devProcesses(
   env: DevEnv & Pick<CoreEnv, 'APE_ENV'>,
   /** Start Expo with its cache cleared (`clearExpoCache`). */
   clearApp = false,
+  /** The product's `hardening`: its debug options refused before anything starts. */
+  hardening?: Hardening,
 ): DevProcess[] {
+  refuseDebugStart(hardening, {
+    shell: process.env.NODE_OPTIONS,
+    '.env': devSettings(root).NODE_OPTIONS,
+  });
   const api = apiFolder(root);
   return [
     {
@@ -208,6 +216,15 @@ export function checkApiAddress(env: DevEnv): void {
 }
 
 /**
+ * `.env`'s settings. Node reads its NODE_OPTIONS through --env-file before any code runs, as the
+ * shell's, so `ape dev` refuses debugging options in either before starting anything.
+ */
+export const devSettings = (root: string): Record<string, string | undefined> => {
+  const file = join(root, '.env');
+  return existsSync(file) ? parseEnv(readFileSync(file, 'utf8')) : {};
+};
+
+/**
  * `ape dev`: Docker services and the product's containers (none with `APE_DEV_SERVICES=external`),
  * then the API with hot reload, the product's other declared processes, and the admin and web app
  * when the product has them, on the ports its `.env` (or shell) names. The containers keep running
@@ -220,14 +237,18 @@ export async function dev(): Promise<void> {
   // This product's block stays claimed, so `ape create` picks another one even while it is stopped.
   await claimBlock(root, String(Math.floor(env.APE_API_PORT / 100)));
   const product = await loadProduct(root);
-  await startDevServices(root, product);
   const app = uiFolder(root, 'app');
   const clear = app !== undefined && clearExpoCache(root, app);
+  // Before the services: the product's debugging options are refused before anything starts.
+  refuseDebugStart(product.hardening, {
+    shell: process.env.NODE_OPTIONS,
+    '.env': devSettings(root).NODE_OPTIONS,
+  });
+  await startDevServices(root, product);
+  const entries = devProcesses(root, product.processes ?? [], env, clear, product.hardening);
   if (clear) console.log("BuffCore's packages changed: the app starts with Expo's cache cleared.");
-  const entries = devProcesses(root, product.processes ?? [], env, clear);
+  const values = devSettings(root);
   console.log(`API ${env.APE_API_URL} · admin ${env.APE_ADMIN_URL} · app ${env.APE_APP_URL}`);
-  const envFile = join(root, '.env');
-  const values = existsSync(envFile) ? parseEnv(readFileSync(envFile, 'utf8')) : {};
   const containerNames = new Set(containersOf(product.processes).map(({ name }) => name));
   // Keep using the process record for this checkout; readers see each complete update.
   const record: DevRecord = { pid: process.pid, children: [] };

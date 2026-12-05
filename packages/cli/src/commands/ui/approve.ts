@@ -8,7 +8,7 @@ import { ApprovalRefusal } from '../approval-rules.ts';
 import { requireLegacyChange } from '../prototype/milestone-key.ts';
 import { brandResolver, prototypeArtifact, releaseArtifact } from './approval-artifact.ts';
 import { authorityFor, hostedApproval } from './approval-authority.ts';
-import { compApproval, compResolver } from './comp-approval.ts';
+import { compApproval } from './comp-approval.ts';
 import { brandApproval, prototypeApproval } from './loop-approve.ts';
 import { placesApproval } from './places-approval.ts';
 import { approveChangePlaces } from './places-change-approval.ts';
@@ -65,9 +65,7 @@ export function brandApprovalRoute(root: string): UiRoute {
       if (request.kind === 'places')
         return placesApproval(root, request, signer, role, context, source);
       if (request.kind === 'comp')
-        return context
-          ? hostedApproval(context, await compResolver(root, request.fingerprint))
-          : compApproval(root, request.fingerprint, signer, role, undefined, source);
+        return compApproval(root, request.fingerprint, signer, role, undefined, source, context);
       if (context) {
         if (request.kind === 'brand') {
           const resolve = await brandResolver(root, request.direction);

@@ -28,6 +28,11 @@ const pendingSchema = z.object({
   main: fullSha,
   automatic: z.literal(true).optional(),
   published: z.literal(true).optional(),
+  /** SHA-256 of the claim only the host was given; the claim itself is never kept. */
+  claimHash: z
+    .string()
+    .regex(/^[0-9a-f]{64}$/)
+    .optional(),
 });
 const outcomeFacts = { change, head: fullSha, at: z.iso.datetime() };
 /** What became of a head: the host's merge (seen in main) or its refusal of the ask. */

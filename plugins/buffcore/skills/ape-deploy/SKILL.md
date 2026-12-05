@@ -15,7 +15,9 @@ A person decides to deploy; an agent prepares and explains, and runs `ape deploy
    - **Staging or production:** `docs/ARCHITECTURE.md`, "Staging or production for a server of your own?" (`APE_ENV=staging` in its own file, `--env .env.staging`).
 4. `pnpm ape server setup <user@server> --domain <name> --env <file>` (or `--network-only <address>` for a server only your network reaches; `-i <key>` as `ssh`). It makes the secrets the file lacks and adds them to it: keep a copy of the file offline.
 
-Run setup again after changing the settings file or `processes` in `buffcore.config.ts`, or after an upgrade whose notes say so: until then `ape deploy` refuses, saying what differs.
+On a server the API and each declared process run with `ulimits: { core: 0 }` (no core dumps) unless `hardening.coreDumps` is on, and with `hardening.refuseDebugOptions` each refuses Node's debugging and dump options, setup refusing a settings file whose `NODE_OPTIONS` carries them (`docs/FEATURES.md`).
+
+Run setup again after changing the settings file, `processes` or `hardening` in `buffcore.config.ts`, or after an upgrade whose notes say so: until then `ape deploy` refuses, saying what differs.
 
 ## 2. Deploy
 
@@ -38,7 +40,7 @@ The server's Caddy serves all three with HTTPS. The web app is built in the imag
 What it does, in order, stopping at the first failure:
 Before building, deploy refuses tracked changes, checks Change and Task trailers on each change branch's own commits through its named merge on main's first-parent history since the server's deployed commit (no history on a first deploy), then runs the product's `pnpm lint`; a failure refuses with exit 2, while `--local` keeps its signed approval check.
 The trailer check follows `--no-ff` merges of change branches; fast-forward, squash and rebase merges, or a deploy straight from a change branch, aren't checked.
-1. Builds one image from the commit. The image names no server: the console reads its addresses from `/console.json` when it starts, and deploy writes the server's API address into the web app's files, so the same image runs on staging and production.
+1. Builds one image from the commit. The image names no server: the console reads its addresses from `/console.json` when it starts, and deploy writes the server's API address into the web app's files, so the same image runs on staging and production. Debian packages the API's own programs need (`ssh`, `ffmpeg`) go in `server.systemPackages` in `buffcore.config.ts`: installed in the image, a bad name refused and a package that can't be installed failing the build, and their installed versions in `--json`'s `systemPackages` (`--local` reads them from the approved image; `null` when they can't be read).
 2. Asks the running image what it reads (`ape migrate reads`), and backs up.
 3. **Checks the migrations** with the new image (`ape migrate check`): a pending migration that drops or renames a table or column the running release reads, narrows its type or makes it required stops the deploy, nothing migrated (`refused`).
 4. Migrates, copies the console's and the web app's files, restarts (each old process stopped gracefully, with 30 seconds to finish), checks `/health`, then watches every process (the API, each Node process, each container) for 15 seconds: each must be running, healthy if it has a health check, and not restarting.

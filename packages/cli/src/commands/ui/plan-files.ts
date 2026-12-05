@@ -1,4 +1,4 @@
-import { readdir, readFile } from 'node:fs/promises';
+import { readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { approvalHolds, approvalSchema } from '@buffcore/contracts/approvals';
 import type { PlanFacts } from '@buffcore/contracts/workbench';
@@ -12,6 +12,7 @@ import { planHistory } from './plan-history.ts';
 import { parseJourneys } from './plan-journeys.ts';
 import { readNotThis } from './plan-not.ts';
 import { structureFacts } from './plan-structure.ts';
+import { readInside } from './real-file.ts';
 import { stepFiles } from './save-ownership.ts';
 
 export {
@@ -24,9 +25,11 @@ export {
 } from './plan-brief.ts';
 export { parseJourneys } from './plan-journeys.ts';
 
+/** A plan file's text, only when it is a regular file whose real path stays in the product. */
 async function rawTextAt(root: string, file: string): Promise<string | null> {
   try {
-    return await readFile(join(root, file), 'utf8');
+    const read = await readInside(join(root, file), [root]);
+    return read === undefined ? null : read.bytes.toString('utf8');
   } catch {
     return null;
   }

@@ -325,6 +325,7 @@ describe('the host signs in every API request', () => {
     ['/api/approve', { kind: 'release' }],
     ['/api/worktree', { change: 'C-001', action: 'catch-up' }],
     ['/api/merge', { change: 'C-001' }],
+    ['/api/merge/withdraw', { change: 'C-001' }],
     ['/api/approve', { kind: 'brand', direction: 'soft' }],
   ])('requires an own Origin for every hosted POST to %s', async (path, body) => {
     const f = await fixture();
@@ -539,6 +540,7 @@ describe('the host signs in every API request', () => {
 
   it.each([
     ['/api/merge', { change: 'C-001' }, 'build'],
+    ['/api/merge/withdraw', { change: 'C-001' }, 'build'],
     ['/api/worktree', { change: 'C-001', action: 'remove' }, 'build'],
     ['/api/worktree', { change: 'C-001', action: 'catch-up' }, 'build'],
     ['/api/chats', { work: 'design', page: 'prototype' }, 'build'],

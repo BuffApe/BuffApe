@@ -1,7 +1,7 @@
 import { matchesGlob } from 'node:path';
 import type { Chat } from '@buffcore/contracts/workbench';
 import { branchChange } from '../../change-trailers.ts';
-import { mergeHoldName } from '../merge-hold.ts';
+import { mergeHoldName } from '../merge-hold-name.ts';
 import { LINKED_SECRETS, linkedPackages } from './linked.ts';
 import { verificationShimRules } from './verification.ts';
 

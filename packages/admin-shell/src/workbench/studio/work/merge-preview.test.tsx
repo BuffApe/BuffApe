@@ -236,3 +236,41 @@ it('refreshes only changed preview facts and disables the detail merge while the
     expect(post).toHaveBeenCalledExactlyOnceWith('/api/merge', { change: 'C-001' }),
   );
 });
+
+it("offers a build viewer Withdraw on Autopilot's wait for the host, and posts it", async () => {
+  const state = loopFacts();
+  const work = state.work;
+  if (!work) throw new Error('Missing work fixture');
+  work.autopilotMergeHeld = false;
+  state.viewer = { name: 'Owner', role: 'owner', own: true, rights: 'all' };
+  const waiting = {
+    change: 'C-001',
+    head: 'a'.repeat(40),
+    kind: 'waiting' as const,
+    automatic: true as const,
+    at: '2026-12-04T10:00:00.000Z',
+    detail: 'Waiting for the host to merge. Asked today, 3 hours ago.',
+  };
+  const read = vi.fn().mockResolvedValue(fixture);
+  const post = vi.fn().mockResolvedValue({ ok: true });
+  const actions = studioActions(post, undefined, undefined, read);
+  const draw = (next: typeof work) => (
+    <LoopLocale>
+      <StudioPages page="work" state={{ ...state, work: next }} actions={actions} />
+    </LoopLocale>
+  );
+  const { rerender } = render(draw({ ...work, merges: [waiting] }));
+  fireEvent.click(screen.getByRole('button', { name: 'Choose C-001 Notes' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Withdraw merge request' }));
+  await waitFor(() =>
+    expect(post).toHaveBeenCalledWith('/api/merge/withdraw', { change: 'C-001' }),
+  );
+  rerender(draw({ ...work, merges: [] }));
+  expect(screen.queryByRole('button', { name: 'Withdraw merge request' })).toBeNull();
+  rerender(draw({ ...work, merges: [{ ...waiting, kind: 'merged' }] }));
+  expect(screen.queryByRole('button', { name: 'Withdraw merge request' })).toBeNull();
+  // A person's own merge request is theirs: no Withdraw.
+  const { automatic: _, ...own } = waiting;
+  rerender(draw({ ...work, merges: [own] }));
+  expect(screen.queryByRole('button', { name: 'Withdraw merge request' })).toBeNull();
+});

@@ -6,7 +6,7 @@
 // back. As in setup, a command that could read input reads /dev/null: the script itself is the input.
 
 import { health, migrationCheck, processChecks, SETTLE_SECONDS } from './deploy-checks.ts';
-import { otherProducts, refuseOtherProduct, stackDir } from './files.ts';
+import { HARDENING_LINE, otherProducts, refuseOtherProduct, stackDir } from './files.ts';
 import { CONSOLE_DIR, WEB_API_URL, WEB_DIR } from './image.ts';
 import { imageCheckStep } from './image-check.ts';
 import { configIdScript } from './image-id.ts';
@@ -54,6 +54,8 @@ export interface ServerState {
   deployKey?: string;
   /** The services the server's compose file runs (setup wrote it from `buffcore.config.ts`). */
   services?: string[];
+  /** The `hardening` its compose file was written for (`hardeningMark`); empty before hardening. */
+  hardening?: string;
   /** Whether the server's Caddyfile serves the web app (one from an older setup doesn't). */
   web?: boolean;
 }
@@ -69,6 +71,7 @@ if grep -q 'tls internal' "$dir/Caddyfile"; then echo internal=yes; fi
 if grep -q '/srv/app' "$dir/Caddyfile"; then echo web=yes; fi
 cd "$dir"
 echo "services=$(docker compose config --services 2>/dev/null | tr '\\n' ' ')"
+sed -n 's/^${HARDENING_LINE}/hardening=/p' compose.yml 2>/dev/null || true
 api=$(docker compose ps -q api 2>/dev/null || true)
 if [ -n "$api" ]; then
   echo "running=$(docker inspect --format '{{index .Config.Labels "ape.source"}}' "$api")"
@@ -107,7 +110,7 @@ export function parseState(output: string, destination: string, name: string): S
     running: value('running').replace('<no value>', ''),
     ...(commit ? { commit } : {}),
     deployKey: value('deploy_key'),
-    ...(services.length ? { services } : {}),
+    ...(services.length ? { services, hardening: value('hardening') } : {}),
     ...(value('web') === 'yes' ? { web: true } : {}),
   };
 }

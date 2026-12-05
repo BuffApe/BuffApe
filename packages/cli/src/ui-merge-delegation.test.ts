@@ -381,6 +381,7 @@ describe('pending host merges: resolved by observation only', { timeout: 30000 }
         change: 'C-001',
         head: f.head,
         kind: 'waiting',
+        automatic: true,
         at: asked?.askedAt,
         detail: expect.stringMatching(/^Waiting for the host to merge\. Asked .+\.$/),
       },

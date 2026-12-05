@@ -36,6 +36,8 @@ export const prototypeCompReplySchema = z.strictObject({
   /** Whether a person's approval holds for this comp. */
   approved: z.boolean(),
   approval: approvalSchema.nullable(),
+  /** Under a host's authority: why the host did not confirm the approval (refused, error, timeout). */
+  approvalRefusal: z.string().max(500).optional(),
 });
 export type PrototypeCompReply = z.infer<typeof prototypeCompReplySchema>;
 
