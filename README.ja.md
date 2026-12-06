@@ -1,0 +1,132 @@
+<div align="center">
+
+<img src=".github/readme/icon.png" width="88" height="88" alt="BuffApe">
+
+# BuffApe
+
+**Lovable、Bolt、Replit のオープンソース代替。**
+
+Web、iPhone、Android 向けの本番品質のアプリを、運用のための管理コンソールと一緒にリリースできます。あなたが承認したプロトタイプから、あなた自身の AI エージェントが構築します。コード、ユーザー、データはあなたのものです。
+
+[ウェブサイト](https://buffape.com) · [クイックスタート](#クイックスタート) · [ドキュメント](docs/README.md) · [例：Reach](https://github.com/buffape/reach) · [ディスカッション](https://github.com/buffape/buffape/discussions)
+
+[English](README.md) · [中文](README.zh-CN.md) · 日本語 · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md)
+
+[![npm](https://img.shields.io/npm/v/@buffcore/cli?label=npm&color=f5c542)](https://www.npmjs.com/package/@buffcore/cli) [![CI](https://github.com/buffape/buffape/actions/workflows/ci.yml/badge.svg)](https://github.com/buffape/buffape/actions/workflows/ci.yml) [![ライセンス](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+
+</div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.gif">
+  <img src=".github/readme/hero-light.gif" width="1280" alt="スタジオが小さな家庭教師アプリを 6 つのステップで作る様子：ブリーフ、最初の変更を含む計画、調査した競合と並べた 3 画面のデザイン、承認したプロトタイプの試用、それをもとにした構築、そして人の承認を待つリリース。">
+</picture>
+
+このリポジトリはアプリビルダーのすべてです：スタジオ、`ape` CLI、管理コンソール、各パッケージ。エージェントは空のフォルダからではなく、どのアプリにも必要な部品から作り始めます。
+
+## 承認したものが、そのままリリースされる
+
+- **調査済み：** エージェントが顧客の今使っているアプリを調べ、それらと並べてあなたのデザインを見せます。
+- **動く：** プロトタイプはアプリそのものです。サンプルデータで動き、保存するデータモデルも備えています。
+- **そのまま：** ビルドは、あなたが承認した画面をそのままリリースします。
+
+[プロトタイプの仕組み →](docs/PROTOTYPE.md)（英語）
+
+## BuffApe を選ぶ理由
+
+- **コードを書く必要はありません。** やりたいことを普段の言葉で伝えるだけです。エージェントが計画、デザイン、構築、テストを行います。
+- **自動運転か、自分で操縦か。** テスト済みでマージされた変更まで、エージェントに任せることも、すべてのステップを自分で承認することもできます。計画を承認するのはあなたで、リリースとお金が動く操作は、必ずあなたの承認を待ちます。
+- **エンタープライズ対応の開発ライフサイクルを内蔵。** すべての変更はマージ前に計画、テスト、チェックされます。新しい画面にはまずプロトタイプを作り、その後ヘルスチェック、バックアップ、ロールバック付きでステージングと本番にリリースします。
+
+さらに、Lovable、Bolt、Replit、v0 を含め、[比較した 10 の AI アプリビルダーのどれも](https://buffape.com/compare)提供していないもの：
+
+- **管理コンソール付きの Web、iPhone、Android アプリ**を 1 つのコードベースから：ユーザー、ロール、2 段階サインイン、監査ログ、サポート受信箱、決済、翻訳。
+- **ビルダーのすべてを、自分のコンピューターで無料で。** Apache-2.0 のオープンソースで、借りるものは何もありません。
+- **自分の AI プランを使えます。** ビルダーのクレジットではなく、すでに支払っているサブスクリプションで Claude Code、Codex、OpenCode を使います。BuffApe が AI のサインイン情報を求めることはありません。
+
+## クイックスタート
+
+Node 24.16 以降、pnpm 9（`npm install -g pnpm@9`）、Git、そして起動中の Docker が必要です。
+
+```sh
+npm create @buffcore@latest my-app
+cd my-app
+pnpm bootstrap
+pnpm dev
+```
+
+その後、`pnpm ape ui` でスタジオが開きます。エージェントは `npm create --yes @buffcore@latest my-app -- --json` を使います。これは 1 行の JSON と次に実行するコマンドを返します。
+
+**ステータス：** プレリリース、0.8 です。エンドツーエンドで動作しますが、バージョン間でまだ変更があります。各リリースのアップグレードノートと既知の問題は[変更履歴](CHANGELOG.md)にあります。
+
+## 含まれるもの
+
+- **どのアプリにも必要な部品。** サインインとロール、決済、メール、ファイルストレージ、バックグラウンドジョブ、管理コンソール、英語とスペイン語。
+- **必要なものだけを使えます。** 機能は計画で有効にするまでオフのままで、オフのものはビルドに含まれません。
+- **自分のサーバーにデプロイ。** `ape server setup` が素の Ubuntu サーバーを準備し、`ape deploy` でそこにリリースします。
+
+## 技術スタック
+
+全体を通してモダンな TypeScript スタックです。最初のユーザーから本格的なトラフィックまで、書き直しなしで成長できるように作られています。
+
+| レイヤー | 内容 |
+|---|---|
+| **言語** | Node.js 24 LTS 上の TypeScript（strict）、データベースからスマートフォンまで |
+| **API** | Fastify 5。Zod 4 スキーマをサーバーとクライアントで共有し、そこから OpenAPI 仕様を生成 |
+| **リアルタイム** | 何台の API インスタンスでも WebSockets が動作：Redis 8 が各メッセージをソケットを持つインスタンスに届け、欠落も重複もありません |
+| **データ** | PostgreSQL 18。埋め込み用の pgvector と組み込みの全文検索。MikroORM 7 のマイグレーション（up と down） |
+| **バックグラウンドジョブ** | Postgres 上のキュー（`SKIP LOCKED`）：ジョブはそれを生んだ書き込みと一緒にコミットされ、複数のワーカーで安全に分担できます |
+| **アプリ** | React 19 の Expo と React Native：iOS、Android、Web を 1 つのコードベースで。管理コンソールは React と Vite |
+| **サインイン** | Better Auth：パスキー、2 要素認証、Apple と Google、そして他のアプリや MCP 経由の AI エージェント向けの OAuth 2.1 |
+| **ファイル** | S3 互換の任意のストレージ |
+| **AI** | すべてのモデル呼び出しを 1 つの `ai` モジュールで。背後に Anthropic、OpenAI、Google。モデルの切り替えは設定だけ |
+| **運用** | Docker と Caddy、HTTPS 付きで任意の Linux サーバー上に。ヘルスチェック、構造化ログ、バックアップ、ロールバックを内蔵 |
+
+すべてのプロバイダーはインターフェースの背後にあるので、ロックインはありません。そしてすべてが、あなたの所有するサーバーで動きます。
+
+## 動かしてみる
+
+| アドレス | 内容 |
+|---|---|
+| `http://127.0.0.1:4400` | API。開発用メールは `/dev/emails` |
+| `http://127.0.0.1:4401` | 管理コンソール。`owner@example.test` / `owner-dev-password` でサインイン |
+| `http://127.0.0.1:4402` | Web アプリ。`member@example.test` / `member-dev-password` でサインイン |
+| `http://127.0.0.1:4410` | スタジオ（`pnpm ape ui` で起動） |
+
+これらは開発専用のサンプルアカウントです。エージェントで構築するには、まず自分のコンピューターでエージェントにサインインしてください：`claude auth login` または `codex login`。その後、[入門ガイド](docs/GETTING_STARTED.md)に沿って進めるか、[チュートリアル](docs/TUTORIAL.md)で最初の機能を作ってみてください（英語）。
+
+## BuffApe で作ったもの
+
+<a href="https://github.com/buffape/reach">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/reach-dark.webp">
+    <img src=".github/readme/reach-light.webp" width="800" alt="BuffApe Reach の共有受信箱。プロトタイプの画面、サンプルデータ入り。">
+  </picture>
+</a>
+
+**[BuffApe Reach](https://github.com/buffape/reach)** は、創業者と小さなチームのためのメールです：共有受信箱、登録してくれた人へのお知らせ、そして仕分けと下書きをする AI。私たちはこれを BuffApe で、オープンに作っています。プロトタイプは同じアプリそのもので、925 のシーンがあり、それぞれライトとダークで確認済みです。[サンプルレコード](https://github.com/buffape/reach/tree/main/prototype/data)が、ビルドが従うデータモデルです。
+
+## 何か裏があるのでは？
+
+ありません。BuffApe は Apache-2.0 の無料のオープンソースです。後日提供予定の BuffApe Cloud は、サーバーを運用したくない人のために私たちが運用する BuffApe です。どちらにしても、BuffApe は無料でオープンなままです。
+
+## ドキュメント
+
+ドキュメントは英語です：[プロセス](docs/PROCESS.md)、[プロトタイプ](docs/PROTOTYPE.md)、[アーキテクチャ](docs/ARCHITECTURE.md)、[機能とモジュール](docs/FEATURES.md)、[拡張機能](docs/EXTENSIONS.md)、[スタジオ](docs/WORKBENCH.md)、[リリースとアップグレード](docs/RELEASES_AND_UPGRADES.md)。[すべてのドキュメント](docs/README.md) · エージェント向け：[llms.txt](llms.txt)
+
+## コントリビュート
+
+私たちは小さなチームで、レビューの時間は限られています。小さな修正は歓迎します。機能を追加したい場合は、誰の作業も無駄にならないよう、まず[ディスカッション](https://github.com/buffape/buffape/discussions/categories/ideas)を立ててください。コミットには署名してください（`git commit -s`）。セットアップとルールは [CONTRIBUTING.md](CONTRIBUTING.md) にあります。質問は[ディスカッション](https://github.com/buffape/buffape/discussions)か [Discord](https://discord.gg/5fwtff8hAX) へどうぞ。
+
+始めるのに手助けが必要ですか？[無料のセットアップ通話を予約](https://buffape.com/call)していただければ、一緒にセットアップします。
+
+## セキュリティ
+
+脆弱性は公開の issue ではなく、非公開で報告してください：[SECURITY.md](SECURITY.md) をご覧ください。
+
+## ライセンス
+
+[Apache-2.0](LICENSE)。© 2026 BuffApe.
+
+## 商標とフォーク
+
+ライセンスが対象とするのはコードで、名前ではありません。「BuffApe」と猿のマークは BuffApe の商標です。自由にフォークしてください。その際はフォークに独自の名前を付けてください：[TRADEMARK.md](TRADEMARK.md)。

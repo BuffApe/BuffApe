@@ -1,0 +1,132 @@
+<div align="center">
+
+<img src=".github/readme/icon.png" width="88" height="88" alt="BuffApe">
+
+# BuffApe
+
+**Lovable, Bolt ve Replit'e açık kaynak alternatif.**
+
+Web, iPhone ve Android için production'a hazır bir uygulama yayınlayın; onu yönetecek admin konsolu da yanında gelir. Uygulamayı, onayladığınız bir prototipten kendi AI ajanlarınız inşa eder; kod, kullanıcılar ve veriler sizin kalır.
+
+[Web sitesi](https://buffape.com) · [Hızlı başlangıç](#hızlı-başlangıç) · [Dokümantasyon](docs/README.md) · [Örnek: Reach](https://github.com/buffape/reach) · [Tartışmalar](https://github.com/buffape/buffape/discussions)
+
+[English](README.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português](README.pt.md) · Türkçe · [Русский](README.ru.md)
+
+[![npm](https://img.shields.io/npm/v/@buffcore/cli?label=npm&color=f5c542)](https://www.npmjs.com/package/@buffcore/cli) [![CI](https://github.com/buffape/buffape/actions/workflows/ci.yml/badge.svg)](https://github.com/buffape/buffape/actions/workflows/ci.yml) [![Lisans](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+
+</div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.gif">
+  <img src=".github/readme/hero-light.gif" width="1280" alt="Stüdyo, küçük bir özel ders uygulamasını altı adımda inşa ediyor: brief, ilk değişikliğiyle birlikte plan, incelediği rakiplerin yanında üç ekranda görünüm, onaylanan prototipi denemek, ondan inşa etmek ve bir insanı bekleyen bir yayın.">
+</picture>
+
+Bu repository uygulama oluşturucunun tamamıdır: stüdyo, `ape` CLI, admin konsolu ve paketler. Ajanınız boş bir klasörden değil, her uygulamanın ihtiyaç duyduğu parçalardan başlar.
+
+## Ne onaylarsanız o yayınlanır
+
+- **Araştırılmış:** ajanınız müşterilerinizin bugün kullandığı uygulamaları inceler ve sizin görünümünüzü onların yanında gösterir.
+- **Çalışır durumda:** prototip uygulamanın kendisidir; örnek verilerle çalışır ve saklayacağı veri modelini taşır.
+- **Sadık:** build, onayladığınız ekranların aynısını yayınlar.
+
+[Prototip nasıl çalışır →](docs/PROTOTYPE.md) (İngilizce)
+
+## Neden BuffApe
+
+- **Kod yazmak yok.** Ne istediğinizi kendi sözlerinizle söyleyin; ajanlarınız planlar, tasarlar, inşa eder ve test eder.
+- **Otomatik pilot ya da direksiyon sizde.** Ajanlarınızı test edilmiş ve merge edilmiş bir değişikliğe kadar kendi başlarına çalıştırın ya da her adımı kendiniz onaylayın. Planı siz onaylarsınız; yayınlar ve para her zaman sizi bekler.
+- **Altında kurumsal düzeyde bir geliştirme döngüsü.** Her değişiklik merge edilmeden önce planlanır, test edilir ve kontrol edilir; her yeni ekran için önce bir prototip yapılır. Sonra health check'ler, yedekler ve rollback ile staging'e ve production'a yayınlanır.
+
+Ve aralarında Lovable, Bolt, Replit ve v0'ın da bulunduğu, [karşılaştırdığımız on AI uygulama oluşturucusunun hiçbirinin](https://buffape.com/compare) size vermediği şeyler:
+
+- **Admin konsoluyla birlikte web, iPhone ve Android uygulamaları**, tek bir kod tabanından: kişiler, roller, iki adımlı giriş, bir denetim kaydı, bir destek gelen kutusu, ödemeler ve çeviriler.
+- **Oluşturucunun tamamı, kendi bilgisayarınızda ücretsiz.** Apache-2.0 altında açık kaynak; kiralayacağınız hiçbir şey yok.
+- **Kendi AI planınız.** Bir oluşturucunun kredileriyle değil, zaten ödediğiniz abonelikle Claude Code, Codex veya OpenCode. BuffApe AI oturum bilgilerinizi asla istemez.
+
+## Hızlı başlangıç
+
+Node 24.16 veya daha yenisi, pnpm 9 (`npm install -g pnpm@9`), Git ve çalışır durumda Docker gerekir.
+
+```sh
+npm create @buffcore@latest my-app
+cd my-app
+pnpm bootstrap
+pnpm dev
+```
+
+Ardından `pnpm ape ui` stüdyoyu açar. Ajanlar `npm create --yes @buffcore@latest my-app -- --json` kullanır; bu komut tek satırlık bir JSON ve sonraki komutlarla yanıt verir.
+
+**Durum:** ön sürüm, 0.8'de. Uçtan uca çalışıyor ve sürümler arasında hâlâ değişiyor; her sürümün yükseltme notları ve bilinen sorunları [değişiklik günlüğünde](CHANGELOG.md).
+
+## Neler geliyor
+
+- **Her uygulamanın ihtiyaç duyduğu parçalar.** Giriş ve roller, ödemeler, e-posta, dosya depolama, arka plan işleri, bir admin konsolu, İngilizce ve İspanyolca.
+- **Yalnızca ihtiyacınız olanı kullanın.** Özellikler planınız onları açana kadar kapalı kalır; kapalı olan build'inize girmez.
+- **Kendi sunucunuza deploy edin.** `ape server setup` temiz bir Ubuntu sunucusunu hazırlar, `ape deploy` da ona yayınlar.
+
+## Neyin üzerinde çalışır
+
+Uçtan uca modern bir TypeScript stack'i; ilk kullanıcınızdan gerçek trafiğe, yeniden yazmadan büyümek için yapıldı.
+
+| Katman | Ne |
+|---|---|
+| **Dil** | Node.js 24 LTS üzerinde TypeScript (strict), veritabanından telefona |
+| **API** | Fastify 5; sunucu ve istemcileri tarafından paylaşılan Zod 4 şemaları ve onlardan üretilen bir OpenAPI spesifikasyonu |
+| **Gerçek zamanlı** | Çalıştırdığınız tüm API instance'larında WebSockets: Redis 8 her mesajı socket'i tutan instance'a iletir, hiçbir şey kaybolmaz ya da iki kez gitmez |
+| **Veri** | PostgreSQL 18; embedding'ler için pgvector ve yerleşik tam metin arama; up ve down MikroORM 7 migration'ları |
+| **Arka plan işleri** | Postgres'te bir kuyruk (`SKIP LOCKED`): bir iş, ona yol açan yazmayla birlikte commit edilir ve birden çok worker onu güvenle paylaşır |
+| **Uygulamalar** | React 19 ile Expo ve React Native: iOS, Android ve web için tek kod tabanı. Admin konsolu React ve Vite |
+| **Giriş** | Better Auth: passkey'ler, iki faktörlü doğrulama, Apple ve Google, ayrıca diğer uygulamalar ve MCP üzerinden AI ajanları için OAuth 2.1 |
+| **Dosyalar** | S3 uyumlu herhangi bir depolama |
+| **AI** | Her model çağrısı için tek bir `ai` modülü, arkasında Anthropic, OpenAI ve Google; model değiştirmek bir ayardan ibaret |
+| **Çalıştırma** | Herhangi bir Linux sunucusunda HTTPS ile Docker ve Caddy; health check'ler, yapılandırılmış loglar, yedekler ve rollback dahil |
+
+Her sağlayıcı bir arayüzün arkasında durur; böylece hiçbir şey sizi bağlamaz ve her şey sahibi olduğunuz bir sunucuda çalışır.
+
+## Çalıştırın
+
+| Adres | Ne |
+|---|---|
+| `http://127.0.0.1:4400` | API, ve `/dev/emails` adresinde geliştirme e-postaları |
+| `http://127.0.0.1:4401` | Admin konsolu. `owner@example.test` / `owner-dev-password` ile giriş yapın |
+| `http://127.0.0.1:4402` | Web uygulaması. `member@example.test` / `member-dev-password` ile giriş yapın |
+| `http://127.0.0.1:4410` | Stüdyo, `pnpm ape ui` ile |
+
+Bunlar yalnızca geliştirme için örnek hesaplardır. Bir ajanla inşa etmek için önce bilgisayarınızda onun girişini yapın: `claude auth login` veya `codex login`. Sonra [başlangıç rehberini](docs/GETTING_STARTED.md) izleyin ya da [eğitimle](docs/TUTORIAL.md) ilk özelliğinizi inşa edin (İngilizce).
+
+## BuffApe ile yapıldı
+
+<a href="https://github.com/buffape/reach">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/reach-dark.webp">
+    <img src=".github/readme/reach-light.webp" width="800" alt="BuffApe Reach'in ortak gelen kutusu, prototipinden, örnek verilerle.">
+  </picture>
+</a>
+
+**[BuffApe Reach](https://github.com/buffape/reach)**, kurucular ve küçük ekipler için e-posta: ortak bir gelen kutusu, kaydolan kişilere güncellemeler ve sıralayıp taslak yazan bir AI. Onu BuffApe ile, herkesin gözü önünde inşa ediyoruz. Prototipi aynı uygulamanın kendisi; 925 sahnesi var ve her biri açık ve koyu temada kontrol edildi. [Örnek kayıtları](https://github.com/buffape/reach/tree/main/prototype/data), build'inin izlediği veri modelidir.
+
+## İşin içinde bir bit yeniği var mı?
+
+Yok. BuffApe, Apache-2.0 altında ücretsiz ve açık kaynaktır. Daha sonra gelecek olan BuffApe Cloud, sunucu yönetmek istemeyenler için bizim çalıştırdığımız BuffApe'tir. BuffApe her durumda ücretsiz ve açık kalır.
+
+## Dokümantasyon
+
+Dokümantasyon İngilizcedir: [süreç](docs/PROCESS.md), [prototip](docs/PROTOTYPE.md), [mimari](docs/ARCHITECTURE.md), [özellikler ve modüller](docs/FEATURES.md), [eklentiler](docs/EXTENSIONS.md), [stüdyo](docs/WORKBENCH.md) ve [sürümler ve yükseltmeler](docs/RELEASES_AND_UPGRADES.md). [Tüm dokümantasyon](docs/README.md) · Ajanlar için: [llms.txt](llms.txt)
+
+## Katkıda bulunma
+
+Biz, inceleme için sınırlı zamanı olan küçük bir ekibiz. Küçük düzeltmelere açığız. Yeni bir özellik için, kimsenin emeği boşa gitmesin diye önce bir [tartışma](https://github.com/buffape/buffape/discussions/categories/ideas) açın. Commit'lerinizi imzalayın (`git commit -s`). Kurulum ve kurallar [CONTRIBUTING.md](CONTRIBUTING.md) dosyasında. Sorular için [Tartışmalar](https://github.com/buffape/buffape/discussions) veya [Discord](https://discord.gg/5fwtff8hAX).
+
+Başlamak için yardım mı istiyorsunuz? [Ücretsiz bir kurulum görüşmesi ayarlayın](https://buffape.com/call), birlikte kuralım.
+
+## Güvenlik
+
+Bir güvenlik açığını lütfen herkese açık bir issue'da değil, gizlice bildirin: [SECURITY.md](SECURITY.md) dosyasına bakın.
+
+## Lisans
+
+[Apache-2.0](LICENSE). © 2026 BuffApe.
+
+## Markalar ve fork'lar
+
+Lisans adları değil, kodu kapsar. "BuffApe" ve maymun logosu BuffApe'in markalarıdır. Dilediğiniz gibi fork'layın ve fork'unuza kendi adını verin: [TRADEMARK.md](TRADEMARK.md).

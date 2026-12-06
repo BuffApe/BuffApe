@@ -8,7 +8,9 @@
 
 Publica una app lista para producción para web, iPhone y Android, con la consola de administración para llevarla. Tus propios agentes de IA la construyen a partir de un prototipo que aprobaste, y el código, los usuarios y los datos siguen siendo tuyos.
 
-[Sitio web](https://buffape.com) · [Inicio rápido](#inicio-rápido) · [Documentación](docs/README.md) · [Ejemplo: Reach](https://github.com/buffape/reach) · [Discusiones](https://github.com/buffape/buffape/discussions) · [English](README.md)
+[Sitio web](https://buffape.com) · [Inicio rápido](#inicio-rápido) · [Documentación](docs/README.md) · [Ejemplo: Reach](https://github.com/buffape/reach) · [Discusiones](https://github.com/buffape/buffape/discussions)
+
+[English](README.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · Español · [Français](README.fr.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md)
 
 [![npm](https://img.shields.io/npm/v/@buffcore/cli?label=npm&color=f5c542)](https://www.npmjs.com/package/@buffcore/cli) [![CI](https://github.com/buffape/buffape/actions/workflows/ci.yml/badge.svg)](https://github.com/buffape/buffape/actions/workflows/ci.yml) [![Licencia](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
@@ -39,7 +41,7 @@ Y lo que [ninguno de los diez constructores de apps con IA que comparamos](https
 
 - **Apps para web, iPhone y Android con una consola de administración**, desde un solo código: personas, roles, inicio de sesión en dos pasos, un registro de auditoría, una bandeja de soporte, pagos y traducciones.
 - **El constructor completo, gratis en tu propia computadora.** De código abierto bajo Apache-2.0, sin nada que alquilar.
-- **Tu propio plan de IA.** Claude Code, Codex u OpenCode con la suscripción que ya pagas, no los créditos de un constructor. BuffApe nunca te pide el acceso a tu IA.
+- **Tu propio plan de IA.** Claude Code, Codex u OpenCode con la suscripción que ya pagas, no los créditos de un constructor. BuffApe nunca te pide tus datos de acceso a la IA.
 
 ## Inicio rápido
 
@@ -105,7 +107,7 @@ Son cuentas de ejemplo, solo para desarrollo. Para construir con un agente, inic
 
 ## ¿Cuál es la trampa?
 
-No la hay. BuffApe es libre y de código abierto bajo Apache-2.0. BuffApe Cloud, que llegará más adelante, es BuffApe gestionado por nosotros, para quien prefiera no administrar servidores. BuffApe sigue libre y abierto de todos modos.
+No la hay. BuffApe es gratis y de código abierto bajo Apache-2.0. BuffApe Cloud, que llegará más adelante, es BuffApe gestionado por nosotros, para quien prefiera no administrar servidores. BuffApe sigue siendo gratis y abierto de todos modos.
 
 ## Documentación
 
