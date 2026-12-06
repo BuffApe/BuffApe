@@ -15,6 +15,6 @@
     "@buffcore/i18n": "{{buffcore}}",
     "@buffcore/modules": "{{buffcore}}",
     "@buffcore/server": "{{buffcore}}",
-    "zod": "4.6.5"
+    "zod": "4.6.7"
   }
 }

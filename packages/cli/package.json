@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/cli",
-  "version": "0.8.49",
+  "version": "0.8.50",
   "description": "The `ape` command: create, dev, migrate, seed, prototype, deploy and a local MCP server for coding agents.",
   "license": "Apache-2.0",
   "author": "BuffApe",
@@ -59,13 +59,13 @@
     "@buffcore/storage": "workspace:*",
     "@buffcore/tokens": "workspace:*",
     "@formatjs/intl-localematcher": "0.10.2",
-    "@modelcontextprotocol/sdk": "1.32.1",
+    "@modelcontextprotocol/sdk": "1.32.2",
     "commander": "15.0.0",
     "esbuild": "0.28.2",
     "ioredis": "6.0.0",
     "playwright-core": "1.63.0",
     "yaml": "2.9.1",
-    "zod": "4.6.5"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@buffcore/admin-shell": "workspace:*",

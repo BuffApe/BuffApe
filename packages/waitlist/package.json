@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/waitlist",
-  "version": "0.8.49",
+  "version": "0.8.50",
   "description": "An extension: a launch page where people join a waitlist by email, with a referral link that moves them up; the Owner invites the next people in batches.",
   "license": "Apache-2.0",
   "author": "BuffApe",
@@ -44,7 +44,7 @@
     "@buffcore/i18n": "workspace:*",
     "@buffcore/modules": "workspace:*",
     "@buffcore/server": "workspace:*",
-    "zod": "4.6.5"
+    "zod": "4.6.7"
   },
   "peerDependencies": {
     "@buffcore/admin-shell": "workspace:*",

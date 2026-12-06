@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/server",
-  "version": "0.8.49",
+  "version": "0.8.50",
   "description": "The BuffCore server: `createApp`, manifest loading, Fastify plugins, the OpenAPI document, jobs and the worker.",
   "license": "Apache-2.0",
   "author": "BuffApe",
@@ -45,11 +45,11 @@
     "@buffcore/i18n": "workspace:*",
     "@buffcore/storage": "workspace:*",
     "cron-parser": "5.10.1",
-    "fastify": "5.12.5",
+    "fastify": "5.12.8",
     "fastify-type-provider-zod": "7.0.0",
     "ioredis": "6.0.0",
     "openapi-types": "12.1.3",
     "pino": "10.4.0",
-    "zod": "4.6.5"
+    "zod": "4.6.7"
   }
 }

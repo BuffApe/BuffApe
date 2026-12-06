@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/contracts",
-  "version": "0.8.49",
+  "version": "0.8.50",
   "description": "Zod helpers for routes and WebSocket messages, and the core enums and schemas BuffCore shares.",
   "license": "Apache-2.0",
   "author": "BuffApe",
@@ -90,6 +90,6 @@
     "test": "vitest run --coverage"
   },
   "dependencies": {
-    "zod": "4.6.5"
+    "zod": "4.6.7"
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/i18n",
-  "version": "0.8.49",
+  "version": "0.8.50",
   "description": "Translation for BuffCore: `t()` with ICU messages, JSON catalogs, `Intl` formats and the locale fallback chain.",
   "license": "Apache-2.0",
   "author": "BuffApe",
@@ -47,7 +47,7 @@
     "i18next-icu": "2.5.0",
     "intl-messageformat": "12.1.3",
     "react-i18next": "17.0.16",
-    "zod": "4.6.5"
+    "zod": "4.6.7"
   },
   "peerDependencies": {
     "react": ">=19"

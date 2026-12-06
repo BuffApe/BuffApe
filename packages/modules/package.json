@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/modules",
-  "version": "0.8.49",
+  "version": "0.8.50",
   "description": "The BuffCore modules (identity, audit, events, AI gateway, content and more), one entry each.",
   "license": "Apache-2.0",
   "author": "BuffApe",
@@ -104,7 +104,7 @@
     "@buffcore/server": "workspace:*",
     "@buffcore/storage": "workspace:*",
     "@fastify/websocket": "11.3.1",
-    "@modelcontextprotocol/sdk": "1.31.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
     "ai": "7.0.137",
     "better-auth": "1.7.7",
     "better-call": "1.4.0",
@@ -115,8 +115,8 @@
     "nanostores": "1.5.5",
     "nodemailer": "10.1.7",
     "pg": "8.23.1",
-    "undici": "7.30.0",
-    "zod": "4.6.5"
+    "undici": "7.30.2",
+    "zod": "4.6.7"
   },
   "peerDependencies": {
     "@anthropic-ai/claude-agent-sdk": "^0.3.283"

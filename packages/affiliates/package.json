@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/affiliates",
-  "version": "0.8.49",
+  "version": "0.8.50",
   "description": "Affiliate links, seller of record and a commission ledger; silent by default.",
   "license": "Apache-2.0",
   "author": "BuffApe",
@@ -41,7 +41,7 @@
     "@buffcore/modules": "workspace:*",
     "@buffcore/payments": "workspace:*",
     "@buffcore/server": "workspace:*",
-    "zod": "4.6.5"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@buffcore/config": "workspace:*"

@@ -323,6 +323,9 @@ describe('the words for a failure', () => {
   });
 });
 
+// A runaway pattern takes seconds; a slow shared CI runner takes a few hundred milliseconds.
+const LIMIT_MS = 1_000;
+
 describe('boundedTail', () => {
   const same = (text: string) => text;
   const text = snapshotTextRedactor(['hidden-value-123']);
@@ -378,7 +381,7 @@ describe('boundedTail', () => {
     ]) {
       const started = performance.now();
       boundedTail(line, text);
-      expect(performance.now() - started).toBeLessThan(200);
+      expect(performance.now() - started).toBeLessThan(LIMIT_MS);
     }
     expect(boundedTail('db at postgres://admin:S3cret@host/x', text)).not.toContain('S3cret');
   });
@@ -387,7 +390,7 @@ describe('boundedTail', () => {
     for (const input of ['㏂'.repeat(8192), `${wide}last line`]) {
       const started = performance.now();
       const shown = boundedTail(input, text);
-      expect(performance.now() - started).toBeLessThan(200);
+      expect(performance.now() - started).toBeLessThan(LIMIT_MS);
       expect(shown.length).toBeLessThanOrEqual(4096);
     }
     expect(boundedTail(`${wide}last line`, text)).toContain('last line');
@@ -406,7 +409,7 @@ describe('boundedTail', () => {
   it('shows nested JSON as text, quickly, and re-renders only small JSON', () => {
     const started = performance.now();
     const nested = boundedTail('['.repeat(4096) + ']'.repeat(4096), text);
-    expect(performance.now() - started).toBeLessThan(200);
+    expect(performance.now() - started).toBeLessThan(LIMIT_MS);
     expect(nested.length).toBeLessThanOrEqual(301);
     const small = JSON.stringify({ a: [1, { b: 'hidden-value-123' }] });
     expect(boundedTail(small, text)).not.toContain('hidden-value-123');

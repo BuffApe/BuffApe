@@ -4,6 +4,12 @@ One section per release (a git tag). **Upgrade notes** list anything that breaks
 
 ## Unreleased
 
+## v0.8.50 (2026-12-06)
+
+- Dependencies with published security fixes are updated: `zod` 4.6.7 (memory use on oversized constrained collections), `fastify` 5.12.8, `undici` 7.30.2, `@modelcontextprotocol/sdk` 1.32.2 (sessions, bearer audience and request size), and, through the lockfile, `node-forge`, `fast-uri`, `hono` and `@hono/node-server`, `glob`, `seroval`, `qs`, `body-parser`, `ip-address`, `re2js`, `@grpc/grpc-js` and `uuid`. The repository's `pnpm.overrides` raise each package that its parent's version range keeps below the fix to the patched version (an entry such as `"qs@<6.16.1": "6.16.2"` touches only the affected versions), and pin `@grpc/grpc-js` 1.13.7 under Firestore and `uuid` 11.1.1 under `xcode`, whose ranges stop at the affected majors. New products start on `zod` 4.6.7. Still open until the Expo SDK 58 upgrade: `decode-uri-component` 0.2 (in `expo-router`'s `query-string`), `zod` 3 and `glob` 13 (in Expo's CLI) and `minimatch` 10 (in `@expo/fingerprint`), all in app build tooling.
+
+  **Upgrade:** nothing to do. A product may pin `zod` 4.6.7 in its own `package.json` files, as `ape create` now writes.
+
 ## v0.8.49 (2026-12-06)
 
 - A `sensitive-read` route that a screen refreshes can be audited once per person and state: bind it with `handle(route, handler, { auditOnce: { key, seconds } })`, where `key(result, request, ctx)` names the state read from IDs and versions only (it is stored hashed, not secret) and `seconds` is the window (300 unless set). A successful call whose person, route, object, account and key already have a row younger than the window writes none; a changed key, another person or object, or a passed window writes one. The audit log checks and writes under one database lock, so several API processes and a restart share the window, and at worst write an extra row; the window reads each process's clock, so drift between them (seconds with NTP) moves its edge by that much. A read of the same state from a second screen within the window writes none. Denials, errors, machines' reads (through a door or a credential, or an added kind not read as people), and the rows a handler writes itself are recorded every time, and the route stays a `sensitive-read` everywhere else. Start refuses `auditOnce` on a route that isn't a `sensitive-read` or is an action. Routes without it are unchanged.
