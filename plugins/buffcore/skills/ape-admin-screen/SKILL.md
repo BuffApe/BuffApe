@@ -1,6 +1,6 @@
 ---
 name: ape-admin-screen
-description: "Add an admin console screen or section: a view, its route and roles, the audit line, strings."
+description: "Admin console screens: a view, its route and roles, the audit line, strings. Use when adding an admin screen or a section of one."
 ---
 
 # Add an admin screen

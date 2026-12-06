@@ -21,6 +21,7 @@ const OPTIONAL = [
   'analytics',
   'connect',
   'gateway',
+  'host',
 ];
 
 const src = import.meta.dirname;

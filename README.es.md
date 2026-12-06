@@ -25,12 +25,14 @@ pnpm dev
 
 Después, `pnpm ape ui` abre el estudio. Los agentes usan `npm create --yes @buffcore@latest my-app -- --json`, que responde con una línea de JSON y los siguientes comandos.
 
+**Estado:** versión preliminar, en la 0.8. Funciona de punta a punta, y todavía cambia entre versiones ([registro de cambios](CHANGELOG.md)).
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.gif">
   <img src=".github/readme/hero-light.gif" width="1280" alt="El estudio construyendo una pequeña app de tutorías en seis pasos: el brief, el plan con su primer cambio, elegir un estilo, probar y aprobar el prototipo, construir a partir de él, y un lanzamiento que espera a una persona.">
 </picture>
 
-BuffApe es un framework y un estudio para crear un producto con agentes de programación con IA. Este repositorio es el constructor de apps completo: los paquetes, la CLI `ape`, el estudio, la consola de administración y las plantillas. Funciona con Claude Code, Codex y OpenCode, con tu sesión iniciada en tu propia computadora y con tu propio plan. Le da a tu producto las piezas que toda app necesita, y un proceso que mantiene honestos a los agentes.
+BuffApe es un framework y un estudio para crear un producto con agentes de programación con IA. Este repositorio es el constructor de apps completo: los paquetes, la CLI `ape`, el estudio, la consola de administración y las plantillas. Funciona con Claude Code, Codex y OpenCode, con tu sesión iniciada en tu propia computadora y con tu propio plan. Le da a tu producto las piezas que toda app necesita, y un proceso que mantiene honestos a los agentes. Tu agente podría construir todo esto desde una carpeta vacía. Con BuffApe, no empieza desde cero.
 
 ## Qué incluye
 
@@ -99,6 +101,8 @@ Versión preliminar, en la 0.8. Funciona de punta a punta hoy, y todavía cambia
 ## Contribuir
 
 Somos un equipo pequeño con poco tiempo para revisar. Las correcciones pequeñas son bienvenidas. Para una función nueva, abre primero una [discusión](https://github.com/buffape/buffape/discussions/categories/ideas), para que nadie pierda su trabajo. Firma tus commits (`git commit -s`). [CONTRIBUTING.md](CONTRIBUTING.md) tiene la configuración y las reglas. Las preguntas van a [Discusiones](https://github.com/buffape/buffape/discussions) o a [Discord](https://discord.gg/5fwtff8hAX).
+
+¿Quieres ayuda para empezar? [Agenda una llamada gratis](https://buffape.com/call) y lo configuramos contigo.
 
 ## Seguridad
 

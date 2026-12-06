@@ -1,6 +1,6 @@
 ---
 name: ape-add-ai-purpose
-description: "Add an AI purpose: class, instructions, prompt, output schema, check, fallback, candidate models and how one is chosen, tools, agents, research, test set and fixtures. Never call a provider directly."
+description: "AI purposes: instructions, prompt, output schema, check, fallback, models, tools, agents, research, test set. Use when adding or changing an AI feature, never by calling a provider directly."
 ---
 
 # Add an AI purpose

@@ -2,6 +2,7 @@ import type { Right } from '@buffcore/contracts/identity';
 import { defineEntity, markSensitive, p, primaryId } from '@buffcore/db';
 import { AccountInvite } from './account-invite-entity.ts';
 import { PartOffer } from './part-offer-entity.ts';
+import { SignInDevice } from './sign-in-device-entity.ts';
 
 /**
  * People and access. `users` and the `auth_*` tables follow the sign-in library's schema
@@ -57,6 +58,8 @@ export const AuthSession = defineEntity({
     userId: p.uuid().index(),
     /** BuffCore's: an operator's sign-in that waits for a passkey while they're required (`passkeys.ts`). */
     passkeyNeeded: p.boolean().nullable(),
+    /** BuffCore's: the member's known device this sign-in is on (`new-device.ts`), if any. */
+    deviceId: p.uuid().nullable().index(),
   },
 });
 
@@ -217,4 +220,5 @@ export const identityEntities = [
   InviteCode,
   AccountInvite,
   PartOffer,
+  SignInDevice,
 ];

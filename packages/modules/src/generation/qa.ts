@@ -5,6 +5,7 @@ import { AiInputRejected, type AiTool, agent, defineTool } from '../ai/index.ts'
 import { CONTENT_SQL, runChecks } from '../content/index.ts';
 import type { GenerationConfig } from './config.ts';
 import type { RunItem, RunJob } from './generate.ts';
+import en from './locales/en.ts';
 
 /** AI QA: BuffCore's `content.qa` agent, guided by the product's playbook. It checks; it never decides. */
 
@@ -29,8 +30,7 @@ export function qaPurpose(qa: GenerationConfig['qa']): PurposeDef {
     key: QA_PURPOSE,
     class: qa.class,
     kind: 'agent',
-    description:
-      "AI QA of one generated content item by the product's playbook: passed, or the reasons it fails.",
+    description: en['generation.switches.content.qa'],
     instructions: qa.instructions,
     output: QaAnswer,
     // A failure without a reason can't be regenerated or read by the reviewer.

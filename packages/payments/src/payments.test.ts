@@ -159,6 +159,7 @@ describe('payments', () => {
       subscription: null,
       failed: null,
       paid: [],
+      usage: [],
     });
     const lookup = new URL(stripe.calls[0]?.url ?? '');
     expect(lookup.searchParams.getAll('lookup_keys[]')).toEqual(['plus', 'pro', 'credits', 'gold']);
@@ -468,6 +469,7 @@ describe('payments', () => {
       items: [],
       payments: [],
       lines: [],
+      usage: [],
     });
     expect(await deletePayments(t.app.ctx(), { ...people, anonymousId: 'anon' })).toEqual({});
   });

@@ -34,6 +34,7 @@ export const builders = [
     'prototype-main',
     'run-route',
     'merge-route',
+    'outside-merge',
     'merge-preview-route',
     'merge-preview',
     'merge-hold',

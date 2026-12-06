@@ -478,6 +478,25 @@ describe('ape upgrade: after the install', () => {
     expect(out()).toContain("BuffCore's skills in .claude/skills were already the release's.");
   });
 
+  it("carries a skill's references folder into the product, and a changed reference counts as a change", async () => {
+    const out = printed();
+    const root = product({
+      '.claude/skills/ape-prototype/SKILL.md': 'steps',
+      '.claude/skills/ape-prototype/references/comp.md': 'old comp',
+    });
+    const skills = {
+      'ape-prototype/SKILL.md': 'steps',
+      'ape-prototype/references/comp.md': 'new comp',
+      'ape-prototype/references/deep/snapshot.md': 'the floor',
+    };
+    expect(await runUpgrade(root, '0.6.0', stubs({ skills }).steps)).toBe(true);
+    expect(out()).toContain("the release's: changed ape-prototype.");
+    expect(read(root, '.claude/skills/ape-prototype/references/comp.md')).toBe('new comp');
+    expect(read(root, '.claude/skills/ape-prototype/references/deep/snapshot.md')).toBe(
+      'the floor',
+    );
+  });
+
   it("lists the release's skills in the product's AGENTS.md for agents that read only that, leaving the rest of it", async () => {
     const out = printed();
     const root = product({

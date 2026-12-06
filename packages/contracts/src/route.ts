@@ -73,6 +73,11 @@ export interface RouteDef {
    * a route with `roles`.
    */
   actors?: readonly string[];
+  /**
+   * Only the kinds in `actors` may call it: the kernel's kinds (an operator, a member, a machine
+   * door, an agent) are refused too, and `can` answers no for them.
+   */
+  actorsOnly?: true;
   /** An extension's intake: only machine keys scoped to that extension may enter as machines. */
   intake?: true;
   /**

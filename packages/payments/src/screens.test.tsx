@@ -87,7 +87,14 @@ const plans: Billing['plans'] = [
     price: { amount: 500, currency: 'usd', interval: null, every: 1 },
   },
 ];
-const none: Billing = { mode: 'test', plans, subscription: null, failed: null, paid: [] };
+const none: Billing = {
+  mode: 'test',
+  plans,
+  subscription: null,
+  failed: null,
+  paid: [],
+  usage: [],
+};
 const subscribed: Billing = {
   ...none,
   subscription: {
@@ -262,7 +269,7 @@ describe('the console: Payments', () => {
 
   it('shows the mode, the subscriptions, and the failed payments in their tab', async () => {
     openConsole([
-      [getOverview, () => ({ body: { mode: 'test', plans, counts } })],
+      [getOverview, () => ({ body: { mode: 'test', plans, counts, usage: [] } })],
       [listSubscriptions, () => ({ body: { items: [row], nextCursor: null } })],
       [listFailedPayments, () => ({ body: { items: [failed], nextCursor: null } })],
     ]);
@@ -281,7 +288,7 @@ describe('the console: Payments', () => {
         getOverview,
         () =>
           up
-            ? { body: { mode: 'test', plans, counts } }
+            ? { body: { mode: 'test', plans, counts, usage: [] } }
             : { status: 503, body: { code: 'unavailable', messageKey: 'core.errors.unavailable' } },
       ],
       [listSubscriptions, () => ({ body: { items: [row], nextCursor: null } })],

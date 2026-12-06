@@ -132,6 +132,8 @@ describe('part offers: export, deletion, retention and migration', () => {
         );
       const before = await columns();
       expect(before).toHaveLength(12);
+      // Migrations after the one under test come off first, and go back on after it.
+      expect(await migrateDown(em, only.app.migrationSets())).toBe('identity/0009-sign-in-devices');
       expect(await migrateDown(em, only.app.migrationSets())).toBe(
         'identity/0008-seed-sign-in-method',
       );
@@ -142,6 +144,7 @@ describe('part offers: export, deletion, retention and migration', () => {
         'identity/0006-part-offers',
         'identity/0007-invite-validity',
         'identity/0008-seed-sign-in-method',
+        'identity/0009-sign-in-devices',
       ]);
       expect(await columns()).toEqual(before);
       expect(await only.app.orm.schema.getUpdateSchemaSQL({ wrap: false, dropTables: false })).toBe(

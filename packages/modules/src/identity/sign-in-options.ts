@@ -3,6 +3,7 @@ import { SIGN_IN_PROVIDERS, type SignInOptions } from '@buffcore/contracts/ident
 import type { App } from '@buffcore/server';
 import { storedServiceConfig } from '../ops/index.ts';
 import { botCheckOf } from './bot-check.ts';
+import { outsideOn } from './outside/provider.ts';
 
 /**
  * What the app's sign-in and sign-up offer now (`GET /v1/sign-in/options`): the providers the
@@ -13,6 +14,7 @@ export async function signInOptions(app: App): Promise<SignInOptions> {
   const check = botCheckOf(app);
   return {
     providers: SIGN_IN_PROVIDERS.filter((_, i) => on[i] !== null),
+    outside: (await outsideOn(app)) as SignInOptions['outside'] & string[],
     botCheck: check ? { kind: check.kind, siteKey: check.siteKey } : null,
     leakedPasswords: signInSettings(app.product).leakedPasswords,
   };

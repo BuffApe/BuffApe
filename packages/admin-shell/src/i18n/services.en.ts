@@ -182,6 +182,10 @@ export default {
   'admin.services.fields.apple.privateKey': 'Private key (.p8)',
   'admin.services.fields.google.clientId': 'Client ID',
   'admin.services.fields.google.clientSecret': 'Client secret',
+  'admin.services.names.github': 'Sign in with GitHub',
+  'admin.services.fields.github.clientId': 'Client ID',
+  'admin.services.fields.github.clientSecret': 'Client secret',
+  'admin.services.fields.github.scopes': 'More scopes (optional, e.g. repo)',
 
   // Inbound mail (the seam): one source, Amazon SES receiving or a provider's post
   'admin.services.channel.inbound': 'Inbound mail',

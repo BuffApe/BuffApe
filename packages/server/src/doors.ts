@@ -8,6 +8,7 @@ import {
   failedResult,
   hasRight,
   isAudited,
+  markOnce,
   outsideIntake,
   pathAccountId,
   routeAuditObject,
@@ -127,7 +128,10 @@ export async function callRoute(
     ? inFlow(target, () => found.handler(request, target))
     : found.handler(request, target));
   await keep?.(result);
-  if (ctx.flow || isAudited(route, ctx)) await audit();
+  if (ctx.flow || isAudited(route, ctx)) {
+    const entry = auditEntry(key, ctx, request.params, 'ok');
+    await ctx.app.hooks.call('server.audit', ctx, markOnce(entry, found, ctx, request, result));
+  }
   return result;
 }
 

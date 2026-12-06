@@ -11,6 +11,7 @@ import {
   PaymentLineEntity,
   toPayment,
   toSubscription,
+  UsageEntity,
 } from './entity.ts';
 import { subscriptionItems } from './items.ts';
 import { paidLinesOf } from './lines.ts';
@@ -36,6 +37,17 @@ export async function exportPayments(ctx: Ctx, { accountId }: AccountPeople) {
         : [],
     payments: payments.map(toPayment),
     lines: await paidLinesOf(ctx.em, accountId),
+    usage: (await ctx.em.find(UsageEntity, { accountId }, { orderBy: { id: 'asc' } })).map(
+      ({ price, quantity, at, key, state, reportedAt, takenAt }) => ({
+        price,
+        quantity,
+        at,
+        key,
+        state,
+        reportedAt,
+        takenAt,
+      }),
+    ),
   };
   return { json: { 'payments/billing.json': billing } };
 }
@@ -44,6 +56,7 @@ export async function deletePayments(ctx: Ctx, { accountId }: AccountDeletion) {
   const row = await ctx.em.findOne(CustomerEntity, { accountId });
   await ctx.em.nativeDelete(PaymentEntity, { accountId });
   await ctx.em.nativeDelete(PaymentLineEntity, { accountId });
+  await ctx.em.nativeDelete(UsageEntity, { accountId });
   if (!row) return {};
   await ctx.em.nativeDelete(CustomerEntity, { id: row.id });
   await enqueue(ctx, DELETE_CUSTOMER, { customerId: row.customerId }, { key: row.customerId });

@@ -7,14 +7,17 @@ import type { List, StripeApi } from './stripe-api.ts';
 const PORTAL_MARK = 'buffcore_payments_plans';
 
 /** Legacy products reuse their configurations; item settings also form part of the mark. */
-function portalMark(plans: readonly ProviderPrice[], settings: PaymentsSettings['plans']) {
+export function portalMark(plans: readonly ProviderPrice[], settings: PaymentsSettings['plans']) {
   const prices = plans
     .map((plan) => plan.id)
     .toSorted()
     .join(',');
   const flags = Object.entries(settings)
-    .filter(([, plan]) => plan.quantity || plan.addOn)
-    .map(([key, plan]) => `${key}:${!!plan.quantity}:${!!plan.addOn}`)
+    .filter(([, plan]) => plan.quantity || plan.addOn || plan.metered)
+    // A plan with metered prices adds its mark, so a configuration made before isn't reused.
+    .map(
+      ([key, plan]) => `${key}:${!!plan.quantity}:${!!plan.addOn}${plan.metered ? ':metered' : ''}`,
+    )
     .toSorted();
   return flags.length
     ? createHash('sha256')
@@ -23,6 +26,14 @@ function portalMark(plans: readonly ProviderPrice[], settings: PaymentsSettings[
     : prices;
 }
 
+/** A portal switch would leave a plan's metered items behind: plans with usage use change_items. */
+export const portalSwitches = (
+  plans: readonly ProviderPrice[],
+  settings: PaymentsSettings['plans'],
+) =>
+  plans.length > 1 &&
+  !Object.values(settings).some((plan) => plan.quantity || plan.addOn || plan.metered);
+
 /** Item products change plans only through change_items; the portal keeps card, cancel and receipts. */
 export async function portalConfiguration(
   ctx: Ctx,
@@ -30,8 +41,7 @@ export async function portalConfiguration(
   plans: readonly ProviderPrice[],
 ): Promise<string> {
   const settings = settingsOfPayments(ctx.app).plans;
-  const update =
-    plans.length > 1 && !Object.values(settings).some((plan) => plan.quantity || plan.addOn);
+  const update = portalSwitches(plans, settings);
   const mark = portalMark(plans, settings);
   // shortcut: the newest 100 active configurations are looked at; payments makes one per set of plans.
   const made = await api.get<List<{ id: string; metadata?: Record<string, string> }>>(

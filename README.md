@@ -25,12 +25,14 @@ pnpm dev
 
 Then `pnpm ape ui` opens the studio. Agents use `npm create --yes @buffcore@latest my-app -- --json`, which answers with one line of JSON and the next commands.
 
+**Status:** pre-release, at 0.8. It works end to end, and it still changes between versions ([changelog](CHANGELOG.md)).
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.gif">
   <img src=".github/readme/hero-light.gif" width="1280" alt="The studio building a small tutoring app in six steps: the brief, the plan with its first change, picking a look, trying and approving the prototype, building from it, and a release that waits for a person.">
 </picture>
 
-BuffApe is a framework and a studio for building a product with AI coding agents. This repository is the whole app builder: the packages, the `ape` CLI, the studio, the admin console and the templates. It works with Claude Code, Codex and OpenCode, signed in on your own computer with your own plan. It gives your product the parts every app needs, and a process that keeps the agents honest.
+BuffApe is a framework and a studio for building a product with AI coding agents. This repository is the whole app builder: the packages, the `ape` CLI, the studio, the admin console and the templates. It works with Claude Code, Codex and OpenCode, signed in on your own computer with your own plan. It gives your product the parts every app needs, and a process that keeps the agents honest. Your agent could build all of this from an empty folder. With BuffApe, it doesn't start from one.
 
 ## What you get
 
@@ -155,6 +157,8 @@ Pre-release, at 0.8. It works end to end today, and it still changes between ver
 ## Contributing
 
 We're a small team with limited time to review. Small fixes are welcome. For a feature, start a [discussion](https://github.com/buffape/buffape/discussions/categories/ideas) first, so nobody's work is wasted. Sign off your commits (`git commit -s`). [CONTRIBUTING.md](CONTRIBUTING.md) has the setup and the rules. Questions go to [Discussions](https://github.com/buffape/buffape/discussions) or [Discord](https://discord.gg/5fwtff8hAX).
+
+Want a hand getting started? [Book a free setup call](https://buffape.com/call) and we'll set it up with you.
 
 ## Security
 

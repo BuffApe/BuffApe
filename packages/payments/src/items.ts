@@ -1,12 +1,17 @@
 import { AppError, type Ctx, type EventDef } from '@buffcore/server';
 import type { SubscriptionItem } from './contract.ts';
 import type { PaymentProvider, ProviderItem } from './provider.ts';
-import { type PaymentsSettings, settingsOfPayments } from './settings.ts';
+import { meteredKeys, type PaymentsSettings, settingsOfPayments } from './settings.ts';
 import type { StoredSubscriptionItems } from './subscription-items.ts';
 
 export const itemError = (key: string, status = 409) =>
   new AppError({
-    code: status === 404 ? 'not_found' : key === 'noPrice' ? 'price_missing' : 'conflict',
+    code:
+      status === 404
+        ? 'not_found'
+        : key === 'noPrice' || key === 'notMetered' || key === 'meterSetup'
+          ? 'price_missing'
+          : 'conflict',
     status,
     messageKey: `payments.errors.${key}`,
   });
@@ -49,11 +54,31 @@ export async function resolveItems(
     ctx,
     items.map((item) => item.plan),
   );
-  const resolved = items.map((item) => {
+  const resolved: ProviderItem[] = items.map((item) => {
     const price = prices.get(item.plan);
     if (!price) throw itemError('noPrice');
     return { ...item, price };
   });
+  // The plans' metered prices ride along, each once and with no quantity: usage is reported.
+  const metered = meteredKeys(
+    plans,
+    items.map((item) => item.plan),
+  );
+  const usage = metered.length ? await provider.prices(ctx, metered) : new Map();
+  const meters = new Set<string>();
+  for (const key of metered) {
+    const price = usage.get(key);
+    if (!price) throw itemError('noPrice');
+    const meter = price.metered?.meter;
+    if (!meter) throw itemError('notMetered');
+    // Stripe bills a meter's event to every item on it: one report would be billed twice.
+    if (meters.has(meter)) throw itemError('sharedMeter');
+    meters.add(meter);
+    // Payments shows quantity × rate: only a summing meter and an untransformed price bill that.
+    const found = await provider.meter(ctx, meter);
+    if (!found?.active || !found.sums || price.metered.transformed) throw itemError('meterSetup');
+    resolved.push({ plan: key, quantity: 1, metered: true, price });
+  }
   const first = resolved[0]?.price;
   for (const { price } of resolved) {
     if (resolved.length > 1 && price.interval === null) throw itemError('oneOffItems');
@@ -73,7 +98,9 @@ export const basePlan = (
 /** Old rows have no items until Stripe next reports the subscription. */
 export const subscriptionItems = (row: StoredSubscriptionItems): SubscriptionItem[] =>
   row.items?.length
-    ? row.items.flatMap(({ plan, quantity }) => (plan ? [{ plan, quantity }] : []))
+    ? row.items.flatMap(({ plan, quantity, metered }) =>
+        plan && !metered ? [{ plan, quantity }] : [],
+      )
     : row.plan
       ? [{ plan: row.plan, quantity: 1 }]
       : [];

@@ -1,13 +1,13 @@
 ---
 name: ape-add-translations
-description: "Add or change words people read: t() with ICU messages, the English and Spanish catalogs, Intl formats, ape i18n check and translate, pseudo-locales."
+description: "Words people read: t() with ICU messages, the English and Spanish catalogs, Intl formats, ape i18n. Use when adding, changing or translating text."
 ---
 
 # Add translations
 
 Every word a person reads goes through `t('module.area.key', values)`; every date, number and amount goes through `Intl` (`formatDate`, `formatMoney` and the others in `@buffcore/i18n`). A moment shows with `formatDateTime(locale, iso)`, in the viewer's zone; a day with no time (`'2026-10-13'`) with `formatDate(locale, day)`, as that day in every zone (the convention: `docs/LOCALIZATION.md`). A screen gets `locale` from `useLocale()` (`@buffcore/i18n/react`).
 
-The module's own catalog holds the words its **server** sends: a route's error sentence (`flushOrConflict(em, 'groups.errors.nameTaken')`), a notification, an action's title. It is not the screens' words (their catalogs are in step 3). Words no module owns, such as a plan's name in the `settings` that `defineApp` gives payments, go in the composition's own `catalogs: [{ en, es }]` in `apps/api/src/app.ts` (keys start with the product's name, `myapp.plans.plus`); `ape i18n check` reads them with the modules'.
+The module's own catalog holds the words its **server** sends: a route's error sentence (`flushOrConflict(em, 'groups.errors.nameTaken')`), a notification, an action's title (`<key>.actions.<route name>`), a status line's name, a kill switch's description (`<key>.switches.<switch key>`; without one it shows as declared). The server answers in the request's language (the person's own, else `Accept-Language`), pseudo-localized in `en-XA` and `ar-XB` outside production; never translate data such as a person's name. It is not the screens' words (their catalogs are in step 3). Words no module owns, such as a plan's name in the `settings` that `defineApp` gives payments, go in the composition's own `catalogs: [{ en, es }]` in `apps/api/src/app.ts` (keys start with the product's name, `myapp.plans.plus`); `ape i18n check` reads them with the modules'.
 
 1. Add the English source to `apps/api/src/modules/<key>/locales/en.ts` (in BuffCore, `packages/modules/src/<key>/locales/en.ts`): a default export of `'<key>.<area>.<name>': 'text'` entries, `satisfies Record<string, string>`, every key starting with the module key. Use ICU for plurals and choices: `{count, plural, one {# note} other {# notes}}`.
 2. Add every key to each offered language's JSON beside it (`locales/es.json`), with the same placeholders.

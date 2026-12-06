@@ -6,6 +6,7 @@ import accountInvites from './0005-account-invites.ts';
 import partOffers from './0006-part-offers.ts';
 import inviteValidity from './0007-invite-validity.ts';
 import seedSignInMethod from './0008-seed-sign-in-method.ts';
+import signInDevices from './0009-sign-in-devices.ts';
 
 export default [
   init,
@@ -16,4 +17,5 @@ export default [
   partOffers,
   inviteValidity,
   seedSignInMethod,
+  signInDevices,
 ];

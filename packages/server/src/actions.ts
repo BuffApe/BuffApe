@@ -70,7 +70,14 @@ export type Describe<R extends RouteDef> = (
 
 /** The action in the reader's language, from its package's `<package>.actions.<name>`; else its key. */
 export function actionTitle(t: T, key: string): string {
-  const message = key.replace('.', '.actions.');
-  const title = t(message);
-  return title === message ? key : title;
+  return translateOr(t, key.replace('.', '.actions.'), key);
+}
+
+/**
+ * A message in the reader's language, or `fallback` (shown as given) when no catalog has it: for
+ * words a package may or may not translate, such as a kill switch's description.
+ */
+export function translateOr(t: T, key: string, fallback: string): string {
+  const text = t(key);
+  return text === key ? fallback : text;
 }

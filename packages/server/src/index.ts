@@ -1,5 +1,7 @@
 export type { FastifyInstance } from 'fastify';
 export {
+  type AuditOnceMark,
+  auditOnceFor,
   callerAccountId,
   checkAccess,
   partOf,
@@ -18,6 +20,7 @@ export {
   isWaiting,
   RULE_STEP,
   type RuleStep,
+  translateOr,
   Waiting,
 } from './actions.ts';
 export {
@@ -127,6 +130,7 @@ export type {
 export {
   type Actor,
   type AuditEntry,
+  type AuditOnce,
   type BoundRoute,
   type ContentCheck,
   type Ctx,

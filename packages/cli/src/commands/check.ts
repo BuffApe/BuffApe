@@ -3,6 +3,7 @@ import { checkBoundaries } from './check-boundaries.ts';
 import { checkPlaces } from './check-places.ts';
 import { checkPublic } from './check-public.ts';
 import { checkSecrets } from './check-secrets.ts';
+import { checkSkills, t as skillsT } from './check-skills.ts';
 import { checkCompatible, t } from './compatible.ts';
 import { t as placesT } from './extension/places-messages.ts';
 
@@ -38,4 +39,8 @@ export function addCheckCommand(program: Command): void {
       "Fail on a module reaching past another's public entry: its files, entities or tables",
     )
     .action(() => checkBoundaries());
+  check
+    .command('skills')
+    .description(skillsT('skills.command'))
+    .action(() => checkSkills());
 }

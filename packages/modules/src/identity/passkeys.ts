@@ -1,10 +1,8 @@
 import { passkey } from '@better-auth/passkey';
-import { type OperatorPasskeys, signInSettings } from '@buffcore/config';
-import type { OperatorPasskey, YourSignIn } from '@buffcore/contracts/identity';
-import { type App, AppError, type Ctx, forbidden, notFound } from '@buffcore/server';
+import { type MemberPasskeys, type OperatorPasskeys, signInSettings } from '@buffcore/config';
+import type { App } from '@buffcore/server';
 import type { BetterAuthPlugin } from 'better-auth';
 import { APIError, createAuthMiddleware, getSessionFromCtx } from 'better-auth/api';
-import { getAuth } from './auth.ts';
 import { AuthPasskey } from './entities.ts';
 import { twoStepOperator } from './lookups.ts';
 
@@ -13,9 +11,13 @@ import { twoStepOperator } from './lookups.ts';
  * rules on its paths:
  * - only an active operator with two-step sign-in on adds one (its backup codes are the way back),
  *   named in 1 to 60 characters, and two-step sign-in stays on while they hold one;
- * - signing in with one counts as two-step sign-in, for operators only (members' come later);
- *   the person confirms on the device (a PIN, a fingerprint), never the key alone;
- * - the relying party is the console's host (`APE_ADMIN_URL`);
+ * - signing in with one counts as two-step sign-in for operators; the person confirms on the
+ *   device (a PIN, a fingerprint), never the key alone;
+ * - members' passkeys only with `signIn.members.passkeys: 'offer'`: added while signed in, the same
+ *   confirmation on the device, at the app (`APE_APP_URL`), beside their other ways in;
+ * - the relying party is the console's host (`APE_ADMIN_URL`), so a member's passkey works where
+ *   the app's host is that host or one under it; an operator's ceremony happens in the console,
+ *   a member's in the app;
  * - with `signIn.operators.passkeys: 'require'`, a sign-in that didn't use a passkey waits for one
  *   (`passkeyNeeded`, `authenticate`) until the operator adds one, and an operator who holds one
  *   finishes the password route only with a backup code.
@@ -33,21 +35,38 @@ export const CLOSED_PASSKEY_PATHS = [
   '/passkey/delete-passkey',
 ];
 
-/** The last passkey stays while passkeys are required. */
-export const lastPasskey = new AppError({
-  code: 'last_passkey',
-  status: 409,
-  messageKey: 'identity.errors.lastPasskey',
-});
-
-/** An Owner resets other operators' sign-in, never their own. */
-export const ownSignIn = new AppError({
-  code: 'own_sign_in',
-  status: 409,
-  messageKey: 'identity.errors.ownSignIn',
-});
-
 const policyOf = (app: App): OperatorPasskeys => signInSettings(app.product).operators.passkeys;
+export const memberPasskeys = (app: App): MemberPasskeys =>
+  signInSettings(app.product).members.passkeys;
+
+/** Members' passkeys work only where the app's host is the console's (the relying party) or under it. */
+export const passkeyHostFits = (admin: URL, appUrl: URL): boolean =>
+  appUrl.hostname === admin.hostname || appUrl.hostname.endsWith(`.${admin.hostname}`);
+
+/** At start, in the product's first language: members' passkeys offered where they can't work. */
+export function warnPasskeyHost(app: App): void {
+  const admin = new URL(app.env.APE_ADMIN_URL);
+  const appUrl = new URL(app.env.APE_APP_URL);
+  if (memberPasskeys(app) !== 'offer' || passkeyHostFits(admin, appUrl)) return;
+  const t = app.i18n.forLocale(app.product.locales[0] ?? 'en');
+  app.log.warn(
+    t('identity.warnings.passkeyHost', { app: appUrl.hostname, console: admin.hostname }),
+  );
+}
+
+/** Whether this person is staff: any operator row, active or not; everyone else is a member. */
+async function isStaff(app: App, userId: string): Promise<boolean> {
+  const rows = await app.orm.em
+    .fork()
+    .execute('select 1 from operators where user_id = ?', [userId]);
+  return rows.length > 0;
+}
+
+/** An operator's ceremony happens in the console, a member's in the app. */
+function checkOrigin(origin: string, staff: boolean, admin: URL, appUrl: URL): void {
+  if (origin === (staff ? admin.origin : appUrl.origin)) return;
+  throw refuse('WRONG_ORIGIN', 'Use your passkey where you sign in.');
+}
 
 const refuse = (code: string, message: string) => new APIError('FORBIDDEN', { code, message });
 
@@ -66,12 +85,18 @@ const schema = {
   },
 };
 
-/** One audit row for a passkey added or removed, as the operator, naming it. */
-async function auditPasskey(app: App, action: string, userId: string, name: string) {
-  const ctx = app.ctx({ actor: { kind: 'operator', id: userId }, locale: 'en' });
+/** One audit row for a passkey added or removed, as its operator or member, naming it. */
+export async function auditPasskey(
+  app: App,
+  action: string,
+  userId: string,
+  name: string,
+  kind: 'operator' | 'member' = 'operator',
+) {
+  const ctx = app.ctx({ actor: { kind, id: userId }, locale: 'en' });
   await app.hooks.call('server.audit', ctx, {
     action,
-    objectType: 'operator',
+    objectType: kind,
     objectId: userId,
     result: 'ok',
     detail: { passkey: name },
@@ -81,6 +106,9 @@ async function auditPasskey(app: App, action: string, userId: string, name: stri
 /** The sign-in library's plugins: its passkeys, and BuffCore's rules on their paths. */
 export function operatorPasskeys(app: App): BetterAuthPlugin[] {
   const admin = new URL(app.env.APE_ADMIN_URL);
+  const appUrl = new URL(app.env.APE_APP_URL);
+  const members = memberPasskeys(app) === 'offer';
+  warnPasskeyHost(app);
   const em = () => app.orm.em.fork();
   const rules = {
     id: 'buffcore-passkeys',
@@ -91,7 +119,11 @@ export function operatorPasskeys(app: App): BetterAuthPlugin[] {
           handler: createAuthMiddleware(async (ctx) => {
             const session = await getSessionFromCtx(ctx);
             if (!session) return; // the library answers 401
-            if (!(await twoStepOperator(app, session.user.id))) {
+            const staff = await isStaff(app, session.user.id);
+            if (!staff && !members) {
+              throw refuse('PASSKEYS_ARE_FOR_STAFF', 'Passkeys are for staff sign-in.');
+            }
+            if (staff && !(await twoStepOperator(app, session.user.id))) {
               throw refuse(
                 'TWO_STEP_FIRST',
                 'Staff turn on two-step sign-in before adding a passkey.',
@@ -133,7 +165,8 @@ export function operatorPasskeys(app: App): BetterAuthPlugin[] {
                 passkeyNeeded: false,
               });
             }
-            await auditPasskey(app, 'identity.add_passkey', added.userId, added.name ?? '');
+            const kind = (await isStaff(app, added.userId)) ? 'operator' : 'member';
+            await auditPasskey(app, 'identity.add_passkey', added.userId, added.name ?? '', kind);
           }),
         },
       ],
@@ -143,30 +176,41 @@ export function operatorPasskeys(app: App): BetterAuthPlugin[] {
     passkey({
       rpID: admin.hostname,
       rpName: app.product.name,
-      origin: admin.origin,
+      // The app too while members' passkeys are offered; each person's own place is checked below.
+      origin: members ? [admin.origin, appUrl.origin] : admin.origin,
       authenticatorSelection: { userVerification: 'required' },
       registration: {
-        async afterVerification({ verification }) {
-          if (!verification.registrationInfo?.userVerified) {
+        async afterVerification({ verification, user }) {
+          const info = verification.registrationInfo;
+          if (!info?.userVerified) {
             throw refuse('CONFIRM_ON_DEVICE', 'Confirm on your device to add a passkey.');
           }
+          checkOrigin(info.origin, await isStaff(app, user.id), admin, appUrl);
         },
       },
       authentication: {
-        // Operators only, and confirmed on the device; its last use is kept for "Your sign-in".
+        // An active operator's, or a member's while offered, confirmed on the device, in their
+        // own place; its last use is kept for "Your sign-in".
         async afterVerification({ verification, clientData }) {
           if (!verification.authenticationInfo.userVerified) {
             throw refuse('CONFIRM_ON_DEVICE', 'Confirm on your device to sign in.');
           }
-          const updated = await em().execute(
-            `update auth_passkeys k set last_used_at = now() from operators o
-             where k.credential_id = ? and o.user_id = k.user_id and o.status = 'active'`,
+          const [owner] = await em().execute<{ staff: boolean; active: boolean }[]>(
+            `select exists (select 1 from operators o where o.user_id = k.user_id) as staff,
+                    exists (select 1 from operators o where o.user_id = k.user_id
+                             and o.status = 'active') as active
+               from auth_passkeys k where k.credential_id = ?`,
+            [String(clientData.id)],
+          );
+          if (!owner || (owner.staff ? !owner.active : !members)) {
+            throw refuse('PASSKEYS_ARE_FOR_STAFF', 'Passkeys are for staff sign-in.');
+          }
+          checkOrigin(verification.authenticationInfo.origin, owner.staff, admin, appUrl);
+          await em().execute(
+            'update auth_passkeys set last_used_at = now() where credential_id = ?',
             [String(clientData.id)],
             'run',
           );
-          if (!(updated as { affectedRows?: number }).affectedRows) {
-            throw refuse('PASSKEYS_ARE_FOR_STAFF', 'Passkeys are for staff sign-in.');
-          }
         },
       },
       schema,
@@ -196,85 +240,4 @@ export async function passkeySession<S extends { userId: string }>(
     throw refuse('USE_PASSKEY', 'Sign in with your passkey, or a backup code if you lost it.');
   }
   return { data: { ...session, passkeyNeeded: true } };
-}
-
-/** The signed-in operator's own sign-in; a member, or a preview, has none here. */
-function operatorOf(ctx: Ctx): string {
-  if (ctx.actor?.kind !== 'operator' || ctx.actor.preview) throw forbidden();
-  return ctx.actor.id;
-}
-
-interface PasskeyRow {
-  id: string;
-  name: string | null;
-  created_at: Date | null;
-  last_used_at: Date | null;
-}
-
-const passkeysOf = (ctx: Ctx, userId: string) =>
-  ctx.em.execute<PasskeyRow[]>(
-    `select id, name, created_at, last_used_at from auth_passkeys
-      where user_id = ? order by created_at, id`,
-    [userId],
-  );
-
-const iso = (at: Date | null) => (at ? new Date(at).toISOString() : null);
-
-/** "Your sign-in": the policy, two-step sign-in with its backup codes left, and the passkeys. */
-export async function yourSignIn(ctx: Ctx): Promise<YourSignIn> {
-  const userId = operatorOf(ctx);
-  const [[user], rows] = await Promise.all([
-    ctx.em.execute<{ two_factor_enabled: boolean | null }[]>(
-      'select two_factor_enabled from users where id = ?',
-      [userId],
-    ),
-    passkeysOf(ctx, userId),
-  ]);
-  const enabled = Boolean(user?.two_factor_enabled);
-  const codes = enabled
-    ? await getAuth(ctx.app)
-        .api.viewBackupCodes({ body: { userId } })
-        .then((r) => r.backupCodes.length)
-        .catch(() => 0)
-    : 0;
-  const passkeys: OperatorPasskey[] = rows.map((r) => ({
-    id: r.id,
-    name: r.name || '—',
-    createdAt: iso(r.created_at) ?? new Date(0).toISOString(),
-    lastUsedAt: iso(r.last_used_at),
-  }));
-  return { policy: policyOf(ctx.app), twoFactor: { enabled, backupCodesLeft: codes }, passkeys };
-}
-
-/** Remove one of the signed-in operator's passkeys; the last one stays while they're required. */
-export async function removeYourPasskey(ctx: Ctx, passkeyId: string): Promise<void> {
-  const userId = operatorOf(ctx);
-  const rows = await passkeysOf(ctx, userId);
-  const gone = rows.find((r) => r.id === passkeyId);
-  if (!gone) throw notFound();
-  if (rows.length === 1 && policyOf(ctx.app) === 'require') throw lastPasskey;
-  await ctx.em.execute('delete from auth_passkeys where id = ? and user_id = ?', [
-    passkeyId,
-    userId,
-  ]);
-  await auditPasskey(ctx.app, 'identity.remove_your_passkey', userId, gone.name ?? '');
-}
-
-/**
- * An Owner's reset of another operator's sign-in, while passkeys are required: their passkeys and
- * two-step sign-in go, and so do their sessions; they set both up again at their next sign-in.
- * The server audits the route.
- */
-export async function resetSignIn(ctx: Ctx, operatorId: string): Promise<void> {
-  if (policyOf(ctx.app) !== 'require') throw notFound();
-  if (operatorId === ctx.actor?.id) throw ownSignIn;
-  const [operator] = await ctx.em.execute('select 1 from operators where user_id = ?', [
-    operatorId,
-  ]);
-  if (!operator) throw notFound();
-  await ctx.em.execute('delete from auth_passkeys where user_id = ?', [operatorId]);
-  await ctx.em.execute('delete from auth_two_factors where user_id = ?', [operatorId]);
-  const { internalAdapter } = await getAuth(ctx.app).$context;
-  await internalAdapter.updateUser(operatorId, { twoFactorEnabled: false });
-  await internalAdapter.deleteUserSessions(operatorId);
 }

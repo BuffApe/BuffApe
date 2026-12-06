@@ -5,8 +5,10 @@ import {
   type RouteInput,
   type RouteOutput,
 } from '@buffcore/contracts';
+import { SIGN_IN_DEVICE_HEADER } from '@buffcore/contracts/identity';
 import { ApiCallError } from './api-error.ts';
-import { clientDestination } from './client-destination.ts';
+import { authCalls } from './client-auth.ts';
+import { clientDestination, queryString } from './client-destination.ts';
 
 export { ApiCallError } from './api-error.ts';
 
@@ -15,6 +17,12 @@ export interface ClientOptions {
   baseUrl: string;
   /** Native apps: the session token from secure storage, sent as a bearer token. The web uses cookies. */
   getToken?: () => string | null | undefined | Promise<string | null | undefined>;
+  /**
+   * Native apps: where the sign-in device's ID lives (secure storage), for products that confirm a
+   * member's new device (`signIn.newDevice`). Sent on sign-in calls, and replaced when the server
+   * answers a new one. The web keeps it in an httpOnly cookie instead: leave this out there.
+   */
+  signInDevice?: SignInDeviceStore;
   /** The account this member client acts for. Omit to use the server's default. */
   accountId?: string;
   /** The reader's language, sent as Accept-Language. */
@@ -39,6 +47,12 @@ export interface ClientOptions {
   /** The product's own services beside the API (v0.7.2): `fetch` signs calls to them, as to the API. */
   services?: readonly string[];
   fetch?: typeof fetch;
+}
+
+/** Where a native app keeps its sign-in device's ID (`signInDevice`). */
+export interface SignInDeviceStore {
+  get(): string | null | undefined | Promise<string | null | undefined>;
+  set(id: string): void | Promise<void>;
 }
 
 /** What a device in profile mode sends: its grant's secret, and the profile it acts as. */
@@ -73,15 +87,6 @@ export function uuidv7(now = Date.now()): string {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
-function queryString(query: Record<string, unknown> | undefined): string {
-  if (!query) return '';
-  const params = new URLSearchParams();
-  for (const [key, value] of Object.entries(query))
-    if (value !== undefined && value !== null) params.set(key, String(value));
-  const text = params.toString();
-  return text ? `?${text}` : '';
-}
-
 export type Client = ReturnType<typeof clientFor> & {
   /** A client with the same credentials and a fixed acting account. */
   withAccount(accountId: string): Client;
@@ -89,6 +94,10 @@ export type Client = ReturnType<typeof clientFor> & {
 
 /** The typed API client: `await api.call(getMe, {})`. Writes get an idempotency key automatically. */
 export function createClient(options: ClientOptions): Client {
+  // In a browser the device lives in an httpOnly cookie; storage scripts can read would expose it.
+  if (options.signInDevice && 'document' in globalThis) {
+    throw new Error('signInDevice is for native apps: a browser keeps its device in a cookie.');
+  }
   return {
     ...clientFor(options),
     withAccount: (accountId) => createClient({ ...options, accountId }),
@@ -109,17 +118,24 @@ function clientFor(options: ClientOptions) {
   ): Promise<T> {
     const url = resolve(path);
     const device = (await options.getDevice?.()) ?? null;
+    const signIn = path.startsWith('/v1/auth/') ? options.signInDevice : undefined;
     const res = await send(
       url,
       {
         method,
         // In profile mode the member's cookie stays home: the grant alone says who is calling.
         credentials: device ? 'omit' : 'include',
-        headers: { ...(await headers(body !== undefined, device)), ...extra },
+        headers: {
+          ...(await headers(body !== undefined, device)),
+          ...(signIn ? { [SIGN_IN_DEVICE_HEADER]: (await signIn.get()) || 'new' } : {}),
+          ...extra,
+        },
         ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
       },
       publicRoute || device !== null,
     );
+    const given = signIn && res.headers.get(SIGN_IN_DEVICE_HEADER);
+    if (given) await signIn.set(given);
     const text = await res.text();
     const data = text ? (JSON.parse(text) as unknown) : null;
     if (!res.ok) {
@@ -160,63 +176,7 @@ function clientFor(options: ClientOptions) {
     },
 
     /** Sign-in, two-step sign-in and email codes (the sign-in library's endpoints). */
-    auth: {
-      signIn: (email: string, password: string) =>
-        request<{ twoFactorRedirect?: boolean; token?: string }>('POST', '/v1/auth/sign-in/email', {
-          email,
-          password,
-        }),
-      verifyTotp: (code: string, trustDevice = false) =>
-        request<{ token?: string }>('POST', '/v1/auth/two-factor/verify-totp', {
-          code,
-          trustDevice,
-        }),
-      verifyBackupCode: (code: string) =>
-        request<{ token?: string }>('POST', '/v1/auth/two-factor/verify-backup-code', { code }),
-      enableTwoFactor: (password: string) =>
-        request<{ totpURI: string; backupCodes: string[] }>('POST', '/v1/auth/two-factor/enable', {
-          password,
-        }),
-      verifyEmail: (email: string, otp: string) =>
-        request<unknown>('POST', '/v1/auth/email-otp/verify-email', { email, otp }),
-      sendEmailCode: (email: string) =>
-        request<unknown>('POST', '/v1/auth/email-otp/send-verification-otp', {
-          email,
-          type: 'email-verification',
-        }),
-      /** Email a sign-in code (products that offer `email-code`). Says nothing about unknown emails. */
-      sendSignInCode: (email: string) =>
-        request<unknown>('POST', '/v1/auth/email-otp/send-verification-otp', {
-          email,
-          type: 'sign-in',
-        }),
-      signInWithCode: (email: string, otp: string) =>
-        request<{ token?: string }>('POST', '/v1/auth/sign-in/email-otp', { email, otp }),
-      /** Email a reset code. Same answer for any address; 429 TOO_MANY_CODES after 3 an hour. */
-      requestPasswordReset: (email: string) =>
-        request<unknown>('POST', '/v1/auth/email-otp/request-password-reset', { email }),
-      /** Set a new password with the emailed code. Signs nobody in and ends every session. */
-      resetPassword: (email: string, otp: string, password: string) =>
-        request<unknown>('POST', '/v1/auth/email-otp/reset-password', { email, otp, password }),
-      signOut: () => request<unknown>('POST', '/v1/auth/sign-out', {}),
-      /** The consent page (`mcp-server`): a registered MCP client's name, for anyone signed in. */
-      oauthClient: (clientId: string) =>
-        request<{ client_id: string; client_name?: string }>(
-          'GET',
-          `/v1/auth/oauth2/public-client${queryString({ client_id: clientId })}`,
-        ),
-      /**
-       * The consent page's answer, with the signed request it was opened with (its query): where
-       * to send the person next. 403 `NOT_AN_OPERATOR` unless an operator freshly signed in; a
-       * members' client's `accountId` is the account it acts in (403 `NOT_A_MEMBER` if not theirs).
-       */
-      oauthConsent: (accept: boolean, oauthQuery: string, accountId?: string) =>
-        request<{ url: string }>('POST', '/v1/auth/oauth2/consent', {
-          accept,
-          oauth_query: oauthQuery,
-          ...(accountId ? { account_id: accountId } : {}),
-        }),
-    },
+    auth: authCalls(request),
 
     /**
      * A file the API sends instead of JSON (e.g. a ready export's ZIP at a path with its params

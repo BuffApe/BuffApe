@@ -13,12 +13,15 @@ import { type Authenticator, softAuthenticator } from './authenticator.ts';
 /** The console's address: the relying party and the origin every call comes from. */
 export const ADMIN = 'http://localhost:4301';
 
-export function passkeyFlows(t: () => TestApp) {
+/** The app's address: where members sign in, and use their passkeys while offered. */
+export const APP = 'http://localhost:4302';
+
+export function passkeyFlows(t: () => TestApp, origin = ADMIN) {
   // Each call from its own client address: these flows make more sign-in tries than one client
   // may in ten minutes (`limits.ts`, tested there).
   let client = 0;
   const headers = (cookies: Jar) => ({
-    origin: ADMIN,
+    origin,
     cookie: cookies.header(),
     'x-forwarded-for': `198.18.${Math.floor(++client / 250)}.${client % 250}`,
   });
@@ -124,7 +127,7 @@ export function passkeyFlows(t: () => TestApp) {
   }
 
   const newKey = (opts: Parameters<typeof softAuthenticator>[2] = {}) =>
-    softAuthenticator('localhost', ADMIN, opts);
+    softAuthenticator('localhost', origin, opts);
 
   return { get, post, del, person, signIn, turnOnTwoStep, addPasskey, passkeySignIn, newKey };
 }

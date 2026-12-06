@@ -1,6 +1,6 @@
 import { ACCOUNT_HEADER, type ApiError, type RouteDef } from '@buffcore/contracts';
 import { uuidv7 } from '@buffcore/db';
-import { matchLocale, validationErrors } from '@buffcore/i18n';
+import { validationErrors } from '@buffcore/i18n';
 import rateLimit from '@fastify/rate-limit';
 import Fastify, {
   type FastifyBaseLogger,
@@ -26,6 +26,7 @@ import { devEmailRoutes } from './mail.ts';
 import type { Ctx, ModuleManifest } from './module.ts';
 import { openApi, openApiRoute } from './openapi.ts';
 import { redactText } from './redact.ts';
+import { requestLocale } from './request-locale.ts';
 import { inRequest } from './system-context.ts';
 import { testActor } from './test-actor.ts';
 
@@ -89,14 +90,18 @@ export async function createServer(
             testActor(request.headers, env) ??
               (await app.hooks.first('server.authenticate', request, app, reply)),
           );
-    const locale =
-      actor?.locale ?? matchLocale(request.headers['accept-language'], product.locales);
+    const { locale, words } = requestLocale(
+      request.headers['accept-language'],
+      actor?.locale,
+      product.locales,
+      app.i18n.locales,
+    );
     const screen = request.headers['x-ape-screen'];
     request.ctx = {
       requestId: request.id,
       actor,
       locale,
-      t: app.i18n.forLocale(locale),
+      t: app.i18n.forLocale(words),
       em: app.orm.em.fork(),
       log: request.log,
       app,

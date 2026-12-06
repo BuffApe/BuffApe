@@ -15,12 +15,20 @@ import { sendPasswordChanged } from './emails.ts';
  * - a person is emailed when their password changes, by a reset or signed in.
  */
 
+/** How long an emailed code works. */
+export const CODE_MINUTES = 10;
+
+/** Tries one emailed code allows, as the sign-in library's own codes (its default). */
+export const CODE_TRIES = 3;
+
 /** Codes one address may be sent in an hour; the next request is refused, whatever it names. */
 export const RESET_CODES_PER_HOUR = 3;
 
-/** Where an address's count of codes this hour is kept: hashed, so no address sits in a key. */
-export const resetCodesKey = (app: App, email: string) =>
-  `${app.keyPrefix}reset-codes:${createHash('sha256').update(email.toLowerCase()).digest('hex')}`;
+/** Where an address's count of codes of one kind this hour is kept: hashed, never the address. */
+export const codesKey = (app: App, kind: string, email: string) =>
+  `${app.keyPrefix}${kind}:${createHash('sha256').update(email.toLowerCase()).digest('hex')}`;
+
+export const resetCodesKey = (app: App, email: string) => codesKey(app, 'reset-codes', email);
 
 /** Every path that takes an emailed code. */
 const CODE_PATHS = new Set([
@@ -40,7 +48,7 @@ const bodyOf = (ctx: { body?: unknown }) => (ctx.body ?? {}) as { email?: unknow
  * answers the same, so its tries can't tell an address with an account from one without, which
  * never has a code.
  */
-const wrongCode = (): Response =>
+export const wrongCode = (): Response =>
   new Response(JSON.stringify({ message: 'Invalid OTP', code: 'INVALID_OTP' }), {
     status: 400,
     headers: { 'Content-Type': 'application/json' },

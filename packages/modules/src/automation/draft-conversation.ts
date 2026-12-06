@@ -13,6 +13,7 @@ import {
   replyInput,
   writeReply,
 } from './draft-helpers.ts';
+import en from './locales/en.ts';
 
 export const DRAFT_CONVERSATION = 'automation.draft_conversation';
 
@@ -31,8 +32,7 @@ export const draftConversationPurpose = (cls: string): PurposeDef => ({
   key: DRAFT_CONVERSATION,
   class: cls,
   kind: 'call',
-  description:
-    "Drafts the business's next conversation reply from its support playbook, in the contact's language, for a person to edit and send.",
+  description: en['automation.switches.automation.draft_conversation'],
   instructions: { v1: INSTRUCTIONS },
   output: Reply,
   fallback: () => null,

@@ -37,7 +37,7 @@ export default defineModule({
   migrations,
   switches: {
     [MAINTENANCE_SWITCH]: {
-      description: 'The apps: off puts them in maintenance mode; the admin console keeps working.',
+      description: en['ops.switches.apps'],
     },
   },
   routes: [

@@ -20,7 +20,7 @@ export function gatewayModule(config: AiGatewayConfig): ModuleManifest {
         key: 'ai.gateway',
         class: config.class,
         kind: 'call',
-        description: "Calls from other apps through the AI gateway's OpenAI-compatible endpoint.",
+        description: en['gateway.switches.ai.gateway'],
       },
     ],
     routes: spendRoutes,

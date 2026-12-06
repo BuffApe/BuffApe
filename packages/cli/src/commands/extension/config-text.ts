@@ -114,6 +114,8 @@ export async function readEditConfig(root: string) {
   const { fields: config } = configObject(file);
   return {
     grants: literalGrants(config),
+    /** The product's own name, as its config writes it. */
+    name: () => string(config.get('name'), 'name'),
     catalog: (): Pick<ProductConfig, 'buffcore' | 'catalog'> => {
       const buffcore = string(config.get('buffcore'), 'buffcore');
       const node = config.get('catalog');

@@ -14,7 +14,7 @@
     "services:down": "docker compose -f infra/docker/compose.yml down --remove-orphans",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
-    "lint": "biome check . && ape size && ape design check && ape check boundaries && ape check secrets && ape agents check",
+    "lint": "biome check . && ape size && ape design check && ape check boundaries && ape check secrets && ape check skills && ape agents check",
     "format": "biome check --write .",
     "test": "turbo run test --concurrency=2",
     "coverage": "pnpm test && ape coverage",

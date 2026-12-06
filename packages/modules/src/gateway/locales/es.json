@@ -6,5 +6,6 @@
   "gateway.errors.modelResting": "Los modelos que nombraste están en pausa tras un límite de uso o un error del servidor. Vuelve a intentarlo en un minuto.",
   "gateway.errors.modelFailed": "El modelo no pudo terminar una respuesta: {reason}.",
   "gateway.errors.switchedOff": "El gateway de IA está apagado por ahora. Vuelve a intentarlo más tarde.",
-  "gateway.errors.dailyCap": "El gateway de IA llegó a su límite diario de gasto. Vuelve a abrir mañana (UTC)."
+  "gateway.errors.dailyCap": "El gateway de IA llegó a su límite diario de gasto. Vuelve a abrir mañana (UTC).",
+  "gateway.switches.ai.gateway": "Llamadas de otras apps por el endpoint compatible con OpenAI del gateway de IA."
 }

@@ -12,7 +12,14 @@ const WAIT_MS = 2000;
 const WAIT_READS = 30;
 
 /** Shown with a read that failed: its error, and nothing that would mislead. */
-const NOTHING: Billing = { mode: 'live', plans: [], subscription: null, failed: null, paid: [] };
+const NOTHING: Billing = {
+  mode: 'live',
+  plans: [],
+  subscription: null,
+  failed: null,
+  paid: [],
+  usage: [],
+};
 
 /** Stripe's page: in this tab on the web, so Checkout and the portal come back to `/payments`. */
 function openStripe(url: string) {

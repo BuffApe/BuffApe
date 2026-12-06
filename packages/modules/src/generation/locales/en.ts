@@ -21,4 +21,8 @@ export default {
   'generation.checks.markup': 'The text adds tags the source lacks: {tags}.',
   'generation.checks.length':
     'The text is {length, number} characters; keep it within {max, number}, near the source.',
+  'generation.switches.content.qa':
+    "AI QA of one generated content item by the product's playbook: passed, or the reasons it fails.",
+  'generation.switches.i18n.translate':
+    "Translate a set's content items into another language, keeping their shape, placeholders and the glossary's terms.",
 } satisfies Record<string, string>;

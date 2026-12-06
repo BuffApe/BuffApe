@@ -134,7 +134,9 @@ describe.skipIf(process.env.CI === undefined && !chromiumInstalled)('layout hint
     const each = (performance.now() - started) / 5;
     const cost = `${each.toFixed(1)} ms per look, ${(reading / 5).toFixed(1)} ms of it reading the boxes`;
     console.log(`layout hints over 600 elements: ${cost}`);
-    expect(each).toBeLessThan(50);
+    // A few milliseconds here; a shared CI runner takes up to ~100. A pass that grows with the
+    // square of the page would take seconds.
+    expect(each).toBeLessThan(250);
   });
 
   it('adds a look’s hints during the check, in light and the first language only', async () => {

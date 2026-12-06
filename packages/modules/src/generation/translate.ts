@@ -23,6 +23,7 @@ import { type GenerationKindConfig, generatedItems, generationConfig } from './c
 import { GenerationRun } from './entities.ts';
 import { humanTranslationOnly, setNotTranslatable } from './errors.ts';
 import type { RunItem } from './generate.ts';
+import en from './locales/en.ts';
 import { getRun, RUN_JOB } from './runs.ts';
 import { termsUsed, translationChecks } from './translation-checks.ts';
 
@@ -70,8 +71,7 @@ export function translatePurpose(cls: string): PurposeDef {
     key: TRANSLATE_PURPOSE,
     class: cls,
     kind: 'call',
-    description:
-      "Translate a set's content items into another language, keeping their shape, placeholders and the glossary's terms.",
+    description: en['generation.switches.i18n.translate'],
     instructions: { v1: INSTRUCTIONS },
     output: generatedItems(z.record(z.string(), z.unknown())),
   };

@@ -13,6 +13,7 @@ import { levelRoute } from './level-route.ts';
 import { mergeRoutes } from './merge-route.ts';
 import { mergeStudio } from './merge-state.ts';
 import { outsideState } from './outside.ts';
+import { outsideMergeRoute } from './outside-merge.ts';
 import { outsideRoute } from './outside-route.ts';
 import { prototypeCompRoutes } from './prototype-comp-route.ts';
 import { planPrototypeOnMain } from './prototype-main.ts';
@@ -109,6 +110,7 @@ export function studioRoutes(
     ...prototypeCompRoutes(root),
     structureSurfaceRoute(root),
     outsideRoute,
+    outsideMergeRoute(root),
     {
       method: 'GET',
       path: '/api/studio',

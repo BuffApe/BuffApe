@@ -1,0 +1,17 @@
+{
+  "host.actions.read_settings": "Leer los ajustes del servicio del alojamiento",
+  "host.actions.propose_settings": "Cambiar los ajustes del servicio del alojamiento",
+  "host.effects.plain": "{service}.{field} era {was} y pasa a ser {value}.",
+  "host.effects.plainNew": "{service}.{field} no tenía valor y pasa a ser {value}.",
+  "host.effects.secretMoves": "{service}.{field} guardado se mantiene y se enviará al nuevo servidor {server}.",
+  "host.effects.secretMovesUnencrypted": "{service}.{field} guardado se mantiene y se enviará al nuevo servidor {server} sin cifrar.",
+  "host.effects.reference": "{service}.{field} usa el secreto {ref} del alojamiento.",
+  "host.errors.keyInvalid": "Esta clave del alojamiento no sirve aquí.",
+  "host.errors.fieldClosed": "El alojamiento no puede leer ni cambiar {field}.",
+  "host.errors.secretLiteral": "Propón {field} como referencia al secreto del alojamiento, nunca su valor.",
+  "host.errors.referencePlain": "{field} no es un secreto: propón su valor, no una referencia.",
+  "host.errors.valueUnsafe": "{field} lleva un carácter de control, de dirección o invisible: propónlo sin él.",
+  "host.effects.secretMovesSettings": "{service}.{field} guardado se mantiene y se enviará con los nuevos ajustes.",
+  "host.effects.secretMovesSettingsUnencrypted": "{service}.{field} guardado se mantiene y se enviará con los nuevos ajustes, sin cifrar.",
+  "host.errors.nothingProposed": "Propón al menos un campo."
+}

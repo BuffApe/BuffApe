@@ -1,11 +1,15 @@
 ---
 name: ape-add-extension
-description: "Write an extension (a package any product can add: its table, actions, event, default rule, admin section, app screen) and install it with ape add, or remove it with ape remove: the key prefix, the grant, privacy, outbound(ctx), the ./admin and ./app entries."
+description: "Extensions: packages any product can add, with tables, actions, events and screens. Use when writing an extension, or adding or removing one with ape add or ape remove."
 ---
 
 # Write and install an extension
 
 Start one with `ape create <name> --extension`.
+
+**A piece the plan builds to share** (`build to share` or `request` in `plan/extensions.md`, the `ape-plan-change` skill) starts inside the product from the first day: `pnpm ape extension new <key>` writes `packages/<key>` from the same template, with its own `<key>_` tables, words keyed `<key>.` that name no product, tests on its own small product (step 9) and its README as its guide. The product's workspace lists `packages/*`, so its tests run with the product's checks. Then follow the steps below from step 2, and install it with step 5.
+
+**When it is ready for a catalog,** `pnpm ape extension pack <key>` writes a submission bundle to `.ape/pack/<key>/` for the catalog `buffcore.config.ts` names: the package, `check-report.json` (`ape check compatible`), `scan.json` and `submission.json` (what it can touch, its licence, its screens). It refuses a secret, a real-looking email or phone number (use `example.com` and 555-0100 to 555-0199) or the product's own name, listing each by file and line. It never publishes, uploads or calls the network: a person submits the folder.
 
 Read `node_modules/@buffcore/cli/docs/EXTENSIONS.md` with the installed CLI. In a BuffCore checkout, read `docs/EXTENSIONS.md`.
 

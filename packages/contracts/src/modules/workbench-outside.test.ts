@@ -2,9 +2,12 @@ import { expect, it } from 'vitest';
 import {
   type OutsideChange,
   type OutsideTopic,
+  outsideActAnswerSchema,
   outsideChangeSchema,
   outsideChangesReadSchema,
   outsideIssuesReadSchema,
+  outsideMergeBodySchema,
+  outsideMergeReplySchema,
   outsideReplySchema,
   outsideSourceSchema,
   outsideStateSchema,
@@ -168,4 +171,32 @@ it('caps each answer in UTF-8 bytes even with valid rows and a shorter character
   expect(
     outsideReplySchema.safeParse({ changes: { source: 'Review', state: 'ok', changes } }).success,
   ).toBe(false);
+});
+
+it('takes one outside change id to merge and only the answers the page can say', () => {
+  expect(workbenchApi.outsideMerge).toBe('/api/outside/merge');
+  expect(outsideMergeBodySchema.safeParse({ change: 'PR-7' }).success).toBe(true);
+  for (const body of [{}, { change: 'a b' }, { change: 'PR-7', viewer: 'x' }])
+    expect(outsideMergeBodySchema.safeParse(body).success).toBe(false);
+  for (const answer of [
+    { status: 'merged' },
+    { status: 'merged', receipt: 'PR 7 merged' },
+    { status: 'refused', code: 'checks_failed' },
+    { status: 'pending' },
+  ])
+    expect(outsideActAnswerSchema.safeParse(answer).success).toBe(true);
+  for (const answer of [
+    { status: 'merged', receipt: 'a‮b' },
+    { status: 'refused' },
+    { status: 'refused', code: 'no spaces' },
+    { status: 'busy' },
+    { status: 'pending', head: 'x' },
+  ])
+    expect(outsideActAnswerSchema.safeParse(answer).success).toBe(false);
+  for (const status of ['busy', 'timeout', 'error'])
+    expect(outsideMergeReplySchema.safeParse({ status }).success).toBe(true);
+  expect(outsideMergeReplySchema.safeParse({ status: 'busy', code: 'x' }).success).toBe(false);
+  expect(outsideMergeReplySchema.safeParse({ status: 'held' }).success).toBe(false);
+  expect(outsideStateSchema.safeParse({ merges: true }).success).toBe(true);
+  expect(outsideStateSchema.safeParse({ merges: false }).success).toBe(false);
 });

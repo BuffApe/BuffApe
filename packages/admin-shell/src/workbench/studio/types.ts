@@ -1,6 +1,7 @@
 // The studio's shared types: what the frame takes and what every page of the loop (and, later,
 // of the product's places) hands it. Views are props in, UI out; the playground's scenes give the
 // props. Keep the frame's props stable: pages drawn on it by other slices depend on them.
+import type { PlanExtensionKind } from '@buffcore/contracts/workbench';
 import type { ReactNode } from 'react';
 
 /** How involved the person is: the top bar's "You're on" (WORKBENCH.md). */
@@ -190,8 +191,13 @@ export interface PlanMilestone {
 export interface PlanExtension {
   id: string;
   name: string;
-  by: string;
+  /** Who publishes it; a line of the product's own plan has none. */
+  by?: string;
   why: string;
+  /** The plan's answer for it (`plan/extensions.md`): use, improve, build to share, request, product only. */
+  kind?: PlanExtensionKind;
+  /** What building it to share costs beyond building it inside the product, in words. */
+  extra?: string;
   /** A price in words, or none: free. */
   price?: string;
   picked?: 'agent' | 'you';

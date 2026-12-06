@@ -1,6 +1,12 @@
 import { defineExtension } from '@buffcore/server';
 import { adminRoutes } from './admin-routes.ts';
-import { CustomerEntity, EventEntity, PaymentEntity, PaymentLineEntity } from './entity.ts';
+import {
+  CustomerEntity,
+  EventEntity,
+  PaymentEntity,
+  PaymentLineEntity,
+  UsageEntity,
+} from './entity.ts';
 import { itemEvent } from './items.ts';
 import { DEFAULT_LINE_TYPES, lineEvent } from './line-events.ts';
 import en from './locales/en.ts';
@@ -8,16 +14,18 @@ import es from './locales/es.json' with { type: 'json' };
 import migrations from './migrations/index.ts';
 import { paymentsPrivacy } from './privacy.ts';
 import { routes } from './routes.ts';
-import { type PaymentsSettings, paymentsSettings } from './settings.ts';
+import { meteredKeys, meteredPrice, type PaymentsSettings, paymentsSettings } from './settings.ts';
 import { paymentsStatus } from './status.ts';
 import { jobs } from './sync.ts';
+import { usageJobs } from './usage.ts';
 
 export { changeItems, paymentOf, subscriptionOf } from './billing.ts';
-export type { SubscriptionItem } from './contract.ts';
+export type { MeteredUsage, SubscriptionItem } from './contract.ts';
 export { paidLineOf, paidLinesOf } from './lines.ts';
 export { deletePayments, exportPayments } from './privacy.ts';
 export type { PaymentProvider } from './provider.ts';
 export { type PaymentsSettings, paymentsSettings } from './settings.ts';
+export { reportUsage, type UsageReport } from './usage.ts';
 
 /**
  * The payments extension (its guide is the package's README): the product's plans and one-off
@@ -34,10 +42,10 @@ export default defineExtension({
   hosts: ['api.stripe.com'],
   offers: ['payments.start_checkout'],
   settings: paymentsSettings,
-  entities: [CustomerEntity, PaymentEntity, EventEntity, PaymentLineEntity],
+  entities: [CustomerEntity, PaymentEntity, EventEntity, PaymentLineEntity, UsageEntity],
   migrations,
   routes: [...routes, ...adminRoutes],
-  jobs,
+  jobs: [...jobs, ...usageJobs],
   events: {
     'payments.subscription_changed': {
       subject: 'payments_customer',
@@ -51,6 +59,9 @@ export default defineExtension({
       ...new Set([
         ...DEFAULT_LINE_TYPES,
         ...Object.values((settings as PaymentsSettings).lineTypes),
+        ...meteredKeys((settings as PaymentsSettings).plans).flatMap(
+          (key) => meteredPrice((settings as PaymentsSettings).plans, key)?.lineType ?? [],
+        ),
       ]),
     ];
     return {

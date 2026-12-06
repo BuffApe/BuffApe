@@ -2005,6 +2005,75 @@
       ]
     }
   ],
+  "packages/cli/src/commands/ui/outside-merge.ts": [
+    {
+      "keys": ["merged", "pending"],
+      "children": []
+    },
+    {
+      "keys": ["status"],
+      "children": []
+    },
+    {
+      "keys": ["...viewer", "rights"],
+      "children": []
+    },
+    {
+      "keys": ["change", "signal", "viewer"],
+      "children": []
+    },
+    {
+      "keys": ["status"],
+      "children": []
+    },
+    {
+      "keys": ["status"],
+      "children": []
+    },
+    {
+      "keys": ["change", "ms"],
+      "children": []
+    },
+    {
+      "keys": ["status"],
+      "children": []
+    },
+    {
+      "keys": ["status"],
+      "children": []
+    },
+    {
+      "keys": ["handle", "method", "origin", "path", "right"],
+      "children": [
+        {
+          "keys": ["body", "status"],
+          "children": [
+            {
+              "keys": ["error"],
+              "children": []
+            }
+          ]
+        },
+        {
+          "keys": ["body", "status"],
+          "children": [
+            {
+              "keys": ["error"],
+              "children": []
+            }
+          ]
+        },
+        {
+          "keys": ["body", "status"],
+          "children": []
+        }
+      ]
+    },
+    {
+      "keys": ["status"],
+      "children": []
+    }
+  ],
   "packages/cli/src/commands/ui/merge-preview-route.ts": [
     {
       "keys": ["handle", "method", "path", "right"],

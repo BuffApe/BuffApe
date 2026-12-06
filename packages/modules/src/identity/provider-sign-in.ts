@@ -7,10 +7,11 @@ import type { OAuthProvider } from 'better-auth/oauth2';
 import { storedServiceConfig } from '../ops/index.ts';
 import { authHeaders, getAuth } from './auth.ts';
 import { SIGN_IN_TRIES, SIGN_IN_WINDOW_SECONDS } from './limits.ts';
+import { listedOutside, oauthProviderOf, sawUnverified } from './outside/provider.ts';
 import { providerForAction } from './providers.ts';
 
 /**
- * Signing in (and up) with Apple or Google, in the browser:
+ * Signing in (and up) with Apple, Google or an outside provider (`outside/`), in the browser:
  * 1. the app opens `GET /v1/sign-in/<provider>/start?to=<where to come back>`, which starts the
  *    sign-in library's redirect there (its state cookie lands in that browser) and sends the
  *    browser to the provider;
@@ -59,15 +60,33 @@ export function providerSignIn(app: App) {
     // An off provider is found by no name: the library answers as for one it doesn't know.
     return fields ? providerForAction(app, provider, fields) : { id: `${provider}:off` };
   };
+  const outside = listedOutside(app).map((def) => async () => {
+    const fields = await storedServiceConfig({ app }, def.id);
+    return fields ? oauthProviderOf(app, def) : { id: `${def.id}:off` };
+  });
   return {
     id: 'buffcore-provider-sign-in',
     init: () => ({
       context: {
-        socialProviders: SIGN_IN_PROVIDERS.map(current) as unknown as OAuthProvider[],
+        socialProviders: [
+          ...SIGN_IN_PROVIDERS.map(current),
+          ...outside,
+        ] as unknown as OAuthProvider[],
       },
     }),
     hooks: {
       after: [
+        {
+          // An outside account with no verified email: say so, not a generic failure.
+          matcher: (ctx) => ctx.path === '/callback/:id',
+          handler: createAuthMiddleware(async (ctx) => {
+            const location = ctx.context.responseHeaders?.get('location');
+            if (!location || !URL.canParse(location) || !(await sawUnverified())) return;
+            const back = new URL(location);
+            back.searchParams.set('error', 'outside_email_unverified');
+            ctx.setHeader('location', back.toString());
+          }),
+        },
         {
           matcher: (ctx) => ctx.path === '/callback/:id',
           handler: createAuthMiddleware(async (ctx) => {
@@ -129,7 +148,10 @@ export const providerStart: NonNullable<ModuleManifest['plugin']> = async (fasti
     async (request, reply) => {
       const { provider } = request.params;
       const to = request.query.to ?? '';
-      if (!SIGN_IN_PROVIDERS.includes(provider as SignInProvider) || !returnAllowed(app, to)) {
+      const known =
+        SIGN_IN_PROVIDERS.includes(provider as SignInProvider) ||
+        listedOutside(app).some((p) => p.id === provider);
+      if (!known || !returnAllowed(app, to)) {
         return reply
           .status(400)
           .send({ code: 'validation_failed', message: 'Unknown provider or return address.' });

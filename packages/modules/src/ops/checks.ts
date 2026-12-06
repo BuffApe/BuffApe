@@ -6,7 +6,7 @@ import {
   type ModuleStatus,
   WORST_FIRST,
 } from '@buffcore/contracts/ops';
-import { type App, type Ctx, registry } from '@buffcore/server';
+import { type App, type Ctx, registry, translateOr } from '@buffcore/server';
 
 /**
  * Operations › Status's lines from modules and extensions (BR3): each adds checks to ops'
@@ -29,6 +29,9 @@ export interface StatusCheck {
 }
 
 export const statusChecks = registry<StatusCheck>('ops.checks');
+
+/** A catalog key's shape (`payments.status.events`), as against a plain name (`Queue`). */
+const MESSAGE_KEY = /^[\w-]+(\.[\w-]+)+$/;
 
 /** How long a check may take before its line is `unknown`. */
 export const CHECK_TIMEOUT_MS = 2_000;
@@ -61,7 +64,12 @@ function itemLines(ctx: Ctx, key: string, def: StatusCheck, answer: unknown[]): 
 
 /** Run one check: its lines, or one `unknown` on a throw, an answer out of shape or a timeout. */
 async function run(ctx: Ctx, key: string, def: StatusCheck): Promise<ModuleLine[]> {
-  const line = { key, name: ctx.t(def.name), ...(def.screen ? { screen: def.screen } : {}) };
+  const line = {
+    key,
+    // A catalog key no catalog has shows the check's key, never raw; a plain name shows as given.
+    name: translateOr(ctx.t, def.name, MESSAGE_KEY.test(def.name) ? key : def.name),
+    ...(def.screen ? { screen: def.screen } : {}),
+  };
   const failed = failing.get(ctx.app) ?? new Set<string>();
   failing.set(ctx.app, failed);
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -119,10 +127,9 @@ export async function moduleLines(ctx: Ctx): Promise<ModuleStatus[]> {
   const worst = (g: ModuleStatus) => Math.min(...g.lines.map((l) => rank(l.state)));
   return [...groups]
     .map(([key, group]) => {
-      const name = ctx.t(`${key}.name`);
       return {
         key,
-        name: name === `${key}.name` ? key : name,
+        name: translateOr(ctx.t, `${key}.name`, key),
         lines: group.sort((a, b) => rank(a.state) - rank(b.state)),
       };
     })

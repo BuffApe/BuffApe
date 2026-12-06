@@ -3,7 +3,9 @@ import { cursorQuery, ok, page, zId, zLocale } from '../common.ts';
 import { route } from '../route.ts';
 import { RightPart } from './identity-rights.ts';
 
+export * from './identity-member-sign-in.ts';
 export * from './identity-members.ts';
+export * from './identity-outside.ts';
 export * from './identity-parts.ts';
 export * from './identity-passkeys.ts';
 export * from './identity-rights.ts';

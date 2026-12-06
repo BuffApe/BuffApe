@@ -75,7 +75,10 @@ describe('the limits read shell patterns', () => {
     );
   });
 
-  it('answers adversarial patterns in a few seconds at most on a slow machine, carding past the budget', () => {
+  // Each pattern has its own few seconds; six of them on a slow runner outlast vitest's 5 s default.
+  it('answers adversarial patterns in a few seconds at most on a slow machine, carding past the budget', {
+    timeout: 60_000,
+  }, () => {
     const shapes = [
       `cat x${'{a,b}'.repeat(2_000)}`,
       `cat ${'{'.repeat(5_000)}${'}'.repeat(5_000)}`,

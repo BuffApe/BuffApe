@@ -1,6 +1,6 @@
 ---
 name: ape-add-module
-description: "Add a module (its tables, functions and routes) to a BuffCore product or to BuffCore: boundaries, the manifest, entities, sensitive marks, roles, jobs, privacy hooks, notification kinds, services, safety flags, tests."
+description: "Modules: tables, functions, routes, roles, jobs, privacy hooks, notification kinds, sensitive marks, safety flags, boundaries. Use when adding a module to a product or to BuffCore."
 ---
 
 # Add a module

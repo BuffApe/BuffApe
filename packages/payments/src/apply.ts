@@ -70,6 +70,7 @@ async function syncSubscription(ctx: Ctx, provider: PaymentProvider, id: string)
     plan,
     items,
     status: sub.status,
+    periodStart: sub.periodStart,
     periodEnd: sub.periodEnd,
     ending: sub.ending,
     email: sub.email ?? row.email ?? null,

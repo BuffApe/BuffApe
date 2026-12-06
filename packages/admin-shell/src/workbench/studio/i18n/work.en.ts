@@ -136,4 +136,15 @@ export default {
   'studio.work.message': 'What should coding do for this change?',
   'studio.work.send': 'Send coding request',
   'studio.work.sent': 'Request sent',
+  'studio.outside.merge.merged': 'The host merged this change.',
+  'studio.outside.merge.mergedReceipt': 'The host merged this change: {receipt}',
+  'studio.outside.merge.pending': 'Waiting for the host to merge this change.',
+  'studio.outside.merge.refused': 'The host did not merge this change. Reason: {code}.',
+  'studio.outside.merge.busy': 'Another merge is running. Merge again once it ends.',
+  'studio.outside.merge.timeout':
+    'The host did not answer in time. Check the change before merging again.',
+  'studio.outside.merge.error':
+    'The host merge could not be confirmed. Check the change before merging again.',
+  'studio.outside.merge.unreachable':
+    'The merge did not reach the studio, or its answer did not come back. Check the change before merging again.',
 } as const;

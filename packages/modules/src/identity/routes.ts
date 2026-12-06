@@ -5,10 +5,13 @@ import {
   finishProviderSignIn,
   getAccount,
   getMe,
+  getMemberSignIn,
   getPasswordLeaks,
   getSignInOptions,
   getYourSignIn,
   listOperators,
+  removeMemberDevice,
+  removeMemberPasskey,
   removeYourPasskey,
   resendEmailCheck,
   resetOperatorSignIn,
@@ -21,18 +24,20 @@ import { handle } from '@buffcore/server';
 import { describeResend, resendCheck } from './email-check.ts';
 import { createInvite } from './invites.ts';
 import { pwnedRange } from './leaked-passwords.ts';
-import * as passkeys from './passkeys.ts';
+import {
+  memberSignIn,
+  removeMemberDevice as removeMemberDeviceOf,
+  removeMemberPasskey as removeMemberPasskeyOf,
+} from './member-sign-in.ts';
 import * as people from './people.ts';
 import { finishSignIn } from './provider-sign-in.ts';
 import * as identity from './service.ts';
 import { signInOptions } from './sign-in-options.ts';
 import { signUp as signUpWith } from './sign-up.ts';
+import * as passkeys from './your-sign-in.ts';
 
 export const routes = [
-  handle(signUp, async ({ body }, ctx) => {
-    await signUpWith(ctx, body);
-    return { ok: true, next: 'verify-email' };
-  }),
+  handle(signUp, async ({ body }, ctx) => ({ ok: true, next: await signUpWith(ctx, body) })),
   handle(getSignInOptions, async (_req, ctx) => signInOptions(ctx.app)),
   // Only a hash's first 5 characters arrive; with the mode `off`, nothing goes out.
   handle(getPasswordLeaks, async ({ params }, ctx) => ({
@@ -61,6 +66,15 @@ export const routes = [
   handle(getYourSignIn, async (_req, ctx) => passkeys.yourSignIn(ctx)),
   handle(removeYourPasskey, async ({ params }, ctx) => {
     await passkeys.removeYourPasskey(ctx, params.passkeyId);
+    return { ok: true };
+  }),
+  handle(getMemberSignIn, async (_req, ctx) => memberSignIn(ctx)),
+  handle(removeMemberPasskey, async ({ params }, ctx) => {
+    await removeMemberPasskeyOf(ctx, params.passkeyId);
+    return { ok: true };
+  }),
+  handle(removeMemberDevice, async ({ params }, ctx) => {
+    await removeMemberDeviceOf(ctx, params.deviceId);
     return { ok: true };
   }),
   handle(resetOperatorSignIn, async ({ params }, ctx) => {

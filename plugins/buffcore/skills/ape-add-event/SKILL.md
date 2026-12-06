@@ -1,6 +1,6 @@
 ---
 name: ape-add-event
-description: "Add a typed event about a subject: naming, allowed properties (never free text), emitting it from the server or tracking it in the app, and subscribers that act on it."
+description: "Typed events about a subject: names, allowed properties, emitting, tracking, subscribers. Use when recording that something happened, or acting on it."
 ---
 
 # Add an event

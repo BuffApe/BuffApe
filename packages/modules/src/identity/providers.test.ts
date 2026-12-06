@@ -48,6 +48,13 @@ const PEOPLE: Record<string, object> = {
     email_verified: true,
     name: 'M',
   },
+  'code-owner-google': {
+    sub: 'google-owner',
+    email: MINIMAL.owner.email,
+    email_verified: true,
+    name: 'Owner',
+  },
+  'code-owner-apple': { sub: 'apple-owner', email: MINIMAL.owner.email, email_verified: 'true' },
   'code-apple': {
     sub: 'apple-ana',
     email: 'ana@privaterelay.example.test',
@@ -143,6 +150,7 @@ describe('sign in with Apple and Google', () => {
     });
     expect(await options()).toEqual({
       providers: ['apple', 'google'],
+      outside: [],
       botCheck: null,
       leakedPasswords: 'refuse',
     });
@@ -291,6 +299,27 @@ describe('sign in with Apple and Google', () => {
       name: 'Ana Rivera',
       email: 'ana@privaterelay.example.test',
     });
+  });
+
+  it('never signs staff in with Apple or Google, so two-step sign-in is never skipped', async () => {
+    const em = t.app.orm.em.fork();
+    await em.execute(
+      'update users set two_factor_enabled = true, email_verified = true where id = ?',
+      [MINIMAL.owner.id],
+    );
+    for (const [provider, code] of [
+      ['google', 'code-owner-google'],
+      ['apple', 'code-owner-apple'],
+    ] as const) {
+      const { location, cookies } = await signIn(provider, code);
+      expect(location).toContain('error=');
+      expect((await me({ cookie: cookies.header() })).statusCode).toBe(401);
+    }
+    const rows = await em.execute<{ provider_id: string }[]>(
+      'select provider_id from auth_accounts where user_id = ?',
+      [MINIMAL.owner.id],
+    );
+    expect(rows.map((r) => r.provider_id)).toEqual(['credential']);
   });
 
   it('sends a provider that is off, or a sign-in that fails, back with why', async () => {

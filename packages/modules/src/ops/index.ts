@@ -27,6 +27,7 @@ export {
   serviceConfig,
   storedServiceConfig,
 } from './services.ts';
+export { serviceRows, setFields } from './services-admin.ts';
 export { OPS_SQL } from './sql.ts';
 export {
   type ChannelCounts,

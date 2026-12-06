@@ -253,7 +253,7 @@ export async function runUpgrade(root: string, target: string, steps: UpgradeSte
   if (json) console.log(JSON.stringify({ ok, from, to, places, message }));
   else if (ok)
     log(
-      `Upgraded from ${from} to ${to}: migrated, and the tests pass.\nNext: work through the notes above, run pnpm verify, and say what changed in the pull request (the ape-upgrade skill).`,
+      `Upgraded from ${from} to ${to}: migrated, and the tests pass.\nNext: work through the notes above, run pnpm verify, and say what changed in the pull request (read .claude/skills/ape-upgrade/SKILL.md).`,
     );
   return ok;
 }

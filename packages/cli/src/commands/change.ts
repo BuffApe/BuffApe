@@ -18,6 +18,7 @@ import { MilestoneVersionsPending, requireLegacyChange } from './prototype/miles
 import { serviceEnvWithExample, unavailableService } from './services/reachability.ts';
 import { checkNotice, t as checkT } from './ui/command-environment.en.ts';
 import { commandEnvironment } from './ui/command-environment.ts';
+import { planExtensionProblems } from './ui/plan-extensions.ts';
 
 export { runChecks } from './change-checks.ts';
 
@@ -142,6 +143,8 @@ export async function changeResult(
       file,
       branch,
     }));
+    // The plan's extension list is checked with the change files: an unknown kind is a problem.
+    problems.push(...(await planExtensionProblems(root)));
     return { ok: problems.length === 0, changes: listed, problems };
   }
   const own = problems.filter((p) => p.file.startsWith(`plan/changes/${id}-`));

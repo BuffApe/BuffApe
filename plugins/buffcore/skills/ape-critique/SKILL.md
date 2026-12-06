@@ -1,6 +1,6 @@
 ---
 name: ape-critique
-description: "Review a working prototype on seven dimensions, scoring Look from the snapshots before reading the design contract. Write design/critique.md with evidence, Keep / Fix / Quick wins and P0/P1 priorities. Run by a fresh agent, after a passing full prototype snapshot and before a version is recorded."
+description: "Design critique: seven scores, Look first, written to design/critique.md by a fresh agent. Use when a full prototype snapshot passes, a look changes, or a person asks for a review."
 ---
 
 # The critique
@@ -52,6 +52,8 @@ says the critique comes next, as a turn of its own.
    (`ape-prototype`). Find the element named for each question on each screen the change adds or changes.
 6. Score the remaining six dimensions using that evidence.
 
+Done when the Look score is written down before `design/DESIGN.md` was opened, and you hold evidence for each of the other six.
+
 ## The seven dimensions
 
 Score each dimension independently from 0 to 10.
@@ -90,24 +92,7 @@ The 90/10: alignment, leading, numbers on their baseline, 44px targets, the cut-
 focus ring, the long name, the date in the reader's language. Cite the element and, where you can,
 the screenshot or the line.
 
-**The spacing and layout pass.** Look at each screenshot at 1440 and at 390 for these, in order:
-
-- **Padding inside** cards, rows, sheets and controls: the same component has the same padding
-  everywhere, and text never sits closer to an edge than to its neighbours.
-- **Gaps between sections:** a larger gap between groups than inside one, the same step for the
-  same relationship on every screen, and nothing floating halfway.
-- **Shared edges and the grid:** titles, fields, cards and lists start on the same edge; a box a
-  few pixels off its siblings is a slip; columns line up across rows.
-- **Siblings that should match:** cards in a list, buttons in a row and items in a menu share size,
-  padding and alignment, unless one is meant to lead.
-- **Crowding and emptiness:** at 390, nothing touches, wraps awkwardly or loses its padding; at
-  1440, the content is not lost in empty space or stretched past a readable width.
-
-Each finding names the screenshot, the element and the spacing token that should apply (the
-theme's `space-*` steps, `design/DESIGN.md`'s layout rules). Then go through the snapshot's layout
-hints: confirm each one you see in the screenshot as a finding, or dismiss it with the reason (meant,
-or not visible). A meant one the scene should mark with `layoutExceptions` in
-`prototype/scenes.ts`, with the reason; say so under Fix as a P1.
+**The spacing and layout pass.** Look at each screenshot at 1440 and at 390 in the order `references/spacing-pass.md` gives (padding inside, gaps between sections, shared edges and the grid, siblings that should match, crowding and emptiness), and confirm or dismiss each of the snapshot's layout hints there. Each finding names the screenshot, the element and the spacing token that should apply.
 
 - 0–4: visible tape and string. 5–6: most screens clean, a few ragged. 7–8: polished, an expert finds
   two or three misses. 9–10: nothing to apologise for.
@@ -163,6 +148,8 @@ for the person using the screen, not the thinnest screen.
 - **Functionality can be low while the look is high.** Say so plainly.
 - **Compare with the checks, not instead of them.** The snapshot already covers contrast, cut-off
   text and touch targets; cite its report where relevant.
+
+Done when every score names its screen, element or screenshot, and the total is out of 70.
 
 ## The report
 
@@ -229,21 +216,11 @@ One sentence in chat before writing the file ("The review of X across seven dime
 `design/critique.md`."), then the file. Do not paraphrase the whole report in chat. In a fresh studio
 turn the reply is the report itself, with no sentence before it.
 
+Done when `design/critique.md` (or your reply, in a fresh studio turn) has every heading of the template, from Scores to Quick wins.
+
 ## After the critique
 
-1. The agent fixes the P0s and P1s; a change of look goes back through `ape-design-system`, the
-   design check and the snapshot. A change of journey goes back through `plan/journeys.md` and the
-   prototype.
-2. Rerun the critique only when the person asks, or when the fixes changed the look or a journey.
-3. The prototype's version is recorded only after the P0s are fixed (the fixes are another snapshot
-   and another review). A person approves the commit. The critique is advice, never approval.
-   `ape prototype version` refuses while `design/critique.md` marks an open P0, naming it: any line
-   that starts with P0 (the Fix list's `- **P0**`) or marks one (`[P0]`, `| P0 |`), as the Autopilot
-   approver reads it. Write P0 nowhere else. Once one is fixed, strike it through and say how:
-   `- ~~**P0** <what>~~ <how it was fixed>`. Commit the critique, then take the snapshot again: the
-   version reads the critique in the commit it records. With no critique on file the version is
-   recorded and the command says so.
-4. Update `design/critique.md` in place: one report, the current one; git keeps the older ones.
+Fixing the P0s and P1s, rerunning the critique and recording the version follow `references/after.md`. `ape prototype version` refuses while `design/critique.md` marks an open P0; a fixed one is struck through: `- ~~**P0** <what>~~ <how it was fixed>`. Done when the report is written (or, in a fresh studio turn, is your whole reply).
 
 ## Hard rules
 
@@ -254,3 +231,5 @@ turn the reply is the report itself, with no sentence before it.
 - **Never replace the checks.** `ape design check`, the snapshot, the journeys' tests and the data
   model are the objective gates; the critique is the human judgment on top.
 - **Local only.** The review reads the repository; no cloud is needed.
+
+Done when the report keeps every rule above: seven scores, evidence for each, no fixes made.

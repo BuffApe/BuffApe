@@ -1,6 +1,6 @@
 ---
 name: ape-add-service
-description: "Add a service the product runs beside its API: a Node process or a container (an image pinned by digest, or a Dockerfile in services/<name>), with its port, health check, size, count and volume, declared once in buffcore.config.ts's processes; ape dev, CI, ape server setup and ape deploy run it, backups hold its volume, ape services sizes it; a hosting change."
+description: "Services beside the API: a Node process or a container, with port, health, size and volume. Use when adding or resizing a service, or making another hosting change."
 ---
 
 # Adding a service

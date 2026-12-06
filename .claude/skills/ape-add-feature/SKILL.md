@@ -1,6 +1,6 @@
 ---
 name: ape-add-feature
-description: "Add a feature to a product end to end, in order: entity, composition, migration, contract, routes and roles, admin view, app view, strings, tests, pnpm verify. Each step points at the reference module, tasks."
+description: "A feature end to end: entity, migration, contract, routes, admin and app views, strings, tests. Use when adding a feature that spans the data, the API and the screens."
 ---
 
 # Add a feature

@@ -34,6 +34,20 @@ const savedLines = z.array(savedText).max(100);
 export const changeNeedsPrototype = (change?: { noScreens?: unknown }): boolean =>
   change?.noScreens !== true;
 
+/**
+ * What the plan says of each capability the product needs (`plan/extensions.md`): use what exists,
+ * improve a catalog extension, build it to share as an extension, request it from BuffCore, or
+ * build it for this product only.
+ */
+export const PLAN_EXTENSION_KINDS = [
+  'use',
+  'improve',
+  'build to share',
+  'request',
+  'product only',
+] as const;
+export type PlanExtensionKind = (typeof PLAN_EXTENSION_KINDS)[number];
+
 /** The product's own loop files, reread on each studio poll. */
 export const planFactsSchema = z.object({
   /** The lines of `plan/not-this.md` (what the product will not do); null when the file is absent. */
@@ -52,6 +66,19 @@ export const planFactsSchema = z.object({
     })
     .nullable(),
   milestones: z.array(z.object({ name: z.string(), changes: z.array(z.string()) })),
+  /** `plan/extensions.md`'s lines with a known kind, in file order; absent without the file. */
+  extensions: z
+    .array(
+      z.object({
+        kind: z.enum(PLAN_EXTENSION_KINDS),
+        name: savedText,
+        why: savedText.optional(),
+        /** What building it to share costs beyond building it inside the product, in words. */
+        extra: savedText.optional(),
+      }),
+    )
+    .max(100)
+    .optional(),
   changes: z.array(
     z.object({
       id: z.string(),

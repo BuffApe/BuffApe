@@ -35,6 +35,9 @@ export const isExampleSecret = (value: string) =>
 /** The secrets the production check reads; the database's password is in `DATABASE_URL`. */
 const SECRETS = ['APE_AUTH_SECRET', 'APE_ENCRYPTION_KEY', 'APE_BACKUP_KEY', 'APE_S3_SECRET_KEY'];
 
+/** The SHA-256 of the empty string: never a host key's. */
+const EMPTY_SHA256 = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
+
 /** `APE_ENV`'s values. */
 export const ENVIRONMENTS = ['development', 'test', 'staging', 'production'] as const;
 
@@ -139,6 +142,19 @@ export const coreEnvSchema = z
      */
     TURNSTILE_SITE_KEY: z.string().optional(),
     TURNSTILE_SECRET_KEY: z.string().optional(),
+    /**
+     * The host's key's SHA-256, in hex (HS1): with `hostSettings` in `buffcore.config.ts`, a
+     * request whose `x-host-key` hashes to it is the host's agent. The host keeps the key itself:
+     * random, 32 bytes or more (a key under 32 characters is refused at sign-in).
+     */
+    APE_HOST_KEY_SHA256: z
+      .string()
+      .regex(/^[0-9a-f]{64}$/, "must be the host key's SHA-256: 64 lowercase hex characters")
+      .refine(
+        (hash) => hash !== EMPTY_SHA256,
+        'is the SHA-256 of an empty key: hash a random key of 32 bytes or more',
+      )
+      .optional(),
   })
   .superRefine(productionCheck);
 

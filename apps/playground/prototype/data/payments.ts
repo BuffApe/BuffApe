@@ -29,6 +29,7 @@ export const noBilling: Billing = {
   subscription: null,
   failed: null,
   paid: [],
+  usage: [],
 };
 
 const plusPlan = {

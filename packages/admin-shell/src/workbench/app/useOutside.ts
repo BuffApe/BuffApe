@@ -14,6 +14,8 @@ export function useOutside(
   page: string,
   token: string,
   fetch: (url: string, init?: RequestInit) => Promise<Response> = globalThis.fetch,
+  /** Raised after a Merge answer (`useOutsideMerge`): read the source again, keeping what shows. */
+  epoch = 0,
 ): OutsideReply | undefined {
   const issues = state?.outside?.issues?.source;
   const changes = state?.outside?.changes?.source;
@@ -21,8 +23,9 @@ export function useOutside(
   const scope = JSON.stringify([page, token, state?.viewer, issues, changes]);
   const [snapshot, setSnapshot] = useState<{ scope: string; reply: OutsideReply }>();
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: epoch only asks for a fresh read.
   useEffect(() => {
-    setSnapshot(undefined);
+    setSnapshot((shown) => (shown?.scope === scope ? shown : undefined));
     if (!open || (!issues && !changes)) return;
     const controller = new AbortController();
     let pending = false;
@@ -66,7 +69,7 @@ export function useOutside(
       clearInterval(timer);
       controller.abort();
     };
-  }, [open, scope, token, issues, changes, fetch]);
+  }, [open, scope, token, issues, changes, fetch, epoch]);
 
   return snapshot?.scope === scope ? snapshot.reply : undefined;
 }

@@ -3,9 +3,12 @@ import { t as compatibleT } from '../compatible.ts';
 import { add } from './add.ts';
 import { exportProduct } from './export.ts';
 import { checkExtensionGrants } from './grant-check.ts';
+import { newExtensionCommand } from './new.ts';
+import { packCommand } from './pack.ts';
 import { t } from './places-messages.ts';
 import { approvePlacesCommand } from './places-terminal.ts';
 import { remove } from './remove.ts';
+import { t as shareText } from './share-text.ts';
 import { t as stepsText } from './steps.ts';
 
 /** `ape add`, `ape remove` and `ape export`: extensions in and out of a product (EXTENSIONS.md). */
@@ -16,11 +19,20 @@ export function addExtensionCommands(program: Command): void {
     .description(stepsText('extension.check.command'))
     .option('--json', compatibleT('compatible.json'))
     .action(checkExtensionGrants);
-  program
-    .command('extension')
+  const extension = program.command('extension');
+  extension
     .command('approve-places')
     .description(t('places.command'))
     .action(() => approvePlacesCommand());
+  extension
+    .command('new <key>')
+    .description(shareText('share.new.command'))
+    .action((key: string) => newExtensionCommand(key));
+  extension
+    .command('pack <key>')
+    .description(shareText('share.pack.command'))
+    .option('--out <folder>', shareText('share.pack.out'))
+    .action((key: string, options: { out?: string }) => packCommand(key, options));
   program
     .command('add <name|path>')
     .description(

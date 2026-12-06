@@ -5,7 +5,7 @@ import { PaymentLineEntity } from './entity.ts';
 import { emitLine } from './line-events.ts';
 import type { ProviderInvoice } from './provider.ts';
 import { refundSplit } from './refund-split.ts';
-import { settingsOfPayments } from './settings.ts';
+import { meteredPrice, settingsOfPayments } from './settings.ts';
 
 /** Server-only account read, including cumulative refunds; no write action is exposed. */
 export const paidLinesOf = (em: EntityManager, accountId: string) =>
@@ -16,7 +16,12 @@ export const paidLineOf = (em: EntityManager, id: string) => em.findOne(PaymentL
 
 /** Called inside the provider event's transaction; the provider line ID survives event replays. */
 export async function recordLines(ctx: Ctx, accountId: string, invoice: ProviderInvoice) {
-  const types = settingsOfPayments(ctx.app).lineTypes;
+  const { lineTypes: types, plans } = settingsOfPayments(ctx.app);
+  // A mapped price's type; then a metered price's (usage); then a plan's.
+  const typeOf = (key: string | null) =>
+    (key && Object.hasOwn(types, key) && types[key]) ||
+    (key && meteredPrice(plans, key)?.lineType) ||
+    'plan';
   for (const line of collectedLines(invoice)) {
     const [made] = await ctx.em.execute<{ id: string }[]>(
       `insert into payments_payment_lines
@@ -27,7 +32,7 @@ export async function recordLines(ctx: Ctx, accountId: string, invoice: Provider
         accountId,
         invoice.id,
         line.id,
-        (line.lookupKey && Object.hasOwn(types, line.lookupKey) && types[line.lookupKey]) || 'plan',
+        typeOf(line.lookupKey),
         line.amount,
         line.tax,
         line.currency,

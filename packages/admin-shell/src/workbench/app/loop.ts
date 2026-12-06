@@ -46,7 +46,13 @@ export function planProps(state: StudioState): PlanSample {
   }
   return {
     product: product(state),
-    extensions: [],
+    extensions: (state.plan?.extensions ?? []).map((e) => ({
+      id: e.name,
+      name: e.name,
+      why: e.why ?? '',
+      kind: e.kind,
+      ...(e.extra ? { extra: e.extra } : {}),
+    })),
     milestones: milestones.map((milestone) => ({
       id: milestone.name,
       name: milestone.name,

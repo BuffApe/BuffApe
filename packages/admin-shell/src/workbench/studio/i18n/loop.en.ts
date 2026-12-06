@@ -296,6 +296,14 @@ export default {
   'studio.loop.plan.byYou': 'Added by you',
   'studio.loop.plan.byAgent': 'Picked by the agent',
   'studio.loop.plan.foot': 'Installed with',
+  'studio.loop.plan.kinds':
+    'For each thing the product needs: use what exists, improve an extension, build it to share, ask BuffCore for it, or build it for this product only.',
+  'studio.loop.plan.kind.use': 'Use · {count}',
+  'studio.loop.plan.kind.improve': 'Improve · {count}',
+  'studio.loop.plan.kind.share': 'Build to share · {count}',
+  'studio.loop.plan.kind.request': 'Ask BuffCore · {count}',
+  'studio.loop.plan.kind.own': 'This product only · {count}',
+  'studio.loop.plan.extra': 'Extra to share: {extra}',
 
   // The brand
   'studio.loop.brand.three': 'Three directions',

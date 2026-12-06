@@ -5,7 +5,7 @@ import {
   type switchOn,
 } from '@buffcore/contracts/ops';
 import type { InferEntity } from '@buffcore/db';
-import { type App, type Ctx, type Describe, has, notFound } from '@buffcore/server';
+import { type App, type Ctx, type Describe, has, notFound, translateOr } from '@buffcore/server';
 import { OpsSwitch } from './entities.ts';
 
 /**
@@ -17,9 +17,14 @@ import { OpsSwitch } from './entities.ts';
 /** How long an API instance trusts what it read: a change reaches every instance within this. */
 export const SWITCH_CACHE_MS = 5_000;
 
-type Declared = Pick<SwitchRow, 'key' | 'kind' | 'description'>;
+/** A declared switch; `message` is its description's key in its module's catalog. */
+type Declared = Pick<SwitchRow, 'key' | 'kind' | 'description'> & { message: string };
 
-/** Every switch in the composition, in module order: each module's purposes, then its own switches. */
+/**
+ * Every switch in the composition, in module order: each module's purposes, then its own switches.
+ * A description reads in the reader's language from the declaring module's
+ * `<module>.switches.<switch key>` when its catalog has it; else it shows as declared.
+ */
 export function declaredSwitches(app: App): Declared[] {
   const seen = new Set<string>();
   const list: Declared[] = [];
@@ -28,11 +33,13 @@ export function declaredSwitches(app: App): Declared[] {
       key: p.key,
       kind: 'purpose' as const,
       description: p.description ?? '',
+      message: `${m.key}.switches.${p.key}`,
     }));
     const own = Object.entries(m.switches ?? {}).map(([key, s]) => ({
       key,
       kind: 'module' as const,
       description: s.description,
+      message: `${m.key}.switches.${key}`,
     }));
     for (const s of [...purposes, ...own]) {
       if (seen.has(s.key)) throw new Error(`Kill switch "${s.key}" is declared twice`);
@@ -81,8 +88,10 @@ export async function isOff(ctx: Pick<Ctx, 'app'>, key: string): Promise<boolean
   return (await switchState(ctx, key)).off;
 }
 
-const toRow = (s: Declared, row?: InferEntity<typeof OpsSwitch>): SwitchRow => ({
-  ...s,
+const toRow = (t: Ctx['t'], s: Declared, row?: InferEntity<typeof OpsSwitch>): SwitchRow => ({
+  key: s.key,
+  kind: s.kind,
+  description: translateOr(t, s.message, s.description),
   off: row?.off ?? false,
   changedAt: row?.changedAt.toISOString() ?? null,
   changedBy: row?.changedBy ?? null,
@@ -92,7 +101,7 @@ const toRow = (s: Declared, row?: InferEntity<typeof OpsSwitch>): SwitchRow => (
 /** Every switch with its state, for Operations › Kill switches and the banner while any is off. */
 export async function switchRows(ctx: Ctx): Promise<SwitchRow[]> {
   const changed = new Map((await ctx.em.find(OpsSwitch, {})).map((r) => [r.key, r]));
-  return declaredSwitches(ctx.app).map((s) => toRow(s, changed.get(s.key)));
+  return declaredSwitches(ctx.app).map((s) => toRow(ctx.t, s, changed.get(s.key)));
 }
 
 /**
@@ -116,7 +125,7 @@ export async function setSwitch(
     backBy: off && backBy ? new Date(backBy) : null,
   });
   cache.delete(ctx.app);
-  return toRow(declared, row);
+  return toRow(ctx.t, declared, row);
 }
 
 /**

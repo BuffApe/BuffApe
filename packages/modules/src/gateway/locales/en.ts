@@ -12,4 +12,6 @@ export default {
   'gateway.errors.switchedOff': 'The AI gateway is switched off for now. Try again later.',
   'gateway.errors.dailyCap':
     'The AI gateway reached its daily cost cap. It opens again tomorrow (UTC).',
+  'gateway.switches.ai.gateway':
+    "Calls from other apps through the AI gateway's OpenAI-compatible endpoint.",
 } satisfies Record<string, string>;

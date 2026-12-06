@@ -23,6 +23,9 @@ export const en = {
     'The outside source time limit must be a whole number from 1 to 30,000 milliseconds.',
   'ui.outside.source':
     'An outside source needs a plain-text name of 1 to 40 characters and a read hook.',
+  'ui.outside.invalid': 'Name one outside change to merge.',
+  'ui.outside.lockReleased':
+    'ape studio: the host had not ended its outside merge of {change} {ms} ms after its answer was due; the merge queue is free again.',
   'ui.outside.unavailable': 'No outside sources are available.',
   'ui.address.local': "Only this computer's own address opens the studio.",
   'ui.studio': 'Open the studio on real state (preview)',

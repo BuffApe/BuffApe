@@ -1,6 +1,6 @@
 ---
 name: ape-app-screen
-description: "Add a screen to the Expo app: a view in src/screens, a route in src/app, @buffcore/ui components, strings, tests."
+description: "Expo app screens: a view, a route, @buffcore/ui components, strings, tests. Use when adding a screen to the app."
 ---
 
 # Add an app screen

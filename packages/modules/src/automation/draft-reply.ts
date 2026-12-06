@@ -13,6 +13,7 @@ import {
   replyInput,
   writeReply,
 } from './draft-helpers.ts';
+import en from './locales/en.ts';
 
 /**
  * Drafted replies (AUTOMATION.md): a report that lands in Support queues a job, and one call of
@@ -37,8 +38,7 @@ export const draftReplyPurpose = (cls: string): PurposeDef => ({
   key: DRAFT_REPLY,
   class: cls,
   kind: 'call',
-  description:
-    "Drafts the reply to a report in Support from the product's support playbook, in the reporter's language. It waits in AI drafts for a person to edit and send.",
+  description: en['automation.switches.support.draft_reply'],
   instructions: { v1: INSTRUCTIONS },
   output: Reply,
   // AI off, capped or failing: no draft, and the report waits for a person.

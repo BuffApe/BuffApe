@@ -17,6 +17,7 @@ export {
   productionSetup,
 } from './env.ts';
 export { isUploadKind, uploadKindsFit } from './extension-grants.ts';
+export { type HostSettingsConfig, hostSettingsProblems } from './host-settings.ts';
 export {
   type ContainerProcess,
   DEFAULT_PROCESS_SIZE,
@@ -35,6 +36,10 @@ export {
   isEnabled,
   LEAKED_PASSWORDS,
   type LeakedPasswords,
+  MEMBER_PASSKEYS,
+  type MemberPasskeys,
+  NEW_DEVICE,
+  type NewDevice,
   OPERATOR_PASSKEYS,
   type OperatorPasskeys,
   PLATFORMS,

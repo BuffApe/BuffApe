@@ -4,5 +4,6 @@
   "assistant.errors.not_editable": "Solo se puede cambiar un plan sin aprobar.",
   "assistant.errors.refused": "Corrige o elimina todos los pasos rechazados antes de aprobar.",
   "assistant.errors.not_ready": "El plan no está listo para esa acción.",
-  "assistant.errors.not_decided": "Decide la acción pendiente en Aprobaciones antes de continuar."
+  "assistant.errors.not_decided": "Decide la acción pendiente en Aprobaciones antes de continuar.",
+  "assistant.switches.assistant.ask": "Responde a un operador usando solo las lecturas a su alcance y redacta un plan sin ejecutar acciones."
 }

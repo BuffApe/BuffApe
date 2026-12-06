@@ -221,7 +221,7 @@ describe('status lines from modules and extensions', () => {
       vi.useRealTimers();
     }
     const index = groups.find((g) => g.key === 'search')?.lines[0];
-    expect(index).toEqual({ key: 'search.index', name: 'search.status.index', state: 'unknown' });
+    expect(index).toEqual({ key: 'search.index', name: 'search.index', state: 'unknown' });
     // Unknown comes after down and degraded, before healthy and off.
     expect(groups.map((g) => g.key)).toEqual(['tickets', 'meter', 'search', 'fleet']);
     expect(groups.find((g) => g.key === 'tickets')?.lines[0]?.state).toBe('down');
@@ -289,7 +289,7 @@ describe('status lines from modules and extensions', () => {
     it('shows an empty list as one off line under the check’s own name, with no value', async () => {
       now.fleet = [];
       expect((await fleetOf())?.lines).toEqual([
-        { key: 'fleet.machines', name: 'fleet.status.machines', state: 'off', screen: '/fleet' },
+        { key: 'fleet.machines', name: 'fleet.machines', state: 'off', screen: '/fleet' },
       ]);
     });
 
@@ -297,7 +297,7 @@ describe('status lines from modules and extensions', () => {
       const expected = [
         {
           key: 'fleet.machines',
-          name: 'fleet.status.machines',
+          name: 'fleet.machines',
           state: 'unknown',
           screen: '/fleet',
         },
@@ -311,7 +311,7 @@ describe('status lines from modules and extensions', () => {
     });
 
     const unknownLine = [
-      { key: 'fleet.machines', name: 'fleet.status.machines', state: 'unknown', screen: '/fleet' },
+      { key: 'fleet.machines', name: 'fleet.machines', state: 'unknown', screen: '/fleet' },
     ];
 
     it('shows a list check that throws as one unknown line under the check', async () => {

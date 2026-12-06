@@ -26,6 +26,8 @@ export const CustomerEntity = defineEntity({
       .defaultRaw("'[]'")
       .onCreate(() => []),
     status: p.enum(['active', 'past_due', 'canceled']).nullable(),
+    /** When the paid period began: usage counts from here. Null until Stripe next reports it. */
+    periodStart: p.datetime().nullable(),
     periodEnd: p.datetime().nullable(),
     ending: p.boolean().default(false),
   },
@@ -72,6 +74,31 @@ export const PaymentLineEntity = defineEntity({
     refundedAt: p.datetime().nullable(),
     refundedAmount: p.integer().default(0),
     refundedTax: p.integer().default(0),
+  },
+});
+
+/**
+ * One usage report (`reportUsage`): one row per `key`, so a report made twice counts once. Only
+ * the send job changes it, to say whether Stripe took it; `error` is Stripe's refusal code only.
+ */
+export const UsageEntity = defineEntity({
+  name: 'PaymentsUsage',
+  tableName: 'payments_usage',
+  properties: {
+    id: primaryId(),
+    accountId: p.uuid().index(),
+    /** The metered price's lookup key. */
+    price: p.text(),
+    quantity: p.integer(),
+    /** When the usage happened: the period it is billed in. */
+    at: p.datetime(),
+    key: p.text().unique(),
+    state: p.enum(['pending', 'taken', 'failed']).default('pending'),
+    /** Sends started: each is written, on its own, before the call to Stripe. */
+    attempts: p.integer().default(0),
+    error: p.text().nullable(),
+    reportedAt: p.datetime().onCreate(() => new Date()),
+    takenAt: p.datetime().nullable(),
   },
 });
 

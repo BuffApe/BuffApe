@@ -9,6 +9,7 @@ import { type PaymentProvider, paymentsMode, providerOf } from './provider.ts';
 import { DEFAULT_RETURN_PATH, settingsOfPayments } from './settings.ts';
 import { hasUnnamedItems } from './subscription-items.ts';
 import { SYNC } from './sync.ts';
+import { meteredUsage } from './usage-read.ts';
 
 const error = (code: string, status: number, key: string) =>
   new AppError({ code, status, messageKey: `payments.errors.${key}` });
@@ -39,11 +40,12 @@ export const routes = [
   handle(getBilling, async ({ params }, ctx) => {
     const mode = paymentsMode(ctx);
     const { accountId } = params;
-    const [plans, row, failed, paid] = await Promise.all([
+    const [plans, row, failed, paid, usage] = await Promise.all([
       plansOf(ctx, mode),
       ctx.em.findOne(CustomerEntity, { accountId }),
       ctx.em.findOne(PaymentEntity, { accountId, status: 'failed' }, { orderBy: { id: 'desc' } }),
       ctx.em.find(PaymentEntity, { accountId, status: 'paid' }, { fields: ['plan'] }),
+      meteredUsage(ctx, mode, accountId),
     ]);
     return {
       mode,
@@ -51,6 +53,7 @@ export const routes = [
       subscription: row ? toSubscription(row) : null,
       failed: failed ? toPayment(failed) : null,
       paid: [...new Set(paid.map((p) => p.plan))],
+      usage,
     };
   }),
 
@@ -60,7 +63,8 @@ export const routes = [
     async ({ params: { accountId }, body }, ctx) => {
       const provider = providerOf(ctx);
       const items = await resolveItems(ctx, provider, checkoutItems(body));
-      const plan = basePlan(items, settingsOfPayments(ctx.app).plans) as string;
+      const plans = items.filter((item) => !item.metered);
+      const plan = basePlan(plans, settingsOfPayments(ctx.app).plans) as string;
       const row = await customerOf(ctx, provider, accountId);
       if (items[0]?.price.interval && row.status && row.status !== 'canceled')
         throw error('conflict', 409, 'subscribed');

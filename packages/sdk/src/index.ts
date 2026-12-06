@@ -1,4 +1,12 @@
-export { ApiCallError, type Client, type ClientOptions, createClient, uuidv7 } from './client.ts';
+export {
+  ApiCallError,
+  type Client,
+  type ClientOptions,
+  createClient,
+  type SignInDeviceStore,
+  uuidv7,
+} from './client.ts';
+export { confirmDeviceOf } from './client-auth.ts';
 export { isPasswordLeaked } from './leaks.ts';
 export { startLiveSession } from './realtime.ts';
 export type {

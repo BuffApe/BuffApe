@@ -3,6 +3,7 @@ import { getOverview, listFailedPayments, listSubscriptions } from './contract.t
 import { CustomerEntity, toPayment, toSubscription } from './entity.ts';
 import { plansOf } from './plans.ts';
 import { paymentsMode } from './provider.ts';
+import { meteredUsage } from './usage-read.ts';
 
 /** The console's reads (the Owner): whether payments work, the plans, subscriptions, failures. */
 export const adminRoutes = [
@@ -21,6 +22,7 @@ export const adminRoutes = [
       mode,
       plans: await plansOf(ctx, mode),
       counts: { active: 0, pastDue: 0, canceled: 0, failed: 0, ...counts },
+      usage: await meteredUsage(ctx, mode),
     };
   }),
 

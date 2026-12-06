@@ -1,12 +1,18 @@
 /**
- * Identity emails (the sign-in code, an address that already has an account, an invitation into
- * an account): the English source.
+ * Identity emails (the sign-in code, a new device's code, an address that already has an account,
+ * an invitation into an account): the English source.
  */
 export default {
   'emails.signInCode.subject': '{code} is your {product} code',
   'emails.signInCode.intro': 'Use this code to continue:',
   'emails.signInCode.expires': 'It works for {minutes, plural, one {# minute} other {# minutes}}.',
   'emails.signInCode.ignore': "If you didn't ask for it, you can ignore this email.",
+  'emails.newDeviceCode.subject': '{code} confirms your new device on {product}',
+  'emails.newDeviceCode.intro':
+    'Someone signed in to {product} with your password from a new device. If it was you, confirm the device with this code:',
+  'emails.newDeviceCode.device': 'The device: {name}.',
+  'emails.newDeviceCode.notYou':
+    "If it wasn't you, someone knows your password: change it now. Without this code, they can't sign in.",
   'emails.accountExists.subject': 'You already have a {product} account',
   'emails.accountExists.intro':
     'Someone just tried to create a {product} account with this email, which already has one.',

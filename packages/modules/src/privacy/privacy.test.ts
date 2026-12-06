@@ -129,8 +129,10 @@ describe('privacy: exports', () => {
     // Every module's part: the core's (identity, profiles), the product's notes, privacy's own.
     expect(Object.keys(files).sort()).toEqual([
       'identity/account.json',
+      'identity/devices.json',
       'identity/invites.json',
       'identity/members.json',
+      'identity/outside-identities.json',
       'identity/sign-ins.json',
       expect.stringMatching(/^notes\/files\/[\w-]+\.txt$/),
       'notes/notes.json',

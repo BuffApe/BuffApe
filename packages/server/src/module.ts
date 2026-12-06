@@ -111,6 +111,20 @@ export interface BoundRoute {
   check?: RouteCheck<RouteDef>;
   /** The handler's authorization check when its scope comes from the body or stored state. */
   checkScope?: (ctx: Ctx, accountId: string, part?: Subject) => Promise<unknown>;
+  /** A `sensitive-read` route a screen refreshes: its successful call is audited once per key. */
+  auditOnce?: AuditOnce<RouteDef>;
+}
+
+/**
+ * Audit a refreshed `sensitive-read` once per person and state (IDENTITY_ACCESS.md): a successful
+ * call whose person, route and `key` (from what was read, e.g. its ID and version) already have a
+ * row within `seconds` (300 unless set) writes none. Denials, errors, calls through a door or a
+ * credential, and explicit rows are kept. The key is stored hashed but not secret: build it from
+ * IDs and versions only, never from field values.
+ */
+export interface AuditOnce<R extends RouteDef> {
+  key: (result: RouteOutput<R>, req: RouteRequest<R>, ctx: Ctx) => string;
+  seconds?: number;
 }
 
 type RouteCheck<R extends RouteDef> = (req: RouteRequest<R>, ctx: Ctx) => void | Promise<void>;
@@ -122,6 +136,7 @@ export function handle<R extends RouteDef>(
   options?: Pick<BoundRoute, 'checkScope'> & {
     describe?: NoInfer<Describe<R>>;
     check?: NoInfer<RouteCheck<R>>;
+    auditOnce?: NoInfer<AuditOnce<R>>;
   },
 ): BoundRoute {
   return { route, handler: handler as unknown as Handler<RouteDef>, ...(options as object) };

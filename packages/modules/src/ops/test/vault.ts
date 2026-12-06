@@ -73,7 +73,7 @@ export async function vaultApp() {
   };
 }
 
-function captureLogs(t: Awaited<ReturnType<typeof createProductTestApp>>): string[] {
+export function captureLogs(t: Awaited<ReturnType<typeof createProductTestApp>>): string[] {
   const logs: string[] = [];
   t.app.log.level = 'trace';
   const symbol = Object.getOwnPropertySymbols(t.app.log).find(

@@ -11,6 +11,7 @@ const product = defineProduct({
   platforms: ['web'],
   locales: ['en', 'es'],
   features: Object.keys(FEATURES) as Feature[],
+  hostSettings: { service: 'smtp', fields: ['host'] },
 });
 const modules = buffcoreModules(product, {
   profiles: { displayPrefix: 'P', settings: z.object({}) },

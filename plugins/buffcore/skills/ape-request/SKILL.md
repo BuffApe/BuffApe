@@ -1,6 +1,6 @@
 ---
 name: ape-request
-description: "File a request to BuffCore when configuration, hooks, slots or theme tokens cannot express what a product needs."
+description: "Requests to BuffCore. Use when configuration, hooks, slots or theme tokens cannot express what a product needs."
 ---
 
 # Request something from BuffCore

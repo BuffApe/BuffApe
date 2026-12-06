@@ -112,4 +112,38 @@ describe('route names', () => {
       start(route({ ...opted, path: '/v1/reports', name: 'report', carries: ['contact'] })),
     ).rejects.toThrow('none-for-machines is not allowed with sensitive kinds: contact');
   });
+
+  it('refuses auditOnce off a sensitive read, on an action, or with a bad window', () => {
+    const once = (def: RouteDef, seconds?: number) =>
+      routeNameProblems(
+        defineModule({
+          key: 'things',
+          description: 'Routes to name.',
+          routes: [
+            handle(def, async () => ({ ok: true }) as never, {
+              auditOnce: { key: () => 'k', ...(seconds === undefined ? {} : { seconds }) },
+            }),
+          ],
+        }),
+      );
+    const read = route({
+      method: 'GET',
+      path: '/v1/admin/things',
+      response: ok,
+      roles: ['support'],
+      name: 'read',
+      audit: 'sensitive-read',
+    });
+    expect(once(read)).toEqual([]);
+    expect(once(read, 60)).toEqual([]);
+    expect(once({ ...read, audit: undefined })).toEqual([
+      'Module "things": GET /v1/admin/things: auditOnce needs a sensitive-read and no action',
+    ]);
+    expect(once({ ...read, method: 'POST', action: { risk: 'low' } })).toEqual([
+      'Module "things": POST /v1/admin/things: auditOnce needs a sensitive-read and no action',
+    ]);
+    expect(once(read, 0)).toEqual([
+      'Module "things": GET /v1/admin/things: auditOnce seconds must be a whole number above 0',
+    ]);
+  });
 });

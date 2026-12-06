@@ -1,6 +1,6 @@
 ---
 name: ape-design-system
-description: "Keep a product's design system in design/: its written contract (DESIGN.md: direction, voice and tone, color, type, components, layout, do's and don'ts; manifest.json), its theme, its own components and their showcase; the five directions; ape design check (the contract, no raw colors, fonts or sizes, only design-system components, a showcase scene for each), ape design diff against a commit, the hash in the snapshot, ape-critique after a look change; a new component as its own change."
+description: "The design system in design/: DESIGN.md with voice and tone, the five directions, theme, components, showcase, design check and diff. Use when choosing or changing the look, or adding a component."
 ---
 
 # The design system
@@ -22,17 +22,11 @@ A product's look and words live in one folder, `design/`, at its root (THEMING_A
 
 **DESIGN.md stays a contract.** It holds the rules every screen follows, not specs for one screen: `Components` says what each component is for and how it behaves, never where it sits on a given screen or its pixel sizes there. A screen's detail lives in its view and scene; when words are still needed, they go in `design/screens.md` under that screen's `## ` heading, so agents read only the screen they change. `ape design check` warns, without failing, when DESIGN.md passes about 40 KB or one of its sections about 15 KB.
 
+Done when each file in the table that the product needs exists and `pnpm ape design check` passes.
+
 ## Reference study
 
-Before choosing a direction, study real products. If the person already gave a brand or a study (a folder or file they point to), read that instead and skip the capture.
-
-1. **Collect pictures.** About 10 to 25 products: the ones the product's buyers already use, and modern products they admire. Take each at a computer width (1440) and a phone width (390), plus one inner page.
-2. **Capture politely.** Read each site's `robots.txt` first and skip any page it closes. Skip any page behind a bot check or a login; never work around it. Hide cookie banners with CSS rather than clicking them. Note every skip.
-3. **Keep the pictures private.** They stay outside the repository (a folder of the person's, never committed) and are never published.
-4. **Write `design/references.md`** from the pictures, and keep it: what buyers expect (the patterns that repeat), what they admire, what looks dated, and the gap this product can own; then each picture's path on this computer and what it shows (`~/refs/acme/home-1440.png`: a calm dashboard, one number first; a path in backticks or as a link), never the pictures themselves. `ape-prototype` reads it before drawing and `ape-critique` looks there first for references; `ape design check` notes a listed path that no longer exists. The studio shows its pictures beside the comp (the three deciding screens `ape-prototype` draws first), in the order listed: any path in `ape ui` on your own computer; under a host, only pictures inside the product's folder (others show a placeholder).
-5. **The comp settles the look.** After the theme and before the scenes, `ape-prototype` draws the comp; once a person approves it, the scenes and the critique follow it. A later change to the look is a new comp to approve.
-
-Learn patterns; copy no brand. No logo, name, color or layout is lifted from a single product.
+Before choosing a direction, study about 10 to 25 real products, politely and privately, and write `design/references.md` from the pictures: the steps and rules are in `references/reference-study.md`. If the person already gave a brand or a study, read that instead. Learn patterns; copy no brand. Done when `design/references.md` exists and `pnpm ape design check` notes no missing picture.
 
 ## Choose a direction
 
@@ -44,14 +38,12 @@ Five original starting directions are in `references/directions/`: **Clear and c
 
 The template's `design/DESIGN.md` is Clear and calm. A direction is a starting point, not a straitjacket: the product's own direction wins, written down in the same sections.
 
+Ask the person in rounds, as `ape-plan-change` says under "Questions in rounds": every choice ready to decide, numbered, each with your recommendation.
+
 
 ## Set it up by hand
 
-0. **The contract.** Write `design/DESIGN.md` with the sections (Direction; Voice, tone and character; Visual theme; Color roles; Typography; Components; Layout; Motion; Depth; Do's and don'ts; Agent guide), or start from a direction and make it the product's. Write `design/manifest.json`: `schemaVersion` `buffcore-design-system/v1`, `id` the product's name (the `package.json` name), `name`, `source` (`type` and `origin`), and `files` (`design: DESIGN.md`, `theme: theme.ts`). `pnpm ape design check` holds both.
-1. **The theme.** In `design/theme.ts`, `export const theme = extendTheme(themes.neutral, { key: 'myapp', label: 'MyApp', color: { light: { … }, dark: { … } } })` (`extendTheme` and `themes` from `@buffcore/tokens`; THEMING_AND_UI.md, "Themes"). Give only what makes it yours. A brand color is the eight `brand-*` colors together (`brand-solid`, `brand-hover`, `brand-pressed`, `brand-on-solid`, `brand-tint`, `brand-tint-strong`, `brand-ink`, `brand-border`) and `text-link`, in `light` and `dark`, each `#rrggbb`. Nothing derives the nine from one color yet (the brand ramp generator comes with `orgs`), so choose them by Neutral's pattern (print it: `themes.neutral.color.light` and `.dark`). Light: `brand-solid` is the main color under a white `brand-on-solid`, `brand-hover` and `brand-pressed` two darker steps of it, `brand-tint` and `brand-tint-strong` its two palest washes, `brand-ink` about as dark as `brand-hover`, `brand-border` a mid-light step, and `text-link` the same as `brand-solid`. Dark flips it: `brand-solid` and `text-link` a light step, `brand-hover` and `brand-pressed` lighter still under a dark `brand-on-solid`, the tints dark washes, `brand-ink` light, `brand-border` a mid step. Type, shape and space stay the starter's until you give `font`, `radius` and the like. The `contrast` mode (high contrast) stays the starter's until you give `color.contrast` its own. A full `pnpm ape prototype snapshot` checks the theme in every mode and names each token that fails (text on its ground 4.5:1, 7:1 in `contrast`; `brand-solid` 60° of hue from `success-solid`).
-2. **A component** in `design/components/<Name>.tsx`, and every word a prop. In the app it reads the theme as `@buffcore/ui` does: `StyleSheet.create((theme) => ({ … theme.color['surface-panel'], theme.space['space-3'], theme.radius['radius-panel'] … }))` from `react-native-unistyles`, with `Text` and the rest from `@buffcore/ui`. In the console it uses the CSS variables (`var(--surface-panel)`, `var(--space-3)`).
-3. **Its showcase view,** `<Name>Showcase` in `design/components/<Name>.showcase.tsx`: a caption above each state. BuffCore's own `Board`, `State` and `Row` aren't exported, so write them plain. In the app, put the states inside `AppFrame` and `Page` from `@buffcore/ui`, which paint the page (a bare `View` has no background, and dark mode fails the contrast check); in the console, a `div` with `background: 'var(--surface-canvas)'`. The showcase's words go through `t()`, with their keys in the surface's catalog (`apps/app/src/i18n/en.ts` and each language beside it, `apps/admin/src/i18n/`): `design/` has no catalog of its own.
-4. **Show it:** the view in the surface's `src/prototype/views.ts` and its scene in `design/showcase.ts` (the checks, below), then the snapshot (the `ape-prototype` skill).
+Without the studio, write the contract and `design/manifest.json`, the theme, each component and its showcase view, in the steps of `references/by-hand.md`. Done when `pnpm ape design check` passes.
 
 ## The checks
 
@@ -71,14 +63,20 @@ Draw the small visual inside a 44 px hit area, for example a 24 px icon inside a
 
 `ape design check` gives advisory hints on the tells listed in `THEMING_AND_UI.md` under “The design system”.
 
+Done when `pnpm ape design check` exits 0.
+
 ## The critique
 
 When a look changes, run `ape-critique` after the snapshot passes. It scores Look from the screenshots before reading the contract, then reviews the other six dimensions and reports Keep / Fix / Quick wins. Take the fixes back through this skill, the snapshot and the critique.
+
+Done when `design/critique.md` marks no open P0.
 
 ## The hash and the diff
 
 - **The hash** is a sha256 over the tokens, resolved in every theme and mode the snapshot checks, and the sources in `design/components/`. `pnpm ape prototype snapshot` writes it into `report.json`, and the tokens and component hashes into `design.json` beside it: commit both.
 - **`pnpm ape design diff --against <commit>`** compares the design system now with that commit's (the `design.json` of its newest snapshot): the tokens changed per theme and mode, the component files added, changed or removed, and the scenes they reach. A component reaches the scenes whose views import it. A token reaches the scenes whose views' files name it; a token no file of the product names is read by BuffCore's components, so it reaches every scene.
+
+Done when the snapshot's `report.json` and `design.json` are committed with the change.
 
 ## A new component, as its own change
 
@@ -90,3 +88,5 @@ A component enters the design system before a screen uses it, in a change of its
 4. Commit with the snapshot's `report.json`, `data.json` and `design.json`; the commit is approved like any look. Then the screens use it, in their own change.
 
 A component BuffCore lacks that any product would need the same way is a request to BuffCore (the `ape-request` skill), not a product component.
+
+Done when its commit holds the component, its showcase scene and the passing snapshot's report.

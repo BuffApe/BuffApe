@@ -149,6 +149,8 @@ describe('defineProduct', () => {
       sessions: { members: 'until-sign-out', operators: { hours: 12 } },
       leakedPasswords: 'refuse',
       operators: { passkeys: 'offer' },
+      members: { passkeys: 'off' },
+      newDevice: 'off',
     });
     const custom = defineProduct({
       ...base,
@@ -157,9 +159,12 @@ describe('defineProduct', () => {
     });
     expect(sessionHours(signInSettings(custom).sessions.members)).toBe(720);
     expect(sessionHours('until-sign-out')).toBeNull();
-    expect(() =>
-      defineProduct({ ...base, features: [], signIn: { methods: ['email-code'] } }),
-    ).toThrow(/need "password"/);
+    // Members may sign up and in with an emailed code alone; some way in is always listed.
+    const codeOnly = defineProduct({ ...base, features: [], signIn: { methods: ['email-code'] } });
+    expect(signInSettings(codeOnly).methods).toEqual(['email-code']);
+    expect(() => defineProduct({ ...base, features: [], signIn: { methods: [] } })).toThrow(
+      /list at least one sign-in method/,
+    );
     expect(() =>
       defineProduct({ ...base, features: [], signIn: { sessions: { operators: { hours: 0 } } } }),
     ).toThrow(/operators sessions need a length above zero/);
@@ -183,6 +188,26 @@ describe('defineProduct', () => {
       // @ts-expect-error: not a choice
       defineProduct({ ...base, features: [], signIn: { operators: { passkeys: 'always' } } }),
     ).toThrow(/unknown signIn.operators.passkeys "always": offer or require/);
+  });
+
+  it('reads members’ passkeys and the new-device step, both off by default', () => {
+    const on = defineProduct({
+      ...base,
+      features: [],
+      signIn: { members: { passkeys: 'offer' }, newDevice: 'confirm' },
+    });
+    expect(signInSettings(on)).toMatchObject({
+      members: { passkeys: 'offer' },
+      newDevice: 'confirm',
+    });
+    expect(() =>
+      // @ts-expect-error: members get no 'require'
+      defineProduct({ ...base, features: [], signIn: { members: { passkeys: 'require' } } }),
+    ).toThrow(/unknown signIn.members.passkeys "require": off or offer/);
+    expect(() =>
+      // @ts-expect-error: not a choice
+      defineProduct({ ...base, features: [], signIn: { newDevice: 'always' } }),
+    ).toThrow(/unknown signIn.newDevice "always": off or confirm/);
   });
 
   it('brings machine doors and the AI gateway in 0.6, and keeps what may leave through them', () => {

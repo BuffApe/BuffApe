@@ -11,8 +11,15 @@ const SNAKE_CASE = /^[a-z][a-z0-9]*(_[a-z0-9]+)*$/;
 export function routeNameProblems(module: ModuleManifest): string[] {
   const problems: string[] = [];
   const seen = new Set<string>();
-  for (const { route } of module.routes ?? []) {
+  for (const { route, auditOnce } of module.routes ?? []) {
     const at = `${route.method} ${route.path}`;
+    if (auditOnce && (route.audit !== 'sensitive-read' || route.action)) {
+      problems.push(`${at}: auditOnce needs a sensitive-read and no action`);
+    }
+    const seconds = auditOnce?.seconds;
+    if (seconds !== undefined && !(Number.isInteger(seconds) && seconds > 0)) {
+      problems.push(`${at}: auditOnce seconds must be a whole number above 0`);
+    }
     if (route.mcp && route.method !== 'GET' && !route.action) {
       problems.push(`${at} is offered to machines: a write must be an action`);
     }

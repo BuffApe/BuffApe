@@ -371,6 +371,7 @@ describe('the studio is the only page', () => {
         '/api/prototype/comp/picture/:name',
         '/api/structure/surface',
         '/api/outside',
+        '/api/outside/merge',
         '/api/studio',
         '/api/level',
         '/api/brand/icon',

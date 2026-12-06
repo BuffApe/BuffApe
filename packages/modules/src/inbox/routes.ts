@@ -1,7 +1,7 @@
 import { assignInboxItem, getInboxItem, listInbox } from '@buffcore/contracts/inbox';
 import { APPROVAL } from '@buffcore/contracts/rules';
 import type { InferEntity } from '@buffcore/db';
-import { AppError, type Ctx, handle, pageOf } from '@buffcore/server';
+import { AppError, actionTitle, type Ctx, handle, pageOf } from '@buffcore/server';
 import { InboxItem } from './entities.ts';
 import { inboxKinds } from './kinds.ts';
 import { replyRoutes } from './reply.ts';
@@ -24,11 +24,23 @@ const audited = (ctx: Ctx, kind: string) =>
       inboxKinds.entries(ctx.app).get(kind)?.conversation,
   );
 
-const row = (r: Item) => ({
+/** The kinds whose subject is an action's title: `rules`' approvals and own asks. */
+const ASKS = new Set<string>([APPROVAL, 'own_ask']);
+
+/**
+ * The subject in the reader's language: an ask's is its action's title, read now; any other is
+ * shown as stored (a person's or a report's own words).
+ */
+function subjectOf(ctx: Ctx, r: Item): string {
+  const action = (r.detail as { action?: unknown } | null)?.action;
+  return ASKS.has(r.kind) && typeof action === 'string' ? actionTitle(ctx.t, action) : r.subject;
+}
+
+const row = (ctx: Ctx, r: Item) => ({
   id: r.id,
   displayId: r.displayId,
   kind: r.kind,
-  subject: r.subject,
+  subject: subjectOf(ctx, r),
   priority: r.priority,
   ...(r.severity ? { severity: r.severity } : {}),
   status: r.status,
@@ -57,7 +69,7 @@ async function readItem(ctx: Ctx, itemId: string) {
   const report = await reportOfItem(ctx, item);
   const conversation = inboxKinds.entries(ctx.app).get(item.kind)?.conversation;
   return {
-    ...row(item),
+    ...row(ctx, item),
     detail: item.detail,
     ...(item.decisionNote ? { note: item.decisionNote } : {}),
     audited: isAudited,
@@ -78,7 +90,10 @@ export const routes = [
             { ...where, ...(cursor ? { id: { $lt: cursor } } : {}) },
             { orderBy: { id: 'desc' }, limit: limit + 1 },
           );
-    return pageOf(rows.map(row), limit);
+    return pageOf(
+      rows.map((r) => row(ctx, r)),
+      limit,
+    );
   }),
 
   handle(getInboxItem, ({ params }, ctx) => readItem(ctx, params.itemId)),

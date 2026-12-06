@@ -22,16 +22,26 @@ export async function mergingChange(root: string): Promise<string | null> {
     throw error;
   }
 }
+type Busy = MergeResult & { ok: false };
 export async function locked<T>(
   root: string,
   change: string,
   tools: MergeTools,
   action: () => Promise<T>,
-): Promise<T | (MergeResult & { ok: false })> {
+): Promise<T | Busy> {
   if (!/^C-\d{3,}$/.test(change)) return refuse('held', 'change.merge.missing');
+  return serialized(root, change, tools, action);
+}
+/** The one merge queue: whoever holds the lock (a studio change, an outside merge, a release). */
+export async function serialized<T>(
+  root: string,
+  holder: string,
+  tools: MergeTools,
+  action: () => Promise<T>,
+): Promise<T | Busy> {
   const path = await lockPath(root, tools.git);
   try {
-    const text = lockText(change);
+    const text = lockText(holder);
     await writeFile(path, text, { flag: 'wx' }).catch(async (error) => {
       if (error?.code !== 'EEXIST') throw error;
       const recovered = await reclaimDeadLock(path, undefined, undefined, (name) =>

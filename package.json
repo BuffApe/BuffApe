@@ -13,7 +13,7 @@
     "services:down": "docker compose -f infra/docker/compose.yml down",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
-    "lint": "biome check . && ape size && node scripts/check-packages.mjs && ape check public && ape check boundaries && ape agents check",
+    "lint": "biome check . && ape size && node scripts/check-packages.mjs && ape check public && ape check boundaries && ape check skills && ape agents check",
     "format": "biome format --write .",
     "test": "turbo run test",
     "coverage": "turbo run test && ape coverage",

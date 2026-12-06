@@ -3,18 +3,23 @@ export interface StoredItem {
   priceId?: string;
   plan?: string;
   quantity: number;
+  /** A metered price's item: usage, never a plan or a quantity. */
+  metered?: true;
 }
 export interface ReportedItem {
   priceId: string;
   plan: string | null;
   quantity: number;
+  metered?: true;
 }
 export interface StoredSubscriptionItems {
   plan?: string | null;
   items?: readonly StoredItem[];
 }
 
-export const hasUnnamedItems = (items: readonly StoredItem[]) => items.some((item) => !item.plan);
+/** A metered item needs no name: it is never a plan. */
+export const hasUnnamedItems = (items: readonly StoredItem[]) =>
+  items.some((item) => !item.plan && !item.metered);
 
 /** A price is named only by its lookup key or a name Payments already stored for that price. */
 export function nameSubscriptionItems(
@@ -41,7 +46,11 @@ export function nameSubscriptionItems(
       : undefined;
   return resolved.map((item) => {
     const plan = item.plan ?? legacyPlan;
-    const entry = { priceId: item.priceId, quantity: item.quantity };
+    const entry = {
+      priceId: item.priceId,
+      quantity: item.quantity,
+      ...(item.metered ? { metered: true as const } : {}),
+    };
     return plan ? { ...entry, plan } : entry;
   });
 }

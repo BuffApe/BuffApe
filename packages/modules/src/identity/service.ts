@@ -8,6 +8,7 @@ import { Account, AccountMember, Operator, User } from './entities.ts';
 import { actorKinds, approves, previewSubject } from './kinds.ts';
 import { actionsHeld } from './me-rights.ts';
 import { identityOptions } from './options.ts';
+import { endSessions } from './staff-sign-in.ts';
 
 /** There is always at least one active Owner. */
 export const lastOwner = new AppError({
@@ -251,6 +252,7 @@ export async function addOperator(ctx: Ctx, email: string, roles: string[]) {
   const user = await ctx.em.findOne(User, { email });
   if (!user) throw new AppError('not_found', { email: 'no user with this email' });
   await ctx.em.upsert(Operator, { userId: user.id, roles, status: 'active' });
+  await endSessions(ctx, user.id);
 }
 
 export async function updateOperator(
@@ -269,8 +271,11 @@ export async function updateOperator(
     if (owners.length === 1 && owners[0]?.userId === userId) throw lastOwner;
   }
   const set = Object.fromEntries(Object.entries(changes).filter(([, v]) => v !== undefined));
+  const before = await ctx.em.findOne(Operator, { userId }, { fields: ['status'] });
   const updated = await ctx.em.nativeUpdate(Operator, { userId }, set);
   if (!updated) throw new AppError('not_found');
+  // Turned back on: sessions made meanwhile (a code, a provider) end (staff-sign-in.ts).
+  if (changes.status === 'active' && before?.status !== 'active') await endSessions(ctx, userId);
 }
 
 /** Owners' email addresses, for alerts. */

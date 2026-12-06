@@ -1,9 +1,12 @@
 ---
 name: ape-upgrade
-description: "Upgrade a product to a new BuffCore release and handle its upgrade notes."
+description: "Upgrading a product to a new BuffCore release, with its upgrade notes. Use when a person asks to upgrade BuffCore; read it by path to work through the notes after an upgrade."
+disable-model-invocation: true
 ---
 
 # Upgrade BuffCore in a product
+
+Only a person starts an upgrade (`disable-model-invocation: true`). After one, an agent reads this file by path, `.claude/skills/ape-upgrade/SKILL.md`, to work through the notes.
 
 1. Stop `ape dev` first (`pnpm stop`): the upgrade refuses while it runs. Then run `pnpm ape upgrade --to <version>` (development only; for example `0.6.0` or `v0.6.0`). It sets the version in every `@buffcore/*` range and in the `buffcore` pin, installs, replaces BuffCore's skills (`.claude/skills/ape-*`) with the release's, refreshes their list in `AGENTS.md` and names those that changed, prints the upgrade notes for every release crossed (read by the release it installed), runs `pnpm ape migrate` (BuffCore's migrations first) and `pnpm test`. Before migrating, it runs `pnpm services:up` when the product has that script. It refuses a downgrade, puts your files and lockfile back and reinstalls them (`pnpm install --frozen-lockfile`) if the install fails (usually because the release isn't published yet), and keeps the links from `pnpm ape link`. The next `pnpm ape dev` starts the app with Expo's cache cleared once, so it runs the new release.
 2. Skills named `ape-*` are BuffCore's: never edit them in the product, since the next upgrade replaces them (ask BuffCore for a change with the ape-request skill). Put the product's own steps in a skill with another name; the upgrade leaves those alone. Read the skills it says changed before you build on them.

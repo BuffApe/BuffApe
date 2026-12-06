@@ -14,5 +14,7 @@
   "generation.checks.glossaryTerm": "“{term}” como “{approved}”",
   "generation.checks.icu": "El texto no es un mensaje válido: revisa sus llaves y formas de plural.",
   "generation.checks.markup": "El texto añade etiquetas que el original no tiene: {tags}.",
-  "generation.checks.length": "El texto tiene {length, number} caracteres; mantenlo en {max, number} como máximo, cerca del original."
+  "generation.checks.length": "El texto tiene {length, number} caracteres; mantenlo en {max, number} como máximo, cerca del original.",
+  "generation.switches.content.qa": "QA con IA de un contenido generado según la guía del producto: aprobado, o los motivos por los que falla.",
+  "generation.switches.i18n.translate": "Traduce los contenidos de un conjunto a otro idioma, conservando su forma, sus marcadores y los términos del glosario."
 }

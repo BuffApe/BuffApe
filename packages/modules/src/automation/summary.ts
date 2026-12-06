@@ -20,6 +20,7 @@ import { run } from '../ai/index.ts';
 import { activeOperators } from '../identity/index.ts';
 import { notify, recipientOf } from '../notifications/index.ts';
 import { AutomationSummary } from './entities.ts';
+import en from './locales/en.ts';
 import { lastWeek, recordsByTitle, type Week, weekNumbers, weekRecords } from './week.ts';
 
 /**
@@ -47,8 +48,7 @@ export const summaryPurpose = (cls: string): PurposeDef => ({
   key: SUMMARY,
   class: cls,
   kind: 'call',
-  description:
-    "Writes the weekly summary for the Owner from last week's numbers, a page per Owner language. With the purpose off, the summary is the numbers alone.",
+  description: en['automation.switches.ops.weekly_summary'],
   instructions: { v1: INSTRUCTIONS },
   output: Page,
   // AI off, capped or failing: no page, so the numbers go alone.

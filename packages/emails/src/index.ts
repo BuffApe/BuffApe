@@ -35,7 +35,7 @@ export * from './templates/automation.tsx';
 export { consentReceipt } from './templates/consent.tsx';
 export { pinChanged } from './templates/devices.tsx';
 export { errorAlert } from './templates/errors.tsx';
-export { accountExists, accountInvite, signInCode } from './templates/identity.tsx';
+export { accountExists, accountInvite, newDeviceCode, signInCode } from './templates/identity.tsx';
 export * from './templates/inbox.tsx';
 export * from './templates/password.tsx';
 export * from './templates/privacy.tsx';

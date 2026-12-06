@@ -24,6 +24,18 @@ export default {
   'payments.errors.recurringItems': 'Subscription items must have recurring prices.',
   'payments.errors.unnamedItems':
     "Payments can't name a price on this subscription. Change it in Stripe's dashboard.",
+  'payments.errors.notMetered':
+    'A usage price for this plan isn’t billed by use through a Stripe meter. Set it up in Stripe first.',
+  'payments.errors.sharedMeter':
+    'Two usage prices on this subscription report to the same Stripe meter, so usage would be billed twice. Give each its own meter.',
+  'payments.errors.meterSetup':
+    'A usage price for this plan needs an active Stripe meter that sums usage, and no quantity transform.',
+  'payments.errors.usageKeyTaken':
+    'This usage key belongs to another report with different usage. Use a key of its own.',
+  'payments.errors.meteredNotInPlan': 'This account’s plan doesn’t bill this usage.',
+  'payments.errors.usageQuantity': 'Usage must be a whole number of units, at least one.',
+  'payments.errors.usageTime': 'Usage must be from the last 35 days, and not in the future.',
+  'payments.errors.usageKey': 'Each usage report needs its own key, up to 200 characters.',
   // Its line on Operations › Status
   'payments.name': 'Payments',
   'payments.status.events': 'Stripe events',

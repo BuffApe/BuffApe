@@ -329,3 +329,32 @@ describe('callerAccountId', () => {
     expect(checkActor(member)).toBe(member);
   });
 });
+
+describe('actorsOnly: a route only its listed kinds may call', () => {
+  const only = route({ ...kioskRoute, name: 'get_kiosk_only', actorsOnly: true });
+  const people: Record<string, Actor> = {
+    operator: { kind: 'operator', id: 'o1', roles: ['support'] },
+    owner: { kind: 'operator', id: 'o2', roles: ['owner'] },
+    member: { kind: 'member', id: 'm1', accountIds: ['a1'] },
+    apiKey: { kind: 'client', id: 'c1', roles: ['owner'], via: 'api-key', credentialId: 'c1' },
+    agent: { kind: 'agent', id: 'support.draft_reply' },
+    preview: { kind: 'member', id: 'm2', accountIds: ['a1'], preview: {} },
+  };
+
+  it.each(Object.entries(people))('refuses %s', (_name, actor) => {
+    expect(code(() => checkAccess(only, actor))).toBe('forbidden');
+  });
+
+  it('lets a listed added kind in, and refuses one it does not list', () => {
+    expect(code(() => checkAccess(only, kiosk))).toBe('ok');
+    expect(code(() => checkAccess(only, guest))).toBe('ok');
+    expect(code(() => checkAccess(only, { kind: 'machine', id: 'k' }))).toBe('forbidden');
+    expect(code(() => checkAccess(only, null))).toBe('unauthenticated');
+  });
+
+  it('leaves a route without the flag as it was', () => {
+    expect(code(() => checkAccess(kioskRoute, people.member as Actor))).toBe('ok');
+    expect(code(() => checkAccess(kioskRoute, people.owner as Actor))).toBe('ok');
+    expect(code(() => checkAccess(kioskRoute, kiosk))).toBe('ok');
+  });
+});

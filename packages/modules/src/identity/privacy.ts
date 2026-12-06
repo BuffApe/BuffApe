@@ -5,23 +5,28 @@ import {
   Account,
   AccountMember,
   AuthAccount,
+  AuthPasskey,
   AuthSession,
   AuthTwoFactor,
   User,
 } from './entities.ts';
+import { DEVICE_DAYS } from './new-device.ts';
+import { listIdentities } from './outside/tokens.ts';
 import {
   deletePartOffers,
   deletePeopleOffers,
   exportPartOffers,
   retainPartOffers,
 } from './part-offer-privacy.ts';
+import { SignInDevice } from './sign-in-device-entity.ts';
 
 /**
  * Identity's part of privacy requests (PRIVACY_SECURITY.md). An export lists the account, its
- * members and their sign-ins. Deleting an account deletes it, its memberships, and the members who
+ * members, their sign-ins and their known devices. Deleting an account deletes it, its memberships, and the members who
  * go with it (the deletion's `userIds`, which the privacy module reads with `accountUserIds` before
- * any hook runs) with their sign-in rows and the invitations to their email in every account, and
- * signs them out at once. Expired sign-ins (with their IP address and browser) go daily, and
+ * any hook runs) with their sign-in rows (passkeys and known devices too) and the invitations to their email in every account, and
+ * signs them out at once. Expired sign-ins (with their IP address and browser) go daily, devices
+ * not seen for 400 days (their cookie is gone) too, and
  * invitations 30 days after they were accepted, revoked or expired. Codes the sign-in library emails live
  * only in Redis, for 10 minutes; `auth_verifications` stays empty.
  */
@@ -36,6 +41,15 @@ export async function accountUserIds(ctx: Ctx, accountId: string): Promise<strin
     [accountId],
   );
   return rows.map((r) => r.user_id);
+}
+
+async function listMembersIdentities(ctx: Ctx, userIds: string[]) {
+  const lists = await Promise.all(
+    userIds.map(async (userId) =>
+      (await listIdentities(ctx, userId)).map((identity) => ({ userId, ...identity })),
+    ),
+  );
+  return lists.flat();
 }
 
 async function exportIdentity(ctx: Ctx, { accountId }: AccountPeople) {
@@ -55,6 +69,17 @@ async function exportIdentity(ctx: Ctx, { accountId }: AccountPeople) {
      where m.account_id = ? and m.role <> '' order by s.created_at`,
     [accountId],
   );
+  const devices = await ctx.em.execute(
+    `select d.user_id as "userId", d.browser, d.system, d.first_seen_at as "firstSeenAt",
+       d.last_seen_at as "lastSeenAt"
+     from sign_in_devices d join account_members m on m.user_id = d.user_id
+     where m.account_id = ? and m.role <> '' order by d.first_seen_at`,
+    [accountId],
+  );
+  const outside = await listMembersIdentities(
+    ctx,
+    (members as { id: string }[]).map((m) => m.id),
+  );
   const { id, displayId, kind, timeZone, defaultLocale, signupSource, signupRefCode, roles } =
     account;
   const about = {
@@ -73,6 +98,9 @@ async function exportIdentity(ctx: Ctx, { accountId }: AccountPeople) {
       'identity/account.json': { ...about, createdAt: account.createdAt },
       'identity/members.json': members,
       'identity/sign-ins.json': signIns,
+      'identity/devices.json': devices,
+      // Linked outside identities (provider, subject id, scopes): never a token.
+      'identity/outside-identities.json': outside,
       'identity/invites.json': invitations.map(({ inviteTokenHash: _hash, ...invite }) => invite),
       ...(await exportPartOffers(ctx, accountId)),
     },
@@ -110,6 +138,8 @@ async function deleteAccount(
     await ctx.em.nativeDelete(AuthSession, theirs);
     await ctx.em.nativeDelete(AuthAccount, theirs);
     await ctx.em.nativeDelete(AuthTwoFactor, theirs);
+    await ctx.em.nativeDelete(AuthPasskey, theirs);
+    await ctx.em.nativeDelete(SignInDevice, theirs);
     await ctx.em.nativeDelete(User, { id: { $in: [...userIds] } });
   }
   await ctx.em.nativeDelete(AccountMember, { accountId });
@@ -124,6 +154,9 @@ export const INVITE_KEEP_DAYS = 30;
 
 async function retain(ctx: Ctx): Promise<void> {
   await ctx.em.nativeDelete(AuthSession, { expiresAt: { $lt: new Date() } });
+  await ctx.em.nativeDelete(SignInDevice, {
+    lastSeenAt: { $lt: new Date(Date.now() - DEVICE_DAYS * 86_400_000) },
+  });
   const before = new Date(Date.now() - INVITE_KEEP_DAYS * 86_400_000);
   await retainPartOffers(ctx, before);
   await ctx.em.nativeDelete(AccountInvite, {

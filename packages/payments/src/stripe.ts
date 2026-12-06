@@ -10,6 +10,7 @@ import { type List, type StripeObject, stripeApi } from './stripe-api.ts';
 import { itemsOfSubscription, updateSubscriptionItems } from './stripe-items.ts';
 import { dateOf, invoiceLines, invoiceRefund } from './stripe-lines.ts';
 import { portalConfiguration } from './stripe-portal.ts';
+import { meteredOf, meterOf, sendMeterEvent } from './stripe-usage.ts';
 
 export { formOf, STRIPE_VERSION } from './stripe-api.ts';
 
@@ -90,16 +91,19 @@ export function stripe(key: string): PaymentProvider {
       });
       for (const price of list.data) {
         const lookup = text(price.lookup_key);
-        const recurring = price.recurring as { interval?: string; interval_count?: number } | null;
-        // A price without one amount (metered, tiered) isn't a plan payments can show.
-        if (price.active === false || !lookup || typeof price.unit_amount !== 'number') continue;
+        const recurring = price.recurring as StripeObject | null;
+        const metered = recurring?.usage_type === 'metered' ? meteredOf(price) : undefined;
+        // A price without one amount (tiered) isn't a plan payments can show; a metered one is usage.
+        if (price.active === false || !lookup) continue;
+        if (typeof price.unit_amount !== 'number' && !metered) continue;
         found.set(lookup, {
           id: String(price.id),
           product: String(idOf(price.product)),
-          amount: price.unit_amount,
+          amount: typeof price.unit_amount === 'number' ? price.unit_amount : 0,
           currency: String(price.currency),
           interval: (recurring?.interval as ProviderPrice['interval']) ?? null,
-          every: recurring?.interval_count ?? 1,
+          every: Number(recurring?.interval_count ?? 1),
+          ...(metered ? { metered } : {}),
         });
       }
       return found;
@@ -125,7 +129,8 @@ export function stripe(key: string): PaymentProvider {
       const lines: Record<string, string> = {};
       items.forEach((item, i) => {
         lines[`line_items[${i}][price]`] = item.price.id;
-        lines[`line_items[${i}][quantity]`] = String(item.quantity);
+        // A metered price takes no quantity: its usage is reported to its meter.
+        if (!item.metered) lines[`line_items[${i}][quantity]`] = String(item.quantity);
       });
       const session = await api.post<{ url: string }>(ctx, '/checkout/sessions', {
         mode: recurring ? 'subscription' : 'payment',
@@ -190,12 +195,14 @@ export function stripe(key: string): PaymentProvider {
       if (!sub) return null;
       const item = (sub.items as List<StripeObject> | undefined)?.data[0];
       const end = item?.current_period_end;
+      const start = item?.current_period_start;
       return {
         id: String(sub.id),
         customerId: String(idOf(sub.customer)),
         email: text((sub.customer as StripeObject | null)?.email),
         status: STATUS[String(sub.status)] ?? 'past_due',
         items: itemsOfSubscription(sub),
+        periodStart: typeof start === 'number' ? new Date(start * 1000) : null,
         periodEnd: typeof end === 'number' ? new Date(end * 1000) : null,
         ending: sub.cancel_at_period_end === true || typeof sub.cancel_at === 'number',
       } satisfies ProviderSubscription;
@@ -226,6 +233,10 @@ export function stripe(key: string): PaymentProvider {
     },
 
     refund: (ctx, id) => invoiceRefund(ctx, api, id),
+
+    sendUsage: (ctx, input) => sendMeterEvent(ctx, api, input),
+
+    meter: (ctx, id) => meterOf(ctx, api, id),
 
     async deleteCustomer(ctx, id) {
       const path = `/customers/${encodeURIComponent(id)}`;

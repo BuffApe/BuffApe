@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { zLocale } from '../common.ts';
 import { route } from '../route.ts';
+import { OUTSIDE_PROVIDERS } from './identity-outside.ts';
 
 /** A password's shortest length, everywhere one is set. */
 export const PASSWORD_MIN_LENGTH = 10;
@@ -18,7 +19,9 @@ export type SignInProvider = (typeof SIGN_IN_PROVIDERS)[number];
 
 /**
  * Sign up: a member and their account. The email gets a code to check it. An address that already
- * has an account gets the same answer, and an email to sign in instead.
+ * has an account gets the same answer, and an email to sign in instead. Without a password (the
+ * product lists `email-code`), the code signs in (`next: 'sign-in-code'`), which confirms the
+ * address; a known address gets a code that signs in to its account.
  */
 export const signUp = route({
   method: 'POST',
@@ -27,15 +30,16 @@ export const signUp = route({
   body: z.object({
     name: z.string().trim().min(1).max(120),
     email: z.email().max(254),
-    password: z.string().min(PASSWORD_MIN_LENGTH).max(128),
+    /** Left out to sign up by emailed code (with `email-code`); needed without it. */
+    password: z.string().min(PASSWORD_MIN_LENGTH).max(128).optional(),
     locale: zLocale.optional(),
     /** The bot check's answer (Turnstile's token), while `signInOptions` names a bot check. */
     check: z.string().max(4096).optional(),
   }),
-  response: z.object({ ok: z.literal(true), next: z.literal('verify-email') }),
+  response: z.object({ ok: z.literal(true), next: z.enum(['verify-email', 'sign-in-code']) }),
   name: 'sign_up',
   description:
-    'Create a member and their account; a code is emailed to check the address. Refused when the bot check fails, or when the password shows up in known leaks and the product refuses those.',
+    'Create a member and their account; a code is emailed to check the address, or, without a password, to sign in. Refused when the bot check fails, when the password shows up in known leaks and the product refuses those, or when a password is given or missing against the sign-in methods.',
   closedBecause: "Signing in is a person's",
 });
 
@@ -43,6 +47,11 @@ export const signUp = route({
 export const SignInOptions = z.object({
   /** The providers the Owner turned on in Admin › Services, Apple first. */
   providers: z.array(z.enum(SIGN_IN_PROVIDERS)),
+  /**
+   * The outside providers on (`OUTSIDE_PROVIDERS`): listed in `signIn.methods` and turned on in
+   * Admin › Services. Started like Apple's and Google's.
+   */
+  outside: z.array(z.enum(OUTSIDE_PROVIDERS)).optional(),
   /** The bot check sign-up asks for, with the key its widget needs; null when there is none. */
   botCheck: z.object({ kind: z.literal('turnstile'), siteKey: z.string() }).nullable(),
   /** A new password found in known leaks: refused, told, or not checked (`signIn.leakedPasswords`). */

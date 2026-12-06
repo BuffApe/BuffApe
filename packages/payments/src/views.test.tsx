@@ -46,7 +46,14 @@ const plans: Plan[] = [
   },
   { key: 'gold', name: 'Gold', description: null, price: null },
 ];
-const billing: Billing = { mode: 'test', plans, subscription: null, failed: null, paid: [] };
+const billing: Billing = {
+  mode: 'test',
+  plans,
+  subscription: null,
+  failed: null,
+  paid: [],
+  usage: [],
+};
 const app = { billing, onSelect: noop, onCheckout: noop, onManage: noop, onBack: noop };
 const plan = {
   plan: 'plus',

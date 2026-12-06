@@ -11,10 +11,12 @@ import {
 export const itemsOfSubscription = (sub: StripeObject): ProviderSubscription['items'] =>
   ((sub.items as List<StripeObject> | undefined)?.data ?? []).map((item) => {
     const price = item.price as StripeObject;
+    const metered = (price.recurring as StripeObject | null)?.usage_type === 'metered';
     return {
       plan: typeof price.lookup_key === 'string' && price.lookup_key ? price.lookup_key : null,
       priceId: String(price.id),
       quantity: Number(item.quantity ?? 1),
+      ...(metered ? { metered: true as const } : {}),
     };
   });
 
@@ -39,14 +41,15 @@ export async function updateSubscriptionItems(
     const item = key ? pending.get(key) : undefined;
     params[`items[${index}][id]`] = String(current.id);
     if (item) {
-      params[`items[${index}][quantity]`] = String(item.quantity);
+      // A metered item has no quantity: it stays as it is.
+      if (!item.metered) params[`items[${index}][quantity]`] = String(item.quantity);
       pending.delete(item.plan);
     } else params[`items[${index}][deleted]`] = 'true';
     index += 1;
   }
   for (const item of pending.values()) {
     params[`items[${index}][price]`] = item.price.id;
-    params[`items[${index}][quantity]`] = String(item.quantity);
+    if (!item.metered) params[`items[${index}][quantity]`] = String(item.quantity);
     index += 1;
   }
   await api.post(ctx, path, params);

@@ -1,6 +1,6 @@
 ---
 name: ape-migration
-description: "Create or change database tables: change entities, generate the module migration, review up and down, round-trip."
+description: "Database migrations: change entities, generate, review up and down, round-trip. Use when creating or changing tables."
 ---
 
 # Migrations

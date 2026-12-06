@@ -31,6 +31,10 @@ export interface PaymentProvider {
   invoice(ctx: Ctx, id: string): Promise<ProviderInvoice | null>;
   /** Current invoice reversal total: refunds plus lost disputes, including failed-refund corrections. */
   refund(ctx: Ctx, chargeId: string): Promise<{ invoiceId: string; amount: number } | null>;
+  /** Usage for the customer, to the metered price's meter; sent twice with one `identifier`, it counts once. */
+  sendUsage(ctx: Ctx, input: UsageInput): Promise<void>;
+  /** A meter: whether it takes usage now, and whether it sums it (null: no such meter). */
+  meter(ctx: Ctx, id: string): Promise<{ active: boolean; sums: boolean } | null>;
   /** Deletes the customer, which ends its subscriptions at once; one already gone is fine. */
   deleteCustomer(ctx: Ctx, id: string): Promise<void>;
 }
@@ -39,10 +43,30 @@ export interface ProviderPrice extends Price {
   id: string;
   /** The provider's product the price belongs to. */
   product: string;
+  /** Set only for a price billed by use (`recurring.usage_type: metered`). */
+  metered?: {
+    /** The meter its usage is reported to; null on a legacy metered price without one. */
+    meter: string | null;
+    /** Per unit, in minor units as a decimal string; null when the price is tiered. */
+    unitAmount: string | null;
+    /** The price divides or rounds the quantity (`transform_quantity`) before billing it. */
+    transformed: boolean;
+  };
 }
 
 export interface ProviderItem extends SubscriptionItem {
   price: ProviderPrice;
+  /** A metered price's item: it has no quantity, only usage. */
+  metered?: true;
+}
+
+export interface UsageInput {
+  meter: string;
+  customerId: string;
+  quantity: number;
+  at: Date;
+  /** Ours, unique per report: the provider counts a report sent again once. */
+  identifier: string;
 }
 
 export interface CheckoutInput {
@@ -86,6 +110,7 @@ export interface ProviderSubscription {
   status: SubscriptionStatus;
   /** Raw price IDs and lookup keys; names are resolved from the stored price history. */
   items: ReportedItem[];
+  periodStart: Date | null;
   periodEnd: Date | null;
   ending: boolean;
 }

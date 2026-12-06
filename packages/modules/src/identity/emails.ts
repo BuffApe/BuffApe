@@ -1,6 +1,7 @@
 import {
   accountExists,
   type EmailTemplate,
+  newDeviceCode,
   passwordChanged,
   passwordResetCode,
   renderEmail,
@@ -12,10 +13,17 @@ import { type App, sendMail } from '@buffcore/server';
  * Identity's emails go out after the answer, in the person's language: an address with an
  * account then answers as fast as one without. A failure reaches the log and error tracking.
  */
-function sendLater<P>(app: App, to: string, template: EmailTemplate<P>, props: P): void {
-  void send(app, to, template, props).catch((error: unknown) =>
-    mailFailed(app, error, template.key),
-  );
+function sendLater<P>(
+  app: App,
+  to: string,
+  template: EmailTemplate<P>,
+  props: P,
+  only?: () => Promise<boolean>,
+): void {
+  void (async () => {
+    if (only && !(await only())) return;
+    await send(app, to, template, props);
+  })().catch((error: unknown) => mailFailed(app, error, template.key));
 }
 
 /** An email that didn't go: the log and error tracking hear of it, never its address or text. */
@@ -44,8 +52,18 @@ export function sendCode(
   to: string,
   type: string,
   props: { code: string; minutes: number },
+  only?: () => Promise<boolean>,
 ): void {
-  sendLater(app, to, type === 'forget-password' ? passwordResetCode : signInCode, props);
+  sendLater(app, to, type === 'forget-password' ? passwordResetCode : signInCode, props, only);
+}
+
+/** The code that confirms a member's new device, after the answer that asks for it. */
+export function sendNewDeviceCode(
+  app: App,
+  to: string,
+  props: { code: string; minutes: number; browser: string | null; system: string | null },
+): void {
+  sendLater(app, to, newDeviceCode, props);
 }
 
 /** Tell a person their password was just changed, so a change they didn't make is noticed. */

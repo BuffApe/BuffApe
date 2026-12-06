@@ -123,5 +123,13 @@
   "studio.work.composer": "Editor de programación",
   "studio.work.message": "¿Qué hay que programar para este cambio?",
   "studio.work.send": "Enviar solicitud de programación",
-  "studio.work.sent": "Solicitud enviada"
+  "studio.work.sent": "Solicitud enviada",
+  "studio.outside.merge.merged": "El anfitrión fusionó este cambio.",
+  "studio.outside.merge.mergedReceipt": "El anfitrión fusionó este cambio: {receipt}",
+  "studio.outside.merge.pending": "Esperando a que el anfitrión fusione este cambio.",
+  "studio.outside.merge.refused": "El anfitrión no fusionó este cambio. Motivo: {code}.",
+  "studio.outside.merge.busy": "Hay otra fusión en curso. Vuelve a fusionar cuando termine.",
+  "studio.outside.merge.timeout": "El anfitrión no respondió a tiempo. Revisa el cambio antes de volver a fusionar.",
+  "studio.outside.merge.error": "No se pudo confirmar la fusión del anfitrión. Revisa el cambio antes de volver a fusionar.",
+  "studio.outside.merge.unreachable": "La fusión no llegó al estudio o su respuesta no volvió. Revisa el cambio antes de volver a fusionar."
 }

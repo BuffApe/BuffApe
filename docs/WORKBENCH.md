@@ -60,6 +60,7 @@ build time, or from source when running in the checkout.
   Brand labels the base and chosen direction separately.
   The live preview URL is supplied when the app responds (`stack.answers.app`); empty cards point to Dev server to start it, and voice lists render separate accessible list items from the design contract.
 - The Brief's Not this project card reads `plan/not-this.md` even when the Brief is empty. Adding a line asks the Brief chat to edit the file, which the Brief's Save owns. The plan fact `notThis` carries up to 50 bullets of 300 characters with comments stripped, or null without the file. Every chat turn's step context quotes up to 20 lines and tells the agent to quote a conflicting line and ask.
+- The Plan's Extensions card reads `plan/extensions.md`: one line per capability, `- <kind>: <name> - <why>`, the kind one of `use`, `improve`, `build to share`, `request`, `product only`, and `(extra: <cost>)` ending a line built to share. The plan fact `extensions` carries the lines with a known kind (100 at most); the card groups them by kind with each group's count and the extra cost of building to share. `ape change` names, by its line number, each top-level bullet whose word before the colon is a kind or a typo of one (one edit from a kind of four letters or fewer, two from a longer one) but is not a known kind or not in the form; other bullets (`- note: …`) and nested points are prose; the Plan's Save owns the file.
 - Setup's Where it runs shows Web fixed on and switches iOS and Android with the run ids `enable:<ios|android>:<id>` and `disable:<ios|android>`, which run `ape enable <platform> --id <id> --json` and `ape disable <platform> --json`, never with `--force`. The store ID sheet suggests an ID from a domain typed in Release. The `platforms` fact reads a literal list from `buffcore.config.ts` or shows Unknown, with IDs from `app.json` flagged as placeholders while they start with `com.example.`. A run refusal (its output's first line or the JSON `error`) appears under its switch; any other failed answer shows a plain failure sentence.
 - Brand shows the uploaded app icon or draws a placeholder in the chosen direction's colour. You can upload a PNG or ask the Brand chat to make one. The file `design/app-icon.png` must be 1024 by 1024 and at most 1 MB. Brand's Save owns it with the rest of `design/` and the brand fingerprint stays independent. `POST /api/brand/icon` (right `build`) checks the base64 PNG and writes it atomically to the working copy, refusing a link in `design/` or at the file with a plain sentence. The hosted save question comes at Brand's Save. The studio state carries `appIcon`, the size and fingerprint of a valid regular PNG, null otherwise, never its bytes. The studio fetches the PNG from `GET /api/brand/icon` (right `read:runs`, never cached) only when the fingerprint changes, and keeps nothing else of it; while that read is pending or failed the card shows no placeholder.
 - The rail leaves a step un-checked while any of its loop chats runs, and while every
@@ -827,8 +828,30 @@ options. Work changes report their state, can include a check result and carry a
 summary of up to 160 characters. An optional link is at most 2,048 characters and
 uses HTTPS without userinfo or a root-relative same-origin path.
 
-`outside.changes.act` is reserved for a future host-owned merge action. The
-decision tap is also reserved. Its planned `POST /api/outside/answer` accepts
+**Merging an outside change.** Register `outside.changes.act({ viewer, change, signal })` and
+studio state carries `merges: true`. Merge is offered only to a viewer with the `build` right
+(`canMergeOutside`); `useOutsideMerge` posts it and gives the answer's sentence. The Work board
+does not draw outside rows yet (they await a drawn prototype), so the button arrives with them. The host owns the merge: BuffCore never fetches or merges an
+outside change's code, and the host checks that the id is one it listed and that this viewer may
+merge it. `POST /api/outside/merge` takes exactly `{ change }` (the ID rule), needs `build`, a
+signed-in hosted viewer and a same-origin `Origin`, and calls `act` once with the same frozen
+viewer the reads get, within `outside.timeoutMs`. It runs in the studio's one merge queue: while a
+studio merge (or a release) holds the merge lock it answers `busy` without asking the host, and a
+studio merge started while `act` runs is refused as busy too. The Autopilot merge hold stops only
+Autopilot, so, as with a person's inside merge, it does not refuse a person's outside Merge. `act` answers `{ status: 'merged', receipt? }`
+(a plain-text receipt of at most 2,048 characters, for display), `{ status: 'refused', code }`
+or `{ status: 'pending' }`; a throw, an answer out of that form or a closed studio is `error`, and
+no answer in time is `timeout`. On a timeout or a closed studio the signal is aborted and the
+answer goes out at once, but the merge lock stays taken until `act` settles (a second Merge or a
+studio merge meanwhile is `busy`), for at most four time limits; then it is freed and the studio
+logs it. So `act` must stop when its signal aborts and be safe to call again for the same id: a
+person may press Merge again after a timeout, and it must not start a second merge. The page says each in its own words (English and Spanish), shows a
+failed request as such (never as merged), and then reads the outside source again; nothing in the
+studio changes on any answer. Autopilot never calls `act`: it merges only a change its own turn
+ended, so an outside change is merged only by a person's Merge, at every level, as an inside one
+is. Without `act` there is no Merge and the route answers 404.
+
+The decision tap is reserved. Its planned `POST /api/outside/answer` accepts
 exactly `{ topic, option }` with the same ID rule. It requires an own-seat viewer
 with `approve:plan` and a same-origin `Origin` header. It will call
 `outside.issues.answer({ viewer, topic, option, signal })` within the configured

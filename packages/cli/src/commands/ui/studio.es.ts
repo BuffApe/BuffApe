@@ -4,6 +4,9 @@ export const es = {
     'El límite de tiempo de la fuente externa debe ser un número entero entre 1 y 30.000 milisegundos.',
   'ui.outside.source':
     'Una fuente externa necesita un nombre en texto sin formato de 1 a 40 caracteres y una función de lectura.',
+  'ui.outside.invalid': 'Indica un cambio externo para fusionar.',
+  'ui.outside.lockReleased':
+    'ape studio: el anfitrión no había terminado su fusión externa de {change} {ms} ms después del plazo de su respuesta; la cola de fusiones vuelve a estar libre.',
   'ui.outside.unavailable': 'No hay fuentes externas disponibles.',
   'ui.title': 'Estudio de {name}',
   'ui.theme.refused': 'El estudio no puede iniciarse con este tema ({count} problemas):',

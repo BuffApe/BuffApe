@@ -166,7 +166,8 @@ export async function requestApproval(
   };
   const { id, displayId } = await openItem(ctx, {
     kind: own ? OWN_ASK : APPROVAL,
-    subject: actionTitle(ctx.t, request.action),
+    // Stored in the asker's real language, never a pseudo-locale; readers get it in theirs.
+    subject: actionTitle(ctx.app.i18n.forLocale(ctx.locale), request.action),
     ref: refOf(request.action, params),
     detail,
     ...aboutOf(params, ctx.actor, addedKindOf(ctx.app, ctx.actor)),

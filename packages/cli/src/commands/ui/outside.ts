@@ -1,4 +1,5 @@
 import {
+  type OutsideActAnswer,
   type OutsideReply,
   type OutsideState,
   outsideChangesReadSchema,
@@ -31,8 +32,11 @@ export type HostOutside = Readonly<{
     ) => Promise<AnswerResult>;
   };
   changes?: HostSource & {
-    /** Reserved for a future host-owned merge action. */
-    act?: (input: HostOutsideReadInput & Readonly<{ change: string }>) => Promise<unknown>;
+    /**
+     * A person pressed Merge on this change: merge it (the host checks the id is one it listed and
+     * that this viewer may merge it), or answer `refused` with a code, or `pending`.
+     */
+    act?: (input: HostOutsideReadInput & Readonly<{ change: string }>) => Promise<OutsideActAnswer>;
   };
   timeoutMs?: number;
 }>;
@@ -57,6 +61,8 @@ export function checkedOutside(outside: HostOutside | undefined, signedIn: boole
     )
       throw new Error(studioT('ui.outside.source'));
   }
+  if (changes?.act !== undefined && typeof changes.act !== 'function')
+    throw new Error(studioT('ui.outside.source'));
   if (!issues && !changes) return;
   return {
     issues: issues && { source: issues.source, read: issues.read, answer: issues.answer },
@@ -71,6 +77,7 @@ export function outsideState(outside?: HostOutside): OutsideState | undefined {
     ...(outside.issues ? { issues: { source: outside.issues.source } } : {}),
     ...(outside.changes ? { changes: { source: outside.changes.source } } : {}),
     ...(typeof outside.issues?.answer === 'function' ? { answers: true } : {}),
+    ...(typeof outside.changes?.act === 'function' ? { merges: true } : {}),
   };
 }
 

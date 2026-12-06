@@ -33,4 +33,6 @@ export default {
   'ops.effects.dropJob': 'The job never runs, and leaves Failed jobs.',
   'ops.undo.switchOff': 'Switch {key} back on.',
   'ops.undo.switchOn': 'Switch {key} off again.',
+  'ops.switches.apps':
+    'The apps: off puts them in maintenance mode; the admin console keeps working.',
 } satisfies Record<string, string>;

@@ -25,5 +25,6 @@
   "ops.effects.retryJob": "La tarea se ejecuta ahora, con sus intentos desde cero. Si vuelve a fallar, regresa a Tareas fallidas.",
   "ops.effects.dropJob": "La tarea nunca se ejecuta y sale de Tareas fallidas.",
   "ops.undo.switchOff": "Vuelve a encender {key}.",
-  "ops.undo.switchOn": "Vuelve a apagar {key}."
+  "ops.undo.switchOn": "Vuelve a apagar {key}.",
+  "ops.switches.apps": "Las apps: apagadas, quedan en modo de mantenimiento; la consola de administración sigue funcionando."
 }

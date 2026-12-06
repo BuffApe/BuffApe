@@ -1,6 +1,7 @@
 // Step 2, the plan: milestones and their changes (files in `plan/changes/`, each with what it
 // depends on and what it touches, so they can be built side by side) and the extensions the agent
 // picked from the library.
+import { PLAN_EXTENSION_KINDS } from '@buffcore/contracts/workbench';
 import { useT } from '@buffcore/i18n/react';
 import { Disclosure } from '../../../components/Disclosure.tsx';
 import { Icon } from '../../../components/Icon.tsx';
@@ -40,21 +41,58 @@ function ExtensionLine({ e }: { e: PlanExtension }) {
       <Icon name="layers" />
       <span style={{ display: 'grid', flex: '1 1 14rem', minWidth: 0 }}>
         <span style={row}>
-          <strong style={{ color: 'var(--text-strong)' }}>{e.name}</strong>
-          <span translate="no" style={captionText}>
-            {t('studio.loop.plan.by', { by: e.by })}
-          </span>
+          <strong translate={e.kind ? 'no' : undefined} style={{ color: 'var(--text-strong)' }}>
+            {e.name}
+          </strong>
+          {e.by && (
+            <span translate="no" style={captionText}>
+              {t('studio.loop.plan.by', { by: e.by })}
+            </span>
+          )}
           {e.picked === 'you' && <Seal>{t('studio.loop.money')}</Seal>}
         </span>
         <span style={{ ...bodyText, color: 'var(--text-muted)' }}>{e.why}</span>
       </span>
-      <span style={{ display: 'grid', justifyItems: 'end', ...captionText }}>
-        <span>{e.price ?? t('studio.loop.plan.free')}</span>
-        <span>{t(e.picked === 'you' ? 'studio.loop.plan.byYou' : 'studio.loop.plan.byAgent')}</span>
-      </span>
+      {e.kind ? (
+        e.extra && (
+          <span style={{ display: 'grid', justifyItems: 'end', ...captionText }}>
+            {t('studio.loop.plan.extra', { extra: e.extra })}
+          </span>
+        )
+      ) : (
+        <span style={{ display: 'grid', justifyItems: 'end', ...captionText }}>
+          <span>{e.price ?? t('studio.loop.plan.free')}</span>
+          <span>
+            {t(e.picked === 'you' ? 'studio.loop.plan.byYou' : 'studio.loop.plan.byAgent')}
+          </span>
+        </span>
+      )}
     </li>
   );
 }
+
+const kindKey = {
+  use: 'use',
+  improve: 'improve',
+  'build to share': 'share',
+  request: 'request',
+  'product only': 'own',
+} as const;
+
+/** The plan's lines by kind, in the plan's order of kinds; library picks with no kind, as one list. */
+function groups(extensions: readonly PlanExtension[]) {
+  const plain = extensions.filter((e) => !e.kind);
+  return [
+    ...(plain.length ? [{ kind: undefined, items: plain }] : []),
+    ...PLAN_EXTENSION_KINDS.map((kind) => ({
+      kind,
+      items: extensions.filter((e) => e.kind === kind),
+    })).filter((group) => group.items.length),
+  ];
+}
+
+/** A unique key per line: the same name may appear twice in one kind, its why tells them apart. */
+const lineKey = (e: PlanExtension) => `${e.kind ?? ''}|${e.id}|${e.why}|${e.extra ?? ''}`;
 
 function Extensions({
   sample,
@@ -75,13 +113,24 @@ function Extensions({
       }
     >
       <p style={{ ...bodyText, margin: 0, color: 'var(--text-muted)' }}>
-        {t('studio.loop.plan.picked', { agent: sample.product.agent.name })}
+        {sample.extensions.some((e) => e.kind)
+          ? t('studio.loop.plan.kinds')
+          : t('studio.loop.plan.picked', { agent: sample.product.agent.name })}
       </p>
-      <ul style={list}>
-        {sample.extensions.map((e) => (
-          <ExtensionLine key={e.id} e={e} />
-        ))}
-      </ul>
+      {groups(sample.extensions).map(({ kind, items }) => (
+        <section key={kind ?? ''} style={{ display: 'grid', gap: 'var(--space-2)' }}>
+          {kind && (
+            <span style={captionText}>
+              {t(`studio.loop.plan.kind.${kindKey[kind]}`, { count: items.length })}
+            </span>
+          )}
+          <ul style={list}>
+            {items.map((e) => (
+              <ExtensionLine key={lineKey(e)} e={e} />
+            ))}
+          </ul>
+        </section>
+      ))}
       <p style={{ ...captionText, margin: 0, fontWeight: 'var(--weight-regular)' }}>
         {t('studio.loop.plan.foot')} <Path>ape add</Path>
       </p>

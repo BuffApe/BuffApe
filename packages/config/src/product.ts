@@ -6,10 +6,13 @@ import { z } from 'zod';
 import { type AgentLimits, agentProblems } from './agents.ts';
 import type { Hardening } from './debug-options.ts';
 import { type ExtensionGrant, grantProblems } from './extension-grants.ts';
+import { type HostSettingsConfig, hostSettingsProblems } from './host-settings.ts';
 import { type ProductProcess, processProblems } from './processes.ts';
 import { type ServerConfig, serverProblems } from './server.ts';
+import { type SignInConfig, signInProblems } from './sign-in.ts';
 
 export type { ExtensionGrant } from './extension-grants.ts';
+export * from './sign-in.ts';
 
 export const PLATFORMS = ['web', 'ios', 'android'] as const;
 export type Platform = (typeof PLATFORMS)[number];
@@ -49,45 +52,6 @@ export const FEATURES = {
 
 export type Feature = keyof typeof FEATURES;
 
-/** Ways members sign in with their email. Apple and Google are the Owner's, in Admin › Services (E2). */
-export const SIGN_IN_METHODS = ['password', 'email-code'] as const;
-export type SignInMethod = (typeof SIGN_IN_METHODS)[number];
-
-/**
- * How long a session lasts: until the person signs out (renewed while it's used), or a fixed
- * time from sign-in.
- */
-export type SessionLength = 'until-sign-out' | { hours: number } | { days: number };
-
-/**
- * A new password found in known leaks: `refuse` it (the screen says so as it's typed, and the
- * server refuses it), `warn` (the screen says so; it's taken), or `off` (no check at all).
- */
-export const LEAKED_PASSWORDS = ['refuse', 'warn', 'off'] as const;
-export type LeakedPasswords = (typeof LEAKED_PASSWORDS)[number];
-
-/** Operators' passkeys in the console: beside the password, or in its place (`SignInConfig`). */
-export const OPERATOR_PASSKEYS = ['offer', 'require'] as const;
-export type OperatorPasskeys = (typeof OPERATOR_PASSKEYS)[number];
-
-export interface SignInConfig {
-  /** Default `['password']`. `email-code`: a 6-digit code by email, instead of the password. */
-  methods?: readonly SignInMethod[];
-  /** Default: members stay signed in until they sign out; operators for 12 hours. */
-  sessions?: { members?: SessionLength; operators?: SessionLength };
-  /** Default `'refuse'`. For members and operators alike, on sign-up, a reset and a change. */
-  leakedPasswords?: LeakedPasswords;
-  /** Operators' own sign-in. */
-  operators?: {
-    /**
-     * Passkeys in the console. `offer` (the default): beside the password. `require`: the passkey
-     * only, once an operator has one; one with none signs in with password and two-step sign-in,
-     * then adds one before the console opens.
-     */
-    passkeys?: OperatorPasskeys;
-  };
-}
-
 export interface ProductConfig {
   /** The product's name, e.g. 'acme'. */
   name: string;
@@ -124,6 +88,8 @@ export interface ProductConfig {
   prototype?: PrototypeConfig;
   /** What the server image holds beyond BuffCore's own: Debian system packages (`server.ts`). */
   server?: ServerConfig;
+  /** The service fields the host's agent may read and propose changes to (`host-settings.ts`). */
+  hostSettings?: HostSettingsConfig;
 }
 
 export interface PrototypeConfig {
@@ -200,25 +166,6 @@ function catalogProblems(catalog: ProductConfig['catalog']): string[] {
   return problems;
 }
 
-/** The sign-in settings, with BuffCore's defaults filled in. */
-export function signInSettings(config: Pick<ProductConfig, 'signIn'>) {
-  return {
-    methods: config.signIn?.methods ?? (['password'] as const),
-    sessions: {
-      members: config.signIn?.sessions?.members ?? 'until-sign-out',
-      operators: config.signIn?.sessions?.operators ?? { hours: 12 },
-    } satisfies Record<'members' | 'operators', SessionLength>,
-    leakedPasswords: config.signIn?.leakedPasswords ?? 'refuse',
-    operators: { passkeys: config.signIn?.operators?.passkeys ?? ('offer' as OperatorPasskeys) },
-  };
-}
-
-/** A session length in hours; `null` for "until sign-out". */
-export function sessionHours(length: SessionLength): number | null {
-  if (length === 'until-sign-out') return null;
-  return 'days' in length ? length.days * 24 : length.hours;
-}
-
 export class ProductConfigError extends Error {
   override name = 'ProductConfigError';
 }
@@ -251,27 +198,7 @@ export function defineProduct(config: ProductConfig): ProductConfig {
         problems.push(`"${feature}" needs "${needed}"`);
     }
   }
-  const signIn = signInSettings(config);
-  for (const method of signIn.methods) {
-    if (!SIGN_IN_METHODS.includes(method)) problems.push(`unknown sign-in method "${method}"`);
-  }
-  if (!LEAKED_PASSWORDS.includes(signIn.leakedPasswords)) {
-    problems.push(
-      `unknown signIn.leakedPasswords "${signIn.leakedPasswords}": refuse, warn or off`,
-    );
-  }
-  if (!OPERATOR_PASSKEYS.includes(signIn.operators.passkeys)) {
-    problems.push(
-      `unknown signIn.operators.passkeys "${signIn.operators.passkeys}": offer or require`,
-    );
-  }
-  if (!signIn.methods.includes('password')) {
-    problems.push('sign-in methods need "password" until passwordless accounts arrive (v0.7)');
-  }
-  for (const [kind, length] of Object.entries(signIn.sessions)) {
-    const hours = sessionHours(length);
-    if (hours !== null && !(hours > 0)) problems.push(`${kind} sessions need a length above zero`);
-  }
+  problems.push(...signInProblems(config));
   problems.push(...processProblems(config.processes ?? []));
   for (const [key, value] of Object.entries(config.hardening ?? {}))
     if (typeof value !== 'boolean') problems.push(`hardening.${key} is true or false`);
@@ -281,6 +208,7 @@ export function defineProduct(config: ProductConfig): ProductConfig {
   if (config.agents) problems.push(...agentProblems(config.agents));
   problems.push(...prototypeProblems(config.prototype));
   problems.push(...serverProblems(config.server));
+  problems.push(...hostSettingsProblems(config.hostSettings, config.features));
   if (problems.length > 0) {
     throw new ProductConfigError(
       `buffcore.config.ts:\n${problems.map((p) => `  ${p}`).join('\n')}`,

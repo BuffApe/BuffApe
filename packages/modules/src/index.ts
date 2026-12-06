@@ -20,6 +20,7 @@ import type { AiGatewayConfig } from './gateway/config.ts';
 import { gatewayModule } from './gateway/manifest.ts';
 import type { GenerationConfig } from './generation/config.ts';
 import { generationModule } from './generation/manifest.ts';
+import { hostModule } from './host/manifest.ts';
 import { identityModule } from './identity/manifest.ts';
 import type { IdentityOptions } from './identity/options.ts';
 import { type InboxConfig, landsAsFlag } from './inbox/config.ts';
@@ -134,5 +135,7 @@ export function buffcoreModules(
     modules.push(connectModule({ machineKeys }));
   if (on('ai-gateway')) modules.push(gatewayModule(configOf('aiGateway')));
   if (on('mailboxes')) modules.push(mailboxesModule());
+  // The host's path (HS1): only for a product that names a host service.
+  if (product.hostSettings) modules.push(hostModule());
   return modules;
 }

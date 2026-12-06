@@ -127,7 +127,7 @@ it.each([undefined, {}])(
   },
 );
 
-it('exposes only static source descriptors in state and leaves the tap and merge hooks reserved', async () => {
+it('exposes only static source descriptors in state and leaves the tap reserved', async () => {
   const read = vi.fn(async () => ({ topics: [topic] }));
   const readChanges = vi.fn(async () => ({ changes: [] }));
   const answer = vi.fn(async () => ({ status: 'pending' as const }));
@@ -142,6 +142,7 @@ it('exposes only static source descriptors in state and leaves the tap and merge
     issues: { source },
     changes: { source: 'Review' },
     answers: true,
+    merges: true,
   });
   expect(read).not.toHaveBeenCalled();
   expect(readChanges).not.toHaveBeenCalled();

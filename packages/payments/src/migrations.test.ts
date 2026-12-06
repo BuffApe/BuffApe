@@ -4,7 +4,7 @@ import { createTestDatabase } from '@buffcore/db/testing';
 import { expect, it } from 'vitest';
 import payments from './server.ts';
 
-it('round-trips paid lines and subscription items without schema drift', async () => {
+it('round-trips paid lines, subscription items and usage reports without schema drift', async () => {
   const db = await createTestDatabase();
   const orm = await createOrm({ url: db.url, entities: payments.entities as never });
   const sets: MigrationSet[] = [
@@ -16,6 +16,7 @@ it('round-trips paid lines and subscription items without schema drift', async (
       '0001-init',
       '0002-paid-lines',
       '0003-subscription-items',
+      '0004-metered-usage',
     ]);
     expect(await migrateUp(em, sets)).toContain('payments/0002-paid-lines');
     const [customer] = await em.execute<{ id: string; items: unknown[] }[]>(
@@ -26,6 +27,12 @@ it('round-trips paid lines and subscription items without schema drift', async (
     expect(
       await em.execute(
         "select column_name from information_schema.columns where table_name = 'payments_customers' and column_name = 'unnamed_items'",
+      ),
+    ).toEqual([]);
+    expect(await migrateDown(em, sets)).toBe('payments/0004-metered-usage');
+    expect(
+      await em.execute(
+        "select tablename from pg_tables where tablename = 'payments_usage' union all select column_name from information_schema.columns where table_name = 'payments_customers' and column_name = 'period_start'",
       ),
     ).toEqual([]);
     expect(await migrateDown(em, sets)).toBe('payments/0003-subscription-items');
@@ -43,6 +50,7 @@ it('round-trips paid lines and subscription items without schema drift', async (
     expect(await migrateUp(em, sets)).toEqual([
       'payments/0002-paid-lines',
       'payments/0003-subscription-items',
+      'payments/0004-metered-usage',
     ]);
     expect(
       await em.execute('select plan, items from payments_customers where id = ?', [customer?.id]),

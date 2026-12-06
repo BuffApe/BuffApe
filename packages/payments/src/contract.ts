@@ -60,6 +60,21 @@ export const Payment = z.object({
 });
 export type Payment = z.infer<typeof Payment>;
 
+/**
+ * A metered price's usage this period: units reported (`pending`: those Stripe hasn't taken yet)
+ * and the amount so far in minor units (null while payments are off, or for a tiered price).
+ */
+export const MeteredUsage = z.object({
+  price: z.string(),
+  /** The unit it counts, in the reader's language. */
+  unit: z.string(),
+  quantity: z.number().int(),
+  pending: z.number().int(),
+  amount: z.number().int().nullable(),
+  currency: z.string().nullable(),
+});
+export type MeteredUsage = z.infer<typeof MeteredUsage>;
+
 /** What an account's billing screen shows, in one call. */
 export const Billing = z.object({
   mode: PaymentsMode,
@@ -69,6 +84,8 @@ export const Billing = z.object({
   failed: Payment.nullable(),
   /** The one-off plans the account has paid for. */
   paid: z.array(z.string()),
+  /** Its plan's metered prices, this period. */
+  usage: z.array(MeteredUsage),
 });
 export type Billing = z.infer<typeof Billing>;
 
@@ -96,7 +113,7 @@ export const getBilling = route({
   part: onAccount,
   name: 'get_billing',
   description:
-    "The account's billing: the product's plans with their prices, its subscription, a payment that failed, and the one-off plans it paid for.",
+    "The account's billing: the product's plans with their prices, its subscription, a payment that failed, the one-off plans it paid for, and its metered usage this period.",
   closedBecause: "A person's billing session or return check",
 });
 
@@ -170,11 +187,13 @@ export const getOverview = route({
       canceled: z.number().int(),
       failed: z.number().int(),
     }),
+    /** Each metered price across the live subscriptions, each in its own current period. */
+    usage: z.array(MeteredUsage),
   }),
   roles: ['owner'],
   name: 'get_overview',
   description:
-    "Whether payments work (off, Stripe's test mode, live), the product's plans with Stripe's prices, and how many subscriptions are in each state.",
+    "Whether payments work (off, Stripe's test mode, live), the product's plans with Stripe's prices, how many subscriptions are in each state, and metered usage this period.",
   closedBecause: "An operator's console action",
 });
 

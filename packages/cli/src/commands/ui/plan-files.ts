@@ -8,6 +8,7 @@ import { resolveMode } from '../design/state.ts';
 import { brandMatches, brandPreview } from './brand-approval.ts';
 import { answer, parseBrief, plain, withoutComments } from './plan-brief.ts';
 import { changeDetail } from './plan-details.ts';
+import { readPlanExtensions } from './plan-extensions.ts';
 import { planHistory } from './plan-history.ts';
 import { parseJourneys } from './plan-journeys.ts';
 import { readNotThis } from './plan-not.ts';
@@ -211,18 +212,21 @@ async function readBrand(
 }
 
 export async function readPlan(root: string, hostedAuthority = false): Promise<PlanFacts> {
-  const [brief, milestones, journeys, changes, brand, structure, notThis] = await Promise.all([
-    readBrief(root),
-    readRoadmap(root),
-    readJourneys(root),
-    readPlanChanges(root),
-    readBrand(root, hostedAuthority),
-    structureFacts(root),
-    readNotThis(root),
-  ]);
+  const [brief, milestones, journeys, changes, brand, structure, notThis, extensions] =
+    await Promise.all([
+      readBrief(root),
+      readRoadmap(root),
+      readJourneys(root),
+      readPlanChanges(root),
+      readBrand(root, hostedAuthority),
+      structureFacts(root),
+      readNotThis(root),
+      readPlanExtensions(root),
+    ]);
   return {
     brief,
     milestones,
+    ...(extensions ? { extensions } : {}),
     journeys,
     notThis,
     ...(structure ? { structure } : {}),

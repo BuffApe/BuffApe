@@ -2,7 +2,7 @@ import { type RouteDef, zId } from '@buffcore/contracts';
 import { actsAsMachine, isAddedKind } from './actor-kinds.ts';
 import { AppError } from './errors.ts';
 import { systemFlowAccount } from './flow-context.ts';
-import type { Actor, AuditEntry, Ctx, Subject } from './module.ts';
+import type { Actor, AuditEntry, BoundRoute, Ctx, Subject } from './module.ts';
 import { entriesOf } from './registry.ts';
 
 /** Who may call a route, and which calls are audited (IDENTITY_ACCESS.md, CONNECT.md). */
@@ -35,6 +35,7 @@ export function checkAccess(
   if (throughDoor(actor)) checkDoor(def, allowOut);
   if (def.access === 'public') return;
   if (!actor) throw new AppError('unauthenticated');
+  if (def.actorsOnly && !def.actors?.includes(actor.kind)) throw new AppError('forbidden');
   if (isAddedKind(actor)) {
     if (def.roles || !def.actors?.includes(actor.kind)) throw new AppError('forbidden');
     return;
@@ -170,6 +171,45 @@ export function isAudited(
     ctx.approval !== undefined ||
     (def.method !== 'GET' && (Boolean(def.roles) || actsAsMachine(ctx.app, ctx.actor)))
   );
+}
+
+/** A refreshed read's key and window (`auditOnce`), as the audit module reads it. */
+export interface AuditOnceMark {
+  key: string;
+  seconds: number;
+}
+
+/** Only the pipeline marks an entry (`markOnce`): a package's own `server.audit` call can't. */
+const marks = new WeakMap<AuditEntry, AuditOnceMark>();
+
+/** The `once` mark the pipeline gave this entry, if any: the audit module dedups only these. */
+export const auditOnceFor = (entry: AuditEntry): AuditOnceMark | undefined => marks.get(entry);
+
+/**
+ * The automatic success entry of a refreshed `sensitive-read` (`auditOnce`), marked with its key
+ * and window. Unmarked (a row every time) in a flow, for an approved run, for a machine (through a
+ * door or a credential, or an added kind not read as people), or when the key can't be read.
+ */
+export function markOnce(
+  entry: AuditEntry,
+  found: Pick<BoundRoute, 'route' | 'auditOnce'>,
+  ctx: Ctx,
+  request: Parameters<BoundRoute['handler']>[0],
+  result: unknown,
+): AuditEntry {
+  const once = found.auditOnce;
+  const machine = ctx.actor?.via !== undefined || actsAsMachine(ctx.app, ctx.actor);
+  const plain = ctx.flow || ctx.approval || machine;
+  if (!once || plain || found.route.audit !== 'sensitive-read') return entry;
+  try {
+    const key = once.key(result, request, ctx);
+    if (typeof key === 'string' && key !== '') {
+      marks.set(entry, { key, seconds: once.seconds ?? 300 });
+    }
+  } catch {
+    // A key that can't be read: the row is written as always.
+  }
+  return entry;
 }
 
 /**

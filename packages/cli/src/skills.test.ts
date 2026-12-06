@@ -166,16 +166,27 @@ function symbolProblem(symbol: string, entry: string): string | null {
 function skillProblems(program: Command, dir = skillsDir): Problem[] {
   const problems: Problem[] = [];
   for (const skill of readdirSync(dir).sort()) {
-    const lines = readFileSync(join(dir, skill, 'SKILL.md'), 'utf8').split(/\r?\n/);
-    lines.forEach((line, i) => {
-      const at = (what: string | null) => what && problems.push(`${skill}:${i + 1}: ${what}`);
-      for (const span of line.match(/`[^`\n]+`/g) ?? []) {
-        at(pathProblem(span.slice(1, -1)));
-        at(commandProblem(program, span.slice(1, -1)));
-      }
-      for (const { symbol, entry } of symbolsFrom(line)) at(symbolProblem(symbol, entry));
-      for (const problem of toolProblems(line)) at(problem);
-    });
+    // The skill and the references it points into: moved text stays checked.
+    const refs = join(dir, skill, 'references');
+    const files = [
+      'SKILL.md',
+      ...(existsSync(refs) ? readdirSync(refs, { recursive: true, encoding: 'utf8' }) : [])
+        .filter((f) => f.endsWith('.md'))
+        .map((f) => `references/${f.replaceAll('\\', '/')}`),
+    ];
+    for (const file of files) {
+      const where = file === 'SKILL.md' ? skill : `${skill}/${file}`;
+      const lines = readFileSync(join(dir, skill, file), 'utf8').split(/\r?\n/);
+      lines.forEach((line, i) => {
+        const at = (what: string | null) => what && problems.push(`${where}:${i + 1}: ${what}`);
+        for (const span of line.match(/`[^`\n]+`/g) ?? []) {
+          at(pathProblem(span.slice(1, -1)));
+          at(commandProblem(program, span.slice(1, -1)));
+        }
+        for (const { symbol, entry } of symbolsFrom(line)) at(symbolProblem(symbol, entry));
+        for (const problem of toolProblems(line)) at(problem);
+      });
+    }
   }
   return problems;
 }

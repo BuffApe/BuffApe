@@ -81,7 +81,26 @@ export const outsideStateSchema = z.strictObject({
   issues: sourceDescriptor.optional(),
   changes: sourceDescriptor.optional(),
   answers: z.literal(true).optional(),
+  /** The host registered `changes.act`: a person with the build right may press Merge. */
+  merges: z.literal(true).optional(),
 });
+
+/** `POST /api/outside/merge`: a person's Merge on one outside change. */
+export const outsideMergeBodySchema = z.strictObject({ change: outsideIdSchema });
+/** What a host's `changes.act` answers; the studio says it in its own words. */
+export const outsideActAnswerSchema = z.discriminatedUnion('status', [
+  z.strictObject({ status: z.literal('merged'), receipt: plainText(2048, 1).optional() }),
+  z.strictObject({ status: z.literal('refused'), code: outsideIdSchema }),
+  z.strictObject({ status: z.literal('pending') }),
+]);
+/**
+ * The host's answer, or why it was not asked or not heard: `busy` (another merge holds the
+ * queue), `timeout` and `error` (it threw or answered out of form).
+ */
+export const outsideMergeReplySchema = z.union([
+  outsideActAnswerSchema,
+  z.strictObject({ status: z.enum(['busy', 'timeout', 'error']) }),
+]);
 
 export type OutsideTopic = z.infer<typeof outsideTopicSchema>;
 export type OutsideChange = z.infer<typeof outsideChangeSchema>;
@@ -89,3 +108,5 @@ export type OutsideIssuesRead = z.infer<typeof outsideIssuesReadSchema>;
 export type OutsideChangesRead = z.infer<typeof outsideChangesReadSchema>;
 export type OutsideReply = z.infer<typeof outsideReplySchema>;
 export type OutsideState = z.infer<typeof outsideStateSchema>;
+export type OutsideActAnswer = z.infer<typeof outsideActAnswerSchema>;
+export type OutsideMergeReply = z.infer<typeof outsideMergeReplySchema>;

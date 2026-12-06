@@ -148,3 +148,50 @@ export const testService = route({
     "Test a service with its saved fields, on or off: it sends to the Owner's own address or devices, or checks the credentials alone. The result, with the provider's reason when it fails, becomes its status.",
   closedBecause: "An operator's console action",
 });
+
+/**
+ * The host's path (HS1, IDENTITY_ACCESS.md): a product that names one service and some of its
+ * fields in `buffcore.config.ts` (`hostSettings`) lets the host's agent on its machine read those
+ * fields and propose a change, signed in with the host's key (`x-host-key`, the `host` kind). A
+ * proposal always waits for an Owner, who approves it in Automation › Approvals; a secret field is
+ * proposed only as a reference the host keeps. No other caller reaches these routes.
+ */
+export const HOST_KIND = 'host';
+export const HOST_KEY_HEADER = 'x-host-key';
+
+/** The allow-listed fields of the product's host service: a secret only as set or not. */
+export const HostSettings = z.object({
+  service: z.string(),
+  fields: z.array(ServiceFieldRow),
+});
+export type HostSettings = z.infer<typeof HostSettings>;
+
+export const readHostSettings = route({
+  method: 'GET',
+  path: '/v1/host/settings',
+  response: HostSettings,
+  actors: [HOST_KIND],
+  actorsOnly: true,
+  audit: 'sensitive-read',
+  name: 'read_settings',
+  description:
+    "Read the fields the product lets its host see, of its one host service: plain values, and a secret only as set or not. Only the host's key reaches it.",
+  closedBecause: "The host's agent alone, with its own key",
+});
+
+export const proposeHostSettings = route({
+  method: 'POST',
+  path: '/v1/host/settings',
+  body: z.object({
+    /** By allow-listed field key; a secret field only as `{ ref }`, never its value. */
+    fields: z.record(z.string().min(1).max(100), serviceSetting),
+  }),
+  response: HostSettings,
+  actors: [HOST_KIND],
+  actorsOnly: true,
+  name: 'propose_settings',
+  action: { risk: 'high', alwaysHuman: true },
+  description:
+    "Propose new values for the host service's allow-listed fields (a secret only as the host's reference). It waits for an Owner, and is applied only when they approve it.",
+  closedBecause: "The host's agent alone, with its own key",
+});

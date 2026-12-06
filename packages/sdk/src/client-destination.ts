@@ -14,6 +14,16 @@ function under(url: URL, base: URL): boolean {
   );
 }
 
+/** A query's set values as `?a=1&b=2`, or nothing. */
+export function queryString(query: Record<string, unknown> | undefined): string {
+  if (!query) return '';
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(query))
+    if (value !== undefined && value !== null) params.set(key, String(value));
+  const text = params.toString();
+  return text ? `?${text}` : '';
+}
+
 /** Resolve the URL before signing it and keep the account header on the API origin. */
 export function clientDestination(options: ClientOptions) {
   const doFetch = options.fetch ?? globalThis.fetch.bind(globalThis);

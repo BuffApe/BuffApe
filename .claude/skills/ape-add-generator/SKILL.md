@@ -1,6 +1,6 @@
 ---
 name: ape-add-generator
-description: "Add a generator: a content kind that generation runs write on the worker, with its generate purpose, code checks, QA playbook and tools, input form and glossary."
+description: "Generators: a content kind generation runs write on the worker, with its purpose, checks, QA playbook and form. Use when adding a kind of generated content."
 ---
 
 # Add a generator

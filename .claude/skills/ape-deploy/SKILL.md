@@ -1,11 +1,14 @@
 ---
 name: ape-deploy
-description: "Deploy the product to a server: ape server setup on a plain Ubuntu server, the bucket for uploads and backups, the settings file (production or staging), ape deploy and what one deploy ships (the API, the console, the web app) and checks before it calls a release good (migrations that only add, every process steady, health), going back to the previous image, a failed first deploy, the first Owner, phone builds, and the job queue's numbers on /health."
+description: "Deploying: server setup, settings file, bucket, ape deploy, going back, a failed first deploy, first Owner, phone builds, /health's queue. Use when a person asks to deploy; read it by path to prepare."
+disable-model-invocation: true
 ---
 
 # Deploying to a server
 
 A person decides to deploy; an agent prepares and explains, and runs `ape deploy` only when the person asked for that deploy to that server (section 2). What only a person types stays theirs: the first Owner's password (section 4), the bucket's account. Never put a secret on a command line or in a commit.
+
+Only a person starts this skill (`disable-model-invocation: true`), because it ships. For the work an agent does alone, read it by path, `.claude/skills/ape-deploy/SKILL.md`: the settings file, the bucket, phone builds, a failed first deploy, the job queue's numbers on /health. Shipping itself still waits for a person.
 
 ## 1. Prepare the server, once (and again when settings or processes change)
 

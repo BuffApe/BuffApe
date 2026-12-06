@@ -7,16 +7,25 @@ import { APIError, createAuthMiddleware } from 'better-auth/api';
 import { bearer, emailOTP, twoFactor } from 'better-auth/plugins';
 import { PostgresDialect } from 'kysely';
 import pg from 'pg';
+import { fields } from './auth-fields.ts';
 import { contributedAuthPlugins } from './auth-plugins.ts';
-import { authRules } from './auth-rules.ts';
+import { authRules, CODE_MINUTES, CODE_TRIES } from './auth-rules.ts';
 import { sendAccountExists, sendCode } from './emails.ts';
 import { refuseLeaked } from './leaked-passwords.ts';
 import { giveAccount, signupContext } from './new-account.ts';
+import { deviceSession } from './new-device.ts';
+import { newDeviceConfirm } from './new-device-confirm.ts';
+import { noteNewUser, outsideAccountHooks } from './outside/hooks.ts';
+import { outsideLinks } from './outside/link.ts';
+import { OUTSIDE_AUTH_PATHS } from './outside/tokens.ts';
 import { CLOSED_PASSKEY_PATHS, operatorPasskeys, passkeySession } from './passkeys.ts';
 import { passwordLock } from './password-lock.ts';
+import { passwordOff, passwordsOff, refuseMemberPassword, staffAddress } from './password-off.ts';
 import { appLink, providerSignIn } from './provider-sign-in.ts';
+import { signupCookies } from './signup-points.ts';
+import { refuseStaff } from './staff-sign-in.ts';
 
-export const CODE_MINUTES = 10;
+export { CODE_MINUTES } from './auth-rules.ts';
 
 /** Browsers keep a cookie at most 400 days, so "until sign-out" renews the session while it's used. */
 const UNTIL_SIGN_OUT_DAYS = 400;
@@ -30,32 +39,6 @@ function longestSession(app: App): number {
   if (hours.includes(null)) return UNTIL_SIGN_OUT_DAYS * 86_400;
   return Math.max(...hours.map(Number)) * 3_600;
 }
-
-/** The sign-in library's tables, in BuffCore's snake_case convention. */
-const fields = {
-  user: { emailVerified: 'email_verified', createdAt: 'created_at', updatedAt: 'updated_at' },
-  session: {
-    expiresAt: 'expires_at',
-    createdAt: 'created_at',
-    updatedAt: 'updated_at',
-    ipAddress: 'ip_address',
-    userAgent: 'user_agent',
-    userId: 'user_id',
-  },
-  account: {
-    accountId: 'account_id',
-    providerId: 'provider_id',
-    userId: 'user_id',
-    accessToken: 'access_token',
-    refreshToken: 'refresh_token',
-    idToken: 'id_token',
-    accessTokenExpiresAt: 'access_token_expires_at',
-    refreshTokenExpiresAt: 'refresh_token_expires_at',
-    createdAt: 'created_at',
-    updatedAt: 'updated_at',
-  },
-  verification: { expiresAt: 'expires_at', createdAt: 'created_at', updatedAt: 'updated_at' },
-};
 
 function createAuth(app: App) {
   const { env, product, redis, keyPrefix } = app;
@@ -130,9 +113,16 @@ function createAuth(app: App) {
           input: false,
           fieldName: 'passkey_needed',
         },
+        // The member's known device this sign-in is on (`new-device.ts`).
+        deviceId: { type: 'string', required: false, input: false, fieldName: 'device_id' },
       },
     },
-    account: { modelName: 'auth_accounts', fields: fields.account },
+    account: {
+      modelName: 'auth_accounts',
+      fields: fields.account,
+      // A person links an outside identity themselves (outside/link.ts), whatever its address.
+      accountLinking: { allowDifferentEmails: true },
+    },
     verification: { modelName: 'auth_verifications', fields: fields.verification },
     emailAndPassword: {
       enabled: true,
@@ -154,6 +144,7 @@ function createAuth(app: App) {
       '/request-password-reset',
       '/reset-password',
       ...CLOSED_PASSKEY_PATHS,
+      ...OUTSIDE_AUTH_PATHS,
     ],
     hooks: {
       before: createAuthMiddleware(async (ctx) => {
@@ -165,33 +156,33 @@ function createAuth(app: App) {
       }),
     },
     databaseHooks: {
+      // Outside providers' tokens are sealed before they're written (outside/tokens.ts).
+      account: outsideAccountHooks(app),
       // Whoever signs up (email, Apple or Google) gets their own account.
       user: {
         create: {
-          after: (user, ctx) =>
-            giveAccount(
-              signupContext.getStore() ?? app.ctx(),
+          before: async (user) => void (await noteNewUser(user)),
+          after: (user, ctx) => {
+            const caller = signupContext.getStore();
+            // A sign-up by emailed code makes its member outside the library's own endpoints.
+            const cookie = ctx?.headers?.get('cookie') ?? (caller && signupCookies.get(caller));
+            return giveAccount(
+              caller ?? app.ctx(),
               user as { id: string; locale?: string },
-              ctx?.headers?.get('cookie'),
-            ),
+              cookie,
+            );
+          },
         },
       },
       session: {
         create: {
-          // Operators always sign in with their password and authenticator, never a code alone.
-          // Asked once the code is right, so a wrong code answers alike for every address.
+          // Staff sign in with password and authenticator only (staff-sign-in.ts).
           async before(session, ctx) {
+            await refuseStaff(app, session.userId, ctx?.path);
+            await refuseMemberPassword(app, session.userId, ctx?.path);
+            const device = await deviceSession(app, session, ctx);
+            if (device) return device;
             if (ctx?.path !== '/sign-in/email-otp') return passkeySession(app, session, ctx?.path);
-            const operators = await app.orm.em
-              .fork()
-              .execute("select 1 from operators where user_id = ? and status = 'active'", [
-                session.userId,
-              ]);
-            if (operators.length === 0) return;
-            throw new APIError('FORBIDDEN', {
-              code: 'USE_PASSWORD',
-              message: 'Staff sign in with their password and authenticator app.',
-            });
           },
         },
       },
@@ -210,6 +201,8 @@ function createAuth(app: App) {
     plugins: [
       authRules(app),
       passwordLock(app),
+      passwordOff(app),
+      newDeviceConfirm(app),
       // `warn` leaves a leaked password to the screen to tell; `off` checks none.
       ...(signIn.leakedPasswords === 'refuse' ? [refuseLeaked(app)] : []),
       providerSignIn(app),
@@ -231,17 +224,24 @@ function createAuth(app: App) {
       emailOTP({
         otpLength: 6,
         expiresIn: CODE_MINUTES * 60,
+        allowedAttempts: CODE_TRIES,
         sendVerificationOnSignUp: true,
         overrideDefaultEmailVerification: true,
         // Sign-up is only through POST /v1/sign-up, never an emailed code.
         disableSignUp: true,
         async sendVerificationOTP({ email, otp, type }) {
-          sendCode(app, email, type, { code: otp, minutes: CODE_MINUTES });
+          // While passwords are off, a member's reset code would set nothing: it isn't sent.
+          const only =
+            type === 'forget-password' && passwordsOff(app)
+              ? () => staffAddress(app, email)
+              : undefined;
+          sendCode(app, email, type, { code: otp, minutes: CODE_MINUTES }, only);
         },
       }),
       // Operators' passkeys in the console, beside the password or in its place.
       ...operatorPasskeys(app),
       bearer(),
+      outsideLinks(app),
       // Other packages' plugins: OAuth 2.1 for MCP clients, with `mcp-server` on (connect).
       ...contributed,
     ],

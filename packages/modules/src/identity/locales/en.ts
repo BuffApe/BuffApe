@@ -9,6 +9,11 @@ export default {
   'identity.errors.partOfferOpen':
     'This part already has an open offer. Revoke it before making another.',
   'identity.errors.partNotMovable': 'This part cannot be moved to another account.',
+  'identity.errors.outsideNotConnected': 'Connect this account first, or connect it again.',
+  'identity.errors.outsideEmailUnverified':
+    'This account has no confirmed email address. Confirm one with the provider, then try again.',
+  'identity.errors.lastSignIn':
+    'This is the only way to sign in to this person. Add another before removing it.',
   'identity.errors.partSameAccount': 'Choose a different account for this part.',
   'identity.actions.offer_part': 'Offer to move a part',
   'identity.actions.revoke_part_offer': 'Revoke a part offer',
@@ -50,6 +55,10 @@ export default {
   'identity.errors.botCheckFailed': "We couldn't check that you're a person. Try again.",
   'identity.errors.passwordLeaked':
     'That password has shown up in leaks from other sites. Choose another.',
+  'identity.errors.passwordOff': 'Sign up with your email. We send you a code; no password needed.',
+  'identity.errors.passwordNeeded': 'Choose a password to sign up.',
+  'identity.warnings.passkeyHost':
+    "Members' passkeys are offered, but the app's host ({app}) is not the console's host ({console}) or under it: members' passkeys won't work there. Put the app on the console's host or a subdomain of it.",
   'identity.errors.signInCodeInvalid': "That sign-in didn't finish in time. Try again.",
   'identity.errors.lastOwner': 'Keep at least one active Owner. Make someone else an Owner first.',
   'identity.errors.signInAgain': 'For your safety, sign in again to do this.',

@@ -21,6 +21,7 @@ export const workbenchApi = {
   mergeHold: '/api/merge/hold',
   outside: '/api/outside',
   outsideAnswer: '/api/outside/answer',
+  outsideMerge: '/api/outside/merge',
 } as const;
 
 /** Only the local token guard offers the old tab a code field. */

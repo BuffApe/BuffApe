@@ -2,5 +2,8 @@
   "automation.actions.set_dial": "Elegir cómo se ejecuta una acción",
   "automation.actions.approve_draft": "Aprobar un borrador pendiente",
   "automation.actions.reject_draft": "Rechazar un borrador pendiente",
-  "automation.notifications.weeklySummary": "El resumen semanal"
+  "automation.notifications.weeklySummary": "El resumen semanal",
+  "automation.switches.ops.weekly_summary": "Escribe el resumen semanal para el Owner con las cifras de la semana pasada, una página por idioma de Owner. Con el propósito apagado, el resumen son solo las cifras.",
+  "automation.switches.automation.draft_conversation": "Redacta la siguiente respuesta de la conversación del negocio desde su guía de soporte, en el idioma del contacto, para que una persona la edite y la envíe.",
+  "automation.switches.support.draft_reply": "Redacta la respuesta a un reporte en Soporte desde la guía de soporte del producto, en el idioma de quien lo reportó. Espera en Borradores de IA a que una persona la edite y la envíe."
 }

@@ -23,6 +23,36 @@ export const signInCode = defineEmail<{ code: string; minutes: number }>({
 });
 
 /**
+ * A member's password sign-in from a device not seen before (`signIn.newDevice: 'confirm'`): the
+ * code that confirms it, the device as far as it can be told, and what to do if it wasn't them.
+ */
+export const newDeviceCode = defineEmail<{
+  code: string;
+  minutes: number;
+  browser: string | null;
+  system: string | null;
+}>({
+  key: 'emails.newDeviceCode',
+  subject: ({ code }, { t, productName }) =>
+    t('emails.newDeviceCode.subject', { code, product: productName }),
+  preview: ({ minutes }, { t }) => t('emails.signInCode.expires', { minutes }),
+  Body: ({ code, minutes, browser, system, ctx }) => {
+    const name = [browser, system].filter(Boolean).join(' · ');
+    return (
+      <>
+        <Text style={textStyle}>
+          {ctx.t('emails.newDeviceCode.intro', { product: ctx.productName })}
+        </Text>
+        <Text style={codeStyle}>{code}</Text>
+        {name && <Text style={textStyle}>{ctx.t('emails.newDeviceCode.device', { name })}</Text>}
+        <Text style={textStyle}>{ctx.t('emails.signInCode.expires', { minutes })}</Text>
+        <Text style={textStyle}>{ctx.t('emails.newDeviceCode.notYou')}</Text>
+      </>
+    );
+  },
+});
+
+/**
  * To an address that already has an account, when someone signs up with it: sign in, or reset
  * the password. Sign-up answers alike for every address; only the address's owner learns this.
  */
