@@ -4,13 +4,42 @@
 
 # BuffApe
 
-**Build a real product with your AI agents: web, iOS and Android, and the admin dashboard to run it all from plan to production.**
+**The open-source alternative to Lovable, Bolt and Replit.**
+
+Ship a production-grade app for web, iPhone and Android, with the admin console to run it. Your own AI agents build it from a prototype you approved, and the code, users and data stay yours.
 
 [Website](https://buffape.com) · [Quickstart](#quickstart) · [Docs](docs/README.md) · [Example: Reach](https://github.com/buffape/reach) · [Discussions](https://github.com/buffape/buffape/discussions) · [Español](README.es.md)
 
 [![npm](https://img.shields.io/npm/v/@buffcore/cli?label=npm&color=f5c542)](https://www.npmjs.com/package/@buffcore/cli) [![CI](https://github.com/buffape/buffape/actions/workflows/ci.yml/badge.svg)](https://github.com/buffape/buffape/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 </div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.gif">
+  <img src=".github/readme/hero-light.gif" width="1280" alt="The studio building a small tutoring app in six steps: the brief, the plan with its first change, the look on three screens beside the competitors it studied, trying the approved prototype, building from it, and a release that waits for a person.">
+</picture>
+
+This repository is the whole app builder: the studio, the `ape` CLI, the admin console and the packages. Your agent starts from the parts every app needs, not an empty folder.
+
+## What you approve is what ships
+
+- **Researched:** your agent studies the apps your customers use today and shows your look beside them.
+- **Working:** the prototype is the app itself, running on sample data, with the data model it will store.
+- **Kept:** the build ships the exact screens you approved.
+
+[How the prototype works →](docs/PROTOTYPE.md)
+
+## Why BuffApe
+
+- **No code to write.** Say what you want in plain words; your agents plan, design, build and test it.
+- **Autopilot, or you drive.** Let your agents work on their own, all the way to a tested, merged change, or approve every step yourself. You approve the plan, and releases and money always wait for you.
+- **An enterprise-ready development lifecycle under the hood.** Every change is planned, tested and checked before it merges, with a prototype first for any new screen, then shipped to staging and production with health checks, backups and rollback.
+
+And what [none of the ten AI app builders we compared](https://buffape.com/compare), Lovable, Bolt, Replit and v0 among them, gives you:
+
+- **Web, iPhone and Android apps with an admin console**, from one codebase: people, roles, two-step sign-in, an audit log, a support inbox, payments and translations.
+- **The whole builder, free on your own computer.** Open source under Apache-2.0, with nothing to rent.
+- **Your own AI plan.** Claude Code, Codex or OpenCode on the subscription you already pay for, not a builder's credits. BuffApe never asks for your AI sign-in.
 
 ## Quickstart
 
@@ -25,25 +54,13 @@ pnpm dev
 
 Then `pnpm ape ui` opens the studio. Agents use `npm create --yes @buffcore@latest my-app -- --json`, which answers with one line of JSON and the next commands.
 
-**Status:** pre-release, at 0.8. It works end to end, and it still changes between versions ([changelog](CHANGELOG.md)).
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.gif">
-  <img src=".github/readme/hero-light.gif" width="1280" alt="The studio building a small tutoring app in six steps: the brief, the plan with its first change, picking a look, trying and approving the prototype, building from it, and a release that waits for a person.">
-</picture>
-
-BuffApe is a framework and a studio for building a product with AI coding agents. This repository is the whole app builder: the packages, the `ape` CLI, the studio, the admin console and the templates. It works with Claude Code, Codex and OpenCode, signed in on your own computer with your own plan. It gives your product the parts every app needs, and a process that keeps the agents honest. Your agent could build all of this from an empty folder. With BuffApe, it doesn't start from one.
+**Status:** pre-release, at 0.8. It works end to end, and it still changes between versions; each release's upgrade notes and known issues are in the [changelog](CHANGELOG.md).
 
 ## What you get
 
-- **Your agents, your subscriptions.** Claude Code, Codex or OpenCode do the work on your computer. BuffApe never asks for their logins.
-- **Plan, prototype, build.** Each change starts as a plan, gets a clickable prototype you approve, then is built. The screens you approved are the ones that ship.
-- **One codebase for web, iOS and Android.** Expo and React Native, with an admin console on the web.
 - **The parts every app needs.** Sign-in and roles, payments, email, file storage, background jobs, an admin console, and English and Spanish.
 - **Use only what you need.** Features stay off until your plan turns them on, and what's off stays out of your build.
-- **Automatic checks on every change.** `ape change --check` runs a change's tests and checks. Every prototype screen is screenshotted in light and dark, and checked for cut-off text, small touch targets and low contrast.
 - **Deploy to your own server.** `ape server setup` prepares a plain Ubuntu server, and `ape deploy` ships to it.
-- **Apache-2.0.** Free to use, change and sell.
 
 ## What it runs on
 
@@ -103,7 +120,7 @@ These are sample accounts for development only. To build with an agent, sign it 
   </picture>
 </a>
 
-**[BuffApe Reach](https://github.com/buffape/reach)** is email for founders and small teams: a shared inbox, updates to the people who signed up, and an AI that sorts and drafts. We're building it with BuffApe, in the open.
+**[BuffApe Reach](https://github.com/buffape/reach)** is email for founders and small teams: a shared inbox, updates to the people who signed up, and an AI that sorts and drafts. We're building it with BuffApe, in the open. Its prototype is the same app, with 925 scenes, each checked in light and dark; its [sample records](https://github.com/buffape/reach/tree/main/prototype/data) are the data model its build follows.
 
 ## What's the catch?
 
@@ -112,6 +129,7 @@ There isn't one. BuffApe is free and open source under Apache-2.0. BuffApe Cloud
 ## Docs
 
 - [The process](docs/PROCESS.md): brief, plan, prototype, build, release.
+- [The prototype](docs/PROTOTYPE.md): the app you approve, its data model, and how it becomes the product.
 - [Architecture](docs/ARCHITECTURE.md): how the server, the apps and the modules fit.
 - [Features and modules](docs/FEATURES.md): what's built in, and how to turn it on.
 - [Extensions](docs/EXTENSIONS.md): packages any product can add.
@@ -149,10 +167,6 @@ They are published on npm under `@buffcore`.
 | `@buffcore/affiliates` | Extension: affiliate links and a commission ledger |
 
 </details>
-
-## Status
-
-Pre-release, at 0.8. It works end to end today, and it still changes between versions; each release's upgrade notes are in the [changelog](CHANGELOG.md), with its known issues.
 
 ## Contributing
 

@@ -4,13 +4,42 @@
 
 # BuffApe
 
-**Crea un producto real con tus agentes de IA: web, iOS y Android, y el panel de administración para llevarlo todo, del plan a producción.**
+**La alternativa de código abierto a Lovable, Bolt y Replit.**
+
+Publica una app lista para producción para web, iPhone y Android, con la consola de administración para llevarla. Tus propios agentes de IA la construyen a partir de un prototipo que aprobaste, y el código, los usuarios y los datos siguen siendo tuyos.
 
 [Sitio web](https://buffape.com) · [Inicio rápido](#inicio-rápido) · [Documentación](docs/README.md) · [Ejemplo: Reach](https://github.com/buffape/reach) · [Discusiones](https://github.com/buffape/buffape/discussions) · [English](README.md)
 
 [![npm](https://img.shields.io/npm/v/@buffcore/cli?label=npm&color=f5c542)](https://www.npmjs.com/package/@buffcore/cli) [![CI](https://github.com/buffape/buffape/actions/workflows/ci.yml/badge.svg)](https://github.com/buffape/buffape/actions/workflows/ci.yml) [![Licencia](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 </div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.gif">
+  <img src=".github/readme/hero-light.gif" width="1280" alt="El estudio construyendo una pequeña app de tutorías en seis pasos: el brief, el plan con su primer cambio, el estilo en tres pantallas junto a la competencia que estudió, probar el prototipo aprobado, construir a partir de él, y un lanzamiento que espera a una persona.">
+</picture>
+
+Este repositorio es el constructor de apps completo: el estudio, la CLI `ape`, la consola de administración y los paquetes. Tu agente empieza desde las piezas que toda app necesita, no desde una carpeta vacía.
+
+## Lo que apruebas es lo que se publica
+
+- **Investigado:** tu agente estudia las apps que tus clientes usan hoy y te muestra tu estilo junto a ellas.
+- **Funcional:** el prototipo es la app misma, funcionando con datos de ejemplo, con el modelo de datos que guardará.
+- **Fiel:** la construcción publica exactamente las pantallas que aprobaste.
+
+[Cómo funciona el prototipo →](docs/PROTOTYPE.md) (en inglés)
+
+## Por qué BuffApe
+
+- **Sin escribir código.** Di lo que quieres con tus palabras; tus agentes lo planean, diseñan, construyen y prueban.
+- **Piloto automático, o tú al mando.** Deja que tus agentes trabajen solos hasta un cambio probado e integrado, o aprueba cada paso tú. Tú apruebas el plan, y los lanzamientos y el dinero siempre te esperan.
+- **Un ciclo de desarrollo listo para empresas por debajo.** Cada cambio se planea, se prueba y se revisa antes de integrarse, con un prototipo primero para cada pantalla nueva, y luego se publica en staging y producción con comprobaciones de salud, copias de seguridad y vuelta atrás.
+
+Y lo que [ninguno de los diez constructores de apps con IA que comparamos](https://buffape.com/compare), entre ellos Lovable, Bolt, Replit y v0, te da:
+
+- **Apps para web, iPhone y Android con una consola de administración**, desde un solo código: personas, roles, inicio de sesión en dos pasos, un registro de auditoría, una bandeja de soporte, pagos y traducciones.
+- **El constructor completo, gratis en tu propia computadora.** De código abierto bajo Apache-2.0, sin nada que alquilar.
+- **Tu propio plan de IA.** Claude Code, Codex u OpenCode con la suscripción que ya pagas, no los créditos de un constructor. BuffApe nunca te pide el acceso a tu IA.
 
 ## Inicio rápido
 
@@ -25,25 +54,13 @@ pnpm dev
 
 Después, `pnpm ape ui` abre el estudio. Los agentes usan `npm create --yes @buffcore@latest my-app -- --json`, que responde con una línea de JSON y los siguientes comandos.
 
-**Estado:** versión preliminar, en la 0.8. Funciona de punta a punta, y todavía cambia entre versiones ([registro de cambios](CHANGELOG.md)).
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.gif">
-  <img src=".github/readme/hero-light.gif" width="1280" alt="El estudio construyendo una pequeña app de tutorías en seis pasos: el brief, el plan con su primer cambio, elegir un estilo, probar y aprobar el prototipo, construir a partir de él, y un lanzamiento que espera a una persona.">
-</picture>
-
-BuffApe es un framework y un estudio para crear un producto con agentes de programación con IA. Este repositorio es el constructor de apps completo: los paquetes, la CLI `ape`, el estudio, la consola de administración y las plantillas. Funciona con Claude Code, Codex y OpenCode, con tu sesión iniciada en tu propia computadora y con tu propio plan. Le da a tu producto las piezas que toda app necesita, y un proceso que mantiene honestos a los agentes. Tu agente podría construir todo esto desde una carpeta vacía. Con BuffApe, no empieza desde cero.
+**Estado:** versión preliminar, en la 0.8. Funciona de punta a punta, y todavía cambia entre versiones; las notas de cada versión y sus problemas conocidos están en el [registro de cambios](CHANGELOG.md).
 
 ## Qué incluye
 
-- **Tus agentes, tus suscripciones.** Claude Code, Codex u OpenCode trabajan en tu computadora. BuffApe nunca pide sus credenciales.
-- **Planear, prototipar, construir.** Cada cambio empieza como un plan, tiene un prototipo navegable que tú apruebas, y luego se construye. Las pantallas que aprobaste son las que se publican.
-- **Un solo código para web, iOS y Android.** Expo y React Native, con una consola de administración en la web.
 - **Las piezas que toda app necesita.** Inicio de sesión y roles, pagos, correo, archivos, tareas en segundo plano, una consola de administración, e inglés y español.
 - **Usa solo lo que necesitas.** Las funciones quedan apagadas hasta que tu plan las enciende, y lo apagado queda fuera de tu build.
-- **Comprobaciones automáticas en cada cambio.** `ape change --check` corre las pruebas y comprobaciones de un cambio. Cada pantalla del prototipo se captura en claro y oscuro, y se revisa en busca de texto cortado, zonas táctiles pequeñas y poco contraste.
 - **Despliega en tu propio servidor.** `ape server setup` prepara un servidor Ubuntu limpio, y `ape deploy` publica en él.
-- **Apache-2.0.** Libre para usar, cambiar y vender.
 
 ## Sobre qué funciona
 
@@ -84,7 +101,7 @@ Son cuentas de ejemplo, solo para desarrollo. Para construir con un agente, inic
   </picture>
 </a>
 
-**[BuffApe Reach](https://github.com/buffape/reach)** es correo para fundadores y equipos pequeños: una bandeja compartida, novedades para quienes se registraron, y una IA que ordena y redacta. Lo estamos construyendo con BuffApe, en abierto.
+**[BuffApe Reach](https://github.com/buffape/reach)** es correo para fundadores y equipos pequeños: una bandeja compartida, novedades para quienes se registraron, y una IA que ordena y redacta. Lo estamos construyendo con BuffApe, en abierto. Su prototipo es la misma app, con 925 escenas, cada una revisada en claro y oscuro; sus [registros de ejemplo](https://github.com/buffape/reach/tree/main/prototype/data) son el modelo de datos que sigue su construcción.
 
 ## ¿Cuál es la trampa?
 
@@ -92,11 +109,7 @@ No la hay. BuffApe es libre y de código abierto bajo Apache-2.0. BuffApe Cloud,
 
 ## Documentación
 
-La documentación está en inglés: [el proceso](docs/PROCESS.md), [la arquitectura](docs/ARCHITECTURE.md), [funciones y módulos](docs/FEATURES.md), [extensiones](docs/EXTENSIONS.md), [el estudio](docs/WORKBENCH.md) y [versiones y actualizaciones](docs/RELEASES_AND_UPGRADES.md). [Toda la documentación](docs/README.md) · Para agentes: [llms.txt](llms.txt)
-
-## Estado
-
-Versión preliminar, en la 0.8. Funciona de punta a punta hoy, y todavía cambia entre versiones; las notas de cada versión están en el [registro de cambios](CHANGELOG.md), con sus problemas conocidos.
+La documentación está en inglés: [el proceso](docs/PROCESS.md), [el prototipo](docs/PROTOTYPE.md), [la arquitectura](docs/ARCHITECTURE.md), [funciones y módulos](docs/FEATURES.md), [extensiones](docs/EXTENSIONS.md), [el estudio](docs/WORKBENCH.md) y [versiones y actualizaciones](docs/RELEASES_AND_UPGRADES.md). [Toda la documentación](docs/README.md) · Para agentes: [llms.txt](llms.txt)
 
 ## Contribuir
 
