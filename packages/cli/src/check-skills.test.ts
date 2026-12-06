@@ -1,4 +1,12 @@
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -55,7 +63,10 @@ describe('ape check skills', () => {
     ]);
   });
 
-  it.each(PERSON_STARTED)('needs %s marked so the model never starts it', (skill) => {
+  // ape-release is this repository’s own and isn’t in the published source, so the published
+  // tree checks only the person-started skills it ships.
+  const shipped = PERSON_STARTED.filter((skill) => existsSync(join(skills, skill, 'SKILL.md')));
+  it.each(shipped)('needs %s marked so the model never starts it', (skill) => {
     const dir = copy();
     const file = `${skill}/SKILL.md`;
     expect(read(dir, file)).toMatch(/^disable-model-invocation: true$/m);

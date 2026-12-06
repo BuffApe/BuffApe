@@ -363,11 +363,13 @@ describe('agent entry points', () => {
     expect(createTranslator.t('en', 'create.passwordStdinFlag')).toContain('standard input');
     expect(createTranslator.t('es', 'create.passwordStdinFlag')).toContain('entrada estándar');
   });
-  it('opens all three docs with the same exact commands', () => {
+  it('gives all three docs the same exact commands, opening the docs and llms.txt with them', () => {
     const commands = 'npm create @buffcore@latest my-app\ncd my-app\npnpm bootstrap\npnpm dev';
     for (const path of ['README.md', 'docs/README.md', 'llms.txt']) {
       const text = readFileSync(join(repo, path), 'utf8');
-      const opening = text.split(/\r?\n/).slice(0, 25).join('\n');
+      const lines = text.split(/\r?\n/);
+      // The published README puts what the reader approves and why first, then the quickstart.
+      const opening = (path === 'README.md' ? lines : lines.slice(0, 25)).join('\n');
       expect(opening, path).toContain(commands);
       expect(text, path).toContain('npm create --yes @buffcore@latest my-app -- --json');
     }
