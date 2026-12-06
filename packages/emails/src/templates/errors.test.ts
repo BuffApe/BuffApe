@@ -13,7 +13,11 @@ describe('the error alert email', () => {
   };
 
   it('names a new error, where it happened, how often and its link', async () => {
-    const email = await renderEmail(errorAlert, { ...props, count: 3, regressed: false }, ctx('en'));
+    const email = await renderEmail(
+      errorAlert,
+      { ...props, count: 3, regressed: false },
+      ctx('en'),
+    );
     expect(email.subject).toBe('New error in Demo');
     expect(email.text).toContain('A new kind of error happened:');
     expect(email.text).toContain(props.title);
