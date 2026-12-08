@@ -82,7 +82,8 @@ describe('the new host places, drawn', () => {
     expect(html).toMatch(/aria-current="page" aria-label="Team"/);
   });
 
-  it('draws each module from the subject its place passes', () => {
+  // Three full scenes in one test: about 2 s each on a shared CI runner.
+  it('draws each module from the subject its place passes', { timeout: 20_000 }, () => {
     expect(draw(byKey('studio-host-side'))).toContain('C-003 v5: two reviewers');
     expect(draw(byKey('studio-host-release'))).toContain('1.0 goes to your team');
     const server = draw(byKey('studio-host-server'));
