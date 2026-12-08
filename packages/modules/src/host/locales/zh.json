@@ -1,0 +1,17 @@
+{
+  "host.actions.read_settings": "读取托管服务的设置",
+  "host.actions.propose_settings": "更改托管服务的设置",
+  "host.effects.plain": "{service}.{field} 原为 {was}，将变为 {value}。",
+  "host.effects.plainNew": "{service}.{field} 原未设置，将变为 {value}。",
+  "host.effects.reference": "{service}.{field} 使用托管方的密钥 {ref}。",
+  "host.effects.secretMoves": "已保存的 {service}.{field} 保持不变，并将发送到新服务器 {server}。",
+  "host.effects.secretMovesUnencrypted": "已保存的 {service}.{field} 保持不变，并将以未加密方式发送到新服务器 {server}。",
+  "host.effects.secretMovesSettings": "已保存的 {service}.{field} 保持不变，并将随新设置一起发送。",
+  "host.effects.secretMovesSettingsUnencrypted": "已保存的 {service}.{field} 保持不变，并将以未加密方式随新设置一起发送。",
+  "host.errors.keyInvalid": "此托管方密钥在这里无效。",
+  "host.errors.fieldClosed": "托管方不能读取或更改 {field}。",
+  "host.errors.secretLiteral": "请将 {field} 提议为对托管方密钥的引用，绝不能提供其值。",
+  "host.errors.referencePlain": "{field} 不是密钥：请提议它的值，而不是引用。",
+  "host.errors.valueUnsafe": "{field} 包含控制字符、方向字符或不可见字符：请去掉后再提议。",
+  "host.errors.nothingProposed": "请至少提议一个字段。"
+}

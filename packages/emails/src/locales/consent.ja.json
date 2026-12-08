@@ -1,0 +1,10 @@
+{
+  "emails.consentReceipt.subject": "{product} からの同意の控え",
+  "emails.consentReceipt.preview": "同意した内容：{title}",
+  "emails.consentReceipt.intro": "次の同意を受け付けたことをお知らせします：",
+  "emails.consentReceipt.for": "対象：{name}",
+  "emails.consentReceipt.when": "同意日時：{when}。",
+  "emails.consentReceipt.version": "お読みいただいたのは、文面のバージョン {version, number}（{language}）です。",
+  "emails.consentReceipt.withdraw": "{product} のアカウント設定から、いつでも取り消せます。",
+  "emails.consentReceipt.keep": "記録として、このメールを保管してください。"
+}

@@ -3,12 +3,23 @@ import { fontFileSuffix } from '@buffcore/tokens';
 import { code } from './rules.ts';
 
 export interface Tell {
-  kind: 'titles' | 'mono' | 'chips' | 'cards' | 'tints' | 'width' | 'font' | 'reference';
+  kind:
+    | 'titles'
+    | 'mono'
+    | 'chips'
+    | 'cards'
+    | 'tints'
+    | 'width'
+    | 'font'
+    | 'reference'
+    | 'starter';
   file: string;
   line: number;
   family?: string;
   /** A picture `design/references.md` names. */
   path?: string;
+  /** The starter theme whose brand color the product still has. */
+  base?: string;
 }
 
 interface Tag {

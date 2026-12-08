@@ -1,0 +1,19 @@
+{
+  "admin.people.tabs.consent": "同意",
+  "admin.consent.sub": "メンバーが同意した内容と、その確認方法。メンバーはアプリで同意したり取り消したりします。ここでは変更できません。",
+  "admin.consent.listLabel": "同意の記録",
+  "admin.consent.cols.kind": "同意",
+  "admin.consent.cols.method": "確認方法",
+  "admin.consent.cols.text": "読んだ文面",
+  "admin.consent.cols.given": "同意した人",
+  "admin.consent.cols.state": "状態",
+  "admin.consent.about": "{name} について",
+  "admin.consent.aboutAccount": "アカウントについて",
+  "admin.consent.version": "バージョン {version}",
+  "admin.consent.method.test": "テスト（開発のみ）",
+  "admin.consent.method.seed": "サンプルデータ（シード）",
+  "admin.consent.given": "同意済み",
+  "admin.consent.withdrawn": "取り消し済み",
+  "admin.consent.withdrawnBy": "{name}、{date}",
+  "admin.consent.empty": "同意の記録はまだありません。"
+}

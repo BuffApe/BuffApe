@@ -1,0 +1,6 @@
+{
+  "places.pair": "{extension} отправляет данные людей на {host}.",
+  "places.details": "  Управляет: {who}; поля: {fields}.",
+  "places.unspecified": "Нет в установленном манифесте",
+  "studio.loop.design.approveFailed": "Не удалось записать одобрение. Попробуйте снова."
+}

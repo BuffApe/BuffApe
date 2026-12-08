@@ -1,0 +1,4 @@
+{
+  "push.serviceTest.title": "Тест от {product}",
+  "push.serviceTest.body": "Это тест push-сервиса {product}. Уведомление дошло, значит, push-уведомления работают."
+}

@@ -4,6 +4,7 @@ import { approvalHolds, approvalSchema } from '@buffcore/contracts/approvals';
 import type { PlanFacts } from '@buffcore/contracts/workbench';
 import { type Change, readChange } from '../change-file.ts';
 import { fourAtATime, needsPrototype, readTree } from '../change-screens.ts';
+import { loadLooks, lookFacts, readStudy } from '../design/looks.ts';
 import { resolveMode } from '../design/state.ts';
 import { brandMatches, brandPreview } from './brand-approval.ts';
 import { answer, parseBrief, plain, withoutComments } from './plan-brief.ts';
@@ -175,11 +176,16 @@ async function readBrand(
     | 'themeVoice'
     | 'themeColors'
     | 'themeFingerprint'
+    | 'themeKey'
+    | 'study'
+    | 'looks'
   >
 > {
-  const [preview, words] = await Promise.all([
+  const [preview, words, study, looks] = await Promise.all([
     brandPreview(root).catch(() => undefined),
     readBrandWords(root),
+    readStudy(root).catch(() => undefined),
+    loadLooks(root),
   ]);
   const tokens = preview && resolveMode(preview.theme, 'light');
   const themeColors =
@@ -194,8 +200,15 @@ async function readBrand(
     brand: null,
     ...words,
     ...(preview
-      ? { theme: preview.direction, themeColors, themeFingerprint: preview.fingerprint }
+      ? {
+          theme: preview.direction,
+          themeKey: preview.theme.key,
+          themeColors,
+          themeFingerprint: preview.fingerprint,
+        }
       : {}),
+    ...(study ? { study } : {}),
+    ...(looks.length ? { looks: looks.map(lookFacts) } : {}),
   };
   if (hostedAuthority) return facts;
   try {

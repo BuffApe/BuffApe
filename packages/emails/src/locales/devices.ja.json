@@ -1,0 +1,5 @@
+{
+  "emails.pinChanged.subject": "{product} の PIN が変更されました",
+  "emails.pinChanged.intro": "お使いのデバイスでプロフィールモードを守る PIN が、{when} に変更されました。",
+  "emails.pinChanged.notYou": "心当たりがない場合は、{product} にサインインして新しい PIN を設定し、パスワードを変更してください。"
+}

@@ -64,6 +64,7 @@ function Gallery() {
         onPick={vi.fn()}
         gateLabel="Gate"
         onGate={vi.fn()}
+        locale="en"
       />
       {(['ready', 'checking', 'wrong'] as const).map((state) => (
         <PinPad

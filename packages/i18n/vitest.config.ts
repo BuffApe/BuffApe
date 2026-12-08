@@ -5,6 +5,6 @@ export default defineConfig({
   // Floors (docs/TESTING.md): when coverage rises, raise them in the same commit.
   test: {
     maxWorkers,
-    coverage: coverage({ lines: 94, branches: 87, functions: 90, statements: 93 }),
+    coverage: coverage({ lines: 95, branches: 89, functions: 92, statements: 95 }),
   },
 });

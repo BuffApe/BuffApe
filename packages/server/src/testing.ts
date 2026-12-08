@@ -75,6 +75,11 @@ interface TestAppOptions {
   catalogs?: readonly Catalog[];
   http?: HttpClient;
   env?: Record<string, string>;
+  /**
+   * Ends what a module opened beside the app (the sign-in library's own connections), before the
+   * app closes and the database drops; after a start that fails part way too.
+   */
+  close?: (app: App) => Promise<void>;
 }
 
 /** Attempt every cleanup step, even when an earlier one fails. */
@@ -82,21 +87,30 @@ async function closeTestApp(
   app: App | undefined,
   server: FastifyInstance | undefined,
   drop: () => Promise<void>,
+  closeMore?: (app: App) => Promise<void>,
 ): Promise<void> {
   try {
     await server?.close();
   } finally {
     try {
-      if (app) await clearTestRedis(app.redis);
+      if (app) await closeMore?.(app);
+    } finally {
+      await closeRest(app, drop);
+    }
+  }
+}
+
+async function closeRest(app: App | undefined, drop: () => Promise<void>): Promise<void> {
+  try {
+    if (app) await clearTestRedis(app.redis);
+  } finally {
+    try {
+      await app?.close();
     } finally {
       try {
-        await app?.close();
+        app?.redis.disconnect();
       } finally {
-        try {
-          app?.redis.disconnect();
-        } finally {
-          await drop();
-        }
+        await drop();
       }
     }
   }
@@ -135,9 +149,9 @@ export async function createTestApp(options: TestAppOptions): Promise<TestApp> {
     await migrateUp(app.orm.em.fork(), app.migrationSets());
     server = await createServer(app);
     await server.ready();
-    return { app, server, close: () => closeTestApp(app, server, db.drop) };
+    return { app, server, close: () => closeTestApp(app, server, db.drop, options.close) };
   } catch (error) {
-    await closeTestApp(app, server, db.drop).catch(() => undefined);
+    await closeTestApp(app, server, db.drop, options.close).catch(() => undefined);
     throw error;
   }
 }

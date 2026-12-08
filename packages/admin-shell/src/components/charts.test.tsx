@@ -48,6 +48,13 @@ describe('Meter', () => {
     const { container } = render(<Meter value={1} max={0} label="Nothing" />);
     expect((container.querySelector('[role=meter] > span') as HTMLElement).style.width).toBe('0%');
   });
+
+  it('takes a neutral tone, so a plain amount carries no accent mark', () => {
+    const { container } = render(<Meter value={1} max={4} label="Files" tone="neutral" />);
+    const fill = container.querySelector('[role=meter] > span') as HTMLElement;
+    expect(fill.style.background).toBe('var(--text-subtle)');
+    expect(fill.style.width).toBe('25%');
+  });
 });
 
 describe('DayBars', () => {

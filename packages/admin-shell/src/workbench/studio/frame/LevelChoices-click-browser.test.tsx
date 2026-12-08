@@ -2,7 +2,7 @@
 import { createI18n } from '@buffcore/i18n';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { launchBrowser } from '../../../../../cli/src/commands/prototype/browser.ts';
-import { bundlePage, pageHtml } from '../../../../../cli/src/commands/ui/page.ts';
+import { bundlePage, pageChunk, pageHtml } from '../../../../../cli/src/commands/ui/page.ts';
 import { studioCatalog } from '../i18n/index.ts';
 
 // The real studio page in headless Chromium, with real clicks: where focus goes when the person
@@ -32,6 +32,12 @@ it.each(['en', 'es'])(
         });
       if (url.pathname === '/page.js')
         return route.fulfill({ contentType: 'text/javascript', body: script });
+      // The page's chunks: shared code and each language besides English.
+      if (url.pathname.startsWith('/chunks/'))
+        return route.fulfill({
+          contentType: 'text/javascript',
+          body: (await pageChunk(url.pathname.slice('/chunks/'.length))) ?? '',
+        });
       if (url.pathname === '/api/level') {
         const { level } = JSON.parse(route.request().postData() ?? '{}');
         server.working = level;

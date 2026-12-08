@@ -3,6 +3,7 @@
 // props. Keep the frame's props stable: pages drawn on it by other slices depend on them.
 import type { PlanExtensionKind } from '@buffcore/contracts/workbench';
 import type { ReactNode } from 'react';
+import type { LanguageChoice } from '../../components/language-options.ts';
 
 /** How involved the person is: the top bar's "You're on" (WORKBENCH.md). */
 export type Level = 'auto' | 'guide' | 'review' | 'lead';
@@ -101,6 +102,8 @@ export interface StudioAgentPanel {
   approvalByRule?: boolean;
   attachments?: readonly StudioAttachment[];
   attachmentError?: 'tooMany' | 'notImage';
+  /** Why the files waiting to send were refused, in the server's own words. */
+  attachmentMessage?: string;
   name: string;
   /** Where it runs, as the sentence "on {where}" takes it; none: this computer. */
   where?: string;
@@ -118,7 +121,7 @@ export type FrameLayout = 'wide' | 'mid' | 'narrow';
 
 export interface StudioAttachment {
   id: string;
-  kind: 'image' | 'voice';
+  kind: 'image' | 'voice' | 'file';
   name: string;
   src?: string;
 }
@@ -128,7 +131,8 @@ export interface StudioFrameProps {
   onHelp?: () => void;
   /** A host's reviewer only sees the prototype and its comment tools. */
   reviewer?: string;
-  onAttach?: () => void;
+  /** Pick files, or take the ones dropped on the composer (a planning chat's plan/sources/). */
+  onAttach?: (dropped?: DataTransfer) => void;
   onRemoveAttachment?: (id: string) => void;
   product: StudioProduct;
   level: Level;
@@ -160,6 +164,8 @@ export interface StudioFrameProps {
   cover?: boolean;
   /** Opens the settings sheet at first (a scene or a test); otherwise it opens from the gear. */
   settingsOpen?: boolean;
+  /** The settings sheet's language select; left out when not given. */
+  language?: LanguageChoice;
   children: ReactNode;
 }
 

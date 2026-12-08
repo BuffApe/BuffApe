@@ -4,19 +4,13 @@ import { createScene } from '@buffcore/app-shell/prototype';
 import { useLocalSearchParams } from 'expo-router';
 import scenes from '../../../../prototype/scenes.ts';
 import { extensions } from '../extensions.gen.ts';
-import activityEn from '../i18n/activity.en.ts';
-import activityEs from '../i18n/activity.es.json' with { type: 'json' };
-import en from '../i18n/en.ts';
-import es from '../i18n/es.json' with { type: 'json' };
+import { activity, messages } from '../i18n/catalogs.gen.ts';
 import * as views from './views.ts';
 
 const Scene = createScene({
   scenes,
   views,
-  catalogs: [
-    { en, es },
-    { en: activityEn, es: activityEs },
-  ],
+  catalogs: [messages, activity],
   extensions,
 });
 

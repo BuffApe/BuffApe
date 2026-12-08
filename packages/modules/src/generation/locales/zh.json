@@ -1,0 +1,20 @@
+{
+  "generation.actions.start_run": "生成内容",
+  "generation.actions.start_translation": "翻译内容集",
+  "generation.actions.cancel_run": "取消生成运行",
+  "generation.actions.send_back_item": "退回条目以重新生成",
+  "generation.errors.kindNotGenerated": "生成运行无法生成该类型的内容。",
+  "generation.errors.runEnded": "此运行已经结束。",
+  "generation.errors.notGenerated": "只有生成运行写的草稿可以退回重新生成。请手动编辑此草稿。",
+  "generation.errors.humanTranslationOnly": "此类内容只能由人翻译，绝不使用 AI。请联系合格的译者。",
+  "generation.errors.setNotTranslatable": "AI 只能翻译已发布、且所有条目为同一类型和同一语言的集合，译为应用提供的另一种语言。",
+  "generation.checks.shape": "{path} 的结构与源内容不一致。请保持每个字段、列表和数字不变。",
+  "generation.checks.placeholders": "{path} 必须保留源内容的占位符：{names}。",
+  "generation.checks.glossary": "请使用术语表：{terms}。",
+  "generation.checks.glossaryTerm": "“{term}”译为“{approved}”",
+  "generation.checks.icu": "此文本不是有效的消息：请检查其中的大括号和复数形式。",
+  "generation.checks.markup": "此文本添加了源内容中没有的标签：{tags}。",
+  "generation.checks.length": "此文本有 {length, number} 个字符；请控制在 {max, number} 个以内，与源内容接近。",
+  "generation.switches.content.qa": "按产品的操作手册对一个生成的内容条目进行 AI 质检：通过，或给出未通过的原因。",
+  "generation.switches.i18n.translate": "将集合中的内容条目翻译成另一种语言，保留其结构、占位符和术语表中的术语。"
+}

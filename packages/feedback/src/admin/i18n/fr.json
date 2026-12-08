@@ -1,0 +1,12 @@
+{
+  "feedback.admin.rail": "Commentaires",
+  "feedback.admin.title": "Commentaires",
+  "feedback.admin.listLabel": "Commentaires des membres",
+  "feedback.admin.cols.sent": "Envoyé",
+  "feedback.admin.cols.text": "Commentaire",
+  "feedback.admin.cols.status": "Statut",
+  "feedback.admin.open": "Ouvert",
+  "feedback.admin.closed": "Clôturé",
+  "feedback.admin.close": "Clôturer",
+  "feedback.admin.empty": "Aucun commentaire pour l’instant."
+}

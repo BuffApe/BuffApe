@@ -1,0 +1,4 @@
+{
+  "feedback.actions.close_item": "Закрыть отзыв",
+  "feedback.effects.close": "Отмечает один отзыв как закрытый. Он остаётся в списке."
+}

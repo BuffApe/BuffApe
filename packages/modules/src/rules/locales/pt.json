@@ -1,0 +1,10 @@
+{
+  "rules.actions.set_rules": "Alterar as regras de uma ação",
+  "rules.actions.approve_call": "Aprovar uma ação pendente",
+  "rules.actions.reject_call": "Recusar uma ação pendente",
+  "rules.errors.approvalClosed": "Alguém já aprovou ou rejeitou isto. Abra de novo para ver como.",
+  "rules.errors.notEditable": "Isto não pode ser editado: é executado como pedido, ou não é executado.",
+  "rules.errors.actionUnavailable": "A ação que isto pede não está mais disponível, então não pode ser executada. Rejeite-a.",
+  "rules.errors.noApprover": "Isto precisa da aprovação de uma pessoa, e ninguém pode aprovar aqui ainda (Aprovações está desativado), então foi recusado.",
+  "rules.errors.requesterGone": "Quem pediu isto não está mais aqui: a chave foi revogada ou expirou, a conta foi removida, ou a pessoa perdeu o papel na conta. Não pode mais ser executado em nome dela. Recuse."
+}

@@ -1,0 +1,9 @@
+{
+  "automation.actions.set_dial": "选择操作的运行方式",
+  "automation.actions.approve_draft": "批准待处理的草稿",
+  "automation.actions.reject_draft": "拒绝待处理的草稿",
+  "automation.notifications.weeklySummary": "每周摘要",
+  "automation.switches.automation.draft_conversation": "根据企业的支持操作手册，用联系人的语言起草下一条对话回复，由人编辑后发送。",
+  "automation.switches.support.draft_reply": "根据产品的支持操作手册，用报告人的语言起草“支持”中报告的回复。草稿在“AI 草稿”中等待人编辑后发送。",
+  "automation.switches.ops.weekly_summary": "根据上周的数据为所有者撰写每周摘要，每种所有者语言一页。关闭此用途后，摘要只包含数据。"
+}

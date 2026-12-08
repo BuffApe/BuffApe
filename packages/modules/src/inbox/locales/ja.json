@@ -1,0 +1,14 @@
+{
+  "inbox.errors.assigneeInvalid": "その人は有効なオペレーターではないため、担当者にできません。",
+  "inbox.errors.reportClosed": "この報告はすでにだれかが閉じました。もう一度開いて経緯を確認してください。",
+  "inbox.errors.tooManyReports": "この 1 時間に、すでに {max, plural, other {# 件}}の報告を送信しています。しばらくしてから、もう一度お試しください。",
+  "inbox.errors.reporterUnreachable": "この返信の宛先にはもうメールを送れません。返信せずに報告を閉じてください。",
+  "inbox.reports.subject": "報告：{category}",
+  "inbox.actions.assign_item": "受信箱のアイテムを割り当て",
+  "inbox.actions.close_report": "返信せずに報告を閉じる",
+  "inbox.actions.reply_to_report": "報告に返信",
+  "inbox.reply.toMember": "報告を送ったメンバーに、{language} で返信をメールします。",
+  "inbox.reply.toMembers": "報告を送ったプロフィールのアカウントのメンバーに、プロフィール名を添えて {language} で返信をメールします。",
+  "inbox.reply.closes": "報告 {displayId} を閉じます。",
+  "inbox.notifications.reply": "報告への返信"
+}

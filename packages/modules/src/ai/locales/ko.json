@@ -1,0 +1,12 @@
+{
+  "ai.actions.save_profile_draft": "AI 프로필 초안 저장",
+  "ai.actions.discard_profile_draft": "AI 프로필 초안 삭제",
+  "ai.actions.start_replay": "AI 프로필 초안을 게시된 버전과 비교",
+  "ai.actions.publish_profile": "AI 프로필 게시",
+  "ai.actions.roll_back_profile": "이전 AI 프로필 복원",
+  "ai.errors.profileRefused": "이 프로필은 여기서 이 용도로 실행할 수 없습니다. 각 모델이 해당 등급에 허용되어 있고 설정되어 있는지 확인하세요.",
+  "ai.errors.replayNeeded": "먼저 초안을 게시된 버전과 비교하세요. 모델, 선택 방식 또는 지침이 변경되었습니다.",
+  "ai.errors.draftUnchanged": "초안이 게시된 버전과 같습니다.",
+  "ai.errors.replayNoCases": "비교할 대상이 없습니다. 사용할 수 있는 기록된 호출도, 이 언어의 테스트 세트도 없습니다.",
+  "ai.errors.rollBackStale": "이 페이지를 연 후 다른 항목이 게시되었습니다. 기록을 다시 여세요."
+}

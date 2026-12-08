@@ -2,11 +2,13 @@ import { useT } from '@buffcore/i18n/react';
 import { useState } from 'react';
 import { Badge } from '../../../components/Badge.tsx';
 import { Page } from '../../../components/Page.tsx';
+import type { FirstRead } from '../../app/first-read.ts';
 import { Place } from '../frame/Place.tsx';
 import type { Level } from '../types.ts';
 import { BriefDocument } from './BriefDocument.tsx';
 import { BriefSide } from './BriefQuestions.tsx';
 import { type BriefRead, BriefReading } from './BriefReading.tsx';
+import { FirstReadPanel } from './FirstReadPanel.tsx';
 import { Path } from './parts.tsx';
 import type { QuestionControls } from './QuestionReply.tsx';
 import { ReasonButton } from './ReasonButton.tsx';
@@ -38,6 +40,8 @@ interface BriefPageProps {
   onEditNot?: (line: string, to: string) => void;
   /** A section open to read at the start (a scene or a test). */
   reading?: BriefShort | 'whole';
+  /** The agent's first read of the files brought, while the brief is written from them. */
+  firstRead?: FirstRead;
 }
 
 /** What a section is called on the page, for its reading sheet's title. */
@@ -64,6 +68,7 @@ export function BriefPage({
   onAddNot,
   onEditNot,
   reading,
+  firstRead,
 }: BriefPageProps) {
   const t = useT();
   const label = t('studio.loop.brief.next');
@@ -110,6 +115,7 @@ export function BriefPage({
         }}
       >
         <div style={{ flex: '3 1 34rem', minWidth: 0, display: 'grid', gap: 'var(--space-4)' }}>
+          {firstRead && <FirstReadPanel read={firstRead} agent={agent} />}
           <BriefDocument
             brief={brief}
             title={title}

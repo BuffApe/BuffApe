@@ -2,11 +2,24 @@
 
 <img src=".github/readme/icon.png" width="88" height="88" alt="BuffApe">
 
-# BuffApe
+<sub><b>AÇIK KAYNAK · FULL STACK · BAĞIMLILIK YOK</b></sub>
 
-**Lovable, Bolt ve Replit'e açık kaynak alternatif.**
+# Stack'iniz ne kadar Buff?
 
-Web, iPhone ve Android için production'a hazır bir uygulama yayınlayın; onu yönetecek admin konsolu da yanında gelir. Uygulamayı, onayladığınız bir prototipten kendi AI ajanlarınız inşa eder; kod, kullanıcılar ve veriler sizin kalır.
+### Kaslı, açık kaynak uygulama oluşturucu.
+
+Claude Code, Codex ve OpenCode'a üzerine inşa edecekleri eksiksiz bir stack verin: web, iPhone ve Android için production'a hazır uygulamalar ve onları yönetecek bir admin paneli. Tek bir TypeScript kod tabanı. Hepsi sizin.
+
+<table>
+<tr>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/web-dark.svg"><img src=".github/readme/icons/web-light.svg" width="36" height="36" alt=""></picture><br><b>Web</b></td>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/mobile-dark.svg"><img src=".github/readme/icons/mobile-light.svg" width="36" height="36" alt=""></picture><br><b>iOS ve Android</b></td>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/admin-dark.svg"><img src=".github/readme/icons/admin-light.svg" width="36" height="36" alt=""></picture><br><b>Admin paneli</b></td>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/servers-dark.svg"><img src=".github/readme/icons/servers-light.svg" width="36" height="36" alt=""></picture><br><b>Kendi sunucularınız</b></td>
+</tr>
+</table>
+
+**Ajanlarınız. Kodunuz. Verileriniz. Kurallarınız.**
 
 [Web sitesi](https://buffape.com) · [Hızlı başlangıç](#hızlı-başlangıç) · [Dokümantasyon](docs/README.md) · [Örnek: Reach](https://github.com/buffape/reach) · [Tartışmalar](https://github.com/buffape/buffape/discussions)
 
@@ -37,7 +50,7 @@ Bu repository uygulama oluşturucunun tamamıdır: stüdyo, `ape` CLI, admin kon
 - **Otomatik pilot ya da direksiyon sizde.** Ajanlarınızı test edilmiş ve merge edilmiş bir değişikliğe kadar kendi başlarına çalıştırın ya da her adımı kendiniz onaylayın. Planı siz onaylarsınız; yayınlar ve para her zaman sizi bekler.
 - **Altında kurumsal düzeyde bir geliştirme döngüsü.** Her değişiklik merge edilmeden önce planlanır, test edilir ve kontrol edilir; her yeni ekran için önce bir prototip yapılır. Sonra health check'ler, yedekler ve rollback ile staging'e ve production'a yayınlanır.
 
-Ve aralarında Lovable, Bolt, Replit ve v0'ın da bulunduğu, [karşılaştırdığımız on AI uygulama oluşturucusunun hiçbirinin](https://buffape.com/compare) size vermediği şeyler:
+**Lovable, Bolt ve Replit'e ağır siklet açık kaynak alternatif.** Aralarında Lovable, Bolt, Replit ve v0'ın da bulunduğu, [karşılaştırdığımız on AI uygulama oluşturucusunun hiçbirinin](https://buffape.com/compare) size vermediği şeyler:
 
 - **Admin konsoluyla birlikte web, iPhone ve Android uygulamaları**, tek bir kod tabanından: kişiler, roller, iki adımlı giriş, bir denetim kaydı, bir destek gelen kutusu, ödemeler ve çeviriler.
 - **Oluşturucunun tamamı, kendi bilgisayarınızda ücretsiz.** Apache-2.0 altında açık kaynak; kiralayacağınız hiçbir şey yok.

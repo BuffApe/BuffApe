@@ -1,0 +1,12 @@
+{
+  "feedback.admin.rail": "피드백",
+  "feedback.admin.title": "피드백",
+  "feedback.admin.listLabel": "멤버 피드백",
+  "feedback.admin.cols.sent": "보낸 날짜",
+  "feedback.admin.cols.text": "피드백",
+  "feedback.admin.cols.status": "상태",
+  "feedback.admin.open": "열림",
+  "feedback.admin.closed": "닫힘",
+  "feedback.admin.close": "닫기",
+  "feedback.admin.empty": "아직 피드백이 없어요."
+}

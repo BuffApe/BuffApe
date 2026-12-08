@@ -1,0 +1,13 @@
+{
+  "consent.errors.kindUnknown": "没有这种类型的同意。",
+  "consent.errors.profileNeeded": "请选择此同意针对的对象。",
+  "consent.errors.profileUnexpected": "此同意针对整个账户，而不是单个个人资料。",
+  "consent.errors.methodRefused": "此同意不接受这种验证方式。",
+  "consent.errors.textUnavailable": "此文本尚无该语言版本。",
+  "consent.errors.textChanged": "自您打开后，文本已更改。请阅读新版本，然后再次表示同意。",
+  "consent.errors.alreadyGiven": "已给予此同意。",
+  "consent.errors.alreadyWithdrawn": "此同意已被撤回。",
+  "consent.errors.notVerified": "验证未通过。请重试，或选择其他方式。",
+  "consent.errors.required": "此操作需要先获得账户的同意。",
+  "consent.errors.profileRequired": "此个人资料需要先获得账户的同意。"
+}

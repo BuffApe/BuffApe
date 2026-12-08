@@ -11,7 +11,8 @@ pnpm bootstrap # install, start Postgres and Redis, migrate, seed
 pnpm dev       # API on http://127.0.0.1:{{block}}00, admin console on {{block}}01, web app on {{block}}02
 pnpm ape ui    # {{studioAddress}}
 pnpm stop      # stop them
-pnpm verify    # typecheck, lint, tests
+pnpm check     # typecheck and tests of what changed, lint (while working, before a merge)
+pnpm verify    # everything, forced (before a ship; ape deploy runs it)
 ```
 
 Optional features stay off until the plan turns them on. The console's in-app assistant is one: `pnpm ape enable assistant` (it brings `ai` and `automation`; asks need an AI key).

@@ -8,6 +8,7 @@ import {
   uuidv7,
 } from '@buffcore/db';
 import { type Catalog, createI18n, type Translator } from '@buffcore/i18n';
+import { coreCatalog } from '@buffcore/i18n/core';
 import { Redis } from 'ioredis';
 import { type Logger, pino } from 'pino';
 import { ACTOR_KINDS_REGISTRY, type ActorKindDef } from './actor-kinds.ts';
@@ -129,6 +130,7 @@ export async function createApp(options: AppOptions): Promise<App> {
   const redis = new Redis(env.REDIS_URL, { maxRetriesPerRequest: null, lazyConnect: false });
   const i18n = createI18n({
     catalogs: [
+      coreCatalog,
       ...modules.flatMap((m) => (m.catalog ? [m.catalog] : [])),
       ...(options.catalogs ?? []),
     ],

@@ -1,0 +1,17 @@
+{
+  "shell.reports.open": "报告问题",
+  "shell.reports.openSub": "出现问题时告诉我们。",
+  "shell.reports.title": "报告问题",
+  "shell.reports.intro": "请告诉我们发生了什么。我们团队会有人阅读每一份报告。",
+  "shell.reports.category": "是关于什么的？",
+  "shell.reports.category.problem": "某些功能无法正常使用",
+  "shell.reports.text": "发生了什么？",
+  "shell.reports.textHelp": "最多 {max, plural, other {# 个字符}}。",
+  "shell.reports.send": "发送",
+  "shell.reports.cancel": "取消",
+  "shell.reports.sentTitle": "谢谢",
+  "shell.reports.sent": "我们已收到您的报告，团队会有人查看。",
+  "shell.reports.done": "完成",
+  "shell.reports.tooMany": "您在这一小时内已发送 {max, plural, other {# 份报告}}。请稍后再试。",
+  "shell.reports.failed": "您的报告未能发送。请检查网络连接后重试。"
+}

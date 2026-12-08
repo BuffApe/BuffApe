@@ -1,6 +1,7 @@
 // Step 3, the brand: three directions, each shown by the real app in its own theme; one picked and
 // refined by talking, with approval language that follows the effective development level.
 import { useT } from '@buffcore/i18n/react';
+import type { ReactNode } from 'react';
 import { Banner } from '../../../components/Banner.tsx';
 import { Page } from '../../../components/Page.tsx';
 import { Panel } from '../../../components/Panel.tsx';
@@ -54,6 +55,7 @@ function Picked({ sample, d, level, approval, approvedBy, onPick }: PickedProps)
                 scene={sample.proto.scenes.app}
                 title={d.name}
                 theme={d.theme}
+                preview={d.preview}
                 empty={t('studio.loop.brand.emptyScreens', { page: t('studio.frame.page.dev') })}
               />
             </Peek>
@@ -121,6 +123,8 @@ export interface BrandPageProps {
   draft?: StepDraft;
   /** The app icon card; unset draws none. */
   icon?: AppIconCardProps;
+  /** The looks of the product's own: their heading, what shows above them, and whether they show yet. */
+  looks?: { title: string; sub: ReactNode; above?: ReactNode; hidden?: boolean };
 }
 
 export function BrandPage(props: BrandPageProps) {
@@ -129,12 +133,17 @@ export function BrandPage(props: BrandPageProps) {
   const d = sample.directions.find((x) => x.id === picked);
   const title =
     d?.name ??
+    props.looks?.title ??
     t(sample.directions.length === 3 ? 'studio.loop.brand.three' : 'studio.frame.page.brand');
   return (
     <Page
       crumbs={[t('studio.frame.rail.step', { n: 3 }), t('studio.frame.page.brand')]}
       title={title}
-      sub={d ? (props.sub ?? t('studio.loop.brand.refined')) : t('studio.loop.brand.lead')}
+      sub={
+        d
+          ? (props.sub ?? t('studio.loop.brand.refined'))
+          : (props.looks?.sub ?? t('studio.loop.brand.lead'))
+      }
       actions={<BrandActions {...props} d={d} />}
     >
       <Place id="tabs:brand" />
@@ -162,7 +171,10 @@ export function BrandPage(props: BrandPageProps) {
           onPick={onPick}
         />
       ) : (
-        <Three sample={sample} onPick={onPick} />
+        <>
+          {props.looks?.above}
+          {!props.looks?.hidden && <Three sample={sample} onPick={onPick} />}
+        </>
       )}
       {props.icon && <AppIconCard {...props.icon} />}
       <Place id="approve:brand" />

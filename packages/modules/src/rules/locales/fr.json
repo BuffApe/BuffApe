@@ -1,0 +1,10 @@
+{
+  "rules.actions.set_rules": "Modifier les règles d’une action",
+  "rules.actions.approve_call": "Approuver une action en attente",
+  "rules.actions.reject_call": "Refuser une action en attente",
+  "rules.errors.approvalClosed": "Quelqu’un a déjà approuvé ou refusé cette demande. Rouvrez-la pour voir comment.",
+  "rules.errors.notEditable": "Ceci ne peut pas être modifié : l’action s’exécute telle que demandée, ou pas du tout.",
+  "rules.errors.actionUnavailable": "L’action demandée n’est plus disponible : elle ne peut donc pas s’exécuter. Refusez-la.",
+  "rules.errors.noApprover": "Ceci nécessite l’approbation d’une personne, et personne ne peut encore l’approuver ici (les approbations sont désactivées) : la demande a donc été refusée.",
+  "rules.errors.requesterGone": "L’auteur de cette demande n’est plus là : sa clé a été révoquée ou a expiré, son compte a été supprimé ou il a perdu son rôle dans le compte. L’action ne peut plus s’exécuter en son nom. Refusez-la."
+}

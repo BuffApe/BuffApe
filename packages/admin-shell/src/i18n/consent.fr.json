@@ -1,0 +1,19 @@
+{
+  "admin.people.tabs.consent": "Consentement",
+  "admin.consent.sub": "Ce que les membres ont accepté, et comment cela a été vérifié. Les membres donnent et retirent leur consentement dans l'app ; rien ici ne le modifie.",
+  "admin.consent.listLabel": "Consentements enregistrés",
+  "admin.consent.cols.kind": "Consentement",
+  "admin.consent.cols.method": "Vérifié par",
+  "admin.consent.cols.text": "Texte lu",
+  "admin.consent.cols.given": "Donné par",
+  "admin.consent.cols.state": "Statut",
+  "admin.consent.about": "Pour {name}",
+  "admin.consent.aboutAccount": "Pour le compte",
+  "admin.consent.version": "Version {version}",
+  "admin.consent.method.test": "Test (développement uniquement)",
+  "admin.consent.method.seed": "Données d'exemple (seed)",
+  "admin.consent.given": "Donné",
+  "admin.consent.withdrawn": "Retiré",
+  "admin.consent.withdrawnBy": "Par {name}, le {date}",
+  "admin.consent.empty": "Aucun consentement enregistré pour l'instant."
+}

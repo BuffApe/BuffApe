@@ -1,0 +1,15 @@
+{
+  "emails.weeklySummary.subject": "{product} içinde haftanız: {from} - {to}",
+  "emails.weeklySummary.intro": "{product} içinde geçen hafta, {from} - {to}.",
+  "emails.weeklySummary.numbersOnly": "Bu hafta yalnızca rakamlar var: özet yazılmadı.",
+  "emails.weeklySummary.activeUsers": "Etkin kişiler: {count, number}",
+  "emails.weeklySummary.sessions": "Canlı oturumlar: {count, number}",
+  "emails.weeklySummary.reports": "Sorun bildirimleri: {count, number}",
+  "emails.weeklySummary.flags": "Açılan işaretler: {count, number} ({high, number} yüksek)",
+  "emails.weeklySummary.waiting": "Gelen kutusunda bekleyen: {count, number}",
+  "emails.weeklySummary.aiCost": "Yapay zekâ maliyeti: {amount}",
+  "emails.weeklySummary.newErrors": "Yeni hata türleri: {count, number}",
+  "emails.weeklySummary.backups": "Yedekler ve geri yükleme testleri: {ok, number} başarılı, {failed, number} başarısız",
+  "emails.weeklySummary.drafts": "Yapay zekâ taslakları: {approved, number} onaylandı, {edited, number} düzenlendi, {rejected, number} reddedildi",
+  "emails.weeklySummary.open": "Genel bakışı açın: {link}"
+}

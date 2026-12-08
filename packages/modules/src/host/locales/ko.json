@@ -1,0 +1,17 @@
+{
+  "host.actions.read_settings": "호스트 서비스 설정 읽기",
+  "host.actions.propose_settings": "호스트 서비스 설정 변경",
+  "host.effects.plain": "{service}.{field}: {was}에서 {value}(으)로 바뀌어요.",
+  "host.effects.plainNew": "{service}.{field}: 설정되지 않음에서 {value}(으)로 바뀌어요.",
+  "host.effects.reference": "{service}.{field}은(는) 호스트의 비밀 {ref}을(를) 사용해요.",
+  "host.effects.secretMoves": "저장된 {service}.{field}은(는) 유지되고 새 서버 {server}(으)로 전송돼요.",
+  "host.effects.secretMovesUnencrypted": "저장된 {service}.{field}은(는) 유지되고 암호화 없이 새 서버 {server}(으)로 전송돼요.",
+  "host.effects.secretMovesSettings": "저장된 {service}.{field}은(는) 유지되고 새 설정과 함께 전송돼요.",
+  "host.effects.secretMovesSettingsUnencrypted": "저장된 {service}.{field}은(는) 유지되고 암호화 없이 새 설정과 함께 전송돼요.",
+  "host.errors.keyInvalid": "이 호스트 키는 여기서 작동하지 않습니다.",
+  "host.errors.fieldClosed": "호스트는 {field}을(를) 읽거나 변경할 수 없습니다.",
+  "host.errors.secretLiteral": "{field}은(는) 값이 아닌 호스트 비밀에 대한 참조로 제안하세요.",
+  "host.errors.referencePlain": "{field}은(는) 비밀이 아닙니다. 참조가 아닌 값을 제안하세요.",
+  "host.errors.valueUnsafe": "{field}에 제어 문자, 방향 문자 또는 보이지 않는 문자가 있습니다. 해당 문자 없이 제안하세요.",
+  "host.errors.nothingProposed": "필드를 하나 이상 제안하세요."
+}

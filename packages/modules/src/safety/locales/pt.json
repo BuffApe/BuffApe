@@ -1,0 +1,9 @@
+{
+  "safety.errors.flagDecided": "Alguém já decidiu esta sinalização. Abra de novo para ver como.",
+  "safety.actions.decide_flag": "Decidir uma sinalização de segurança",
+  "safety.notifications.page": "Alertas de segurança",
+  "safety.page.title": "Sinalização de segurança {displayId}",
+  "safety.page.body": "Gravidade {severity, select, high {alta} medium {média} other {baixa}}. Abra-a no console.",
+  "safety.page.againTitle": "Ainda aberta: {displayId}",
+  "safety.page.againBody": "Ninguém a abriu em {minutes, plural, one {# minuto} other {# minutos}}."
+}

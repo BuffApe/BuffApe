@@ -2,11 +2,24 @@
 
 <img src=".github/readme/icon.png" width="88" height="88" alt="BuffApe">
 
-# BuffApe
+<sub><b>OPEN SOURCE · FULL STACK · SEM LOCK-IN</b></sub>
 
-**A alternativa open source ao Lovable, Bolt e Replit.**
+# Quão Buff é a sua stack?
 
-Lance um app pronto para produção para web, iPhone e Android, com o console de administração para operá-lo. Seus próprios agentes de IA o constroem a partir de um protótipo que você aprovou, e o código, os usuários e os dados continuam seus.
+### O construtor de apps open source com músculos.
+
+Dê ao Claude Code, Codex e OpenCode uma stack completa para construir: apps prontos para produção para web, iPhone e Android, com um painel de administração para operá-los. Uma única base de código TypeScript. Tudo seu.
+
+<table>
+<tr>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/web-dark.svg"><img src=".github/readme/icons/web-light.svg" width="36" height="36" alt=""></picture><br><b>Web</b></td>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/mobile-dark.svg"><img src=".github/readme/icons/mobile-light.svg" width="36" height="36" alt=""></picture><br><b>iOS e Android</b></td>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/admin-dark.svg"><img src=".github/readme/icons/admin-light.svg" width="36" height="36" alt=""></picture><br><b>Painel de administração</b></td>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/servers-dark.svg"><img src=".github/readme/icons/servers-light.svg" width="36" height="36" alt=""></picture><br><b>Seus próprios servidores</b></td>
+</tr>
+</table>
+
+**Seus agentes. Seu código. Seus dados. Suas regras.**
 
 [Site](https://buffape.com) · [Início rápido](#início-rápido) · [Documentação](docs/README.md) · [Exemplo: Reach](https://github.com/buffape/reach) · [Discussões](https://github.com/buffape/buffape/discussions)
 
@@ -37,7 +50,7 @@ Este repositório é o construtor de apps completo: o estúdio, a CLI `ape`, o c
 - **Piloto automático, ou você no comando.** Deixe seus agentes trabalharem sozinhos até uma mudança testada e mesclada, ou aprove cada passo você mesmo. Você aprova o plano, e lançamentos e dinheiro sempre esperam por você.
 - **Um ciclo de desenvolvimento pronto para empresas por baixo.** Cada mudança é planejada, testada e revisada antes do merge, com um protótipo antes de qualquer tela nova, e depois vai para staging e produção com health checks, backups e rollback.
 
-E o que [nenhum dos dez construtores de apps com IA que comparamos](https://buffape.com/compare), entre eles Lovable, Bolt, Replit e v0, oferece:
+**A alternativa open source peso-pesado ao Lovable, Bolt e Replit.** O que [nenhum dos dez construtores de apps com IA que comparamos](https://buffape.com/compare), entre eles Lovable, Bolt, Replit e v0, oferece:
 
 - **Apps para web, iPhone e Android com um console de administração**, a partir de um único código: pessoas, papéis, login em duas etapas, um log de auditoria, uma caixa de suporte, pagamentos e traduções.
 - **O construtor completo, de graça no seu próprio computador.** Open source sob Apache-2.0, sem nada para alugar.

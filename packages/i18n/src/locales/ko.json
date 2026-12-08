@@ -1,0 +1,20 @@
+{
+  "core.errors.validationFailed": "고쳐야 할 내용이 있어요.",
+  "core.errors.unauthenticated": "계속하려면 로그인하세요.",
+  "core.errors.forbidden": "여기에 접근할 권한이 없어요.",
+  "core.errors.ruleRefused": "규칙에 따라 거부됐어요. 규칙은 소유자가 관리 콘솔에서 정해요.",
+  "core.errors.notFound": "찾을 수 없어요.",
+  "core.errors.conflict": "작업하는 동안 내용이 바뀌었어요. 새로고침하고 다시 시도하세요.",
+  "core.errors.rateLimited": "시도가 너무 많아요. 잠시 기다렸다가 다시 시도하세요.",
+  "core.errors.twoFactorRequired": "관리 콘솔을 쓰려면 2단계 로그인을 켜세요.",
+  "core.errors.badRequest": "요청을 읽을 수 없어요.",
+  "core.errors.internal": "저희 쪽에서 문제가 생겼어요. 잠시 후 다시 시도하세요.",
+  "core.mail.invalidListUnsubscribe": "올바른 HTTPS 수신 거부 URL을 입력하세요.",
+  "core.addressGuard.private": "이 서비스가 연결할 수 있는 공개 주소의 호스트를 쓰세요.",
+  "core.addressGuard.unresolved": "그 호스트에서 쓸 수 있는 주소를 찾지 못했어요.",
+  "core.addressGuard.port": "여기서는 그 포트를 쓸 수 없어요.",
+  "core.addressGuard.name": "일반 호스트 이름이나 IP 주소를 입력하세요.",
+  "core.addressGuard.timeout": "호스트 조회가 너무 오래 걸렸어요. 잠시 후 다시 시도하세요.",
+  "core.addressGuard.scheme": "그 주소는 여기서 허용되지 않는 프로토콜을 쓰거나, 출발한 페이지보다 덜 안전한 프로토콜을 써요.",
+  "core.addressGuard.redirects": "그 주소가 리디렉션을 너무 많이 보냈어요."
+}

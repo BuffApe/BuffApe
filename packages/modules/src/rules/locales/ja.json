@@ -1,0 +1,10 @@
+{
+  "rules.actions.set_rules": "操作のルールを変更",
+  "rules.actions.approve_call": "待機中の操作を承認",
+  "rules.actions.reject_call": "待機中の操作を却下",
+  "rules.errors.approvalClosed": "これはすでにだれかが承認または却下しました。もう一度開いて経緯を確認してください。",
+  "rules.errors.notEditable": "これは編集できません。依頼どおりに実行されるか、まったく実行されないかのどちらかです。",
+  "rules.errors.actionUnavailable": "依頼された操作はもう利用できないため、実行できません。却下してください。",
+  "rules.errors.noApprover": "これには人の承認が必要ですが、ここではまだだれも承認できない（「承認」がオフ）ため、拒否されました。",
+  "rules.errors.requesterGone": "依頼した人がいなくなりました。キーが無効にされたか期限切れか、アカウントが削除されたか、アカウントのロールを失っています。今はその人として実行できません。却下してください。"
+}

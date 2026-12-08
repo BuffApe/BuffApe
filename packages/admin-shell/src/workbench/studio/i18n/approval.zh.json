@@ -1,0 +1,6 @@
+{
+  "places.pair": "{extension} 会把人们的数据发送到 {host}。",
+  "places.details": "  运行方：{who}；字段：{fields}。",
+  "places.unspecified": "已安装的清单中没有提供",
+  "studio.loop.design.approveFailed": "无法记录批准。请重试。"
+}

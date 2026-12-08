@@ -1,0 +1,18 @@
+{
+  "shell.prototype.title": "原型控件",
+  "shell.prototype.note": "此面板属于原型，不属于应用。",
+  "shell.prototype.start": "从某个状态开始",
+  "shell.prototype.reset": "重置状态",
+  "shell.prototype.journeys": "用户旅程",
+  "shell.prototype.play": "播放",
+  "shell.prototype.step": "第 {step} 步，共 {total} 步",
+  "shell.prototype.next": "下一步",
+  "shell.prototype.back": "返回",
+  "shell.prototype.try": "亲自试试",
+  "shell.prototype.takeOver": "接管",
+  "shell.prototype.from": "从 {state} 开始",
+  "shell.prototype.look": "外观",
+  "shell.prototype.textSize": "文字大小",
+  "shell.prototype.open": "状态和用户旅程",
+  "shell.prototype.close": "关闭"
+}

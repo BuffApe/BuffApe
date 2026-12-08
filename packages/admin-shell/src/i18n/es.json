@@ -74,6 +74,7 @@
   "admin.rail.environment": "Entorno",
   "admin.menu.label": "Tu cuenta",
   "admin.menu.display": "Pantalla",
+  "admin.menu.language": "Idioma",
   "admin.menu.pages.turnOn": "Recibir avisos en este dispositivo",
   "admin.menu.pages.off": "Los avisos de seguridad te llegan por correo. También pueden llegar aquí como notificación.",
   "admin.menu.pages.on": "Los avisos de seguridad llegan a este dispositivo y por correo.",

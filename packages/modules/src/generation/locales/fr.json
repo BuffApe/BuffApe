@@ -1,0 +1,20 @@
+{
+  "generation.actions.start_run": "Générer du contenu",
+  "generation.actions.start_translation": "Traduire un lot de contenu",
+  "generation.actions.cancel_run": "Annuler une génération",
+  "generation.actions.send_back_item": "Renvoyer un élément pour le régénérer",
+  "generation.errors.kindNotGenerated": "Les générations ne peuvent pas produire ce type de contenu.",
+  "generation.errors.runEnded": "Cette génération est déjà terminée.",
+  "generation.errors.notGenerated": "Seul un brouillon écrit par une génération peut être renvoyé pour régénération. Modifiez celui-ci à la main.",
+  "generation.errors.humanTranslationOnly": "Ce type de contenu est traduit par des personnes, jamais par l’IA. Faites appel à un traducteur qualifié.",
+  "generation.errors.setNotTranslatable": "L’IA traduit un lot publié dont tous les éléments sont d’un seul type et dans une seule langue, vers une autre langue proposée par l’app.",
+  "generation.checks.shape": "{path} n’a pas la même structure que la source. Conservez chaque champ, liste et nombre tels quels.",
+  "generation.checks.placeholders": "{path} doit conserver les espaces réservés de la source : {names}.",
+  "generation.checks.glossary": "Utilisez le glossaire : {terms}.",
+  "generation.checks.glossaryTerm": "« {term} » par « {approved} »",
+  "generation.checks.icu": "Le texte n’est pas un message valide : vérifiez ses accolades et ses formes plurielles.",
+  "generation.checks.markup": "Le texte ajoute des balises absentes de la source : {tags}.",
+  "generation.checks.length": "Le texte fait {length, number} caractères ; restez sous {max, number}, proche de la source.",
+  "generation.switches.content.qa": "Contrôle qualité par l’IA d’un élément de contenu généré, selon le guide du produit : réussi, ou les raisons de l’échec.",
+  "generation.switches.i18n.translate": "Traduit les éléments de contenu d’un lot dans une autre langue, en conservant leur structure, leurs espaces réservés et les termes du glossaire."
+}

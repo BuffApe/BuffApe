@@ -1,0 +1,8 @@
+{
+  "admin.preview.title": "应用预览",
+  "admin.preview.device": "设备",
+  "admin.preview.device.phone": "手机",
+  "admin.preview.device.tablet": "平板",
+  "admin.preview.loading": "正在打开预览",
+  "admin.preview.noApp": "预览需要应用的地址：请将 appUrl 传给 createAdmin。"
+}

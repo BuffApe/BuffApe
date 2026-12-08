@@ -1,0 +1,10 @@
+{
+  "extension.diagnostics.label": "扩展“{key}”{packageName}",
+  "extension.offers.route": "提供项“{key}”（{method} {path}）{rules}",
+  "extension.offers.unknown": "提供项“{key}”必须指向它自己的一个路由",
+  "extension.offers.action": "必须为写入操作声明一个操作",
+  "extension.offers.description": "必须声明 AI 描述",
+  "extension.offers.descriptionLength": "除方法和路径外，必须用至少 {minimum, number} 个字符描述该路由的作用",
+  "extension.offers.carries": "必须为发送路由声明 carries（没有时使用 []）",
+  "extension.uses.own": "uses 中的“{key}”必须指向另一个包的路由"
+}

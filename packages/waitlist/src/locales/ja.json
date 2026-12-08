@@ -1,0 +1,12 @@
+{
+  "waitlist.actions.invite_next": "ウェイトリストの次の人を招待",
+  "waitlist.effects.invite": "{count, plural, =1 {ウェイトリストの次の 1 人を招待し、メールを送ります。} other {ウェイトリストの次の # 人を招待し、それぞれにメールを送ります。}}",
+  "waitlist.undo.invite": "招待はメールで送られるため、元に戻せません。",
+  "waitlist.emails.joined.subject": "{product} のウェイトリストに登録されました",
+  "waitlist.emails.joined.intro": "{product} のウェイトリストにご登録いただき、ありがとうございます。",
+  "waitlist.emails.joined.open": "このリンクを開いて、メールアドレスを確認し、現在の順番をご覧ください。紹介リンクも載っています。このリンクから友だちが登録するたびに、あなたの順番が上がります。{link}",
+  "waitlist.emails.joined.notYou": "登録した覚えがない場合は、このメールを無視してください。リンクを開くまで、順番は確保されません。",
+  "waitlist.emails.invited.subject": "{product} への招待",
+  "waitlist.emails.invited.intro": "順番が来ました。{product} にご招待します。",
+  "waitlist.emails.invited.open": "こちらから、このメールアドレスで登録してください：{link}"
+}

@@ -1,0 +1,9 @@
+{
+  "feedback.app.title": "피드백 보내기",
+  "feedback.app.back": "뒤로",
+  "feedback.app.intro": "잘 되는 점, 안 되는 점, 다음에 원하는 기능을 팀에 알려 주세요.",
+  "feedback.app.label": "내 피드백",
+  "feedback.app.help": "팀만 읽습니다.",
+  "feedback.app.send": "보내기",
+  "feedback.app.sent": "감사합니다. 피드백이 팀에 전달되었습니다."
+}

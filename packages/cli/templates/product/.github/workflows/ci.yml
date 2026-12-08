@@ -16,6 +16,9 @@ jobs:
       # Throwaway values for CI only.
       APE_AUTH_SECRET: ci-only-auth-secret-0123456789abcdefghij
       APE_ENCRYPTION_KEY: Y2ktb25seS1lbmNyeXB0aW9uLWtleS0wMTIzNDU2Nzg=
+      # pnpm check runs only the packages changed since the base: main's previous commit on a push
+      # to main, origin/main everywhere else. The full check (pnpm verify) runs before a deployment.
+      TURBO_SCM_BASE: ${{ github.ref == 'refs/heads/main' && github.event.before || 'origin/main' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -27,12 +30,10 @@ jobs:
       # The Docker services (infra/docker/compose.yml) and the containers buffcore.config.ts
       # declares, as ape dev starts them, each waited for until it answers healthy.
       - run: pnpm ape services up
-      - run: pnpm lint
-      - run: pnpm typecheck
       - run: pnpm ape i18n check
       - run: pnpm ape check compatible
       - run: pnpm ape migrate && pnpm ape seed
-      - run: pnpm test
+      - run: pnpm check
       - name: Check the change and its commit trailers
         if: startsWith(github.head_ref || github.ref_name, 'change/')
         env:

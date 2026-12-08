@@ -1,6 +1,6 @@
 // The app icon before there is a file: the first letter of the product's name on its brand colour.
 // Drawn in the page for display only; no file is written.
-import { useT } from '@buffcore/i18n/react';
+import { useLocale, useT } from '@buffcore/i18n/react';
 
 /** Black or white, whichever reads better on a `#rrggbb` colour. */
 export function readableOn(color: string): string {
@@ -15,9 +15,9 @@ export function readableOn(color: string): string {
   return lum > 0.179 ? '#000000' : '#ffffff';
 }
 
-/** The first letter of a name, in capitals; a blank name draws a dot. */
-export function iconLetter(name: string): string {
-  return Array.from(name.trim())[0]?.toLocaleUpperCase() ?? '•';
+/** The first letter of a name, in capitals by the page's language rules; a blank name draws a dot. */
+export function iconLetter(name: string, locale?: string): string {
+  return Array.from(name.trim())[0]?.toLocaleUpperCase(locale) ?? '•';
 }
 
 export function IconPlaceholder({
@@ -31,7 +31,8 @@ export function IconPlaceholder({
   size?: string;
 }) {
   const t = useT();
-  const letter = iconLetter(name);
+  const { locale } = useLocale();
+  const letter = iconLetter(name, locale);
   return (
     <span
       role="img"

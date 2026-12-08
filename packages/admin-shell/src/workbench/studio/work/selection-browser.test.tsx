@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { launchBrowser } from '../../../../../cli/src/commands/prototype/browser.ts';
-import { bundlePage, pageHtml } from '../../../../../cli/src/commands/ui/page.ts';
+import { bundlePage, pageChunk, pageHtml } from '../../../../../cli/src/commands/ui/page.ts';
 import { loopFacts } from '../../app/test/loop-fixture.tsx';
 
 let script: string;
@@ -31,6 +31,12 @@ it.each([
         });
       if (path === '/page.js')
         return route.fulfill({ contentType: 'text/javascript', body: script });
+      // The page's chunks: shared code and each language besides English.
+      if (path.startsWith('/chunks/'))
+        return route.fulfill({
+          contentType: 'text/javascript',
+          body: (await pageChunk(path.slice('/chunks/'.length))) ?? '',
+        });
       return route.fulfill({ json: path === '/api/studio' ? state : {} });
     });
     try {

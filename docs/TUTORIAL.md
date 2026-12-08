@@ -1,5 +1,7 @@
 # Tutorial: your first feature
 
+**English** · [简体中文](TUTORIAL.zh-CN.md) · [日本語](TUTORIAL.ja.md) · [한국어](TUTORIAL.ko.md) · [Français](TUTORIAL.fr.md) · [Português (Brasil)](TUTORIAL.pt-BR.md) · [Türkçe](TUTORIAL.tr.md) · [Русский](TUTORIAL.ru.md)
+
 You will make a small tutoring app and give it one feature: **members book a lesson**. On the way you will use every stage a BuffApe change goes through: the brief, a planned change, a prototype you approve, the build, the checks and a deploy.
 
 Each step shows two ways: **with an agent** (Claude Code or Codex, in the studio's chat or your terminal) and **by hand**. The agent follows the same skills you can read, so you can mix the two.

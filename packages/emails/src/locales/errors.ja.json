@@ -1,0 +1,8 @@
+{
+  "emails.errorAlert.subjectNew": "{product} で新しいエラー",
+  "emails.errorAlert.subjectBack": "{product} でエラーが再発しました",
+  "emails.errorAlert.introNew": "新しい種類のエラーが発生しました：",
+  "emails.errorAlert.introBack": "解決済みのエラーが再び発生しました：",
+  "emails.errorAlert.where": "発生場所：{where}。{count, plural, other {# 回}}発生しています。",
+  "emails.errorAlert.open": "管理コンソールで開く：{link}"
+}

@@ -1,0 +1,13 @@
+{
+  "consent.errors.kindUnknown": "Bu türde bir onay yok.",
+  "consent.errors.profileNeeded": "Bu onayın kimin için olduğunu seçin.",
+  "consent.errors.profileUnexpected": "Bu onay tek bir profil için değil, hesabın tamamı içindir.",
+  "consent.errors.methodRefused": "Bu doğrulama yolu bu onay için kabul edilmiyor.",
+  "consent.errors.textUnavailable": "Bu metin henüz o dilde yok.",
+  "consent.errors.textChanged": "Metin, siz açtıktan sonra değişti. Yeni sürümü okuyun, sonra yeniden kabul edin.",
+  "consent.errors.alreadyGiven": "Bu onay zaten verildi.",
+  "consent.errors.alreadyWithdrawn": "Bu onay zaten geri çekildi.",
+  "consent.errors.notVerified": "Doğrulama tamamlanmadı. Tekrar deneyin veya başka bir yol seçin.",
+  "consent.errors.required": "Bunun için önce hesabın onayı gerekiyor.",
+  "consent.errors.profileRequired": "Bu profil için önce hesabın onayı gerekiyor."
+}

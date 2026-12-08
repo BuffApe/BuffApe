@@ -1,0 +1,18 @@
+{
+  "emails.privacyExportReady.subject": "Seus dados do {product} estão prontos para baixar",
+  "emails.privacyExportReady.intro": "Uma exportação dos dados da sua conta está pronta.",
+  "emails.privacyExportReady.download": "Baixe-a na página de privacidade da sua conta, depois de entrar: {link}",
+  "emails.privacyExportReady.days": "Ela fica disponível por {days, plural, one {# dia} other {# dias}}.",
+  "emails.privacyExportReady.members": "Só os membros da sua conta podem baixá-la.",
+  "emails.privacyDeletionAsked.subjectAccount": "Sua conta do {product} será excluída",
+  "emails.privacyDeletionAsked.subjectProfile": "O perfil de {name} no {product} será excluído",
+  "emails.privacyDeletionAsked.introAccount": "Recebemos um pedido para excluir sua conta e tudo o que há nela.",
+  "emails.privacyDeletionAsked.introProfile": "Recebemos um pedido para excluir o perfil de {name} e tudo o que há nele.",
+  "emails.privacyDeletionAsked.when": "A exclusão será em {when}. Até lá, tudo fica pausado.",
+  "emails.privacyDeletionAsked.cancel": "Mudou de ideia? Cancele antes disso na página de privacidade da sua conta: {link}",
+  "emails.privacyDeletionDone.subjectAccount": "Sua conta do {product} foi excluída",
+  "emails.privacyDeletionDone.subjectProfile": "O perfil de {name} foi excluído do {product}",
+  "emails.privacyDeletionDone.introAccount": "Como pedido, excluímos sua conta e tudo o que havia nela.",
+  "emails.privacyDeletionDone.introProfile": "Como pedido, excluímos o perfil de {name} e tudo o que havia nele.",
+  "emails.privacyDeletionDone.totals": "Os totais de uso continuam, mas nada neles diz de quem eram."
+}

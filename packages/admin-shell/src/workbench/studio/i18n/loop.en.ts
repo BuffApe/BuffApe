@@ -314,7 +314,39 @@ export default {
     '{type} · {shape, select, square {square corners} slight {slightly rounded corners} rounded {rounded corners} very {very rounded corners} other {round buttons}}',
   'studio.loop.brand.voiceMore': 'More about this voice',
   'studio.loop.brand.apply':
-    'Start from {name}: apply its theme, type, corners and voice to design/theme.ts and DESIGN.md.',
+    'Start from {name}, then make it this product’s own: its own brand color, grounds and corners in design/theme.ts, and its own words in DESIGN.md.',
+  'studio.looks.title.working': 'Making your brand',
+  'studio.looks.title.ready': 'Three looks for {product}',
+  'studio.looks.sub.working':
+    '{agent} is studying products like {product}, then making three looks from your brief and what it finds. It takes a few minutes; you can leave this page and come back.',
+  'studio.looks.sub.ready':
+    'Made from your brief and {count, plural, one {# product} other {# products}} like {product}. Pick the closest; then change it by talking.',
+  'studio.looks.sub.offline':
+    'Made from your brief alone. Pick the closest; then change it by talking.',
+  'studio.looks.learned': 'What {agent} learned:',
+  'studio.looks.work.title': 'Progress',
+  'studio.looks.work.study': 'Studying products like {product}',
+  'studio.looks.work.learn': 'Writing down what people expect, and where {product} can stand apart',
+  'studio.looks.work.make': 'Making three looks for {product}',
+  'studio.looks.work.draw': 'Drawing each look on your app',
+  'studio.looks.work.captured':
+    '{count, plural, one {# product so far} other {# products so far}}, at computer and phone width',
+  'studio.looks.state.done': 'Done',
+  'studio.looks.state.running': 'Working',
+  'studio.looks.state.waiting': 'Next',
+  'studio.looks.state.partial': 'Done, with gaps',
+  'studio.looks.pictures.title': 'What {agent} is looking at',
+  'studio.looks.pictures.more': '{count} more',
+  'studio.looks.pictures.private': 'These pictures stay on this computer, outside your project.',
+  'studio.looks.partial':
+    '{agent} reached {studied} of {total} products. {skipped} were closed to automated visits or behind a sign-in, so it skipped them. The looks lean more on your brief.',
+  'studio.looks.offline':
+    '{agent} could not reach any products from here, so the looks come from your brief alone. Add pictures of products you like to plan/sources/ and ask for new looks.',
+  'studio.looks.again': 'Ask for new looks',
+  'studio.looks.againRequest':
+    'Make three new looks: study products like this one again, using any pictures in plan/sources/.',
+  'studio.looks.use':
+    'Use {name}: make design/theme.ts that look from design/looks.ts, and write its words into DESIGN.md.',
   'studio.loop.brand.applying': 'Applying this direction to your design files.',
   'studio.loop.brand.refined': 'Refined from your notes.',
   'studio.loop.brand.seeAll': 'See all three',

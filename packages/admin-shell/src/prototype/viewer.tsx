@@ -137,7 +137,8 @@ export function Viewer({ product, prototype, theme, themes, appUrl, home = false
               look={look}
               themes={themes}
               modes={modes}
-              locales={locales}
+              // One language: no switch (the pseudo-locales stay reachable through the address).
+              locales={product.locales.length > 1 ? locales : []}
               scale={scale}
               onChange={show}
             />

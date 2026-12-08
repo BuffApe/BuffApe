@@ -181,7 +181,7 @@ function sweep(page: StudioPage, mode?: string) {
     if (f.step.mock.calls.length) {
       if (label === 'Start from this one')
         expect(f.step.mock.calls[0]?.[1]).toMatch(
-          /^Start from .+: apply its theme, type, corners and voice to design\/theme.ts and DESIGN.md\.$/,
+          /^Start from .+, then make it this product’s own: .+ in design\/theme.ts, and its own words in DESIGN.md\.$/,
         );
       else if (label === 'Ask the agent')
         expect(f.step.mock.calls[0]?.[1]).toBe(

@@ -7,6 +7,7 @@ import { checkBoundaries } from './commands/check-boundaries.ts';
 import { checkPlaces, placesProblems } from './commands/check-places.ts';
 import { checkCompatible } from './commands/compatible.ts';
 import { approvePlaces } from './commands/extension/places-approval.ts';
+import { LINT_CHECKS } from './commands/lint.ts';
 import { cleanup, config, grant, product, put } from './test/places-fixture.ts';
 
 const previousExit = process.exitCode;
@@ -95,14 +96,16 @@ describe('ape check places and the existing product checks', () => {
       new URL('../templates/product/package.json', import.meta.url),
       'utf8',
     );
-    expect(JSON.parse(template).scripts.lint).toContain('ape check boundaries');
+    expect(JSON.parse(template).scripts.lint).toContain('ape lint');
+    expect(LINT_CHECKS.map((check) => check.name)).toContain('ape check boundaries');
     expect(JSON.parse(template).scripts.verify).toContain('pnpm lint');
+    expect(JSON.parse(template).scripts.check).toContain('pnpm lint');
     expect(
       readFileSync(
         new URL('../templates/product/.github/workflows/ci.yml', import.meta.url),
         'utf8',
       ),
-    ).toContain('pnpm lint');
+    ).toContain('pnpm check');
     expect(
       readFileSync(new URL('./commands/server/deploy-chain.ts', import.meta.url), 'utf8'),
     ).toContain("'pnpm lint'");

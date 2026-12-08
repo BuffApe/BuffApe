@@ -1,4 +1,4 @@
-import { checkCatalogs } from '@buffcore/i18n';
+import { CONSOLE_LANGUAGES, checkCatalogs } from '@buffcore/i18n';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { createAdmin } from './admin.tsx';
@@ -478,6 +478,18 @@ describe('every language', () => {
     expect(localStorage.getItem('ape.admin.locale')).toBe('es');
   });
 
+  it('offers the nine languages, and a saved one reads in English until it arrives', async () => {
+    localStorage.setItem('ape.admin.locale', 'ja');
+    start({ 'GET /v1/me': () => ({ body: owner }), ...noErrors });
+    const select = (await screen.findByLabelText('Language')) as HTMLSelectElement;
+    const values = [...select.options].map((option) => option.value);
+    for (const code of CONSOLE_LANGUAGES) expect(values).toContain(code);
+    expect(select.value).toBe('ja');
+    // Japanese has no strings yet: every key reads in English, never as a key.
+    expect(await screen.findByRole('heading', { level: 1, name: 'Errors' })).toBeTruthy();
+    await waitFor(() => expect(document.documentElement.lang).toBe('ja'));
+  });
+
   it('en-XA shows no plain English text in the sign-in, setup, frame, operators and confirm views', () => {
     const data = [
       'playground',
@@ -560,7 +572,10 @@ describe('every language', () => {
     await waitFor(() => expect(screen.queryByRole('status')).toBeNull());
     fireEvent.click(screen.getByRole('button', { name: /Olivia Owner/ }));
     // Language names are shown in their own language (endonyms), never translated.
-    const data = ['playground', 'Olivia Owner', 'owner@example.test', 'English', 'español'];
+    const endonyms = CONSOLE_LANGUAGES.map(
+      (code) => new Intl.DisplayNames([code], { type: 'language' }).of(code) ?? code,
+    );
+    const data = ['playground', 'Olivia Owner', 'owner@example.test', ...endonyms];
     expect(plainEnglish(document.body, data)).toEqual([]);
   });
 });

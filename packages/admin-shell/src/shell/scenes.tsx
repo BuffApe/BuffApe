@@ -98,6 +98,8 @@ export interface OperatorMenuSceneProps {
   pages: PagesState;
   /** The bar as a developer sees it: the theme and language switches and the light/dark toggle. */
   controls?: boolean;
+  /** The language select under Display, with this language chosen (S11's prototype). */
+  language?: string;
 }
 
 /** The operator menu open on an Owner: their alerts above pages on this device. */
@@ -106,6 +108,7 @@ export function OperatorMenuScene({
   alerts,
   pages,
   controls = false,
+  language,
   ...me
 }: OperatorMenuSceneProps) {
   const t = useT();
@@ -141,6 +144,7 @@ export function OperatorMenuScene({
               {...me}
               roles={me.roles.map(roleLabel)}
               open
+              language={language === undefined ? undefined : { value: language, onChange: noop }}
               onToggle={noop}
               onMode={noop}
               onSignOut={noop}

@@ -1,0 +1,15 @@
+{
+  "emails.weeklySummary.subject": "Ваша неделя в {product}: с {from} по {to}",
+  "emails.weeklySummary.intro": "Вот как прошла прошлая неделя в {product}, с {from} по {to}.",
+  "emails.weeklySummary.numbersOnly": "На этой неделе только цифры: сводка не была написана.",
+  "emails.weeklySummary.activeUsers": "Активные пользователи: {count, number}",
+  "emails.weeklySummary.sessions": "Активные сеансы: {count, number}",
+  "emails.weeklySummary.reports": "Сообщения о проблемах: {count, number}",
+  "emails.weeklySummary.flags": "Поднятые флаги: {count, number} (высокой важности: {high, number})",
+  "emails.weeklySummary.waiting": "Ждут во входящих: {count, number}",
+  "emails.weeklySummary.aiCost": "Расходы на ИИ: {amount}",
+  "emails.weeklySummary.newErrors": "Новые виды ошибок: {count, number}",
+  "emails.weeklySummary.backups": "Резервные копии и проверки восстановления: успешно — {ok, number}, с ошибкой — {failed, number}",
+  "emails.weeklySummary.drafts": "Черновики ИИ: одобрено — {approved, number}, отредактировано — {edited, number}, отклонено — {rejected, number}",
+  "emails.weeklySummary.open": "Открыть обзор: {link}"
+}

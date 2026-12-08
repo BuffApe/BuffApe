@@ -1,14 +1,15 @@
-import { createI18n, matchLocale } from '@buffcore/i18n';
+import { coreLanguages, createI18n, loadLanguage, personLanguage } from '@buffcore/i18n';
 import { I18nProvider } from '@buffcore/i18n/react';
 import type { Theme } from '@buffcore/tokens';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { resolvePageMode } from '../../appearance.ts';
-import { adminCatalog } from '../../i18n/index.ts';
+import { adminEnglish } from '../../i18n/english.ts';
+import { adminLanguages } from '../../i18n/lang/index.ts';
 import { PageLook } from '../../prototype/PageLook.tsx';
-import { workbenchCatalog } from '../catalog.ts';
 import { pageMode } from '../studio/frame/layout.ts';
-import { studioCatalog } from '../studio/i18n/index.ts';
+import { studioEnglish } from '../studio/i18n/english.ts';
+import { studioLanguages } from '../studio/i18n/lang/index.ts';
 import { theme } from '../theme.ts';
 import { StudioApp, type StudioAppProps } from './StudioApp.tsx';
 
@@ -20,24 +21,32 @@ export type StudioMountProps = Omit<StudioAppProps, 'dark' | 'onDark'> & {
 };
 
 export function StudioRoot({ locale, theme: hostTheme, ...props }: StudioMountProps) {
+  // English is in the bundle; the person's language loads beside it and shows once it arrives.
   const translator = useMemo(
-    () =>
-      createI18n({
-        catalogs: [adminCatalog, workbenchCatalog, studioCatalog],
-        locale: matchLocale(locale || globalThis.navigator?.languages, ['en', 'es']),
-      }),
-    [locale],
+    () => createI18n({ catalogs: [{ en: adminEnglish }, { en: studioEnglish }] }),
+    [],
   );
+  // The CLI's `--lang` or the host's page language first, then the member's stored locale, then
+  // the browser's: the first that is one of the nine.
+  const [member, setMember] = useState<string>();
+  const wanted = personLanguage(locale, member, globalThis.navigator?.languages);
+  const [shown, setShown] = useState('en');
+  useEffect(() => {
+    void loadLanguage(translator, wanted, [coreLanguages, adminLanguages, studioLanguages]).then(
+      setShown,
+    );
+  }, [translator, wanted]);
   const [dark, setDark] = useState(() => resolvePageMode(pageMode()) === 'dark');
   return (
     <I18nProvider translator={translator}>
-      <PageLook
-        theme={hostTheme ?? theme}
-        mode={dark ? 'dark' : 'light'}
-        locale={translator.instance.language}
-      />
+      <PageLook theme={hostTheme ?? theme} mode={dark ? 'dark' : 'light'} locale={shown} />
       <div style={{ height: '100dvh' }}>
-        <StudioApp {...props} dark={dark} onDark={() => setDark((mode) => !mode)} />
+        <StudioApp
+          {...props}
+          dark={dark}
+          onDark={() => setDark((mode) => !mode)}
+          onMemberLocale={setMember}
+        />
       </div>
     </I18nProvider>
   );

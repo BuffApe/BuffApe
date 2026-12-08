@@ -1,0 +1,9 @@
+{
+  "admin.menu.alerts.title": "提醒",
+  "admin.menu.alerts.urgent": "紧急提醒",
+  "admin.menu.alerts.urgentHelp": "出现故障时立即通过邮件和推送通知你，恢复时再通知一次。",
+  "admin.menu.alerts.digest": "每日摘要",
+  "admin.menu.alerts.digestHelp": "每天一封邮件，列出出过的问题（如有）。",
+  "admin.menu.alerts.none": "不会向你发送提醒。状态页仍会显示全部情况。",
+  "admin.menu.alerts.failed": "更改未保存。请重试。"
+}

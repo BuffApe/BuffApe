@@ -1,0 +1,9 @@
+{
+  "automation.actions.set_dial": "Bir işlemin nasıl çalışacağını seç",
+  "automation.actions.approve_draft": "Bekleyen bir taslağı onayla",
+  "automation.actions.reject_draft": "Bekleyen bir taslağı reddet",
+  "automation.notifications.weeklySummary": "Haftalık özet",
+  "automation.switches.automation.draft_conversation": "İşletmenin bir sonraki konuşma yanıtını, destek yönergelerinden ve kişinin dilinde, birinin düzenleyip göndermesi için taslak olarak hazırlar.",
+  "automation.switches.support.draft_reply": "Destek bölümündeki bir bildirime yanıtı, ürünün destek yönergelerinden ve bildirenin dilinde taslak olarak hazırlar. Birinin düzenleyip göndermesi için Yapay zekâ taslakları bölümünde bekler.",
+  "automation.switches.ops.weekly_summary": "Sahip için haftalık özeti geçen haftanın rakamlarından, Sahip'in her dili için bir sayfa olarak yazar. Amaç kapalıyken özet yalnızca rakamlardan oluşur."
+}

@@ -1,0 +1,12 @@
+{
+  "feedback.admin.rail": "Отзывы",
+  "feedback.admin.title": "Отзывы",
+  "feedback.admin.listLabel": "Отзывы участников",
+  "feedback.admin.cols.sent": "Отправлен",
+  "feedback.admin.cols.text": "Отзыв",
+  "feedback.admin.cols.status": "Статус",
+  "feedback.admin.open": "Открыт",
+  "feedback.admin.closed": "Закрыт",
+  "feedback.admin.close": "Закрыть",
+  "feedback.admin.empty": "Отзывов пока нет."
+}

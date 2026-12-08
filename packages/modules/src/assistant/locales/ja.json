@@ -1,0 +1,9 @@
+{
+  "assistant.errors.retention_time": "このリクエストの作成から 30 日以内の時刻を選んでください。",
+  "assistant.errors.locked_input": "宛先、受信者、シートに表示されていない項目は、ここでは変更できません。",
+  "assistant.errors.not_editable": "変更できるのは、未承認の計画だけです。",
+  "assistant.errors.refused": "承認する前に、拒否されたステップをすべて修正するか削除してください。",
+  "assistant.errors.not_ready": "この計画は、その操作の準備ができていません。",
+  "assistant.errors.not_decided": "続ける前に、「承認」で待機中の操作を判断してください。",
+  "assistant.switches.assistant.ask": "オペレーターが読み取れる情報だけを使って回答し、操作は実行せずに計画を下書きします。"
+}

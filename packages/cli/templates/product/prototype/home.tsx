@@ -11,10 +11,7 @@ import {
   SignInView,
 } from '@buffcore/app-shell/prototype';
 import { useT } from '@buffcore/i18n/react';
-import activityEn from '../apps/app/src/i18n/activity.en.ts';
-import activityEs from '../apps/app/src/i18n/activity.es.json' with { type: 'json' };
-import en from '../apps/app/src/i18n/en.ts';
-import es from '../apps/app/src/i18n/es.json' with { type: 'json' };
+import { activity, messages } from '../apps/app/src/i18n/catalogs.gen.ts';
 import { ActivityView } from '../apps/app/src/prototype/ActivityView.tsx';
 import { HomeView } from '../apps/app/src/screens/HomeView.tsx';
 import product from '../buffcore.config.ts';
@@ -24,10 +21,7 @@ import { type Action, currentPerson, type Page, reduce } from './store.ts';
 import { activityData, languages } from './view-data.ts';
 
 /** The app's strings, for its screens and the panel. */
-const CATALOGS = [
-  { en, es },
-  { en: activityEn, es: activityEs },
-];
+const CATALOGS = [messages, activity];
 const options = languages(product.locales);
 
 /** A control the password step doesn't show. */

@@ -51,6 +51,10 @@ export function configureThemes(
     for (const [mode, values] of modes) registry[themeName(t.key, mode)] = values;
     choices.push({ key: t.key, label: t.label, modes: modes.map(([mode]) => mode) });
   }
+  // In development, one more slot the studio's Brand step draws a look in before it is the theme.
+  if (dev)
+    for (const [mode, values] of Object.entries(toNative(theme)))
+      registry[themeName(PREVIEW, mode)] = values;
   state.product = choices[0] as ThemeChoice;
   state.choices = choices;
   state.unscaled = registry;
@@ -67,6 +71,27 @@ export function configureThemes(
     },
   });
   if (Platform.OS === 'web') prepareWebStyles();
+}
+
+/** The development-only theme slot a look is drawn in (never a choice in Settings). */
+export const PREVIEW = 'look-preview';
+
+/**
+ * Draw `look` in the preview slot, in each of its modes the slot has (development only): the studio
+ * shows a look before it becomes the product's theme. False when there is no slot (a release).
+ */
+export function previewLook(look: Theme): boolean {
+  configuredThemes();
+  const modes = Object.entries(toNative(look)).filter(
+    ([mode]) => state.unscaled[themeName(PREVIEW, mode)],
+  );
+  if (!modes.length) return false;
+  for (const [mode, values] of modes) {
+    const name = themeName(PREVIEW, mode);
+    state.unscaled[name] = values;
+    UnistylesRuntime.updateTheme(name, () => scaleNative(values, state.scale));
+  }
+  return true;
 }
 
 /**

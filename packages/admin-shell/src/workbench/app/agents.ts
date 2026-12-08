@@ -1,6 +1,6 @@
 import { type AgentId, type StudioState, WORK, type Work } from '@buffcore/contracts/workbench';
 import { createI18n, type T } from '@buffcore/i18n';
-import { studioCatalog } from '../studio/i18n/index.ts';
+import { studioEnglish } from '../studio/i18n/english.ts';
 import type { AgentRow, RoleRow } from '../studio/loop/types.ts';
 import type { AgentCard } from '../studio/types.ts';
 
@@ -16,7 +16,7 @@ const names = {
 
 export const agentName = (id: keyof typeof names) => names[id][0];
 export const agentT: T = (key, values) => words.t('en', key, values);
-const words = createI18n({ catalogs: [studioCatalog] });
+const words = createI18n({ catalogs: [{ en: studioEnglish }] });
 
 export function agentRows(state: StudioState): AgentRow[] {
   const file = state.agents.file;

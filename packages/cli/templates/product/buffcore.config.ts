@@ -5,7 +5,7 @@ export default defineProduct({
   name: '{{name}}',
   buffcore: '{{buffcore}}',
   platforms: ['web', 'ios', 'android'],
-  locales: ['en', 'es'],
+  locales: ['en'],
   features: [],
   // Runs beside the API in `ape dev`: the jobs modules queue with `enqueue`.
   processes: [{ name: 'worker', entry: 'src/worker.ts' }],

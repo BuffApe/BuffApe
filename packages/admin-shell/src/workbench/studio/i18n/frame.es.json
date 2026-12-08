@@ -80,6 +80,7 @@
   "studio.frame.seal.key": "Pasos que aprueba una persona",
   "studio.frame.agent.defaultLine": "Agente por defecto",
   "studio.frame.settings": "Ajustes",
+  "studio.frame.settings.language": "Idioma",
   "studio.frame.settings.person": "Algunas decisiones siempre esperan a una persona. El nivel dice cuáles.",
   "studio.frame.settings.host": "Tu anfitrión inicia los agentes y aplica sus límites.",
   "studio.frame.agent.working": "Trabajando",

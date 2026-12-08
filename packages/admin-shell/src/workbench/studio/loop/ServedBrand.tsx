@@ -3,13 +3,15 @@ import type { T } from '@buffcore/i18n';
 import { useT } from '@buffcore/i18n/react';
 import { useState } from 'react';
 import type { StudioActions } from '../../app/actions.ts';
+import { looksProgress } from '../../app/brand-looks.ts';
 import { newChatFor } from '../../app/chat.ts';
 import { choiceForViewer, missingApproval } from '../../app/choice-person.ts';
 import { brandProps } from '../../app/loop.ts';
 import { useIconUpload } from '../../app/useIcon.ts';
 import type { AppIconCardProps } from './AppIconCard.tsx';
 import { type BrandApproval, BrandChangedCard, brandFrom } from './BrandApproval.tsx';
-import { BrandPage, type BrandSample } from './BrandPage.tsx';
+import { BrandPage, type BrandPageProps, type BrandSample } from './BrandPage.tsx';
+import { looksPage } from './ServedLooks.tsx';
 import { useDesignApproval } from './useDesignApproval.ts';
 import { useListOnOpen, usePlanningSave, viewerCanBuild } from './usePlanningSave.ts';
 
@@ -25,7 +27,10 @@ export function ServedBrand(props: Props) {
   const t = useT();
   const [direction, pickDirection] = useState<string>();
   const picked = direction ?? (state.plan?.brandChanged ? state.plan.theme : undefined);
-  const brand = productBrand(brandProps(state, t, picked), state, t);
+  // The looks of the product's own, when the Brand step made them (or is making them).
+  const progress = looksProgress(state);
+  const looks = progress && looksPage(state, progress, direction, t, onStep);
+  const brand = looks?.brand ?? productBrand(brandProps(state, t, picked), state, t);
   const writing = state.chats?.some((chat) => !chat.change && chat.state === 'running') ?? false;
   const upload = useIconUpload(viewerCanBuild(state) ? actions.uploadIcon : undefined);
   const icon: AppIconCardProps | undefined = brand.icon && {
@@ -38,7 +43,8 @@ export function ServedBrand(props: Props) {
   const onPick = (id?: string) => {
     pickDirection(id);
     const name = brand.directions.find((item) => item.id === id)?.name;
-    if (name) onStep?.(newChatFor('brand'), t('studio.loop.brand.apply', { name }));
+    const words = looks ? 'studio.looks.use' : 'studio.loop.brand.apply';
+    if (name) onStep?.(newChatFor('brand'), t(words, { name }));
   };
   return (
     <BrandStep
@@ -48,6 +54,7 @@ export function ServedBrand(props: Props) {
       icon={icon}
       writing={writing}
       onPick={onPick}
+      looks={looks}
     />
   );
 }
@@ -103,13 +110,19 @@ function productBrand(brand: BrandSample, state: StudioState, t: T): BrandSample
 
 interface BrandStepProps extends Props {
   brand: BrandSample;
+  /** The looks' page: whether the picked one is applied, its heading, and the starter it approves as. */
+  looks?: {
+    applied: boolean;
+    page?: BrandPageProps['looks'];
+    base: (id: string) => string;
+  };
   icon?: AppIconCardProps;
   writing: boolean;
   onPick: (id?: string) => void;
 }
 
 function BrandStep(props: BrandStepProps) {
-  const { state, actions, brand, icon, writing, onPick } = props;
+  const { state, actions, brand, icon, writing, onPick, looks } = props;
   const t = useT();
   // Brand reviews its own explicit set; planning's unsaved list is a different boundary.
   const draft = usePlanningSave(
@@ -120,7 +133,7 @@ function BrandStep(props: BrandStepProps) {
   );
   const signing = useDesignApproval(brand.brandPick.id);
   const level = state.effectiveLevel;
-  const applied = state.plan?.theme === brand.brandPick.id;
+  const applied = looks ? looks.applied : state.plan?.theme === brand.brandPick.id;
   const approval = brandApproval(state, brand);
   useListOnOpen(approval ? undefined : draft, viewerCanBuild(state));
   return (
@@ -129,6 +142,7 @@ function BrandStep(props: BrandStepProps) {
       <BrandPage
         sample={brand}
         icon={icon}
+        looks={looks?.page}
         level={level ?? null}
         picked={brand.brandPick.id}
         onPick={onPick}
@@ -166,7 +180,7 @@ function brandApproval(state: StudioState, brand: BrandSample): BrandApproval | 
 }
 
 function brandHandlers(
-  { state, onStep, actions, writing }: BrandStepProps,
+  { state, onStep, actions, writing, looks }: BrandStepProps,
   signing: ReturnType<typeof useDesignApproval>,
   saved: boolean,
   t: ReturnType<typeof useT>,
@@ -184,7 +198,8 @@ function brandHandlers(
     onJourneys: onStep && ((label: string) => onStep(newChatFor('journeys'), label)),
     onApprove:
       actions.approve && !writing && saved && fingerprint
-        ? (id: string) => void signing.approve(() => actions.approve?.(id, fingerprint))
+        ? (id: string) =>
+            void signing.approve(() => actions.approve?.(looks ? looks.base(id) : id, fingerprint))
         : undefined,
   };
 }

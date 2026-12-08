@@ -1,0 +1,8 @@
+{
+  "admin.preview.title": "Uygulamanın önizlemesi",
+  "admin.preview.device": "Cihaz",
+  "admin.preview.device.phone": "Telefon",
+  "admin.preview.device.tablet": "Tablet",
+  "admin.preview.loading": "Önizleme açılıyor",
+  "admin.preview.noApp": "Önizleme için uygulamanın adresi gerekiyor: createAdmin’e appUrl verin."
+}

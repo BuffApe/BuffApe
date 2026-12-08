@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/waitlist",
-  "version": "0.8.50",
+  "version": "0.8.51",
   "description": "An extension: a launch page where people join a waitlist by email, with a referral link that moves them up; the Owner invites the next people in batches.",
   "license": "Apache-2.0",
   "author": "BuffApe",

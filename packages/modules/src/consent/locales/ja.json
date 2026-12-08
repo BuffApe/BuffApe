@@ -1,0 +1,13 @@
+{
+  "consent.errors.kindUnknown": "その種類の同意はありません。",
+  "consent.errors.profileNeeded": "この同意の対象者を選んでください。",
+  "consent.errors.profileUnexpected": "この同意は、1 つのプロフィールではなくアカウント全体についてのものです。",
+  "consent.errors.methodRefused": "その確認方法は、この同意には使えません。",
+  "consent.errors.textUnavailable": "この文面は、その言語ではまだ用意されていません。",
+  "consent.errors.textChanged": "開いた後に文面が変更されました。新しい内容を読んでから、もう一度同意してください。",
+  "consent.errors.alreadyGiven": "この同意はすでに行われています。",
+  "consent.errors.alreadyWithdrawn": "この同意はすでに取り消されています。",
+  "consent.errors.notVerified": "確認できませんでした。もう一度試すか、別の方法を選んでください。",
+  "consent.errors.required": "先にアカウントの同意が必要です。",
+  "consent.errors.profileRequired": "このプロフィールには、先にアカウントの同意が必要です。"
+}

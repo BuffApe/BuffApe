@@ -1,0 +1,13 @@
+{
+  "emails.flagPage.subject": "Флаг безопасности {displayId}: {severity, select, high {высокая} medium {средняя} other {низкая}} важность",
+  "emails.flagPage.subjectAgain": "Всё ещё открыт: флаг безопасности {displayId}",
+  "emails.flagPage.intro": "В {product} поднят флаг безопасности {displayId}, важность: {severity, select, high {высокая} medium {средняя} other {низкая}}. Пожалуйста, посмотрите его сейчас.",
+  "emails.flagPage.introAgain": "Флаг безопасности {displayId} всё ещё открыт. За {minutes, plural, one {# минуту} few {# минуты} many {# минут} other {# минуты}} никто его не открыл, не назначил и не принял по нему решение.",
+  "emails.flagPage.open": "Откройте его в консоли администратора: {link}",
+  "emails.flagPage.noDetails": "В этом письме намеренно нет подробностей. Они остаются в консоли администратора.",
+  "emails.reportReply.subject": "Ответ на ваше сообщение о проблеме в {product}",
+  "emails.reportReply.subjectProfile": "Ответ на сообщение о проблеме от {name} в {product}",
+  "emails.reportReply.intro": "Спасибо, что сообщили о проблеме в {product}. Вот наш ответ:",
+  "emails.reportReply.introProfile": "Сообщение о проблеме в {product} пришло от профиля {name} с общего устройства. Вот наш ответ:",
+  "emails.reportReply.again": "Если что-то ещё пойдёт не так, снова сообщите об этом из приложения."
+}

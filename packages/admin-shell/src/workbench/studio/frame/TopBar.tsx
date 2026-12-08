@@ -26,6 +26,7 @@ type TopBarProps = Pick<
   | 'reviewer'
   | 'places'
   | 'settingsOpen'
+  | 'language'
 > & {
   compact: boolean;
   bounded?: boolean;
@@ -163,6 +164,7 @@ export function TopBar({
   page,
   onGo,
   settingsOpen = false,
+  language,
 }: TopBarProps) {
   const t = useT();
   const [levelOpen, setLevelOpen] = useState(false);
@@ -232,6 +234,7 @@ export function TopBar({
           product={product}
           places={places}
           page={page}
+          language={language}
           onClose={() => setSettings(false)}
           onLevel={() => {
             setSettings(false);

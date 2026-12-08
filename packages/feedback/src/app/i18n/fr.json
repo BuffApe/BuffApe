@@ -1,0 +1,9 @@
+{
+  "feedback.app.title": "Envoyer des commentaires",
+  "feedback.app.back": "Retour",
+  "feedback.app.intro": "Dites à l’équipe ce qui fonctionne, ce qui ne fonctionne pas, ou ce que vous aimeriez ensuite.",
+  "feedback.app.label": "Vos commentaires",
+  "feedback.app.help": "Seule l’équipe les lit.",
+  "feedback.app.send": "Envoyer",
+  "feedback.app.sent": "Merci. Vos commentaires sont bien parvenus à l’équipe."
+}

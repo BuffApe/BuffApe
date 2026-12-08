@@ -1,0 +1,10 @@
+{
+  "rules.actions.set_rules": "Bir işlemin kurallarını değiştir",
+  "rules.actions.approve_call": "Bekleyen bir işlemi onayla",
+  "rules.actions.reject_call": "Bekleyen bir işlemi reddet",
+  "rules.errors.approvalClosed": "Bunu biri zaten onayladı veya reddetti. Nasıl karar verildiğini görmek için yeniden açın.",
+  "rules.errors.notEditable": "Bu düzenlenemez: ya istendiği gibi çalışır ya da hiç çalışmaz.",
+  "rules.errors.actionUnavailable": "İstenen işlem artık kullanılamıyor, bu yüzden çalışamaz. Reddedin.",
+  "rules.errors.noApprover": "Bunun için bir kişinin onayı gerekiyor ve burada henüz kimse onaylayamıyor (Onaylar kapalı), bu yüzden reddedildi.",
+  "rules.errors.requesterGone": "Bunu isteyen kişi artık yok: anahtarı geçersiz kılınmış veya süresi dolmuş, hesabı kaldırılmış ya da hesap rolünü kaybetmiş. Artık onun adına çalışamaz. Reddedin."
+}

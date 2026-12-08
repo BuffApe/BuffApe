@@ -1,0 +1,18 @@
+{
+  "emails.privacyExportReady.subject": "您的 {product} 数据已可下载",
+  "emails.privacyExportReady.intro": "您账户的数据导出已准备好。",
+  "emails.privacyExportReady.download": "请登录后从账户的隐私页面下载：{link}",
+  "emails.privacyExportReady.days": "它将保留 {days, plural, other {# 天}}。",
+  "emails.privacyExportReady.members": "只有您账户的成员可以下载。",
+  "emails.privacyDeletionAsked.subjectAccount": "您的 {product} 账户将被删除",
+  "emails.privacyDeletionAsked.subjectProfile": "{name} 在 {product} 中的个人资料将被删除",
+  "emails.privacyDeletionAsked.introAccount": "我们收到了删除您的账户及其中所有内容的请求。",
+  "emails.privacyDeletionAsked.introProfile": "我们收到了删除 {name} 的个人资料及其中所有内容的请求。",
+  "emails.privacyDeletionAsked.when": "它将于 {when} 被删除。在此之前，它处于暂停状态。",
+  "emails.privacyDeletionAsked.cancel": "改变主意了？请在此之前从账户的隐私页面取消：{link}",
+  "emails.privacyDeletionDone.subjectAccount": "您的 {product} 账户已删除",
+  "emails.privacyDeletionDone.subjectProfile": "{name} 的个人资料已从 {product} 中删除",
+  "emails.privacyDeletionDone.introAccount": "按照您的请求，我们已删除您的账户及其中所有内容。",
+  "emails.privacyDeletionDone.introProfile": "按照您的请求，我们已删除 {name} 的个人资料及其中所有内容。",
+  "emails.privacyDeletionDone.totals": "使用总量会保留，但其中不包含任何能识别归属的信息。"
+}

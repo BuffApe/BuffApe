@@ -523,6 +523,23 @@ describe('createAppShell', () => {
     expect(UnistylesRuntime.setTheme).toHaveBeenLastCalledWith('soft-dark');
   });
 
+  it('Settings: no language section while the product offers one language', async () => {
+    const api = fakeApi({ 'GET /v1/me': () => ({ body: ME }) });
+    const { AppShell } = createAppShell({
+      api: { baseUrl: 'http://api.test', fetch: api.fetch },
+      product: { name: 'test', locales: ['en'] },
+      dev: true, // the pseudo-locales are offered too, and still no switch shows
+    });
+    render(
+      <AppShell>
+        <SettingsScreen />
+      </AppShell>,
+    );
+    expect(await screen.findByRole('radio', { name: /Dark/ })).toBeTruthy();
+    expect(screen.queryByText('Language')).toBeNull();
+    expect(screen.queryByRole('radio', { name: /English/ })).toBeNull();
+  });
+
   it.each([
     ['null', 'light'],
     ['{"mode":"dark"}', 'dark'],
@@ -685,6 +702,32 @@ describe('SettingsView', () => {
     expect(onMode).toHaveBeenCalledWith('warm-reading');
   });
 
+  it('shows the language choice only when there are two languages or more', () => {
+    const translator = createI18n({ catalogs: [shellCatalog], locale: 'en' });
+    const view = (languages: { id: string; label: string }[]) => (
+      <I18nProvider translator={translator}>
+        <SettingsView
+          languages={languages}
+          locale="en"
+          onLocale={vi.fn()}
+          mode="system"
+          onMode={vi.fn()}
+          email="mia@example.test"
+          onSignOut={vi.fn()}
+        />
+      </I18nProvider>
+    );
+    const { rerender } = render(view([{ id: 'en', label: 'English' }]));
+    expect(screen.queryByText('Language')).toBeNull();
+    rerender(
+      view([
+        { id: 'en', label: 'English' },
+        { id: 'es', label: 'Español' },
+      ]),
+    );
+    expect(screen.getAllByText('Language').length).toBeGreaterThan(0);
+  });
+
   it('Sign out is a 44 point touch target', () => {
     const translator = createI18n({ catalogs: [shellCatalog], locale: 'en' });
     render(
@@ -710,7 +753,10 @@ describe('SettingsView', () => {
     const view = (
       <I18nProvider translator={translator}>
         <SettingsView
-          languages={[{ id: 'en', label: 'English' }]}
+          languages={[
+            { id: 'en', label: 'English' },
+            { id: 'ar', label: 'العربية' },
+          ]}
           locale="en"
           onLocale={vi.fn()}
           mode="system"

@@ -1,0 +1,20 @@
+{
+  "emails.signInCode.subject": "{code} — ваш код для {product}",
+  "emails.signInCode.intro": "Чтобы продолжить, используйте этот код:",
+  "emails.signInCode.expires": "Он действует {minutes, plural, one {# минуту} few {# минуты} many {# минут} other {# минуты}}.",
+  "emails.signInCode.ignore": "Если вы его не запрашивали, просто проигнорируйте это письмо.",
+  "emails.newDeviceCode.subject": "{code} подтверждает ваше новое устройство в {product}",
+  "emails.newDeviceCode.intro": "Кто-то вошёл в {product} с вашим паролем на новом устройстве. Если это были вы, подтвердите устройство этим кодом:",
+  "emails.newDeviceCode.device": "Устройство: {name}.",
+  "emails.newDeviceCode.notYou": "Если это были не вы, значит, кто-то знает ваш пароль: смените его прямо сейчас. Без этого кода войти не получится.",
+  "emails.accountExists.subject": "У вас уже есть аккаунт {product}",
+  "emails.accountExists.intro": "Кто-то только что попытался создать аккаунт {product} с этим адресом электронной почты, но аккаунт с ним уже есть.",
+  "emails.accountExists.signIn": "Если это были вы, войдите со своим паролем. Забыли его? Выберите «Забыли пароль?» на экране входа.",
+  "emails.accountExists.notYou": "Если это были не вы, просто проигнорируйте это письмо. Ничего не изменилось.",
+  "emails.accountInvite.subject": "Приглашение в {product}",
+  "emails.accountInvite.intro": "Вас пригласили в аккаунт в {product}. Войдите или бесплатно зарегистрируйтесь, сохранив собственный аккаунт, а затем примите приглашение.",
+  "emails.accountInvite.open": "Принять приглашение: {link}",
+  "emails.accountInvite.token": "Или примите его с помощью этого токена приглашения:",
+  "emails.accountInvite.expires": "Примите до {at} (UTC).",
+  "emails.accountInvite.ignore": "Если вы не ждали приглашения, просто проигнорируйте это письмо."
+}

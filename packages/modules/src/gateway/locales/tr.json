@@ -1,0 +1,11 @@
+{
+  "gateway.errors.invalidKey": "Bunun için çalışan bir ağ geçidi anahtarı gerekiyor; Authorization: Bearer ve ardından anahtar olarak gönderilmeli. Anahtar eksik, bilinmiyor, geçersiz kılınmış, süresi dolmuş veya bir ağ geçidi anahtarı değil.",
+  "gateway.errors.invalidRequest": "İstek geçerli değil: {problem}.",
+  "gateway.errors.modelNotFound": "Burada {model} adında bir model yok. GET /v1/gateway/models listesinden birini sağlayıcı/model biçiminde yazın.",
+  "gateway.errors.modelNotAllowed": "Belirttiğiniz modellerin hiçbiri burada bu isteği yanıtlayamıyor: {reasons}.",
+  "gateway.errors.modelResting": "Belirttiğiniz modeller bir hız sınırı veya sunucu hatasından sonra dinleniyor. Bir dakika sonra tekrar deneyin.",
+  "gateway.errors.modelFailed": "Model yanıtı tamamlayamadı: {reason}.",
+  "gateway.errors.switchedOff": "Yapay zekâ ağ geçidi şimdilik kapalı. Daha sonra tekrar deneyin.",
+  "gateway.errors.dailyCap": "Yapay zekâ ağ geçidi günlük maliyet sınırına ulaştı. Yarın (UTC) yeniden açılır.",
+  "gateway.switches.ai.gateway": "Diğer uygulamalardan, yapay zekâ ağ geçidinin OpenAI uyumlu uç noktası üzerinden gelen çağrılar."
+}

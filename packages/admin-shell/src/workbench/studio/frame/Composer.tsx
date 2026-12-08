@@ -1,5 +1,5 @@
 import { useT } from '@buffcore/i18n/react';
-import { type KeyboardEvent, useEffect, useRef, useState } from 'react';
+import { type DragEvent, type KeyboardEvent, useEffect, useRef, useState } from 'react';
 import { Banner } from '../../../components/Banner.tsx';
 import { Icon } from '../../../components/Icon.tsx';
 import { IconButton } from '../../../components/IconButton.tsx';
@@ -15,7 +15,7 @@ interface ComposerProps {
   simple?: boolean;
   focusComposer?: boolean;
   onSend?: (text: string) => unknown;
-  onAttach?: () => void;
+  onAttach?: (dropped?: DataTransfer) => void;
   onRemoveAttachment?: (id: string) => void;
 }
 
@@ -60,6 +60,22 @@ function Attachments({ agent, onRemoveAttachment }: ComposerProps) {
       ))}
     </ul>
   );
+}
+
+/** Files dropped on the composer go to onAttach, when it takes them. */
+function dropFiles(onAttach: ComposerProps['onAttach']) {
+  if (!onAttach) return {};
+  const files = (event: DragEvent) => event.dataTransfer.types.includes('Files');
+  return {
+    onDragOver: (event: DragEvent) => {
+      if (files(event)) event.preventDefault();
+    },
+    onDrop: (event: DragEvent) => {
+      if (!files(event)) return;
+      event.preventDefault();
+      onAttach(event.dataTransfer);
+    },
+  };
 }
 
 function sendOnEnter(event: KeyboardEvent, send: () => void) {
@@ -147,6 +163,7 @@ export function ComposerView({
     <div
       ref={root}
       onKeyDown={(event) => sendOnEnter(event, send)}
+      {...dropFiles(props.onAttach)}
       style={{
         display: 'grid',
         gridTemplateColumns: 'minmax(0, 1fr)',
@@ -187,7 +204,7 @@ function ComposerActions({ agent, onAttach, send, simple }: ComposerProps & { se
           icon="plus"
           size="sm"
           label={t('studio.drawn.attach')}
-          onClick={onAttach}
+          onClick={() => onAttach?.()}
         />
       )}
       <span
@@ -235,6 +252,7 @@ function ComposerFields({
       {agent.attachmentError && (
         <Banner tone="error">{t(`studio.drawn.${agent.attachmentError}`)}</Banner>
       )}
+      {agent.attachmentMessage && <Banner tone="error">{agent.attachmentMessage}</Banner>}
       <TextArea
         label={t('studio.frame.panel.about', { page: agent.about })}
         value={agent.turn?.composer?.queued ? '' : draft}

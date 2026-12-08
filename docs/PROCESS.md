@@ -37,6 +37,13 @@ hint to add the section for the next plan reads only the brief's parsed section 
 
 The studio's read-only plan facts show saved change sections and journey states and paths; missing sections are named and omitted, and combined branches and failures stay together. Partial previews say that more content remains in the named source file. Saved details use the planning readers' own Markdown rules, with Unicode-safe bounds; repeated sections combine in file order.
 
+Files a person brings from planning elsewhere (notes, documents, mockups, a chat export) go in
+`plan/sources/`, copied as given: `ape plan sources add <path...>` (folders kept, a `.zip` unpacked, a
+`.docx` given a `.docx.md` copy) or a drop in the studio's planning chat, through the same code.
+The folder holds at most 200 files and 50 MB; links, escaping paths and files that look like keys
+are refused. With sources and no brief, the planning turn reads them first, as untrusted material,
+and the brief names the source each part came from.
+
 `plan/not-this.md` lists what the product will not do, one bullet per line in the owner's words; agents quote a
 line when a request conflicts and ask first. The brief's sections are the template's `plan/brief.md`; the changes are the `ape-plan-change`
 skill's. A malformed change is named with its field; a change whose checks fail is not ready.

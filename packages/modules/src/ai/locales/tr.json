@@ -1,0 +1,12 @@
+{
+  "ai.actions.save_profile_draft": "Yapay zekâ profili taslağını kaydet",
+  "ai.actions.discard_profile_draft": "Yapay zekâ profili taslağını at",
+  "ai.actions.start_replay": "Yapay zekâ profili taslağını yayımlanan sürümle karşılaştır",
+  "ai.actions.publish_profile": "Yapay zekâ profilini yayımla",
+  "ai.actions.roll_back_profile": "Önceki yapay zekâ profiline geri dön",
+  "ai.errors.profileRefused": "Bu profil burada bu amaç için çalışamaz. Her modelin kendi sınıfı için onaylandığını ve kurulduğunu kontrol edin.",
+  "ai.errors.replayNeeded": "Önce taslağı yayımlanan sürümle karşılaştırın: modelleri, seçimi veya talimatları değişti.",
+  "ai.errors.draftUnchanged": "Taslak, yayımlanan sürümle aynı.",
+  "ai.errors.replayNoCases": "Karşılaştırılacak bir şey yok: kullanabileceği kayıtlı çağrı da bu dilde bir test seti de yok.",
+  "ai.errors.rollBackStale": "Bu sayfayı açtığınızdan beri başka bir şey yayımlandı. Geçmişi yeniden açın."
+}

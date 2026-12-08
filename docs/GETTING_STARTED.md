@@ -1,5 +1,7 @@
 # Getting started
 
+**English** · [简体中文](GETTING_STARTED.zh-CN.md) · [日本語](GETTING_STARTED.ja.md) · [한국어](GETTING_STARTED.ko.md) · [Français](GETTING_STARTED.fr.md) · [Português (Brasil)](GETTING_STARTED.pt-BR.md) · [Türkçe](GETTING_STARTED.tr.md) · [Русский](GETTING_STARTED.ru.md)
+
 Make a product with BuffApe and run it on your computer in about ten minutes. When it runs, the [tutorial](TUTORIAL.md) builds a first feature in it.
 
 ## What you need

@@ -1,0 +1,14 @@
+{
+  "inbox.errors.assigneeInvalid": "Cette personne n’est pas un opérateur actif : elle ne peut donc pas être assignée.",
+  "inbox.errors.reportClosed": "Quelqu’un a déjà clôturé ce signalement. Rouvrez-le pour voir comment.",
+  "inbox.errors.tooManyReports": "Vous avez déjà envoyé {max, plural, one {# signalement} other {# signalements}} cette heure-ci. Veuillez réessayer plus tard.",
+  "inbox.errors.reporterUnreachable": "Plus aucun destinataire de cette réponse ne peut être joint par e-mail. Clôturez le signalement sans répondre.",
+  "inbox.reports.subject": "Signalement : {category}",
+  "inbox.actions.assign_item": "Assigner un élément de la boîte de réception",
+  "inbox.actions.close_report": "Clôturer un signalement sans répondre",
+  "inbox.actions.reply_to_report": "Répondre à un signalement",
+  "inbox.reply.toMember": "Envoie la réponse par e-mail, en {language}, au membre qui a envoyé le signalement.",
+  "inbox.reply.toMembers": "Envoie la réponse par e-mail, en {language}, aux membres du compte dont le profil a envoyé le signalement, en nommant le profil.",
+  "inbox.reply.closes": "Clôture le signalement {displayId}.",
+  "inbox.notifications.reply": "Réponses à vos signalements"
+}

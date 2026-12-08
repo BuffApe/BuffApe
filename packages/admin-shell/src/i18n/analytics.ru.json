@@ -1,0 +1,23 @@
+{
+  "admin.rail.analytics": "Аналитика",
+  "admin.analytics.sub": "Сколько людей пользуются продуктом и как. Только числа: никто здесь не назван по имени.",
+  "admin.analytics.range": "С {from} по {to}",
+  "admin.analytics.aiUsage": "Использование ИИ и расходы",
+  "admin.analytics.active.title": "Активные люди",
+  "admin.analytics.active.day": "Сегодня",
+  "admin.analytics.active.week": "За 7 дней",
+  "admin.analytics.active.month": "За 30 дней",
+  "admin.analytics.active.daily": "Активные люди по дням",
+  "admin.analytics.active.counted": "{count, plural, =1 {Человек считается активным, когда приложение отправляет это событие:} one {Человек считается активным, когда приложение отправляет одно из этих событий:} few {Человек считается активным, когда приложение отправляет одно из этих событий:} many {Человек считается активным, когда приложение отправляет одно из этих событий:} other {Человек считается активным, когда приложение отправляет одно из этих событий:}}",
+  "admin.analytics.sessions.title": "Живые сессии",
+  "admin.analytics.sessions.count": "Сессии",
+  "admin.analytics.sessions.minutes": "Минуты",
+  "admin.analytics.sessions.average": "В среднем",
+  "admin.analytics.sessions.minutesEach": "по {minutes} мин",
+  "admin.analytics.sessions.daily": "Сессии по дням",
+  "admin.analytics.sessions.dailyMinutes": "Минуты по дням",
+  "admin.analytics.languages.title": "Язык",
+  "admin.analytics.languages.people": "Люди",
+  "admin.analytics.languages.share": "Доля активных людей",
+  "admin.analytics.languages.none": "За последние 30 дней активных не было."
+}

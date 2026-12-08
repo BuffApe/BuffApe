@@ -185,7 +185,9 @@ describe('the files ape writes', () => {
     const pnpm = JSON.parse(read('package.json') as string).packageManager.replace('pnpm@', '');
     const expected = agentFiles(config.agents, { config: 'buffcore.config.ts', pnpm, read });
     for (const [path, text] of Object.entries(expected)) expect(read(path), path).toBe(text);
-    expect(read('package.json')).toContain('ape agents check');
+    expect(JSON.parse(read('package.json') as string).scripts.lint).toBe(
+      'biome check . && ape lint',
+    );
     expect(read('.githooks/pre-merge-commit')).toContain('pnpm exec ape agents held ||');
   });
 });

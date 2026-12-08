@@ -2,11 +2,14 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Browser, Page } from 'playwright-core';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { runningCli } from './bundled.ts';
 import { launchBrowser } from './commands/prototype/browser.ts';
 import { FONT_SHEET, fontFaces } from './commands/ui/fonts.ts';
-import { builtPage, bundlePage, pageHtml, pageScript } from './commands/ui/page.ts';
+import { builtPage, bundlePage, pageChunk, pageHtml, pageScript } from './commands/ui/page.ts';
+
+// The run's one studio build stands in for bundling here (src/test/studio-page-setup.ts).
+vi.mock('esbuild', () => import('./test/studio-page-replay.ts'));
 
 async function serveStudio(page: Page, script: string, hostLocale?: string) {
   const reads: string[] = [];
@@ -15,6 +18,12 @@ async function serveStudio(page: Page, script: string, hostLocale?: string) {
     const path = new URL(route.request().url()).pathname;
     if (path === '/') return route.fulfill({ contentType: 'text/html', body: html });
     if (path === '/page.js') return route.fulfill({ contentType: 'text/javascript', body: script });
+    // Each language besides English is its own chunk, as the real server serves them.
+    if (path.startsWith('/chunks/'))
+      return route.fulfill({
+        contentType: 'text/javascript',
+        body: (await pageChunk(path.slice('/chunks/'.length))) ?? '',
+      });
     // The page's typefaces are public files, like the real server's /fonts/.
     if (path === FONT_SHEET) return route.fulfill({ contentType: 'text/css', body: fontFaces });
     if (path.startsWith('/fonts/'))

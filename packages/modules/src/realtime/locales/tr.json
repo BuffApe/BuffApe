@@ -1,0 +1,4 @@
+{
+  "realtime.errors.previewProfile": "Önizleme oturumu yalnızca bir test profili için olabilir.",
+  "realtime.errors.sessionEnded": "Bu oturum sona erdi. Yeni bir oturum başlatın."
+}

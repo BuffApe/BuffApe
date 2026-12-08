@@ -1,0 +1,4 @@
+{
+  "feedback.actions.close_item": "Fechar feedback",
+  "feedback.effects.close": "Marca um feedback como fechado. Ele continua na lista."
+}

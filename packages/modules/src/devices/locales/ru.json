@@ -1,0 +1,15 @@
+{
+  "devices.notifications.pinChanged": "PIN-код профилей изменён",
+  "devices.errors.deviceUnknown": "Это устройство больше не настроено. Настройте его заново.",
+  "devices.errors.profileNotOnDevice": "Этот профиль не может пользоваться этим устройством.",
+  "devices.errors.pairingCodeInvalid": "Этот код не работает. Проверьте его или попросите новый.",
+  "devices.errors.pinRequired": "Задайте PIN-код, прежде чем пользоваться режимом профилей.",
+  "devices.errors.pinInvalid": "{digits, plural, one {PIN-код состоит из # цифры.} few {PIN-код состоит из # цифр.} many {PIN-код состоит из # цифр.} other {PIN-код состоит из # цифры.}}",
+  "devices.errors.pinWrong": "Неверный PIN-код. {triesLeft, plural, one {Осталась # попытка.} few {Осталось # попытки.} many {Осталось # попыток.} other {Осталось # попытки.}}",
+  "devices.errors.gateLocked": "Слишком много попыток. Повторите через {seconds, plural, one {# секунду} few {# секунды} many {# секунд} other {# секунды}}.",
+  "devices.actions.remove_device": "Удалить устройство",
+  "devices.effects.removeDevice": "Устройство аккаунта {account} сразу перестаёт работать: его следующий запрос будет отклонён.",
+  "devices.effects.removeGone": "Это устройство уже удалено: больше ничего не изменится.",
+  "devices.effects.removeLive": "Открытый на нём активный сеанс завершится при следующем переподключении, в течение нескольких минут.",
+  "devices.undo.removeDevice": "Участник может снова настроить его в приложении."
+}

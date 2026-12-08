@@ -1,0 +1,18 @@
+{
+  "shell.prototype.title": "Commandes du prototype",
+  "shell.prototype.note": "Ce panneau appartient au prototype, pas à l’app.",
+  "shell.prototype.start": "Partir d’un état",
+  "shell.prototype.reset": "Réinitialiser l’état",
+  "shell.prototype.journeys": "Parcours",
+  "shell.prototype.play": "Lire",
+  "shell.prototype.step": "Étape {step} sur {total}",
+  "shell.prototype.next": "Suivant",
+  "shell.prototype.back": "Retour",
+  "shell.prototype.try": "Essayez vous-même",
+  "shell.prototype.takeOver": "Prendre la main",
+  "shell.prototype.from": "Depuis {state}",
+  "shell.prototype.look": "Apparence",
+  "shell.prototype.textSize": "Taille du texte",
+  "shell.prototype.open": "États et parcours",
+  "shell.prototype.close": "Fermer"
+}

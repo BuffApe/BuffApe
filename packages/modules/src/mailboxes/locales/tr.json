@@ -1,0 +1,17 @@
+{
+  "mailboxes.name": "Posta kutuları",
+  "mailboxes.status.line": "Bağlı posta kutuları",
+  "mailboxes.status.value": "{wanted} kutudan {connected} tanesi bağlı, {attention} tanesi ilgi bekliyor, {retrying} tanesi yeniden deniyor, {limited} tanesi sınırı aştı",
+  "mailboxes.reason.private": "Bu sunucu adı özel bir ağın içini gösteriyor, bu yüzden reddedildi.",
+  "mailboxes.reason.unresolved": "Bu sunucu adı bulunamadı. Nasıl yazıldığını kontrol edin.",
+  "mailboxes.reason.port": "Bu bağlantı noktası burada bir posta sunucusunun kullandığı bir bağlantı noktası değil.",
+  "mailboxes.reason.name": "Yazılanları kontrol edin: adres, sunucu adı, kullanıcı adı veya mesaj.",
+  "mailboxes.reason.timeout": "Posta sunucusunun yanıt vermesi çok uzun sürdü. Biraz sonra tekrar deneyin.",
+  "mailboxes.reason.login": "Posta sunucusu kullanıcı adını veya parolayı kabul etmedi.",
+  "mailboxes.reason.tls": "Bağlantı şifrelenmeli ve sunucunun sertifikası geçerli olmalıdır.",
+  "mailboxes.reason.limit": "Daha fazla posta kutusu bağlanamaz: sınıra ulaşıldı veya bu adres zaten bağlı.",
+  "mailboxes.reason.size": "Bu mesaj posta kutusunun boyut sınırını aşıyor.",
+  "mailboxes.reason.retrying": "Bağlantı kesildi. Arka plan işleyicisi yeniden deneyecek.",
+  "mailboxes.reason.uid_validity": "Klasör değişti. Okuma en yeni mesajlardan devam etti.",
+  "mailboxes.reason.unavailable": "Posta sunucusu bunu şu anda alamadı. Ayrıntıları kontrol edip tekrar deneyin."
+}

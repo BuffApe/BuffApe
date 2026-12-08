@@ -1,0 +1,6 @@
+{
+  "places.pair": "{extension} envia dados das pessoas para {host}.",
+  "places.details": "  Operado por {who}; campos: {fields}.",
+  "places.unspecified": "Indisponível no manifesto instalado",
+  "studio.loop.design.approveFailed": "Não foi possível registrar a aprovação. Tente de novo."
+}

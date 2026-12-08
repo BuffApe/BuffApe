@@ -1,0 +1,14 @@
+{
+  "inbox.errors.assigneeInvalid": "Essa pessoa não é um operador ativo, então não pode ser atribuída.",
+  "inbox.errors.reportClosed": "Alguém já fechou este relato. Abra-o de novo para ver como.",
+  "inbox.errors.tooManyReports": "Você já enviou {max, plural, one {# relato} other {# relatos}} nesta hora. Tente de novo mais tarde.",
+  "inbox.errors.reporterUnreachable": "Ninguém que receberia esta resposta pode mais receber e-mails. Feche o relato sem resposta.",
+  "inbox.reports.subject": "Relato: {category}",
+  "inbox.actions.assign_item": "Atribuir um item da caixa de entrada",
+  "inbox.actions.close_report": "Fechar um relato sem resposta",
+  "inbox.actions.reply_to_report": "Responder a um relato",
+  "inbox.reply.toMember": "Envia a resposta por e-mail, em {language}, ao membro que enviou o relato.",
+  "inbox.reply.toMembers": "Envia a resposta por e-mail, em {language}, aos membros da conta cujo perfil enviou o relato, citando o perfil.",
+  "inbox.reply.closes": "Fecha o relato {displayId}.",
+  "inbox.notifications.reply": "Respostas aos seus relatos"
+}

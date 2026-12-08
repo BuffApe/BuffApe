@@ -1,0 +1,17 @@
+{
+  "mailboxes.name": "Boîtes aux lettres",
+  "mailboxes.status.line": "Boîtes aux lettres connectées",
+  "mailboxes.status.value": "{connected} sur {wanted} connectées, {attention} à vérifier, {retrying} en nouvelle tentative, {limited} au-delà de la limite",
+  "mailboxes.reason.private": "Ce nom de serveur pointe vers un réseau privé : il est donc refusé.",
+  "mailboxes.reason.unresolved": "Ce nom de serveur est introuvable. Vérifiez son orthographe.",
+  "mailboxes.reason.port": "Ce port n’est pas utilisé par un serveur de messagerie ici.",
+  "mailboxes.reason.name": "Vérifiez ce qui a été saisi : l’adresse, le nom du serveur, le nom d’utilisateur ou le message.",
+  "mailboxes.reason.timeout": "Le serveur de messagerie a mis trop de temps à répondre. Réessayez dans un instant.",
+  "mailboxes.reason.login": "Le serveur de messagerie n’a pas accepté le nom d’utilisateur ou le mot de passe.",
+  "mailboxes.reason.tls": "La connexion doit être chiffrée et le certificat du serveur doit être valide.",
+  "mailboxes.reason.limit": "Impossible de connecter d’autres boîtes aux lettres : la limite est atteinte, ou cette adresse est déjà connectée.",
+  "mailboxes.reason.size": "Ce message dépasse la taille maximale de la boîte aux lettres.",
+  "mailboxes.reason.retrying": "La connexion a été interrompue. Le worker va réessayer.",
+  "mailboxes.reason.uid_validity": "Le dossier a changé. La lecture a repris à partir des messages les plus récents.",
+  "mailboxes.reason.unavailable": "Le serveur de messagerie n’a pas pu traiter cela pour le moment. Vérifiez les informations et réessayez."
+}

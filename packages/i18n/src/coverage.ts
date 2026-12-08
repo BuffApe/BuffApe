@@ -18,8 +18,8 @@ export interface StringCheck {
 /**
  * The one way to count strings (`ape i18n check` and Content › Translations both call it):
  * `merged` is every catalog merged per language (`mergeCatalogs`), `offered` the product's
- * `locales`. A regional language with no catalog of its own (`es-US`) is read from its base
- * language (`es`), as it is when the app runs.
+ * `locales`. A regional language is read as the app reads it: its base language (`es`), then
+ * the differences in its own catalog (`es-US`); `zh-CN` and `pt-BR` are the `zh` and `pt` base files.
  */
 export function checkStrings(
   merged: Record<string, Messages>,
@@ -28,7 +28,10 @@ export function checkStrings(
   const source = merged[SOURCE_LOCALE] ?? {};
   const locales = offered.filter((locale) => locale !== SOURCE_LOCALE);
   const translations = Object.fromEntries(
-    locales.map((l) => [l, merged[l] ?? merged[l.split('-')[0] as string] ?? {}]),
+    locales.map((l) => {
+      const base = l.split('-')[0] as string;
+      return [l, { ...(base !== l ? merged[base] : {}), ...merged[l] }];
+    }),
   );
   return {
     total: Object.keys(source).length,

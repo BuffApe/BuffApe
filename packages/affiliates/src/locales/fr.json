@@ -1,0 +1,20 @@
+{
+  "affiliates.actions.create_affiliate": "Créer un affilié",
+  "affiliates.actions.close_affiliate": "Clôturer un affilié",
+  "affiliates.actions.create_link": "Créer un lien d’affiliation",
+  "affiliates.actions.publish_terms": "Publier les conditions d’affiliation",
+  "affiliates.actions.register_client": "Enregistrer un client parrainé",
+  "affiliates.actions.approve_payout": "Approuver un versement d’affiliation",
+  "affiliates.effects.create_affiliate": "Crée une fiche d’affilié avec son adresse de contact.",
+  "affiliates.effects.close_affiliate": "Ferme l’affilié aux nouveaux parrainages et gains.",
+  "affiliates.effects.create_link": "Crée un lien d’affiliation balisé.",
+  "affiliates.effects.publish_terms": "Publie les taux et la durée configurés pour les futurs parrainages.",
+  "affiliates.effects.register_client": "Définit une seule fois le vendeur officiel de ce compte.",
+  "affiliates.errors.terms": "Publiez d’abord les conditions d’affiliation.",
+  "affiliates.errors.sellerExists": "Ce compte a déjà un vendeur officiel.",
+  "affiliates.errors.silent": "Le mode silencieux ne permet pas d’approuver les versements.",
+  "affiliates.csv.affiliate": "Affilié",
+  "affiliates.csv.month": "Mois",
+  "affiliates.csv.currency": "Devise",
+  "affiliates.csv.minorUnits": "Montant en unités mineures"
+}

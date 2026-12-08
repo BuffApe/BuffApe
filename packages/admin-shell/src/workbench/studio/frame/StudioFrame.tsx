@@ -85,6 +85,7 @@ function FrameTop({ props, layout }: { props: StudioFrameProps; layout: FrameLay
         places={props.places}
         page={props.page}
         settingsOpen={props.settingsOpen}
+        language={props.language}
         onGo={
           props.onGo &&
           ((to) => {

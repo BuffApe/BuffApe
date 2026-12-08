@@ -38,7 +38,7 @@ The prototype's `prototype/journeys.ts` mirrors this file: a base state, the act
 for each step, so the panel can play it and the tests can replay it. A journey that cannot be
 replayed is not a journey yet.
 
-The template starts with **First run** (correct a wrong password), **Your language** (Home →
-Settings → Spanish → Home), and **Messages and balance** (review activity, send to people who
+The template starts with **First run** (correct a wrong password), **Light and dark** (Home →
+Settings → Dark → Home), and **Messages and balance** (review activity, send to people who
 opted in, then add a credit). Replace them with the product's own as this file fills in.
 `prototype/seeds.ts` names their states.

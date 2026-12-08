@@ -147,9 +147,16 @@ describe('the CI a product made with ape create runs', () => {
     const runs: string[] = ci.steps.flatMap((step: { run?: string }) => step.run ?? []);
     expect(runs[0]).toBe('pnpm install --frozen-lockfile');
     expect(runs[1]).toBe('pnpm ape services up');
-    // The tests run, then (on a change branch) the change's checks and trailers (AO7).
-    expect(runs).toContain('pnpm test');
-    expect(runs.indexOf('pnpm test')).toBeLessThan(
+    // The quick check (lint, and the typecheck and tests of what changed since the base) runs,
+    // then (on a change branch) the change's checks and trailers (AO7). The full check runs only
+    // before a deployment.
+    expect(runs).toContain('pnpm check');
+    expect(runs.filter((run) => /pnpm (lint|typecheck|test|verify)$/.test(run))).toEqual([]);
+    expect(ci.env.TURBO_SCM_BASE).toBe(
+      // biome-ignore lint/suspicious/noTemplateCurlyInString: a literal GitHub Actions expression.
+      "${{ github.ref == 'refs/heads/main' && github.event.before || 'origin/main' }}",
+    );
+    expect(runs.indexOf('pnpm check')).toBeLessThan(
       runs.findIndex((run) => run.includes('ape change --check')),
     );
     // The addresses CI's checks use are the ones the services file publishes.

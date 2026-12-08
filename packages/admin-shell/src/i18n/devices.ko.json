@@ -1,0 +1,21 @@
+{
+  "admin.people.tabs.devices": "기기",
+  "admin.devices.sub": "멤버가 프로필 모드로 설정한 기기예요. 각 기기는 목록에 있는 프로필로만 작동하며, 제거하면 바로 멈춰요.",
+  "admin.devices.listLabel": "프로필 모드 기기",
+  "admin.devices.cols.device": "기기",
+  "admin.devices.cols.profiles": "사용 가능한 프로필",
+  "admin.devices.cols.paired": "설정",
+  "admin.devices.cols.lastSeen": "마지막 사용",
+  "admin.devices.cols.action": "작업",
+  "admin.devices.pairedBy": "설정한 사람: {name}",
+  "admin.devices.notUsed": "아직 사용 안 함",
+  "admin.devices.remove": "제거",
+  "admin.devices.removeNamed": "{name} 제거",
+  "admin.devices.empty": "프로필 모드 기기가 없어요. 멤버가 해당 기기의 앱에서 설정해요.",
+  "admin.devices.confirm.title": "{name}을(를) 제거할까요?",
+  "admin.devices.confirm.stops": "{name}은(는) 바로 작동을 멈춰요. 다음 요청부터 거부돼요.",
+  "admin.devices.confirm.profiles": "더 이상 {profiles}(으)로 작동할 수 없어요.",
+  "admin.devices.confirm.live": "열려 있는 실시간 세션은 다음에 다시 연결될 때, 몇 분 안에 끝나요.",
+  "admin.devices.confirm.undo": "멤버가 앱에서 다시 설정할 수 있어요.",
+  "admin.devices.confirm.done": "{name}을(를) 제거했어요."
+}

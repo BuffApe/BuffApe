@@ -1,0 +1,18 @@
+{
+  "studio.fresh.title": "Um olhar novo antes de salvar",
+  "studio.fresh.intro": "Um segundo agente leu o plano com olhos novos. Aproveite o que ajudar; Salvar funciona de qualquer jeito.",
+  "studio.fresh.running": "Um segundo agente está lendo esta etapa com olhos novos. Salvar funciona enquanto isso.",
+  "studio.fresh.none": "Um segundo agente leu esta etapa com olhos novos e não achou nada a acrescentar.",
+  "studio.fresh.take": "Aproveitar",
+  "studio.fresh.leave": "Deixar",
+  "studio.fresh.taken": "Aproveitado: seu agente vai incluir no plano",
+  "studio.fresh.busy": "Seu agente ainda está trabalhando. Aproveite de novo quando a rodada dele terminar.",
+  "studio.fresh.message": "Do olhar novo: {finding}",
+  "studio.fresh.turn": "{agent} · olhar novo · {seconds, plural, one {# segundo} other {# segundos}}",
+  "studio.fresh.setting.label": "Um olhar novo antes de Salvar",
+  "studio.fresh.setting.help": "Depois que seu agente muda Briefing, Plano, Jornadas ou Estrutura, um segundo agente lê a etapa e lista o que corrigir. Custa uma rodada a mais. Por enquanto só roda com o Claude Code; com Codex ou OpenCode não há.",
+  "studio.fresh.critique.title": "A crítica",
+  "studio.fresh.critique.running": "A crítica está rodando: um agente novo revisa as cenas que não desenhou.",
+  "studio.fresh.critique.done": "A crítica está escrita em",
+  "studio.fresh.critique.failed": "A crítica não terminou. Tire o snapshot completo de novo para rodá-la outra vez."
+}

@@ -1,0 +1,11 @@
+{
+  "profiles.actions.create_test_profile": "Criar um perfil de teste",
+  "profiles.errors.profilePaused": "Este perfil está pausado por enquanto. Pergunte a alguém da conta.",
+  "profiles.actions.pause_profile": "Pausar um perfil",
+  "profiles.actions.resume_profile": "Retomar um perfil",
+  "profiles.effects.pause": "O perfil {profile} está pausado: nenhum dispositivo pode agir como ele, e nenhuma nova sessão ao vivo começa para ele.",
+  "profiles.effects.kept": "Nada é excluído: as configurações e o histórico dele continuam.",
+  "profiles.effects.resume": "Os dispositivos da conta podem agir como o perfil {profile} de novo, na hora.",
+  "profiles.undo.pause": "Retome {profile} em Pessoas.",
+  "profiles.undo.resume": "Pause {profile} de novo em Pessoas."
+}

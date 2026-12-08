@@ -1,0 +1,8 @@
+{
+  "admin.preview.title": "Prévia do app",
+  "admin.preview.device": "Dispositivo",
+  "admin.preview.device.phone": "Celular",
+  "admin.preview.device.tablet": "Tablet",
+  "admin.preview.loading": "Abrindo a prévia",
+  "admin.preview.noApp": "A prévia precisa do endereço do app: passe appUrl para createAdmin."
+}

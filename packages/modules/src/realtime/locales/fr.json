@@ -1,0 +1,4 @@
+{
+  "realtime.errors.previewProfile": "Une session d’aperçu ne peut concerner qu’un profil de test.",
+  "realtime.errors.sessionEnded": "Cette session est terminée. Démarrez-en une nouvelle."
+}

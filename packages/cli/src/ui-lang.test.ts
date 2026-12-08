@@ -89,7 +89,23 @@ describe('the local studio language', () => {
     },
   );
 
-  it.each(['fr', 'ES', 'es-MX', ''])(
+  it.each([
+    ['ja', 'ja'],
+    ['zh-CN', 'zh'],
+    ['pt-BR', 'pt'],
+    ['ru', 'ru'],
+  ])('--lang %s opens the studio in %s, the terminal in English', async (lang, page) => {
+    vi.stubEnv('LC_ALL', 'es_ES.UTF-8');
+    const { create, script, log } = localUi();
+    const program = new Command();
+    addUiCommand(program);
+    await program.parseAsync(['node', 'ape', 'ui', '--lang', lang, '--no-open']);
+    await create.mock.calls[0]?.[0].script();
+    expect(script).toHaveBeenCalledWith(undefined, page);
+    expect(log).toHaveBeenCalledWith(expect.stringContaining('The studio is at'));
+  });
+
+  it.each(['de', 'ES', 'es-MX', 'fr-CA', ''])(
     'refuses unsupported language %j before loading the product',
     async (lang) => {
       vi.stubEnv('LC_ALL', 'en_US.UTF-8');
@@ -97,7 +113,7 @@ describe('the local studio language', () => {
       const program = new Command().exitOverride().configureOutput({ writeErr: () => {} });
       addUiCommand(program);
       await expect(program.parseAsync(['node', 'ape', 'ui', '--lang', lang])).rejects.toThrow(
-        'Use --lang en or --lang es.',
+        'Use --lang with en, zh-CN, ja, ko, es, fr, pt-BR, tr or ru.',
       );
       expect(project.findRoot).not.toHaveBeenCalled();
       expect(create).not.toHaveBeenCalled();

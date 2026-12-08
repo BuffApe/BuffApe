@@ -63,6 +63,7 @@ describe('a fix change from an error group', () => {
     const text = readFileSync(join(dir, written.file), 'utf8');
     expect(text).toContain('type: fix');
     expect(text).toContain(`error: ${ID}`);
+    expect(text).toContain('doneWhen:\n  - pnpm check\n');
     expect(text).toContain('- **Where:** POST /v1/billing/charge (api)');
     expect(text).toContain('- **How often:** 3 times, last at 2026-10-22T09:30:00.000Z');
     expect(text).toContain('- **Since:** 2026-10-20T08:00:00.000Z (release abc123)');

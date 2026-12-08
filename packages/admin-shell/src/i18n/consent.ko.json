@@ -1,0 +1,19 @@
+{
+  "admin.people.tabs.consent": "동의",
+  "admin.consent.sub": "멤버가 동의한 내용과 그 확인 방법이에요. 멤버는 앱에서 동의하거나 철회하며, 여기서는 아무것도 바꾸지 않아요.",
+  "admin.consent.listLabel": "동의 기록",
+  "admin.consent.cols.kind": "동의",
+  "admin.consent.cols.method": "확인 방법",
+  "admin.consent.cols.text": "읽은 문구",
+  "admin.consent.cols.given": "동의한 사람",
+  "admin.consent.cols.state": "상태",
+  "admin.consent.about": "대상: {name}",
+  "admin.consent.aboutAccount": "대상: 계정",
+  "admin.consent.version": "버전 {version}",
+  "admin.consent.method.test": "테스트(개발 전용)",
+  "admin.consent.method.seed": "샘플 데이터(시드)",
+  "admin.consent.given": "동의함",
+  "admin.consent.withdrawn": "철회됨",
+  "admin.consent.withdrawnBy": "{name}, {date}",
+  "admin.consent.empty": "아직 기록된 동의가 없어요."
+}

@@ -1,0 +1,8 @@
+{
+  "admin.preview.title": "앱 미리보기",
+  "admin.preview.device": "기기",
+  "admin.preview.device.phone": "휴대폰",
+  "admin.preview.device.tablet": "태블릿",
+  "admin.preview.loading": "미리보기를 여는 중",
+  "admin.preview.noApp": "미리보기에는 앱 주소가 필요해요. createAdmin에 appUrl을 넘기세요."
+}

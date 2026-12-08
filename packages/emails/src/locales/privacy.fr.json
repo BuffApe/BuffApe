@@ -1,0 +1,18 @@
+{
+  "emails.privacyExportReady.subject": "Vos données {product} sont prêtes à être téléchargées",
+  "emails.privacyExportReady.intro": "Un export des données de votre compte est prêt.",
+  "emails.privacyExportReady.download": "Téléchargez-le depuis la page Confidentialité de votre compte, en étant connecté : {link}",
+  "emails.privacyExportReady.days": "Il y reste disponible pendant {days, plural, one {# jour} other {# jours}}.",
+  "emails.privacyExportReady.members": "Seuls les membres de votre compte peuvent le télécharger.",
+  "emails.privacyDeletionAsked.subjectAccount": "Votre compte {product} va être supprimé",
+  "emails.privacyDeletionAsked.subjectProfile": "Le profil de {name} dans {product} va être supprimé",
+  "emails.privacyDeletionAsked.introAccount": "Nous avons reçu une demande de suppression de votre compte et de tout son contenu.",
+  "emails.privacyDeletionAsked.introProfile": "Nous avons reçu une demande de suppression du profil de {name} et de tout son contenu.",
+  "emails.privacyDeletionAsked.when": "Il sera supprimé le {when}. D’ici là, il est en pause.",
+  "emails.privacyDeletionAsked.cancel": "Vous avez changé d’avis ? Annulez avant cette date depuis la page Confidentialité de votre compte : {link}",
+  "emails.privacyDeletionDone.subjectAccount": "Votre compte {product} a été supprimé",
+  "emails.privacyDeletionDone.subjectProfile": "Le profil de {name} a été supprimé de {product}",
+  "emails.privacyDeletionDone.introAccount": "Comme demandé, nous avons supprimé votre compte et tout son contenu.",
+  "emails.privacyDeletionDone.introProfile": "Comme demandé, nous avons supprimé le profil de {name} et tout son contenu.",
+  "emails.privacyDeletionDone.totals": "Les totaux d’utilisation sont conservés, mais rien n’y indique à qui ils appartenaient."
+}

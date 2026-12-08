@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { dirname, join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { type CatalogProblem, checkStrings, type Messages } from '@buffcore/i18n';
-import { englishFiles, localeFileFor, readCatalog } from './catalog-files.ts';
+import { englishFiles, readLanguage } from './catalog-files.ts';
 
 /**
  * The screens' strings, for `ape i18n check`. One rule finds them: a product's admin and app are
@@ -60,7 +60,7 @@ async function surfaceCatalog(dir: string, locales: readonly string[]) {
     const file = join(folder, name);
     Object.assign(catalog.en, (await import(pathToFileURL(file).href)).default);
     for (const locale of locales.filter((l) => l !== 'en'))
-      catalog[locale] = { ...catalog[locale], ...(await readCatalog(localeFileFor(file, locale))) };
+      catalog[locale] = { ...catalog[locale], ...(await readLanguage(file, locale)) };
   }
   return catalog;
 }
@@ -83,8 +83,7 @@ async function shellKeys(dir: string, shell: string, locales: readonly string[])
   for (const [file, english] of files) {
     for (const key of english) keys.en?.add(key);
     for (const locale of locales.filter((l) => l !== 'en'))
-      for (const key of Object.keys(await readCatalog(localeFileFor(file, locale))))
-        keys[locale]?.add(key);
+      for (const key of Object.keys(await readLanguage(file, locale))) keys[locale]?.add(key);
   }
   return keys;
 }

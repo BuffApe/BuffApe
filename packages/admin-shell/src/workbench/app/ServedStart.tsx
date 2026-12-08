@@ -5,6 +5,7 @@ import { StartPage } from '../studio/loop/StartPage.tsx';
 import { usePlanningDraft } from '../studio/loop/usePlanningDraft.ts';
 import type { StudioActions } from './actions.ts';
 import { LevelChoiceContext } from './level-choice.tsx';
+import { useStartFiles } from './start-files.ts';
 
 type Props = {
   state: StudioState;
@@ -17,14 +18,22 @@ export function ServedStart({ state, actions, onStep, onLevel }: Props) {
   const t = useT();
   const levelChoice = useContext(LevelChoiceContext) ?? undefined;
   const { send } = usePlanningDraft({ state, actions, onStep, page: 'brief' });
+  const files = useStartFiles(actions.startSources);
   return (
     <StartPage
       name={state.product.name}
       level={levelChoice ? levelChoice.effective : state.effectiveLevel}
       levelChoice={levelChoice}
       onLevel={onLevel}
+      idea={files.idea}
+      files={files.view}
       onStart={
-        send && ((idea, name) => send(name ? t('studio.start.namedIdea', { idea, name }) : idea))
+        send &&
+        ((idea, name) => {
+          send(name ? t('studio.start.namedIdea', { idea, name }) : idea);
+          // The server removes the idea only once the brief's chat exists, so a failed send keeps it.
+          void actions.startSources?.started().catch(() => undefined);
+        })
       }
     />
   );

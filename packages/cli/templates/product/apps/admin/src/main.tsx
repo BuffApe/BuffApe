@@ -11,8 +11,7 @@ import { createRoot } from 'react-dom/client';
 import product from '../../../buffcore.config.ts';
 import { theme } from '../../../design/theme.ts';
 import { extensions } from './extensions.gen.ts';
-import en from './i18n/en.ts';
-import es from './i18n/es.json' with { type: 'json' };
+import { messages } from './i18n/catalogs.gen.ts';
 
 // The server's addresses and environment, read when the console starts (`/console.json`), so one
 // build runs anywhere; in development, these.
@@ -22,7 +21,7 @@ const options = await withConsoleSettings<AdminOptions>({
   product,
   theme,
   environment: import.meta.env.DEV ? 'development' : 'production',
-  catalogs: [{ en, es }],
+  catalogs: [messages],
   // The extensions' sections, after {{name}}'s own (`ape add` writes the list).
   extensions,
   // Add sections here: { key, label, items: [{ key, path, label, icon, roles, screen }] } (the ape-admin-screen skill)

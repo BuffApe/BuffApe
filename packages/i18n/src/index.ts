@@ -17,15 +17,30 @@ export {
   formatRelativeTime,
 } from './format.ts';
 export {
-  coreCatalog,
   createI18n,
   type I18nOptions,
   type T,
   type Translator,
   validationErrors,
 } from './i18n.ts';
+export { coreLanguages } from './lang/index.ts';
+export {
+  CONSOLE_LANGUAGES,
+  type ConsoleLanguage,
+  fileCode,
+  keyedLanguages,
+  type LanguageLoaders,
+  type LanguageSwitch,
+  languageName,
+  languagesWithStrings,
+  loadLanguage,
+  personLanguage,
+  shownCode,
+  switchLanguage,
+} from './languages.ts';
 export {
   baseLanguage,
+  CJK_PSEUDO_LOCALE,
   fallbackChain,
   isRtl,
   matchLocale,

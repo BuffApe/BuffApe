@@ -1,0 +1,11 @@
+{
+  "gateway.errors.invalidKey": "Нужен рабочий ключ шлюза, переданный как Authorization: Bearer и далее сам ключ. Ключ отсутствует, неизвестен, отозван, истёк или не является ключом шлюза.",
+  "gateway.errors.invalidRequest": "Недопустимый запрос: {problem}.",
+  "gateway.errors.modelNotFound": "Модели {model} здесь нет. Укажите одну из GET /v1/gateway/models в виде provider/model.",
+  "gateway.errors.modelNotAllowed": "Ни одна из указанных моделей не может здесь ответить на этот запрос: {reasons}.",
+  "gateway.errors.modelResting": "Указанные модели отдыхают после превышения лимита запросов или ошибки сервера. Повторите через минуту.",
+  "gateway.errors.modelFailed": "Модель не смогла завершить ответ: {reason}.",
+  "gateway.errors.switchedOff": "ИИ-шлюз пока отключён. Повторите позже.",
+  "gateway.errors.dailyCap": "ИИ-шлюз достиг дневного лимита расходов. Он снова откроется завтра (UTC).",
+  "gateway.switches.ai.gateway": "Вызовы из других приложений через OpenAI-совместимую точку доступа ИИ-шлюза."
+}

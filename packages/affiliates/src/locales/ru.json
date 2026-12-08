@@ -1,0 +1,20 @@
+{
+  "affiliates.actions.create_affiliate": "Создать партнёра",
+  "affiliates.actions.close_affiliate": "Закрыть партнёра",
+  "affiliates.actions.create_link": "Создать партнёрскую ссылку",
+  "affiliates.actions.publish_terms": "Опубликовать условия партнёрской программы",
+  "affiliates.actions.register_client": "Зарегистрировать привлечённого клиента",
+  "affiliates.actions.approve_payout": "Одобрить выплату партнёру",
+  "affiliates.effects.create_affiliate": "Создаёт запись о партнёре с его контактным адресом.",
+  "affiliates.effects.close_affiliate": "Закрывает партнёру новые привлечения и начисления.",
+  "affiliates.effects.create_link": "Создаёт партнёрскую ссылку с меткой.",
+  "affiliates.effects.publish_terms": "Публикует настроенные ставки и срок для будущих привлечений.",
+  "affiliates.effects.register_client": "Один раз задаёт продавца этого аккаунта.",
+  "affiliates.errors.terms": "Сначала опубликуйте условия партнёрской программы.",
+  "affiliates.errors.sellerExists": "У этого аккаунта уже есть продавец.",
+  "affiliates.errors.silent": "В тихом режиме одобрять выплаты нельзя.",
+  "affiliates.csv.affiliate": "Партнёр",
+  "affiliates.csv.month": "Месяц",
+  "affiliates.csv.currency": "Валюта",
+  "affiliates.csv.minorUnits": "Сумма в минимальных единицах валюты"
+}

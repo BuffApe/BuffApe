@@ -1,0 +1,23 @@
+{
+  "admin.rail.analytics": "分析",
+  "admin.analytics.sub": "有多少人在使用产品，以及如何使用。这里只有数量，不显示任何人的名字。",
+  "admin.analytics.range": "{from} 至 {to}",
+  "admin.analytics.aiUsage": "AI 用量与费用",
+  "admin.analytics.active.title": "活跃人数",
+  "admin.analytics.active.day": "今天",
+  "admin.analytics.active.week": "最近 7 天",
+  "admin.analytics.active.month": "最近 30 天",
+  "admin.analytics.active.daily": "每日活跃人数",
+  "admin.analytics.active.counted": "{count, plural, other {当应用发送以下任一事件时，此人即计为活跃：}}",
+  "admin.analytics.sessions.title": "实时会话",
+  "admin.analytics.sessions.count": "会话",
+  "admin.analytics.sessions.minutes": "分钟",
+  "admin.analytics.sessions.average": "平均",
+  "admin.analytics.sessions.minutesEach": "每次 {minutes} 分钟",
+  "admin.analytics.sessions.daily": "每日会话数",
+  "admin.analytics.sessions.dailyMinutes": "每日分钟数",
+  "admin.analytics.languages.title": "语言",
+  "admin.analytics.languages.people": "人数",
+  "admin.analytics.languages.share": "活跃人数占比",
+  "admin.analytics.languages.none": "最近 30 天内没有人活跃。"
+}

@@ -1,4 +1,15 @@
-import { type Catalog, createI18n, isRtl, PSEUDO_LOCALES, type T } from '@buffcore/i18n';
+import {
+  type Catalog,
+  CJK_PSEUDO_LOCALE,
+  CONSOLE_LANGUAGES,
+  coreLanguages,
+  createI18n,
+  isRtl,
+  loadLanguage,
+  matchLocale,
+  PSEUDO_LOCALES,
+  type T,
+} from '@buffcore/i18n';
 import { I18nProvider, useLocale } from '@buffcore/i18n/react';
 import { ApiCallError, createClient } from '@buffcore/sdk';
 import { QueryClient, QueryClientProvider } from '@buffcore/sdk/react';
@@ -7,6 +18,7 @@ import { QueryCache } from '@tanstack/react-query';
 import {
   type ComponentType,
   type ReactElement,
+  useCallback,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -30,10 +42,12 @@ import { builderSwitches, type Environment } from './components/EnvBadge.tsx';
 import { coreSections, overviewSection } from './core-sections.ts';
 import { designFontCss } from './design-fonts.ts';
 import { type AdminExtension, inRailOrder, withExtensions } from './extensions.ts';
-import { adminCatalog } from './i18n/index.ts';
+import { adminEnglish } from './i18n/english.ts';
+import { adminLanguages } from './i18n/lang/index.ts';
 import { type AdminSection, placeScreens } from './registry.ts';
 import type { ApprovalEvidenceProps } from './screens/approvals/types.ts';
 import { SessionGate } from './session.tsx';
+import { useMemberLanguage } from './shell/member-language.ts';
 import { PHONE_BELOW, useNarrow } from './use-narrow.ts';
 
 export interface AdminOptions {
@@ -115,9 +129,16 @@ export function createAdmin(options: AdminOptions): () => ReactElement {
   const themeChoices = [themes.neutral, themes.soft, productTheme].filter(
     (th, i, all) => all.findIndex((x) => x.key === th.key) === i,
   );
-  const locales = dev ? [...new Set(['en', 'es', ...product.locales, ...PSEUDO_LOCALES])] : ['en'];
+  // A person reads the console in any of its languages: the one they chose, else their browser's.
+  // `en-XC` is chosen by saving it (and by the scenes), not offered in the switches' list.
+  const pseudo = dev ? PSEUDO_LOCALES : [];
+  const locales = [...new Set([...CONSOLE_LANGUAGES, ...(dev ? product.locales : []), ...pseudo])];
+  const choosable = dev ? [...locales, CJK_PSEUDO_LOCALE] : locales;
   const savedLocale = stored.get('locale');
-  const initialLocale = dev && savedLocale && locales.includes(savedLocale) ? savedLocale : 'en';
+  const initialLocale =
+    savedLocale && choosable.includes(savedLocale)
+      ? savedLocale
+      : matchLocale(globalThis.navigator?.languages, CONSOLE_LANGUAGES);
 
   const extras = {
     contentKinds: options.contentKinds ?? {},
@@ -130,15 +151,16 @@ export function createAdmin(options: AdminOptions): () => ReactElement {
     overview: options.overview ?? [],
     ...(options.appUrl ? { appUrl: options.appUrl } : {}),
   };
+  // The extensions' strings; `homeScreens` checks them against the product's sections.
+  const extended = withExtensions([], options.extensions ?? []);
   const translator = createI18n({
-    catalogs: [
-      adminCatalog,
-      ...(options.extensions ?? []).flatMap((e) => (e.catalog ? [e.catalog] : [])),
-      ...(options.catalogs ?? []),
-    ],
+    catalogs: [{ en: adminEnglish }, ...extended.catalogs, ...(options.catalogs ?? [])],
     pseudo: dev,
-    locale: initialLocale,
+    // English until the chosen language arrives: never a key on the first paint.
+    locale: 'en',
   });
+  const showLanguage = (locale: string) =>
+    loadLanguage(translator, locale, [coreLanguages, adminLanguages, ...extended.languages]);
   const screens = homeScreens(options, translator.forLocale(initialLocale));
   const screenAt = (path: string) => screens.find((s) => s.path === path)?.id;
   const api = createClient({
@@ -197,6 +219,12 @@ export function createAdmin(options: AdminOptions): () => ReactElement {
       return dev && saved && themeChoices.some((th) => th.key === saved) ? saved : productTheme.key;
     });
     const [locale, setLocaleState] = useState(initialLocale);
+    useEffect(() => void showLanguage(initialLocale), []);
+    const showMember = useCallback((next: string) => {
+      setLocaleState(next);
+      void showLanguage(next);
+    }, []);
+    useMemberLanguage(queryClient, meKey, showMember);
     const narrow = useNarrow(PHONE_BELOW);
     const [railCollapsed, setRail] = useState(() =>
       railStartsCollapsed(stored.get('rail'), narrow),
@@ -229,7 +257,7 @@ export function createAdmin(options: AdminOptions): () => ReactElement {
       setLocale: (next) => {
         stored.set('locale', next);
         setLocaleState(next);
-        void translator.instance.changeLanguage(next);
+        void showLanguage(next);
       },
       locales,
       theme,

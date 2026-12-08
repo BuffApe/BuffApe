@@ -1,0 +1,13 @@
+{
+  "emails.flagPage.subject": "安全标记 {displayId}：{severity, select, high {高} medium {中} other {低}}严重性",
+  "emails.flagPage.subjectAgain": "仍未处理：安全标记 {displayId}",
+  "emails.flagPage.intro": "{product} 中提出了安全标记 {displayId}，严重性为{severity, select, high {高} medium {中} other {低}}。请立即查看。",
+  "emails.flagPage.introAgain": "安全标记 {displayId} 仍未处理。已有 {minutes, plural, other {# 分钟}}无人打开、分配或决定。",
+  "emails.flagPage.open": "在管理控制台中打开：{link}",
+  "emails.flagPage.noDetails": "此电子邮件特意不包含详细信息，详细信息保留在管理控制台中。",
+  "emails.reportReply.subject": "您在 {product} 的报告收到了回复",
+  "emails.reportReply.subjectProfile": "{name} 在 {product} 的报告收到了回复",
+  "emails.reportReply.intro": "感谢您报告 {product} 中的问题。以下是我们的回复：",
+  "emails.reportReply.introProfile": "{name} 从一台共享设备报告了 {product} 中的问题。以下是我们的回复：",
+  "emails.reportReply.again": "如果再遇到其他问题，请再次从应用中报告。"
+}

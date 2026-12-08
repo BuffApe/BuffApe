@@ -14,6 +14,9 @@ import {
 } from './commands/ui/server.ts';
 import { Stack } from './commands/ui/stack.ts';
 
+// The run's one studio build stands in for bundling here (src/test/studio-page-setup.ts).
+vi.mock('esbuild', () => import('./test/studio-page-replay.ts'));
+
 const viewer: Viewer = {
   name: 'Rae Reviewer',
   email: 'rae@example.test',

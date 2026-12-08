@@ -1,0 +1,12 @@
+{
+  "feedback.admin.rail": "フィードバック",
+  "feedback.admin.title": "フィードバック",
+  "feedback.admin.listLabel": "メンバーからのフィードバック",
+  "feedback.admin.cols.sent": "送信日時",
+  "feedback.admin.cols.text": "フィードバック",
+  "feedback.admin.cols.status": "ステータス",
+  "feedback.admin.open": "未対応",
+  "feedback.admin.closed": "対応済み",
+  "feedback.admin.close": "閉じる",
+  "feedback.admin.empty": "フィードバックはまだありません。"
+}

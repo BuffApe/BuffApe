@@ -64,6 +64,27 @@ it.each(['app', 'migration', 'server', 'ready'])(
   },
 );
 
+it.each(['server', 'ready'])(
+  'runs the close step after %s setup fails, before the database drops',
+  async (stage) => {
+    const error = new Error(`${stage} failed`);
+    if (stage === 'server') vi.mocked(createServer).mockRejectedValueOnce(error);
+    if (stage === 'ready') ready.mockRejectedValueOnce(error);
+    const order: string[] = [];
+    const closeMore = vi.fn(async () => {
+      order.push('close step');
+      throw new Error('close step failed too');
+    });
+    drop.mockImplementationOnce(async () => {
+      order.push('drop');
+    });
+    await expect(createTestApp({ modules: [], close: closeMore })).rejects.toBe(error);
+    expect(closeMore).toHaveBeenCalledOnce();
+    expect(order).toEqual(['close step', 'drop']);
+    expect(close).toHaveBeenCalledOnce();
+  },
+);
+
 it.each(['server', 'redis', 'app', 'disconnect'])(
   'still drops the database if %s cleanup fails',
   async (stage) => {

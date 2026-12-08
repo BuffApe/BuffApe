@@ -3286,6 +3286,7 @@
         "approval",
         "hosted",
         "identity",
+        "locale",
         "merge",
         "mergeServer",
         "mergeSignal",

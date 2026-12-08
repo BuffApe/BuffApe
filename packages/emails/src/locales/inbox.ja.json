@@ -1,0 +1,13 @@
+{
+  "emails.flagPage.subject": "安全フラグ {displayId}：重大度 {severity, select, high {高} medium {中} other {低}}",
+  "emails.flagPage.subjectAgain": "未対応：安全フラグ {displayId}",
+  "emails.flagPage.intro": "{product} で安全フラグ {displayId} が立てられました。重大度は{severity, select, high {高} medium {中} other {低}}です。今すぐ確認してください。",
+  "emails.flagPage.introAgain": "安全フラグ {displayId} はまだ未対応です。{minutes, plural, other {# 分}}間、だれも開いておらず、担当者の割り当ても判断もされていません。",
+  "emails.flagPage.open": "管理コンソールで開く：{link}",
+  "emails.flagPage.noDetails": "このメールには意図的に詳細を記載していません。詳細は管理コンソールにあります。",
+  "emails.reportReply.subject": "{product} でのご報告への返信",
+  "emails.reportReply.subjectProfile": "{product} での {name} さんのご報告への返信",
+  "emails.reportReply.intro": "{product} の問題をご報告いただき、ありがとうございます。返信は次のとおりです：",
+  "emails.reportReply.introProfile": "{name} さんが共有デバイスから {product} の問題を報告しました。返信は次のとおりです：",
+  "emails.reportReply.again": "ほかにも問題があれば、もう一度アプリからご報告ください。"
+}

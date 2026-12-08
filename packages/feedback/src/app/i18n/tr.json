@@ -1,0 +1,9 @@
+{
+  "feedback.app.title": "Geri bildirim gönderin",
+  "feedback.app.back": "Geri",
+  "feedback.app.intro": "Ekibe neyin işe yaradığını, neyin yaramadığını veya sırada ne görmek istediğinizi anlatın.",
+  "feedback.app.label": "Geri bildiriminiz",
+  "feedback.app.help": "Yalnızca ekip okur.",
+  "feedback.app.send": "Gönder",
+  "feedback.app.sent": "Teşekkür ederiz. Geri bildiriminiz ekibe ulaştı."
+}

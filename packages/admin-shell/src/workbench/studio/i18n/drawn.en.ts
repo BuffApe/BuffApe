@@ -16,6 +16,11 @@ export default {
   'studio.drawn.attachments': 'Attached before sending',
   'studio.drawn.image': 'Image: {name}',
   'studio.drawn.voice': 'Voice note: {name}',
+  'studio.drawn.file': 'File for plan/sources/: {name}',
+  'studio.drawn.sourcesFiles':
+    'plan/sources/ holds at most {max} files; these are {count}. Remove some and send again.',
+  'studio.drawn.sourcesBytes':
+    'These files are more than {max} MB together; plan/sources/ holds at most {max} MB.',
   'studio.drawn.remove': 'Remove {name}',
   'studio.drawn.tooMany': 'Too many attachments. Remove one before adding another.',
   'studio.drawn.notImage': 'That file is not an image. Choose an image or a voice note.',

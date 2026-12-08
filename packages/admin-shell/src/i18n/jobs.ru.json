@@ -1,0 +1,22 @@
+{
+  "admin.jobs.title": "Сбойные задачи",
+  "admin.jobs.sub": "Фоновая работа сервера, которая не удалась после повторных попыток. Запустите её снова, когда причина устранена, или отбросьте.",
+  "admin.jobs.keep": "Сбойная задача ждёт здесь {days, number} дн. после последней попытки, затем отбрасывается. Раньше — если данные человека, к которому она относится, удалены.",
+  "admin.jobs.cols.job": "Задача",
+  "admin.jobs.cols.error": "Последняя ошибка",
+  "admin.jobs.cols.failed": "Сбой",
+  "admin.jobs.cols.decide": "Решение",
+  "admin.jobs.tries": "{count, plural, one {Запущена # раз} few {Запущена # раза} many {Запущена # раз} other {Запущена # раза}}",
+  "admin.jobs.noError": "Ошибка не записана.",
+  "admin.jobs.dropsOn": "Отбросится {date}",
+  "admin.jobs.retry": "Запустить снова",
+  "admin.jobs.retryNamed": "Запустить снова: {name}",
+  "admin.jobs.drop": "Отбросить",
+  "admin.jobs.dropNamed": "Отбросить: {name}",
+  "admin.jobs.empty": "Сбойных задач нет. Каждая завершилась или ещё повторяется.",
+  "admin.jobs.ask.retry.title": "Запустить «{name}» снова?",
+  "admin.jobs.ask.retry.change": "Задача запустится сейчас, попытки начнутся заново. Если снова не удастся, она вернётся сюда.",
+  "admin.jobs.ask.drop.title": "Отбросить «{name}»?",
+  "admin.jobs.ask.drop.change": "Задача не запустится и уйдёт из списка.",
+  "admin.jobs.ask.drop.undo": "Это нельзя отменить: то, что она должна была сделать, не произойдёт."
+}

@@ -1,0 +1,20 @@
+{
+  "core.errors.validationFailed": "有些信息需要修改。",
+  "core.errors.unauthenticated": "请先登录再继续。",
+  "core.errors.forbidden": "你无权访问这里。",
+  "core.errors.ruleRefused": "有一条规则拒绝了此操作。所有者在管理控制台中设置规则。",
+  "core.errors.notFound": "没有找到。",
+  "core.errors.conflict": "你操作期间内容已更改。请重新加载后再试。",
+  "core.errors.rateLimited": "尝试次数过多。请稍等片刻再试。",
+  "core.errors.twoFactorRequired": "请开启两步登录后再使用管理控制台。",
+  "core.errors.badRequest": "无法读取该请求。",
+  "core.errors.internal": "我们这边出了点问题。请稍后再试。",
+  "core.mail.invalidListUnsubscribe": "请输入有效的 HTTPS 退订网址。",
+  "core.addressGuard.private": "请使用本服务可以连接的公网地址主机。",
+  "core.addressGuard.unresolved": "没有找到该主机的可用地址。",
+  "core.addressGuard.port": "这里不允许使用该端口。",
+  "core.addressGuard.name": "请输入纯主机名或 IP 地址。",
+  "core.addressGuard.timeout": "主机查询耗时过长，请稍后再试。",
+  "core.addressGuard.scheme": "该地址使用的协议在这里不允许，或比来源页面的协议更不安全。",
+  "core.addressGuard.redirects": "该地址的重定向次数过多。"
+}

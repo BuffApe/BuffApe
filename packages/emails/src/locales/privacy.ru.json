@@ -1,0 +1,18 @@
+{
+  "emails.privacyExportReady.subject": "Ваши данные {product} готовы к скачиванию",
+  "emails.privacyExportReady.intro": "Экспорт данных вашего аккаунта готов.",
+  "emails.privacyExportReady.download": "Скачайте его на странице конфиденциальности вашего аккаунта, выполнив вход: {link}",
+  "emails.privacyExportReady.days": "Он будет доступен {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}.",
+  "emails.privacyExportReady.members": "Скачать его могут только участники вашего аккаунта.",
+  "emails.privacyDeletionAsked.subjectAccount": "Ваш аккаунт {product} будет удалён",
+  "emails.privacyDeletionAsked.subjectProfile": "Профиль {name} в {product} будет удалён",
+  "emails.privacyDeletionAsked.introAccount": "Нас попросили удалить ваш аккаунт и всё, что в нём есть.",
+  "emails.privacyDeletionAsked.introProfile": "Нас попросили удалить профиль {name} и всё, что в нём есть.",
+  "emails.privacyDeletionAsked.when": "Он будет удалён {when}. До этого он приостановлен.",
+  "emails.privacyDeletionAsked.cancel": "Передумали? Отмените удаление до этого срока на странице конфиденциальности вашего аккаунта: {link}",
+  "emails.privacyDeletionDone.subjectAccount": "Ваш аккаунт {product} удалён",
+  "emails.privacyDeletionDone.subjectProfile": "Профиль {name} удалён из {product}",
+  "emails.privacyDeletionDone.introAccount": "По вашей просьбе мы удалили ваш аккаунт и всё, что в нём было.",
+  "emails.privacyDeletionDone.introProfile": "По вашей просьбе мы удалили профиль {name} и всё, что в нём было.",
+  "emails.privacyDeletionDone.totals": "Общая статистика использования сохраняется, но в ней нет ничего, что указывало бы, чья она."
+}

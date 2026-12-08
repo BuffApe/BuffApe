@@ -2,7 +2,7 @@
 // set review: compare, remove, send back, publish, roll back.
 import { route } from '@buffcore/contracts';
 import type { InboxItem } from '@buffcore/contracts/inbox';
-import { formatDateTime } from '@buffcore/i18n';
+import { CONSOLE_LANGUAGES, formatDateTime } from '@buffcore/i18n';
 import { useAction } from '@buffcore/sdk/react';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
@@ -821,6 +821,10 @@ describe('Inbox in other languages', () => {
       'English',
       'Spanish',
       'español',
+      // The console's languages, each named in its own words.
+      ...CONSOLE_LANGUAGES.map(
+        (code) => new Intl.DisplayNames([code], { type: 'language' }).of(code) ?? code,
+      ),
       'IN-REV01',
       'IN-ALR01',
       'CS-0001',

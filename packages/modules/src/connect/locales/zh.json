@@ -1,0 +1,17 @@
+{
+  "connect.actions.create_key": "创建 API 或 AI 网关密钥",
+  "connect.actions.revoke_key": "撤销 API 或 AI 网关密钥",
+  "connect.actions.create_client": "注册 AI 客户端",
+  "connect.actions.revoke_client": "撤销 AI 客户端",
+  "connect.actions.revoke_my_ai_client": "断开自己的 AI 客户端",
+  "connect.actions.create_my_key": "创建自己的 API 密钥",
+  "connect.actions.revoke_my_key": "撤销自己的 API 密钥",
+  "connect.actions.approve_my_ask": "批准自己待处理的操作",
+  "connect.actions.decline_my_ask": "拒绝自己待处理的操作",
+  "connect.errors.webhookDeliveryFailed": "Webhook 投递失败",
+  "connect.errors.httpsRequired": "已拒绝向 {host} 投递 Webhook：必须使用 HTTPS。",
+  "connect.errors.publicAddressRequired": "已拒绝向 {host} 投递 Webhook：地址必须是公网地址（仅开发环境的 HTTP 可使用环回地址）。",
+  "connect.errors.urlCredentials": "已拒绝向 {host} 投递 Webhook：禁止在 URL 中包含凭据。",
+  "connect.errors.apiKeyInvalid": "此密钥在这里无效。它可能已被撤销或过期，或者用于 API 的其他部分。",
+  "connect.errors.tokenInvalid": "此登录已结束或已被撤销。请从应用的设置中重新连接。"
+}

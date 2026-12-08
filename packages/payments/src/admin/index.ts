@@ -4,6 +4,7 @@ import { defineAdminExtension } from '@buffcore/admin-shell';
 import { listSubscriptions } from '../contract.ts';
 import en from './i18n/en.ts';
 import es from './i18n/es.json' with { type: 'json' };
+import { adminLanguages } from './i18n/lang/index.ts';
 import { PaymentsScreen } from './PaymentsScreen.tsx';
 
 export { PaymentsScreen } from './PaymentsScreen.tsx';
@@ -31,4 +32,5 @@ export default defineAdminExtension({
     },
   ],
   catalog,
+  languages: adminLanguages,
 });

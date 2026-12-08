@@ -33,24 +33,24 @@ export const journeys: readonly PrototypeJourney<State, Screen, Action>[] = [
   },
   {
     key: 'j2',
-    title: 'prototype.journey.language',
+    title: 'prototype.journey.display',
     role: 'prototype.role.member',
     base: 'home',
     steps: [
       {
         screen: 'settings',
-        caption: 'prototype.journey.language.one',
+        caption: 'prototype.journey.display.one',
         actions: [{ type: 'go', screen: 'settings' }],
       },
       {
         screen: 'settings',
-        caption: 'prototype.journey.language.two',
+        caption: 'prototype.journey.display.two',
         actions: [],
-        look: { locale: 'es' },
+        look: { mode: 'dark' },
       },
       {
         screen: 'home',
-        caption: 'prototype.journey.language.three',
+        caption: 'prototype.journey.display.three',
         actions: [{ type: 'go', screen: 'home' }],
       },
     ],

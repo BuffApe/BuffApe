@@ -12,6 +12,7 @@ import { useChatRead, useEcho } from './chat-session.ts';
 import { useChatTarget } from './chat-target.ts';
 import { useQuestionChoices } from './question-choices.ts';
 import type { StudioAppProps } from './StudioApp.tsx';
+import { useSourceFiles } from './sources.ts';
 import { codingPrerequisite } from './work.ts';
 
 export type ChatState = StudioState & { chat?: Chat };
@@ -142,12 +143,22 @@ export function useChat(
       ? t(`studio.work.reason.${prerequisite.status}`)
       : undefined;
   const blocked = isUnready(state, active.agent) || !!blockingReason;
+  const sources = useSourceFiles(actions, t);
+  const planning = active.work === 'planning' || active.work === 'loop';
   const echo = useEcho(active, async (text, waitForRefresh, attachments) => {
     if (blockingReason) return false;
     if (active.work === 'coding')
       return sendTo({ page, work: 'coding', change: active.change }, text);
     const target = id ?? (await newChat())?.id;
     if (!target) return false;
+    // Dropped or picked files go to plan/sources/ first; a refusal keeps the words and the chips.
+    // Only a send with files waits for them: every other send starts as before.
+    // A message already holding 8 pictures leaves its files waiting for the next one.
+    const room = (attachments?.length ?? 0) < 8;
+    const brought =
+      planning && room && sources.chips.length ? await sources.bring(target) : undefined;
+    if (brought === false) return false;
+    if (brought) attachments = [...(attachments ?? []), brought];
     if (attachments) return !!(await send(target, text, waitForRefresh, attachments));
     return !!(await (waitForRefresh === false ? send(target, text, false) : send(target, text)));
   });
@@ -182,6 +193,7 @@ export function useChat(
     retry: () => retryLast(echo.chat, echo.send),
     skip: echo.send,
     controls: { ...turn, sending: echo.sending, composer: draft.composer, blockingReason },
+    sources: planning && actions.sources ? sources : undefined,
   };
 }
 

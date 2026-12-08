@@ -1,0 +1,5 @@
+{
+  "uploads.errors.typeRefused": "此类文件无法在这里上传。",
+  "uploads.errors.tooLarge": "此文件太大：最大为 {maxMb, number} MB。",
+  "uploads.errors.notReady": "此文件尚未准备好。"
+}

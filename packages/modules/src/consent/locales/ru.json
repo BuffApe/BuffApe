@@ -1,0 +1,13 @@
+{
+  "consent.errors.kindUnknown": "Согласия такого вида нет.",
+  "consent.errors.profileNeeded": "Выберите, за кого даётся это согласие.",
+  "consent.errors.profileUnexpected": "Это согласие даётся за весь аккаунт, а не за один профиль.",
+  "consent.errors.methodRefused": "Этот способ проверки не принимается для этого согласия.",
+  "consent.errors.textUnavailable": "Этот текст пока недоступен на этом языке.",
+  "consent.errors.textChanged": "Текст изменился с тех пор, как вы его открыли. Прочитайте новую версию и дайте согласие снова.",
+  "consent.errors.alreadyGiven": "Это согласие уже дано.",
+  "consent.errors.alreadyWithdrawn": "Это согласие уже отозвано.",
+  "consent.errors.notVerified": "Проверка не прошла. Попробуйте ещё раз или выберите другой способ.",
+  "consent.errors.required": "Для этого сначала нужно согласие от аккаунта.",
+  "consent.errors.profileRequired": "Этому профилю сначала нужно согласие от аккаунта."
+}

@@ -1,0 +1,10 @@
+{
+  "rules.actions.set_rules": "更改操作的规则",
+  "rules.actions.approve_call": "批准待处理的操作",
+  "rules.actions.reject_call": "拒绝待处理的操作",
+  "rules.errors.approvalClosed": "已有人批准或拒绝了此项。重新打开即可查看结果。",
+  "rules.errors.notEditable": "此项无法编辑：要么按请求运行，要么完全不运行。",
+  "rules.errors.actionUnavailable": "此项请求的操作已不可用，因此无法运行。请拒绝它。",
+  "rules.errors.noApprover": "此项需要人工批准，但这里目前无人可以批准（审批已关闭），因此已被拒绝。",
+  "rules.errors.requesterGone": "提出请求的一方已不存在：其密钥已被撤销或过期、其账户已被移除，或其已失去账户角色。现在无法以其身份运行。请拒绝它。"
+}

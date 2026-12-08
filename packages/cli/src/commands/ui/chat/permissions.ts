@@ -29,6 +29,7 @@ const CODING = [
   'pnpm ape migrate create:*',
   'pnpm ape migrate down:*',
   'pnpm ape change trailers:*',
+  'pnpm check:*',
   'pnpm test:*',
   'pnpm typecheck:*',
   'pnpm lint:*',

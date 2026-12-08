@@ -1,0 +1,18 @@
+{
+  "shell.prototype.title": "Prototip denetimleri",
+  "shell.prototype.note": "Bu panel uygulamanın değil, prototipin panelidir.",
+  "shell.prototype.start": "Bir durumdan başla",
+  "shell.prototype.reset": "Durumu sıfırla",
+  "shell.prototype.journeys": "Yolculuklar",
+  "shell.prototype.play": "Oynat",
+  "shell.prototype.step": "Adım {step} / {total}",
+  "shell.prototype.next": "İleri",
+  "shell.prototype.back": "Geri",
+  "shell.prototype.try": "Kendiniz deneyin",
+  "shell.prototype.takeOver": "Devral",
+  "shell.prototype.from": "Başlangıç: {state}",
+  "shell.prototype.look": "Görünüm",
+  "shell.prototype.textSize": "Metin boyutu",
+  "shell.prototype.open": "Durumlar ve yolculuklar",
+  "shell.prototype.close": "Kapat"
+}

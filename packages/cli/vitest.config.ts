@@ -13,6 +13,8 @@ export default defineConfig({
     env: { APE_CONFIG_HOME: join(tmpdir(), `buffcore-cli-tests-${process.pid}`) },
     // Tests never depend on this computer's free memory (the snapshot's memory floor).
     setupFiles: ['./src/test/min-free-memory-setup.ts', './src/test/port-claims-setup.ts'],
+    // The studio page is bundled once per run; test files that serve it replay that build.
+    globalSetup: ['./src/test/studio-page-setup.ts'],
     // The product template's tests run in a product (`ape create`), not here.
     // Throwaway products live in dot folders beside src to resolve the workspace's packages.
     // No real CLI test lives there; a folder Windows can't delete must never be collected.

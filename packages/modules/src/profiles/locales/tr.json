@@ -1,0 +1,11 @@
+{
+  "profiles.actions.create_test_profile": "Test profili oluştur",
+  "profiles.errors.profilePaused": "Bu profil şimdilik duraklatıldı. Hesaptaki birine sorun.",
+  "profiles.actions.pause_profile": "Profili duraklat",
+  "profiles.actions.resume_profile": "Profili sürdür",
+  "profiles.effects.pause": "{profile} profili duraklatılır: hiçbir cihaz onun adına işlem yapamaz ve onun için yeni canlı oturum başlamaz.",
+  "profiles.effects.kept": "Hiçbir şey silinmez: ayarları ve geçmişi kalır.",
+  "profiles.effects.resume": "Hesabın cihazları hemen yeniden {profile} profili adına işlem yapabilir.",
+  "profiles.undo.pause": "{profile} profilini Kişiler bölümünden sürdürün.",
+  "profiles.undo.resume": "{profile} profilini Kişiler bölümünden yeniden duraklatın."
+}

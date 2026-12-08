@@ -1,5 +1,6 @@
 import type { Chat, NewChat, StudioState } from '@buffcore/contracts/workbench';
 import { createI18n } from '@buffcore/i18n';
+import { coreCatalog } from '@buffcore/i18n/core';
 import { I18nProvider } from '@buffcore/i18n/react';
 import type { ReactNode } from 'react';
 import { vi } from 'vitest';
@@ -110,7 +111,10 @@ export function loopFacts(): StudioState {
 export function LoopLocale({ children, locale = 'en' }: { children: ReactNode; locale?: string }) {
   return (
     <I18nProvider
-      translator={createI18n({ catalogs: [adminCatalog, workbenchCatalog, studioCatalog], locale })}
+      translator={createI18n({
+        catalogs: [coreCatalog, adminCatalog, workbenchCatalog, studioCatalog],
+        locale,
+      })}
     >
       {children}
     </I18nProvider>

@@ -129,6 +129,7 @@ function DirectionCard({
           scene={scene}
           title={d.name}
           theme={d.theme}
+          preview={d.preview}
           empty={t('studio.loop.brand.emptyScreens', { page: t('studio.frame.page.dev') })}
         />
       </Peek>

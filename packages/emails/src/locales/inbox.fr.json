@@ -1,0 +1,13 @@
+{
+  "emails.flagPage.subject": "Alerte de sécurité {displayId} : gravité {severity, select, high {élevée} medium {moyenne} other {faible}}",
+  "emails.flagPage.subjectAgain": "Toujours ouverte : alerte de sécurité {displayId}",
+  "emails.flagPage.intro": "L’alerte de sécurité {displayId} a été levée dans {product}, avec une gravité {severity, select, high {élevée} medium {moyenne} other {faible}}. Veuillez l’examiner dès maintenant.",
+  "emails.flagPage.introAgain": "L’alerte de sécurité {displayId} est toujours ouverte. Personne ne l’a ouverte, attribuée ou tranchée depuis {minutes, plural, one {# minute} other {# minutes}}.",
+  "emails.flagPage.open": "Ouvrez-la dans la console d’administration : {link}",
+  "emails.flagPage.noDetails": "Cet e-mail ne contient volontairement aucun détail. Ils restent dans la console d’administration.",
+  "emails.reportReply.subject": "Une réponse à votre signalement dans {product}",
+  "emails.reportReply.subjectProfile": "Une réponse au signalement de {name} dans {product}",
+  "emails.reportReply.intro": "Merci d’avoir signalé un problème dans {product}. Voici notre réponse :",
+  "emails.reportReply.introProfile": "{name} a signalé un problème dans {product} depuis un appareil partagé. Voici notre réponse :",
+  "emails.reportReply.again": "Si autre chose ne fonctionne pas, signalez-le à nouveau depuis l’app."
+}

@@ -5,7 +5,7 @@ import { PrototypeApp } from '../../../../prototype/home.tsx';
 import { SceneRoute } from './scene.tsx';
 
 vi.mock('expo-router', () => ({
-  useLocalSearchParams: () => ({ key: 'activity', locale: 'es', mode: 'light' }),
+  useLocalSearchParams: () => ({ key: 'activity', locale: 'en', mode: 'light' }),
 }));
 
 const originalUrl = location.href;
@@ -41,13 +41,13 @@ it('shows the linked people and updates the message and balance history', () => 
   expect(screen.getByText('Hello, Mia Chen')).toBeTruthy();
 });
 
-it('shows the saved activity scene with Spanish copy and currency formatting', () => {
+it('shows the saved activity scene with its copy and currency formatting', () => {
   render(<SceneRoute />);
 
-  const balance = new Intl.NumberFormat('es', { style: 'currency', currency: 'USD' })
+  const balance = new Intl.NumberFormat('en', { style: 'currency', currency: 'USD' })
     .format(12.5)
     .replace(/\s+/g, ' ');
-  expect(screen.getByText('Personas: 2')).toBeTruthy();
-  expect(screen.getByText('Mensajes enviados: 1')).toBeTruthy();
-  expect(screen.getByText(`Saldo: ${balance}`)).toBeTruthy();
+  expect(screen.getByText('People: 2')).toBeTruthy();
+  expect(screen.getByText('Messages sent: 1')).toBeTruthy();
+  expect(screen.getByText(`Balance: ${balance}`)).toBeTruthy();
 });

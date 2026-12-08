@@ -1,0 +1,5 @@
+{
+  "emails.pinChanged.subject": "您的 {product} PIN 码已更改",
+  "emails.pinChanged.intro": "保护您设备上个人资料模式的 PIN 码已于 {when} 更改。",
+  "emails.pinChanged.notYou": "如果不是您本人更改的，请登录 {product} 设置新的 PIN 码，然后更改您的密码。"
+}

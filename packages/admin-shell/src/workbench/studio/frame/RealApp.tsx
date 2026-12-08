@@ -69,6 +69,7 @@ export function AppScene({
   title,
   frame = 'phone',
   theme,
+  preview,
   orientation,
   empty,
 }: {
@@ -78,6 +79,8 @@ export function AppScene({
   orientation?: DeviceFrameProps['orientation'];
   /** A theme to draw it in, when the studio is showing one (the brand directions). */
   theme?: string;
+  /** A look to draw before it is the theme: the JSON of its change from a starter. */
+  preview?: string;
   /** The caller's translated words for an empty preview. */
   empty?: string;
 }) {
@@ -87,7 +90,7 @@ export function AppScene({
   if (!appUrl) return <NoApp title={title} empty={empty} />;
   return (
     <DeviceFrame
-      src={sceneUrl(appUrl, scene, { theme: theme ?? '', mode, locale })}
+      src={sceneUrl(appUrl, scene, { theme: theme ?? '', mode, locale, preview })}
       frame={frame}
       orientation={orientation}
       title={title}

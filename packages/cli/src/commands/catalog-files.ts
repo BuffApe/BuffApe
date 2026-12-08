@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
+import { baseLanguage, fileCode } from '@buffcore/i18n';
 
 /**
  * The catalog files `ape i18n pull` writes: a string goes into the JSON catalog for its language
@@ -43,6 +44,14 @@ export function fileOfKey(files: Map<string, Set<string>>): Map<string, string> 
 }
 
 /**
+ * English files translated beside the screens that load them: the approval words (contracts'
+ * `workbench-approval.en.ts`) are translated as the studio's `approval.<code>.json`.
+ */
+const TRANSLATED_ELSEWHERE: Record<string, string> = {
+  'workbench-approval': '../../../admin-shell/src/workbench/studio/i18n/approval',
+};
+
+/**
  * The JSON catalog for `locale` that goes with an English file: `<name>.<locale>.json` or
  * `<locale>.json` beside it, or `locales/<locale>.json` under its folder; a new one beside it
  * when none exists.
@@ -50,6 +59,8 @@ export function fileOfKey(files: Map<string, Set<string>>): Map<string, string> 
 export function localeFileFor(englishFile: string, locale: string): string {
   const dir = dirname(englishFile);
   const name = basename(englishFile).replace(/\.?en\.[jt]s$/, '');
+  const elsewhere = TRANSLATED_ELSEWHERE[name] && join(dir, TRANSLATED_ELSEWHERE[name]);
+  if (elsewhere && existsSync(dirname(elsewhere))) return `${elsewhere}.${locale}.json`;
   const candidates = [
     ...(name ? [join(dir, `${name}.${locale}.json`)] : []),
     join(dir, `${locale}.json`),
@@ -61,6 +72,20 @@ export function localeFileFor(englishFile: string, locale: string): string {
 export async function readCatalog(file: string): Promise<Record<string, string>> {
   if (!existsSync(file)) return {};
   return JSON.parse(await readFile(file, 'utf8')) as Record<string, string>;
+}
+
+/**
+ * What a language reads beside an English file, as the app reads it: the base file (`fr`), then a
+ * regional file's differences (`fr-CA`). `zh-CN` and `pt-BR` are the `zh` and `pt` base files.
+ */
+export async function readLanguage(
+  englishFile: string,
+  locale: string,
+): Promise<Record<string, string>> {
+  const code = fileCode(locale);
+  const base = baseLanguage(code);
+  const regional = base === code ? {} : await readCatalog(localeFileFor(englishFile, code));
+  return { ...(await readCatalog(localeFileFor(englishFile, base))), ...regional };
 }
 
 /**

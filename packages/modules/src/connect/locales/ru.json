@@ -1,0 +1,17 @@
+{
+  "connect.actions.create_key": "Создать API-ключ или ключ ИИ-шлюза",
+  "connect.actions.revoke_key": "Отозвать API-ключ или ключ ИИ-шлюза",
+  "connect.actions.create_client": "Зарегистрировать ИИ-клиент",
+  "connect.actions.revoke_client": "Отозвать ИИ-клиент",
+  "connect.actions.revoke_my_ai_client": "Отключить свой ИИ-клиент",
+  "connect.actions.create_my_key": "Создать свой API-ключ",
+  "connect.actions.revoke_my_key": "Отозвать свой API-ключ",
+  "connect.actions.approve_my_ask": "Одобрить своё ожидающее действие",
+  "connect.actions.decline_my_ask": "Отклонить своё ожидающее действие",
+  "connect.errors.webhookDeliveryFailed": "Не удалось доставить вебхук",
+  "connect.errors.httpsRequired": "Доставка вебхука на {host} отклонена: требуется HTTPS.",
+  "connect.errors.publicAddressRequired": "Доставка вебхука на {host} отклонена: адрес должен быть публичным (локальный адрес допускается только для HTTP при разработке).",
+  "connect.errors.urlCredentials": "Доставка вебхука на {host} отклонена: учётные данные в URL запрещены.",
+  "connect.errors.apiKeyInvalid": "Этот ключ здесь не работает. Возможно, он отозван, истёк или предназначен для другой части API.",
+  "connect.errors.tokenInvalid": "Этот вход завершён или отозван. Снова подключите приложение в его настройках."
+}

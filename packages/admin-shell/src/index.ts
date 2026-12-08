@@ -69,7 +69,8 @@ export {
 } from './console-settings.ts';
 export { type AdminExtension, defineAdminExtension } from './extensions.ts';
 export { useFormat, usePagedRoute, useRoleLabel } from './hooks.ts';
-export { adminCatalog } from './i18n/index.ts';
+export { adminEnglish } from './i18n/english.ts';
+export { adminLanguages } from './i18n/lang/index.ts';
 export { isPrototypePage } from './prototype/page.ts';
 export { type AdminScreen, type AdminSection, canUse } from './registry.ts';
 export { useSearchParams } from './router.ts';

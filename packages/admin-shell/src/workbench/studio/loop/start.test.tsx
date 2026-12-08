@@ -181,6 +181,9 @@ describe('the app icon', () => {
     expect(readableOn('brand')).toBe('var(--brand-on-solid)');
     expect(iconLetter('  émile')).toBe('É');
     expect(iconLetter('   ')).toBe('•');
+    // Turkish capitals follow the page's language: a dotted i stays dotted.
+    expect(iconLetter('ilk', 'tr')).toBe('İ');
+    expect(iconLetter('ilk', 'en')).toBe('I');
     renderIn(<IconPlaceholder name="Zed" />);
     expect(screen.getByRole('img').style.background).toContain('var(--brand-solid)');
   });

@@ -1,9 +1,9 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import product from '../../../../buffcore.config.ts';
 import { prototype } from './index.tsx';
 
-it('translates the Activity scene title when the viewer switches language', () => {
+it('shows the Activity scene, with no language switch while the product offers one language', () => {
   const from = location.href;
   history.replaceState(null, '', '/prototype?scene=activity');
   try {
@@ -12,10 +12,8 @@ it('translates the Activity scene title when the viewer switches language', () =
 
     expect(screen.getByRole('button', { name: 'Activity' })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Activity' })).toBeTruthy();
-    fireEvent.change(screen.getByLabelText('Language'), { target: { value: 'es' } });
-    expect(screen.getByRole('button', { name: 'Actividad' })).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'Actividad' })).toBeTruthy();
-    expect(screen.getByTitle('Actividad').tagName).toBe('IFRAME');
+    expect(screen.queryByLabelText('Language')).toBeNull();
+    expect(screen.getByTitle('Activity').tagName).toBe('IFRAME');
     expect(screen.getByRole('button', { name: 'Home' })).toBeTruthy();
   } finally {
     history.replaceState(null, '', from);

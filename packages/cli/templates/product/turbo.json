@@ -1,41 +1,31 @@
 {
   "$schema": "https://turborepo.com/schema.json",
   "agentGuidance": false,
+  "globalDependencies": [
+    "buffcore.config.ts",
+    "design/**",
+    "prototype/**",
+    "tsconfig.base.json",
+    "vitest.shared.ts",
+    "turbo.json",
+    "package.json",
+    "pnpm-lock.yaml"
+  ],
   "globalEnv": ["LC_ALL", "LANG"],
+  "globalPassThroughEnv": ["VITEST_MAX_WORKERS"],
   "tasks": {
     "typecheck": {
       "dependsOn": ["^typecheck"],
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/design/**",
-        "$TURBO_ROOT$/prototype/**",
-        "$TURBO_ROOT$/buffcore.config.ts",
-        "$TURBO_ROOT$/tsconfig.base.json"
-      ],
       "outputs": [],
       "outputLogs": "errors-only"
     },
     "test": {
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/vitest.shared.ts",
-        "$TURBO_ROOT$/design/**",
-        "$TURBO_ROOT$/prototype/**",
-        "$TURBO_ROOT$/buffcore.config.ts"
-      ],
       "outputs": ["coverage/coverage-summary.json"],
       "env": ["APE_*", "DATABASE_URL", "REDIS_URL"],
       "outputLogs": "errors-only"
     },
     "build": {
       "dependsOn": ["^build"],
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/design/**",
-        "$TURBO_ROOT$/prototype/**",
-        "$TURBO_ROOT$/buffcore.config.ts",
-        "$TURBO_ROOT$/tsconfig.base.json"
-      ],
       "outputs": ["dist/**"]
     },
     "dev": {

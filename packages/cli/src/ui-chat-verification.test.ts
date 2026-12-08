@@ -98,80 +98,98 @@ it.each(['brand', 'prototype'] as const)(
   },
 );
 
+const FORCE = [
+  'pnpm run test --force',
+  'pnpm run typecheck --force',
+  'pnpm run check --force',
+  'pnpm check --force',
+  'pnpm test --force',
+  'turbo run test --force',
+];
+function grants(root: string, page: Chat['page']) {
+  const rules = allowed(buildArgs('claude', { folder: root, work: 'design', page }));
+  const overlay = JSON.parse(
+    buildEnv('opencode', { folder: root, work: 'design', page })?.OPENCODE_CONFIG_CONTENT ?? '{}',
+  );
+  return { rules, bash: overlay.permission.bash as Record<string, string> };
+}
+
 it.each(['brand', 'prototype'] as const)(
-  '%s also grants the exact no-cache form of a Turbo script, and nothing else',
+  '%s runs pnpm check, and the change’s own scripts, when the product declares one',
   async (page) => {
     const root = await product({
+      check: 'turbo run typecheck test --affected',
       test: 'turbo run test',
       typecheck: 'turbo run typecheck',
-      lint: 'turbo run lint',
+      lint: 'biome check .',
+      'check:views': 'node scripts/check.mjs',
       ape: 'ape',
     });
-    const forms = ['pnpm run test --force', 'pnpm run typecheck --force'];
-    const shim = shimPermissionArgs(root, root);
-    const rules = allowed(buildArgs('claude', { folder: root, work: 'design', page }));
-    const overlay = JSON.parse(
-      buildEnv('opencode', { folder: root, work: 'design', page })?.OPENCODE_CONFIG_CONTENT ?? '{}',
+    await mkdir(join(root, 'plan/changes'), { recursive: true });
+    await writeFile(
+      join(root, 'plan/changes/C-001-first.md'),
+      '---\nid: C-001\ntitle: First\nmilestone: First\ntype: design\ntouches: {}\ndoneWhen:\n  - pnpm check\n  - pnpm run check:views\n---\nFirst.',
     );
-    for (const command of forms) {
-      for (const tool of ['Bash', 'PowerShell']) {
-        expect(rules).toContain(`${tool}(${command})`);
-        expect(shim.has(`${tool}(${command})`)).toBe(true);
-      }
-      expect(overlay.permission.bash[command]).toBe('allow');
+    expect(productVerification(root, chat(page)).commands).toEqual(['pnpm check']);
+    const current = { ...chat(page), change: 'C-001' };
+    expect(productVerification(root, current).commands).toEqual([
+      'pnpm check',
+      'pnpm run check:views',
+    ]);
+    const { rules, bash } = grants(root, page);
+    const shim = shimPermissionArgs(root, root);
+    for (const tool of ['Bash', 'PowerShell']) {
+      expect(rules).toContain(`${tool}(pnpm check)`);
+      expect(shim.has(`${tool}(pnpm check)`)).toBe(true);
     }
-    for (const command of [
-      'pnpm test --force',
-      'pnpm typecheck --force',
-      'pnpm test -- --force',
-      'pnpm run test --force --watch',
-      'pnpm run test -- --force',
-      'pnpm run test --force *',
-      'pnpm run test --no-cache',
-      'pnpm run lint --force',
-      'pnpm ape size --force',
-      'pnpm exec turbo',
-      'pnpm exec turbo run test --force',
-      'turbo run test --force',
-      'pnpm run test --force; whoami',
-    ]) {
+    expect(bash['pnpm check']).toBe('allow');
+    for (const command of FORCE) {
       for (const tool of ['Bash', 'PowerShell']) {
         expect(rules).not.toContain(`${tool}(${command})`);
         expect(shim.has(`${tool}(${command})`)).toBe(false);
       }
-      expect(overlay.permission.bash[command]).not.toBe('allow');
+      expect(bash[command]).not.toBe('allow');
     }
-    const prompt = composePrompt(chat(page), root);
-    expect(prompt).toContain('cached');
-    expect(prompt).toContain('pnpm run test --force, pnpm run typecheck --force');
-    const checks = prompt.split('\n').find((line) => line.includes('Before finishing, run'));
-    expect(checks).not.toContain('--force');
+    for (const prompt of [composePrompt(chat(page), root), composePrompt(current, root)]) {
+      expect(prompt).toContain('pnpm check');
+      expect(prompt).toContain('A cached result is the saved result for the same files; it counts');
+      expect(prompt).not.toContain('--force');
+    }
     vi.stubEnv('LC_ALL', 'es');
     const es = composePrompt(chat(page), root);
-    expect(es).toContain('viene de la caché');
-    expect(es).toContain('pnpm run test --force');
+    expect(es).toContain('Un resultado de la caché es el resultado guardado');
+    expect(es).not.toContain('--force');
   },
 );
 
-it('has no no-cache form when the script is not Turbo, undeclared or the step is not design', async () => {
-  const variants: Record<string, string>[] = [
-    { test: 'vitest run', typecheck: 'tsc' },
-    { test: 'turbo run test --filter=a', typecheck: 'turbo run typecheck && whoami' },
-    { lint: 'turbo run lint' },
-    {},
-  ];
-  for (const scripts of variants) {
-    const root = await product(scripts);
-    expect(productVerification(root, chat('brand')).commands.join(' ')).not.toContain('--force');
-    expect(composePrompt(chat('brand'), root)).not.toContain('cached');
-    expect(shimPermissionArgs(root, root).has('Bash(pnpm run test --force)')).toBe(false);
+it('runs the four checks without a check script, never a --force form, Turbo or not', async () => {
+  for (const scripts of [
+    { test: 'turbo run test', typecheck: 'turbo run typecheck', lint: 'turbo run lint' },
+    { test: 'turbo run test --concurrency=2', typecheck: 'tsc', lint: 'biome check .' },
+    { test: 'vitest run', typecheck: 'tsc', lint: 'biome check .' },
+  ]) {
+    const root = await product({ ...scripts, ape: 'ape' });
+    expect(productVerification(root, chat('brand')).commands).toEqual([
+      'pnpm test',
+      'pnpm typecheck',
+      'pnpm lint',
+      'pnpm ape size',
+    ]);
+    const { rules, bash } = grants(root, 'brand');
+    const shim = shimPermissionArgs(root, root);
+    for (const command of FORCE) {
+      expect(rules).not.toContain(`Bash(${command})`);
+      expect(shim.has(`Bash(${command})`)).toBe(false);
+      expect(bash[command]).not.toBe('allow');
+    }
+    expect(rules.join(' ')).not.toContain('pnpm check');
+    const prompt = composePrompt(chat('brand'), root);
+    expect(prompt).toContain('pnpm test, pnpm typecheck, pnpm lint, pnpm ape size');
+    expect(prompt).not.toContain('--force');
   }
   const root = await product({ test: 'turbo run test --concurrency=2' });
   expect(productVerification(root, chat('plan', 'planning')).commands).toEqual([]);
-  expect(productVerification(root, chat('brand')).commands).toEqual([
-    'pnpm test',
-    'pnpm run test --force',
-  ]);
+  expect(productVerification(root, chat('brand')).commands).toEqual(['pnpm test']);
 });
 
 it.each(['brand', 'prototype'] as const)(

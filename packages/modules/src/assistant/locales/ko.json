@@ -1,0 +1,9 @@
+{
+  "assistant.errors.retention_time": "이 요청이 생성된 후 30일 이내의 시간을 선택하세요.",
+  "assistant.errors.locked_input": "시트에 표시되지 않은 주소 지정, 수신자, 필드는 여기서 변경할 수 없습니다.",
+  "assistant.errors.not_editable": "승인되지 않은 계획만 변경할 수 있습니다.",
+  "assistant.errors.refused": "승인하기 전에 거부된 단계를 모두 수정하거나 삭제하세요.",
+  "assistant.errors.not_ready": "이 계획은 아직 해당 작업을 할 준비가 되지 않았습니다.",
+  "assistant.errors.not_decided": "계속하기 전에 승인에서 대기 중인 작업을 결정하세요.",
+  "assistant.switches.assistant.ask": "운영자가 읽을 수 있는 데이터만 사용해 답변하고, 작업을 실행하지 않은 채 계획 초안을 작성합니다."
+}

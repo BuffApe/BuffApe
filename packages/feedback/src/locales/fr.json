@@ -1,0 +1,4 @@
+{
+  "feedback.actions.close_item": "Clôturer un commentaire",
+  "feedback.effects.close": "Marque un commentaire comme clôturé. Il reste dans la liste."
+}

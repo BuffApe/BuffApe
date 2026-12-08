@@ -1,0 +1,8 @@
+{
+  "admin.preview.title": "アプリのプレビュー",
+  "admin.preview.device": "デバイス",
+  "admin.preview.device.phone": "スマートフォン",
+  "admin.preview.device.tablet": "タブレット",
+  "admin.preview.loading": "プレビューを開いています",
+  "admin.preview.noApp": "プレビューにはアプリのアドレスが必要です。createAdmin に appUrl を渡してください。"
+}

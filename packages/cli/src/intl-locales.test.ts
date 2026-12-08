@@ -56,13 +56,16 @@ it('names the unsupported locale instead of generating an English fallback for i
   expect(() => generatedIntlLoaders(playgroundApp, ['en', 'tlh'])).toThrow(/\btlh\b/);
 });
 
-it('keeps the product template and playground on the same generated loaders and pins', async () => {
-  const expected = generatedIntlLoaders(playgroundApp, ['en', 'es']);
+it('keeps the product template (English only) and playground on the generated loaders and pins', async () => {
   const manifest = async (dir: string) =>
     JSON.parse(await readFile(join(dir, 'package.json'), 'utf8')).dependencies;
   const i18nDir = fileURLToPath(new URL('../../i18n', import.meta.url));
   const pinned = await manifest(i18nDir);
-  for (const app of [templateApp, playgroundApp]) {
+  for (const [app, locales] of [
+    [templateApp, ['en']],
+    [playgroundApp, ['en', 'es']],
+  ] as const) {
+    const expected = generatedIntlLoaders(playgroundApp, locales);
     expect(await readFile(join(app, generatedFile), 'utf8')).toBe(expected);
     const dependencies = await manifest(app);
     for (const specifier of importsIn(expected)) {

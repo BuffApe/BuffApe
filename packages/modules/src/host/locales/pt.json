@@ -1,0 +1,17 @@
+{
+  "host.actions.read_settings": "Ler as configurações do serviço de hospedagem",
+  "host.actions.propose_settings": "Alterar as configurações do serviço de hospedagem",
+  "host.effects.plain": "{service}.{field} era {was} e passa a ser {value}.",
+  "host.effects.plainNew": "{service}.{field} não estava definido e passa a ser {value}.",
+  "host.effects.reference": "{service}.{field} usa o segredo {ref} da hospedagem.",
+  "host.effects.secretMoves": "O {service}.{field} salvo continua e será enviado ao novo servidor {server}.",
+  "host.effects.secretMovesUnencrypted": "O {service}.{field} salvo continua e será enviado ao novo servidor {server} sem criptografia.",
+  "host.effects.secretMovesSettings": "O {service}.{field} salvo continua e será enviado com as novas configurações.",
+  "host.effects.secretMovesSettingsUnencrypted": "O {service}.{field} salvo continua e será enviado com as novas configurações, sem criptografia.",
+  "host.errors.keyInvalid": "Esta chave de hospedagem não funciona aqui.",
+  "host.errors.fieldClosed": "A hospedagem não pode ler nem alterar {field}.",
+  "host.errors.secretLiteral": "Proponha {field} como uma referência ao segredo da hospedagem, nunca o valor dele.",
+  "host.errors.referencePlain": "{field} não é um segredo: proponha o valor, não uma referência.",
+  "host.errors.valueUnsafe": "{field} contém um caractere de controle, de direção ou invisível: proponha-o sem ele.",
+  "host.errors.nothingProposed": "Proponha pelo menos um campo."
+}

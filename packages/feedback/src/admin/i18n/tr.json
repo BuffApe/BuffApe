@@ -1,0 +1,12 @@
+{
+  "feedback.admin.rail": "Geri bildirim",
+  "feedback.admin.title": "Geri bildirim",
+  "feedback.admin.listLabel": "Üyelerin geri bildirimleri",
+  "feedback.admin.cols.sent": "Gönderilme",
+  "feedback.admin.cols.text": "Geri bildirim",
+  "feedback.admin.cols.status": "Durum",
+  "feedback.admin.open": "Açık",
+  "feedback.admin.closed": "Kapalı",
+  "feedback.admin.close": "Kapat",
+  "feedback.admin.empty": "Henüz geri bildirim yok."
+}

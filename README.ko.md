@@ -2,11 +2,24 @@
 
 <img src=".github/readme/icon.png" width="88" height="88" alt="BuffApe">
 
-# BuffApe
+<sub><b>오픈 소스 · 풀스택 · 락인 없음</b></sub>
 
-**Lovable, Bolt, Replit의 오픈 소스 대안.**
+# 여러분의 스택은 얼마나 Buff한가요?
 
-웹, iPhone, Android용 프로덕션 수준의 앱을 운영용 관리 콘솔과 함께 출시합니다. 승인한 프로토타입을 바탕으로 여러분의 AI 에이전트가 앱을 만들고, 코드와 사용자와 데이터는 계속 여러분의 것입니다.
+### 근육을 갖춘 오픈 소스 앱 빌더.
+
+Claude Code, Codex, OpenCode에게 기반이 되는 풀스택을 주세요. 웹, iPhone, Android용 프로덕션 수준의 앱과 운영을 위한 관리자 대시보드까지. TypeScript 코드베이스 하나. 모두 여러분의 것입니다.
+
+<table>
+<tr>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/web-dark.svg"><img src=".github/readme/icons/web-light.svg" width="36" height="36" alt=""></picture><br><b>웹</b></td>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/mobile-dark.svg"><img src=".github/readme/icons/mobile-light.svg" width="36" height="36" alt=""></picture><br><b>iOS 및 Android</b></td>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/admin-dark.svg"><img src=".github/readme/icons/admin-light.svg" width="36" height="36" alt=""></picture><br><b>관리자 대시보드</b></td>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/servers-dark.svg"><img src=".github/readme/icons/servers-light.svg" width="36" height="36" alt=""></picture><br><b>여러분의 서버</b></td>
+</tr>
+</table>
+
+**여러분의 에이전트. 여러분의 코드. 여러분의 데이터. 여러분의 규칙.**
 
 [웹사이트](https://buffape.com) · [빠른 시작](#빠른-시작) · [문서](docs/README.md) · [예시: Reach](https://github.com/buffape/reach) · [토론](https://github.com/buffape/buffape/discussions)
 
@@ -37,7 +50,7 @@
 - **자동 운전이든, 직접 운전이든.** 에이전트가 알아서 테스트와 병합까지 끝내게 두거나, 모든 단계를 직접 승인하세요. 계획은 여러분이 승인하고, 릴리스와 돈이 드는 일은 언제나 여러분을 기다립니다.
 - **내부에는 엔터프라이즈급 개발 수명 주기.** 모든 변경은 병합 전에 계획되고, 테스트되고, 검토됩니다. 새 화면은 먼저 프로토타입으로 만들고, 그다음 health check, 백업, 롤백과 함께 staging과 프로덕션에 출시합니다.
 
-그리고 Lovable, Bolt, Replit, v0를 포함해 [우리가 비교한 AI 앱 빌더 열 곳 중 어디도](https://buffape.com/compare) 주지 않는 것:
+**Lovable, Bolt, Replit의 헤비급 오픈 소스 대안.** Lovable, Bolt, Replit, v0를 포함해 [우리가 비교한 AI 앱 빌더 열 곳 중 어디도](https://buffape.com/compare) 주지 않는 것:
 
 - **관리 콘솔을 갖춘 웹, iPhone, Android 앱**을 하나의 코드베이스로: 사용자, 역할, 2단계 로그인, 감사 로그, 지원 받은편지함, 결제, 번역.
 - **빌더 전체를 내 컴퓨터에서 무료로.** Apache-2.0 오픈 소스이며, 따로 빌릴 것이 없습니다.

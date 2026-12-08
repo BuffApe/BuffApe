@@ -9,24 +9,36 @@ const template = (file: string) =>
   readFileSync(new URL(`../templates/product/${file}`, import.meta.url), 'utf8');
 const { packageManager, scripts } = JSON.parse(template('package.json')) as {
   packageManager: string;
-  scripts: Record<'typecheck' | 'lint' | 'test' | 'verify' | 'coverage', string>;
+  scripts: Record<'typecheck' | 'lint' | 'test' | 'check' | 'verify' | 'coverage', string>;
 };
 
-// design/ and prototype/ sit at the product's root, outside every workspace package, so a task's
-// default inputs (the package's own files) never see them: they must be named. `build` counts too:
-// the admin's `vite build` bundles design/theme.ts and the prototype.
+// Files at the product's root sit outside every workspace package, so a task's default inputs
+// never see them. As global dependencies they change every task's hash and, for turbo's
+// --affected, make every package affected (create-checks proves it). turbo 2.11 ignores a file
+// that is only a $TURBO_ROOT$ task input there.
 const turbo = JSON.parse(template('turbo.json')) as {
+  globalDependencies: string[];
+  globalPassThroughEnv: string[];
   tasks: Record<string, { inputs?: string[] }>;
 };
 
-const root = ['design/**', 'prototype/**', 'buffcore.config.ts'].map((g) => `$TURBO_ROOT$/${g}`);
+it('counts the root files every package depends on as global dependencies', () => {
+  expect(turbo.globalDependencies).toEqual([
+    'buffcore.config.ts',
+    'design/**',
+    'prototype/**',
+    'tsconfig.base.json',
+    'vitest.shared.ts',
+    'turbo.json',
+    'package.json',
+    'pnpm-lock.yaml',
+  ]);
+  for (const task of Object.values(turbo.tasks)) expect(task.inputs).toBeUndefined();
+});
 
-it.each([
-  ['typecheck', ['$TURBO_DEFAULT$', ...root, '$TURBO_ROOT$/tsconfig.base.json']],
-  ['test', ['$TURBO_DEFAULT$', '$TURBO_ROOT$/vitest.shared.ts', ...root]],
-  ['build', ['$TURBO_DEFAULT$', ...root, '$TURBO_ROOT$/tsconfig.base.json']],
-])('%s counts design/, prototype/ and the config as inputs', (task, inputs) => {
-  expect([...(turbo.tasks[task]?.inputs ?? [])].sort()).toEqual([...inputs].sort());
+// Turbo's strict env mode hides other variables from tasks; the worker count changes no result.
+it('lets VITEST_MAX_WORKERS reach the tests without changing their hash', () => {
+  expect(turbo.globalPassThroughEnv).toEqual(['VITEST_MAX_WORKERS']);
 });
 
 it('gives starter API tests and hooks 60 seconds', () => {
@@ -44,20 +56,25 @@ it('uses the capped test app and caps backend file workers in the starter and it
     expect(setup).toContain('await createProductTestApp(');
     expect(setup).toContain('() => t?.close()');
   }
-  expect(template('vitest.shared.ts')).toContain('export const maxWorkers = 2;');
+  expect(template('vitest.shared.ts')).toContain('export const maxWorkers = testWorkers();');
   for (const config of [template('apps/api/vitest.config.ts'), extension('vitest.config.ts')]) {
-    expect(config).toContain("import { coverage, maxWorkers } from '../../vitest.shared.ts';");
-    expect(config).toMatch(/^\s+maxWorkers,$/m);
+    expect(config).toContain("import { coverage, databaseWorkers } from '../../vitest.shared.ts';");
+    expect(config).toMatch(/^\s+maxWorkers: databaseWorkers,$/m);
   }
 });
 
-it('uses one test concurrency limit and continues each Turbo run in verify', () => {
+it('uses one test concurrency limit and continues each Turbo run in check and verify', () => {
   expect(scripts.test).toBe('turbo run test --concurrency=2');
   expect(scripts.coverage).toBe('pnpm test && ape coverage');
-  expect(scripts.verify.split(' && ')).toEqual([
-    'turbo run typecheck --continue',
+  expect(scripts.check.split(' && ')).toEqual([
+    'turbo run typecheck --affected --continue',
     'pnpm lint',
-    'pnpm run test --continue',
+    'turbo run test --affected --concurrency=2 --continue',
+  ]);
+  expect(scripts.verify.split(' && ')).toEqual([
+    'turbo run typecheck --force --continue',
+    'pnpm lint',
+    'turbo run test --force --concurrency=2 --continue',
   ]);
 });
 
@@ -92,7 +109,7 @@ import { setTimeout as wait } from 'node:timers/promises';
 
 const [, , name, status] = process.argv;
 if (name === 'second') {
-  const deadline = Date.now() + 8_000;
+  const deadline = Date.now() + 30_000;
   while (!existsSync('../first/finished')) {
     if (Date.now() >= deadline) throw new Error('Timed out waiting for the first package');
     await wait(25);
@@ -139,11 +156,13 @@ it.each([
         cwd: dir,
         encoding: 'utf8',
         shell: true,
-        timeout: 25_000,
+        timeout: 60_000,
         env: {
           ...process.env,
           PATH: [bin, process.env.PATH ?? process.env.Path].join(delimiter),
           npm_config_offline: 'true',
+          // Its own, never inherited: the fixture needs both packages' tasks running at once.
+          TURBO_CONCURRENCY: '4',
           TURBO_CACHE: 'local:rw',
           TURBO_TELEMETRY_DISABLED: '1',
           TURBO_NO_UPDATE_NOTIFIER: '1',

@@ -15,6 +15,8 @@ import {
   type NewChat,
   type PrototypeScenesReply,
   permissionAnswerReply,
+  type SourcesAnswer,
+  sourcesAnswer,
   stopAnswer,
   workbenchApi,
 } from '@buffcore/contracts/workbench';
@@ -22,9 +24,11 @@ import { z } from 'zod';
 import { readBytes } from '../studio/loop/icon-check.ts';
 import type { StudioPage } from '../studio/types.ts';
 import type { ServerForm } from '../types.ts';
+import type { FirstRead } from './first-read.ts';
 import type { FreshActions } from './fresh.ts';
 import { type SnapshotRead, type SnapshotRequest, snapshotRead } from './prototype-snapshot.ts';
 import type { QuestionChoice } from './question-choices.ts';
+import type { StartSourcesApi } from './start-sources.ts';
 
 const actionRefusal = z.object({ error: z.string() });
 const checkedAgents = z.object({ found: foundAgentSchema.array() });
@@ -106,6 +110,11 @@ export interface StudioActions {
   newChat: (body: NewChat) => Promise<Chat | undefined>;
   /** A person's "Allow this folder" on the chat's notice at `at`: true, or the refusal sentence. */
   allowFolder?: (id: string, at: number) => Promise<true | string>;
+  /** Files for plan/sources/ from a planning chat: what was added, or the refusal sentence. */
+  sources?: (
+    id: string,
+    files: readonly { path: string; data: string }[],
+  ) => Promise<SourcesAnswer | string>;
   /** The platforms a chat's card picked, kept across renders and read once by Setup. */
   platformsWanted?: { current?: { ios: boolean; android: boolean } };
   stop: (
@@ -129,6 +138,10 @@ export interface StudioActions {
   removeWorktree: (change: string) => Promise<unknown>;
   /** A fresh agent's turns: the review before Save and the critique (fresh.ts). */
   fresh?: FreshActions;
+  /** The start page's files in plan/sources/, before any chat (start-sources.ts). */
+  startSources?: StartSourcesApi;
+  /** The agent's first read of brought files, from the brief's chat (first-read.ts). */
+  firstRead?: FirstRead;
   save: (
     step: SaveStep,
     fingerprint?: string,
@@ -203,7 +216,10 @@ export function studioActions(
     catchUp: (change) => post('/api/worktree', { change, action: 'catch-up' }),
     send: async (id, text, waitForRefresh, attachments) => {
       const path = `/api/chats/${id}/send`;
-      const body = attachments?.length ? { text, attachments } : { text };
+      // The agent answers in the language the studio shows (English and pseudo-locales need none).
+      const lang = globalThis.document?.documentElement.lang ?? '';
+      const locale = lang && !/^en(?:-|$)|-X[A-Z]$/.test(lang) ? { locale: lang } : {};
+      const body = attachments?.length ? { text, attachments, ...locale } : { text, ...locale };
       const answer = await (waitForRefresh === false
         ? post(path, body, undefined, false)
         : post(path, body));
@@ -214,6 +230,11 @@ export function studioActions(
         await post(workbenchApi.prototypeShot, body, undefined, false),
       );
       return answer.success ? { kind: 'image', ...answer.data } : undefined;
+    },
+    sources: async (id, files) => {
+      const answer = await post(`/api/chats/${id}/sources`, { files }, undefined, false);
+      const added = sourcesAnswer.safeParse(answer);
+      return added.success ? added.data : (studioRefusal(answer) ?? '');
     },
     allowFolder: async (id, at) => {
       const answer = await post(`/api/chats/${id}/allow-folder`, { at }, undefined, false);

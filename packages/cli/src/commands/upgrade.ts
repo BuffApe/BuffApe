@@ -29,6 +29,12 @@ import {
   notesCrossed,
 } from './upgrade-notes.ts';
 import { upgradeSkills } from './upgrade-skills.ts';
+import {
+  NOTES_ONLY,
+  openVerifyChanges,
+  starterAfterInstall,
+  starterEdits,
+} from './upgrade-starter.ts';
 
 const messages = createI18n({ catalogs: [{ en, es }] });
 export const upgradeT = (key: keyof typeof en, values?: Record<string, number>) =>
@@ -89,6 +95,7 @@ function upgradeShellSteps(json = false): UpgradeSteps {
     notes(root, from, to) {
       const result = spawnSync(`pnpm exec ape upgrade --to ${to} --notes-from ${from}`, {
         cwd: root,
+        env: { ...process.env, [NOTES_ONLY]: '1' },
         shell: true,
         encoding: 'utf8',
       });
@@ -146,16 +153,20 @@ async function plan(root: string, to: string) {
     );
   const pinned = bumpPin(config, to);
   if (pinned !== config) edits.push({ file: configFile, before: config, after: pinned });
-  return { config, from, edits };
+  const versioned = edits.map((edit) => edit.file);
+  const starter = await starterEdits(root, edits);
+  return { config, from, edits, versioned, starter };
 }
 
-/** One line on what changed, and whether the links stayed. */
-async function whatChanged(root: string, edits: readonly Edit[], to: string): Promise<string> {
-  const files = edits.map((e) => relative(root, e.file).replaceAll('\\', '/'));
+/** One line on the files whose BuffCore version changed (the starter's lines say the rest). */
+async function whatChanged(root: string, versioned: string[], edits: Edit[], to: string) {
+  const files = versioned.map((file) => relative(root, file).replaceAll('\\', '/'));
   const lines = [
     files.length > 0
       ? `Set BuffCore ${to} in ${files.join(', ')}.`
-      : `Already on BuffCore ${to}: no file needed a change.`,
+      : edits.length > 0
+        ? `Already on BuffCore ${to}.`
+        : `Already on BuffCore ${to}: no file needed a change.`,
   ];
   if (await isLinked(root))
     lines.push(
@@ -220,7 +231,7 @@ export async function runUpgrade(root: string, target: string, steps: UpgradeSte
   const to = parseVersion(target);
   const log = json ? console.error : console.log;
   steps.refuseWhileDev(root, `upgrade --to ${to}`);
-  const { config, from, edits } = await plan(root, to);
+  const { config, from, edits, versioned, starter } = await plan(root, to);
   // The install rewrites the lockfile, so it goes back with the files.
   const lockfile = join(root, 'pnpm-lock.yaml');
   const lock = existsSync(lockfile) ? await readFile(lockfile, 'utf8') : null;
@@ -239,11 +250,14 @@ export async function runUpgrade(root: string, target: string, steps: UpgradeSte
     );
   }
   log(upgradeT('upgrade.expectedNotices'));
-  log(await whatChanged(root, edits, to));
+  log(await whatChanged(root, versioned, edits, to));
+  for (const line of starter) log(line);
   log(await upgradeSkills(root, installedCli(root)));
   // The installed release reads its own notes: this CLI's reader may not know its headings.
   const notes = steps.notes(root, from, to) ?? notesText(root, config, from, to);
   log(`\n${notes}\n`);
+  const open = await openVerifyChanges(root);
+  if (open) log(`${open}\n`);
   const places = await recheckPlaces(root);
   const message = places?.waiting ? upgradeT('upgrade.placesStopped') : undefined;
   if (places && (places.waiting || places.approved))
@@ -259,8 +273,10 @@ export async function runUpgrade(root: string, target: string, steps: UpgradeSte
 }
 
 /**
- * `ape upgrade --to <version>` (development only). With `--notes-from <version>`, only prints the
- * notes crossed from that release: what an older `ape upgrade` runs once it installed this one.
+ * `ape upgrade --to <version>` (development only). `--notes-from <version>` is what an older `ape
+ * upgrade` runs after installing this release: it updates the unedited starter files, prints the
+ * notes crossed from that release and lists open change files whose doneWhen says pnpm verify;
+ * only the notes when this release's own `ape upgrade` asks (`NOTES_ONLY`), having done the rest.
  */
 export async function upgrade(options: {
   to: string;
@@ -270,7 +286,12 @@ export async function upgrade(options: {
   const root = repoRoot();
   if (options.notesFrom) {
     const config = await readFile(join(root, 'buffcore.config.ts'), 'utf8');
-    console.log(notesText(root, config, parseVersion(options.notesFrom), parseVersion(options.to)));
+    const [from, to] = [parseVersion(options.notesFrom), parseVersion(options.to)];
+    const notes = notesText(root, config, from, to);
+    if (process.env[NOTES_ONLY]) return void console.log(notes);
+    const { lines, open } = await starterAfterInstall(root);
+    const parts = [...(lines.length ? [lines.join('\n')] : []), notes, ...(open ? [open] : [])];
+    console.log(parts.join('\n\n'));
     return;
   }
   developmentOnly(loadEnv(root), 'upgrade');

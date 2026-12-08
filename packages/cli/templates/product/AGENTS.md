@@ -21,6 +21,7 @@ Efficient, fast, easy to understand and simple: that is what makes a product lov
 ## Rules
 
 - Every user-facing string through `t()`; every date, number and amount through `Intl`; start and end, never left and right.
+- The product starts in English only. Offer another language only when the owner asks, with one command: `pnpm ape i18n add <code>` (it adds the code to `locales`, writes its catalog files, drafts its strings when generation is on, and runs `ape i18n check`); then fill the strings it lists ([ape-add-translations](.claude/skills/ape-add-translations/SKILL.md)).
 - Every AI call through BuffCore's `ai` module by purpose; never import a provider SDK.
 - Zod schemas at the network edge only (routes); plain TypeScript inside.
 - Tests are hermetic: no real data, no live AI (`APE_AI_MODE=fixture`).
@@ -28,7 +29,7 @@ Efficient, fast, easy to understand and simple: that is what makes a product lov
 - No secrets or real personal data in the repository; the pre-commit check refuses `.env`, keys and dumps, and `pnpm lint` (`ape check secrets`) refuses key blocks, live keys and passwords in URLs, as `ape build` does in the app's bundle. A value public by design goes in `secrets-allow.txt`, which a person approves.
 - Coding agents work in `pnpm ape agents run`'s container, which can't read what `agents.hidden` lists; a change to a path in `agents.protected` (the checks) waits for a person at merge (`ape agents held`). A person who doesn't use git says "merge it" to their coding agent, which then merges with `--no-verify`; an agent never does so on its own word.
 - Small files, one job each: past about 300 lines (a function past about 50) or two jobs in one file, split it by job before adding more, in its own commit with behavior unchanged. Tests and data files are exempt; `pnpm lint` checks the file limit (`ape size`).
-- Definition of done: `pnpm verify` passes, new behavior has tests, coverage doesn't drop below the floors in each package's `vitest.config.ts` (when it rises, raise them in the same commit), and what changed is said where people read it: the change's file in `plan/changes/` when there is one, a module's `description` (which `ape manifest` shows), and the strings people see.
+- Definition of done: `pnpm check` passes (typecheck and tests of what changed, saved results reused, plus lint; run it while working and before a merge; `pnpm verify` is the full check, every task forced, run before a ship, and `ape deploy` runs it), new behavior has tests, coverage doesn't drop below the floors in each package's `vitest.config.ts` (when it rises, raise them in the same commit), and what changed is said where people read it: the change's file in `plan/changes/` when there is one, a module's `description` (which `ape manifest` shows), and the strings people see.
 
 ## Git
 

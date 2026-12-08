@@ -1,0 +1,8 @@
+{
+  "emails.errorAlert.subjectNew": "{product}에 새 오류 발생",
+  "emails.errorAlert.subjectBack": "{product}에서 오류가 다시 발생했습니다",
+  "emails.errorAlert.introNew": "새로운 종류의 오류가 발생했습니다:",
+  "emails.errorAlert.introBack": "해결한 오류가 다시 발생했습니다:",
+  "emails.errorAlert.where": "위치: {where}. {count, plural, other {#회}} 발생.",
+  "emails.errorAlert.open": "관리 콘솔에서 열기: {link}"
+}

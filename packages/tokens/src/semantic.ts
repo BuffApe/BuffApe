@@ -91,9 +91,28 @@ export type ShadowToken = (typeof shadowTokens)[number];
 export const fontTokens = ['font-display', 'font-body', 'font-mono'] as const;
 export type FontToken = (typeof fontTokens)[number];
 
-/** Scripts that need their own fallback face, so no language shows missing glyphs. */
-export const scripts = ['latin', 'ethiopic', 'chinese', 'korean', 'arabic'] as const;
+/**
+ * Scripts that need their own fallback face, so no language shows missing glyphs. The latin face
+ * also carries Cyrillic and the letters of Turkish (the neutral theme's Noto Sans does).
+ */
+export const scripts = ['latin', 'ethiopic', 'chinese', 'korean', 'japanese', 'arabic'] as const;
 export type Script = (typeof scripts)[number];
+
+/** Chinese, Japanese and Korean share characters; the reader's language picks which face draws them. */
+const CJK_FIRST: Readonly<Record<string, Script>> = { zh: 'chinese', ja: 'japanese', ko: 'korean' };
+
+/**
+ * The fallback faces in the order a reader of `language` needs them: the same slots, with the face
+ * of their own language first among the Chinese, Japanese and Korean ones (`ja`: Japanese, then
+ * Chinese, then Korean). Any other language reads the order of `scripts`.
+ */
+export function fallbackOrder(language: string): Script[] {
+  const first = CJK_FIRST[language.split('-')[0]?.toLowerCase() ?? ''];
+  if (!first) return [...scripts];
+  const cjk = Object.values(CJK_FIRST);
+  const preferred = [first, ...scripts.filter((s) => cjk.includes(s) && s !== first)];
+  return scripts.map((s) => (cjk.includes(s) ? (preferred.shift() as Script) : s));
+}
 
 /** Easings, as cubic-bezier control points. */
 export const easingTokens = ['ease-standard', 'ease-enter', 'ease-exit', 'ease-emphasis'] as const;

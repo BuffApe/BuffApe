@@ -1,0 +1,17 @@
+{
+  "mailboxes.name": "Caixas de correio",
+  "mailboxes.status.line": "Caixas de correio conectadas",
+  "mailboxes.status.value": "{connected} de {wanted} conectadas, {attention} precisando de atenção, {retrying} tentando de novo, {limited} acima do limite",
+  "mailboxes.reason.private": "Este nome de servidor aponta para dentro de uma rede privada, então é recusado.",
+  "mailboxes.reason.unresolved": "Este nome de servidor não foi encontrado. Confira como ele está escrito.",
+  "mailboxes.reason.port": "Esta porta não é uma que um servidor de e-mail usa aqui.",
+  "mailboxes.reason.name": "Confira o que foi digitado: o endereço, o nome do servidor, o nome de usuário ou a mensagem.",
+  "mailboxes.reason.timeout": "O servidor de e-mail demorou demais para responder. Tente de novo daqui a pouco.",
+  "mailboxes.reason.login": "O servidor de e-mail não aceitou o nome de usuário ou a senha.",
+  "mailboxes.reason.tls": "A conexão precisa ser criptografada e o certificado do servidor precisa ser válido.",
+  "mailboxes.reason.limit": "Não é possível conectar mais caixas de correio: o limite foi atingido, ou este endereço já está conectado.",
+  "mailboxes.reason.size": "Esta mensagem excede o limite de tamanho da caixa de correio.",
+  "mailboxes.reason.retrying": "A conexão foi interrompida. O worker vai tentar de novo.",
+  "mailboxes.reason.uid_validity": "A pasta mudou. A leitura recomeçou pelas mensagens mais recentes.",
+  "mailboxes.reason.unavailable": "O servidor de e-mail não conseguiu receber isso agora. Confira os detalhes e tente de novo."
+}

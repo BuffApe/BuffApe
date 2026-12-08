@@ -1,0 +1,12 @@
+{
+  "ai.actions.save_profile_draft": "Salvar um rascunho de perfil de IA",
+  "ai.actions.discard_profile_draft": "Descartar um rascunho de perfil de IA",
+  "ai.actions.start_replay": "Comparar um rascunho de perfil de IA com a versão publicada",
+  "ai.actions.publish_profile": "Publicar um perfil de IA",
+  "ai.actions.roll_back_profile": "Restaurar o perfil de IA anterior",
+  "ai.errors.profileRefused": "Este perfil não pode ser executado para este propósito aqui. Verifique se cada modelo está liberado para a classe dele e configurado.",
+  "ai.errors.replayNeeded": "Compare primeiro o rascunho com a versão publicada: os modelos, a escolha ou as instruções dele mudaram.",
+  "ai.errors.draftUnchanged": "O rascunho é igual à versão publicada.",
+  "ai.errors.replayNoCases": "Não há com o que comparar: nenhuma chamada registrada que ele possa usar e nenhum conjunto de teste neste idioma.",
+  "ai.errors.rollBackStale": "Outra coisa foi publicada desde que você abriu esta página. Abra o histórico de novo."
+}

@@ -1,0 +1,8 @@
+{
+  "privacy.actions.request_export": "Demander l’export des données d’un compte",
+  "privacy.actions.request_deletion": "Demander la suppression d’un compte ou d’un profil",
+  "privacy.actions.cancel_deletion": "Annuler une suppression en attente",
+  "privacy.errors.notCancellable": "Seule une suppression encore en attente peut être annulée.",
+  "privacy.errors.exportNotReady": "Cet export n’est pas encore prêt.",
+  "privacy.errors.exportExpired": "Cet export a expiré. Demandez-en un nouveau."
+}

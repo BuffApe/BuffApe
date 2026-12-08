@@ -1,0 +1,10 @@
+{
+  "emails.consentReceipt.subject": "Seu comprovante de consentimento do {product}",
+  "emails.consentReceipt.preview": "Você concordou com: {title}",
+  "emails.consentReceipt.intro": "Este e-mail confirma o consentimento que você deu:",
+  "emails.consentReceipt.for": "Para: {name}",
+  "emails.consentReceipt.when": "Dado em {when}.",
+  "emails.consentReceipt.version": "Você leu a versão {version, number} do texto, em {language}.",
+  "emails.consentReceipt.withdraw": "Você pode retirá-lo a qualquer momento nas configurações da sua conta no {product}.",
+  "emails.consentReceipt.keep": "Guarde este e-mail para seus registros."
+}

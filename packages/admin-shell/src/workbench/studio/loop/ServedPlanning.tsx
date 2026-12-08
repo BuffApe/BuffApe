@@ -66,6 +66,7 @@ function ServedBrief({ state, actions, draft, hasContent, writing, onNext, send 
       onEditNot={send && ((line, to) => send(t('studio.start.not.editRequest', { line, to })))}
       level={state.effectiveLevel}
       saved={hasContent && draft.save?.state === 'saved'}
+      firstRead={hasContent && draft.save?.state === 'saved' ? undefined : actions.firstRead}
       draft={draft}
       onNext={onNext}
       onAnswer={actions.answerInChat}

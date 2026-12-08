@@ -1,4 +1,5 @@
-import { adminCatalog } from '@buffcore/admin-shell';
+import { EmptyState } from '@buffcore/admin-shell';
+import { adminCatalog } from '@buffcore/admin-shell/catalogs';
 import { createI18n } from '@buffcore/i18n';
 import { I18nProvider } from '@buffcore/i18n/react';
 import { fireEvent, render, screen } from '@testing-library/react';
@@ -17,6 +18,11 @@ const inConsole = (ui: ReactElement, locale = 'en') =>
       {ui}
     </I18nProvider>,
   );
+
+it("renders the console's components", () => {
+  render(<EmptyState title="Nothing here yet" />);
+  expect(screen.getByText('Nothing here yet')).toBeTruthy();
+});
 
 const task = {
   id: '01928c6e-0000-7000-8000-0000000000a1',

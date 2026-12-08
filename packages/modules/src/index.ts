@@ -25,6 +25,7 @@ import { identityModule } from './identity/manifest.ts';
 import type { IdentityOptions } from './identity/options.ts';
 import { type InboxConfig, landsAsFlag } from './inbox/config.ts';
 import { inboxModule } from './inbox/manifest.ts';
+import { withLanguages } from './lang/index.ts';
 import { mailboxesModule } from './mailboxes/manifest.ts';
 import { notificationsModule } from './notifications/manifest.ts';
 import ops from './ops/manifest.ts';
@@ -137,5 +138,5 @@ export function buffcoreModules(
   if (on('mailboxes')) modules.push(mailboxesModule());
   // The host's path (HS1): only for a product that names a host service.
   if (product.hostSettings) modules.push(hostModule());
-  return modules;
+  return modules.map(withLanguages);
 }

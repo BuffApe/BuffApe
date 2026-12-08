@@ -1,0 +1,14 @@
+{
+  "inbox.errors.assigneeInvalid": "이 사람은 활성 운영자가 아니므로 배정할 수 없습니다.",
+  "inbox.errors.reportClosed": "다른 사람이 이미 이 신고를 종료했습니다. 다시 열어 처리 내용을 확인하세요.",
+  "inbox.errors.tooManyReports": "이번 시간에 이미 {max, plural, other {#건}}의 신고를 보냈습니다. 나중에 다시 시도하세요.",
+  "inbox.errors.reporterUnreachable": "이 답장을 받을 사람에게 더 이상 이메일을 보낼 수 없습니다. 답장 없이 신고를 종료하세요.",
+  "inbox.reports.subject": "신고: {category}",
+  "inbox.actions.assign_item": "받은편지함 항목 배정",
+  "inbox.actions.close_report": "답장 없이 신고 종료",
+  "inbox.actions.reply_to_report": "신고에 답장",
+  "inbox.reply.toMember": "신고를 보낸 멤버에게 {language}(으)로 답장을 이메일로 보내요.",
+  "inbox.reply.toMembers": "신고를 보낸 프로필이 속한 계정의 멤버들에게 프로필 이름을 포함하여 {language}(으)로 답장을 이메일로 보내요.",
+  "inbox.reply.closes": "신고 {displayId}을(를) 종료해요.",
+  "inbox.notifications.reply": "내 신고에 대한 답장"
+}

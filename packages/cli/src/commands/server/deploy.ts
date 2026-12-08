@@ -17,6 +17,7 @@ import {
   type ServerState,
   stateScript,
 } from './deploy-script.ts';
+import type { VerifyRun } from './deploy-verify.ts';
 import { intakeWarnings } from './deploy-warnings.ts';
 import { hardeningMark, stackDir } from './files.ts';
 import { dockerfile, type ImagePlan } from './image.ts';
@@ -80,6 +81,8 @@ export interface DeployDeps {
   catalog?: CatalogDeps;
   /** Local checks before building; tests can stand in for git and pnpm as for Docker. */
   checks?: typeof checkDeploy;
+  /** Runs the product's `pnpm verify` in the checks (`deploy-verify.ts`); tests stand in for it. */
+  verify?: VerifyRun;
   /** Reads a local image's ID (`image-id.ts`); Docker when unset. */
   readImage?: ImageReader;
   /** Reads the built image's system package versions (`system-packages.ts`); Docker when unset. */
@@ -125,7 +128,7 @@ export async function deploy(
       return end({ result: 'unchanged' });
     }
     const checks = deps.checks ?? checkDeploy;
-    await checks(root, workspace, commit.sha, state, json, undefined, log);
+    await checks(root, workspace, commit.sha, state, json, undefined, log, deps.verify);
     const where = { root, workspace, sha: commit.sha, platform: `linux/${state.arch}` };
     const { tags, built } = await buildImages(here, where, product, docker, {
       json: Boolean(options.json),

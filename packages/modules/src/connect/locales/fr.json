@@ -1,0 +1,17 @@
+{
+  "connect.actions.create_key": "Créer une clé API ou de passerelle IA",
+  "connect.actions.revoke_key": "Révoquer une clé API ou de passerelle IA",
+  "connect.actions.create_client": "Enregistrer un client IA",
+  "connect.actions.revoke_client": "Révoquer un client IA",
+  "connect.actions.revoke_my_ai_client": "Déconnecter votre client IA",
+  "connect.actions.create_my_key": "Créer votre clé API",
+  "connect.actions.revoke_my_key": "Révoquer votre clé API",
+  "connect.actions.approve_my_ask": "Approuver votre action en attente",
+  "connect.actions.decline_my_ask": "Refuser votre action en attente",
+  "connect.errors.webhookDeliveryFailed": "Échec de la livraison du webhook",
+  "connect.errors.httpsRequired": "Livraison du webhook à {host} refusée : HTTPS est obligatoire.",
+  "connect.errors.publicAddressRequired": "Livraison du webhook à {host} refusée : l’adresse doit être publique (la boucle locale uniquement pour le HTTP de développement).",
+  "connect.errors.urlCredentials": "Livraison du webhook à {host} refusée : les identifiants dans l’URL sont interdits.",
+  "connect.errors.apiKeyInvalid": "Cette clé ne fonctionne pas ici. Elle a peut-être été révoquée ou a expiré, ou elle concerne une autre partie de l’API.",
+  "connect.errors.tokenInvalid": "Cette connexion a pris fin ou a été révoquée. Reconnectez l’app depuis ses paramètres."
+}

@@ -1,0 +1,11 @@
+{
+  "gateway.errors.invalidKey": "작동하는 게이트웨이 키가 필요하며, Authorization: Bearer 뒤에 키를 붙여 보내야 합니다. 키가 없거나, 알 수 없거나, 취소 또는 만료되었거나, 게이트웨이 키가 아닙니다.",
+  "gateway.errors.invalidRequest": "요청이 올바르지 않습니다: {problem}.",
+  "gateway.errors.modelNotFound": "여기에는 {model} 모델이 없습니다. GET /v1/gateway/models에서 provider/model 형식으로 모델을 지정하세요.",
+  "gateway.errors.modelNotAllowed": "지정한 모델 중 여기서 이 요청에 응답할 수 있는 모델이 없습니다: {reasons}.",
+  "gateway.errors.modelResting": "지정한 모델이 속도 제한 또는 서버 오류 후 대기 중입니다. 1분 후에 다시 시도하세요.",
+  "gateway.errors.modelFailed": "모델이 응답을 완료하지 못했습니다: {reason}.",
+  "gateway.errors.switchedOff": "AI 게이트웨이가 현재 꺼져 있습니다. 나중에 다시 시도하세요.",
+  "gateway.errors.dailyCap": "AI 게이트웨이가 일일 비용 한도에 도달했습니다. 내일(UTC) 다시 열립니다.",
+  "gateway.switches.ai.gateway": "AI 게이트웨이의 OpenAI 호환 엔드포인트를 통한 다른 앱의 호출입니다."
+}

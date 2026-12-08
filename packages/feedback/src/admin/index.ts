@@ -5,6 +5,7 @@ import { listFeedback } from '../contract.ts';
 import { FeedbackScreen } from './FeedbackScreen.tsx';
 import en from './i18n/en.ts';
 import es from './i18n/es.json' with { type: 'json' };
+import { adminLanguages } from './i18n/lang/index.ts';
 
 export { FeedbackScreen } from './FeedbackScreen.tsx';
 export { type FeedbackRow, FeedbackView, type FeedbackViewProps } from './FeedbackView.tsx';
@@ -31,4 +32,5 @@ export default defineAdminExtension({
     },
   ],
   catalog,
+  languages: adminLanguages,
 });

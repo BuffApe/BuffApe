@@ -1,0 +1,13 @@
+{
+  "emails.flagPage.subject": "Güvenlik işareti {displayId}: {severity, select, high {yüksek} medium {orta} other {düşük}} önem",
+  "emails.flagPage.subjectAgain": "Hâlâ açık: güvenlik işareti {displayId}",
+  "emails.flagPage.intro": "{product} içinde {severity, select, high {yüksek} medium {orta} other {düşük}} önemde {displayId} güvenlik işareti açıldı. Lütfen hemen inceleyin.",
+  "emails.flagPage.introAgain": "{displayId} güvenlik işareti hâlâ açık. {minutes, plural, one {# dakikadır} other {# dakikadır}} kimse onu açmadı, atamadı veya karara bağlamadı.",
+  "emails.flagPage.open": "Yönetim konsolunda açın: {link}",
+  "emails.flagPage.noDetails": "Bu e-posta bilerek hiçbir ayrıntı içermez. Ayrıntılar yönetim konsolunda kalır.",
+  "emails.reportReply.subject": "{product} içindeki bildiriminize yanıt",
+  "emails.reportReply.subjectProfile": "{product} içinde {name} adlı profilin bildirimine yanıt",
+  "emails.reportReply.intro": "{product} içinde bir sorun bildirdiğiniz için teşekkür ederiz. Yanıtımız şöyle:",
+  "emails.reportReply.introProfile": "{name}, paylaşılan bir cihazdan {product} içinde bir sorun bildirdi. Yanıtımız şöyle:",
+  "emails.reportReply.again": "Başka bir şey ters giderse yine uygulamadan bildirin."
+}

@@ -1,6 +1,7 @@
 // createPrototype: the viewer at /prototype and each admin scene alone at /_scene.
 import type { PrototypeConfig } from '@buffcore/config';
-import { type Catalog, createI18n, matchLocale } from '@buffcore/i18n';
+import { type Catalog, createI18n, loadLanguage, matchLocale } from '@buffcore/i18n';
+import { coreCatalog } from '@buffcore/i18n/core';
 import { I18nProvider } from '@buffcore/i18n/react';
 import { type Theme, themes } from '@buffcore/tokens';
 import type { ComponentType, ReactElement } from 'react';
@@ -8,6 +9,7 @@ import type { AdminExtension } from '../extensions.ts';
 import { adminCatalog } from '../i18n/index.ts';
 import en from '../i18n/prototype.en.ts';
 import es from '../i18n/prototype.es.json' with { type: 'json' };
+import { prototypeLanguages } from './lang/index.ts';
 import { type PrototypeScenes, themeChoices } from './model.ts';
 import { PageLook } from './PageLook.tsx';
 import { isScenePage } from './page.ts';
@@ -58,11 +60,20 @@ export function createPrototype(options: PrototypeOptions): () => ReactElement {
   const theme = options.theme ?? scenes.theme ?? themes.neutral;
   const choices = themeChoices(theme);
   const added = (options.extensions ?? []).flatMap((e) => (e.catalog ? [e.catalog] : []));
-  const catalogs = [adminCatalog, prototypeCatalog, ...added, ...(options.catalogs ?? [])];
+  // BuffCore's own strings in every language: a scene opens in any locale at once.
+  const catalogs = [
+    coreCatalog,
+    adminCatalog,
+    prototypeCatalog,
+    ...added,
+    ...(options.catalogs ?? []),
+  ];
   const chrome = createI18n({
     catalogs,
     locale: matchLocale(globalThis.navigator?.languages, product.locales),
   });
+  // The viewer's own strings in the other languages arrive on demand.
+  void loadLanguage(chrome, chrome.instance.language, [prototypeLanguages]);
 
   return function Prototype() {
     if (isScenePage(globalThis.location.pathname)) {

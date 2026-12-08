@@ -1,4 +1,4 @@
-import type { Catalog } from '@buffcore/i18n';
+import { type Catalog, keyedLanguages, type LanguageLoaders } from '@buffcore/i18n';
 
 /**
  * What a package's `./app` entry gives the app shell (the kernel contract §4): the strings of its
@@ -10,9 +10,15 @@ export interface AppExtension {
   /** The package's key: each of its strings starts with it. */
   key: string;
   catalog?: Catalog;
+  /** Its strings in the other languages, each loaded when someone picks it (`i18n/lang/index.ts`). */
+  languages?: LanguageLoaders;
 }
 
 export const defineAppExtension = (extension: AppExtension): AppExtension => extension;
+
+/** The extensions' languages loaded on demand, for `loadLanguage`. */
+export const extensionLanguages = (extensions: readonly AppExtension[]): LanguageLoaders[] =>
+  extensions.flatMap((e) => (e.languages ? [keyedLanguages(e.key, e.languages)] : []));
 
 /** The extensions' strings, refusing one named without its extension's key. */
 export function extensionCatalogs(extensions: readonly AppExtension[]): Catalog[] {

@@ -1,0 +1,23 @@
+{
+  "waitlist.app.launch.title": "{product} のウェイトリストに登録",
+  "waitlist.app.launch.intro": "いち早く使ってみましょう。順番が来たら、招待をメールでお送りします。",
+  "waitlist.app.launch.referred": "友だちがリンクを共有してくれました。このリンクから登録すると、友だちの順番が上がります。",
+  "waitlist.app.launch.email": "メールアドレス",
+  "waitlist.app.launch.help": "確認と順番の表示のためのリンクをメールでお送りします。",
+  "waitlist.app.launch.honeypot": "ここには何も入力しないでください",
+  "waitlist.app.launch.join": "ウェイトリストに登録",
+  "waitlist.app.launch.joinedTitle": "メールを確認してください",
+  "waitlist.app.launch.joined": "リンクをお送りしました。開いてメールアドレスを確認し、リストでの順番をご覧ください。",
+  "waitlist.app.status.title": "リストに登録されています",
+  "waitlist.app.status.place": "{place, number} 番目",
+  "waitlist.app.status.waiting": "{waiting, plural, other {# 人が待っています}}",
+  "waitlist.app.status.referrals": "{count, plural, =0 {まだあなたのリンクから登録した友だちはいません。} other {# 人の友だちがあなたのリンクから登録しました。}}",
+  "waitlist.app.status.linkLabel": "あなたの紹介リンク",
+  "waitlist.app.status.rule": "あなたのリンクから登録してメールアドレスを確認した友だち 1 人ごとに、紹介が少ない人より先の順番になります。",
+  "waitlist.app.status.copy": "リンクをコピー",
+  "waitlist.app.status.copied": "コピーしました",
+  "waitlist.app.status.invitedTitle": "招待されました",
+  "waitlist.app.status.invited": "順番が来ました。{product} への招待メールをご確認ください。",
+  "waitlist.app.status.leave": "ウェイトリストから抜ける",
+  "waitlist.app.status.left": "ウェイトリストから抜けました。メールアドレスは削除されました。"
+}

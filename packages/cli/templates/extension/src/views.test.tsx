@@ -1,4 +1,4 @@
-import { adminCatalog } from '@buffcore/admin-shell';
+import { adminCatalog } from '@buffcore/admin-shell/catalogs';
 import { createI18n } from '@buffcore/i18n';
 import { I18nProvider } from '@buffcore/i18n/react';
 import type { ReactNode } from 'react';

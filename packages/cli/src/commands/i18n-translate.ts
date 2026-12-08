@@ -1,5 +1,13 @@
 import { join } from 'node:path';
-import { checkStrings, SOURCE_LOCALE } from '@buffcore/i18n';
+import { pathToFileURL } from 'node:url';
+import {
+  CONSOLE_LANGUAGES,
+  checkStrings,
+  fileCode,
+  languageName,
+  SOURCE_LOCALE,
+  shownCode,
+} from '@buffcore/i18n';
 import {
   approvedStrings,
   type CatalogTranslation,
@@ -14,6 +22,7 @@ import {
   fileOfKey,
   localeFileFor,
   readCatalog,
+  readLanguage,
   writeCatalog,
 } from './catalog-files.ts';
 import { mergedCatalogs } from './i18n.ts';
@@ -30,17 +39,18 @@ export const TRANSLATOR = { kind: 'agent', id: 'ape-i18n' } as const;
 /** Where catalog files are: the product, and BuffCore's packages when run in its repository. */
 const catalogDirs = (root: string) => [root, join(root, '..', '..', 'packages')];
 
-const languageName = (locale: string) =>
-  new Intl.DisplayNames(['en'], { type: 'language' }).of(locale) ?? locale;
-
-/** Refuse English and a language the product doesn't offer. */
-function offered(composition: Composition, locale: string): void {
-  if (locale === SOURCE_LOCALE || !composition.product.locales.includes(locale)) {
-    const others = composition.product.locales.filter((l) => l !== SOURCE_LOCALE);
-    throw new Error(
-      `Translate into a language the product offers besides English: ${others.join(', ') || 'none'}`,
-    );
+/**
+ * The file code to translate into: a language the product offers or one the console and studio
+ * speak, besides English. `zh-CN` and `pt-BR` are the `zh` and `pt` base files.
+ */
+function offered(composition: Composition, locale: string): string {
+  const code = fileCode(locale);
+  const known = [...new Set([...composition.product.locales, ...CONSOLE_LANGUAGES].map(fileCode))];
+  if (code === SOURCE_LOCALE || !known.includes(code)) {
+    const others = known.filter((l) => l !== SOURCE_LOCALE).map(shownCode);
+    throw new Error(`Translate into one of these languages besides English: ${others.join(', ')}`);
   }
+  return code;
 }
 
 /**
@@ -50,19 +60,46 @@ function offered(composition: Composition, locale: string): void {
 export async function translateStrings(
   app: App,
   composition: Composition,
-  locale: string,
+  asked: string,
+  root?: string,
 ): Promise<CatalogTranslation> {
-  offered(composition, locale);
+  const locale = offered(composition, asked);
   const merged = mergedCatalogs(composition);
   const missing = checkStrings(merged, [locale])
     .problems.filter((p) => p.kind === 'missing')
     .map((p) => p.key);
+  const english = { ...merged[SOURCE_LOCALE] };
+  if (root) await addFileStrings(root, locale, english, missing);
   return translateCatalog(app.ctx({ actor: TRANSLATOR }), {
     locale,
-    english: merged[SOURCE_LOCALE] ?? {},
+    english,
     missing,
     title: `Strings in ${languageName(locale)}`,
   });
+}
+
+/**
+ * The screens' strings too (the console's and the studio's, in BuffCore's repository): each
+ * English file's keys the composition lacks, with the missing ones in this language.
+ */
+export async function addFileStrings(
+  root: string,
+  locale: string,
+  english: Record<string, string>,
+  missing: string[],
+): Promise<void> {
+  for (const [file, keys] of await englishFiles(catalogDirs(root))) {
+    const fresh = [...keys].filter((key) => !(key in english));
+    if (!fresh.length) continue;
+    const loaded = await import(pathToFileURL(file).href);
+    const messages = (loaded.default ?? loaded.en ?? {}) as Record<string, string>;
+    const translated = await readLanguage(file, locale);
+    for (const key of fresh) {
+      if (typeof messages[key] !== 'string') continue;
+      english[key] = messages[key];
+      if (!(key in translated)) missing.push(key);
+    }
+  }
 }
 
 /** Wait for a run to end, asking every second; say once if the worker seems not to be running. */
@@ -105,11 +142,14 @@ export async function pullStrings(
   app: App,
   composition: Composition,
   root: string,
-  locale: string,
+  asked: string,
 ): Promise<Pulled> {
-  offered(composition, locale);
-  const { keys } = itemKeys(Object.keys(mergedCatalogs(composition)[SOURCE_LOCALE] ?? {}));
+  const locale = offered(composition, asked);
   const files = await englishFiles(catalogDirs(root));
+  const sources = Object.keys(mergedCatalogs(composition)[SOURCE_LOCALE] ?? {});
+  const { keys } = itemKeys([
+    ...new Set([...sources, ...[...files.values()].flatMap((k) => [...k])]),
+  ]);
   const owners = fileOfKey(files);
   const pulled: Pulled = { written: [], kept: [], unplaced: [], files: [] };
   const catalogs = new Map<string, Record<string, string>>();
@@ -165,8 +205,8 @@ const listed = (what: string, keys: string[]) =>
  * worker's run checks them, and says where the set waits.
  */
 export async function i18nTranslate(locale: string): Promise<void> {
-  await inDevelopment('i18n translate', async (app, composition) => {
-    const done = await translateStrings(app, composition, locale);
+  await inDevelopment('i18n translate', async (app, composition, root) => {
+    const done = await translateStrings(app, composition, locale, root);
     const lines = [
       ...listed('Waiting for review already', done.waiting),
       ...listed('Approved, waiting for ape i18n pull', done.approved),

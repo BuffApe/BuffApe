@@ -4,10 +4,11 @@ import { mergedTrailerResult } from '../change-trailers.ts';
 import { en } from './deploy-chain.en.ts';
 import { DeployRefused } from './deploy-result.ts';
 import type { ServerState } from './deploy-script.ts';
+import { pnpmVerify, verifyBeforeShip } from './deploy-verify.ts';
 
 const es: typeof en = {
   'deploy.chain.unknown':
-    'El commit desplegado {commit} no está en este clon: se comprueban los trailers como un primer despliegue (sin historial); lint se ejecuta igualmente.',
+    'El commit desplegado {commit} no está en este clon: se comprueban los trailers como un primer despliegue (sin historial); la comprobación completa se ejecuta igualmente.',
   'deploy.chain.trailers': 'Despliegue rechazado: falló la comprobación de trailers. {detail}',
   'deploy.chain.lint': 'Despliegue rechazado: pnpm lint falló. No se compiló ni envió nada.',
   'deploy.chain.base':
@@ -35,7 +36,10 @@ function deployedCommit(workspace: string, release: string, log: (line: string) 
   return undefined;
 }
 
-/** The build-and-send path checks trailers since this server's release, then the product's lint. */
+/**
+ * The build-and-send path checks trailers since this server's release, then runs the product's
+ * full check, `pnpm verify` (which lints too), or only its lint when it has no verify script.
+ */
 export async function checkDeploy(
   root: string,
   workspace: string,
@@ -44,6 +48,7 @@ export async function checkDeploy(
   json: boolean,
   runLint = lint,
   log: (line: string) => void = json ? console.error : console.log,
+  runVerify = pnpmVerify,
 ): Promise<void> {
   if (
     (state.commit !== undefined && !/^[a-f0-9]{12}$/i.test(state.commit)) ||
@@ -65,5 +70,6 @@ export async function checkDeploy(
       }),
     );
   }
+  if (await verifyBeforeShip(root, json, log, runVerify)) return;
   if (runLint(root, json) !== 0) throw new DeployRefused(t('deploy.chain.lint'));
 }

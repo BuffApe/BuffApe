@@ -18,6 +18,7 @@ const reports = {
 };
 
 describe('t()', () => {
+  // BuffCore's own strings in English and Spanish are built in: no `coreCatalog` needed.
   const i18n = createI18n({ catalogs: [reports], pseudo: true });
 
   it('formats ICU plurals in each language', () => {
@@ -50,6 +51,19 @@ describe('pseudoLocalize', () => {
     const pseudo = pseudoLocalize(message, 'en-XA');
     expect(argumentNames(pseudo)).toEqual(new Set(['count', 'name']));
     expect(pseudo.length).toBeGreaterThan(message.length);
+  });
+
+  it('keeps en-XA as long as typical Russian and Spanish, short labels included', () => {
+    // Russian is about 7% longer than English in BuffCore's own catalogs, Spanish about 20%; short
+    // labels grow most. en-XA is about 35% longer plus two.
+    for (const [english, ...others] of [
+      ['Save', 'Сохранить', 'Guardar'],
+      ['Copy', 'Копировать', 'Copiar'],
+      ['Unassign', 'Снять назначение', 'Desasignar'],
+      ['No drafts waiting.', 'Нет черновиков в очереди.', 'No hay borradores.'],
+    ] as const)
+      for (const other of others)
+        expect(pseudoLocalize(english, 'en-XA').length).toBeGreaterThanOrEqual(other.length);
   });
 });
 

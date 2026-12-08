@@ -2,11 +2,24 @@
 
 <img src=".github/readme/icon.png" width="88" height="88" alt="BuffApe">
 
-# BuffApe
+<sub><b>OPEN SOURCE · FULL STACK · NO LOCK-IN</b></sub>
 
-**The open-source alternative to Lovable, Bolt and Replit.**
+# How Buff is your stack?
 
-Ship a production-grade app for web, iPhone and Android, with the admin console to run it. Your own AI agents build it from a prototype you approved, and the code, users and data stay yours.
+### The open-source app builder with muscle.
+
+Give Claude Code, Codex and OpenCode a full stack to build on: production-grade apps for web, iPhone and Android, with an admin dashboard to run them. One TypeScript codebase. All yours.
+
+<table>
+<tr>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/web-dark.svg"><img src=".github/readme/icons/web-light.svg" width="36" height="36" alt=""></picture><br><b>Web</b></td>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/mobile-dark.svg"><img src=".github/readme/icons/mobile-light.svg" width="36" height="36" alt=""></picture><br><b>iOS &amp; Android</b></td>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/admin-dark.svg"><img src=".github/readme/icons/admin-light.svg" width="36" height="36" alt=""></picture><br><b>Admin dashboard</b></td>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/servers-dark.svg"><img src=".github/readme/icons/servers-light.svg" width="36" height="36" alt=""></picture><br><b>Your own servers</b></td>
+</tr>
+</table>
+
+**Your agents. Your code. Your data. Your rules.**
 
 [Website](https://buffape.com) · [Quickstart](#quickstart) · [Docs](docs/README.md) · [Example: Reach](https://github.com/buffape/reach) · [Discussions](https://github.com/buffape/buffape/discussions)
 
@@ -37,7 +50,7 @@ This repository is the whole app builder: the studio, the `ape` CLI, the admin c
 - **Autopilot, or you drive.** Let your agents work on their own, all the way to a tested, merged change, or approve every step yourself. You approve the plan, and releases and money always wait for you.
 - **An enterprise-ready development lifecycle under the hood.** Every change is planned, tested and checked before it merges, with a prototype first for any new screen, then shipped to staging and production with health checks, backups and rollback.
 
-And what [none of the ten AI app builders we compared](https://buffape.com/compare), Lovable, Bolt, Replit and v0 among them, gives you:
+**The heavyweight open-source alternative to Lovable, Bolt and Replit.** What [none of the ten AI app builders we compared](https://buffape.com/compare), Lovable, Bolt, Replit and v0 among them, gives you:
 
 - **Web, iPhone and Android apps with an admin console**, from one codebase: people, roles, two-step sign-in, an audit log, a support inbox, payments and translations.
 - **The whole builder, free on your own computer.** Open source under Apache-2.0, with nothing to rent.

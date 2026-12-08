@@ -1,0 +1,18 @@
+{
+  "studio.fresh.title": "保存前换个视角看看",
+  "studio.fresh.intro": "另一个智能体以全新的视角读了计划。有用的就采纳；无论如何都可以保存。",
+  "studio.fresh.running": "另一个智能体正在以全新的视角阅读这一步。这期间可以保存。",
+  "studio.fresh.none": "另一个智能体以全新的视角读了这一步，没有需要补充的。",
+  "studio.fresh.take": "采纳",
+  "studio.fresh.leave": "不用",
+  "studio.fresh.taken": "已采纳：你的智能体会把它加入计划",
+  "studio.fresh.busy": "你的智能体还在工作。等它这一轮结束后再采纳。",
+  "studio.fresh.message": "来自新视角的意见：{finding}",
+  "studio.fresh.turn": "{agent} · 新视角 · {seconds, plural, other {# 秒}}",
+  "studio.fresh.setting.label": "保存前换个视角看看",
+  "studio.fresh.setting.help": "你的智能体修改产品简介、计划、用户旅程或结构后，另一个智能体会阅读这一步并列出要修复的地方。这会多花一轮。目前只用 Claude Code 运行；用 Codex 或 OpenCode 时没有。",
+  "studio.fresh.critique.title": "评审",
+  "studio.fresh.critique.running": "评审进行中：一个新的智能体在审阅它没有画过的场景。",
+  "studio.fresh.critique.done": "评审已写入",
+  "studio.fresh.critique.failed": "评审没有完成。重新拍完整快照即可再运行一次。"
+}

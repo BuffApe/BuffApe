@@ -114,6 +114,7 @@ export function ProfileGateShowcase() {
 
 export function ProfilePickerShowcase() {
   const t = useT();
+  const { locale } = useLocale();
   const profiles = [
     { id: 'p1', name: t('shell.showcase.sample.profileA') },
     { id: 'p2', name: t('shell.showcase.sample.profileB') },
@@ -128,6 +129,7 @@ export function ProfilePickerShowcase() {
           onPick={noop}
           gateLabel={t('shell.showcase.sample.gate')}
           onGate={noop}
+          locale={locale}
         />
       </State>
     </Board>

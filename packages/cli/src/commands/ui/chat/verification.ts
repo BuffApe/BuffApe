@@ -31,10 +31,6 @@ function scripts(root: string): Map<string, string> {
   }
 }
 
-/** A plain Turbo task, with an optional concurrency limit, takes `--force` via `pnpm run`. */
-const noCache = (command: string | undefined) =>
-  /^turbo run [a-zA-Z0-9:_-]+(?: --concurrency=[1-9][0-9]*)?$/.test(command ?? '');
-
 /** Reuse the studio's change header parser; never import executable product configuration. */
 function changeCommands(root: string, change?: string): string[] {
   try {
@@ -50,25 +46,22 @@ function changeCommands(root: string, change?: string): string[] {
   }
 }
 
+/** A product's `check` script checks what the change touched; otherwise each declared check. */
 function declarations(root: string, declared: string[]) {
-  const declaredScripts = scripts(root);
-  const names = new Set(declaredScripts.keys());
+  const names = new Set(scripts(root).keys());
   const cli = installedCli(root);
   if (cli && existsSync(join(cli, 'bin/ape.mjs'))) names.add('ape');
-  return {
-    commands: [
-      ...new Set([
+  const checks = names.has('check')
+    ? ['pnpm check']
+    : [
         ...['test', 'typecheck', 'lint']
           .filter((name) => names.has(name))
-          .flatMap((name) => [
-            `pnpm ${name}`,
-            ...(name !== 'lint' && noCache(declaredScripts.get(name))
-              ? [`pnpm run ${name} --force`]
-              : []),
-          ]),
+          .map((name) => `pnpm ${name}`),
         ...(names.has('ape') ? ['pnpm ape size'] : []),
-        ...declared.filter((command) => exactScript(command, names)),
-      ]),
+      ];
+  return {
+    commands: [
+      ...new Set([...checks, ...declared.filter((command) => exactScript(command, names))]),
     ],
     unavailable: declared.some((command) => !exactScript(command, names)),
   };

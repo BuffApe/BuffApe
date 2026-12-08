@@ -1,0 +1,9 @@
+{
+  "assistant.errors.retention_time": "Choisissez une heure dans les 30 jours suivant la création de cette demande.",
+  "assistant.errors.locked_input": "L’adressage, les destinataires et les champs non affichés dans le panneau ne peuvent pas être modifiés ici.",
+  "assistant.errors.not_editable": "Seul un plan non approuvé peut être modifié.",
+  "assistant.errors.refused": "Corrigez ou supprimez chaque étape refusée avant d’approuver.",
+  "assistant.errors.not_ready": "Ce plan n’est pas prêt pour cette action.",
+  "assistant.errors.not_decided": "Tranchez l’action en attente dans Approbations avant de continuer.",
+  "assistant.switches.assistant.ask": "Répond à un opérateur en utilisant uniquement les lectures auxquelles il a accès et rédige un plan sans exécuter d’actions."
+}

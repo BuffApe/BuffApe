@@ -1,0 +1,8 @@
+{
+  "emails.errorAlert.subjectNew": "{product} 中出现新错误",
+  "emails.errorAlert.subjectBack": "{product} 中的错误再次出现",
+  "emails.errorAlert.introNew": "出现了一种新类型的错误：",
+  "emails.errorAlert.introBack": "一个您已解决的错误再次出现：",
+  "emails.errorAlert.where": "位置：{where}。已出现 {count, plural, other {# 次}}。",
+  "emails.errorAlert.open": "在管理控制台中打开：{link}"
+}

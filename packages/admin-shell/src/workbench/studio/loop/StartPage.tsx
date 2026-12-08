@@ -1,19 +1,26 @@
 // A fresh product: one question, "What are we building?". The idea is the only thing required; the
 // name and how involved the person wants to be are two chips that open in place. Phone apps, the app
-// icon and where the code lives can wait: Setup and Brand have them.
+// icon and where the code lives can wait: Setup and Brand have them. Files the person already has
+// are a quiet second option (start-files/): once some are in, the idea is optional.
 import { useT } from '@buffcore/i18n/react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Banner } from '../../../components/Banner.tsx';
 import { Button } from '../../../components/Button.tsx';
 import { Page } from '../../../components/Page.tsx';
 import { Panel } from '../../../components/Panel.tsx';
 import { bodyText } from '../../../components/styles.ts';
 import { TextArea } from '../../../components/TextArea.tsx';
 import { TextField } from '../../../components/TextField.tsx';
+import { PHONE_BELOW, useNarrow } from '../../../use-narrow.ts';
 import type { LevelChoice } from '../../app/level-choice.tsx';
 import { LevelChoices } from '../frame/LevelChoices.tsx';
 import { Place } from '../frame/Place.tsx';
 import type { Level } from '../types.ts';
 import { Path, row } from './parts.tsx';
+import { useDragFiles } from './start-files/drag.ts';
+import { AttachFiles, DropTarget, FileList } from './start-files/StartFiles.tsx';
+import { StartRefusals } from './start-files/StartRefusals.tsx';
+import type { StartFilesView } from './start-files/types.ts';
 
 export interface StartPageProps {
   /** The product's name as `ape create` made it. */
@@ -27,6 +34,8 @@ export interface StartPageProps {
   open?: 'name' | 'level';
   /** The name goes only when the person changed it. */
   onStart?: (idea: string, name?: string) => void;
+  /** Files for plan/sources/; unset, the page is the idea alone. */
+  files?: StartFilesView;
 }
 
 export function StartPage(props: StartPageProps) {
@@ -35,12 +44,21 @@ export function StartPage(props: StartPageProps) {
   const [name, setName] = useState(props.name);
   const [open, setOpen] = useState(props.open);
   const written = idea.trim();
+  const { files } = props;
+  const hasFiles = !!files?.files.length;
+  const ready = !!written || hasFiles;
+  const phone = useNarrow(PHONE_BELOW);
+  const dragging = useDragFiles(files?.onDrop);
+  // A host's idea arrives after the page opens; it fills the box only while nothing is typed.
+  useEffect(() => {
+    if (props.idea) setIdea((typed) => typed || (props.idea as string));
+  }, [props.idea]);
   const shown = name.trim() || props.name;
   const toggle = (chip: 'name' | 'level') => setOpen(open === chip ? undefined : chip);
   const start = () => {
-    if (!written) return;
+    if (!ready) return;
     const changed = name.trim() && name.trim() !== props.name ? name.trim() : undefined;
-    props.onStart?.(written, changed);
+    props.onStart?.(written || t('studio.files.fromFiles'), changed);
   };
   const choice: LevelChoice = props.levelChoice ?? {
     proposed: props.level,
@@ -55,19 +73,32 @@ export function StartPage(props: StartPageProps) {
       sub={t('studio.start.lead')}
     >
       <Place id="tabs:brief" />
+      {files?.came && <Banner tone="info">{t('studio.files.host')}</Banner>}
+      {dragging && <DropTarget />}
       <Panel>
         <TextArea
           label={t('studio.start.idea')}
           value={idea}
           onChange={setIdea}
-          rows={6}
-          required
+          rows={hasFiles && phone ? 3 : 6}
+          required={!hasFiles}
           help={
-            <span>
-              {t('studio.start.ideaHelp')} <Path>plan/brief.md</Path>
-            </span>
+            hasFiles ? (
+              t('studio.files.ideaOptional')
+            ) : (
+              <span>
+                {t('studio.start.ideaHelp')} <Path>plan/brief.md</Path>
+              </span>
+            )
           }
         />
+        {files &&
+          (hasFiles ? (
+            <FileList view={files} />
+          ) : (
+            <AttachFiles onPick={files.onPick} label={t('studio.files.add')} />
+          ))}
+        {files && <StartRefusals view={files} />}
         <div style={row}>
           <Button
             size="sm"
@@ -101,12 +132,16 @@ export function StartPage(props: StartPageProps) {
           {t('studio.start.later')}
         </p>
         <div style={{ ...row, justifyContent: 'flex-end' }}>
-          {!written && (
+          {!ready && (
             <span style={{ ...bodyText, color: 'var(--text-muted)' }}>
-              {t('studio.start.ideaNeeded')}
+              {t(files ? 'studio.files.needed' : 'studio.start.ideaNeeded')}
             </span>
           )}
-          <Button icon="sparkles" disabled={!written || !props.onStart} onClick={start}>
+          <Button
+            icon="sparkles"
+            disabled={!ready || files?.busy || !props.onStart}
+            onClick={start}
+          >
             {t('studio.start.go')}
           </Button>
         </div>

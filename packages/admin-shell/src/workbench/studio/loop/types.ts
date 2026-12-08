@@ -105,6 +105,8 @@ export interface Direction {
   voice: string;
   /** The theme the real app is drawn in to show it. */
   theme: string;
+  /** A look of the product's own, drawn before it is the theme (its change from a starter). */
+  preview?: string;
   type: string;
   /** The theme's control radius in px; the step says it in words. None for the product's own. */
   radius?: number;

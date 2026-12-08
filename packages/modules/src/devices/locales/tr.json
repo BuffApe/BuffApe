@@ -1,0 +1,15 @@
+{
+  "devices.notifications.pinChanged": "Profil PIN'i değiştirildi",
+  "devices.errors.deviceUnknown": "Bu cihaz artık kurulu değil. Yeniden kurun.",
+  "devices.errors.profileNotOnDevice": "Bu profil bu cihazı kullanamaz.",
+  "devices.errors.pairingCodeInvalid": "Bu kod çalışmıyor. Kontrol edin veya yeni bir kod isteyin.",
+  "devices.errors.pinRequired": "Profil modunu kullanmadan önce bir PIN belirleyin.",
+  "devices.errors.pinInvalid": "{digits, plural, one {PIN # hanelidir.} other {PIN # hanelidir.}}",
+  "devices.errors.pinWrong": "Bu PIN doğru değil. {triesLeft, plural, one {# deneme hakkı kaldı.} other {# deneme hakkı kaldı.}}",
+  "devices.errors.gateLocked": "Çok fazla deneme yapıldı. {seconds, plural, one {# saniye} other {# saniye}} sonra tekrar deneyin.",
+  "devices.actions.remove_device": "Cihazı kaldır",
+  "devices.effects.removeDevice": "{account} hesabının bir cihazı hemen çalışmayı bırakır: bir sonraki isteği reddedilir.",
+  "devices.effects.removeGone": "Bu cihaz zaten kaldırılmış: başka hiçbir şey değişmez.",
+  "devices.effects.removeLive": "Üzerinde açık olan canlı oturum, birkaç dakika içinde yeniden bağlandığında sona erer.",
+  "devices.undo.removeDevice": "Bir üye onu uygulamada yeniden kurabilir."
+}

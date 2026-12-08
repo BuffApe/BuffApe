@@ -1,0 +1,17 @@
+{
+  "shell.reports.open": "問題を報告",
+  "shell.reports.openSub": "うまくいかないことがあればお知らせください。",
+  "shell.reports.title": "問題を報告",
+  "shell.reports.intro": "何が起きたかを教えてください。すべての報告をチームのメンバーが読みます。",
+  "shell.reports.category": "何についての報告ですか？",
+  "shell.reports.category.problem": "正しく動かない",
+  "shell.reports.text": "何が起きましたか？",
+  "shell.reports.textHelp": "{max, plural, other {# 文字}}まで。",
+  "shell.reports.send": "送信",
+  "shell.reports.cancel": "キャンセル",
+  "shell.reports.sentTitle": "ありがとうございます",
+  "shell.reports.sent": "報告を受け付けました。チームのメンバーが確認します。",
+  "shell.reports.done": "完了",
+  "shell.reports.tooMany": "この 1 時間に、すでに {max, plural, other {# 件}}の報告を送信しています。しばらくしてから、もう一度お試しください。",
+  "shell.reports.failed": "報告を送信できませんでした。接続を確認して、もう一度お試しください。"
+}

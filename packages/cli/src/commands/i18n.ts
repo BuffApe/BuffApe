@@ -1,8 +1,10 @@
 import { join } from 'node:path';
-import { checkStrings, coreCatalog, mergeCatalogs } from '@buffcore/i18n';
+import { checkStrings, mergeCatalogs } from '@buffcore/i18n';
+import { coreCatalog } from '@buffcore/i18n/core';
 import type { Composition } from '@buffcore/server';
 import { findRoot, loadComposition } from '../project.ts';
 import { englishFiles } from './catalog-files.ts';
+import { catalogFiles } from './i18n-catalogs.ts';
 import { extensionReport } from './i18n-extensions.ts';
 import { screenReport, usedKeys } from './i18n-screens.ts';
 import { intlLocaleFiles } from './intl-locales.ts';
@@ -58,12 +60,20 @@ export async function i18n(action: 'check' | 'extract', root = findRoot()): Prom
     process.exitCode = unknown.length ? 1 : 0;
     return;
   }
+  process.exitCode = await checkAll(root, composition);
+}
+
+/** `ape i18n check` over a composition: prints its lines; 1 when anything blocks, else 0. */
+export async function checkAll(root: string, composition: Composition): Promise<number> {
   const screens = await screenReport(root, composition.product.locales);
   const { extensions, locales, platforms } = composition.product;
-  const stale = await intlLocaleFiles(root, locales, false, platforms);
-  if (stale) console.error(stale);
+  const stale = [
+    await intlLocaleFiles(root, locales, false, platforms),
+    await catalogFiles(root, locales),
+  ].filter(Boolean);
+  if (stale.length) console.error(stale.join('\n'));
   const added = await extensionReport(root, extensions, locales);
   const server = checkReport(composition);
   for (const line of [...screens.lines, ...added.lines, ...server.lines]) console.log(line);
-  process.exitCode = stale || screens.blocking + added.blocking + server.blocking ? 1 : 0;
+  return stale.length || screens.blocking + added.blocking + server.blocking ? 1 : 0;
 }

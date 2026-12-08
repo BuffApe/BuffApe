@@ -66,14 +66,22 @@ export function whoRow(line: string): BriefDoc['who'][number] {
   // Words in brackets that name no place stay with the role (`Volunteers (18+)`).
   const role = bracket && !where ? `${named} (${bracket})` : named;
   const said = match?.[3]?.trim();
-  const note = said && said.charAt(0).toLocaleUpperCase() + said.slice(1);
+  const note = said && capital(said);
   return { role, ...(where ? { where } : {}), ...(note ? { note } : {}) };
 }
+
+/**
+ * A person's words with their first letter capital, in the page's language: Turkish `i` becomes
+ * `İ`, never `I`.
+ */
+const capital = (text: string) =>
+  text.charAt(0).toLocaleUpperCase(globalThis.document?.documentElement.lang || undefined) +
+  text.slice(1);
 
 /** The kind section's line, without the B2B or B2C the chip already says. */
 function kindLine(line: string): string | undefined {
   const rest = line.replace(/^b2[bc]\b[\s:.,;–—-]*/i, '');
-  return rest ? rest.charAt(0).toLocaleUpperCase() + rest.slice(1) : undefined;
+  return rest ? capital(rest) : undefined;
 }
 
 /** The short form and the whole text of plan/brief.md, as the Brief page reads them. */

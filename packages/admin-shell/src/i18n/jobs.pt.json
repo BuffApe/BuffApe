@@ -1,0 +1,22 @@
+{
+  "admin.jobs.title": "Tarefas com falha",
+  "admin.jobs.sub": "Trabalho que o servidor faz em segundo plano e que falhou depois das novas tentativas. Rode de novo quando a causa estiver corrigida, ou descarte.",
+  "admin.jobs.keep": "Uma tarefa com falha fica aqui {days, number} dias depois da última tentativa e então é descartada. Sai antes se a pessoa a que ela se refere tiver os dados excluídos.",
+  "admin.jobs.cols.job": "Tarefa",
+  "admin.jobs.cols.error": "Último erro",
+  "admin.jobs.cols.failed": "Falhou",
+  "admin.jobs.cols.decide": "Decidir",
+  "admin.jobs.tries": "{count, plural, one {Rodou # vez} other {Rodou # vezes}}",
+  "admin.jobs.noError": "Nenhum erro foi registrado.",
+  "admin.jobs.dropsOn": "Descartada em {date}",
+  "admin.jobs.retry": "Rodar de novo",
+  "admin.jobs.retryNamed": "Rodar {name} de novo",
+  "admin.jobs.drop": "Descartar",
+  "admin.jobs.dropNamed": "Descartar {name}",
+  "admin.jobs.empty": "Nenhuma tarefa falhou. Cada uma terminou ou ainda está sendo tentada de novo.",
+  "admin.jobs.ask.retry.title": "Rodar {name} de novo?",
+  "admin.jobs.ask.retry.change": "Ela roda agora, com as tentativas zeradas. Se falhar de novo, volta para cá.",
+  "admin.jobs.ask.drop.title": "Descartar {name}?",
+  "admin.jobs.ask.drop.change": "Ela nunca roda e sai desta lista.",
+  "admin.jobs.ask.drop.undo": "Isto não pode ser desfeito: o que ela faria não acontece."
+}

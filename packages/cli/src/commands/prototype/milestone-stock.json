@@ -44,8 +44,22 @@
     "v0.8.34",
     "v0.8.35",
     "v0.8.36",
+    "v0.8.37",
+    "v0.8.38",
+    "v0.8.39",
     "v0.8.4",
+    "v0.8.40",
+    "v0.8.41",
+    "v0.8.42",
+    "v0.8.43",
+    "v0.8.44",
+    "v0.8.45",
+    "v0.8.46",
+    "v0.8.47",
+    "v0.8.48",
+    "v0.8.49",
     "v0.8.5",
+    "v0.8.50",
     "v0.8.6",
     "v0.8.7",
     "v0.8.8",
@@ -78,6 +92,10 @@
     },
     {
       "path": "apps/admin/vitest.config.ts",
+      "sha256": "098f29b21b99f8a54d2536c98560cfa8fb4045cca16c6e30bc15da5aa494fbb6"
+    },
+    {
+      "path": "apps/admin/vitest.config.ts",
       "sha256": "6f34aa73bdfe1d2e18e469f29e640b61a592120a17195288d92f943c6aa8bf17"
     },
     {
@@ -87,6 +105,10 @@
     {
       "path": "apps/api/vitest.config.ts",
       "sha256": "52d70590a90e8546d44cee9d6b02486bca9091e421f26b328cbabd0be46f2c02"
+    },
+    {
+      "path": "apps/api/vitest.config.ts",
+      "sha256": "7cfb060763ea50dc91e81553a31f2cb11be5c94d6c65cd06fa4d8867cfc9b829"
     },
     {
       "path": "apps/api/vitest.config.ts",
@@ -143,6 +165,10 @@
     {
       "path": "apps/app/vitest.config.mts",
       "sha256": "39c6af3460cbd94b443962f10dbfb24bebccc8fa1aaec0c1d900b5fee9759fb2"
+    },
+    {
+      "path": "apps/app/vitest.config.mts",
+      "sha256": "67f9c5fe860242b62fc167b16e9e12973ea4b90655993a0b02565a84b1958dc5"
     },
     {
       "path": "apps/app/vitest.config.mts",

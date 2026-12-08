@@ -1,0 +1,17 @@
+{
+  "connect.actions.create_key": "API キーまたは AI ゲートウェイキーを作成",
+  "connect.actions.revoke_key": "API キーまたは AI ゲートウェイキーを無効にする",
+  "connect.actions.create_client": "AI クライアントを登録",
+  "connect.actions.revoke_client": "AI クライアントを無効にする",
+  "connect.actions.revoke_my_ai_client": "自分の AI クライアントの接続を解除",
+  "connect.actions.create_my_key": "自分の API キーを作成",
+  "connect.actions.revoke_my_key": "自分の API キーを無効にする",
+  "connect.actions.approve_my_ask": "自分の待機中の操作を承認",
+  "connect.actions.decline_my_ask": "自分の待機中の操作を却下",
+  "connect.errors.webhookDeliveryFailed": "Webhook の配信に失敗しました",
+  "connect.errors.httpsRequired": "{host} への Webhook の配信を拒否しました：HTTPS が必要です。",
+  "connect.errors.publicAddressRequired": "{host} への Webhook の配信を拒否しました：アドレスは公開アドレスである必要があります（ループバックは開発用の HTTP のみ）。",
+  "connect.errors.urlCredentials": "{host} への Webhook の配信を拒否しました：URL に認証情報を含めることはできません。",
+  "connect.errors.apiKeyInvalid": "このキーはここでは使えません。無効にされたか期限切れか、API の別の部分用のキーである可能性があります。",
+  "connect.errors.tokenInvalid": "このサインインは終了したか、無効にされました。アプリの設定から、もう一度接続してください。"
+}

@@ -1,0 +1,20 @@
+{
+  "core.errors.validationFailed": "Bazı bilgilerin düzeltilmesi gerekiyor.",
+  "core.errors.unauthenticated": "Devam etmek için giriş yapın.",
+  "core.errors.forbidden": "Buna erişiminiz yok.",
+  "core.errors.ruleRefused": "Bir kural buna izin vermiyor. Kuralları yönetim konsolunda sahipler belirler.",
+  "core.errors.notFound": "Bunu bulamadık.",
+  "core.errors.conflict": "Siz çalışırken bu değişti. Sayfayı yenileyip tekrar deneyin.",
+  "core.errors.rateLimited": "Çok fazla deneme. Biraz bekleyip tekrar deneyin.",
+  "core.errors.twoFactorRequired": "Yönetim konsolunu kullanmak için iki adımlı girişi açın.",
+  "core.errors.badRequest": "Bu isteği okuyamadık.",
+  "core.errors.internal": "Bizim tarafımızda bir sorun oldu. Biraz sonra tekrar deneyin.",
+  "core.mail.invalidListUnsubscribe": "Geçerli bir HTTPS abonelikten çıkma adresi girin.",
+  "core.addressGuard.private": "Bu hizmetin bağlanabileceği, herkese açık adresi olan bir sunucu kullanın.",
+  "core.addressGuard.unresolved": "Bu sunucu için kullanılabilir bir adres bulamadık.",
+  "core.addressGuard.port": "Bu porta burada izin verilmiyor.",
+  "core.addressGuard.name": "Yalnızca bir sunucu adı veya IP adresi girin.",
+  "core.addressGuard.timeout": "Sunucu araması çok uzun sürdü; biraz sonra tekrar deneyin.",
+  "core.addressGuard.scheme": "Bu adres burada izin verilmeyen bir protokol ya da geldiği sayfadan daha az güvenli bir protokol kullanıyor.",
+  "core.addressGuard.redirects": "Bu adres bizi çok fazla kez yönlendirdi."
+}

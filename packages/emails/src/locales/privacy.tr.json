@@ -1,0 +1,18 @@
+{
+  "emails.privacyExportReady.subject": "{product} verileriniz indirilmeye hazır",
+  "emails.privacyExportReady.intro": "Hesabınızın verilerinin dışa aktarımı hazır.",
+  "emails.privacyExportReady.download": "Giriş yapmış olarak hesabınızın gizlilik sayfasından indirin: {link}",
+  "emails.privacyExportReady.days": "Orada {days, plural, one {# gün} other {# gün}} kalır.",
+  "emails.privacyExportReady.members": "Yalnızca hesabınızın üyeleri indirebilir.",
+  "emails.privacyDeletionAsked.subjectAccount": "{product} hesabınız silinecek",
+  "emails.privacyDeletionAsked.subjectProfile": "{product} içindeki {name} profili silinecek",
+  "emails.privacyDeletionAsked.introAccount": "Hesabınızın ve içindeki her şeyin silinmesi istendi.",
+  "emails.privacyDeletionAsked.introProfile": "{name} profilinin ve içindeki her şeyin silinmesi istendi.",
+  "emails.privacyDeletionAsked.when": "{when} tarihinde silinecek. O zamana kadar duraklatılmış durumdadır.",
+  "emails.privacyDeletionAsked.cancel": "Fikrinizi mi değiştirdiniz? O tarihten önce hesabınızın gizlilik sayfasından iptal edin: {link}",
+  "emails.privacyDeletionDone.subjectAccount": "{product} hesabınız silindi",
+  "emails.privacyDeletionDone.subjectProfile": "{name} profili {product} içinden silindi",
+  "emails.privacyDeletionDone.introAccount": "İstendiği gibi hesabınızı ve içindeki her şeyi sildik.",
+  "emails.privacyDeletionDone.introProfile": "İstendiği gibi {name} profilini ve içindeki her şeyi sildik.",
+  "emails.privacyDeletionDone.totals": "Kullanım toplamları kalır, ancak hiçbiri kime ait olduklarını söylemez."
+}

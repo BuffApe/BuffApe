@@ -34,6 +34,8 @@ export interface Active {
   settings?: AgentSettings;
   found?: readonly FoundAgent[];
   selection?: TurnSelection;
+  /** The language the person reads the studio in, from their send: the agent answers in it. */
+  locale?: string;
   /** The prototype scenes this turn changed, linked from its end. */
   scenes?: TurnScene[];
   /** The launch's permission card, while its permission tool can ask; private, never saved. */

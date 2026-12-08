@@ -1,0 +1,9 @@
+{
+  "feedback.app.title": "Отправить отзыв",
+  "feedback.app.back": "Назад",
+  "feedback.app.intro": "Расскажите команде, что работает, что нет и чего бы вам хотелось дальше.",
+  "feedback.app.label": "Ваш отзыв",
+  "feedback.app.help": "Его читает только команда.",
+  "feedback.app.send": "Отправить",
+  "feedback.app.sent": "Спасибо. Ваш отзыв получен командой."
+}

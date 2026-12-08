@@ -34,9 +34,7 @@ export const changeHeader = z
       .string()
       .regex(/^[0-9a-f]{7,40}$/i)
       .optional(),
-    doneWhen: z
-      .array(z.string().min(1))
-      .min(1, 'at least one check, a command such as pnpm verify'),
+    doneWhen: z.array(z.string().min(1)).min(1, 'at least one check, a command such as pnpm check'),
   })
   .refine((header) => !header.noScreens || header.touches.screens.length === 0, {
     path: ['noScreens'],

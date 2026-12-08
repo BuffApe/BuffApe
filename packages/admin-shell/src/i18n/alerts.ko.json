@@ -1,0 +1,9 @@
+{
+  "admin.menu.alerts.title": "알림",
+  "admin.menu.alerts.urgent": "긴급 알림",
+  "admin.menu.alerts.urgentHelp": "무언가 멈추면 이메일과 푸시로 바로 알리고, 복구되면 한 번 더 알려요.",
+  "admin.menu.alerts.digest": "일일 요약",
+  "admin.menu.alerts.digestHelp": "문제가 있던 날에는 무엇이 잘못됐는지 하루 한 번 이메일로 보내요.",
+  "admin.menu.alerts.none": "받는 알림이 없어요. 상태 화면에는 여전히 모든 것이 표시돼요.",
+  "admin.menu.alerts.failed": "변경 사항이 저장되지 않았어요. 다시 시도하세요."
+}

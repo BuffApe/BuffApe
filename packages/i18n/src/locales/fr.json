@@ -1,0 +1,20 @@
+{
+  "core.errors.validationFailed": "Certains détails sont à corriger.",
+  "core.errors.unauthenticated": "Connectez-vous pour continuer.",
+  "core.errors.forbidden": "Vous n'avez pas accès à ceci.",
+  "core.errors.ruleRefused": "Une règle refuse ceci. Le propriétaire définit les règles dans la console d'administration.",
+  "core.errors.notFound": "Nous ne l'avons pas trouvé.",
+  "core.errors.conflict": "Ceci a changé pendant que vous travailliez. Rechargez et réessayez.",
+  "core.errors.rateLimited": "Trop de tentatives. Patientez un instant et réessayez.",
+  "core.errors.twoFactorRequired": "Activez la connexion en deux étapes pour utiliser la console d'administration.",
+  "core.errors.badRequest": "Nous n'avons pas pu lire cette requête.",
+  "core.errors.internal": "Un problème est survenu de notre côté. Réessayez dans un instant.",
+  "core.mail.invalidListUnsubscribe": "Saisissez une URL de désabonnement HTTPS valide.",
+  "core.addressGuard.private": "Utilisez un hôte avec une adresse publique à laquelle ce service peut se connecter.",
+  "core.addressGuard.unresolved": "Nous n'avons trouvé aucune adresse utilisable pour cet hôte.",
+  "core.addressGuard.port": "Ce port n'est pas autorisé ici.",
+  "core.addressGuard.name": "Saisissez un simple nom d'hôte ou une adresse IP.",
+  "core.addressGuard.timeout": "Réessayez dans un instant : la recherche de l'hôte a pris trop de temps.",
+  "core.addressGuard.scheme": "Cette adresse utilise un protocole non autorisé ici, ou moins sûr que celui de la page d'origine.",
+  "core.addressGuard.redirects": "Cette adresse nous a renvoyés vers trop de redirections."
+}

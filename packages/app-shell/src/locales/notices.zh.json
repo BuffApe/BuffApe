@@ -1,0 +1,17 @@
+{
+  "shell.notices.maintenance.title": "马上回来",
+  "shell.notices.maintenance.heading": "我们正在进行维护",
+  "shell.notices.maintenance.soon": "请稍后再试。",
+  "shell.notices.maintenance.backBy": "我们将在 {backBy} 前恢复。",
+  "shell.notices.maintenance.checks": "准备就绪后，应用会自动重新打开。",
+  "shell.notices.maintenance.retry": "重试",
+  "shell.notices.paused.title": "已暂停",
+  "shell.notices.paused.heading": "{name} 目前已暂停",
+  "shell.notices.paused.body": "您账户中的某位成员暂停了此个人资料。请让对方重新开启。",
+  "shell.notices.paused.other": "选择其他个人资料",
+  "shell.notices.staff.title": "员工账户",
+  "shell.notices.staff.heading": "您当前以员工身份登录",
+  "shell.notices.staff.body": "{email} 是用于管理控制台的员工账户，不是成员账户。请退出登录，然后以成员身份登录以使用此应用。",
+  "shell.notices.staff.signOut": "退出登录",
+  "shell.notices.staff.console": "打开控制台"
+}

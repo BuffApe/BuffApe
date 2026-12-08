@@ -23,7 +23,7 @@ Without these flags and a terminal, the commands exit 2 rather than wait for an 
 
 ## Pages
 
-- [BuffApe](index.md)
+- [How Buff is your stack?](index.md)
 - [Admin shell](docs/ADMIN_SHELL.md)
 - [AI gateway](docs/AI_GATEWAY.md)
 - [AI-native tooling](docs/AI_NATIVE.md)

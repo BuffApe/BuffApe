@@ -112,10 +112,10 @@ describe("ape i18n check: the screens' strings", () => {
   });
 
   it("reads the shell's strings: a key the console uses from its shell needs every language too", async () => {
-    // The playground's console uses the shell's `admin.common.loadMore`; the shell has no French.
-    const { lines } = await screenReport(findRoot(), ['en', 'fr']);
+    // The playground's console uses the shell's `admin.common.loadMore`; the shell has no German (de is not among its languages).
+    const { lines } = await screenReport(findRoot(), ['en', 'de']);
     expect(lines).toContainEqual(
-      expect.stringMatching(/^missing\s+fr\s+admin\.common\.loadMore {2}\(admin\)$/),
+      expect.stringMatching(/^missing\s+de\s+admin\.common\.loadMore {2}\(admin\)$/),
     );
     expect(lines.some((l) => /\s+en\s+admin\.common\.loadMore/.test(l))).toBe(false);
   });

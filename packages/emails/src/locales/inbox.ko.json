@@ -1,0 +1,13 @@
+{
+  "emails.flagPage.subject": "안전 플래그 {displayId}: 심각도 {severity, select, high {높음} medium {중간} other {낮음}}",
+  "emails.flagPage.subjectAgain": "아직 열려 있음: 안전 플래그 {displayId}",
+  "emails.flagPage.intro": "{product}에서 심각도 {severity, select, high {높음} medium {중간} other {낮음}}의 안전 플래그 {displayId}이(가) 제기되었습니다. 지금 확인하세요.",
+  "emails.flagPage.introAgain": "안전 플래그 {displayId}이(가) 아직 열려 있습니다. {minutes, plural, other {#분}} 동안 아무도 열거나, 배정하거나, 결정하지 않았습니다.",
+  "emails.flagPage.open": "관리 콘솔에서 열기: {link}",
+  "emails.flagPage.noDetails": "이 이메일에는 의도적으로 세부 정보를 담지 않았습니다. 세부 정보는 관리 콘솔에 있습니다.",
+  "emails.reportReply.subject": "{product}에서 보낸 신고에 대한 답변",
+  "emails.reportReply.subjectProfile": "{product}에서 {name}님이 보낸 신고에 대한 답변",
+  "emails.reportReply.intro": "{product}의 문제를 신고해 주셔서 감사합니다. 답변은 다음과 같습니다.",
+  "emails.reportReply.introProfile": "{name}님이 공유 기기에서 {product}의 문제를 신고했습니다. 답변은 다음과 같습니다.",
+  "emails.reportReply.again": "다른 문제가 생기면 앱에서 다시 신고하세요."
+}

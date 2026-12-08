@@ -1,0 +1,11 @@
+{
+  "gateway.errors.invalidKey": "有効なゲートウェイキーが必要です。Authorization: Bearer の後にキーを付けて送信してください。キーがないか、不明か、無効にされたか、期限切れか、ゲートウェイキーではありません。",
+  "gateway.errors.invalidRequest": "リクエストが正しくありません：{problem}。",
+  "gateway.errors.modelNotFound": "ここにはモデル {model} がありません。GET /v1/gateway/models にあるモデルを provider/model の形式で指定してください。",
+  "gateway.errors.modelNotAllowed": "指定したモデルはどれも、ここではこのリクエストに回答できません：{reasons}。",
+  "gateway.errors.modelResting": "指定したモデルは、レート制限またはサーバーエラーのため休止中です。1 分後にもう一度お試しください。",
+  "gateway.errors.modelFailed": "モデルが回答を完了できませんでした：{reason}。",
+  "gateway.errors.switchedOff": "AI ゲートウェイは現在オフになっています。しばらくしてから、もう一度お試しください。",
+  "gateway.errors.dailyCap": "AI ゲートウェイは 1 日のコスト上限に達しました。明日（UTC）再開します。",
+  "gateway.switches.ai.gateway": "AI ゲートウェイの OpenAI 互換エンドポイントを通じた、ほかのアプリからの呼び出し。"
+}

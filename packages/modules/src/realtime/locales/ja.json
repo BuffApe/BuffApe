@@ -1,0 +1,4 @@
+{
+  "realtime.errors.previewProfile": "プレビューのセッションは、テスト用のプロフィールでのみ使えます。",
+  "realtime.errors.sessionEnded": "このセッションは終了しました。新しいセッションを始めてください。"
+}

@@ -220,6 +220,7 @@ export const neutral: Theme = {
       ethiopic: 'Noto Sans Ethiopic',
       chinese: 'Noto Sans SC',
       korean: 'Noto Sans KR',
+      japanese: 'Noto Sans JP',
       arabic: 'Noto Sans Arabic',
     },
   },

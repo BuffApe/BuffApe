@@ -34,7 +34,8 @@ function Board({ lanes }: { lanes: BoardLanes }) {
   return <WorkPage plan={boardPlan()} ui={ui} onUi={onUi} onSelect={tap} />;
 }
 
-export function StudioPolish({ look }: { look: PolishLook }) {
+/** `language`: the settings sheet's language select, with this language chosen (S11's prototype). */
+export function StudioPolish({ look, language }: { look: PolishLook; language?: string }) {
   const t = useT();
   const dark = useDarkMode();
   const state = polishState(look);
@@ -53,6 +54,7 @@ export function StudioPolish({ look }: { look: PolishLook }) {
   });
   // As the served app does once a change has its own worktree: the product's places, not the loop.
   if (look !== 'plan-empty') frame.rail = { form: 'places' };
+  if (language) frame.language = { value: language, onChange: tap };
   return (
     <LevelChoiceContext
       value={{ proposed: 'review', committed: 'review', effective: 'review', status: 'saved' }}

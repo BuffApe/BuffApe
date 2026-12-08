@@ -12,11 +12,14 @@ import { PassThrough } from 'node:stream';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { commandFor, resultOf } from './commands/ui/commands.ts';
 import { allowedHost, allowedToken, newToken } from './commands/ui/guard.ts';
-import { builtPage, pageHtml, pageScript } from './commands/ui/page.ts';
+import { builtPage, pageChunk, pageHtml, pageScript } from './commands/ui/page.ts';
 import { Runner, type Start, Tail } from './commands/ui/runner.ts';
 import { createUiServer, listenLocal } from './commands/ui/server.ts';
 import { Stack } from './commands/ui/stack.ts';
 import { clearProducts, product } from './test/change-environment-fixture.ts';
+
+// The run's one studio build stands in for bundling here (src/test/studio-page-setup.ts).
+vi.mock('esbuild', () => import('./test/studio-page-replay.ts'));
 
 afterAll(clearProducts);
 
@@ -501,7 +504,10 @@ describe('the server', () => {
 describe('the page', () => {
   it('is the admin shell’s workbench, bundled from source in this checkout', async () => {
     const script = await pageScript();
-    expect(script).toContain('x-ape-token');
+    // The page and the chunks it imports (each language is a chunk of its own).
+    const names = [...script.matchAll(/chunks\/([\w-]+\.js)/g)].map((m) => m[1] as string);
+    const chunks = await Promise.all(names.map((name) => pageChunk(name)));
+    expect([script, ...chunks].join('\n')).toContain('x-ape-token');
     expect(script.length).toBeGreaterThan(10_000);
   }, 60_000);
 

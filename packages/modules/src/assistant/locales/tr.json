@@ -1,0 +1,9 @@
+{
+  "assistant.errors.retention_time": "Bu isteğin oluşturulmasından sonraki 30 gün içinde bir zaman seçin.",
+  "assistant.errors.locked_input": "Adresleme, alıcılar ve formda gösterilmeyen alanlar burada değiştirilemez.",
+  "assistant.errors.not_editable": "Yalnızca onaylanmamış bir plan değiştirilebilir.",
+  "assistant.errors.refused": "Onaylamadan önce reddedilen her adımı düzeltin veya kaldırın.",
+  "assistant.errors.not_ready": "Bu plan o işlem için hazır değil.",
+  "assistant.errors.not_decided": "Devam etmeden önce bekleyen işlemi Onaylar bölümünde karara bağlayın.",
+  "assistant.switches.assistant.ask": "Bir operatöre yalnızca erişebildiği okumaları kullanarak yanıt verir ve işlem çalıştırmadan bir plan taslağı hazırlar."
+}

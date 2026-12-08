@@ -1,0 +1,9 @@
+{
+  "safety.errors.flagDecided": "Кто-то уже принял решение по этому флагу. Откройте его снова, чтобы узнать какое.",
+  "safety.actions.decide_flag": "Принять решение по флагу безопасности",
+  "safety.notifications.page": "Срочные вызовы по безопасности",
+  "safety.page.title": "Флаг безопасности {displayId}",
+  "safety.page.body": "{severity, select, high {Высокая} medium {Средняя} other {Низкая}} важность. Откройте его в консоли.",
+  "safety.page.againTitle": "Всё ещё открыт: {displayId}",
+  "safety.page.againBody": "Никто не открыл его за {minutes, plural, one {# минуту} few {# минуты} many {# минут} other {# минуты}}."
+}

@@ -118,7 +118,7 @@ describe('Content › Translations coverage', () => {
   beforeAll(async () => {
     t = await createTestApp({
       modules: [identity, audit, inbox, served, testing],
-      product: { buffcore: '0.6.0', locales: ['en', 'es', 'fr'] },
+      product: { buffcore: '0.6.0', locales: ['en', 'es', 'de'] },
     });
     await runSeeds(t.app.orm.em.fork(), 'minimal', t.app.seedSets(), t.app);
   });
@@ -130,7 +130,7 @@ describe('Content › Translations coverage', () => {
   it('counts strings as ape i18n check does, for each offered language but English', async () => {
     const { source, languages } = await coverage();
     expect(source).toBe('en');
-    expect(languages.map((l) => l.locale)).toEqual(['es', 'fr']);
+    expect(languages.map((l) => l.locale)).toEqual(['es', 'de']);
 
     const es = languages[0] as Language;
     expect(es.strings).toMatchObject({ missing: 2, broken: 1, unused: 1 });
@@ -141,13 +141,13 @@ describe('Content › Translations coverage', () => {
       { key: 'cov.extra', problem: 'unused', detail: 'not in the English source' },
     ]);
 
-    // French has no catalog: every English string is missing, and the total is the same.
+    // German has no catalog: every English string is missing, and the total is the same.
     const fr = languages[1] as Language;
     expect(fr.strings.total).toBe(es.strings.total);
     expect(fr.strings.total).toBeGreaterThan(3);
     expect(fr.strings).toMatchObject({ missing: fr.strings.total, broken: 0, unused: 0 });
     // Listed in full under a limit above the count (the default lists 100).
-    const all = await language('fr', '&limit=1000');
+    const all = await language('de', '&limit=1000');
     expect(all.strings.problems).toHaveLength(fr.strings.total);
   });
 
@@ -156,7 +156,7 @@ describe('Content › Translations coverage', () => {
     expect(two.strings.problems.map((p) => p.key)).toEqual(['cov.hello', 'cov.bye']);
     expect(two.strings).toMatchObject({ missing: 2, broken: 1, unused: 1 });
 
-    const none = await language('fr', '&limit=0');
+    const none = await language('de', '&limit=0');
     expect(none.strings.problems).toEqual([]);
     expect(none.strings.missing).toBeGreaterThan(3);
     expect(none.content.gaps).toEqual([]);
@@ -229,17 +229,17 @@ describe('Content › Translations coverage', () => {
   });
 
   it('counts a language nothing is translated into as all missing, and filters to one', async () => {
-    const fr = await language('fr');
+    const fr = await language('de');
     expect(fr.content.kinds).toEqual([
       { kind: 'quiz', total: 1, missing: 1, outdated: 0 },
       { kind: 'tip', total: 5, missing: 5, outdated: 0 },
     ]);
     expect(fr.content.gaps).toHaveLength(6);
-    expect((await language('fr', '&limit=1')).content.gaps).toHaveLength(1);
-    expect((await language('fr', '&limit=1')).content.kinds[1]).toMatchObject({ missing: 5 });
+    expect((await language('de', '&limit=1')).content.gaps).toHaveLength(1);
+    expect((await language('de', '&limit=1')).content.kinds[1]).toMatchObject({ missing: 5 });
 
     expect((await coverage('?locale=es')).languages.map((l) => l.locale)).toEqual(['es']);
-    for (const locale of ['en', 'de']) {
+    for (const locale of ['en', 'it']) {
       const res = await get(`/v1/admin/content/translations?locale=${locale}`);
       expect(res.statusCode).toBe(404);
       expect(res.json().code).toBe('not_found');

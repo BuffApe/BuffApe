@@ -1,0 +1,20 @@
+{
+  "generation.actions.start_run": "콘텐츠 생성",
+  "generation.actions.start_translation": "콘텐츠 세트 번역",
+  "generation.actions.cancel_run": "생성 실행 취소",
+  "generation.actions.send_back_item": "항목을 다시 생성하도록 돌려보내기",
+  "generation.errors.kindNotGenerated": "실행에서 해당 종류의 콘텐츠를 생성할 수 없습니다.",
+  "generation.errors.runEnded": "이 실행은 이미 종료되었습니다.",
+  "generation.errors.notGenerated": "생성 실행이 작성한 초안만 다시 생성하도록 돌려보낼 수 있습니다. 이 초안은 직접 수정하세요.",
+  "generation.errors.humanTranslationOnly": "이 종류의 콘텐츠는 AI가 아닌 사람이 번역합니다. 자격을 갖춘 번역가에게 요청하세요.",
+  "generation.errors.setNotTranslatable": "모든 항목이 한 언어의 한 종류인 게시된 세트를 앱에서 제공하는 다른 언어로 AI가 번역합니다.",
+  "generation.checks.shape": "{path}의 형태가 원본과 다릅니다. 모든 필드, 목록, 숫자를 그대로 유지하세요.",
+  "generation.checks.placeholders": "{path}에는 원본의 자리표시자를 유지해야 합니다: {names}.",
+  "generation.checks.glossary": "용어집을 사용하세요: {terms}.",
+  "generation.checks.glossaryTerm": "“{term}”은(는) “{approved}”(으)로",
+  "generation.checks.icu": "텍스트가 올바른 메시지가 아닙니다. 중괄호와 복수형을 확인하세요.",
+  "generation.checks.markup": "텍스트에 원본에 없는 태그가 추가되었습니다: {tags}.",
+  "generation.checks.length": "텍스트가 {length, number}자입니다. 원본과 비슷하게 {max, number}자 이내로 유지하세요.",
+  "generation.switches.content.qa": "제품의 플레이북에 따라 생성된 콘텐츠 항목 하나를 AI가 QA합니다. 통과 또는 실패 이유를 알려 줍니다.",
+  "generation.switches.i18n.translate": "세트의 콘텐츠 항목을 형태, 자리표시자, 용어집 용어를 유지하며 다른 언어로 번역합니다."
+}

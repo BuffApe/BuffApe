@@ -1,0 +1,12 @@
+{
+  "feedback.admin.rail": "反馈",
+  "feedback.admin.title": "反馈",
+  "feedback.admin.listLabel": "成员的反馈",
+  "feedback.admin.cols.sent": "发送时间",
+  "feedback.admin.cols.text": "反馈",
+  "feedback.admin.cols.status": "状态",
+  "feedback.admin.open": "未处理",
+  "feedback.admin.closed": "已关闭",
+  "feedback.admin.close": "关闭",
+  "feedback.admin.empty": "暂无反馈。"
+}

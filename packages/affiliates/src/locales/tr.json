@@ -1,0 +1,20 @@
+{
+  "affiliates.actions.create_affiliate": "Satış ortağı oluştur",
+  "affiliates.actions.close_affiliate": "Satış ortağını kapat",
+  "affiliates.actions.create_link": "Satış ortaklığı bağlantısı oluştur",
+  "affiliates.actions.publish_terms": "Satış ortaklığı koşullarını yayımla",
+  "affiliates.actions.register_client": "Yönlendirilen müşteriyi kaydet",
+  "affiliates.actions.approve_payout": "Satış ortağı ödemesini onayla",
+  "affiliates.effects.create_affiliate": "İletişim adresiyle bir satış ortağı kaydı oluşturur.",
+  "affiliates.effects.close_affiliate": "Satış ortağını yeni yönlendirmelere ve kazançlara kapatır.",
+  "affiliates.effects.create_link": "Etiketli bir satış ortaklığı bağlantısı oluşturur.",
+  "affiliates.effects.publish_terms": "Gelecekteki yönlendirmeler için ayarlanan oranları ve süreyi yayımlar.",
+  "affiliates.effects.register_client": "Bu hesabın kayıtlı satıcısını bir kez belirler.",
+  "affiliates.errors.terms": "Önce satış ortaklığı koşullarını yayımlayın.",
+  "affiliates.errors.sellerExists": "Bu hesabın zaten kayıtlı bir satıcısı var.",
+  "affiliates.errors.silent": "Sessiz mod ödeme onaylarına izin vermez.",
+  "affiliates.csv.affiliate": "Satış ortağı",
+  "affiliates.csv.month": "Ay",
+  "affiliates.csv.currency": "Para birimi",
+  "affiliates.csv.minorUnits": "Alt birim cinsinden tutar"
+}

@@ -1,0 +1,20 @@
+{
+  "generation.actions.start_run": "Сгенерировать контент",
+  "generation.actions.start_translation": "Перевести набор контента",
+  "generation.actions.cancel_run": "Отменить запуск генерации",
+  "generation.actions.send_back_item": "Вернуть элемент на повторную генерацию",
+  "generation.errors.kindNotGenerated": "Запуски не могут генерировать контент этого вида.",
+  "generation.errors.runEnded": "Этот запуск уже завершён.",
+  "generation.errors.notGenerated": "Вернуть на повторную генерацию можно только черновик, написанный запуском генерации. Этот отредактируйте вручную.",
+  "generation.errors.humanTranslationOnly": "Контент этого вида переводят люди, а не ИИ. Обратитесь к квалифицированному переводчику.",
+  "generation.errors.setNotTranslatable": "ИИ переводит опубликованный набор, все элементы которого одного вида и на одном языке, на другой язык, который есть в приложении.",
+  "generation.checks.shape": "{path} по структуре не совпадает с исходником. Сохраните каждое поле, список и число как есть.",
+  "generation.checks.placeholders": "{path}: сохраните заполнители исходника: {names}.",
+  "generation.checks.glossary": "Используйте глоссарий: {terms}.",
+  "generation.checks.glossaryTerm": "«{term}» как «{approved}»",
+  "generation.checks.icu": "Текст не является допустимым сообщением: проверьте фигурные скобки и формы множественного числа.",
+  "generation.checks.markup": "В тексте есть теги, которых нет в исходнике: {tags}.",
+  "generation.checks.length": "Длина текста — {length, number} символов; уложитесь в {max, number}, близко к исходнику.",
+  "generation.switches.content.qa": "ИИ-проверка одного сгенерированного элемента контента по инструкции продукта: пройдена или причины, по которым не пройдена.",
+  "generation.switches.i18n.translate": "Переводит элементы контента набора на другой язык, сохраняя их структуру, заполнители и термины глоссария."
+}

@@ -1,0 +1,10 @@
+{
+  "emails.consentReceipt.subject": "{product} onay belgeniz",
+  "emails.consentReceipt.preview": "Kabul ettiğiniz: {title}",
+  "emails.consentReceipt.intro": "Bu e-posta verdiğiniz onayı doğrular:",
+  "emails.consentReceipt.for": "Kimin için: {name}",
+  "emails.consentReceipt.when": "Verildiği tarih: {when}.",
+  "emails.consentReceipt.version": "Metnin {version, number} numaralı sürümünü {language} olarak okudunuz.",
+  "emails.consentReceipt.withdraw": "Onayınızı istediğiniz zaman {product} içindeki hesap ayarlarınızdan geri çekebilirsiniz.",
+  "emails.consentReceipt.keep": "Kayıtlarınız için bu e-postayı saklayın."
+}

@@ -14,6 +14,7 @@ import { readSendBody } from './attachments.ts';
 import { CodingApprovalRefusal } from './coding-approval.ts';
 import { permissionRoute } from './permission-route.ts';
 import { t } from './prompt.ts';
+import { uploadSources } from './sources-route.ts';
 import { message } from './store.ts';
 import type { ChatEngine } from './turn.ts';
 import { chatSummary, turnFact, withTurn } from './turn-fact.ts';
@@ -117,6 +118,7 @@ export function chatRoutes(engine: ChatEngine): UiRoute[] {
           mergeTimeoutMs: request.mergeTimeoutMs,
           mergeServer: request.mergeServer,
           mergeSignal: request.signal,
+          locale: body.locale,
         },
       );
       if (sent === null) return error(404, 'chat.missing');
@@ -125,6 +127,11 @@ export function chatRoutes(engine: ChatEngine): UiRoute[] {
       return { status: 409, body: { error: busy.message } };
     }),
     stopRoute(engine),
+    guarded(
+      'POST',
+      '/api/chats/:id/sources',
+      forChat(engine, (chat, request) => uploadSources(engine.root, chat, request)),
+    ),
     allowFolderRoute(engine),
     permissionRoute(engine),
   ];

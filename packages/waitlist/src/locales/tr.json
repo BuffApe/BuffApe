@@ -1,0 +1,12 @@
+{
+  "waitlist.actions.invite_next": "Bekleme listesindeki sıradaki kişileri davet et",
+  "waitlist.effects.invite": "{count, plural, one {Bekleme listesindeki sıradaki kişiyi davet eder ve ona e-posta gönderir.} other {Bekleme listesindeki sıradaki # kişiyi davet eder ve her birine e-posta gönderir.}}",
+  "waitlist.undo.invite": "Geri alınamaz: davetler e-postayla gönderilir.",
+  "waitlist.emails.joined.subject": "{product} bekleme listesindesiniz",
+  "waitlist.emails.joined.intro": "{product} bekleme listesine katıldığınız için teşekkür ederiz.",
+  "waitlist.emails.joined.open": "Adresinizi onaylamak ve sıranızı görmek için bu bağlantıyı açın. Orada yönlendirme bağlantınız da var: onunla katılan her arkadaşınız sizi öne taşır. {link}",
+  "waitlist.emails.joined.notYou": "Katılmak istemediyseniz bu e-postayı yok sayın: bağlantı açılana kadar bir sıranız olmaz.",
+  "waitlist.emails.invited.subject": "{product} davetiniz",
+  "waitlist.emails.invited.intro": "Sıranız geldi: {product} için davet edildiniz.",
+  "waitlist.emails.invited.open": "Bu e-posta adresiyle buradan kaydolun: {link}"
+}

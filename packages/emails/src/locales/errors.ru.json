@@ -1,0 +1,8 @@
+{
+  "emails.errorAlert.subjectNew": "Новая ошибка в {product}",
+  "emails.errorAlert.subjectBack": "Ошибка в {product} появилась снова",
+  "emails.errorAlert.introNew": "Произошла ошибка нового вида:",
+  "emails.errorAlert.introBack": "Ошибка, которую вы отметили как исправленную, произошла снова:",
+  "emails.errorAlert.where": "Где: {where}. Замечена {count, plural, one {# раз} few {# раза} many {# раз} other {# раза}}.",
+  "emails.errorAlert.open": "Откройте её в консоли администратора: {link}"
+}

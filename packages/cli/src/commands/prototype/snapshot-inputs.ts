@@ -30,6 +30,8 @@ export interface SnapshotInputs {
   parts?(): string | undefined;
   /** Each readable surface's own inputs: its settings and the files its views load. */
   surfaces?: ReadonlyMap<Surface, string>;
+  /** The files a scene's picture is known to load (absolute paths); unset when not known. */
+  files?(scene: string): ReadonlySet<string> | undefined;
   same(): Promise<boolean>;
   coversRequest: RequestCoverage;
   prepare: (launch?: (scenes: readonly Scene[]) => Promise<void>) => Promise<void>;
@@ -102,6 +104,7 @@ async function readInputs(
     surfaces,
     reuse: candidates.reuse,
     parts: () => candidates.parts,
+    files: (scene) => candidates.assets.get(scene),
     signature: () => JSON.stringify([[...fingerprints], candidates.signature, catalogBytes]),
     same: async () =>
       (await dependencies.same()) &&

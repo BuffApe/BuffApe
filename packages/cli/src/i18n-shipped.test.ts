@@ -1,13 +1,14 @@
 // Every catalog BuffCore ships (the core's, each module's, the shells', the extension packages',
 // the command line's, the templates' and the playground's) has messages the runtime can read and
-// format, in English and in Spanish: one check over every English file and the Spanish beside it
-// (`.es.json`, `.es.ts`, or written inline in a `createI18n` call), so a message that breaks `t()`
+// format, in English, in Spanish and in each other language the console speaks: one check over
+// every English file and the translations beside it (`.es.json`, `.es.ts`, `.<code>.json`, or
+// written inline in a `createI18n` call), so a message that breaks `t()`
 // or a pseudo-locale fails here and not only in whichever test renders it.
 
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { checkCatalogs, type Messages } from '@buffcore/i18n';
+import { CONSOLE_LANGUAGES, checkCatalogs, type Messages } from '@buffcore/i18n';
 import { describe, expect, it, vi } from 'vitest';
 import { englishFiles, localeFileFor, readCatalog } from './commands/catalog-files.ts';
 import { findRoot } from './project.ts';
@@ -57,6 +58,12 @@ describe('every shipped catalog', () => {
         ...((more.default ?? more.es) as Messages | undefined),
       };
       report(file, checkCatalogs(english, { es: spanish }));
+      // The other languages the console and studio speak: whatever files they have so far.
+      for (const code of CONSOLE_LANGUAGES.filter((c) => c !== 'en' && c !== 'es')) {
+        const translated = await readCatalog(localeFileFor(file, code));
+        if (Object.keys(translated).length)
+          report(file, checkCatalogs(english, { [code]: translated }));
+      }
     }
     for (const { file, catalog } of inline.found) {
       const { en, es } = catalog as { en: Messages; es?: Messages };

@@ -1,0 +1,17 @@
+{
+  "shell.reports.open": "Sorun bildir",
+  "shell.reports.openSub": "Bir şeyler ters gittiğinde bize bildirin.",
+  "shell.reports.title": "Sorun bildirin",
+  "shell.reports.intro": "Ne olduğunu anlatın. Ekibimizden biri her bildirimi okur.",
+  "shell.reports.category": "Konusu nedir?",
+  "shell.reports.category.problem": "Bir şey çalışmıyor",
+  "shell.reports.text": "Ne oldu?",
+  "shell.reports.textHelp": "En fazla {max, plural, other {# karakter}}.",
+  "shell.reports.send": "Gönder",
+  "shell.reports.cancel": "İptal",
+  "shell.reports.sentTitle": "Teşekkür ederiz",
+  "shell.reports.sent": "Bildiriminizi aldık; ekibimizden biri inceleyecek.",
+  "shell.reports.done": "Bitti",
+  "shell.reports.tooMany": "Bu saat içinde zaten {max, plural, one {# bildirim} other {# bildirim}} gönderdiniz. Lütfen daha sonra tekrar deneyin.",
+  "shell.reports.failed": "Bildiriminiz gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin."
+}

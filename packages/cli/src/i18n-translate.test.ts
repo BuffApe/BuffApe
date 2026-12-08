@@ -133,9 +133,16 @@ describe('ape i18n translate and pull', () => {
     expect(localeFileFor(join(root, 'core.en.ts'), 'vi')).toBe(join(root, 'vi.json'));
   });
 
-  it('refuses English and a language the product does not offer', async () => {
-    await expect(translateStrings(t.app, composition, 'en')).rejects.toThrow(/offers/);
-    await expect(pullStrings(t.app, composition, root, 'fr')).rejects.toThrow(/: es$/);
+  it('refuses English and a language neither the product nor the console speaks', async () => {
+    await expect(translateStrings(t.app, composition, 'en')).rejects.toThrow(/besides English/);
+    await expect(pullStrings(t.app, composition, root, 'de')).rejects.toThrow(
+      /: es, zh-CN, ja, ko, fr, pt-BR, tr, ru$/,
+    );
+  });
+
+  it('accepts zh-CN, pt-BR and fr to pull, with nothing approved yet', async () => {
+    for (const code of ['zh-CN', 'pt-BR', 'fr'])
+      expect((await pullStrings(t.app, composition, root, code)).written).toEqual([]);
   });
 
   it('drafts the missing Spanish strings; approved, pull writes them and the check passes', async () => {

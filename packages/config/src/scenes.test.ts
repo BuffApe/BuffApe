@@ -27,6 +27,14 @@ describe('sceneUrl', () => {
     );
     expect(sceneUrl('', 'notes', { ...look, scale: undefined })).not.toContain('scale');
   });
+
+  it('carries a look in the fragment, which never reaches the server', () => {
+    const preview = JSON.stringify({ base: 'warm', change: { key: 'paper' } });
+    const url = new URL(sceneUrl('http://app.test', '', { ...look, preview }));
+    expect(url.search).toBe('?key=&theme=soft&mode=dark&locale=es');
+    expect(new URLSearchParams(url.hash.slice(1)).get('look')).toBe(preview);
+    expect(sceneUrl('', 'notes', look)).not.toContain('#');
+  });
 });
 
 const app = {

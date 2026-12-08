@@ -169,4 +169,12 @@ describe('checkTheme', () => {
     delete (theme.font.fallbacks as Partial<Theme['font']['fallbacks']>).korean;
     expect(checkTheme(theme)).toEqual(['font: no korean fallback']);
   });
+
+  it('needs a Japanese fallback face too', () => {
+    const theme = copy(themes.neutral);
+    expect(theme.font.fallbacks.japanese).toBe('Noto Sans JP');
+    expect(checkTheme(theme)).toEqual([]);
+    delete (theme.font.fallbacks as Partial<Theme['font']['fallbacks']>).japanese;
+    expect(checkTheme(theme)).toEqual(['font: no japanese fallback']);
+  });
 });

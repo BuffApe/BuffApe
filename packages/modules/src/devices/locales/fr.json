@@ -1,0 +1,15 @@
+{
+  "devices.notifications.pinChanged": "Code PIN des profils modifié",
+  "devices.errors.deviceUnknown": "Cet appareil n’est plus configuré. Configurez-le à nouveau.",
+  "devices.errors.profileNotOnDevice": "Ce profil ne peut pas utiliser cet appareil.",
+  "devices.errors.pairingCodeInvalid": "Ce code ne fonctionne pas. Vérifiez-le ou demandez-en un nouveau.",
+  "devices.errors.pinRequired": "Définissez un code PIN avant d’utiliser le mode profils.",
+  "devices.errors.pinInvalid": "{digits, plural, one {Le code PIN comporte # chiffre.} other {Le code PIN comporte # chiffres.}}",
+  "devices.errors.pinWrong": "Ce code PIN est incorrect. {triesLeft, plural, one {Encore # tentative.} other {Encore # tentatives.}}",
+  "devices.errors.gateLocked": "Trop de tentatives. Réessayez dans {seconds, plural, one {# seconde} other {# secondes}}.",
+  "devices.actions.remove_device": "Supprimer un appareil",
+  "devices.effects.removeDevice": "Un appareil du compte {account} cesse immédiatement de fonctionner : sa prochaine requête est refusée.",
+  "devices.effects.removeGone": "Cet appareil a déjà été supprimé : rien d’autre ne change.",
+  "devices.effects.removeLive": "Une session en direct ouverte dessus prend fin à sa prochaine reconnexion, en quelques minutes.",
+  "devices.undo.removeDevice": "Un membre peut le reconfigurer dans l’app."
+}

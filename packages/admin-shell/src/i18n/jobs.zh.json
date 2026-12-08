@@ -1,0 +1,22 @@
+{
+  "admin.jobs.title": "失败的任务",
+  "admin.jobs.sub": "服务器在后台执行、重试后仍失败的工作。修复原因后可重新运行，或将其丢弃。",
+  "admin.jobs.keep": "失败的任务在最后一次尝试后保留 {days, number} 天，之后会被丢弃。如果它涉及的人的数据被删除，会更早丢弃。",
+  "admin.jobs.cols.job": "任务",
+  "admin.jobs.cols.error": "最后错误",
+  "admin.jobs.cols.failed": "失败时间",
+  "admin.jobs.cols.decide": "处理",
+  "admin.jobs.tries": "{count, plural, other {已运行 # 次}}",
+  "admin.jobs.noError": "没有记录错误。",
+  "admin.jobs.dropsOn": "{date} 丢弃",
+  "admin.jobs.retry": "重新运行",
+  "admin.jobs.retryNamed": "重新运行 {name}",
+  "admin.jobs.drop": "丢弃",
+  "admin.jobs.dropNamed": "丢弃 {name}",
+  "admin.jobs.empty": "没有失败的任务。每个任务都已完成，或仍在重试中。",
+  "admin.jobs.ask.retry.title": "重新运行 {name}？",
+  "admin.jobs.ask.retry.change": "它会立即运行，并重新计算尝试次数。如果再次失败，会回到这里。",
+  "admin.jobs.ask.drop.title": "丢弃 {name}？",
+  "admin.jobs.ask.drop.change": "它将不会运行，并从此列表中移除。",
+  "admin.jobs.ask.drop.undo": "此操作无法撤销：它本应完成的工作不会发生。"
+}

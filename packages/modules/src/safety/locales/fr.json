@@ -1,0 +1,9 @@
+{
+  "safety.errors.flagDecided": "Quelqu’un a déjà tranché cette alerte. Rouvrez-la pour voir comment.",
+  "safety.actions.decide_flag": "Trancher une alerte de sécurité",
+  "safety.notifications.page": "Appels d’urgence de sécurité",
+  "safety.page.title": "Alerte de sécurité {displayId}",
+  "safety.page.body": "Gravité {severity, select, high {élevée} medium {moyenne} other {faible}}. Ouvrez-la dans la console.",
+  "safety.page.againTitle": "Toujours ouverte : {displayId}",
+  "safety.page.againBody": "Personne ne l’a ouverte depuis {minutes, plural, one {# minute} other {# minutes}}."
+}

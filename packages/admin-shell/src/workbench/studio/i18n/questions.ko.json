@@ -1,0 +1,13 @@
+{
+  "studio.questions.numbered": "질문 {number}: {question}",
+  "studio.questions.by": "제안: {agent}",
+  "studio.questions.empty": "열린 질문 없음",
+  "studio.questions.emptyHelp": "여기서 답할 것이 없어요. 저장한 브리프로 계속하세요.",
+  "studio.questions.boundary": "대신 골라 주기는 승인 수준을 바꾸지 않고, 앞으로의 선택이나 행동을 허락하지도 않아요.",
+  "studio.questions.pending": "이 질문의 답을 고르는 중…",
+  "studio.questions.result": "이 질문에 제안된 답",
+  "studio.questions.change": "채팅에서 이 답 바꾸기",
+  "studio.questions.failed": "고른 답이 없어요. 질문은 아직 열려 있어요. 다시 시도하거나 채팅에서 답해 주세요.",
+  "studio.questions.retry": "다시 골라 보기",
+  "studio.questions.request": "이 질문에만 답을 제안해 주세요: {question}\n제안하는 답과 그 이유를 말한 뒤 멈추세요. 파일을 수정하거나, 다른 질문에 답하거나, 다음 단계를 시작하거나, 무엇이든 승인하거나, 내 승인 수준을 바꾸지 마세요. 이 요청은 앞으로의 선택이나 행동을 허락하지 않아요."
+}

@@ -1,0 +1,19 @@
+{
+  "admin.people.tabs.consent": "Согласия",
+  "admin.consent.sub": "На что участники дали согласие и как это проверили. Участники дают и отзывают согласие в приложении; здесь это не меняется.",
+  "admin.consent.listLabel": "Записи о согласиях",
+  "admin.consent.cols.kind": "Согласие",
+  "admin.consent.cols.method": "Как проверено",
+  "admin.consent.cols.text": "Прочитанный текст",
+  "admin.consent.cols.given": "Кто дал",
+  "admin.consent.cols.state": "Состояние",
+  "admin.consent.about": "Для: {name}",
+  "admin.consent.aboutAccount": "Для аккаунта",
+  "admin.consent.version": "Версия {version}",
+  "admin.consent.method.test": "Тест (только разработка)",
+  "admin.consent.method.seed": "Пример данных (seed)",
+  "admin.consent.given": "Дано",
+  "admin.consent.withdrawn": "Отозвано",
+  "admin.consent.withdrawnBy": "{name}, {date}",
+  "admin.consent.empty": "Согласий пока не записано."
+}

@@ -62,7 +62,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-/** Settings, as a view: language, display mode, (development) theme, and sign-out. */
+/** Settings, as a view: language (when there are two or more), display mode, (development) theme, and sign-out. */
 export function SettingsView({
   languages,
   locale,
@@ -100,14 +100,16 @@ export function SettingsView({
       <Page width="narrow">
         {error ? <Banner tone="error">{error}</Banner> : null}
         {notice ? <Banner tone="info">{notice}</Banner> : null}
-        <Section title={t('shell.settings.language')}>
-          <OptionList
-            label={t('shell.settings.language')}
-            options={languages}
-            selected={locale}
-            onSelect={onLocale}
-          />
-        </Section>
+        {languages.length > 1 ? (
+          <Section title={t('shell.settings.language')}>
+            <OptionList
+              label={t('shell.settings.language')}
+              options={languages}
+              selected={locale}
+              onSelect={onLocale}
+            />
+          </Section>
+        ) : null}
         <Section title={t('shell.settings.display')}>
           <OptionList
             label={t('shell.settings.display')}
@@ -203,7 +205,9 @@ export function SettingsScreen({
   const [signingOut, setSigningOut] = useState(false);
   const report = useReportProblem();
 
-  const languages = shell.locales.map((code) => {
+  // A product with one language shows no language choice.
+  const offered = shell.productLocales.length > 1 ? shell.locales : [];
+  const languages = offered.map((code) => {
     const own = languageName(code, code);
     const here = languageName(code, locale);
     return { id: code, label: own, lang: code, ...(here !== own ? { sub: here } : {}) };

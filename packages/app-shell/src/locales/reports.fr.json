@@ -1,0 +1,17 @@
+{
+  "shell.reports.open": "Signaler un problème",
+  "shell.reports.openSub": "Prévenez-nous quand quelque chose ne va pas.",
+  "shell.reports.title": "Signaler un problème",
+  "shell.reports.intro": "Dites-nous ce qui s’est passé. Une personne de notre équipe lit chaque signalement.",
+  "shell.reports.category": "De quoi s’agit-il ?",
+  "shell.reports.category.problem": "Quelque chose ne fonctionne pas",
+  "shell.reports.text": "Que s’est-il passé ?",
+  "shell.reports.textHelp": "Jusqu’à {max, plural, other {# caractères}}.",
+  "shell.reports.send": "Envoyer",
+  "shell.reports.cancel": "Annuler",
+  "shell.reports.sentTitle": "Merci",
+  "shell.reports.sent": "Nous avons bien reçu votre signalement, et une personne de notre équipe va l’examiner.",
+  "shell.reports.done": "OK",
+  "shell.reports.tooMany": "Vous avez déjà envoyé {max, plural, one {# signalement} other {# signalements}} cette heure-ci. Veuillez réessayer plus tard.",
+  "shell.reports.failed": "Votre signalement n’a pas été envoyé. Vérifiez votre connexion et réessayez."
+}

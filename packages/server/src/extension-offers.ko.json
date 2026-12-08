@@ -1,0 +1,10 @@
+{
+  "extension.diagnostics.label": "확장 프로그램 \"{key}\"{packageName}",
+  "extension.offers.route": "제공 \"{key}\"({method} {path}) {rules}",
+  "extension.offers.unknown": "제공 \"{key}\"은(는) 자체 라우트 중 하나를 지정해야 합니다",
+  "extension.offers.action": "쓰기 작업에는 action을 선언해야 합니다",
+  "extension.offers.description": "AI 설명을 선언해야 합니다",
+  "extension.offers.descriptionLength": "메서드와 경로 외에 라우트가 하는 일을 {minimum, number}자 이상 설명해야 합니다",
+  "extension.offers.carries": "전송 라우트에는 carries를 선언해야 합니다(없으면 [] 사용)",
+  "extension.uses.own": "uses의 \"{key}\"은(는) 다른 패키지의 라우트를 지정해야 합니다"
+}

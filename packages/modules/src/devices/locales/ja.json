@@ -1,0 +1,15 @@
+{
+  "devices.notifications.pinChanged": "プロフィールの PIN が変更されました",
+  "devices.errors.deviceUnknown": "このデバイスの設定は解除されています。もう一度設定してください。",
+  "devices.errors.profileNotOnDevice": "そのプロフィールは、このデバイスを使えません。",
+  "devices.errors.pairingCodeInvalid": "このコードは使えません。確認するか、新しいコードを依頼してください。",
+  "devices.errors.pinRequired": "プロフィールモードを使う前に、PIN を設定してください。",
+  "devices.errors.pinInvalid": "{digits, plural, other {PIN は # 桁です。}}",
+  "devices.errors.pinWrong": "PIN が違います。{triesLeft, plural, other {あと # 回試せます。}}",
+  "devices.errors.gateLocked": "試行回数が多すぎます。{seconds, plural, other {# 秒}}後にもう一度お試しください。",
+  "devices.actions.remove_device": "デバイスを削除",
+  "devices.effects.removeDevice": "アカウント {account} のデバイスがすぐに使えなくなり、次のリクエストは拒否されます。",
+  "devices.effects.removeGone": "このデバイスはすでに削除されています。これ以上の変更はありません。",
+  "devices.effects.removeLive": "このデバイスで開いているライブセッションは、次に再接続したとき（数分以内）に終わります。",
+  "devices.undo.removeDevice": "メンバーはアプリでもう一度設定できます。"
+}

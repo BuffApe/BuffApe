@@ -69,6 +69,8 @@ export interface Run {
   selector?: SelectorRecord | undefined;
   redraw?: ReadonlySet<string> | undefined;
   extraLooks?: ReadonlyMap<string, ReadonlySet<string>> | undefined;
+  /** The floor's languages after the first, by scene: those whose catalog changed (LS1). */
+  changedLocales?: ReadonlyMap<string, ReadonlySet<string>> | undefined;
   /** Only the screenshots, no checks: `--remake` making a committed report's screenshots again. */
   photosOnly?: boolean;
   /** How a server the run started itself ended, if it has: read before `.ape/dev.json`. */

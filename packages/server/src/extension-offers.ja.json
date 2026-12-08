@@ -1,0 +1,10 @@
+{
+  "extension.diagnostics.label": "拡張機能「{key}」{packageName}",
+  "extension.offers.route": "オファー「{key}」（{method} {path}）{rules}",
+  "extension.offers.unknown": "オファー「{key}」は自身のルートのいずれかを指定する必要があります",
+  "extension.offers.action": "書き込みには操作を宣言する必要があります",
+  "extension.offers.description": "AI 向けの説明を宣言する必要があります",
+  "extension.offers.descriptionLength": "メソッドとパス以外に、ルートの動作を {minimum, number} 文字以上で説明する必要があります",
+  "extension.offers.carries": "送信ルートには carries を宣言する必要があります（ない場合は [] を使用）",
+  "extension.uses.own": "uses の「{key}」には、別のパッケージのルートを指定する必要があります"
+}

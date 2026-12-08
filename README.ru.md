@@ -2,11 +2,24 @@
 
 <img src=".github/readme/icon.png" width="88" height="88" alt="BuffApe">
 
-# BuffApe
+<sub><b>ОТКРЫТЫЙ КОД · FULL STACK · БЕЗ ПРИВЯЗКИ</b></sub>
 
-**Альтернатива Lovable, Bolt и Replit с открытым исходным кодом.**
+# Насколько Buff ваш стек?
 
-Выпустите готовое к продакшену приложение для веба, iPhone и Android вместе с админ-консолью для управления им. Его строят ваши собственные ИИ-агенты по прототипу, который вы одобрили, а код, пользователи и данные остаются вашими.
+### Конструктор приложений с открытым исходным кодом и мускулами.
+
+Дайте Claude Code, Codex и OpenCode полный стек, на котором можно строить: готовые к продакшену приложения для веба, iPhone и Android с админ-панелью для управления ими. Одна кодовая база на TypeScript. Всё ваше.
+
+<table>
+<tr>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/web-dark.svg"><img src=".github/readme/icons/web-light.svg" width="36" height="36" alt=""></picture><br><b>Веб</b></td>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/mobile-dark.svg"><img src=".github/readme/icons/mobile-light.svg" width="36" height="36" alt=""></picture><br><b>iOS и Android</b></td>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/admin-dark.svg"><img src=".github/readme/icons/admin-light.svg" width="36" height="36" alt=""></picture><br><b>Админ-панель</b></td>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/servers-dark.svg"><img src=".github/readme/icons/servers-light.svg" width="36" height="36" alt=""></picture><br><b>Ваши собственные серверы</b></td>
+</tr>
+</table>
+
+**Ваши агенты. Ваш код. Ваши данные. Ваши правила.**
 
 [Сайт](https://buffape.com) · [Быстрый старт](#быстрый-старт) · [Документация](docs/README.md) · [Пример: Reach](https://github.com/buffape/reach) · [Обсуждения](https://github.com/buffape/buffape/discussions)
 
@@ -37,7 +50,7 @@
 - **Автопилот или ручное управление.** Пусть агенты работают сами, вплоть до протестированного и влитого изменения, или одобряйте каждый шаг сами. План одобряете вы, а релизы и деньги всегда ждут вас.
 - **Процесс разработки уровня enterprise под капотом.** Каждое изменение планируется, тестируется и проверяется до слияния, для любого нового экрана сначала делается прототип, а затем изменение выходит на staging и в продакшен с проверками работоспособности, резервными копиями и откатом.
 
-И то, чего не даёт [ни один из десяти сравнённых нами ИИ-конструкторов приложений](https://buffape.com/compare), включая Lovable, Bolt, Replit и v0:
+**Тяжеловесная альтернатива Lovable, Bolt и Replit с открытым исходным кодом.** То, чего не даёт [ни один из десяти сравнённых нами ИИ-конструкторов приложений](https://buffape.com/compare), включая Lovable, Bolt, Replit и v0:
 
 - **Приложения для веба, iPhone и Android с админ-консолью** из одной кодовой базы: люди, роли, двухэтапный вход, журнал аудита, входящие обращения поддержки, платежи и переводы.
 - **Весь конструктор бесплатно на вашем компьютере.** Открытый исходный код под Apache-2.0, ничего не нужно арендовать.

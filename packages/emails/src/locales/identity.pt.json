@@ -1,0 +1,20 @@
+{
+  "emails.signInCode.subject": "{code} é seu código do {product}",
+  "emails.signInCode.intro": "Use este código para continuar:",
+  "emails.signInCode.expires": "Ele funciona por {minutes, plural, one {# minuto} other {# minutos}}.",
+  "emails.signInCode.ignore": "Se você não pediu este código, pode ignorar este e-mail.",
+  "emails.newDeviceCode.subject": "{code} confirma seu novo dispositivo no {product}",
+  "emails.newDeviceCode.intro": "Alguém entrou no {product} com sua senha em um novo dispositivo. Se foi você, confirme o dispositivo com este código:",
+  "emails.newDeviceCode.device": "O dispositivo: {name}.",
+  "emails.newDeviceCode.notYou": "Se não foi você, alguém sabe sua senha: altere-a agora. Sem este código, essa pessoa não consegue entrar.",
+  "emails.accountExists.subject": "Você já tem uma conta no {product}",
+  "emails.accountExists.intro": "Alguém acabou de tentar criar uma conta no {product} com este e-mail, que já tem uma.",
+  "emails.accountExists.signIn": "Se foi você, entre com sua senha. Esqueceu? Escolha “Esqueceu a senha?” na tela de login.",
+  "emails.accountExists.notYou": "Se não foi você, pode ignorar este e-mail. Nada mudou.",
+  "emails.accountInvite.subject": "Seu convite para o {product}",
+  "emails.accountInvite.intro": "Você foi convidado para uma conta no {product}. Entre, ou cadastre-se gratuitamente e mantenha sua própria conta, e depois aceite.",
+  "emails.accountInvite.open": "Aceite aqui: {link}",
+  "emails.accountInvite.token": "Ou aceite com este token de convite:",
+  "emails.accountInvite.expires": "Aceite antes de {at} (UTC).",
+  "emails.accountInvite.ignore": "Se você não esperava este convite, pode ignorar este e-mail."
+}

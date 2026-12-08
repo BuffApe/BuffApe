@@ -3,6 +3,7 @@ import { defineExtension } from '@buffcore/server';
 import { FeedbackEntity } from './entity.ts';
 import en from './locales/en.ts';
 import es from './locales/es.json' with { type: 'json' };
+import { serverLanguages } from './locales/lang/index.ts';
 import migrations from './migrations/index.ts';
 import { feedbackPrivacy } from './privacy.ts';
 import { routes } from './routes.ts';
@@ -30,5 +31,5 @@ export default defineExtension({
     defaultRules.add({ action: 'feedback.close_item', who: ['machines', 'agents'], do: 'run' }),
     ...feedbackPrivacy,
   ],
-  catalog: { en, es },
+  catalog: { en, es, ...serverLanguages },
 });

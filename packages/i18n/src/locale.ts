@@ -1,8 +1,11 @@
 /** Languages written right to left. */
 const RTL_LANGUAGES = new Set(['ar', 'he', 'fa', 'ur', 'ps', 'sd', 'ug', 'yi', 'dv', 'ckb']);
 
+/** The pseudo-locales every snapshot run draws: long accented text, and right to left. */
 export const PSEUDO_LOCALES = ['en-XA', 'ar-XB'] as const;
-export type PseudoLocale = (typeof PSEUDO_LOCALES)[number];
+/** Wide characters at the same length rules, for Chinese, Japanese and Korean layouts; on request. */
+export const CJK_PSEUDO_LOCALE = 'en-XC' as const;
+export type PseudoLocale = (typeof PSEUDO_LOCALES)[number] | typeof CJK_PSEUDO_LOCALE;
 
 export function baseLanguage(locale: string): string {
   return (locale.split('-')[0] ?? locale).toLowerCase();
@@ -17,7 +20,7 @@ export function fallbackChain(locale: string, last = 'en'): string[] {
   const parts = locale.split('-');
   const chain: string[] = [];
   for (let i = parts.length; i > 0; i--) chain.push(parts.slice(0, i).join('-'));
-  if (locale === 'ar-XB' || locale === 'en-XA') chain.splice(1);
+  if (locale === 'ar-XB' || locale === 'en-XA' || locale === CJK_PSEUDO_LOCALE) chain.splice(1);
   if (!chain.includes(last)) chain.push(last);
   return chain;
 }

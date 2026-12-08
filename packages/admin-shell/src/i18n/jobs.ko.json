@@ -1,0 +1,22 @@
+{
+  "admin.jobs.title": "실패한 작업",
+  "admin.jobs.sub": "서버가 백그라운드에서 하다가 재시도 후에도 실패한 작업이에요. 원인을 고친 뒤 다시 실행하거나 버리세요.",
+  "admin.jobs.keep": "실패한 작업은 마지막 시도 후 {days, number}일 동안 여기 남았다가 버려져요. 작업 대상인 사람의 데이터가 삭제되면 더 일찍 사라져요.",
+  "admin.jobs.cols.job": "작업",
+  "admin.jobs.cols.error": "마지막 오류",
+  "admin.jobs.cols.failed": "실패",
+  "admin.jobs.cols.decide": "결정",
+  "admin.jobs.tries": "{count, plural, other {#번 실행함}}",
+  "admin.jobs.noError": "기록된 오류가 없어요.",
+  "admin.jobs.dropsOn": "{date}에 버려짐",
+  "admin.jobs.retry": "다시 실행",
+  "admin.jobs.retryNamed": "{name} 다시 실행",
+  "admin.jobs.drop": "버리기",
+  "admin.jobs.dropNamed": "{name} 버리기",
+  "admin.jobs.empty": "실패한 작업이 없어요. 모두 끝났거나 아직 재시도 중이에요.",
+  "admin.jobs.ask.retry.title": "{name}을(를) 다시 실행할까요?",
+  "admin.jobs.ask.retry.change": "시도 횟수를 새로 시작해 지금 실행해요. 또 실패하면 여기로 돌아와요.",
+  "admin.jobs.ask.drop.title": "{name}을(를) 버릴까요?",
+  "admin.jobs.ask.drop.change": "실행되지 않고 이 목록에서 사라져요.",
+  "admin.jobs.ask.drop.undo": "되돌릴 수 없어요. 이 작업이 하려던 일은 일어나지 않아요."
+}

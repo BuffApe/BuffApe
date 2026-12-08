@@ -1,0 +1,12 @@
+{
+  "ai.actions.save_profile_draft": "Enregistrer un brouillon de profil IA",
+  "ai.actions.discard_profile_draft": "Abandonner un brouillon de profil IA",
+  "ai.actions.start_replay": "Comparer un brouillon de profil IA avec la version publiée",
+  "ai.actions.publish_profile": "Publier un profil IA",
+  "ai.actions.roll_back_profile": "Rétablir le profil IA précédent",
+  "ai.errors.profileRefused": "Ce profil ne peut pas s’exécuter pour cet usage ici. Vérifiez que chaque modèle est autorisé pour sa classe et configuré.",
+  "ai.errors.replayNeeded": "Comparez d’abord le brouillon avec la version publiée : ses modèles, son choix ou ses instructions ont changé.",
+  "ai.errors.draftUnchanged": "Le brouillon est identique à la version publiée.",
+  "ai.errors.replayNoCases": "Il n’y a rien sur quoi comparer : aucun appel enregistré utilisable et aucun jeu de test dans cette langue.",
+  "ai.errors.rollBackStale": "Autre chose a été publié depuis que vous avez ouvert cette page. Rouvrez l’historique."
+}

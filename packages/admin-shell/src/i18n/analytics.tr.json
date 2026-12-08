@@ -1,0 +1,23 @@
+{
+  "admin.rail.analytics": "Analitik",
+  "admin.analytics.sub": "Ürünü kaç kişinin ve nasıl kullandığı. Yalnızca sayılar: burada kimsenin adı geçmez.",
+  "admin.analytics.range": "{from} – {to}",
+  "admin.analytics.aiUsage": "Yapay zekâ kullanımı ve maliyetleri",
+  "admin.analytics.active.title": "Etkin kişiler",
+  "admin.analytics.active.day": "Bugün",
+  "admin.analytics.active.week": "Son 7 gün",
+  "admin.analytics.active.month": "Son 30 gün",
+  "admin.analytics.active.daily": "Her gün etkin kişiler",
+  "admin.analytics.active.counted": "{count, plural, one {Uygulama şu olayı gönderdiğinde kişi etkin sayılır:} other {Uygulama şu olaylardan birini gönderdiğinde kişi etkin sayılır:}}",
+  "admin.analytics.sessions.title": "Canlı oturumlar",
+  "admin.analytics.sessions.count": "Oturumlar",
+  "admin.analytics.sessions.minutes": "Dakika",
+  "admin.analytics.sessions.average": "Ortalama",
+  "admin.analytics.sessions.minutesEach": "Her biri {minutes} dk",
+  "admin.analytics.sessions.daily": "Her gün oturumlar",
+  "admin.analytics.sessions.dailyMinutes": "Her gün dakikalar",
+  "admin.analytics.languages.title": "Dil",
+  "admin.analytics.languages.people": "Kişi",
+  "admin.analytics.languages.share": "Etkin kişilerdeki payı",
+  "admin.analytics.languages.none": "Son 30 günde kimse etkin değildi."
+}

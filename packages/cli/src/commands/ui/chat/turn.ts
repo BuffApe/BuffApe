@@ -91,8 +91,9 @@ export class ChatEngine {
     text: string,
     attachments: Attachment[] = [],
     contained = false,
-    person?: Parameters<typeof personForTurn>[0],
+    person?: Parameters<typeof personForTurn>[0] & { locale?: string },
   ): Promise<boolean | null> {
+    const locale = person?.locale;
     const startedAt = Date.now();
     const actor = turnPerson(this.options, person);
     const run = await reserveTurn(
@@ -108,8 +109,7 @@ export class ChatEngine {
     if (!run) return run;
     this.heldMerges.supersede(run);
     if (actor) run.person = actor;
-    run.fresh = this.options.fresh;
-    run.startedAt = startedAt;
+    Object.assign(run, { fresh: this.options.fresh, startedAt, ...(locale ? { locale } : {}) });
     run.firstMessage = run.chat.messages.length;
     if (run.stopped) {
       this.finish(run, false);

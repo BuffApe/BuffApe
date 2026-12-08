@@ -21,6 +21,7 @@ import {
   type ServerState,
   stateScript,
 } from './commands/server/deploy-script.ts';
+import { verifyBeforeShip } from './commands/server/deploy-verify.ts';
 import { intakeWarnings } from './commands/server/deploy-warnings.ts';
 import { composeFile, hardeningMark, otherProducts } from './commands/server/files.ts';
 import { dockerfile } from './commands/server/image.ts';
@@ -603,8 +604,8 @@ describe('ape deploy', () => {
       product,
     );
     const lint = vi.fn(() => lintCode);
-    const checks: typeof checkDeploy = (root, workspace, sha, state, json, _lint, log) =>
-      checkDeploy(root, workspace, sha, state, json, lint, log);
+    const checks: typeof checkDeploy = (root, workspace, sha, state, json, _lint, log, verify) =>
+      checkDeploy(root, workspace, sha, state, json, lint, log, verify);
     return { ...fake, base, sha, changeCommit, git, lint, deps: { ...fake.deps, checks } };
   };
 
@@ -660,6 +661,83 @@ describe('ape deploy', () => {
     expect(result.result).toBe('deployed');
     expect(lint).toHaveBeenCalledOnce();
     expect(built).toHaveLength(1);
+  });
+
+  const withVerify = (code: number, output = '') => {
+    const fake = checkedDeploy();
+    const pkg = JSON.parse(readFileSync(join(fake.deps.root, 'package.json'), 'utf8'));
+    writeFileSync(
+      join(fake.deps.root, 'package.json'),
+      JSON.stringify({ ...pkg, scripts: { verify: 'turbo run test --force' } }),
+    );
+    const verify = vi.fn(async () => ({ code, output }));
+    return { ...fake, verify, deps: { ...fake.deps, verify } };
+  };
+
+  it('runs pnpm verify on the commit to ship and stops before building when it fails, naming the check', async () => {
+    const turbo = ' Tasks:    3 successful, 4 total\nFailed:    @shop/api#test\n';
+    const { deps, built, saved, verify, lint } = withVerify(1, turbo);
+    const result = await deploy('ape@192.0.2.10', { identity: 'made-up-key', json: true }, deps);
+    expect(result).toMatchObject({ ok: false, result: 'refused', image: null });
+    expect(result.error).toBe(
+      'Deploy refused: pnpm verify failed. Failing checks: @shop/api#test. Nothing was built or sent.',
+    );
+    expect(DEPLOY_EXIT[result.result]).toBe(2);
+    // pnpm verify lints too, so lint doesn't run a second time.
+    expect(lint).not.toHaveBeenCalled();
+    expect(verify).toHaveBeenCalledWith(deps.root, true);
+    expect(built).toEqual([]);
+    expect(saved).toEqual([]);
+  });
+
+  it('says the exit code when verify fails without naming a task', async () => {
+    const { deps, built } = withVerify(2, 'something broke');
+    const result = await deploy('ape@192.0.2.10', { identity: 'made-up-key' }, deps);
+    expect(result.error).toBe(
+      'Deploy refused: pnpm verify failed (exit code 2); its output above names the check that failed, such as lint. Nothing was built or sent.',
+    );
+    expect(built).toEqual([]);
+  });
+
+  it('goes on to build and ship when verify passes', async () => {
+    const { deps, built, verify, log } = withVerify(0);
+    const result = await deploy('ape@192.0.2.10', { identity: 'made-up-key' }, deps);
+    expect(result.result).toBe('deployed');
+    expect(verify).toHaveBeenCalledWith(deps.root, false);
+    expect(log).toContain('Running pnpm verify, the full check, on the commit to ship...');
+    expect(built).toHaveLength(1);
+  });
+
+  it('says so and goes on when the product has no verify script', async () => {
+    const { deps, built, log, lint } = checkedDeploy();
+    const verify = vi.fn(async () => ({ code: 1, output: '' }));
+    const result = await deploy(
+      'ape@192.0.2.10',
+      { identity: 'made-up-key' },
+      {
+        ...deps,
+        verify,
+      },
+    );
+    expect(result.result).toBe('deployed');
+    expect(verify).not.toHaveBeenCalled();
+    expect(lint).toHaveBeenCalledOnce();
+    expect(log.join('\n')).toContain('no verify script');
+    expect(built).toHaveLength(1);
+  });
+
+  it.each([
+    [0, true],
+    [1, false],
+  ])('runs the product verify script for real (exit %s)', async (code, passes) => {
+    const product = tempDir();
+    writeFileSync(
+      join(product, 'package.json'),
+      JSON.stringify({ name: 'shop', scripts: { verify: `node -e "process.exit(${code})"` } }),
+    );
+    const run = verifyBeforeShip(product, true, () => {});
+    if (passes) await expect(run).resolves.toBe(true);
+    else await expect(run).rejects.toThrow(/pnpm verify failed \(exit code 1\)/);
   });
 
   it('first deploy accepts untrailed initial and plan commits and still runs lint', async () => {
@@ -743,7 +821,7 @@ describe('ape deploy', () => {
     expect(built).toHaveLength(1);
     expect(lint).toHaveBeenCalledOnce();
     expect(log.filter((line) => line.includes('not in this clone'))).toEqual([
-      'Deployed commit deadbeefcafe is not in this clone: checking trailers as a first deploy (no history); lint still runs.',
+      'Deployed commit deadbeefcafe is not in this clone: checking trailers as a first deploy (no history); the full check still runs.',
     ]);
   });
 
@@ -759,7 +837,10 @@ describe('ape deploy', () => {
         true,
         lint,
       );
-      expect(error).toHaveBeenCalledExactlyOnceWith(expect.stringContaining('not in this clone'));
+      expect(error.mock.calls).toEqual([
+        [expect.stringContaining('not in this clone')],
+        [expect.stringContaining('no verify script')],
+      ]);
       expect(lint).toHaveBeenCalledOnce();
     } finally {
       error.mockRestore();

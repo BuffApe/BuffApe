@@ -1,0 +1,10 @@
+{
+  "extension.diagnostics.label": "\"{key}\" eklentisi{packageName}",
+  "extension.offers.route": "\"{key}\" sunumu ({method} {path}) {rules}",
+  "extension.offers.unknown": "\"{key}\" sunumu kendi yollarından birini belirtmelidir",
+  "extension.offers.action": "bir yazma işlemi için bir eylem bildirmelidir",
+  "extension.offers.description": "bir yapay zekâ açıklaması bildirmelidir",
+  "extension.offers.descriptionLength": "yolun ne yaptığını, yöntemi ve yolu dışında en az {minimum, number} karakterle açıklamalıdır",
+  "extension.offers.carries": "bir gönderme yolu için carries bildirmelidir (yoksa [] kullanın)",
+  "extension.uses.own": "uses içindeki \"{key}\" başka bir paketin yolunu belirtmelidir"
+}

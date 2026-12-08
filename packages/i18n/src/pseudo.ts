@@ -86,20 +86,36 @@ function literalLength(elements: MessageFormatElement[]): number {
   return elements.reduce((n, el) => (el.type === TYPE.literal ? n + el.value.length : n + 4), 0);
 }
 
+/** Printable ASCII as its full-width form (`A` → `Ａ`), a space as the ideographic space. */
+function wide(ch: string): string {
+  const code = ch.charCodeAt(0);
+  if (ch === ' ') return '　';
+  return code > 0x20 && code < 0x7f && ch.length === 1 ? String.fromCharCode(code + 0xfee0) : ch;
+}
+
 /**
  * Pseudo-localize one ICU message, keeping placeholders, plurals and tags intact:
- * - `en-XA`: accented and about 35% longer, in brackets, to catch hard-coded strings and truncation;
- * - `ar-XB`: each run of text reversed with bidi controls, to catch right-to-left breakage.
+ * - `en-XA`: accented, in brackets, about 35% longer plus two, to catch hard-coded strings and
+ *   truncation. It stands in for every real language's length in the snapshot's floor, so it stays
+ *   at least as long as the longest: the two extra keep short labels as long as Russian and Spanish
+ *   ones ("Save" is 11 long, "Сохранить" 9).
+ * - `ar-XB`: each run of text reversed with bidi controls, to catch right-to-left breakage;
+ * - `en-XC`: full-width characters and about 35% longer, padded with ideographs, to catch layouts
+ *   that break with Chinese, Japanese or Korean text.
  */
 export function pseudoLocalize(message: string, locale: PseudoLocale): string {
   const ast = parseMessage(message);
   if (locale === 'ar-XB') return printAST(mapLiterals(ast, (t) => (t.trim() ? RLO + t + PDF : t)));
-  const accented = mapLiterals(ast, (t) => [...t].map((ch) => ACCENTED[ch] ?? ch).join(''));
-  const padding = '·'.repeat(Math.max(1, Math.ceil(literalLength(ast) * 0.35)));
+  const cjk = locale === 'en-XC';
+  const mapped = mapLiterals(ast, (t) =>
+    [...t].map((ch) => (cjk ? wide(ch) : (ACCENTED[ch] ?? ch))).join(''),
+  );
+  const longer = Math.ceil(literalLength(ast) * 0.35);
+  const padding = (cjk ? '漢' : '·').repeat(cjk ? Math.max(1, longer) : longer + 2);
   const wrapped: MessageFormatElement[] = [
-    { type: TYPE.literal, value: '[' },
-    ...accented,
-    { type: TYPE.literal, value: ` ${padding}]` },
+    { type: TYPE.literal, value: cjk ? '［' : '[' },
+    ...mapped,
+    { type: TYPE.literal, value: cjk ? `${padding}］` : ` ${padding}]` },
   ];
   return printAST(wrapped);
 }

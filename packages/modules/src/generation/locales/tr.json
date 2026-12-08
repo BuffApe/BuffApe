@@ -1,0 +1,20 @@
+{
+  "generation.actions.start_run": "İçerik üret",
+  "generation.actions.start_translation": "İçerik kümesini çevir",
+  "generation.actions.cancel_run": "Üretim çalıştırmasını iptal et",
+  "generation.actions.send_back_item": "Bir öğeyi yeniden üretilmek üzere geri gönder",
+  "generation.errors.kindNotGenerated": "Çalıştırmalar bu tür içeriği üretemez.",
+  "generation.errors.runEnded": "Bu çalıştırma zaten sona erdi.",
+  "generation.errors.notGenerated": "Yalnızca bir üretim çalıştırmasının yazdığı taslak yeniden üretilmek üzere geri gönderilebilir. Bunu elle düzenleyin.",
+  "generation.errors.humanTranslationOnly": "Bu tür içeriği yapay zekâ değil, her zaman insanlar çevirir. Yetkin bir çevirmenden isteyin.",
+  "generation.errors.setNotTranslatable": "Yapay zekâ, tüm öğeleri tek dilde ve tek türde olan yayımlanmış bir kümeyi, uygulamanın sunduğu başka bir dile çevirir.",
+  "generation.checks.shape": "{path} kaynakla aynı yapıda değil. Her alanı, listeyi ve sayıyı olduğu gibi koruyun.",
+  "generation.checks.placeholders": "{path} kaynağın yer tutucularını korumalı: {names}.",
+  "generation.checks.glossary": "Sözlüğü kullanın: {terms}.",
+  "generation.checks.glossaryTerm": "“{term}” yerine “{approved}”",
+  "generation.checks.icu": "Metin geçerli bir mesaj değil: süslü parantezlerini ve çoğul biçimlerini kontrol edin.",
+  "generation.checks.markup": "Metin, kaynakta olmayan etiketler ekliyor: {tags}.",
+  "generation.checks.length": "Metin {length, number} karakter; kaynağa yakın tutarak en fazla {max, number} karakterde kalın.",
+  "generation.switches.content.qa": "Üretilen bir içerik öğesinin ürünün yönergelerine göre yapay zekâ ile kalite kontrolü: geçti ya da geçememe nedenleri.",
+  "generation.switches.i18n.translate": "Bir kümenin içerik öğelerini yapısını, yer tutucularını ve sözlük terimlerini koruyarak başka bir dile çevirir."
+}

@@ -1,0 +1,18 @@
+{
+  "emails.privacyExportReady.subject": "{product} のデータのダウンロード準備ができました",
+  "emails.privacyExportReady.intro": "アカウントのデータのエクスポートの準備ができました。",
+  "emails.privacyExportReady.download": "サインインした状態で、アカウントのプライバシーページからダウンロードしてください：{link}",
+  "emails.privacyExportReady.days": "ダウンロードできるのは {days, plural, other {# 日}}間です。",
+  "emails.privacyExportReady.members": "ダウンロードできるのは、アカウントのメンバーだけです。",
+  "emails.privacyDeletionAsked.subjectAccount": "{product} のアカウントが削除されます",
+  "emails.privacyDeletionAsked.subjectProfile": "{product} の {name} さんのプロフィールが削除されます",
+  "emails.privacyDeletionAsked.introAccount": "アカウントとその中のすべてのデータの削除を受け付けました。",
+  "emails.privacyDeletionAsked.introProfile": "{name} さんのプロフィールとその中のすべてのデータの削除を受け付けました。",
+  "emails.privacyDeletionAsked.when": "{when} に削除されます。それまでは一時停止しています。",
+  "emails.privacyDeletionAsked.cancel": "気が変わった場合は、それまでにアカウントのプライバシーページからキャンセルしてください：{link}",
+  "emails.privacyDeletionDone.subjectAccount": "{product} のアカウントを削除しました",
+  "emails.privacyDeletionDone.subjectProfile": "{product} から {name} さんのプロフィールを削除しました",
+  "emails.privacyDeletionDone.introAccount": "ご依頼のとおり、アカウントとその中のすべてのデータを削除しました。",
+  "emails.privacyDeletionDone.introProfile": "ご依頼のとおり、{name} さんのプロフィールとその中のすべてのデータを削除しました。",
+  "emails.privacyDeletionDone.totals": "利用状況の合計は残りますが、だれのものかを示す情報は含まれていません。"
+}

@@ -1,0 +1,14 @@
+{
+  "inbox.errors.assigneeInvalid": "Этот человек не является активным оператором, поэтому его нельзя назначить.",
+  "inbox.errors.reportClosed": "Кто-то уже закрыл это сообщение. Откройте его снова, чтобы узнать как.",
+  "inbox.errors.tooManyReports": "Вы уже отправили {max, plural, one {# сообщение} few {# сообщения} many {# сообщений} other {# сообщения}} за этот час. Пожалуйста, попробуйте позже.",
+  "inbox.errors.reporterUnreachable": "Никому из тех, кто получил бы этот ответ, больше нельзя отправить письмо. Закройте сообщение без ответа.",
+  "inbox.reports.subject": "Сообщение о проблеме: {category}",
+  "inbox.actions.assign_item": "Назначить элемент входящих",
+  "inbox.actions.close_report": "Закрыть сообщение без ответа",
+  "inbox.actions.reply_to_report": "Ответить на сообщение",
+  "inbox.reply.toMember": "Отправляет ответ письмом на языке {language} участнику, который прислал сообщение.",
+  "inbox.reply.toMembers": "Отправляет ответ письмом на языке {language} участникам аккаунта, чей профиль прислал сообщение, с упоминанием профиля.",
+  "inbox.reply.closes": "Закрывает сообщение {displayId}.",
+  "inbox.notifications.reply": "Ответы на ваши сообщения о проблемах"
+}

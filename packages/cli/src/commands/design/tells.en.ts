@@ -9,6 +9,8 @@ export const en = {
   'design.width': 'The screen is capped at a narrow width. Give wide screens their own layout.',
   'design.font':
     'No font loading or bundle found for {family}. Load that family with the app fonts.',
+  'design.starter':
+    'The theme still has the {base} starter’s brand color, so the product looks like every other one started from it. Give it its own (the ape-design-system skill, “Choose a direction”).',
   'design.journeyRole':
     'Warning {file}  the journey {journey} names no role: say who it is for, one of the people in plan/journeys.md.',
   'design.reference':

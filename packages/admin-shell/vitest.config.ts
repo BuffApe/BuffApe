@@ -10,6 +10,6 @@ export default defineConfig({
     testTimeout: 30_000,
     setupFiles: ['./src/test/setup.ts'],
     // Floors (docs/TESTING.md): when coverage rises, raise them in the same commit.
-    coverage: coverage({ lines: 95, branches: 89, functions: 90, statements: 94 }),
+    coverage: coverage({ lines: 95, branches: 90, functions: 91, statements: 94 }),
   },
 });

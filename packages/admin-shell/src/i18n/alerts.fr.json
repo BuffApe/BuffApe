@@ -1,0 +1,9 @@
+{
+  "admin.menu.alerts.title": "Alertes",
+  "admin.menu.alerts.urgent": "Alertes urgentes",
+  "admin.menu.alerts.urgentHelp": "Tout de suite, par e-mail et notification, quand quelque chose tombe, puis une fois de plus quand tout revient.",
+  "admin.menu.alerts.digest": "Résumé quotidien",
+  "admin.menu.alerts.digestHelp": "Un e-mail par jour avec ce qui a mal tourné, s'il y a eu quelque chose.",
+  "admin.menu.alerts.none": "Aucune alerte ne vous parvient. L'état montre toujours tout.",
+  "admin.menu.alerts.failed": "Ce changement n'a pas été enregistré. Réessayez."
+}

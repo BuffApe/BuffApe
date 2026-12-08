@@ -1,0 +1,10 @@
+{
+  "emails.consentReceipt.subject": "{product}의 동의 확인서",
+  "emails.consentReceipt.preview": "동의한 항목: {title}",
+  "emails.consentReceipt.intro": "다음 동의를 확인합니다.",
+  "emails.consentReceipt.for": "대상: {name}",
+  "emails.consentReceipt.when": "동의 일시: {when}",
+  "emails.consentReceipt.version": "{language}(으)로 된 내용의 버전 {version, number}을(를) 읽었습니다.",
+  "emails.consentReceipt.withdraw": "{product}의 계정 설정에서 언제든지 철회할 수 있습니다.",
+  "emails.consentReceipt.keep": "기록을 위해 이 이메일을 보관하세요."
+}

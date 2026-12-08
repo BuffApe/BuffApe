@@ -25,5 +25,29 @@
   },
   ".github/readme/hero-dark.gif": {
     "source": "the same, dark"
+  },
+  ".github/readme/icons/web-light.svg": {
+    "source": "line icon drawn for the README in the Lucide style (ISC-licensed shapes), light"
+  },
+  ".github/readme/icons/web-dark.svg": {
+    "source": "the same, dark"
+  },
+  ".github/readme/icons/mobile-light.svg": {
+    "source": "line icon drawn for the README in the Lucide style (ISC-licensed shapes), light"
+  },
+  ".github/readme/icons/mobile-dark.svg": {
+    "source": "the same, dark"
+  },
+  ".github/readme/icons/admin-light.svg": {
+    "source": "line icon drawn for the README in the Lucide style (ISC-licensed shapes), light"
+  },
+  ".github/readme/icons/admin-dark.svg": {
+    "source": "the same, dark"
+  },
+  ".github/readme/icons/servers-light.svg": {
+    "source": "line icon drawn for the README in the Lucide style (ISC-licensed shapes), light"
+  },
+  ".github/readme/icons/servers-dark.svg": {
+    "source": "the same, dark"
   }
 }

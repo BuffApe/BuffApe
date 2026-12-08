@@ -6,16 +6,19 @@ import {
   SCENE_LOOK_CHANGE,
   SCENE_LOOK_REUSABLE,
 } from '@buffcore/contracts/prototype';
-import { type Catalog, createI18n, isRtl } from '@buffcore/i18n';
+import { type Catalog, coreLanguages, createI18n, isRtl } from '@buffcore/i18n';
 import { I18nProvider } from '@buffcore/i18n/react';
 import { DirectionProvider } from '@buffcore/ui';
 import { type ComponentType, useLayoutEffect, useMemo, useState } from 'react';
 import { Platform } from 'react-native';
 import { UnistylesRuntime } from 'react-native-unistyles';
 import { shellCatalog } from '../catalog.ts';
-import { type AppExtension, extensionCatalogs } from '../extensions.ts';
+import { type AppExtension, extensionCatalogs, extensionLanguages } from '../extensions.ts';
+import { shellLanguages } from '../lang/index.ts';
+import { useLanguageReady } from '../languages.ts';
 import { resolveThemeMode } from '../theme-mode.ts';
 import { configuredThemes, setScale, themeName } from '../themes.ts';
+import { sceneLookKey } from './scene-look.ts';
 
 export interface SceneOptions {
   /** What `defineScenes` returned: the product's `prototype/scenes.ts`. */
@@ -53,6 +56,7 @@ function previewScene(own: Scenes['scenes']) {
  */
 export function createScene({ scenes, views, catalogs = [], extensions = [] }: SceneOptions) {
   const strings = [...extensionCatalogs(extensions), ...catalogs];
+  const languages = [coreLanguages, shellLanguages, ...extensionLanguages(extensions)];
   const own = scenes.scenes.filter((s) => s.surface === 'app');
   const preview = previewScene(own);
   const missing = own.filter((s) => !views[s.view]);
@@ -68,9 +72,13 @@ export function createScene({ scenes, views, catalogs = [], extensions = [] }: S
       () => createI18n({ catalogs: [shellCatalog, ...strings], pseudo: true, locale }),
       [locale],
     );
+    // A language loaded on demand arrives before the scene shows: a snapshot never catches English.
+    const languageReady = useLanguageReady(translator, locale, languages);
     const { product, choices } = configuredThemes();
+    // A look the Brand step shows (in the address's fragment) draws in the preview slot.
+    const lookSlot = useMemo(() => sceneLookKey(), []);
     const look = choices.find((c) => c.key === theme) ?? product;
-    const name = themeName(look.key, resolveThemeMode(mode, look.modes));
+    const name = themeName(lookSlot ?? look.key, resolveThemeMode(mode, look.modes));
     const dir = isRtl(locale) ? 'rtl' : 'ltr';
     const found = key ? own.find((s) => s.key === key) : preview;
     const View = found && (views[found.view] as ComponentType<object>);
@@ -87,8 +95,9 @@ export function createScene({ scenes, views, catalogs = [], extensions = [] }: S
       document.documentElement.lang = locale;
       document.documentElement.dir = dir;
     }, [locale, dir]);
+    const ready = themeReady && languageReady;
     useLayoutEffect(() => {
-      if (!themeReady || Platform.OS !== 'web') return;
+      if (!ready || Platform.OS !== 'web') return;
       const html = document.documentElement;
       html.setAttribute(SCENE_LOOK_ATTR, search ?? window.location.search);
       // Any view can move in place: the snapshot checks each scene against a fresh load.
@@ -97,14 +106,14 @@ export function createScene({ scenes, views, catalogs = [], extensions = [] }: S
         html.removeAttribute(SCENE_LOOK_ATTR);
         html.removeAttribute(SCENE_LOOK_REUSABLE);
       };
-    }, [themeReady, search]);
+    }, [ready, search]);
     if (!found || !View)
       throw new Error(
         key
           ? `No app scene "${key}" in prototype/scenes.ts.`
           : 'No app scene to preview in prototype/scenes.ts.',
       );
-    if (!themeReady) return null;
+    if (!ready) return null;
     return (
       <I18nProvider translator={translator}>
         <DirectionProvider dir={dir}>

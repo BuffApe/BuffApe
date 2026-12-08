@@ -1,0 +1,11 @@
+{
+  "gateway.errors.invalidKey": "Une clé de passerelle valide est nécessaire, envoyée sous la forme Authorization: Bearer suivi de la clé. La clé est absente, inconnue, révoquée ou expirée, ou ce n’est pas une clé de passerelle.",
+  "gateway.errors.invalidRequest": "La requête n’est pas valide : {problem}.",
+  "gateway.errors.modelNotFound": "Il n’existe aucun modèle {model} ici. Indiquez-en un de GET /v1/gateway/models, écrit sous la forme fournisseur/modèle.",
+  "gateway.errors.modelNotAllowed": "Aucun des modèles indiqués ne peut répondre à cette requête ici : {reasons}.",
+  "gateway.errors.modelResting": "Les modèles indiqués sont au repos après une limite de débit ou une erreur du serveur. Réessayez dans une minute.",
+  "gateway.errors.modelFailed": "Le modèle n’a pas pu terminer sa réponse : {reason}.",
+  "gateway.errors.switchedOff": "La passerelle IA est désactivée pour le moment. Réessayez plus tard.",
+  "gateway.errors.dailyCap": "La passerelle IA a atteint son plafond de coût quotidien. Elle rouvre demain (UTC).",
+  "gateway.switches.ai.gateway": "Appels d’autres apps via le point de terminaison compatible OpenAI de la passerelle IA."
+}

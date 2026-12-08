@@ -1,0 +1,11 @@
+{
+  "profiles.actions.create_test_profile": "创建测试个人资料",
+  "profiles.errors.profilePaused": "此个人资料目前已暂停。请联系该账户中的成员。",
+  "profiles.actions.pause_profile": "暂停个人资料",
+  "profiles.actions.resume_profile": "恢复个人资料",
+  "profiles.effects.pause": "个人资料 {profile} 已暂停：任何设备都无法以其身份操作，也不会为其开始新的实时会话。",
+  "profiles.effects.kept": "不会删除任何内容：其设置和历史记录都会保留。",
+  "profiles.effects.resume": "该账户的设备可以立即再次以个人资料 {profile} 的身份操作。",
+  "profiles.undo.pause": "在“人员”中恢复 {profile}。",
+  "profiles.undo.resume": "在“人员”中再次暂停 {profile}。"
+}

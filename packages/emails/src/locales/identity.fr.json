@@ -1,0 +1,20 @@
+{
+  "emails.signInCode.subject": "{code} est votre code {product}",
+  "emails.signInCode.intro": "Utilisez ce code pour continuer :",
+  "emails.signInCode.expires": "Il est valable {minutes, plural, one {# minute} other {# minutes}}.",
+  "emails.signInCode.ignore": "Si vous n’avez rien demandé, vous pouvez ignorer cet e-mail.",
+  "emails.newDeviceCode.subject": "{code} confirme votre nouvel appareil sur {product}",
+  "emails.newDeviceCode.intro": "Quelqu’un s’est connecté à {product} avec votre mot de passe depuis un nouvel appareil. Si c’était vous, confirmez l’appareil avec ce code :",
+  "emails.newDeviceCode.device": "L’appareil : {name}.",
+  "emails.newDeviceCode.notYou": "Si ce n’était pas vous, quelqu’un connaît votre mot de passe : modifiez-le dès maintenant. Sans ce code, cette personne ne peut pas se connecter.",
+  "emails.accountExists.subject": "Vous avez déjà un compte {product}",
+  "emails.accountExists.intro": "Quelqu’un vient d’essayer de créer un compte {product} avec cette adresse e-mail, qui en a déjà un.",
+  "emails.accountExists.signIn": "Si c’était vous, connectez-vous avec votre mot de passe. Vous l’avez oublié ? Choisissez « Mot de passe oublié ? » sur l’écran de connexion.",
+  "emails.accountExists.notYou": "Si ce n’était pas vous, vous pouvez ignorer cet e-mail. Rien n’a été modifié.",
+  "emails.accountInvite.subject": "Votre invitation à {product}",
+  "emails.accountInvite.intro": "Vous avez été invité à rejoindre un compte dans {product}. Connectez-vous, ou inscrivez-vous gratuitement en gardant votre propre compte, puis acceptez.",
+  "emails.accountInvite.open": "Acceptez ici : {link}",
+  "emails.accountInvite.token": "Ou acceptez avec ce jeton d’invitation :",
+  "emails.accountInvite.expires": "Acceptez avant le {at} (UTC).",
+  "emails.accountInvite.ignore": "Si vous ne vous y attendiez pas, vous pouvez ignorer cet e-mail."
+}

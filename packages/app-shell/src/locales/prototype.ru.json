@@ -1,0 +1,18 @@
+{
+  "shell.prototype.title": "Управление прототипом",
+  "shell.prototype.note": "Эта панель относится к прототипу, а не к приложению.",
+  "shell.prototype.start": "Начать с состояния",
+  "shell.prototype.reset": "Сбросить состояние",
+  "shell.prototype.journeys": "Пользовательские пути",
+  "shell.prototype.play": "Воспроизвести",
+  "shell.prototype.step": "Шаг {step} из {total}",
+  "shell.prototype.next": "Далее",
+  "shell.prototype.back": "Назад",
+  "shell.prototype.try": "Попробовать самому",
+  "shell.prototype.takeOver": "Взять управление",
+  "shell.prototype.from": "Из состояния {state}",
+  "shell.prototype.look": "Оформление",
+  "shell.prototype.textSize": "Размер текста",
+  "shell.prototype.open": "Состояния и пути",
+  "shell.prototype.close": "Закрыть"
+}

@@ -1,0 +1,12 @@
+{
+  "ai.actions.save_profile_draft": "保存 AI 配置草稿",
+  "ai.actions.discard_profile_draft": "丢弃 AI 配置草稿",
+  "ai.actions.start_replay": "将 AI 配置草稿与已发布版本对比",
+  "ai.actions.publish_profile": "发布 AI 配置",
+  "ai.actions.roll_back_profile": "恢复上一个 AI 配置",
+  "ai.errors.profileRefused": "此配置无法在这里用于此用途。请检查每个模型是否已获准用于其类别并已完成设置。",
+  "ai.errors.replayNeeded": "请先将草稿与已发布版本对比：它的模型、选择方式或指令已更改。",
+  "ai.errors.draftUnchanged": "草稿与已发布版本相同。",
+  "ai.errors.replayNoCases": "没有可对比的内容：没有可用的已记录调用，也没有此语言的测试集。",
+  "ai.errors.rollBackStale": "自你打开此页面后，已有其他内容发布。请重新打开历史记录。"
+}

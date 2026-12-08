@@ -1,0 +1,9 @@
+{
+  "admin.menu.alerts.title": "Alertas",
+  "admin.menu.alerts.urgent": "Alertas urgentes",
+  "admin.menu.alerts.urgentHelp": "Na hora, por e-mail e push, quando algo sai do ar, e mais uma vez quando volta.",
+  "admin.menu.alerts.digest": "Resumo diário",
+  "admin.menu.alerts.digestHelp": "Um e-mail por dia com o que deu errado, quando algo der.",
+  "admin.menu.alerts.none": "Nenhum alerta chega a você. O Status continua mostrando tudo.",
+  "admin.menu.alerts.failed": "Essa mudança não foi salva. Tente de novo."
+}

@@ -1,0 +1,4 @@
+{
+  "push.serviceTest.title": "来自 {product} 的测试",
+  "push.serviceTest.body": "这是来自 {product} 推送服务的测试。您收到了这条通知，说明推送服务工作正常。"
+}

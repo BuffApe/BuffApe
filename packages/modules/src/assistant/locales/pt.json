@@ -1,0 +1,9 @@
+{
+  "assistant.errors.retention_time": "Escolha um horário dentro de 30 dias a partir da criação deste pedido.",
+  "assistant.errors.locked_input": "Endereçamento, destinatários e campos que não aparecem na folha não podem ser alterados aqui.",
+  "assistant.errors.not_editable": "Só um plano não aprovado pode ser alterado.",
+  "assistant.errors.refused": "Corrija ou remova cada etapa recusada antes de aprovar.",
+  "assistant.errors.not_ready": "Este plano não está pronto para essa ação.",
+  "assistant.errors.not_decided": "Decida a ação pendente em Aprovações antes de continuar.",
+  "assistant.switches.assistant.ask": "Responde a um operador usando só as leituras ao alcance dele e rascunha um plano sem executar ações."
+}

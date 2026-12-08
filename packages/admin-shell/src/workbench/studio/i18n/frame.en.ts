@@ -95,6 +95,7 @@ export default {
   'studio.frame.agent.working': 'Working',
   'studio.frame.agent.defaultLine': 'Default agent',
   'studio.frame.settings': 'Settings',
+  'studio.frame.settings.language': 'Language',
   'studio.frame.settings.person': 'Some decisions always wait for a person. The level lists them.',
   'studio.frame.settings.host': 'Your host starts the agents and applies their limits.',
 

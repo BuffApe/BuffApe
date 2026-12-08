@@ -3,7 +3,8 @@
 
 export type * from './extensions/types.ts';
 export { StudioFrame } from './frame/StudioFrame.tsx';
-export { studioCatalog } from './i18n/index.ts';
+export { studioEnglish } from './i18n/english.ts';
+export { studioLanguages } from './i18n/lang/index.ts';
 export { StudioLoop, type StudioLoopProps } from './loop/StudioLoop.tsx';
 export * from './loop/types.ts';
 export type * from './run/types.ts';

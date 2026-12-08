@@ -1,0 +1,22 @@
+{
+  "admin.jobs.title": "失敗したジョブ",
+  "admin.jobs.sub": "サーバーがバックグラウンドで行い、再試行しても失敗した処理です。原因を直したら再実行するか、破棄してください。",
+  "admin.jobs.keep": "失敗したジョブは最後の試行から {days, number} 日間ここに残り、その後破棄されます。対象の人のデータが削除された場合は、それより早く消えます。",
+  "admin.jobs.cols.job": "ジョブ",
+  "admin.jobs.cols.error": "最後のエラー",
+  "admin.jobs.cols.failed": "失敗日時",
+  "admin.jobs.cols.decide": "判断",
+  "admin.jobs.tries": "{count, plural, other {# 回実行}}",
+  "admin.jobs.noError": "エラーは記録されていません。",
+  "admin.jobs.dropsOn": "{date} に破棄",
+  "admin.jobs.retry": "再実行",
+  "admin.jobs.retryNamed": "{name} を再実行",
+  "admin.jobs.drop": "破棄",
+  "admin.jobs.dropNamed": "{name} を破棄",
+  "admin.jobs.empty": "失敗したジョブはありません。すべて完了したか、再試行中です。",
+  "admin.jobs.ask.retry.title": "{name} を再実行しますか？",
+  "admin.jobs.ask.retry.change": "試行回数をリセットして今すぐ実行します。また失敗すると、ここに戻ります。",
+  "admin.jobs.ask.drop.title": "{name} を破棄しますか？",
+  "admin.jobs.ask.drop.change": "実行されることはなく、この一覧から消えます。",
+  "admin.jobs.ask.drop.undo": "元に戻せません。このジョブが行うはずだった処理は行われません。"
+}

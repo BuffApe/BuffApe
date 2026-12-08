@@ -1,0 +1,15 @@
+{
+  "emails.weeklySummary.subject": "您在 {product} 的一周：{from} 至 {to}",
+  "emails.weeklySummary.intro": "以下是 {product} 上周（{from} 至 {to}）的情况。",
+  "emails.weeklySummary.numbersOnly": "本周仅提供数据：没有生成摘要。",
+  "emails.weeklySummary.activeUsers": "活跃人数：{count, number}",
+  "emails.weeklySummary.sessions": "实时会话：{count, number}",
+  "emails.weeklySummary.reports": "报告：{count, number}",
+  "emails.weeklySummary.flags": "提出的标记：{count, number}（高：{high, number}）",
+  "emails.weeklySummary.waiting": "收件箱中待处理：{count, number}",
+  "emails.weeklySummary.aiCost": "AI 费用：{amount}",
+  "emails.weeklySummary.newErrors": "新类型的错误：{count, number}",
+  "emails.weeklySummary.backups": "备份和恢复测试：{ok, number} 次成功，{failed, number} 次失败",
+  "emails.weeklySummary.drafts": "AI 草稿：已批准 {approved, number} 份，已编辑 {edited, number} 份，已拒绝 {rejected, number} 份",
+  "emails.weeklySummary.open": "打开概览：{link}"
+}

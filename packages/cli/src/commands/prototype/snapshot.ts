@@ -3,7 +3,6 @@
 import { mkdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { FRAME_SIZES, type Scene, type Scenes, SURFACES } from '@buffcore/config';
-import { PSEUDO_LOCALES } from '@buffcore/i18n';
 import { checkTheme } from '@buffcore/tokens';
 import { browserSession } from './browser.ts';
 import { intlWords } from './checks.ts';
@@ -16,7 +15,8 @@ import { sceneCheckFiles } from './snapshot-check-files.ts';
 import { previousSnapshot } from './snapshot-completion.ts';
 import { sceneData, sha256 } from './snapshot-hashes.ts';
 import { snapshotInputs } from './snapshot-inputs.ts';
-import { runMatrix } from './snapshot-matrix.ts';
+import { floorLanguages } from './snapshot-languages.ts';
+import { runLocales, runMatrix } from './snapshot-matrix.ts';
 import {
   type SnapshotProgress,
   type SnapshotProgressSource,
@@ -81,7 +81,7 @@ export interface SnapshotOptions {
 /** What every scene of one snapshot shares. */
 function runOf(options: SnapshotOptions): Run {
   const { scenes, urls, commit } = options;
-  const locales = [...new Set([...options.locales, ...PSEUDO_LOCALES])];
+  const locales = runLocales(options.locales);
   const looks = themesOf(scenes.theme);
   return {
     root: options.root ?? resolve(options.dir, '../..'),
@@ -148,7 +148,15 @@ async function writeRun(options: SnapshotOptions, run: Run, picked: readonly Sce
         )
       : undefined;
     // The floor, or the full matrix (S3b); the inputs above don't depend on which.
-    Object.assign(run, runMatrix(options.full, inputs?.parts?.(), options.root, run.commit));
+    const { base, ...matrix } = runMatrix(
+      options.full,
+      inputs?.parts?.(),
+      options.root,
+      run.commit,
+    );
+    Object.assign(run, matrix);
+    if (run.matrix === 'floor')
+      run.changedLocales = floorLanguages(picked, options.locales, options.root, base, inputs);
     // Before drawing: the selector's picks join the floor (S3c).
     await selectForRun(options, run);
     if (options.scene !== undefined || !run.looks.some((theme) => checkTheme(theme).length))
@@ -193,11 +201,14 @@ async function writeRun(options: SnapshotOptions, run: Run, picked: readonly Sce
           all.map(({ key, surface, frame }) => [key, surface, run.frames[frame]]),
           picked.length ? await browserVersion() : null,
           run.looks,
-          run.redraw?.size || run.extraLooks?.size
+          run.redraw?.size || run.extraLooks?.size || run.changedLocales?.size
             ? [
                 run.matrix,
                 [...(run.redraw ?? [])],
                 [...(run.extraLooks ?? [])].map(([k, v]) => [k, [...v]]),
+                ...(run.changedLocales?.size
+                  ? [[...run.changedLocales].map(([k, v]) => [k, [...v]])]
+                  : []),
               ]
             : run.matrix,
           run.fontTheme,

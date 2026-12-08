@@ -6,11 +6,13 @@ import { claudePermissions } from './claude-permissions.ts';
 import { codexOverrides } from './codex-overrides.ts';
 import { codexSettingsChanged } from './codex-settings.ts';
 import { AGENT_DEFS, type ChatImage } from './defs.ts';
+import { languageRule } from './language.ts';
 import { scrubLaunchIds } from './launch-ids.ts';
 import { linkedPackages } from './linked.ts';
 import { openCodeConfig } from './opencode-config.ts';
 import { codingCommands, inTree, isPlanning } from './permissions.ts';
 import { planningClaudeFolder } from './planning.ts';
+import { readsSourcesFirst } from './planning-sources.ts';
 import { en } from './prompt.en.ts';
 import { es } from './prompt.es.ts';
 import type { TurnGuard } from './turn-guard.ts';
@@ -18,17 +20,16 @@ import { type AgentOverrides, turnOverrides } from './turn-overrides.ts';
 import { productVerification, verificationCommands, verifiesProduct } from './verification.ts';
 
 const messages = createI18n({ catalogs: [{ en, es }] });
-export const t = (key: string, values?: Record<string, unknown>) =>
-  messages.t(
-    matchLocale(
-      (process.env.LC_ALL || process.env.LC_MESSAGES || process.env.LANG || 'en')
-        .replace('_', '-')
-        .split('.')[0],
-      messages.locales,
-    ),
-    key,
-    values,
+/** The language the instructions are written in: this machine's. */
+const instructionsLocale = () =>
+  matchLocale(
+    (process.env.LC_ALL || process.env.LC_MESSAGES || process.env.LANG || 'en')
+      .replace('_', '-')
+      .split('.')[0],
+    messages.locales,
   );
+export const t = (key: string, values?: Record<string, unknown>) =>
+  messages.t(instructionsLocale(), key, values);
 
 export interface TurnOptions extends AgentOverrides {
   session?: string;
@@ -158,20 +159,21 @@ function verificationPrompt(chat: Chat, product: string): string {
   if (!verifiesProduct(chat)) return '';
   const { commands, unavailable } = productVerification(product, chat);
   const lines: string[] = [];
-  const fresh = commands.filter((command) => command.endsWith(' --force'));
-  const checks = commands.filter((command) => !fresh.includes(command));
-  if (checks.length) lines.push(t('chat.verify', { commands: checks.join(', ') }));
-  if (fresh.length) lines.push(t('chat.verifyFresh', { commands: fresh.join(', ') }));
+  if (commands.length) lines.push(t('chat.verify', { commands: commands.join(', ') }));
   if (!commands.length && !unavailable) lines.push(t('chat.verifyAbsent'));
   if (unavailable) lines.push(t('chat.verifyUnavailable'));
   return `${lines.join('\n')}\n`;
 }
 
-/** Internal instructions; only stdin receives this text and the person's words. */
+/**
+ * Internal instructions; only stdin receives this text and the person's words. `locale` is the
+ * language the person reads the studio in: the agent answers in it.
+ */
 export function composePrompt(
   chat: Chat,
   product = process.cwd(),
   retryMessage?: Chat['messages'][number],
+  locale?: string,
 ): string {
   const skills: Record<Chat['work'], string> = {
     planning: 'ape-plan-change',
@@ -208,6 +210,8 @@ export function composePrompt(
   const planning = isPlanning(chat.work)
     ? `${t(listed ? 'chat.planningCommands' : 'chat.planningAutopilot')}\n`
     : '';
+  const sources =
+    isPlanning(chat.work) && readsSourcesFirst(product) ? `${t('chat.planningSources')}\n` : '';
   // Autopilot has no list to pause on; the limits hold at every level.
   const pauses = current === 'auto' ? '' : `${t('chat.asks')}\n`;
   const asks = chat.agent === 'claude' && !listed ? `${pauses}${t('chat.limits')}\n` : '';
@@ -218,7 +222,14 @@ export function composePrompt(
     : '';
   const level = t(`chat.level.${current}`);
   const verification = verificationPrompt(chat, product);
-  return `${t('chat.instructions', { skill })}\n${level}\n${t('chat.boundaries')}\n${t('chat.refused')}\n${asks}${linked}${planning}${codingPrompt(chat)}${verification}Context: ${context}\nConversation: ${JSON.stringify(history)}\n`;
+  const language = languageRule(locale, instructionsLocale());
+  return `${t('chat.instructions', { skill })}
+${language}${level}
+${t('chat.boundaries')}
+${t('chat.refused')}
+${asks}${linked}${planning}${sources}${codingPrompt(chat)}${verification}Context: ${context}
+Conversation: ${JSON.stringify(history)}
+`;
 }
 
 function codingPrompt({ work, change, agent }: Chat): string {

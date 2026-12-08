@@ -2,9 +2,11 @@ import { type SignInConfig, signInSettings } from '@buffcore/config';
 import { PREVIEW_HEADER } from '@buffcore/contracts/content';
 import {
   type Catalog,
+  coreLanguages,
   createI18n,
   ensureIntl,
   type IntlLoaders,
+  loadLanguage,
   matchLocale,
   PSEUDO_LOCALES,
 } from '@buffcore/i18n';
@@ -19,9 +21,11 @@ import type { Platform, Shell, WelcomeProps } from './context.ts';
 import { ShellProvider } from './devices/Modes.tsx';
 import { createDeviceMode, DeviceModeContext, type DevicesSettings } from './devices/mode.ts';
 import { reportUncaughtErrors } from './errors.ts';
-import { type AppExtension, extensionCatalogs } from './extensions.ts';
+import { type AppExtension, extensionCatalogs, extensionLanguages } from './extensions.ts';
 import { type Fonts, prototypeFonts } from './fonts.ts';
 import { useIntlReady } from './intl-ready.ts';
+import { shellLanguages } from './lang/index.ts';
+import { loadsLanguage, START_WAIT_MS, waitAtMost } from './languages.ts';
 import { Look, type Prefs } from './look.tsx';
 import { createMaintenance, MaintenanceGate } from './notices/maintenance.tsx';
 import { takePreviewToken } from './preview.tsx';
@@ -98,6 +102,11 @@ export function createAppShell(config: AppShellConfig) {
   const previewToken = platform === 'web' ? takePreviewToken() : undefined;
   const preview = previewToken !== undefined;
 
+  // BuffCore's, the shell's and the extensions' strings beyond English and Spanish, loaded when
+  // someone reads that language: a web bundle carries none of them; on phones Metro ships the
+  // files but evaluates none at start.
+  const languages = [coreLanguages, shellLanguages, ...extensionLanguages(config.extensions ?? [])];
+  const startLocale = matchLocale(device, productLocales);
   const translator = createI18n({
     catalogs: [
       shellCatalog,
@@ -105,8 +114,13 @@ export function createAppShell(config: AppShellConfig) {
       ...(config.catalogs ?? []),
     ],
     pseudo: dev,
-    locale: matchLocale(device, productLocales),
+    locale: startLocale,
   });
+  // The start language arrives before the shell shows, so it never flashes English; a download
+  // that hangs shows English after `START_WAIT_MS`, and the language when it arrives.
+  const startLoad = loadsLanguage(startLocale, languages)
+    ? waitAtMost(loadLanguage(translator, startLocale, languages), START_WAIT_MS)
+    : undefined;
   const tokens = createTokenStore(config.product.name);
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: retryable } } });
   // A preview never acts as a device: it is the operator's own, in the admin console.
@@ -169,16 +183,17 @@ export function createAppShell(config: AppShellConfig) {
   /** `open`: a public page (a launch page, say) shows without sign-in, as soon as the fonts are ready. */
   function AppShell({ children, open }: { children: ReactNode; open?: boolean }) {
     const intlReady = useIntlReady(intl);
+    const languageReady = useIntlReady(startLoad);
     useEffect(() => {
       if (!intlReady || started || preview) return;
       started = true;
       reportUncaughtErrors(api, platform, release);
       tracker.track('app_opened');
     }, [intlReady]);
-    if (!intlReady) return null;
+    if (!intlReady || !languageReady) return null;
     return (
       <QueryClientProvider client={queryClient}>
-        <I18nProvider translator={translator}>
+        <I18nProvider translator={translator} languages={languages}>
           <DeviceModeContext.Provider value={devices}>
             <ShellProvider shell={shell} devices={devices}>
               <Look prefs={prefs}>

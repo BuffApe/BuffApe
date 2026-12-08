@@ -1,0 +1,15 @@
+{
+  "emails.weeklySummary.subject": "Sua semana no {product}: de {from} a {to}",
+  "emails.weeklySummary.intro": "Veja como foi a última semana no {product}, de {from} a {to}.",
+  "emails.weeklySummary.numbersOnly": "Nesta semana, só os números: nenhum resumo foi escrito.",
+  "emails.weeklySummary.activeUsers": "Pessoas ativas: {count, number}",
+  "emails.weeklySummary.sessions": "Sessões ao vivo: {count, number}",
+  "emails.weeklySummary.reports": "Relatos: {count, number}",
+  "emails.weeklySummary.flags": "Sinalizações: {count, number} ({high, number} altas)",
+  "emails.weeklySummary.waiting": "Aguardando na caixa de entrada: {count, number}",
+  "emails.weeklySummary.aiCost": "Custo de IA: {amount}",
+  "emails.weeklySummary.newErrors": "Novos tipos de erro: {count, number}",
+  "emails.weeklySummary.backups": "Backups e testes de restauração: {ok, number} funcionaram, {failed, number} falharam",
+  "emails.weeklySummary.drafts": "Rascunhos de IA: {approved, number} aprovados, {edited, number} editados, {rejected, number} rejeitados",
+  "emails.weeklySummary.open": "Abra a Visão geral: {link}"
+}

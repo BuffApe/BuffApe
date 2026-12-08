@@ -147,6 +147,7 @@ describe('ProfilePicker', () => {
     const onPick = vi.fn();
     render(
       <ProfilePicker
+        locale="en"
         title="Who’s using this device?"
         profiles={profiles}
         onPick={onPick}
@@ -162,9 +163,39 @@ describe('ProfilePicker', () => {
     expect(onPick).toHaveBeenCalledWith('p3');
   });
 
+  it('without a locale, it still renders each initial in the device language', () => {
+    render(
+      <ProfilePicker
+        title="Who?"
+        profiles={[{ id: 'p1', name: 'kai' }]}
+        onPick={vi.fn()}
+        gateLabel="Gate"
+        onGate={vi.fn()}
+      />,
+    );
+    expect(screen.getByRole('button', { name: 'kai' })).toBeTruthy();
+    expect(screen.getByText('K')).toBeTruthy();
+  });
+
+  it("capitalises each initial in the reader's language: Turkish ilker is İ", () => {
+    render(
+      <ProfilePicker
+        locale="tr"
+        title="Kim?"
+        profiles={[{ id: 'p1', name: 'ilker' }]}
+        onPick={vi.fn()}
+        gateLabel="Üyeler"
+        onGate={vi.fn()}
+      />,
+    );
+    expect(screen.getByText('İ')).toBeTruthy();
+    expect(screen.queryByText('I')).toBeNull();
+  });
+
   it('neighbours get different tones', () => {
     render(
       <ProfilePicker
+        locale="en"
         title="Who?"
         profiles={profiles}
         onPick={vi.fn()}
@@ -180,6 +211,7 @@ describe('ProfilePicker', () => {
     const onGate = vi.fn();
     render(
       <ProfilePicker
+        locale="en"
         title="Who?"
         profiles={[]}
         onPick={vi.fn()}

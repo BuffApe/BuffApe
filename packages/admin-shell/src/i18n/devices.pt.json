@@ -1,0 +1,21 @@
+{
+  "admin.people.tabs.devices": "Dispositivos",
+  "admin.devices.sub": "Dispositivos que um membro configurou no modo perfil. Cada um age só como os perfis listados; remover um o desliga na hora.",
+  "admin.devices.listLabel": "Dispositivos no modo perfil",
+  "admin.devices.cols.device": "Dispositivo",
+  "admin.devices.cols.profiles": "Pode agir como",
+  "admin.devices.cols.paired": "Configurado",
+  "admin.devices.cols.lastSeen": "Último uso",
+  "admin.devices.cols.action": "Ação",
+  "admin.devices.pairedBy": "por {name}",
+  "admin.devices.notUsed": "Ainda não usado",
+  "admin.devices.remove": "Remover",
+  "admin.devices.removeNamed": "Remover {name}",
+  "admin.devices.empty": "Nenhum dispositivo no modo perfil. Um membro configura um no app, nesse dispositivo.",
+  "admin.devices.confirm.title": "Remover {name}?",
+  "admin.devices.confirm.stops": "{name} para de funcionar na hora: a próxima solicitação dele é recusada.",
+  "admin.devices.confirm.profiles": "Ele não pode mais agir como {profiles}.",
+  "admin.devices.confirm.live": "Uma sessão ao vivo aberta nele termina quando ele se reconectar, em poucos minutos.",
+  "admin.devices.confirm.undo": "Um membro pode configurá-lo de novo no app.",
+  "admin.devices.confirm.done": "{name} foi removido."
+}

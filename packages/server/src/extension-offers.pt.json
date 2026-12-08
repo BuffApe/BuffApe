@@ -1,0 +1,10 @@
+{
+  "extension.diagnostics.label": "Extensão \"{key}\"{packageName}",
+  "extension.offers.route": "A oferta \"{key}\" ({method} {path}) {rules}",
+  "extension.offers.unknown": "A oferta \"{key}\" precisa citar uma das rotas da própria extensão",
+  "extension.offers.action": "precisa declarar uma ação para uma escrita",
+  "extension.offers.description": "precisa declarar uma descrição para a IA",
+  "extension.offers.descriptionLength": "precisa descrever o que a rota faz em pelo menos {minimum, number} caracteres além do método e do caminho",
+  "extension.offers.carries": "precisa declarar carries para uma rota de envio (use [] quando não houver)",
+  "extension.uses.own": "\"{key}\" em uses precisa citar uma rota de outro pacote"
+}

@@ -1,0 +1,20 @@
+{
+  "emails.signInCode.subject": "{product} 코드: {code}",
+  "emails.signInCode.intro": "계속하려면 이 코드를 사용하세요.",
+  "emails.signInCode.expires": "{minutes, plural, other {#분}} 동안 유효합니다.",
+  "emails.signInCode.ignore": "요청하지 않았다면 이 이메일을 무시해도 됩니다.",
+  "emails.newDeviceCode.subject": "{code}: {product}의 새 기기 확인 코드",
+  "emails.newDeviceCode.intro": "누군가 새 기기에서 회원님의 비밀번호로 {product}에 로그인했습니다. 본인이라면 이 코드로 기기를 확인하세요.",
+  "emails.newDeviceCode.device": "기기: {name}",
+  "emails.newDeviceCode.notYou": "본인이 아니라면 다른 사람이 비밀번호를 알고 있는 것입니다. 지금 비밀번호를 변경하세요. 이 코드 없이는 로그인할 수 없습니다.",
+  "emails.accountExists.subject": "이미 {product} 계정이 있습니다",
+  "emails.accountExists.intro": "누군가 방금 이 이메일로 {product} 계정을 만들려고 했지만, 이 이메일에는 이미 계정이 있습니다.",
+  "emails.accountExists.signIn": "본인이라면 비밀번호로 로그인하세요. 비밀번호를 잊으셨나요? 로그인 화면에서 “비밀번호를 잊으셨나요?”를 선택하세요.",
+  "emails.accountExists.notYou": "본인이 아니라면 이 이메일을 무시해도 됩니다. 변경된 내용은 없습니다.",
+  "emails.accountInvite.subject": "{product} 초대장",
+  "emails.accountInvite.intro": "{product}의 계정에 초대되었습니다. 로그인하거나, 무료로 가입하여 자신의 계정을 유지한 후 초대를 수락하세요.",
+  "emails.accountInvite.open": "여기에서 수락하세요: {link}",
+  "emails.accountInvite.token": "또는 이 초대 토큰으로 수락하세요:",
+  "emails.accountInvite.expires": "{at}(UTC) 전에 수락하세요.",
+  "emails.accountInvite.ignore": "예상하지 못한 초대라면 이 이메일을 무시해도 됩니다."
+}

@@ -52,10 +52,22 @@ export function frameSizes(product?: {
 export function sceneUrl(
   base: string,
   key: string,
-  { scale, ...look }: { theme: string; mode: string; locale: string; scale?: number },
+  {
+    scale,
+    preview,
+    ...look
+  }: {
+    theme: string;
+    mode: string;
+    locale: string;
+    scale?: number;
+    /** A look to draw before it is the theme (the JSON of a `LookChange`), in the fragment. */
+    preview?: string;
+  },
 ): string {
   const query = new URLSearchParams({ key, ...look, ...(scale ? { scale: String(scale) } : {}) });
-  return `${base}/_scene?${query}`;
+  const fragment = preview ? `#${new URLSearchParams({ look: preview })}` : '';
+  return `${base}/_scene?${query}${fragment}`;
 }
 
 /** Each surface's views by name (`typeof` a module of views): what its `/_scene` route renders. */

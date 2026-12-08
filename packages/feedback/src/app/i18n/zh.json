@@ -1,0 +1,9 @@
+{
+  "feedback.app.title": "发送反馈",
+  "feedback.app.back": "返回",
+  "feedback.app.intro": "告诉团队哪些好用、哪些不好用，或者您接下来想要什么。",
+  "feedback.app.label": "您的反馈",
+  "feedback.app.help": "只有团队会阅读。",
+  "feedback.app.send": "发送",
+  "feedback.app.sent": "谢谢。您的反馈已送达团队。"
+}

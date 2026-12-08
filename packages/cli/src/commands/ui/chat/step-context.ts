@@ -1,8 +1,11 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import type { Chat } from '@buffcore/contracts/workbench';
 import { createI18n, matchLocale } from '@buffcore/i18n';
 import { artifact } from '../plan-artifact.ts';
 import { parseBrief, parseJourneys, parseRoadmap } from '../plan-files.ts';
 import { parseNotThis } from '../plan-not.ts';
+import { hasSources } from './planning-sources.ts';
 import { en } from './step-context.en.ts';
 import { es } from './step-context.es.ts';
 
@@ -17,6 +20,8 @@ const nextStep = {
   build: 'release',
   release: 'live',
 };
+/** Steps whose turn points at plan/sources/ when the person brought files. */
+const sourceSteps = new Set(['plan', 'journeys', 'structure', 'brand', 'prototype']);
 const unknown = { state: 'unknown' } as const;
 const names = (values: string[]) => values.slice(0, 12).map((value) => value.slice(0, 64));
 
@@ -80,5 +85,19 @@ export async function stepContext(chat: Pick<Chat, 'page'>, root: string): Promi
     )
       ? `${t('step.briefReadBackHint')}\n`
       : '';
-  return `${instruction}\n${hint}Step context: ${JSON.stringify(facts)}\n`;
+  const sources =
+    sourceSteps.has(current) && hasSources(root) ? `${t(`step.sources.${current}`)}\n` : '';
+  const make = current === 'brand' ? brandWork(root, t) : '';
+  return `${instruction}\n${hint}${make}${sources}Step context: ${JSON.stringify(facts)}\n`;
+}
+
+/**
+ * The Brand step makes three looks of the product's own (a starter left as it is gives every product
+ * the same look), from its study of products like it, before any look is picked. Once there are
+ * looks, the turn picks or refines one. A product with an approved brand and no looks keeps its own.
+ */
+function brandWork(root: string, t: (key: string) => string): string {
+  const design = (file: string) => existsSync(join(root, 'design', file));
+  if (design('looks.ts')) return `${t('step.looks.brand')}\n`;
+  return design('approval.json') ? '' : `${t('step.make.brand')}\n`;
 }

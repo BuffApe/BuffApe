@@ -8,7 +8,7 @@ import { createProductTestApp, MINIMAL, type TestApp } from '@buffcore/modules/t
 import { BUFFCORE_VERSION } from '@buffcore/server';
 import { expect, it, vi } from 'vitest';
 import productTemplate from '../templates/product/package.json' with { type: 'json' };
-import { maxWorkers } from '../templates/product/vitest.shared.ts';
+import { databaseWorkers } from '../templates/product/vitest.shared.ts';
 
 const packageSlots = Number(/--concurrency=(\d+)/.exec(productTemplate.scripts.test)?.[1]);
 
@@ -78,7 +78,7 @@ it.for([
       const rows = await connections();
       const peak = rows.reduce((total, row) => total + row.count, 0);
       expect(peak, JSON.stringify(rows)).toBe(appCount * 5);
-      expect(packageSlots * maxWorkers * (peak / sample.files)).toBeLessThan(100);
+      expect(packageSlots * databaseWorkers * (peak / sample.files)).toBeLessThan(100);
     } finally {
       try {
         await finishAll(apps.map((app) => app.close()));

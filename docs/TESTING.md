@@ -31,7 +31,7 @@ A product's tests need no harness of their own; `ape create` sets up every packa
 
 The starter API's `apps/api/vitest.config.ts` allows 60 seconds for each test and hook. The starter's `pnpm verify` lets Turbo continue package checks after a failure and still exits nonzero.
 
-Keep `packages × files per package × apps per file × connections per app < max_connections`. The starter budgets `2 × 2 × 4 × 5 = 80 < 100`. For files that keep more apps open, lower `maxWorkers` in `vitest.shared.ts`.
+Keep `packages × files per package × apps per file × connections per app < max_connections`. The starter budgets `2 × 2 × 4 × 5 = 80 < 100`. Database-backed packages take `databaseWorkers` (at most 2); for files that keep more apps open, lower it in `vitest.shared.ts`. View packages take `maxWorkers`, sized from the box's memory (about 3 GiB a worker; `VITEST_MAX_WORKERS` overrides).
 
 - **A route:** `createProductTestApp(composition)` from `@buffcore/modules/testing` runs the product's own composition (`apps/api/src/app.ts`) on a throwaway database, migrated and seeded with `minimal`, with Redis keys under a random prefix; `close()` ends it. `actAs(member)` and `actAs(owner)` give the headers of the seeded member and owner; any actor works (`actAs({ ...owner, roles: ['support'] })`). The server reads that header only when `APE_ENV` is `test`. Example: `apps/api/src/app.test.ts`.
 - **A view:** a view renders alone, props in and UI out. The app's and the admin's `vitest.config` is `viewTests()` from `@buffcore/ui/vitest` (React Native Web in jsdom, stand-ins for Unistyles and react-native-svg, one React), and tests query with `@testing-library/react`. Example: `apps/app/src/screens/HomeView.test.tsx`.

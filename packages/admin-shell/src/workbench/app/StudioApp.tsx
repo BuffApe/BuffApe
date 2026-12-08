@@ -1,7 +1,7 @@
 import type { HostPartSources, StudioState } from '@buffcore/contracts/workbench';
 import type { T } from '@buffcore/i18n';
 import { useT } from '@buffcore/i18n/react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Banner } from '../../components/Banner.tsx';
 import { QuietPrimary } from '../../components/look.ts';
 import { EmptyState, Loading } from '../../components/states.tsx';
@@ -15,12 +15,14 @@ import type { StudioPage } from '../studio/types.ts';
 import type { studioActions } from './actions.ts';
 import { canAnswerAsk, useAskCard } from './ask-card.ts';
 import { canReadAgents, useChat } from './chat.ts';
+import { firstReadOf, withReadPointer } from './first-read.ts';
 import { frameProps, useStudioPage, useStudioTitle } from './frame.ts';
 import { StudioHostParts } from './host-parts.tsx';
 import { hostLevelChoice, LevelChoiceContext, useLevelChoice } from './level-choice.tsx';
 import { StudioPages } from './pages.tsx';
 import { withPanelCards } from './panel-cards.ts';
 import type { HostParts } from './places.ts';
+import { withSources } from './sources.ts';
 import type { Trouble } from './studio-post.ts';
 import { useStudio } from './useStudio.ts';
 
@@ -32,6 +34,8 @@ export interface StudioAppProps {
   every?: number;
   dark: boolean;
   onDark: () => void;
+  /** The signed-in member's stored locale, from the host's viewer, when the studio learns it. */
+  onMemberLocale?: (locale: string | undefined) => void;
 }
 
 /** The container owns polling and local choices; drawn views still take props only. */
@@ -43,6 +47,8 @@ function StudioSession(props: StudioAppProps) {
   const t = useT();
   const { state, gate, readFailed, unreached, age, trouble, detail, actions } = useStudio(props);
   useStudioTitle(state?.product.name);
+  const memberLocale = state?.viewer?.locale;
+  useEffect(() => props.onMemberLocale?.(memberLocale), [memberLocale, props.onMemberLocale]);
   const door = useCodeDoor(props.fetch);
   const { page, onGo } = useStudioPage(state);
   const [panelOpen, setPanel] = useState(true);
@@ -85,7 +91,7 @@ function StudioSession(props: StudioAppProps) {
     onDark: props.onDark,
     actions,
     t,
-    chat: conversation.chat,
+    chat: withReadPointer(conversation.chat, t),
     onSend: conversation.send,
   });
   if (state.work?.worktrees.length) frame.rail = { form: 'places' };
@@ -98,6 +104,7 @@ function StudioSession(props: StudioAppProps) {
     void conversation.questions.choose(question, number);
   };
   actions.questionChoices = conversation.questions.choices;
+  actions.firstRead = firstReadOf(conversation.chat)?.read;
   actions.questionBusy =
     conversation.questions.sending ||
     conversation.chat.state === 'running' ||
@@ -126,6 +133,7 @@ function StudioSession(props: StudioAppProps) {
     platformsWanted,
     ask,
   );
+  withSources(frame, conversation.sources);
   const rights = state.viewer?.rights;
   frame.onLevel =
     !state.level && (!rights || rights === 'all' || rights.includes('settings'))

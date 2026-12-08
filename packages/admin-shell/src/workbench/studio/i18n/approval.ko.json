@@ -1,0 +1,6 @@
+{
+  "places.pair": "{extension}에서 사람들의 데이터를 {host}(으)로 보내요.",
+  "places.details": "  운영: {who}, 필드: {fields}.",
+  "places.unspecified": "설치된 매니페스트에서 확인할 수 없어요",
+  "studio.loop.design.approveFailed": "승인을 기록하지 못했어요. 다시 시도해 주세요."
+}

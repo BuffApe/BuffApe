@@ -7,6 +7,7 @@ import { match } from '@formatjs/intl-localematcher';
 import { findRoot, loadProduct, uiFolder } from '../project.ts';
 import { installedAt } from './extension/surfaces.ts';
 import { generatedFileMatches, writeGeneratedFile } from './generated-file.ts';
+import { catalogFiles } from './i18n-catalogs.ts';
 import { en } from './intl-locales.en.ts';
 import { es } from './intl-locales.es.ts';
 import { hasPhone } from './phone-peers.ts';
@@ -117,4 +118,5 @@ export async function generateIntlLocales(): Promise<void> {
   const root = findRoot();
   const { locales, platforms } = await loadProduct(root);
   await intlLocaleFiles(root, locales, true, platforms);
+  await catalogFiles(root, locales, true);
 }

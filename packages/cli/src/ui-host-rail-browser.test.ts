@@ -3,13 +3,16 @@ import type { AddressInfo } from 'node:net';
 import type { HostPartSources, Viewer } from '@buffcore/contracts/workbench';
 import type { Theme } from '@buffcore/tokens';
 import type { Browser } from 'playwright-core';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { harborTheme } from '../../../apps/playground/prototype/studio-host-theme.ts';
 import { launchBrowser } from './commands/prototype/browser.ts';
 import { bundlePage } from './commands/ui/page.ts';
 import { Runner } from './commands/ui/runner.ts';
 import { createUiServer, listenLocal } from './commands/ui/server.ts';
 import { Stack } from './commands/ui/stack.ts';
+
+// The run's one studio build stands in for bundling here (src/test/studio-page-setup.ts).
+vi.mock('esbuild', () => import('./test/studio-page-replay.ts'));
 
 const viewer: Viewer = { name: 'Rae Reviewer', role: 'reviewer', rights: ['comment'] };
 let script: string;

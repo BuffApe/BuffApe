@@ -1,0 +1,11 @@
+{
+  "profiles.actions.create_test_profile": "Créer un profil de test",
+  "profiles.errors.profilePaused": "Ce profil est en pause pour le moment. Adressez-vous à une personne du compte.",
+  "profiles.actions.pause_profile": "Mettre un profil en pause",
+  "profiles.actions.resume_profile": "Réactiver un profil",
+  "profiles.effects.pause": "Le profil {profile} est en pause : aucun appareil ne peut agir en son nom, et aucune nouvelle session en direct ne démarre pour lui.",
+  "profiles.effects.kept": "Rien n’est supprimé : ses paramètres et son historique sont conservés.",
+  "profiles.effects.resume": "Les appareils du compte peuvent de nouveau agir en tant que profil {profile}, immédiatement.",
+  "profiles.undo.pause": "Réactivez {profile} dans Personnes.",
+  "profiles.undo.resume": "Remettez {profile} en pause dans Personnes."
+}

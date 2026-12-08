@@ -34,6 +34,7 @@ export interface PickerViewProps {
  */
 export function PickerView({ profiles, onPick, onGate, gate }: PickerViewProps) {
   const t = useT();
+  const { locale } = useLocale();
   return (
     <>
       <ProfilePicker
@@ -42,6 +43,7 @@ export function PickerView({ profiles, onPick, onGate, gate }: PickerViewProps) 
         onPick={onPick}
         gateLabel={t('shell.devices.gate.button')}
         onGate={onGate}
+        locale={locale}
         testID="picker"
       />
       {gate ? <Gate {...gate} /> : null}

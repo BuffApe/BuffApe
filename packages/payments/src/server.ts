@@ -11,6 +11,7 @@ import { itemEvent } from './items.ts';
 import { DEFAULT_LINE_TYPES, lineEvent } from './line-events.ts';
 import en from './locales/en.ts';
 import es from './locales/es.json' with { type: 'json' };
+import { serverLanguages } from './locales/lang/index.ts';
 import migrations from './migrations/index.ts';
 import { paymentsPrivacy } from './privacy.ts';
 import { routes } from './routes.ts';
@@ -71,5 +72,5 @@ export default defineExtension({
     };
   },
   contributes: [...paymentsPrivacy, paymentsStatus],
-  catalog: { en, es },
+  catalog: { en, es, ...serverLanguages },
 });

@@ -1,0 +1,21 @@
+{
+  "admin.people.tabs.devices": "デバイス",
+  "admin.devices.sub": "メンバーがプロフィールモードで設定したデバイス。各デバイスは一覧のプロフィールとしてだけ動作し、削除するとすぐに止まります。",
+  "admin.devices.listLabel": "プロフィールモードのデバイス",
+  "admin.devices.cols.device": "デバイス",
+  "admin.devices.cols.profiles": "動作できるプロフィール",
+  "admin.devices.cols.paired": "設定",
+  "admin.devices.cols.lastSeen": "最終利用",
+  "admin.devices.cols.action": "操作",
+  "admin.devices.pairedBy": "設定者：{name}",
+  "admin.devices.notUsed": "未使用",
+  "admin.devices.remove": "削除",
+  "admin.devices.removeNamed": "{name} を削除",
+  "admin.devices.empty": "プロフィールモードのデバイスはありません。メンバーがそのデバイスのアプリで設定します。",
+  "admin.devices.confirm.title": "{name} を削除しますか？",
+  "admin.devices.confirm.stops": "{name} はすぐに動かなくなり、次のリクエストは拒否されます。",
+  "admin.devices.confirm.profiles": "{profiles} として動作できなくなります。",
+  "admin.devices.confirm.live": "そのデバイスで開いているライブセッションは、次に再接続したとき（数分以内）に終わります。",
+  "admin.devices.confirm.undo": "メンバーはアプリでもう一度設定できます。",
+  "admin.devices.confirm.done": "{name} を削除しました。"
+}

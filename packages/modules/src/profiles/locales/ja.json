@@ -1,0 +1,11 @@
+{
+  "profiles.actions.create_test_profile": "テスト用のプロフィールを作成",
+  "profiles.errors.profilePaused": "このプロフィールは現在一時停止しています。アカウントのメンバーに確認してください。",
+  "profiles.actions.pause_profile": "プロフィールを一時停止",
+  "profiles.actions.resume_profile": "プロフィールを再開",
+  "profiles.effects.pause": "プロフィール {profile} は一時停止します。どのデバイスもこのプロフィールとして操作できず、新しいライブセッションも始まりません。",
+  "profiles.effects.kept": "何も削除されません。設定と履歴は残ります。",
+  "profiles.effects.resume": "アカウントのデバイスは、すぐに再びプロフィール {profile} として操作できます。",
+  "profiles.undo.pause": "「人」で {profile} を再開してください。",
+  "profiles.undo.resume": "「人」で {profile} をもう一度一時停止してください。"
+}

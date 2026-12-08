@@ -1,0 +1,23 @@
+{
+  "admin.rail.analytics": "分析",
+  "admin.analytics.sub": "プロダクトを使う人の数と使い方。数だけを表示し、名前は出しません。",
+  "admin.analytics.range": "{from} から {to} まで",
+  "admin.analytics.aiUsage": "AI の利用とコスト",
+  "admin.analytics.active.title": "アクティブな人",
+  "admin.analytics.active.day": "今日",
+  "admin.analytics.active.week": "過去 7 日",
+  "admin.analytics.active.month": "過去 30 日",
+  "admin.analytics.active.daily": "日ごとのアクティブな人",
+  "admin.analytics.active.counted": "{count, plural, other {アプリが次のいずれかのイベントを送ると、その人はアクティブと数えられます：}}",
+  "admin.analytics.sessions.title": "ライブセッション",
+  "admin.analytics.sessions.count": "セッション",
+  "admin.analytics.sessions.minutes": "分",
+  "admin.analytics.sessions.average": "平均",
+  "admin.analytics.sessions.minutesEach": "1 回 {minutes} 分",
+  "admin.analytics.sessions.daily": "日ごとのセッション",
+  "admin.analytics.sessions.dailyMinutes": "日ごとの分数",
+  "admin.analytics.languages.title": "言語",
+  "admin.analytics.languages.people": "人数",
+  "admin.analytics.languages.share": "アクティブな人に占める割合",
+  "admin.analytics.languages.none": "過去 30 日にアクティブな人はいません。"
+}

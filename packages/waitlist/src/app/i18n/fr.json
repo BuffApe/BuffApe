@@ -1,0 +1,23 @@
+{
+  "waitlist.app.launch.title": "Inscrivez-vous sur la liste d’attente de {product}",
+  "waitlist.app.launch.intro": "Soyez parmi les premiers. Quand votre tour viendra, nous vous enverrons une invitation par e-mail.",
+  "waitlist.app.launch.referred": "Un ami vous a partagé son lien. En vous inscrivant avec ce lien, vous le faites avancer.",
+  "waitlist.app.launch.email": "Votre adresse e-mail",
+  "waitlist.app.launch.help": "Nous vous envoyons par e-mail un lien pour la confirmer et voir votre place.",
+  "waitlist.app.launch.honeypot": "Laissez ce champ vide",
+  "waitlist.app.launch.join": "S’inscrire sur la liste d’attente",
+  "waitlist.app.launch.joinedTitle": "Consultez vos e-mails",
+  "waitlist.app.launch.joined": "Nous vous avons envoyé un lien. Ouvrez-le pour confirmer votre adresse et voir votre place dans la liste.",
+  "waitlist.app.status.title": "Vous êtes sur la liste",
+  "waitlist.app.status.place": "Numéro {place, number}",
+  "waitlist.app.status.waiting": "{waiting, plural, one {# personne en attente} other {# personnes en attente}}",
+  "waitlist.app.status.referrals": "{count, plural, =0 {Aucun ami ne s’est encore inscrit avec votre lien.} one {Un ami s’est inscrit avec votre lien.} other {# amis se sont inscrits avec votre lien.}}",
+  "waitlist.app.status.linkLabel": "Votre lien de parrainage",
+  "waitlist.app.status.rule": "Chaque ami qui s’inscrit avec votre lien et confirme son adresse e-mail vous fait passer devant toutes les personnes qui ont moins de parrainages.",
+  "waitlist.app.status.copy": "Copier le lien",
+  "waitlist.app.status.copied": "Copié",
+  "waitlist.app.status.invitedTitle": "Vous êtes invité",
+  "waitlist.app.status.invited": "Votre tour est arrivé. Consultez vos e-mails pour trouver votre invitation à {product}.",
+  "waitlist.app.status.leave": "Quitter la liste d’attente",
+  "waitlist.app.status.left": "Vous avez quitté la liste d’attente. Votre adresse e-mail est supprimée."
+}

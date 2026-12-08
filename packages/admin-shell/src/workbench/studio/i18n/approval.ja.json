@@ -1,0 +1,6 @@
+{
+  "places.pair": "{extension}は人々のデータを{host}に送ります。",
+  "places.details": "  実行者：{who}。項目：{fields}。",
+  "places.unspecified": "インストール済みのマニフェストからは取得できません",
+  "studio.loop.design.approveFailed": "承認を記録できませんでした。もう一度お試しください。"
+}

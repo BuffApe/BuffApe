@@ -1,0 +1,23 @@
+{
+  "admin.rail.analytics": "분석",
+  "admin.analytics.sub": "제품을 쓰는 사람 수와 쓰는 방식이에요. 숫자만 보여 주며, 여기서는 누구의 이름도 나오지 않아요.",
+  "admin.analytics.range": "{from}부터 {to}까지",
+  "admin.analytics.aiUsage": "AI 사용량과 비용",
+  "admin.analytics.active.title": "활성 사용자",
+  "admin.analytics.active.day": "오늘",
+  "admin.analytics.active.week": "최근 7일",
+  "admin.analytics.active.month": "최근 30일",
+  "admin.analytics.active.daily": "일별 활성 사용자",
+  "admin.analytics.active.counted": "{count, plural, other {앱이 아래 이벤트를 보내면 활성 사용자로 집계돼요:}}",
+  "admin.analytics.sessions.title": "실시간 세션",
+  "admin.analytics.sessions.count": "세션",
+  "admin.analytics.sessions.minutes": "분",
+  "admin.analytics.sessions.average": "평균",
+  "admin.analytics.sessions.minutesEach": "각 {minutes}분",
+  "admin.analytics.sessions.daily": "일별 세션",
+  "admin.analytics.sessions.dailyMinutes": "일별 시간(분)",
+  "admin.analytics.languages.title": "언어",
+  "admin.analytics.languages.people": "사람",
+  "admin.analytics.languages.share": "활성 사용자 중 비율",
+  "admin.analytics.languages.none": "최근 30일 동안 활동한 사람이 없어요."
+}

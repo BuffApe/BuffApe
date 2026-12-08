@@ -1,0 +1,17 @@
+{
+  "mailboxes.name": "邮箱",
+  "mailboxes.status.line": "已连接的邮箱",
+  "mailboxes.status.value": "已连接 {connected}/{wanted}，{attention} 个需要处理，{retrying} 个正在重试，{limited} 个超出限制",
+  "mailboxes.reason.private": "此服务器名称指向私有网络内部，因此被拒绝。",
+  "mailboxes.reason.unresolved": "找不到此服务器名称。请检查拼写。",
+  "mailboxes.reason.port": "此端口不是这里的邮件服务器使用的端口。",
+  "mailboxes.reason.name": "请检查输入的内容：地址、服务器名称、用户名或消息。",
+  "mailboxes.reason.timeout": "邮件服务器响应时间过长。请稍后重试。",
+  "mailboxes.reason.login": "邮件服务器未接受该用户名或密码。",
+  "mailboxes.reason.tls": "连接必须加密，且服务器的证书必须有效。",
+  "mailboxes.reason.limit": "无法再连接更多邮箱：已达到上限，或此地址已连接。",
+  "mailboxes.reason.size": "此邮件超出了邮箱的大小限制。",
+  "mailboxes.reason.retrying": "连接已中断。后台任务进程将会重试。",
+  "mailboxes.reason.uid_validity": "文件夹已更改。已从最新的邮件开始重新读取。",
+  "mailboxes.reason.unavailable": "邮件服务器暂时无法处理。请检查详细信息后重试。"
+}

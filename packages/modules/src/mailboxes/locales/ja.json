@@ -1,0 +1,17 @@
+{
+  "mailboxes.name": "メールボックス",
+  "mailboxes.status.line": "接続済みのメールボックス",
+  "mailboxes.status.value": "{wanted} 件中 {connected} 件が接続済み、要対応 {attention} 件、再試行中 {retrying} 件、上限超過 {limited} 件",
+  "mailboxes.reason.private": "このサーバー名はプライベートネットワーク内を指しているため、拒否されました。",
+  "mailboxes.reason.unresolved": "このサーバー名が見つかりませんでした。綴りを確認してください。",
+  "mailboxes.reason.port": "このポートは、ここではメールサーバーが使うものではありません。",
+  "mailboxes.reason.name": "入力内容を確認してください：アドレス、サーバー名、ユーザー名、またはメッセージ。",
+  "mailboxes.reason.timeout": "メールサーバーの応答に時間がかかりすぎました。少ししてから、もう一度お試しください。",
+  "mailboxes.reason.login": "メールサーバーがユーザー名またはパスワードを受け付けませんでした。",
+  "mailboxes.reason.tls": "接続は暗号化され、サーバーの証明書が有効である必要があります。",
+  "mailboxes.reason.limit": "これ以上メールボックスを接続できません。上限に達したか、このアドレスはすでに接続されています。",
+  "mailboxes.reason.size": "このメッセージはメールボックスのサイズ上限を超えています。",
+  "mailboxes.reason.retrying": "接続が中断されました。ワーカーが再試行します。",
+  "mailboxes.reason.uid_validity": "フォルダーが変更されました。最新のメッセージから読み込みを再開しました。",
+  "mailboxes.reason.unavailable": "メールサーバーは現在これを処理できませんでした。詳細を確認して、もう一度お試しください。"
+}

@@ -17,18 +17,22 @@ import { addExtensionCommands } from './commands/extension/index.ts';
 import { migrationClashMessage, requireTerminal } from './commands/extension/steps.ts';
 import { disable, enable } from './commands/features.ts';
 import { i18n } from './commands/i18n.ts';
+import { addText, i18nAdd } from './commands/i18n-add.ts';
+import { i18nMissing } from './commands/i18n-missing.ts';
 import { i18nPull, i18nTranslate } from './commands/i18n-translate.ts';
 import { addIntakeCommands } from './commands/intake.ts';
 import { generateIntlLocales, intlLocalesText } from './commands/intl-locales.ts';
 import { printManifest } from './commands/inventory.ts';
 import { addJobsCommand } from './commands/jobs.ts';
 import { link, unlink } from './commands/link.ts';
+import { lint } from './commands/lint.ts';
 import { mcp } from './commands/mcp.ts';
 import { addMigrateCheckCommands } from './commands/migrate-check.ts';
 import { migrationCreate } from './commands/migrate-create.ts';
 import { migrationT as migrationCreateT } from './commands/migrate-create-messages.ts';
 import { type OwnerOptions, ownerAdd } from './commands/owner.ts';
 import { checkPhonePeers } from './commands/phone-peers.ts';
+import { addPlanCommand } from './commands/plan-sources/index.ts';
 import { type PlatformOptions, platformCommand } from './commands/platforms.ts';
 import { t as platformT } from './commands/platforms-list.ts';
 import { addPrototypeCommand } from './commands/prototype/index.ts';
@@ -81,6 +85,14 @@ program
   .command('size')
   .description('Fail when a source file passes the file-size limit (AGENTS.md)')
   .action(() => size());
+program
+  .command('lint')
+  .description(
+    'The repository checks in one process: size, design check, boundaries, secrets, skills, agents check',
+  )
+  .action(async () => {
+    await lint();
+  });
 addCheckCommand(program);
 program.commands.find((command) => command.name() === 'check')?.action(checkPhonePeers);
 program
@@ -170,6 +182,7 @@ addBuildCommand(program);
 addDesignCommand(program);
 addUiCommand(program);
 addWhoCommand(program);
+addPlanCommand(program);
 addExtensionCommands(program);
 addCatalogCommands(program);
 addServicesCommand(program);
@@ -183,6 +196,13 @@ lang
   .description('Missing keys and broken placeholders in each offered language')
   .action(() => i18n('check'));
 lang
+  .command('missing')
+  .description(
+    'Strings each language lacks (they read in English) and broken ones; writes nothing, fails only on broken',
+  )
+  .option('--list', 'List each missing key')
+  .action(i18nMissing);
+lang
   .command('extract')
   .description('Keys used in code that no catalog defines')
   .action(() => i18n('extract'));
@@ -190,6 +210,7 @@ lang
   .command('generate')
   .description(intlLocalesText('intlLocales.generate'))
   .action(generateIntlLocales);
+lang.command('add <locale>').description(addText('i18nAdd.describe')).action(i18nAdd);
 lang
   .command('translate <locale>')
   .description(
@@ -225,7 +246,10 @@ program
   .command('upgrade')
   .description('Move the product to a BuffCore release (development only)')
   .requiredOption('--to <version>', 'the release, e.g. 0.6.0 or v0.6.0')
-  .option('--notes-from <version>', 'only print the upgrade notes crossed from this release')
+  .option(
+    '--notes-from <version>',
+    'what an older ape upgrade runs after the install: update the unedited starter files, print the notes crossed from this release and the open changes that say pnpm verify',
+  )
   .option('--json', upgradeT('upgrade.json'))
   .action(upgrade);
 addPrototypeCommand(program);

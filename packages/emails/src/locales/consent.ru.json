@@ -1,0 +1,10 @@
+{
+  "emails.consentReceipt.subject": "Подтверждение вашего согласия от {product}",
+  "emails.consentReceipt.preview": "Вы дали согласие: {title}",
+  "emails.consentReceipt.intro": "Это письмо подтверждает данное вами согласие:",
+  "emails.consentReceipt.for": "Для: {name}",
+  "emails.consentReceipt.when": "Дано {when}.",
+  "emails.consentReceipt.version": "Вы прочитали версию {version, number} текста на языке: {language}.",
+  "emails.consentReceipt.withdraw": "Вы можете отозвать его в любой момент в настройках аккаунта в {product}.",
+  "emails.consentReceipt.keep": "Сохраните это письмо для себя."
+}

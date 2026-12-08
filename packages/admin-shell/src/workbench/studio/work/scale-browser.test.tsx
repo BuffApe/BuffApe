@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { launchBrowser } from '../../../../../cli/src/commands/prototype/browser.ts';
-import { bundlePage, pageHtml } from '../../../../../cli/src/commands/ui/page.ts';
+import { bundlePage, pageChunk, pageHtml } from '../../../../../cli/src/commands/ui/page.ts';
 import { scaleFacts } from './work-test-data.ts';
 
 let script: string;
@@ -22,6 +22,12 @@ async function workPage(width: number, height: number, state = scaleFacts()) {
       return route.fulfill({ contentType: 'text/html', body: pageHtml('Fixture') });
     if (url.pathname === '/page.js')
       return route.fulfill({ contentType: 'text/javascript', body: script });
+    // The page's chunks: shared code and each language besides English.
+    if (url.pathname.startsWith('/chunks/'))
+      return route.fulfill({
+        contentType: 'text/javascript',
+        body: (await pageChunk(url.pathname.slice('/chunks/'.length))) ?? '',
+      });
     return route.fulfill({ json: url.pathname === '/api/studio' ? state : {} });
   });
   return page;

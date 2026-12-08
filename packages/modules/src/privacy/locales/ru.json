@@ -1,0 +1,8 @@
+{
+  "privacy.actions.request_export": "Запросить экспорт данных аккаунта",
+  "privacy.actions.request_deletion": "Запросить удаление аккаунта или профиля",
+  "privacy.actions.cancel_deletion": "Отменить ожидающее удаление",
+  "privacy.errors.notCancellable": "Отменить можно только удаление, которое ещё ожидает.",
+  "privacy.errors.exportNotReady": "Этот экспорт ещё не готов.",
+  "privacy.errors.exportExpired": "Срок действия этого экспорта истёк. Запросите новый."
+}

@@ -1,0 +1,20 @@
+{
+  "emails.signInCode.subject": "{code} は {product} の確認コードです",
+  "emails.signInCode.intro": "続けるには、次のコードを使ってください：",
+  "emails.signInCode.expires": "コードは {minutes, plural, other {# 分}}間有効です。",
+  "emails.signInCode.ignore": "お心当たりがない場合は、このメールを無視してください。",
+  "emails.newDeviceCode.subject": "{code} は {product} の新しいデバイスを確認するコードです",
+  "emails.newDeviceCode.intro": "新しいデバイスから、あなたのパスワードで {product} にサインインがありました。ご本人の場合は、次のコードでデバイスを確認してください：",
+  "emails.newDeviceCode.device": "デバイス：{name}。",
+  "emails.newDeviceCode.notYou": "お心当たりがない場合、だれかがあなたのパスワードを知っています。今すぐ変更してください。このコードがなければ、その人はサインインできません。",
+  "emails.accountExists.subject": "{product} のアカウントはすでにお持ちです",
+  "emails.accountExists.intro": "このメールアドレスで {product} のアカウントを作成しようとする操作がありましたが、このアドレスのアカウントはすでにあります。",
+  "emails.accountExists.signIn": "ご本人の場合は、パスワードでサインインしてください。パスワードをお忘れの場合は、サインイン画面で「パスワードをお忘れですか？」を選んでください。",
+  "emails.accountExists.notYou": "お心当たりがない場合は、このメールを無視してください。何も変更されていません。",
+  "emails.accountInvite.subject": "{product} への招待",
+  "emails.accountInvite.intro": "{product} のアカウントに招待されました。サインインするか、無料で登録してご自身のアカウントを持ったうえで、招待を承諾してください。",
+  "emails.accountInvite.open": "こちらから承諾できます：{link}",
+  "emails.accountInvite.token": "または、次の招待トークンで承諾できます：",
+  "emails.accountInvite.expires": "{at}（UTC）までに承諾してください。",
+  "emails.accountInvite.ignore": "お心当たりがない場合は、このメールを無視してください。"
+}

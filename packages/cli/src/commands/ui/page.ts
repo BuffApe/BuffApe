@@ -2,9 +2,9 @@
 // script. A published CLI ships it built (`dist/ui/page.js`, made by the package's build), so it
 // doesn't depend on the admin shell; in BuffCore's checkout, where the CLI runs from source, it is
 // bundled when `ape ui` starts, so it is always the source's.
-import { existsSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import { type HostPartSources, hostPartSourcesSchema } from '@buffcore/contracts/workbench';
 import type { Theme } from '@buffcore/tokens';
 import { runningCli } from '../../bundled.ts';
@@ -33,13 +33,27 @@ const theme = look ? JSON.parse(look.textContent) : undefined;
 mountStudio(root, { token, hostParts, theme, locale: document.documentElement.lang || undefined });
 `;
 
-/** The page's script, bundled from the admin shell's source (esbuild, a build-time tool). */
+/** Chunk files beside the page's script: each language the studio loads on demand is its own. */
+const CHUNK = /^[\w-]+\.js$/;
+/** The chunks of the latest bundle made in this process, by file name. */
+let bundledChunks = new Map<string, string>();
+
+/**
+ * The page's script, bundled from the admin shell's source (esbuild, a build-time tool). Code
+ * splitting keeps every language but English out of it: each loads from `/chunks/<file>` when a
+ * person reads the studio in it (`pageChunk`).
+ */
 export async function bundlePage(cli = runningCli()): Promise<string> {
   const { build } = await import('esbuild');
+  const outdir = join(cli, '.page-bundle');
   const result = await build({
     stdin: { contents: ENTRY, resolveDir: cli, loader: 'js' },
     bundle: true,
     write: false,
+    splitting: true,
+    outdir,
+    entryNames: 'page',
+    chunkNames: 'chunks/[name]-[hash]',
     format: 'esm',
     platform: 'browser',
     minify: true,
@@ -47,18 +61,46 @@ export async function bundlePage(cli = runningCli()): Promise<string> {
     define: { 'process.env.NODE_ENV': '"production"' },
     logLevel: 'silent',
   });
-  return result.outputFiles[0]?.text ?? '';
+  let main = '';
+  const chunks = new Map<string, string>();
+  for (const file of result.outputFiles) {
+    const name = relative(outdir, file.path).replaceAll('\\', '/');
+    if (name === 'page.js') main = file.text;
+    else chunks.set(name.replace(/^chunks\//, ''), file.text);
+  }
+  bundledChunks = chunks;
+  return main;
 }
 
-/** Where a built CLI keeps the page's script. */
+/** Where a built CLI keeps the page's script; its chunks sit in `chunks/` beside it. */
 export const builtPage = (cli: string) => join(cli, 'dist', 'ui', 'page.js');
 
+/** The package build's step: the page's script and its chunks into `dist/ui/`, bundled from `from`. */
+export async function writeBuiltPage(cli: string, from = cli): Promise<void> {
+  const script = await bundlePage(from);
+  const chunks = join(dirname(builtPage(cli)), 'chunks');
+  mkdirSync(chunks, { recursive: true });
+  writeFileSync(builtPage(cli), script);
+  for (const [name, text] of bundledChunks) writeFileSync(join(chunks, name), text);
+}
+
+/** One chunk of the page's script by file name: the latest bundle's, else the build's; none if unknown. */
+export async function pageChunk(name: string, cli = runningCli()): Promise<string | undefined> {
+  if (!CHUNK.test(name)) return undefined;
+  const bundled = bundledChunks.get(name);
+  if (bundled !== undefined) return bundled;
+  return readFile(join(dirname(builtPage(cli)), 'chunks', name), 'utf8').catch(() => undefined);
+}
+
 /** The page's script: bundled now from source in a checkout, else the one the build made. */
-export async function pageScript(cli = runningCli(), locale?: 'en' | 'es'): Promise<string> {
+export async function pageScript(cli = runningCli(), locale?: string): Promise<string> {
   const script = existsSync(join(cli, 'src', 'main.ts'))
     ? await bundlePage(cli)
     : await readFile(builtPage(cli), 'utf8');
-  return locale ? `document.documentElement.lang = ${JSON.stringify(locale)};\n${script}` : script;
+  return locale
+    ? `document.documentElement.lang = ${JSON.stringify(locale)};
+${script}`
+    : script;
 }
 
 const escapeHtml = (s: string) =>

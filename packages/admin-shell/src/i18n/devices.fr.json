@@ -1,0 +1,21 @@
+{
+  "admin.people.tabs.devices": "Appareils",
+  "admin.devices.sub": "Appareils qu'un membre a configurés en mode profil. Chacun agit uniquement au nom des profils listés ; en retirer un l'arrête aussitôt.",
+  "admin.devices.listLabel": "Appareils en mode profil",
+  "admin.devices.cols.device": "Appareil",
+  "admin.devices.cols.profiles": "Peut agir pour",
+  "admin.devices.cols.paired": "Configuré",
+  "admin.devices.cols.lastSeen": "Dernière utilisation",
+  "admin.devices.cols.action": "Action",
+  "admin.devices.pairedBy": "par {name}",
+  "admin.devices.notUsed": "Pas encore utilisé",
+  "admin.devices.remove": "Retirer",
+  "admin.devices.removeNamed": "Retirer {name}",
+  "admin.devices.empty": "Aucun appareil en mode profil. Un membre en configure un dans l'app, sur cet appareil.",
+  "admin.devices.confirm.title": "Retirer {name} ?",
+  "admin.devices.confirm.stops": "{name} cesse de fonctionner aussitôt : sa prochaine requête est refusée.",
+  "admin.devices.confirm.profiles": "Il ne peut plus agir pour {profiles}.",
+  "admin.devices.confirm.live": "Une session en direct ouverte dessus se termine à sa prochaine reconnexion, d'ici quelques minutes.",
+  "admin.devices.confirm.undo": "Un membre peut le reconfigurer dans l'app.",
+  "admin.devices.confirm.done": "{name} a été retiré."
+}

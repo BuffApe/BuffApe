@@ -1,0 +1,23 @@
+{
+  "waitlist.app.launch.title": "Встаньте в список ожидания {product}",
+  "waitlist.app.launch.intro": "Будьте среди первых. Когда подойдёт ваша очередь, мы пришлём приглашение на почту.",
+  "waitlist.app.launch.referred": "Друг поделился с вами своей ссылкой. Если вы присоединитесь по ней, он продвинется в очереди.",
+  "waitlist.app.launch.email": "Ваш адрес электронной почты",
+  "waitlist.app.launch.help": "Мы пришлём ссылку, чтобы подтвердить адрес и узнать своё место.",
+  "waitlist.app.launch.honeypot": "Оставьте это поле пустым",
+  "waitlist.app.launch.join": "Встать в список ожидания",
+  "waitlist.app.launch.joinedTitle": "Проверьте почту",
+  "waitlist.app.launch.joined": "Мы отправили вам ссылку. Откройте её, чтобы подтвердить адрес и узнать своё место в списке.",
+  "waitlist.app.status.title": "Вы в списке",
+  "waitlist.app.status.place": "Номер {place, number}",
+  "waitlist.app.status.waiting": "{waiting, plural, one {Ожидает # человек} few {Ожидают # человека} many {Ожидают # человек} other {Ожидают # человека}}",
+  "waitlist.app.status.referrals": "{count, plural, =0 {По вашей ссылке пока никто не присоединился.} one {По вашей ссылке присоединился # друг.} few {По вашей ссылке присоединились # друга.} many {По вашей ссылке присоединились # друзей.} other {По вашей ссылке присоединились # друга.}}",
+  "waitlist.app.status.linkLabel": "Ваша реферальная ссылка",
+  "waitlist.app.status.rule": "Каждый друг, который присоединится по вашей ссылке и подтвердит свою почту, продвигает вас выше всех, у кого меньше приглашённых друзей.",
+  "waitlist.app.status.copy": "Скопировать ссылку",
+  "waitlist.app.status.copied": "Скопировано",
+  "waitlist.app.status.invitedTitle": "Вы приглашены",
+  "waitlist.app.status.invited": "Ваша очередь подошла. Проверьте почту: там приглашение в {product}.",
+  "waitlist.app.status.leave": "Выйти из списка ожидания",
+  "waitlist.app.status.left": "Вы вышли из списка ожидания. Ваш адрес электронной почты удалён."
+}

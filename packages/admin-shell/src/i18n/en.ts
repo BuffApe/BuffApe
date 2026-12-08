@@ -88,6 +88,7 @@ export default {
   'admin.rail.environment': 'Environment',
   'admin.menu.label': 'Your account',
   'admin.menu.display': 'Display',
+  'admin.menu.language': 'Language',
   'admin.menu.pages.turnOn': 'Get pages on this device',
   'admin.menu.pages.off':
     'Safety pages come to you by email. They can also come here as a notification.',

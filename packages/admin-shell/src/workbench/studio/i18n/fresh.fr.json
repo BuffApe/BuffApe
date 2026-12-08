@@ -1,0 +1,18 @@
+{
+  "studio.fresh.title": "Un regard neuf avant d’enregistrer",
+  "studio.fresh.intro": "Un second agent a relu le plan d’un œil neuf. Prenez ce qui aide ; Enregistrer fonctionne dans tous les cas.",
+  "studio.fresh.running": "Un second agent relit cette étape d’un œil neuf. Enregistrer fonctionne pendant ce temps.",
+  "studio.fresh.none": "Un second agent a relu cette étape d’un œil neuf et n’a rien trouvé à ajouter.",
+  "studio.fresh.take": "Prendre",
+  "studio.fresh.leave": "Laisser",
+  "studio.fresh.taken": "Pris : votre agent l’ajoute au plan",
+  "studio.fresh.busy": "Votre agent travaille encore. Reprenez-le quand son tour se termine.",
+  "studio.fresh.message": "Du regard neuf : {finding}",
+  "studio.fresh.turn": "{agent} · regard neuf · {seconds, plural, one {# seconde} other {# secondes}}",
+  "studio.fresh.setting.label": "Un regard neuf avant Enregistrer",
+  "studio.fresh.setting.help": "Après que votre agent a modifié Brief, Plan, Parcours ou Structure, un second agent relit l’étape et liste ce qu’il faut corriger. Cela coûte un tour de plus. Pour l’instant, cela ne fonctionne qu’avec Claude Code ; avec Codex ou OpenCode, il n’y en a pas.",
+  "studio.fresh.critique.title": "La critique",
+  "studio.fresh.critique.running": "La critique est en cours : un agent neuf examine les scènes qu’il n’a pas dessinées.",
+  "studio.fresh.critique.done": "La critique est écrite dans",
+  "studio.fresh.critique.failed": "La critique n’a pas abouti. Refaites la capture complète pour la relancer."
+}

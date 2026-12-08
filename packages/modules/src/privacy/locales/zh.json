@@ -1,0 +1,8 @@
+{
+  "privacy.actions.request_export": "申请导出账户数据",
+  "privacy.actions.request_deletion": "申请删除账户或个人资料",
+  "privacy.actions.cancel_deletion": "取消待处理的删除",
+  "privacy.errors.notCancellable": "只有仍在等待中的删除才能取消。",
+  "privacy.errors.exportNotReady": "此导出尚未准备好。",
+  "privacy.errors.exportExpired": "此导出已过期。请重新申请。"
+}

@@ -1,0 +1,15 @@
+{
+  "devices.notifications.pinChanged": "个人资料 PIN 码已更改",
+  "devices.errors.deviceUnknown": "此设备已不再设置。请重新设置。",
+  "devices.errors.profileNotOnDevice": "该个人资料无法使用此设备。",
+  "devices.errors.pairingCodeInvalid": "该代码无效。请检查，或重新获取一个。",
+  "devices.errors.pinRequired": "使用个人资料模式之前，请先设置 PIN 码。",
+  "devices.errors.pinInvalid": "{digits, plural, other {PIN 码为 # 位数字。}}",
+  "devices.errors.pinWrong": "PIN 码不正确。{triesLeft, plural, other {还剩 # 次机会。}}",
+  "devices.errors.gateLocked": "尝试次数过多。请在 {seconds, plural, other {# 秒}} 后重试。",
+  "devices.actions.remove_device": "移除设备",
+  "devices.effects.removeDevice": "账户 {account} 的一台设备将立即停止工作：它的下一个请求会被拒绝。",
+  "devices.effects.removeGone": "此设备已被移除：不会再有任何更改。",
+  "devices.effects.removeLive": "其上打开的实时会话会在下次重新连接时结束，通常在几分钟内。",
+  "devices.undo.removeDevice": "成员可以在应用中重新设置它。"
+}

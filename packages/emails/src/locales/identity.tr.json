@@ -1,0 +1,20 @@
+{
+  "emails.signInCode.subject": "{product} kodunuz: {code}",
+  "emails.signInCode.intro": "Devam etmek için bu kodu kullanın:",
+  "emails.signInCode.expires": "Kod {minutes, plural, one {# dakika} other {# dakika}} geçerlidir.",
+  "emails.signInCode.ignore": "Bu kodu siz istemediyseniz bu e-postayı yok sayabilirsiniz.",
+  "emails.newDeviceCode.subject": "{product} yeni cihaz onay kodunuz: {code}",
+  "emails.newDeviceCode.intro": "Biri parolanızla yeni bir cihazdan {product} hesabınıza giriş yaptı. Bu sizseniz cihazı şu kodla onaylayın:",
+  "emails.newDeviceCode.device": "Cihaz: {name}.",
+  "emails.newDeviceCode.notYou": "Bu siz değilseniz biri parolanızı biliyor: parolanızı hemen değiştirin. Bu kod olmadan giriş yapamazlar.",
+  "emails.accountExists.subject": "Zaten bir {product} hesabınız var",
+  "emails.accountExists.intro": "Biri az önce bu e-postayla bir {product} hesabı oluşturmayı denedi, ancak bu e-postanın zaten bir hesabı var.",
+  "emails.accountExists.signIn": "Bu sizseniz parolanızla giriş yapın. Parolanızı mı unuttunuz? Giriş ekranında “Parolanızı mı unuttunuz?” seçeneğini seçin.",
+  "emails.accountExists.notYou": "Bu siz değilseniz bu e-postayı yok sayabilirsiniz. Hiçbir şey değişmedi.",
+  "emails.accountInvite.subject": "{product} davetiniz",
+  "emails.accountInvite.intro": "{product} içinde bir hesaba davet edildiniz. Giriş yapın veya ücretsiz kaydolup kendi hesabınızı koruyun, ardından daveti kabul edin.",
+  "emails.accountInvite.open": "Buradan kabul edin: {link}",
+  "emails.accountInvite.token": "Ya da bu davet koduyla kabul edin:",
+  "emails.accountInvite.expires": "{at} (UTC) tarihinden önce kabul edin.",
+  "emails.accountInvite.ignore": "Bu daveti beklemiyorsanız bu e-postayı yok sayabilirsiniz."
+}

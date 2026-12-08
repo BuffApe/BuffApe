@@ -1,0 +1,22 @@
+{
+  "admin.jobs.title": "Başarısız işler",
+  "admin.jobs.sub": "Sunucunun arka planda yaptığı ve yeniden denemelerden sonra başarısız olan işler. Nedeni düzeldikten sonra birini yeniden çalıştırın veya bırakın.",
+  "admin.jobs.keep": "Başarısız bir iş, son denemesinden sonra {days, number} gün burada bekler, sonra bırakılır. İlgili olduğu kişinin verileri silinirse daha erken gider.",
+  "admin.jobs.cols.job": "İş",
+  "admin.jobs.cols.error": "Son hata",
+  "admin.jobs.cols.failed": "Başarısız",
+  "admin.jobs.cols.decide": "Karar",
+  "admin.jobs.tries": "{count, plural, one {# kez çalıştı} other {# kez çalıştı}}",
+  "admin.jobs.noError": "Hata kaydedilmedi.",
+  "admin.jobs.dropsOn": "Bırakılma: {date}",
+  "admin.jobs.retry": "Yeniden çalıştırın",
+  "admin.jobs.retryNamed": "Yeniden çalıştırın: {name}",
+  "admin.jobs.drop": "Bırakın",
+  "admin.jobs.dropNamed": "Bırakın: {name}",
+  "admin.jobs.empty": "Başarısız iş yok. Her biri bitti ya da hâlâ yeniden deneniyor.",
+  "admin.jobs.ask.retry.title": "Yeniden çalıştırılsın mı: {name}?",
+  "admin.jobs.ask.retry.change": "Deneme sayısı sıfırlanarak hemen çalışır. Yeniden başarısız olursa buraya döner.",
+  "admin.jobs.ask.drop.title": "Bırakılsın mı: {name}?",
+  "admin.jobs.ask.drop.change": "Hiç çalışmaz ve bu listeden çıkar.",
+  "admin.jobs.ask.drop.undo": "Bu geri alınamaz: yapacağı şey gerçekleşmez."
+}

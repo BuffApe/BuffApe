@@ -70,18 +70,19 @@ const warm = extendTheme(themes.neutral, {
 
 function open(
   path: string,
-  options: { appUrl?: string; catalogs?: Catalog[]; home?: boolean } = {
+  options: { appUrl?: string; catalogs?: Catalog[]; home?: boolean; locales?: string[] } = {
     appUrl: 'http://app.test',
     home: true,
   },
 ) {
   window.history.replaceState(null, '', path);
+  const { locales = ['en', 'es'], ...rest } = options;
   const Prototype = createPrototype({
-    product: { name: 'demo', locales: ['en', 'es'] },
+    product: { name: 'demo', locales },
     scenes,
     views: { People },
     theme: warm,
-    ...options,
+    ...rest,
     catalogs: [...catalogs, ...(options.catalogs ?? [])],
   });
   return render(<Prototype />);
@@ -112,6 +113,22 @@ it('remounts a console look on a URL change and marks the committed query', () =
   expect(scroll).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'instant' });
   show('?key=missing&locale=en&mode=light');
   expect(html.hasAttribute(SCENE_LOOK_ATTR)).toBe(false);
+});
+
+it("shows BuffCore's own strings in a Spanish scene", () => {
+  function Missing() {
+    const t = useT();
+    return <p>{t('core.errors.notFound')}</p>;
+  }
+  window.history.replaceState(null, '', '/_scene?key=people&locale=es&mode=light');
+  const Prototype = createPrototype({
+    product: { name: 'demo', locales: ['en', 'es'] },
+    scenes,
+    views: { People: Missing },
+    theme: warm,
+  });
+  render(<Prototype />);
+  expect(screen.getByText('No lo encontramos.')).toBeTruthy();
 });
 
 it('keeps the view mounted when the router changes the look of the same scene', () => {
@@ -149,6 +166,12 @@ describe('the prototype viewer', () => {
     expect(frame().src.startsWith('http://app.test/_scene?')).toBe(true);
     expect(frame().dataset.frame).toBe('phone');
     expect(query()).toEqual({ key: 'home', theme: 'brand', mode: 'light', locale: 'en' });
+  });
+
+  it('shows no language switch while the product offers one language', () => {
+    open('/prototype?scene=home', { appUrl: 'http://app.test', home: true, locales: ['en'] });
+    expect(screen.getByLabelText('Theme')).toBeTruthy();
+    expect(screen.queryByLabelText('Language')).toBeNull();
   });
 
   it('switches theme, mode and language for the scene, and keeps them in the URL', () => {

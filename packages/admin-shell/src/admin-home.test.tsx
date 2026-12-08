@@ -127,11 +127,13 @@ describe('createAdmin home', () => {
       'en',
       'Admin home "home" names both a product section and an extension. Rename one or choose another home.',
     ],
+    // Other languages load after creation, so a builder's mistake found while creating reads in
+    // English whatever the saved language.
     [
       'es',
-      'El inicio de la consola «home» nombra una sección del producto y una extensión. Cambia el nombre de una o elige otro inicio.',
+      'Admin home "home" names both a product section and an extension. Rename one or choose another home.',
     ],
-  ])('refuses an ambiguous key during creation in %s', (locale, message) => {
+  ])('refuses an ambiguous key during creation with %s saved', (locale, message) => {
     localStorage.setItem('ape.admin.locale', locale);
     expect(() =>
       createAdmin({

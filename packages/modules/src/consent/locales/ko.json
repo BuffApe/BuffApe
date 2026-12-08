@@ -1,0 +1,13 @@
+{
+  "consent.errors.kindUnknown": "해당 종류의 동의가 없습니다.",
+  "consent.errors.profileNeeded": "이 동의의 대상을 선택하세요.",
+  "consent.errors.profileUnexpected": "이 동의는 프로필 하나가 아닌 계정 전체에 대한 것입니다.",
+  "consent.errors.methodRefused": "이 동의에는 해당 확인 방법을 사용할 수 없습니다.",
+  "consent.errors.textUnavailable": "이 내용은 아직 해당 언어로 제공되지 않습니다.",
+  "consent.errors.textChanged": "내용을 연 후 변경되었습니다. 새 버전을 읽은 후 다시 동의하세요.",
+  "consent.errors.alreadyGiven": "이미 동의했습니다.",
+  "consent.errors.alreadyWithdrawn": "이 동의는 이미 철회되었습니다.",
+  "consent.errors.notVerified": "확인을 완료하지 못했습니다. 다시 시도하거나 다른 방법을 선택하세요.",
+  "consent.errors.required": "먼저 계정의 동의가 필요합니다.",
+  "consent.errors.profileRequired": "이 프로필은 먼저 계정의 동의가 필요합니다."
+}

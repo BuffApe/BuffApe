@@ -1,0 +1,18 @@
+{
+  "shell.prototype.title": "プロトタイプのコントロール",
+  "shell.prototype.note": "このパネルはプロトタイプのもので、アプリの一部ではありません。",
+  "shell.prototype.start": "状態から始める",
+  "shell.prototype.reset": "状態をリセット",
+  "shell.prototype.journeys": "ジャーニー",
+  "shell.prototype.play": "再生",
+  "shell.prototype.step": "ステップ {step} / {total}",
+  "shell.prototype.next": "次へ",
+  "shell.prototype.back": "戻る",
+  "shell.prototype.try": "自分で試す",
+  "shell.prototype.takeOver": "操作を引き継ぐ",
+  "shell.prototype.from": "{state} から",
+  "shell.prototype.look": "見た目",
+  "shell.prototype.textSize": "文字サイズ",
+  "shell.prototype.open": "状態とジャーニー",
+  "shell.prototype.close": "閉じる"
+}

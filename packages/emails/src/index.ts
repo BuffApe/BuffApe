@@ -1,4 +1,5 @@
 import { type Catalog, mergeCatalogs } from '@buffcore/i18n';
+import { emailLanguages } from './lang/index.ts';
 import alertsEn from './locales/alerts.en.ts';
 import alertsEs from './locales/alerts.es.json' with { type: 'json' };
 import automationEn from './locales/automation.en.ts';
@@ -59,6 +60,6 @@ const areas: readonly Catalog[] = [
   { en: alertsEn, es: alertsEs },
 ];
 
-/** The strings of BuffCore's core emails, in English and Spanish. */
-const merged = mergeCatalogs([{ en, es }, ...areas]);
+/** The strings of BuffCore's core emails: English, Spanish and each language that has some. */
+const merged = mergeCatalogs([{ en, es, ...emailLanguages }, ...areas]);
 export const emailsCatalog: Catalog = { ...merged, en: merged.en ?? en };

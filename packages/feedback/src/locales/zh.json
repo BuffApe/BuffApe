@@ -1,0 +1,4 @@
+{
+  "feedback.actions.close_item": "关闭反馈",
+  "feedback.effects.close": "将一条反馈标记为已关闭。它仍会保留在列表中。"
+}

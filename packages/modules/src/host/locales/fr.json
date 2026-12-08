@@ -1,0 +1,17 @@
+{
+  "host.actions.read_settings": "Lire les paramètres du service d’hébergement",
+  "host.actions.propose_settings": "Modifier les paramètres du service d’hébergement",
+  "host.effects.plain": "{service}.{field} valait {was} et devient {value}.",
+  "host.effects.plainNew": "{service}.{field} n’était pas défini et devient {value}.",
+  "host.effects.reference": "{service}.{field} utilise le secret de l’hébergeur {ref}.",
+  "host.effects.secretMoves": "La valeur enregistrée de {service}.{field} est conservée et sera envoyée au nouveau serveur {server}.",
+  "host.effects.secretMovesUnencrypted": "La valeur enregistrée de {service}.{field} est conservée et sera envoyée au nouveau serveur {server} sans chiffrement.",
+  "host.effects.secretMovesSettings": "La valeur enregistrée de {service}.{field} est conservée et sera envoyée avec les nouveaux paramètres.",
+  "host.effects.secretMovesSettingsUnencrypted": "La valeur enregistrée de {service}.{field} est conservée et sera envoyée avec les nouveaux paramètres, sans chiffrement.",
+  "host.errors.keyInvalid": "Cette clé d’hébergeur ne fonctionne pas ici.",
+  "host.errors.fieldClosed": "L’hébergeur ne peut ni lire ni modifier {field}.",
+  "host.errors.secretLiteral": "Proposez {field} comme une référence au secret de l’hébergeur, jamais sa valeur.",
+  "host.errors.referencePlain": "{field} n’est pas un secret : proposez sa valeur, pas une référence.",
+  "host.errors.valueUnsafe": "{field} contient un caractère de contrôle, de direction ou invisible : proposez-le sans.",
+  "host.errors.nothingProposed": "Proposez au moins un champ."
+}

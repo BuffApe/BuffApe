@@ -38,6 +38,7 @@ import { devicesFlows, devicesScenes } from './devices.ts';
 import { doorFlows, doorScenes } from './door.ts';
 import { feedbackFlows, feedbackScenes } from './feedback.ts';
 import { generationFlows, generationScenes } from './generation.ts';
+import { languagePickerScenes } from './language-picker.ts';
 import { leakScenes } from './leaks.ts';
 import { notesScenes } from './notes-scenes.ts';
 import { operationsFlows, operationsScenes } from './operations.ts';
@@ -113,6 +114,7 @@ const drawn0811: SceneInput<{ app: typeof app; admin: typeof admin }>[] = [
   ...studioPolishScenes,
   ...studioHostPlacesScenes,
   ...studioHostMoreScenes,
+  ...languagePickerScenes,
 ];
 
 // Each inline scene typed on its own: beside the typed lists, a bare literal makes the scene list one

@@ -5,6 +5,7 @@ import { EntryEntity } from './entity.ts';
 import { jobs } from './jobs.ts';
 import en from './locales/en.ts';
 import es from './locales/es.json' with { type: 'json' };
+import { serverLanguages } from './locales/lang/index.ts';
 import migrations from './migrations/index.ts';
 import { waitlistPrivacy } from './privacy.ts';
 import { publicRoutes } from './routes.ts';
@@ -42,5 +43,5 @@ export default defineExtension({
     }),
     ...waitlistPrivacy,
   ],
-  catalog: { en, es },
+  catalog: { en, es, ...serverLanguages },
 });

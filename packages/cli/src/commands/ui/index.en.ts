@@ -7,8 +7,9 @@ export const en = {
   'ui.description': 'The studio: build and run your product on this computer',
   'ui.port': "the studio's port (default: the API's port plus 10)",
   'ui.noOpen': "don't open the browser",
-  'ui.lang': 'the studio and terminal language (en or es; local only)',
-  'ui.lang.invalid': 'Use --lang en or --lang es.',
+  'ui.lang':
+    "the studio's language (en, zh-CN, ja, ko, es, fr, pt-BR, tr or ru) and the terminal's (en or es); local only",
+  'ui.lang.invalid': 'Use --lang with en, zh-CN, ja, ko, es, fr, pt-BR, tr or ru.',
   'ui.address': 'The studio is at {url}\nOnly this computer can open it. Ctrl+C stops it.',
   'ui.studio.noop':
     '--studio is no longer needed: ape ui opens the studio. Accepted for one release.',

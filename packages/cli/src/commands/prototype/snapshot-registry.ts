@@ -1,5 +1,5 @@
 import { dirname, resolve } from 'node:path';
-import { PSEUDO_LOCALES } from '@buffcore/i18n';
+import { CJK_PSEUDO_LOCALE, PSEUDO_LOCALES } from '@buffcore/i18n';
 import { generatedIntlLoaders } from '../intl-locales.ts';
 import { codeReferences } from './milestone-references.ts';
 import { inProse, tokenize } from './milestone-tokens.ts';
@@ -133,7 +133,8 @@ export async function knownDeferred(
       edges.every(({ original }) => original === './prototype/index.tsx')
     );
   if (file !== resolve(entry.dir, 'src/i18n/intl-locales.gen.ts')) return false;
-  const product = locales.filter((locale) => !PSEUDO_LOCALES.some((pseudo) => pseudo === locale));
+  const pseudo: readonly string[] = [...PSEUDO_LOCALES, CJK_PSEUDO_LOCALE];
+  const product = locales.filter((locale) => !pseudo.includes(locale));
   return (
     (await deps.read(file)).toString('utf8').replaceAll('\r\n', '\n') ===
     generatedIntlLoaders(entry.dir, product)

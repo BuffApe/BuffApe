@@ -1,0 +1,20 @@
+{
+  "core.errors.validationFailed": "修正が必要な項目があります。",
+  "core.errors.unauthenticated": "続けるにはサインインしてください。",
+  "core.errors.forbidden": "これにはアクセスできません。",
+  "core.errors.ruleRefused": "ルールにより許可されていません。ルールは管理コンソールでオーナーが設定します。",
+  "core.errors.notFound": "見つかりませんでした。",
+  "core.errors.conflict": "作業中に内容が変わりました。再読み込みして、もう一度試してください。",
+  "core.errors.rateLimited": "試行回数が多すぎます。少し待ってから、もう一度試してください。",
+  "core.errors.twoFactorRequired": "管理コンソールを使うには、2 段階認証をオンにしてください。",
+  "core.errors.badRequest": "そのリクエストを読み取れませんでした。",
+  "core.errors.internal": "こちら側で問題が起きました。少し待ってから、もう一度試してください。",
+  "core.mail.invalidListUnsubscribe": "有効な HTTPS の配信停止 URL を入力してください。",
+  "core.addressGuard.private": "このサービスが接続できる公開アドレスを持つホストを使ってください。",
+  "core.addressGuard.unresolved": "そのホストで使えるアドレスが見つかりませんでした。",
+  "core.addressGuard.port": "そのポートはここでは使えません。",
+  "core.addressGuard.name": "ホスト名または IP アドレスだけを入力してください。",
+  "core.addressGuard.timeout": "ホストの検索に時間がかかりすぎました。少し待ってから、もう一度試してください。",
+  "core.addressGuard.scheme": "そのアドレスは、ここで使えないプロトコルか、元のページより安全性の低いプロトコルを使っています。",
+  "core.addressGuard.redirects": "そのアドレスのリダイレクトが多すぎます。"
+}

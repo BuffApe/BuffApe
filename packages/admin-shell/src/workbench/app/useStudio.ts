@@ -14,6 +14,7 @@ import { compReads } from './prototype-comp.ts';
 import { prototypeHomeRead } from './prototype-home.ts';
 import { prototypeScenesRead } from './prototype-scenes.ts';
 import type { StudioAppProps } from './StudioApp.tsx';
+import { startSourcesActions } from './start-sources.ts';
 import { type Notice, studioPost, studioReadNotice, type Trouble } from './studio-post.ts';
 import { usePolling } from './usePolling.ts';
 import { useReadAge } from './useReadAge.ts';
@@ -153,6 +154,7 @@ export function useStudio({ token, fetch = globalThis.fetch, every }: StudioAppP
     },
   );
   actions.fresh = freshActions(fetch, headers, post);
+  actions.startSources = startSourcesActions(fetch, headers, post);
   // The comp's reads keep one identity; its approval posts through the latest `send`.
   const latestSend = useRef(send);
   latestSend.current = send;

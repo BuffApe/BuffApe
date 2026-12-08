@@ -1,9 +1,9 @@
 import { defineConfig } from 'vitest/config';
-import { coverage, maxWorkers } from '../../vitest.shared.ts';
+import { coverage, databaseWorkers } from '../../vitest.shared.ts';
 
 export default defineConfig({
   test: {
-    maxWorkers,
+    maxWorkers: databaseWorkers,
     // Booting and closing a test app can take longer on a busy machine.
     testTimeout: 60_000,
     hookTimeout: 60_000,

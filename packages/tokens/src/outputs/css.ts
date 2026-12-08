@@ -1,5 +1,5 @@
 import { cssFontFamily } from '../fonts.ts';
-import { type NumberGroup, numberTokens, scripts } from '../semantic.ts';
+import { fallbackOrder, type NumberGroup, numberTokens } from '../semantic.ts';
 import type { Theme } from '../theme.ts';
 
 /**
@@ -27,6 +27,9 @@ export function toCss(theme: Theme, options: { selector?: string } = {}): string
         : `${root}[data-mode="${mode}"], ${root} [data-mode="${mode}"]`;
     rules.push(rule(selector, modeVars(mode)));
   }
+  // A Japanese or Korean page draws shared characters with its own face first.
+  for (const language of ['ja', 'ko'])
+    rules.push(rule(`${root}:lang(${language})`, fontVars(theme, language)));
   rules.push(
     `@media (prefers-color-scheme: dark) {\n${rule(`${root}:not([data-mode])`, modeVars('dark'), '  ')}\n}`,
     `@media (prefers-reduced-motion: reduce) {\n${rule(root, { 'motion-distance': '0' }, '  ')}\n}`,
@@ -34,13 +37,25 @@ export function toCss(theme: Theme, options: { selector?: string } = {}): string
   return `${rules.join('\n\n')}\n`;
 }
 
-/** Tokens that are the same in every mode. */
-function fixedVars(theme: Theme): Record<string, string> {
-  const faces = (list: readonly string[]) => list.map(cssFontFamily).join(', ');
-  const fallbacks = scripts.map((script) => theme.font.fallbacks[script]);
-  const vars: Record<string, string> = {
+const faces = (list: readonly (string | undefined)[]) =>
+  list
+    .filter((face): face is string => !!face)
+    .map(cssFontFamily)
+    .join(', ');
+
+/** The display and body stacks, with the fallbacks in the order a reader of `language` needs. */
+function fontVars(theme: Theme, language: string): Record<string, string> {
+  const fallbacks = fallbackOrder(language).map((script) => theme.font.fallbacks[script]);
+  return {
     'font-display': `${faces([...theme.font.display, ...fallbacks])}, system-ui, sans-serif`,
     'font-body': `${faces([...theme.font.body, ...fallbacks])}, system-ui, sans-serif`,
+  };
+}
+
+/** Tokens that are the same in every mode. */
+function fixedVars(theme: Theme): Record<string, string> {
+  const vars: Record<string, string> = {
+    ...fontVars(theme, 'en'),
     'font-mono': `${faces(theme.font.mono)}, ui-monospace, "SF Mono", Menlo, monospace`,
   };
   for (const [group, { unit, names }] of Object.entries(numberTokens)) {

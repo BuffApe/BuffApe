@@ -1,0 +1,4 @@
+{
+  "realtime.errors.previewProfile": "预览会话只能用于测试个人资料。",
+  "realtime.errors.sessionEnded": "此会话已结束。请开始新的会话。"
+}

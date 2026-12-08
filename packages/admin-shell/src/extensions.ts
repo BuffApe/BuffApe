@@ -1,4 +1,4 @@
-import type { Catalog } from '@buffcore/i18n';
+import { type Catalog, keyedLanguages, type LanguageLoaders } from '@buffcore/i18n';
 import type { AdminSection } from './registry.ts';
 
 /**
@@ -12,6 +12,8 @@ export interface AdminExtension {
   key: string;
   sections?: readonly AdminSection[];
   catalog?: Catalog;
+  /** Its strings in the other languages, each loaded when someone picks it (`i18n/lang/index.ts`). */
+  languages?: LanguageLoaders;
 }
 
 export const defineAdminExtension = (extension: AdminExtension): AdminExtension => extension;
@@ -42,18 +44,19 @@ function problemsOf(extension: AdminExtension, owners: Map<string, string>): str
 
 /**
  * The rail's sections: the product's, then each extension's after them; and the extensions'
- * strings. Throws, naming the extension, on a section another gives or a name without its key.
+ * strings, and their languages loaded on demand. Throws, naming the extension, on a section another gives or a name without its key.
  */
 export function withExtensions(
   product: readonly AdminSection[],
   extensions: readonly AdminExtension[],
-): { sections: AdminSection[]; catalogs: Catalog[] } {
+): { sections: AdminSection[]; catalogs: Catalog[]; languages: LanguageLoaders[] } {
   const owners = new Map(product.map((s) => [s.key, 'the product']));
   const problems = extensions.flatMap((extension) => problemsOf(extension, owners));
   if (problems.length) throw new Error(problems.join('\n'));
   return {
     sections: [...product, ...extensions.flatMap((e) => e.sections ?? [])],
     catalogs: extensions.flatMap((e) => (e.catalog ? [e.catalog] : [])),
+    languages: extensions.flatMap((e) => (e.languages ? [keyedLanguages(e.key, e.languages)] : [])),
   };
 }
 

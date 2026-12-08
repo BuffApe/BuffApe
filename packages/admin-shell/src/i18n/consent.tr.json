@@ -1,0 +1,19 @@
+{
+  "admin.people.tabs.consent": "Onay",
+  "admin.consent.sub": "Üyelerin neye onay verdiği ve bunun nasıl doğrulandığı. Üyeler onayı uygulamada verir ve geri çeker; buradaki hiçbir şey onu değiştirmez.",
+  "admin.consent.listLabel": "Onay kayıtları",
+  "admin.consent.cols.kind": "Onay",
+  "admin.consent.cols.method": "Doğrulama",
+  "admin.consent.cols.text": "Okunan metin",
+  "admin.consent.cols.given": "Veren",
+  "admin.consent.cols.state": "Durum",
+  "admin.consent.about": "Kimin için: {name}",
+  "admin.consent.aboutAccount": "Hesap için",
+  "admin.consent.version": "Sürüm {version}",
+  "admin.consent.method.test": "Test (yalnızca geliştirme)",
+  "admin.consent.method.seed": "Örnek veri (seed)",
+  "admin.consent.given": "Verildi",
+  "admin.consent.withdrawn": "Geri çekildi",
+  "admin.consent.withdrawnBy": "{name}, {date}",
+  "admin.consent.empty": "Henüz kayıtlı onay yok."
+}

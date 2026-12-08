@@ -1,0 +1,23 @@
+{
+  "waitlist.app.launch.title": "Entre na lista de espera do {product}",
+  "waitlist.app.launch.intro": "Esteja entre os primeiros. Quando chegar a sua vez, enviamos um convite por e-mail.",
+  "waitlist.app.launch.referred": "Um amigo compartilhou o link dele com você. Entrar por ele faz seu amigo subir.",
+  "waitlist.app.launch.email": "Seu endereço de e-mail",
+  "waitlist.app.launch.help": "Enviamos um link por e-mail para você confirmá-lo e ver sua posição.",
+  "waitlist.app.launch.honeypot": "Deixe em branco",
+  "waitlist.app.launch.join": "Entrar na lista de espera",
+  "waitlist.app.launch.joinedTitle": "Confira seu e-mail",
+  "waitlist.app.launch.joined": "Enviamos um link para você. Abra-o para confirmar seu endereço e ver sua posição na lista.",
+  "waitlist.app.status.title": "Você está na lista",
+  "waitlist.app.status.place": "Posição {place, number}",
+  "waitlist.app.status.waiting": "{waiting, plural, one {# pessoa aguardando} other {# pessoas aguardando}}",
+  "waitlist.app.status.referrals": "{count, plural, =0 {Nenhum amigo entrou pelo seu link ainda.} one {Um amigo entrou pelo seu link.} other {# amigos entraram pelo seu link.}}",
+  "waitlist.app.status.linkLabel": "Seu link de indicação",
+  "waitlist.app.status.rule": "Cada amigo que entrar pelo seu link e confirmar o e-mail coloca você à frente de todos com menos indicações.",
+  "waitlist.app.status.copy": "Copiar link",
+  "waitlist.app.status.copied": "Copiado",
+  "waitlist.app.status.invitedTitle": "Você foi convidado",
+  "waitlist.app.status.invited": "Chegou a sua vez. Confira seu e-mail para ver seu convite para o {product}.",
+  "waitlist.app.status.leave": "Sair da lista de espera",
+  "waitlist.app.status.left": "Você saiu da lista de espera. Seu endereço de e-mail foi excluído."
+}

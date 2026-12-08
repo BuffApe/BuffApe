@@ -1,0 +1,9 @@
+{
+  "admin.menu.alerts.title": "Uyarılar",
+  "admin.menu.alerts.urgent": "Acil uyarılar",
+  "admin.menu.alerts.urgentHelp": "Bir şey çöktüğünde hemen, e-posta ve anlık bildirimle; düzeldiğinde bir kez daha.",
+  "admin.menu.alerts.digest": "Günlük özet",
+  "admin.menu.alerts.digestHelp": "Bir şeyler ters gittiyse, günde bir e-postayla neyin ters gittiği.",
+  "admin.menu.alerts.none": "Size hiçbir uyarı gelmiyor. Durum yine de her şeyi gösterir.",
+  "admin.menu.alerts.failed": "Bu değişiklik kaydedilmedi. Tekrar deneyin."
+}

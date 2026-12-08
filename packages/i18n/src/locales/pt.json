@@ -1,0 +1,20 @@
+{
+  "core.errors.validationFailed": "Alguns dados precisam de ajuste.",
+  "core.errors.unauthenticated": "Entre para continuar.",
+  "core.errors.forbidden": "Você não tem acesso a isto.",
+  "core.errors.ruleRefused": "Uma regra recusa isto. O proprietário define as regras no console de administração.",
+  "core.errors.notFound": "Não encontramos isso.",
+  "core.errors.conflict": "Isso mudou enquanto você trabalhava. Recarregue e tente de novo.",
+  "core.errors.rateLimited": "Tentativas demais. Espere um pouco e tente de novo.",
+  "core.errors.twoFactorRequired": "Ative a verificação em duas etapas para usar o console de administração.",
+  "core.errors.badRequest": "Não conseguimos ler essa solicitação.",
+  "core.errors.internal": "Algo deu errado do nosso lado. Tente de novo em instantes.",
+  "core.mail.invalidListUnsubscribe": "Informe uma URL HTTPS válida para cancelar a inscrição.",
+  "core.addressGuard.private": "Use um host com endereço público ao qual este serviço consiga se conectar.",
+  "core.addressGuard.unresolved": "Não encontramos um endereço utilizável para esse host.",
+  "core.addressGuard.port": "Essa porta não é permitida aqui.",
+  "core.addressGuard.name": "Informe só um nome de host ou um endereço IP.",
+  "core.addressGuard.timeout": "Tente de novo em instantes: a busca do host demorou demais.",
+  "core.addressGuard.scheme": "Esse endereço usa um protocolo não permitido aqui, ou menos seguro que o da página de origem.",
+  "core.addressGuard.redirects": "Esse endereço nos mandou por redirecionamentos demais."
+}

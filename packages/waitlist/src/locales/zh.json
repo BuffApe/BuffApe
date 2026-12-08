@@ -1,0 +1,12 @@
+{
+  "waitlist.actions.invite_next": "邀请候补名单上接下来的人",
+  "waitlist.effects.invite": "{count, plural, other {邀请候补名单上接下来的 # 人，并向每人发送电子邮件。}}",
+  "waitlist.undo.invite": "此操作无法撤销：邀请会通过电子邮件发出。",
+  "waitlist.emails.joined.subject": "您已加入 {product} 的候补名单",
+  "waitlist.emails.joined.intro": "感谢您加入 {product} 的候补名单。",
+  "waitlist.emails.joined.open": "打开此链接即可确认您的地址并查看您的排位。其中还有您的推荐链接：每有一位朋友通过它加入，您的排名就会提前。{link}",
+  "waitlist.emails.joined.notYou": "如果您没有申请加入，请忽略这封电子邮件：在链接被打开之前，您不会占有任何排位。",
+  "waitlist.emails.invited.subject": "您收到了加入 {product} 的邀请",
+  "waitlist.emails.invited.intro": "轮到您了：您已受邀加入 {product}。",
+  "waitlist.emails.invited.open": "请在此使用这个电子邮件地址注册：{link}"
+}

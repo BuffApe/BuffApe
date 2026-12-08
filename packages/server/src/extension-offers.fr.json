@@ -1,0 +1,10 @@
+{
+  "extension.diagnostics.label": "Extension « {key} »{packageName}",
+  "extension.offers.route": "Offre « {key} » ({method} {path}) {rules}",
+  "extension.offers.unknown": "L’offre « {key} » doit nommer l’une de ses propres routes",
+  "extension.offers.action": "doit déclarer une action pour une écriture",
+  "extension.offers.description": "doit déclarer une description pour l’IA",
+  "extension.offers.descriptionLength": "doit décrire ce que fait la route en au moins {minimum, number} caractères, en plus de sa méthode et de son chemin",
+  "extension.offers.carries": "doit déclarer carries pour une route d’envoi (utilisez [] s’il n’y en a pas)",
+  "extension.uses.own": "« {key} » dans uses doit nommer une route d’un autre paquet"
+}

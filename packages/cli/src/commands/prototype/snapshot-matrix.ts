@@ -1,15 +1,16 @@
 // Which looks a snapshot draws (F113b, F113c): the floor by default, the full matrix with `--full`
 // or when an input every scene shares changed since the last full report.
 
-import { isRtl, PSEUDO_LOCALES } from '@buffcore/i18n';
+import { baseLanguage, CJK_PSEUDO_LOCALE, isRtl, PSEUDO_LOCALES } from '@buffcore/i18n';
 import type { Theme } from '@buffcore/tokens';
 import type { SnapshotReport } from './report.ts';
 import { findAncestor } from './snapshot-ancestor.ts';
 import { lookKey, photographed } from './snapshot-themes.ts';
 
 /**
- * `floor`: the product's theme (the first starter when it names none), light and dark, its languages
- * and `en-XA` (`ar-XB` too with a right-to-left language). `full`: every theme, mode and pseudo-locale.
+ * `floor`: the product's theme (the first starter when it names none), light and dark, its first
+ * language and the pseudo-locales that stand in for the others (`floorLocales`), plus, for the scenes
+ * it reaches, each language whose catalog changed. `full`: every theme, mode, language and pseudo-locale.
  */
 export type Matrix = 'floor' | 'full';
 /** Why: the default, the `--full` switch, or a shared input changed since the last full report. */
@@ -25,38 +26,64 @@ export interface MatrixRun {
   matrix?: Matrix | undefined;
   /** The selector's added looks (S3c), by scene: drawn on top of the floor, never in its place. */
   extraLooks?: ReadonlyMap<string, ReadonlySet<string>> | undefined;
+  /** The floor's added languages, by scene: those whose catalog changed since the last report. */
+  changedLocales?: ReadonlyMap<string, ReadonlySet<string>> | undefined;
 }
 
-/** The product's languages and `en-XA`, and `ar-XB` when one of them is written right to left. */
+const PSEUDO: readonly string[] = [...PSEUDO_LOCALES, CJK_PSEUDO_LOCALE];
+const CJK = new Set(['zh', 'ja', 'ko']);
+const isPseudo = (locale: string) => PSEUDO.includes(locale);
+const isCjk = (locale: string) => CJK.has(baseLanguage(locale));
+
+/** Every language a run can draw: the product's, `en-XA`, `ar-XB`, and `en-XC` with a CJK language. */
+export function runLocales(locales: readonly string[]): string[] {
+  const cjk = locales.some((locale) => !isPseudo(locale) && isCjk(locale));
+  return [...new Set([...locales, ...PSEUDO_LOCALES, ...(cjk ? [CJK_PSEUDO_LOCALE] : [])])];
+}
+
+/**
+ * The product's first language and the pseudo-locales that stand in for every language's layout:
+ * `en-XA` (long text, accents) always, `en-XC` (wide characters) with a Chinese, Japanese or Korean
+ * language, `ar-XB` with a right-to-left one.
+ */
 export function floorLocales(locales: readonly string[]): string[] {
-  const own = locales.filter((locale) => !PSEUDO_LOCALES.some((pseudo) => pseudo === locale));
-  return [...own, 'en-XA', ...(own.some(isRtl) ? ['ar-XB'] : [])];
+  const own = locales.filter((locale) => !isPseudo(locale));
+  return [
+    ...own.slice(0, 1),
+    'en-XA',
+    ...(own.some(isCjk) ? [CJK_PSEUDO_LOCALE] : []),
+    ...(own.some(isRtl) ? ['ar-XB'] : []),
+  ];
 }
 
 type Look = { theme: Theme; mode: string; locale: string };
 /** A look's name, `<theme>.<mode>.<locale>`, as the selector and the report name it. */
 export const lookName = ({ theme, mode, locale }: Look) => `${theme.key}.${mode}.${locale}`;
 
-/**
- * The looks a scene is drawn and checked in, in order: theme, then mode, then language. In the
- * floor, a scene the selector added looks for draws those too, in the full matrix's order.
- */
-export function drawnLooks(run: MatrixRun, scene?: string): Look[] {
-  const extra = scene === undefined ? undefined : run.extraLooks?.get(scene);
-  if (run.matrix === 'floor' && extra?.size) {
-    const floor = new Set(drawnLooks({ ...run, extraLooks: undefined }).map(lookName));
-    return drawnLooks({ ...run, matrix: 'full' }).filter(
-      (look) => floor.has(lookName(look)) || extra.has(lookName(look)),
-    );
-  }
-  const floor = run.matrix === 'floor';
-  const own = run.looks.find((theme) => theme.key === run.product) ?? run.looks[0];
-  const themes = floor ? (own ? [own] : []) : run.looks;
-  const locales = floor ? floorLocales(run.locales) : run.locales;
-  return themes.flatMap((theme) =>
+const every = (themes: readonly Theme[], locales: readonly string[], floor: boolean) =>
+  themes.flatMap((theme) =>
     Object.keys(theme.color)
       .filter((mode) => !floor || FLOOR_MODES.includes(mode))
       .flatMap((mode) => locales.map((locale) => ({ theme, mode, locale }))),
+  );
+
+/**
+ * The looks a scene is drawn and checked in, in order: theme, then mode, then language. In the
+ * floor, a scene also draws the languages whose catalog changed for it and the looks the selector
+ * added for it, in the full matrix's order.
+ */
+export function drawnLooks(run: MatrixRun, scene?: string): Look[] {
+  if (run.matrix !== 'floor') return every(run.looks, run.locales, false);
+  const own = run.looks.find((theme) => theme.key === run.product) ?? run.looks[0];
+  const changed = scene === undefined ? undefined : run.changedLocales?.get(scene);
+  const languages = new Set([...floorLocales(run.locales), ...(changed ?? [])]);
+  const locales = run.locales.filter((locale) => languages.has(locale));
+  const floor = every(own ? [own] : [], locales, true);
+  const extra = scene === undefined ? undefined : run.extraLooks?.get(scene);
+  if (!extra?.size) return floor;
+  const drawn = new Set(floor.map(lookName));
+  return every(run.looks, run.locales, false).filter(
+    (look) => drawn.has(lookName(look)) || extra.has(lookName(look)),
   );
 }
 
@@ -92,6 +119,8 @@ export function runMatrix(
     matrix,
     matrixReason: reason,
     fullInputs: matrix === 'full' ? parts : ancestor?.fullInputs,
+    /** The last report's source commit: a floor run draws the languages changed since. */
+    base: ancestor?.commit,
   };
 }
 
@@ -102,7 +131,7 @@ const MATRICES: readonly (Matrix | undefined)[] = [undefined, 'floor', 'full'];
  * is the floor or the full one, covers the report's (`covers`, as reuse: a full report holds no floor
  * scene, reused or not), and its pictures are exactly that matrix's: the product's theme light and
  * dark (the floor), or every theme light and the product's dark (full). The report's languages hold
- * the floor's (`en-XA`, and `ar-XB` with a right-to-left language). A report written before S3b names
+ * `en-XA`, and `ar-XB` with a right-to-left language. A report written before S3b names
  * no matrix and holds no floor scene: it is judged as before.
  */
 export function meetsFloor(
@@ -113,7 +142,9 @@ export function meetsFloor(
   if (report.matrix === undefined)
     return report.scenes.every((scene) => scene.matrix === undefined);
   const locales = report.locales ?? [];
-  if (!floorLocales(locales).every((locale) => locales.includes(locale))) return false;
+  // `en-XC` isn't required: a report written before it joined the floor holds none.
+  const needed = floorLocales(locales).filter((locale) => locale !== CJK_PSEUDO_LOCALE);
+  if (!needed.every((locale) => locales.includes(locale))) return false;
   const darks = report.scenes.flatMap((scene) =>
     Object.keys(scene.screenshots).filter((look) => look.endsWith('.dark')),
   );

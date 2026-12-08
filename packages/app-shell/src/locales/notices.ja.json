@@ -1,0 +1,17 @@
+{
+  "shell.notices.maintenance.title": "まもなく再開します",
+  "shell.notices.maintenance.heading": "メンテナンス中です",
+  "shell.notices.maintenance.soon": "しばらくしてから、もう一度お試しください。",
+  "shell.notices.maintenance.backBy": "{backBy} までに再開する予定です。",
+  "shell.notices.maintenance.checks": "準備ができしだい、アプリは自動的に再開します。",
+  "shell.notices.maintenance.retry": "もう一度試す",
+  "shell.notices.paused.title": "一時停止中",
+  "shell.notices.paused.heading": "{name} は現在一時停止しています",
+  "shell.notices.paused.body": "アカウントのだれかがこのプロフィールを一時停止しました。再開するよう依頼してください。",
+  "shell.notices.paused.other": "別のプロフィールを選ぶ",
+  "shell.notices.staff.title": "スタッフアカウント",
+  "shell.notices.staff.heading": "スタッフとしてサインインしています",
+  "shell.notices.staff.body": "{email} は管理コンソール用のスタッフアカウントで、メンバーのアカウントではありません。アプリを使うには、サインアウトしてからメンバーとしてサインインしてください。",
+  "shell.notices.staff.signOut": "サインアウト",
+  "shell.notices.staff.console": "コンソールを開く"
+}

@@ -14,8 +14,10 @@ The studio has four levels of how much the agent does before it asks (`plan/agen
 
 Before the first plan, the Plan empty state, kickoff and product README explain how to merge `{"permissions":{"additionalDirectories":["../<folder>"]}}` for one sibling notes folder into the git-ignored `.claude/settings.local.json` by hand, allowing Claude Code to read and change its files; after a refused read the agent panel can also add it with one click (below).
 
-`--lang en` or `--lang es` chooses the local studio's language and its terminal
-messages. Without it, the studio follows the browser's language; terminal messages
+`--lang <code>` chooses the local studio's language (`en`, `zh-CN`, `ja`, `ko`, `es`, `fr`,
+`pt-BR`, `tr` or `ru`) and its terminal messages (English or Spanish; English for the
+others). Without it, the studio follows the member's stored language when a host gives
+it (`viewer.locale`), then the browser's; terminal messages
 follow `LC_ALL`, then `LANG`. The page's `<html lang>` follows the studio's language.
 The option is local only. A host chooses its locale through `mountStudio(el,
 { token, locale })`, or its page's `<html lang>` when using the bundled entry.
@@ -354,6 +356,11 @@ reads fold together, paths are relative to the product, shell calls show their c
 refusals carry a lock. Each message keeps its author. The panel follows new lines until the
 person scrolls up, and preserves their own line breaks. The turn ends with elapsed time from
 the studio's clock and its refused-call count, without tokens or money.
+A planning chat's composer takes dropped or picked files and folders for `plan/sources/`: they wait
+as chips, and Send posts them first to `POST /api/chats/:id/sources` (base64, at most 200 files;
+the server applies the folder's caps and checks through `ape plan sources add`'s own code), then
+sends the words with a `sources` attachment that names the added files to the agent. A refusal
+keeps the words and the chips, with the server's sentence.
 Only a refused Claude Code read outside the product names its absolute folder, as a card with
 "Allow this folder" and "Not now". Allow posts `POST /api/chats/:id/allow-folder` with only the
 notice's place in the chat: the server reads the folder from that recorded notice, refuses one

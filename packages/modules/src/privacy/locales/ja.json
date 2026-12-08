@@ -1,0 +1,8 @@
+{
+  "privacy.actions.request_export": "アカウントのデータのエクスポートをリクエスト",
+  "privacy.actions.request_deletion": "アカウントまたはプロフィールの削除をリクエスト",
+  "privacy.actions.cancel_deletion": "保留中の削除をキャンセル",
+  "privacy.errors.notCancellable": "キャンセルできるのは、まだ待機中の削除だけです。",
+  "privacy.errors.exportNotReady": "このエクスポートはまだ準備ができていません。",
+  "privacy.errors.exportExpired": "このエクスポートは期限切れです。新しいものをリクエストしてください。"
+}

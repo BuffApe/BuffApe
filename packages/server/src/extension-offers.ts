@@ -1,14 +1,18 @@
 import type { RouteDef } from '@buffcore/contracts';
-import { createI18n, type T } from '@buffcore/i18n';
+import { CONSOLE_LANGUAGES, createI18n, type T } from '@buffcore/i18n';
 import { aiDoorProblems, MIN_AI_DESCRIPTION_LENGTH } from './ai-doors.ts';
 import { en } from './extension-offers.en.ts';
 import es from './extension-offers.es.json' with { type: 'json' };
+import { offerLanguages } from './lang/index.ts';
 import type { ModuleManifest } from './module.ts';
 
-const messages = createI18n({ catalogs: [{ en, es }] });
+const messages = createI18n({ catalogs: [{ en, es, ...offerLanguages }] });
 
-const locale = () =>
-  /^es(?:[-_.]|$)/i.test(process.env.LC_ALL || process.env.LANG || '') ? 'es' : 'en';
+/** The terminal's language (`LANG=fr_FR.UTF-8` → `fr`) when it is one of the nine, else English. */
+const locale = () => {
+  const code = (process.env.LC_ALL || process.env.LANG || '').split(/[-_.]/)[0]?.toLowerCase();
+  return (CONSOLE_LANGUAGES as readonly string[]).find((language) => language === code) ?? 'en';
+};
 
 export function extensionLabel(key: string, name?: string): string {
   const t = messages.forLocale(locale());

@@ -1,0 +1,17 @@
+{
+  "shell.reports.open": "Сообщить о проблеме",
+  "shell.reports.openSub": "Расскажите нам, если что-то пошло не так.",
+  "shell.reports.title": "Сообщить о проблеме",
+  "shell.reports.intro": "Расскажите, что случилось. Кто-то из нашей команды читает каждое сообщение.",
+  "shell.reports.category": "О чём это?",
+  "shell.reports.category.problem": "Что-то не работает",
+  "shell.reports.text": "Что случилось?",
+  "shell.reports.textHelp": "До {max, plural, one {# символа} few {# символов} many {# символов} other {# символа}}.",
+  "shell.reports.send": "Отправить",
+  "shell.reports.cancel": "Отмена",
+  "shell.reports.sentTitle": "Спасибо",
+  "shell.reports.sent": "Мы получили ваше сообщение, и кто-то из нашей команды его посмотрит.",
+  "shell.reports.done": "Готово",
+  "shell.reports.tooMany": "Вы уже отправили {max, plural, one {# сообщение} few {# сообщения} many {# сообщений} other {# сообщения}} за этот час. Пожалуйста, попробуйте позже.",
+  "shell.reports.failed": "Сообщение не отправилось. Проверьте подключение и попробуйте снова."
+}

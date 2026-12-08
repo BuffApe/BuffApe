@@ -1,0 +1,8 @@
+{
+  "admin.preview.title": "Предпросмотр приложения",
+  "admin.preview.device": "Устройство",
+  "admin.preview.device.phone": "Телефон",
+  "admin.preview.device.tablet": "Планшет",
+  "admin.preview.loading": "Открываем предпросмотр",
+  "admin.preview.noApp": "Для предпросмотра нужен адрес приложения: передайте appUrl в createAdmin."
+}

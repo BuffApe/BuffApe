@@ -5,6 +5,11 @@ import type { ReactNode, Ref } from 'react';
 import type { Mode } from '../admin-context.ts';
 import { Button } from '../components/Button.tsx';
 import { Chip } from '../components/Chip.tsx';
+import {
+  chosenLanguage,
+  type LanguageChoice,
+  languageOptions,
+} from '../components/language-options.ts';
 import { Select } from '../components/Select.tsx';
 import { bodyText, captionText, panelSurface } from '../components/styles.ts';
 
@@ -19,6 +24,8 @@ export interface OperatorMenuViewProps {
   onToggle: () => void;
   mode: Mode;
   onMode: (mode: Mode) => void;
+  /** The language select, under Display; left out when not given. */
+  language?: LanguageChoice;
   /** The Owner's rows: alerts and pages on this device. */
   children?: ReactNode;
   onSignOut: () => void;
@@ -26,7 +33,8 @@ export interface OperatorMenuViewProps {
 }
 
 export function OperatorMenuView(props: OperatorMenuViewProps) {
-  const { name, email, roles, open, onToggle, mode, onMode, children, onSignOut, ref } = props;
+  const { name, email, roles, open, onToggle, mode, onMode, language, children, onSignOut, ref } =
+    props;
   const t = useT();
   return (
     <div ref={ref}>
@@ -87,6 +95,15 @@ export function OperatorMenuView(props: OperatorMenuViewProps) {
             onChange={(m) => onMode(m as Mode)}
             options={MODES.map((m) => ({ value: m, label: t(`admin.mode.${m}`) }))}
           />
+          {language && (
+            <Select
+              label={t('admin.menu.language')}
+              size="sm"
+              value={chosenLanguage(language.value)}
+              onChange={language.onChange}
+              options={languageOptions()}
+            />
+          )}
           {children}
           <Button variant="secondary" icon="log-out" fullWidth onClick={onSignOut}>
             {t('admin.common.signOut')}

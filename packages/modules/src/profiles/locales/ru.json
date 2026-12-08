@@ -1,0 +1,11 @@
+{
+  "profiles.actions.create_test_profile": "Создать тестовый профиль",
+  "profiles.errors.profilePaused": "Этот профиль пока приостановлен. Обратитесь к кому-нибудь из аккаунта.",
+  "profiles.actions.pause_profile": "Приостановить профиль",
+  "profiles.actions.resume_profile": "Возобновить профиль",
+  "profiles.effects.pause": "Профиль {profile} приостановлен: ни одно устройство не может действовать от его имени, и новые активные сеансы для него не начинаются.",
+  "profiles.effects.kept": "Ничего не удаляется: его настройки и история сохраняются.",
+  "profiles.effects.resume": "Устройства аккаунта сразу снова могут действовать от имени профиля {profile}.",
+  "profiles.undo.pause": "Возобновите {profile} в разделе «Люди».",
+  "profiles.undo.resume": "Снова приостановите {profile} в разделе «Люди»."
+}

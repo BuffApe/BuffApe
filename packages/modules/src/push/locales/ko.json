@@ -1,0 +1,4 @@
+{
+  "push.serviceTest.title": "{product}의 테스트",
+  "push.serviceTest.body": "{product} 푸시 서비스의 테스트입니다. 이 알림이 도착했다면 푸시가 정상적으로 작동하는 것입니다."
+}

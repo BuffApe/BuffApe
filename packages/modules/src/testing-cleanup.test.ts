@@ -25,19 +25,19 @@ beforeEach(() => {
   } as unknown as Awaited<ReturnType<typeof createTestApp>>);
 });
 
-it('closes a failed seed setup even when closing auth also fails', async () => {
-  const error = new Error('seed failed');
-  vi.mocked(runSeeds).mockRejectedValueOnce(error);
-  vi.mocked(closeAuth).mockRejectedValueOnce(new Error('auth close failed'));
-  await expect(createProductTestApp(composition)).rejects.toBe(error);
-  expect(closeAuth).toHaveBeenCalledOnce();
+// The test kit runs the step on every close, a start that fails part way included
+// (packages/server/src/testing-cleanup.test.ts).
+it("gives the test kit the sign-in library's close step", async () => {
+  const t = await createProductTestApp(composition);
+  expect(createTestApp).toHaveBeenCalledWith(expect.objectContaining({ close: closeAuth }));
+  await t.close();
   expect(close).toHaveBeenCalledOnce();
 });
 
-it('closes the test app even when closing auth fails on close()', async () => {
-  const t = await createProductTestApp(composition);
-  const error = new Error('auth close failed');
-  vi.mocked(closeAuth).mockRejectedValueOnce(error);
-  await expect(t.close()).rejects.toBe(error);
+it('closes a failed seed setup and keeps the seed error, even when closing fails too', async () => {
+  const error = new Error('seed failed');
+  vi.mocked(runSeeds).mockRejectedValueOnce(error);
+  close.mockRejectedValueOnce(new Error('close failed'));
+  await expect(createProductTestApp(composition)).rejects.toBe(error);
   expect(close).toHaveBeenCalledOnce();
 });

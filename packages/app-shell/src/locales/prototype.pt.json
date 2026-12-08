@@ -1,0 +1,18 @@
+{
+  "shell.prototype.title": "Controles do protótipo",
+  "shell.prototype.note": "Este painel é do protótipo, não do app.",
+  "shell.prototype.start": "Começar de um estado",
+  "shell.prototype.reset": "Redefinir o estado",
+  "shell.prototype.journeys": "Jornadas",
+  "shell.prototype.play": "Reproduzir",
+  "shell.prototype.step": "Etapa {step} de {total}",
+  "shell.prototype.next": "Avançar",
+  "shell.prototype.back": "Voltar",
+  "shell.prototype.try": "Experimente você mesmo",
+  "shell.prototype.takeOver": "Assumir",
+  "shell.prototype.from": "A partir de {state}",
+  "shell.prototype.look": "Visual",
+  "shell.prototype.textSize": "Tamanho do texto",
+  "shell.prototype.open": "Estados e jornadas",
+  "shell.prototype.close": "Fechar"
+}

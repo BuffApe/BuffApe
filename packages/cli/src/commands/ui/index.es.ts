@@ -7,8 +7,9 @@ export const es = {
   'ui.description': 'El estudio: crea y ejecuta tu producto en este equipo',
   'ui.port': 'el puerto del estudio (por defecto: el puerto de la API más 10)',
   'ui.noOpen': 'no abrir el navegador',
-  'ui.lang': 'el idioma del estudio y del terminal (en o es; solo local)',
-  'ui.lang.invalid': 'Usa --lang en o --lang es.',
+  'ui.lang':
+    'el idioma del estudio (en, zh-CN, ja, ko, es, fr, pt-BR, tr o ru) y el del terminal (en o es); solo local',
+  'ui.lang.invalid': 'Usa --lang con en, zh-CN, ja, ko, es, fr, pt-BR, tr o ru.',
   'ui.address': 'El estudio está en {url}\nSolo este equipo puede abrirlo. Ctrl+C lo detiene.',
   'ui.studio.noop':
     '--studio ya no es necesario: ape ui abre el estudio. Se acepta durante una versión.',

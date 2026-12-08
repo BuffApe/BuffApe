@@ -1,0 +1,18 @@
+{
+  "shell.prototype.title": "프로토타입 컨트롤",
+  "shell.prototype.note": "이 패널은 앱이 아닌 프로토타입의 패널입니다.",
+  "shell.prototype.start": "상태에서 시작",
+  "shell.prototype.reset": "상태 초기화",
+  "shell.prototype.journeys": "여정",
+  "shell.prototype.play": "재생",
+  "shell.prototype.step": "{total}단계 중 {step}단계",
+  "shell.prototype.next": "다음",
+  "shell.prototype.back": "뒤로",
+  "shell.prototype.try": "직접 해 보기",
+  "shell.prototype.takeOver": "직접 조작",
+  "shell.prototype.from": "{state}부터",
+  "shell.prototype.look": "스타일",
+  "shell.prototype.textSize": "텍스트 크기",
+  "shell.prototype.open": "상태 및 여정",
+  "shell.prototype.close": "닫기"
+}

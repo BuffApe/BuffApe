@@ -21,6 +21,7 @@ import { prototypeScenesRoute } from './prototype-scenes-route.ts';
 import { reopenRoute } from './reopen-route.ts';
 import type { UiRequest, UiRoute } from './routes.ts';
 import { saveRoute } from './save-route.ts';
+import { startSourcesRoutes } from './start-sources-route.ts';
 import { structureSurfaceRoute } from './structure-surface.ts';
 import { Latest } from './studio-facts.ts';
 
@@ -142,6 +143,7 @@ export function studioRoutes(
       },
     },
     levelRoute(root),
+    ...startSourcesRoutes(root),
     ...appIconRoutes(root),
   ];
 }

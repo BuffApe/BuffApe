@@ -1,0 +1,17 @@
+{
+  "connect.actions.create_key": "API 또는 AI 게이트웨이 키 만들기",
+  "connect.actions.revoke_key": "API 또는 AI 게이트웨이 키 폐기",
+  "connect.actions.create_client": "AI 클라이언트 등록",
+  "connect.actions.revoke_client": "AI 클라이언트 폐기",
+  "connect.actions.revoke_my_ai_client": "내 AI 클라이언트 연결 해제",
+  "connect.actions.create_my_key": "내 API 키 만들기",
+  "connect.actions.revoke_my_key": "내 API 키 폐기",
+  "connect.actions.approve_my_ask": "대기 중인 내 작업 승인",
+  "connect.actions.decline_my_ask": "대기 중인 내 작업 거부",
+  "connect.errors.webhookDeliveryFailed": "웹훅 전송 실패",
+  "connect.errors.httpsRequired": "{host}(으)로의 웹훅 전송이 거부되었습니다. HTTPS가 필요합니다.",
+  "connect.errors.publicAddressRequired": "{host}(으)로의 웹훅 전송이 거부되었습니다. 주소는 공개 주소여야 합니다(루프백은 개발용 HTTP에서만 허용).",
+  "connect.errors.urlCredentials": "{host}(으)로의 웹훅 전송이 거부되었습니다. URL에 자격 증명을 넣을 수 없습니다.",
+  "connect.errors.apiKeyInvalid": "이 키는 여기서 작동하지 않습니다. 폐기되었거나 만료되었거나, API의 다른 부분용 키일 수 있습니다.",
+  "connect.errors.tokenInvalid": "이 로그인은 종료되었거나 취소되었습니다. 앱의 설정에서 다시 연결하세요."
+}

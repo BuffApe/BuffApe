@@ -1,0 +1,27 @@
+// The comp, in Chinese (Simplified): which surface comes first and the look on three screens.
+export default {
+  'studio.structure.surface.question': '先做哪种屏幕？',
+  'studio.structure.surface.help': '最初的屏幕按它来画，另一种由此衍生。',
+  'studio.structure.surface.desktop': '桌面',
+  'studio.structure.surface.desktopHelp': '人们主要坐在桌前、在宽屏上使用。',
+  'studio.structure.surface.phone': '手机',
+  'studio.structure.surface.phoneHelp': '人们主要在路上、单手使用。',
+  'studio.structure.surface.first': '先起草结构，再选择先做哪种屏幕。',
+  'studio.comp.title': '外观，用三个屏幕呈现',
+  'studio.comp.intro':
+    '决定外观的三个屏幕，以全宽显示，旁边是品牌选定的参考图。批准外观后，智能体会据此绘制每个场景。',
+  'studio.comp.desktop': '按桌面绘制，宽 {width} px。',
+  'studio.comp.phone': '按手机绘制，宽 {width} px。',
+  'studio.comp.reference': '参考 {n}',
+  'studio.comp.noReference': '还没有参考图：design/references.md 没有为这个屏幕指定。',
+  'studio.comp.noPicture': '这个屏幕还没有图片：智能体会为设计稿截图。',
+  'studio.comp.approve': '批准外观',
+  'studio.comp.change': '在聊天里说要改什么，智能体会重画这三个屏幕。',
+  'studio.comp.approved': '外观已批准。',
+  'studio.comp.approvedBy': '由 {by} 批准。每个场景都按它来绘制。',
+  'studio.comp.open': '查看外观',
+  'studio.comp.back': '返回应用',
+  'studio.comp.sample.notes': '你的笔记',
+  'studio.comp.sample.write': '写一条笔记',
+  'studio.comp.sample.settings': '设置',
+};

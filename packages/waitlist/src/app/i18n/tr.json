@@ -1,0 +1,23 @@
+{
+  "waitlist.app.launch.title": "{product} bekleme listesine katılın",
+  "waitlist.app.launch.intro": "İlk girenlerden olun. Sıranız geldiğinde size e-postayla davet göndeririz.",
+  "waitlist.app.launch.referred": "Bir arkadaşınız bağlantısını sizinle paylaştı. Bu bağlantıyla katılmak onu öne taşır.",
+  "waitlist.app.launch.email": "E-posta adresiniz",
+  "waitlist.app.launch.help": "Adresinizi onaylamanız ve sıranızı görmeniz için size e-postayla bir bağlantı göndeririz.",
+  "waitlist.app.launch.honeypot": "Bunu boş bırakın",
+  "waitlist.app.launch.join": "Bekleme listesine katıl",
+  "waitlist.app.launch.joinedTitle": "E-postanızı kontrol edin",
+  "waitlist.app.launch.joined": "Size bir bağlantı gönderdik. Adresinizi onaylamak ve listedeki sıranızı görmek için açın.",
+  "waitlist.app.status.title": "Listedesiniz",
+  "waitlist.app.status.place": "Sıra no. {place, number}",
+  "waitlist.app.status.waiting": "{waiting, plural, one {# kişi bekliyor} other {# kişi bekliyor}}",
+  "waitlist.app.status.referrals": "{count, plural, =0 {Henüz bağlantınızla katılan arkadaşınız yok.} one {Bağlantınızla bir arkadaşınız katıldı.} other {Bağlantınızla # arkadaşınız katıldı.}}",
+  "waitlist.app.status.linkLabel": "Yönlendirme bağlantınız",
+  "waitlist.app.status.rule": "Bağlantınızla katılıp e-postasını onaylayan her arkadaşınız, sizi daha az yönlendirmesi olan herkesin önüne taşır.",
+  "waitlist.app.status.copy": "Bağlantıyı kopyala",
+  "waitlist.app.status.copied": "Kopyalandı",
+  "waitlist.app.status.invitedTitle": "Davet edildiniz",
+  "waitlist.app.status.invited": "Sıranız geldi. {product} davetiniz için e-postanızı kontrol edin.",
+  "waitlist.app.status.leave": "Bekleme listesinden ayrıl",
+  "waitlist.app.status.left": "Bekleme listesinden ayrıldınız. E-posta adresiniz silindi."
+}

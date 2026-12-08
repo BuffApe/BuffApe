@@ -1,9 +1,10 @@
 import { defineScenes } from '@buffcore/config';
 import { SCENE_LOOK_ATTR, SCENE_LOOK_CHANGE } from '@buffcore/contracts/prototype';
+import { useT } from '@buffcore/i18n/react';
 import { themes } from '@buffcore/tokens';
 import { act, render, screen, within } from '@testing-library/react';
 import { useLayoutEffect } from 'react';
-import { Appearance } from 'react-native';
+import { Appearance, Text } from 'react-native';
 import { UnistylesRuntime } from 'react-native-unistyles';
 import { beforeAll, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { SignInView } from '../SignInView.tsx';
@@ -169,6 +170,19 @@ describe('an app scene page', () => {
     expect(UnistylesRuntime.setTheme).toHaveBeenCalledWith('soft-dark');
     expect(document.documentElement.lang).toBe('es');
     expect(document.documentElement.dir).toBe('ltr');
+  });
+
+  it("shows BuffCore's own strings in a Spanish scene", () => {
+    function Missing() {
+      const t = useT();
+      return <Text>{t('core.errors.notFound')}</Text>;
+    }
+    const own = defineScenes<{ app: { Missing: typeof Missing } }>({
+      scenes: [{ key: 'gone', title: 'Gone', surface: 'app', view: 'Missing', props: {} }],
+    });
+    const Scene = createScene({ scenes: own, views: { Missing } });
+    render(<Scene scene="gone" theme="soft" mode="light" locale="es" />);
+    expect(screen.getByText('No lo encontramos.')).toBeTruthy();
   });
 
   it('falls back to light for a mode the theme lacks, and mirrors in ar-XB', () => {

@@ -1,0 +1,5 @@
+{
+  "uploads.errors.typeRefused": "Ce type de fichier ne peut pas être importé ici.",
+  "uploads.errors.tooLarge": "Ce fichier est trop volumineux : le maximum est de {maxMb, number} Mo.",
+  "uploads.errors.notReady": "Ce fichier n’est pas encore prêt."
+}

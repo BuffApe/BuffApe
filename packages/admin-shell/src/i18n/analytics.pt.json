@@ -1,0 +1,23 @@
+{
+  "admin.rail.analytics": "Análises",
+  "admin.analytics.sub": "Quantas pessoas usam o produto, e como. Só contagens: ninguém é identificado aqui.",
+  "admin.analytics.range": "De {from} a {to}",
+  "admin.analytics.aiUsage": "Uso e custos de IA",
+  "admin.analytics.active.title": "Pessoas ativas",
+  "admin.analytics.active.day": "Hoje",
+  "admin.analytics.active.week": "Últimos 7 dias",
+  "admin.analytics.active.month": "Últimos 30 dias",
+  "admin.analytics.active.daily": "Pessoas ativas por dia",
+  "admin.analytics.active.counted": "{count, plural, =1 {Uma pessoa conta como ativa quando o app envia este evento:} other {Uma pessoa conta como ativa quando o app envia um destes eventos:}}",
+  "admin.analytics.sessions.title": "Sessões ao vivo",
+  "admin.analytics.sessions.count": "Sessões",
+  "admin.analytics.sessions.minutes": "Minutos",
+  "admin.analytics.sessions.average": "Média",
+  "admin.analytics.sessions.minutesEach": "{minutes} min cada",
+  "admin.analytics.sessions.daily": "Sessões por dia",
+  "admin.analytics.sessions.dailyMinutes": "Minutos por dia",
+  "admin.analytics.languages.title": "Idioma",
+  "admin.analytics.languages.people": "Pessoas",
+  "admin.analytics.languages.share": "Parcela das pessoas ativas",
+  "admin.analytics.languages.none": "Ninguém esteve ativo nos últimos 30 dias."
+}

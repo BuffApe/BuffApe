@@ -12,8 +12,7 @@ import product from '../../../buffcore.config.ts';
 import { theme } from '../../../design/theme.ts';
 import { listAllTasks } from '../../api/src/modules/tasks/contract.ts';
 import { extensions } from './extensions.gen.ts';
-import en from './i18n/en.ts';
-import es from './i18n/es.json' with { type: 'json' };
+import { messages } from './i18n/catalogs.gen.ts';
 import { TasksScreen } from './TasksScreen.tsx';
 
 // The server's addresses and environment, read when the console starts (`/console.json`), so one
@@ -24,7 +23,7 @@ const options = await withConsoleSettings<AdminOptions>({
   product,
   theme,
   environment: import.meta.env.DEV ? 'development' : 'production',
-  catalogs: [{ en, es }],
+  catalogs: [messages],
   // The extensions' sections, after {{name}}'s own (`ape add` writes the list).
   extensions,
   // {{name}}'s own sections and screens (the ape-admin-screen skill).

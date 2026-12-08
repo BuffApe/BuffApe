@@ -1,0 +1,13 @@
+{
+  "studio.questions.numbered": "質問{number}：{question}",
+  "studio.questions.by": "{agent}の提案",
+  "studio.questions.empty": "未解決の質問はありません",
+  "studio.questions.emptyHelp": "ここで答えるものはありません。保存済みのブリーフで続けてください。",
+  "studio.questions.boundary": "「おまかせ」で承認レベルが変わることはなく、今後の選択や操作の許可にもなりません。",
+  "studio.questions.pending": "この質問の答えを選んでいます…",
+  "studio.questions.result": "この質問への提案の答え",
+  "studio.questions.change": "この答えをチャットで変える",
+  "studio.questions.failed": "答えは選ばれませんでした。質問はまだ未解決です。もう一度試すか、チャットで答えてください。",
+  "studio.questions.retry": "この選択をやり直す",
+  "studio.questions.request": "この質問にだけ答えを提案してください：{question}\n提案する答えとその理由を返信し、そこで止めてください。ファイルの編集、ほかの質問への回答、次のステップの開始、何かの承認、承認レベルの変更はしないでください。この依頼は、今後の選択や操作の許可にはなりません。"
+}

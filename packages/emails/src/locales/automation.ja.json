@@ -1,0 +1,15 @@
+{
+  "emails.weeklySummary.subject": "{product} の 1 週間：{from}〜{to}",
+  "emails.weeklySummary.intro": "{product} の先週（{from}〜{to}）のまとめです。",
+  "emails.weeklySummary.numbersOnly": "今週は数字のみです。まとめは作成されませんでした。",
+  "emails.weeklySummary.activeUsers": "アクティブな人：{count, number}",
+  "emails.weeklySummary.sessions": "ライブセッション：{count, number}",
+  "emails.weeklySummary.reports": "報告：{count, number}",
+  "emails.weeklySummary.flags": "フラグ：{count, number}（高：{high, number}）",
+  "emails.weeklySummary.waiting": "受信箱で対応待ち：{count, number}",
+  "emails.weeklySummary.aiCost": "AI のコスト：{amount}",
+  "emails.weeklySummary.newErrors": "新しい種類のエラー：{count, number}",
+  "emails.weeklySummary.backups": "バックアップと復元テスト：成功 {ok, number}、失敗 {failed, number}",
+  "emails.weeklySummary.drafts": "AI の下書き：承認 {approved, number}、編集 {edited, number}、却下 {rejected, number}",
+  "emails.weeklySummary.open": "概要を開く：{link}"
+}

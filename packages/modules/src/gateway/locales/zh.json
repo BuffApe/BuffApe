@@ -1,0 +1,11 @@
+{
+  "gateway.errors.invalidKey": "此请求需要有效的网关密钥，以 Authorization: Bearer 后接密钥的形式发送。密钥缺失、未知、已撤销或已过期，或者不是网关密钥。",
+  "gateway.errors.invalidRequest": "请求无效：{problem}。",
+  "gateway.errors.modelNotFound": "这里没有模型 {model}。请从 GET /v1/gateway/models 中选择一个，写作 provider/model。",
+  "gateway.errors.modelNotAllowed": "你指定的模型都无法在这里响应此请求：{reasons}。",
+  "gateway.errors.modelResting": "你指定的模型因速率限制或服务器错误正在暂停。请一分钟后重试。",
+  "gateway.errors.modelFailed": "模型无法完成回答：{reason}。",
+  "gateway.errors.switchedOff": "AI 网关目前已关闭。请稍后再试。",
+  "gateway.errors.dailyCap": "AI 网关已达到每日费用上限，将于明天（UTC）重新开放。",
+  "gateway.switches.ai.gateway": "其他应用通过 AI 网关的 OpenAI 兼容端点发起的调用。"
+}

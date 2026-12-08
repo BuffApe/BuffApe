@@ -1,4 +1,4 @@
-/** {{name}}'s app strings: the English source. Spanish is in `es.json`. */
+/** {{name}}'s app strings: the English source. Each other language is in `<code>.json`; Spanish is written already, for `pnpm ape i18n add es`. */
 export default {
   'app.home.title': 'Home',
   'app.home.settings': 'Settings',
@@ -15,10 +15,10 @@ export default {
   'prototype.journey.firstRun.one': 'The sign-in screen, with your email typed in.',
   'prototype.journey.firstRun.two': 'A wrong password says so, and the form stays.',
   'prototype.journey.firstRun.three': 'The right password opens Home.',
-  'prototype.journey.language': 'Your language',
-  'prototype.journey.language.one': 'Home; Settings is one tap away.',
-  'prototype.journey.language.two': 'Settings: choose Spanish and the app switches.',
-  'prototype.journey.language.three': 'Back home, in Spanish.',
+  'prototype.journey.display': 'Light and dark',
+  'prototype.journey.display.one': 'Home; Settings is one tap away.',
+  'prototype.journey.display.two': 'Settings: choose Dark and the app switches.',
+  'prototype.journey.display.three': 'Back home, in dark mode.',
   'prototype.role.member': 'Member',
   'prototype.role.owner': 'Owner',
   'prototype.signIn.wrongPassword': "That email and password don't match. Try again.",

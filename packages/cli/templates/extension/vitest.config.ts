@@ -1,8 +1,8 @@
 import { viewTests } from '@buffcore/ui/vitest';
-import { coverage, maxWorkers } from '../../vitest.shared.ts';
+import { coverage, databaseWorkers } from '../../vitest.shared.ts';
 
 export default viewTests({
-  maxWorkers,
+  maxWorkers: databaseWorkers,
   hookTimeout: 30_000,
   testTimeout: 20_000,
   // Floors start at 0, as the product's own apps do: raise them as the extension's tests grow.

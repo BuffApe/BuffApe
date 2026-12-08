@@ -1,0 +1,6 @@
+{
+  "places.pair": "{extension}, kişilerin verilerini şuraya gönderir: {host}.",
+  "places.details": "  Çalıştıran: {who}; alanlar: {fields}.",
+  "places.unspecified": "Kurulu manifest'te yok",
+  "studio.loop.design.approveFailed": "Onay kaydedilemedi. Yeniden deneyin."
+}

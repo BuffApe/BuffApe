@@ -10,6 +10,7 @@ export interface SwitchesProps {
   themes: readonly Theme[];
   /** The chosen theme's modes. */
   modes: readonly string[];
+  /** The languages to switch between: with fewer than two, no language switch shows. */
   locales: readonly string[];
   /** The scale the app scene shows at; none for an admin scene, which stays at 1. */
   scale: number | undefined;
@@ -73,14 +74,16 @@ export function Switches({ look, themes, modes, locales, scale, onChange }: Swit
         onChange={(next) => onChange({ mode: next })}
         options={modes.map((m) => ({ value: m, label: mode(m) }))}
       />
-      <Select
-        label={t('admin.dev.language')}
-        labelHidden
-        size="sm"
-        value={look.locale}
-        onChange={(locale) => onChange({ locale })}
-        options={locales.map((l) => ({ value: l, label: language(l) }))}
-      />
+      {locales.length > 1 ? (
+        <Select
+          label={t('admin.dev.language')}
+          labelHidden
+          size="sm"
+          value={look.locale}
+          onChange={(locale) => onChange({ locale })}
+          options={locales.map((l) => ({ value: l, label: language(l) }))}
+        />
+      ) : null}
       <Select
         label={t('admin.prototype.scale')}
         labelHidden

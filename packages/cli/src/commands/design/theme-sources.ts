@@ -54,10 +54,13 @@ function sourcePaths(file: string): string[] {
   return found.length ? found : [file];
 }
 
-/** Fresh source text of relative import/export-from edges physically inside design/, without evaluating it. */
-export function themeSources(root: string): ThemeSources {
+/**
+ * Fresh source text of relative import/export-from edges physically inside design/, without
+ * evaluating it, from design/theme.ts or another file there (design/looks.ts).
+ */
+export function themeSources(root: string, entry = 'theme.ts'): ThemeSources {
   const directory = realpathSync(join(root, 'design'));
-  const pending = [join(directory, 'theme.ts')];
+  const pending = [join(directory, entry)];
   const sources = new Map<string, string>();
   while (pending.length) {
     const file = realpathSync(pending.pop() as string);

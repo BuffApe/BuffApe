@@ -1,5 +1,5 @@
 // The People screens in the console: routes, search, sensitive reads, the test-profile flow.
-import { formatDateTime } from '@buffcore/i18n';
+import { CONSOLE_LANGUAGES, formatDateTime } from '@buffcore/i18n';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { plainEnglish } from '../../test/helpers.tsx';
@@ -417,6 +417,10 @@ describe('People in other languages', () => {
       'owner@example.test',
       'English',
       'español',
+      // The console's languages, each named in its own words.
+      ...CONSOLE_LANGUAGES.map(
+        (code) => new Intl.DisplayNames([code], { type: 'language' }).of(code) ?? code,
+      ),
       'Spanish',
       'A-SEED01',
       'L-SEED01',

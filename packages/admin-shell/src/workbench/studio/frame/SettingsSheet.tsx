@@ -4,6 +4,12 @@ import { useT } from '@buffcore/i18n/react';
 import { type ReactNode, useContext } from 'react';
 import { Button } from '../../../components/Button.tsx';
 import { Icon } from '../../../components/Icon.tsx';
+import {
+  chosenLanguage,
+  type LanguageChoice,
+  languageOptions,
+} from '../../../components/language-options.ts';
+import { Select } from '../../../components/Select.tsx';
 import { Sheet } from '../../../components/Sheet.tsx';
 import { captionText } from '../../../components/styles.ts';
 import { LevelChoiceContext } from '../../app/level-choice.tsx';
@@ -65,6 +71,7 @@ export function SettingsSheet({
   product,
   places,
   page,
+  language,
   onClose,
   onLevel,
   onGo,
@@ -74,6 +81,8 @@ export function SettingsSheet({
   product: StudioProduct;
   places?: readonly StudioPage[];
   page?: StudioPage;
+  /** The language select, under the level; left out when not given. */
+  language?: LanguageChoice;
   onClose: () => void;
   onLevel: () => void;
   onGo?: (page: StudioPage) => void;
@@ -107,6 +116,18 @@ export function SettingsSheet({
             </p>
           )}
         </Section>
+        {language && (
+          <Section title={t('studio.frame.settings.language')}>
+            <Select
+              label={t('studio.frame.settings.language')}
+              labelHidden
+              value={chosenLanguage(language.value)}
+              onChange={language.onChange}
+              options={languageOptions()}
+              style={{ paddingInline: 'var(--space-3)' }}
+            />
+          </Section>
+        )}
         {computer.length > 0 && (
           <Section title={machine.name}>
             {computer.map(({ id, icon }) => (

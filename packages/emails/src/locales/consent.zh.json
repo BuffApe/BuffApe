@@ -1,0 +1,10 @@
+{
+  "emails.consentReceipt.subject": "您在 {product} 的同意回执",
+  "emails.consentReceipt.preview": "您同意了：{title}",
+  "emails.consentReceipt.intro": "特此确认您给予的同意：",
+  "emails.consentReceipt.for": "针对：{name}",
+  "emails.consentReceipt.when": "给予时间：{when}。",
+  "emails.consentReceipt.version": "您阅读的是该文本的第 {version, number} 版，语言为{language}。",
+  "emails.consentReceipt.withdraw": "您可以随时在 {product} 的账户设置中撤回。",
+  "emails.consentReceipt.keep": "请保留此电子邮件作为记录。"
+}

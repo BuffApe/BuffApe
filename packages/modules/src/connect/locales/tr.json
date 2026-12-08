@@ -1,0 +1,17 @@
+{
+  "connect.actions.create_key": "API veya yapay zekâ ağ geçidi anahtarı oluştur",
+  "connect.actions.revoke_key": "API veya yapay zekâ ağ geçidi anahtarını geçersiz kıl",
+  "connect.actions.create_client": "Yapay zekâ istemcisi kaydet",
+  "connect.actions.revoke_client": "Yapay zekâ istemcisini geçersiz kıl",
+  "connect.actions.revoke_my_ai_client": "Yapay zekâ istemcinizin bağlantısını kesin",
+  "connect.actions.create_my_key": "API anahtarınızı oluşturun",
+  "connect.actions.revoke_my_key": "API anahtarınızı geçersiz kılın",
+  "connect.actions.approve_my_ask": "Bekleyen işleminizi onaylayın",
+  "connect.actions.decline_my_ask": "Bekleyen işleminizi reddedin",
+  "connect.errors.webhookDeliveryFailed": "Webhook teslimi başarısız oldu",
+  "connect.errors.httpsRequired": "{host} adresine webhook teslimi reddedildi: HTTPS gerekli.",
+  "connect.errors.publicAddressRequired": "{host} adresine webhook teslimi reddedildi: adres herkese açık olmalıdır (geri döngü adresi yalnızca geliştirmede HTTP için).",
+  "connect.errors.urlCredentials": "{host} adresine webhook teslimi reddedildi: URL içinde kimlik bilgisi kullanılamaz.",
+  "connect.errors.apiKeyInvalid": "Bu anahtar burada çalışmıyor. Geçersiz kılınmış, süresi dolmuş veya API'nin başka bir bölümü için olabilir.",
+  "connect.errors.tokenInvalid": "Bu oturum sona erdi veya geçersiz kılındı. Uygulamayı ayarlarından yeniden bağlayın."
+}

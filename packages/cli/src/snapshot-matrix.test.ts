@@ -1,6 +1,7 @@
+import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { FRAME_SIZES, type Scene } from '@buffcore/config';
 import { PSEUDO_LOCALES } from '@buffcore/i18n';
 import { themes } from '@buffcore/tokens';
@@ -9,11 +10,18 @@ import type { SnapshotReport } from './commands/prototype/report.ts';
 import type { Run } from './commands/prototype/scene.ts';
 import { sha256 } from './commands/prototype/snapshot-hashes.ts';
 import {
+  catalogLanguage,
+  changedFiles,
+  floorLanguages,
+  languagesByScene,
+} from './commands/prototype/snapshot-languages.ts';
+import {
   chooseMatrix,
   covers,
   drawnLooks,
   floorLocales,
   meetsFloor,
+  runLocales,
 } from './commands/prototype/snapshot-matrix.ts';
 import { sceneCandidates } from './commands/prototype/snapshot-scene-inputs.ts';
 
@@ -27,15 +35,123 @@ const names = (looks: ReturnType<typeof drawnLooks>) =>
   looks.map(({ theme, mode, locale }) => `${theme.key}.${mode}.${locale}`);
 
 describe('the looks a run draws', () => {
-  it('draws exactly the floor by default: the product theme, light and dark, its languages and en-XA', () => {
+  it('draws exactly the floor by default: the product theme, light and dark, its first language and en-XA', () => {
     expect(names(drawnLooks({ ...run, matrix: 'floor' }))).toEqual([
       'neutral.light.en',
-      'neutral.light.es',
       'neutral.light.en-XA',
       'neutral.dark.en',
-      'neutral.dark.es',
       'neutral.dark.en-XA',
     ]);
+  });
+
+  // Nine languages, Japanese among them: 20 looks a scene before (9 + en-XA, light and dark).
+  const nine = ['en', 'es', 'fr', 'pt', 'tr', 'ru', 'ja', 'ko', 'zh'];
+  const many = { ...run, locales: runLocales(nine) };
+
+  it("draws a 9-language product's floor in its first language, en-XA and en-XC: 6 looks, not 20", () => {
+    expect(runLocales(nine)).toEqual([...nine, 'en-XA', 'ar-XB', 'en-XC']);
+    expect(names(drawnLooks({ ...many, matrix: 'floor' }, 'a'))).toEqual([
+      'neutral.light.en',
+      'neutral.light.en-XA',
+      'neutral.light.en-XC',
+      'neutral.dark.en',
+      'neutral.dark.en-XA',
+      'neutral.dark.en-XC',
+    ]);
+  });
+
+  it('adds a language whose catalog changed, for the scenes it reaches only', () => {
+    const files = new Map([
+      ['people', new Set(['/p/admin/src/i18n/people.ru.json', '/p/admin/src/People.tsx'])],
+      ['tasks', new Set(['/p/admin/src/Tasks.tsx'])],
+    ]);
+    const changed = ['/p/admin/src/i18n/people.ru.json', '/p/admin/src/Tasks.tsx'];
+    const changedLocales = languagesByScene(
+      [{ key: 'people' }, { key: 'tasks' }],
+      nine,
+      changed,
+      (key) => files.get(key),
+    );
+    expect(changedLocales).toEqual(new Map([['people', new Set(['ru'])]]));
+    const floor = { ...many, matrix: 'floor' as const, changedLocales };
+    expect(names(drawnLooks(floor, 'people'))).toEqual([
+      'neutral.light.en',
+      'neutral.light.ru',
+      'neutral.light.en-XA',
+      'neutral.light.en-XC',
+      'neutral.dark.en',
+      'neutral.dark.ru',
+      'neutral.dark.en-XA',
+      'neutral.dark.en-XC',
+    ]);
+    expect(drawnLooks(floor, 'tasks')).toHaveLength(6);
+    // A catalog no scene is known to load, a scene whose files aren't known, or Git unable to say:
+    // the language is drawn everywhere.
+    const elsewhere = ['/p/admin/src/i18n/ru.json'];
+    expect(languagesByScene([{ key: 'tasks' }], nine, elsewhere, (key) => files.get(key))).toEqual(
+      new Map([['tasks', new Set(['ru'])]]),
+    );
+    expect(languagesByScene([{ key: 'x' }], nine, changed, () => undefined)).toEqual(
+      new Map([['x', new Set(['ru'])]]),
+    );
+    expect(languagesByScene([{ key: 'x' }], ['en', 'ru'], undefined, () => undefined)).toEqual(
+      new Map([['x', new Set(['ru'])]]),
+    );
+    // No checkout or no last report to compare against: every language, known files or not.
+    const all = new Set(nine.slice(1));
+    const known = { files: (key: string) => files.get(key) };
+    expect(floorLanguages([{ key: 'people' }], nine, undefined, 'abc1234', known)).toEqual(
+      new Map([['people', all]]),
+    );
+    expect(floorLanguages([{ key: 'people' }], nine, '/p', undefined, known)).toEqual(
+      new Map([['people', all]]),
+    );
+    // The first language's catalog adds nothing: the floor draws it already.
+    expect(languagesByScene([{ key: 'x' }], nine, ['/p/en.ts'], () => undefined).size).toBe(0);
+  });
+
+  it('draws every language with --full, whatever changed', () => {
+    const full = drawnLooks({ ...many, matrix: 'full' }, 'a');
+    const neutral = full.filter(({ theme, mode }) => theme.key === 'neutral' && mode === 'light');
+    expect(neutral.map(({ locale }) => locale)).toEqual(runLocales(nine));
+    expect(full).toHaveLength(
+      run.looks.reduce((n, theme) => n + Object.keys(theme.color).length, 0) * 12,
+    );
+  });
+
+  it('lists the files changed since the last report with Git, committed, unsaved and new', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ape-languages-'));
+    try {
+      const git = (...args: string[]) =>
+        execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { cwd: dir });
+      const i18n = join(dir, 'admin', 'i18n');
+      mkdirSync(i18n, { recursive: true });
+      for (const name of ['ru.json', 'es.json', 'ja.json']) writeFileSync(join(i18n, name), '{}');
+      git('init', '-q');
+      git('add', '.');
+      git('commit', '-qm', 'one');
+      const base = git('rev-parse', 'HEAD').toString().trim();
+      writeFileSync(join(i18n, 'es.json'), '{"a":"b"}');
+      git('commit', '-qam', 'two');
+      writeFileSync(join(i18n, 'ru.json'), '{"a":"b"}');
+      writeFileSync(join(i18n, 'people.ko.json'), '{}');
+      const files = changedFiles(join(dir, 'admin'), base)?.sort();
+      expect(files).toEqual(
+        ['es.json', 'people.ko.json', 'ru.json'].map((name) => resolve(i18n, name)),
+      );
+      expect(changedFiles(dir, 'f'.repeat(40))).toBeUndefined();
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('names the language a catalog file holds, among the product’s', () => {
+    expect(catalogLanguage('/a/i18n/ru.json', nine)).toBe('ru');
+    expect(catalogLanguage('/a/i18n/people.ru.json', nine)).toBe('ru');
+    expect(catalogLanguage('/a/i18n/lang/ru.ts', nine)).toBe('ru');
+    expect(catalogLanguage('/a/i18n/pt-BR.json', ['en', 'pt-BR'])).toBe('pt-BR');
+    expect(catalogLanguage('/a/i18n/de.json', nine)).toBeUndefined();
+    expect(catalogLanguage('/a/src/index.ts', nine)).toBeUndefined();
   });
 
   it('draws every theme, mode and pseudo-locale with the full matrix (and when none is named)', () => {
@@ -49,9 +165,10 @@ describe('the looks a run draws', () => {
     expect(names(drawnLooks(run))).toEqual(every);
   });
 
-  it('gives a product with a right-to-left language ar-XB in its floor, and only then', () => {
-    expect(floorLocales(['ar', 'en', ...PSEUDO_LOCALES])).toEqual(['ar', 'en', 'en-XA', 'ar-XB']);
-    expect(floorLocales(['en', 'es', ...PSEUDO_LOCALES])).toEqual(['en', 'es', 'en-XA']);
+  it('gives a product with a right-to-left language ar-XB in its floor, and a CJK one en-XC', () => {
+    expect(floorLocales(['en', 'ar', ...PSEUDO_LOCALES])).toEqual(['en', 'en-XA', 'ar-XB']);
+    expect(floorLocales(['en', 'es', ...PSEUDO_LOCALES])).toEqual(['en', 'en-XA']);
+    expect(floorLocales(['es', 'ko'])).toEqual(['es', 'en-XA', 'en-XC']);
   });
 });
 

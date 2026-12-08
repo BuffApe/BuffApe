@@ -1,0 +1,17 @@
+{
+  "shell.notices.maintenance.title": "Yakında döneceğiz",
+  "shell.notices.maintenance.heading": "Bakım yapıyoruz",
+  "shell.notices.maintenance.soon": "Lütfen kısa süre sonra tekrar deneyin.",
+  "shell.notices.maintenance.backBy": "En geç şu saatte döneceğiz: {backBy}.",
+  "shell.notices.maintenance.checks": "Uygulama hazır olur olmaz kendiliğinden yeniden açılır.",
+  "shell.notices.maintenance.retry": "Tekrar deneyin",
+  "shell.notices.paused.title": "Duraklatıldı",
+  "shell.notices.paused.heading": "{name} şimdilik duraklatıldı",
+  "shell.notices.paused.body": "Hesabınızdaki biri bu profili duraklattı. Yeniden açmasını isteyin.",
+  "shell.notices.paused.other": "Başka bir profil seçin",
+  "shell.notices.staff.title": "Personel hesabı",
+  "shell.notices.staff.heading": "Personel olarak giriş yaptınız",
+  "shell.notices.staff.body": "{email}, bir üye hesabı değil, yönetim konsolu için bir personel hesabıdır. Uygulamayı kullanmak için çıkış yapın, sonra üye olarak giriş yapın.",
+  "shell.notices.staff.signOut": "Çıkış yap",
+  "shell.notices.staff.console": "Konsolu aç"
+}

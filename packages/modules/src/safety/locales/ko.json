@@ -1,0 +1,9 @@
+{
+  "safety.errors.flagDecided": "다른 사람이 이미 이 플래그를 결정했습니다. 다시 열어 처리 내용을 확인하세요.",
+  "safety.actions.decide_flag": "안전 플래그 결정",
+  "safety.notifications.page": "안전 호출",
+  "safety.page.title": "안전 플래그 {displayId}",
+  "safety.page.body": "심각도 {severity, select, high {높음} medium {중간} other {낮음}}. 콘솔에서 여세요.",
+  "safety.page.againTitle": "아직 열려 있음: {displayId}",
+  "safety.page.againBody": "{minutes, plural, other {#분}} 동안 아무도 열지 않았습니다."
+}

@@ -18,8 +18,10 @@ import {
   fromRoot,
   isShowcaseFile,
   loadShowcase,
+  loadTheme,
   screenFiles,
 } from './sources.ts';
+import { starterBrand } from './starter.ts';
 import { designState } from './state.ts';
 import { screenTells, themeFonts, unloadedFonts } from './tells.ts';
 import { hintLines } from './tells-text.ts';
@@ -223,6 +225,7 @@ async function designHints(root: string, sources: ReadonlyMap<string, string>): 
       tells.push(...unloadedFonts(fonts, [...sources.values(), ...extra], assets));
     }
     tells.push(...(await missingReferences(root)));
+    tells.push(...starterBrand(await loadTheme(root)));
     return hintLines(tells);
   } catch {
     // Advice is optional. Drop the entire scan if any of it fails.

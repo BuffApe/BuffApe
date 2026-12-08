@@ -172,6 +172,39 @@ export const planFactsSchema = z.object({
   themeColors: z.record(z.string(), z.string()).optional(),
   /** The brand fingerprint the card's themeColors were drawn with; the card sends it back with Approve (FU23). */
   themeFingerprint: z.string().optional(),
+  /** The product theme's own key: the look in `looks` it is, once one is picked. */
+  themeKey: z.string().optional(),
+  /** The Brand step's study of products like this one (design/references.md). */
+  study: z
+    .object({
+      /** The products it captured, by the folder their pictures are in. */
+      products: z.array(z.string()).max(40),
+      /** Products it skipped (closed to visits, behind a sign-in, or out of reach). */
+      skipped: z.number().int().min(0),
+      /** It wrote down what people expect, beside the pictures. */
+      learned: z.boolean(),
+    })
+    .optional(),
+  /** The Brand step's three looks of the product's own (design/looks.ts). */
+  looks: z
+    .array(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        /** The starter it extends: what approval names. */
+        base: z.string(),
+        line: z.string(),
+        voice: z.string(),
+        type: z.string(),
+        radius: z.number(),
+        /** brand-solid, brand-tint, surface-page and text-strong, in light mode. */
+        colors: z.record(z.string(), z.string()),
+        /** The JSON of its change from the starter, for the app to draw it before it is the theme. */
+        preview: z.string(),
+      }),
+    )
+    .max(3)
+    .optional(),
   /** The planning files Save this step would commit now (UX-008): changed or new, as the save itself picks them. */
   unsaved: z.array(z.string()).optional(),
 });

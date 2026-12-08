@@ -1,0 +1,9 @@
+{
+  "admin.menu.alerts.title": "アラート",
+  "admin.menu.alerts.urgent": "緊急アラート",
+  "admin.menu.alerts.urgentHelp": "何かが停止したとき、すぐにメールとプッシュで届き、復旧したときにもう一度届きます。",
+  "admin.menu.alerts.digest": "毎日のまとめ",
+  "admin.menu.alerts.digestHelp": "問題があった日に、その内容を 1 日 1 通のメールで届けます。",
+  "admin.menu.alerts.none": "アラートは届きません。状態画面ではすべて確認できます。",
+  "admin.menu.alerts.failed": "変更を保存できませんでした。もう一度試してください。"
+}

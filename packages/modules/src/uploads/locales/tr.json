@@ -1,0 +1,5 @@
+{
+  "uploads.errors.typeRefused": "Bu tür bir dosya buraya yüklenemez.",
+  "uploads.errors.tooLarge": "Bu dosya çok büyük: en fazla {maxMb, number} MB olabilir.",
+  "uploads.errors.notReady": "Bu dosya henüz hazır değil."
+}

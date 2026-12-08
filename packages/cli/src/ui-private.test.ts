@@ -136,6 +136,7 @@ describe('private studio reads', () => {
       '/api/comments': 'own',
       '/api/chats': 'read:chats',
       '/api/chats/:id': 'read:chats',
+      '/api/studio/sources': 'read:chats',
     });
     expect(routes.find((route) => route.path === '/api/prototype/scenes')).toMatchObject({
       right: 'build',

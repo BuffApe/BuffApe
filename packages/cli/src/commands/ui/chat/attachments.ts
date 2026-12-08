@@ -44,9 +44,17 @@ export async function readSendBody({ req, body: read }: UiRequest) {
 
 export function withTranscripts(text: string, attachments: readonly Attachment[]): string {
   const transcripts = attachments.filter((item) => item.kind === 'transcript');
+  // Files brought into plan/sources/ by the sources route: the turn names them to the agent.
+  // One line each: a path holding a line break or another control character is left out.
+  const sources = attachments
+    .flatMap((item) => (item.kind === 'sources' ? item.paths : []))
+    .filter((path) => ![...path].some((char) => char.charCodeAt(0) < 32));
   return [
     text,
     ...transcripts.map(({ text }) => `${t('chat.transcript')}\n${text.replace(/^/gm, '> ')}`),
+    ...(sources.length
+      ? [`${t('chat.sources')}\n${sources.map((path) => `- plan/sources/${path}`).join('\n')}`]
+      : []),
   ].join('\n\n');
 }
 

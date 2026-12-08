@@ -1,0 +1,21 @@
+{
+  "admin.people.tabs.devices": "设备",
+  "admin.devices.sub": "成员以个人资料模式设置的设备。每台设备只能以所列个人资料的身份操作；移除后立即停止。",
+  "admin.devices.listLabel": "个人资料模式设备",
+  "admin.devices.cols.device": "设备",
+  "admin.devices.cols.profiles": "可代表",
+  "admin.devices.cols.paired": "设置时间",
+  "admin.devices.cols.lastSeen": "上次使用",
+  "admin.devices.cols.action": "操作",
+  "admin.devices.pairedBy": "设置人：{name}",
+  "admin.devices.notUsed": "尚未使用",
+  "admin.devices.remove": "移除",
+  "admin.devices.removeNamed": "移除 {name}",
+  "admin.devices.empty": "没有个人资料模式设备。成员需在该设备上的应用中设置。",
+  "admin.devices.confirm.title": "移除 {name}？",
+  "admin.devices.confirm.stops": "{name} 立即停止工作：它的下一个请求会被拒绝。",
+  "admin.devices.confirm.profiles": "它将不能再以 {profiles} 的身份操作。",
+  "admin.devices.confirm.live": "它上面打开的实时会话会在下次重连时结束，最多几分钟。",
+  "admin.devices.confirm.undo": "成员可以在应用中重新设置它。",
+  "admin.devices.confirm.done": "{name} 已移除。"
+}

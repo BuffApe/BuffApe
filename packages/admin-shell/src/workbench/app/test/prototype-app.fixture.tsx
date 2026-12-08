@@ -5,14 +5,14 @@ import { PlaygroundHome } from '../../../../../../apps/playground/prototype/home
 import { PrototypeHomeRoute } from '../../../../../app-shell/src/prototype/home.tsx';
 import type { PrototypeJourney } from '../../../../../app-shell/src/prototype/home-types.ts';
 import { configureThemes } from '../../../../../app-shell/src/themes.ts';
-import activityEn from '../../../../../cli/templates/product/apps/app/src/i18n/activity.en.ts';
-import activityEs from '../../../../../cli/templates/product/apps/app/src/i18n/activity.es.json' with {
+// The template is English only; the example's Spanish lets the browser tests switch language.
+import es from '../../../../../cli/templates/example/apps/app/src/i18n/es.json' with {
   type: 'json',
 };
-import en from '../../../../../cli/templates/product/apps/app/src/i18n/en.ts';
-import es from '../../../../../cli/templates/product/apps/app/src/i18n/es.json' with {
-  type: 'json',
-};
+import {
+  activity,
+  messages,
+} from '../../../../../cli/templates/product/apps/app/src/i18n/catalogs.gen.ts';
 import type { State } from '../../../../../cli/templates/product/prototype/seeds.ts';
 import { seed, states } from '../../../../../cli/templates/product/prototype/seeds.ts';
 import type {
@@ -27,10 +27,7 @@ import {
 
 configureThemes(themes.neutral, { dev: true });
 const query = new URLSearchParams(location.search);
-const catalogs = [
-  { en, es },
-  { en: activityEn, es: activityEs },
-];
+const catalogs = [{ ...messages, es }, activity];
 declare global {
   interface Window {
     pr1Journeys: readonly PrototypeJourney<State, ScreenName, Action>[];

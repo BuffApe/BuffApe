@@ -1,0 +1,17 @@
+{
+  "host.actions.read_settings": "Прочитать настройки службы хоста",
+  "host.actions.propose_settings": "Изменить настройки службы хоста",
+  "host.effects.plain": "{service}.{field}: было {was}, станет {value}.",
+  "host.effects.plainNew": "{service}.{field}: не задано, станет {value}.",
+  "host.effects.reference": "{service}.{field} использует секрет хоста {ref}.",
+  "host.effects.secretMoves": "Сохранённое значение {service}.{field} остаётся и будет отправлено на новый сервер {server}.",
+  "host.effects.secretMovesUnencrypted": "Сохранённое значение {service}.{field} остаётся и будет отправлено на новый сервер {server} без шифрования.",
+  "host.effects.secretMovesSettings": "Сохранённое значение {service}.{field} остаётся и будет отправлено вместе с новыми настройками.",
+  "host.effects.secretMovesSettingsUnencrypted": "Сохранённое значение {service}.{field} остаётся и будет отправлено вместе с новыми настройками без шифрования.",
+  "host.errors.keyInvalid": "Этот ключ хоста здесь не работает.",
+  "host.errors.fieldClosed": "Хосту нельзя читать или изменять {field}.",
+  "host.errors.secretLiteral": "Предлагайте {field} как ссылку на секрет хоста, а не его значение.",
+  "host.errors.referencePlain": "{field} не является секретом: предложите его значение, а не ссылку.",
+  "host.errors.valueUnsafe": "{field} содержит управляющий, направляющий или невидимый символ: предложите значение без него.",
+  "host.errors.nothingProposed": "Предложите хотя бы одно поле."
+}

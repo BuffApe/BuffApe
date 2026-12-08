@@ -1,0 +1,9 @@
+{
+  "automation.actions.set_dial": "Choisir comment une action s’exécute",
+  "automation.actions.approve_draft": "Approuver un brouillon en attente",
+  "automation.actions.reject_draft": "Refuser un brouillon en attente",
+  "automation.notifications.weeklySummary": "Le résumé hebdomadaire",
+  "automation.switches.automation.draft_conversation": "Rédige la prochaine réponse de l’entreprise dans une conversation à partir de son guide d’assistance, dans la langue du contact, pour qu’une personne la modifie et l’envoie.",
+  "automation.switches.support.draft_reply": "Rédige la réponse à un signalement dans Assistance à partir du guide d’assistance du produit, dans la langue de son auteur. Elle attend dans les brouillons IA qu’une personne la modifie et l’envoie.",
+  "automation.switches.ops.weekly_summary": "Rédige le résumé hebdomadaire pour le propriétaire à partir des chiffres de la semaine dernière, une page par langue des propriétaires. Si cet usage est désactivé, le résumé se limite aux chiffres."
+}

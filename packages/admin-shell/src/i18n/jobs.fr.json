@@ -1,0 +1,22 @@
+{
+  "admin.jobs.title": "Tâches en échec",
+  "admin.jobs.sub": "Travail que le serveur fait en arrière-plan et qui a échoué après ses nouvelles tentatives. Relancez-en un une fois sa cause corrigée, ou abandonnez-le.",
+  "admin.jobs.keep": "Une tâche en échec attend ici {days, number} jours après sa dernière tentative, puis elle est abandonnée. Elle part plus tôt si les données de la personne qu'elle concerne sont supprimées.",
+  "admin.jobs.cols.job": "Tâche",
+  "admin.jobs.cols.error": "Dernière erreur",
+  "admin.jobs.cols.failed": "Échec",
+  "admin.jobs.cols.decide": "Décider",
+  "admin.jobs.tries": "{count, plural, one {Lancée # fois} other {Lancée # fois}}",
+  "admin.jobs.noError": "Aucune erreur n'a été enregistrée.",
+  "admin.jobs.dropsOn": "Abandonnée le {date}",
+  "admin.jobs.retry": "Relancer",
+  "admin.jobs.retryNamed": "Relancer {name}",
+  "admin.jobs.drop": "Abandonner",
+  "admin.jobs.dropNamed": "Abandonner {name}",
+  "admin.jobs.empty": "Aucune tâche n'a échoué. Chacune s'est terminée, ou est encore en cours de nouvelle tentative.",
+  "admin.jobs.ask.retry.title": "Relancer {name} ?",
+  "admin.jobs.ask.retry.change": "Elle s'exécute maintenant, avec ses tentatives remises à zéro. Si elle échoue encore, elle revient ici.",
+  "admin.jobs.ask.drop.title": "Abandonner {name} ?",
+  "admin.jobs.ask.drop.change": "Elle ne s'exécute jamais, et quitte cette liste.",
+  "admin.jobs.ask.drop.undo": "Impossible d'annuler : ce qu'elle aurait fait n'a pas lieu."
+}

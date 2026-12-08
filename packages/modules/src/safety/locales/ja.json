@@ -1,0 +1,9 @@
+{
+  "safety.errors.flagDecided": "このフラグはすでにだれかが判断しました。もう一度開いて経緯を確認してください。",
+  "safety.actions.decide_flag": "安全フラグを判断",
+  "safety.notifications.page": "安全に関する呼び出し",
+  "safety.page.title": "安全フラグ {displayId}",
+  "safety.page.body": "重大度：{severity, select, high {高} medium {中} other {低}}。コンソールで開いてください。",
+  "safety.page.againTitle": "未対応：{displayId}",
+  "safety.page.againBody": "{minutes, plural, other {# 分}}間、だれも開いていません。"
+}

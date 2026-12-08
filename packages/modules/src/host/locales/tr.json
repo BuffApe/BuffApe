@@ -1,0 +1,17 @@
+{
+  "host.actions.read_settings": "Barındırma hizmetinin ayarlarını oku",
+  "host.actions.propose_settings": "Barındırma hizmetinin ayarlarını değiştir",
+  "host.effects.plain": "{service}.{field} değeri {was} idi, {value} olur.",
+  "host.effects.plainNew": "{service}.{field} ayarlanmamıştı, {value} olur.",
+  "host.effects.reference": "{service}.{field}, barındırıcının {ref} gizli anahtarını kullanır.",
+  "host.effects.secretMoves": "Kaydedilmiş {service}.{field} kalır ve yeni sunucuya ({server}) gönderilir.",
+  "host.effects.secretMovesUnencrypted": "Kaydedilmiş {service}.{field} kalır ve yeni sunucuya ({server}) şifrelenmeden gönderilir.",
+  "host.effects.secretMovesSettings": "Kaydedilmiş {service}.{field} kalır ve yeni ayarlarla birlikte gönderilir.",
+  "host.effects.secretMovesSettingsUnencrypted": "Kaydedilmiş {service}.{field} kalır ve yeni ayarlarla birlikte şifrelenmeden gönderilir.",
+  "host.errors.keyInvalid": "Bu barındırıcı anahtarı burada çalışmıyor.",
+  "host.errors.fieldClosed": "Barındırıcı {field} alanını okuyamaz veya değiştiremez.",
+  "host.errors.secretLiteral": "{field} alanını, değerini değil, barındırıcının gizli anahtarına bir başvuru olarak önerin.",
+  "host.errors.referencePlain": "{field} gizli bir değer değil: başvuruyu değil, değerini önerin.",
+  "host.errors.valueUnsafe": "{field} bir denetim, yön veya görünmez karakter içeriyor: bu karakter olmadan önerin.",
+  "host.errors.nothingProposed": "En az bir alan önerin."
+}

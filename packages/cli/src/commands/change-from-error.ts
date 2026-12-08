@@ -60,7 +60,7 @@ export function fixChangeText(id: string, g: ErrorGroupRow): string {
     type: 'fix',
     error: g.id,
     touches: {},
-    doneWhen: ['pnpm verify'],
+    doneWhen: ['pnpm check'],
   };
   const frames = topFrames(g.stack ?? undefined);
   const release = (r: string | null) => (r ? ` (release ${r})` : '');

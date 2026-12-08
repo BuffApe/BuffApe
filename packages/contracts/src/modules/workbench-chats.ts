@@ -191,11 +191,55 @@ export const attachmentSchema = z.discriminatedUnion('kind', [
       .refine((data) => data.length % 4 === 0),
   }),
   z.object({ kind: z.literal('transcript'), text: z.string().min(1).max(20_000) }),
+  /** Files already brought into plan/sources/ (sourcesBody): the turn names them to the agent. */
+  z.object({
+    kind: z.literal('sources'),
+    paths: z.array(z.string().min(1).max(500)).min(1).max(200),
+  }),
 ]);
 export type Attachment = z.infer<typeof attachmentSchema>;
+/**
+ * Files a person drops or picks in the planning chat, for plan/sources/: each path inside that
+ * folder and its bytes in base64. The server applies the caps (200 files, 50 MB in the folder).
+ */
+/** The caps of a product's plan/sources/, what is already there included: the CLI and the studio read these. */
+export const SOURCES_MAX_FILES = 200;
+export const SOURCES_MAX_BYTES = 50 * 1024 * 1024;
+export const sourcesBody = z
+  .object({
+    files: z
+      .array(
+        z
+          .object({
+            path: z.string().min(1).max(500),
+            data: z
+              .string()
+              .max(70 * 1024 * 1024)
+              .regex(/^[A-Za-z0-9+/]*={0,2}$/),
+          })
+          .strict(),
+      )
+      .min(1)
+      .max(200),
+    /** Files (paths as given) to copy without the lines that look like secrets, instead of refusing. */
+    cut: z.array(z.string().min(1).max(500)).max(200).optional(),
+  })
+  .strict();
+export const sourcesAnswer = z.object({
+  added: z.array(z.string()),
+  kept: z.array(z.string()),
+  skipped: z.array(z.string()),
+});
+export type SourcesAnswer = z.infer<typeof sourcesAnswer>;
 export const sendBody = z.object({
   text: z.string().min(1).max(20_000),
   attachments: z.array(attachmentSchema).max(8).optional(),
+  /** The language the person reads the studio in (`ja`, `pt-BR`): the agent answers in it. */
+  locale: z
+    .string()
+    .regex(/^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/)
+    .max(35)
+    .optional(),
 });
 export const stopBody = z.object({ confirm: z.boolean().optional() });
 export const stopAnswer = z.object({ ok: z.literal(true), confirmation: z.string().optional() });

@@ -1,0 +1,21 @@
+{
+  "admin.people.tabs.devices": "Cihazlar",
+  "admin.devices.sub": "Bir üyenin profil modunda kurduğu cihazlar. Her biri yalnızca listelenen profiller adına davranır; kaldırmak onu hemen durdurur.",
+  "admin.devices.listLabel": "Profil modundaki cihazlar",
+  "admin.devices.cols.device": "Cihaz",
+  "admin.devices.cols.profiles": "Kimin adına",
+  "admin.devices.cols.paired": "Kurulum",
+  "admin.devices.cols.lastSeen": "Son kullanım",
+  "admin.devices.cols.action": "Eylem",
+  "admin.devices.pairedBy": "Kuran: {name}",
+  "admin.devices.notUsed": "Henüz kullanılmadı",
+  "admin.devices.remove": "Kaldırın",
+  "admin.devices.removeNamed": "Kaldırın: {name}",
+  "admin.devices.empty": "Profil modunda cihaz yok. Bir üye bunu uygulamada, o cihazda kurar.",
+  "admin.devices.confirm.title": "Kaldırılsın mı: {name}?",
+  "admin.devices.confirm.stops": "{name} hemen çalışmayı durdurur: bir sonraki isteği reddedilir.",
+  "admin.devices.confirm.profiles": "Artık şu profiller adına davranamaz: {profiles}.",
+  "admin.devices.confirm.live": "Üzerinde açık olan canlı oturum, birkaç dakika içinde yeniden bağlandığında sona erer.",
+  "admin.devices.confirm.undo": "Bir üye onu uygulamada yeniden kurabilir.",
+  "admin.devices.confirm.done": "Kaldırıldı: {name}."
+}

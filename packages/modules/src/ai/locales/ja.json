@@ -1,0 +1,12 @@
+{
+  "ai.actions.save_profile_draft": "AI プロファイルの下書きを保存",
+  "ai.actions.discard_profile_draft": "AI プロファイルの下書きを破棄",
+  "ai.actions.start_replay": "AI プロファイルの下書きを公開中のバージョンと比較",
+  "ai.actions.publish_profile": "AI プロファイルを公開",
+  "ai.actions.roll_back_profile": "以前の AI プロファイルに戻す",
+  "ai.errors.profileRefused": "このプロファイルは、ここではこの用途に使えません。各モデルがそのクラスで承認され、設定されているか確認してください。",
+  "ai.errors.replayNeeded": "先に下書きを公開中のバージョンと比較してください。モデル、選び方、または指示が変わっています。",
+  "ai.errors.draftUnchanged": "下書きは公開中のバージョンと同じです。",
+  "ai.errors.replayNoCases": "比較できるものがありません。使える記録済みの呼び出しも、この言語のテストセットもありません。",
+  "ai.errors.rollBackStale": "このページを開いた後に、別のものが公開されました。履歴をもう一度開いてください。"
+}

@@ -1,0 +1,9 @@
+{
+  "safety.errors.flagDecided": "Bu işaret hakkında biri zaten karar verdi. Nasıl karar verildiğini görmek için yeniden açın.",
+  "safety.actions.decide_flag": "Bir güvenlik işareti hakkında karar ver",
+  "safety.notifications.page": "Güvenlik çağrıları",
+  "safety.page.title": "Güvenlik işareti {displayId}",
+  "safety.page.body": "{severity, select, high {Yüksek} medium {Orta} other {Düşük}} önem. Konsolda açın.",
+  "safety.page.againTitle": "Hâlâ açık: {displayId}",
+  "safety.page.againBody": "{minutes, plural, one {# dakikadır} other {# dakikadır}} kimse açmadı."
+}

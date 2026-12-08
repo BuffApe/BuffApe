@@ -1,0 +1,9 @@
+{
+  "automation.actions.set_dial": "Escolher como uma ação é executada",
+  "automation.actions.approve_draft": "Aprovar um rascunho pendente",
+  "automation.actions.reject_draft": "Recusar um rascunho pendente",
+  "automation.notifications.weeklySummary": "O resumo semanal",
+  "automation.switches.automation.draft_conversation": "Rascunha a próxima resposta da empresa numa conversa a partir do playbook de suporte, no idioma do contato, para uma pessoa editar e enviar.",
+  "automation.switches.support.draft_reply": "Rascunha a resposta a um relato em Suporte a partir do playbook de suporte do produto, no idioma de quem relatou. Ela aguarda em Rascunhos de IA para uma pessoa editar e enviar.",
+  "automation.switches.ops.weekly_summary": "Escreve o resumo semanal para o proprietário a partir dos números da última semana, uma página por idioma de proprietário. Com o propósito desativado, o resumo traz só os números."
+}

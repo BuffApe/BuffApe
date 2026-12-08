@@ -1,0 +1,10 @@
+{
+  "extension.diagnostics.label": "Расширение \"{key}\"{packageName}",
+  "extension.offers.route": "Предложение \"{key}\" ({method} {path}) {rules}",
+  "extension.offers.unknown": "Предложение \"{key}\" должно указывать один из своих маршрутов",
+  "extension.offers.action": "должно объявлять действие для записи",
+  "extension.offers.description": "должно объявлять описание для ИИ",
+  "extension.offers.descriptionLength": "должно описывать, что делает маршрут, не менее чем в {minimum, number} символах помимо метода и пути",
+  "extension.offers.carries": "должно объявлять carries для маршрута отправки (укажите [], если их нет)",
+  "extension.uses.own": "\"{key}\" в uses должно указывать маршрут из другого пакета"
+}

@@ -136,8 +136,7 @@ describe('the buffcore marketplace plugin', () => {
     write(
       root,
       'packages/cli/dist/commands/ui/page.js',
-      "export const builtPage = (folder) => folder + '/dist/ui/page.js';\n" +
-        "export const bundlePage = async () => '// fixture page';\n",
+      'export const writeBuiltPage = async () => {};\n',
     );
     run(root, 'bundle.mjs');
     expect(tree(join(root, 'packages/cli/skills'))).toEqual(tree(join(plugin, 'skills')));

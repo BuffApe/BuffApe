@@ -14,6 +14,7 @@ export {
   themeFontFiles,
 } from './font-files.ts';
 export { cssFontFamily, isSystemFont } from './fonts.ts';
+export { applyLookChange, type LookChange, lookChange } from './look.ts';
 export { toCss } from './outputs/css.ts';
 export { type NativeTheme, scaleNative, toNative } from './outputs/native.ts';
 export * from './semantic.ts';

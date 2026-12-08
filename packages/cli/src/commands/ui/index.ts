@@ -3,7 +3,7 @@
 // that carries a token made for this run.
 import { spawn } from 'node:child_process';
 import type { Server } from 'node:http';
-import { createI18n } from '@buffcore/i18n';
+import { CONSOLE_LANGUAGES, type ConsoleLanguage, createI18n, fileCode } from '@buffcore/i18n';
 import { type Command, InvalidArgumentError } from 'commander';
 import { findRoot, loadEnv, loadProduct } from '../../project.ts';
 import { startSweeps } from '../worktree-sweep.ts';
@@ -44,8 +44,11 @@ export interface UiOptions {
   lang?: string;
 }
 
-function uiLocale(value: string): 'en' | 'es' {
-  if (value === 'en' || value === 'es') return value;
+/** `--lang`: one of the studio's nine languages, `zh-CN` and `pt-BR` naming the `zh` and `pt` files. */
+export function uiLocale(value: string): ConsoleLanguage {
+  const code = fileCode(value);
+  const nine: readonly string[] = CONSOLE_LANGUAGES;
+  if (nine.includes(code)) return code as ConsoleLanguage;
   throw new InvalidArgumentError(t('ui.lang.invalid'));
 }
 
@@ -82,7 +85,8 @@ export async function ui(options: UiOptions): Promise<void> {
   const port = options.port ? Number(options.port) : defaultStudioPort(env.APE_API_PORT);
   const token = newToken();
   const code = localCode((event) => console.log(t(`ui.code.${event}`, undefined, locale)));
-  const migrations = new TurnMigrations(root, env, locale);
+  // The terminal speaks English and Spanish; the studio any of the nine.
+  const migrations = new TurnMigrations(root, env, locale && (locale === 'es' ? 'es' : 'en'));
   const fresh = new FreshLooks(root, agentStart(root, agentEnvironment));
   const chats = new ChatEngine(root, { environment: agentEnvironment, migrations, fresh });
   await chats.ready;
@@ -168,7 +172,7 @@ async function openStudio(
   if (options.open !== false) openBrowser(url);
 }
 
-/** `ape ui [--port <n>] [--no-open] [--lang <en|es>]` on the CLI's program. */
+/** `ape ui [--port <n>] [--no-open] [--lang <code>]` on the CLI's program. */
 export function addUiCommand(program: Command): void {
   program
     .command('ui')
@@ -176,6 +180,6 @@ export function addUiCommand(program: Command): void {
     .option('--port <n>', t('ui.port'))
     .option('--no-open', t('ui.noOpen'))
     .option('--studio', t('ui.studio.noop'))
-    .option('--lang <en|es>', t('ui.lang'), uiLocale)
+    .option('--lang <code>', t('ui.lang'), uiLocale)
     .action((options: UiOptions) => ui(options));
 }

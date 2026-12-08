@@ -22,6 +22,7 @@ const CODING = [
   'pnpm ape migrate create:*',
   'pnpm ape migrate down:*',
   'pnpm ape change trailers:*',
+  'pnpm check:*',
   'pnpm test:*',
   'pnpm typecheck:*',
   'pnpm lint:*',
@@ -143,8 +144,13 @@ it.each(['coding', 'tests', 'fixes'] as const)(
     expect(input).toContain('run `pnpm ape prototype data --check --change <id>`');
     expect(input).toContain('Autopilot:');
     expect(input).toContain(
-      'Run `pnpm typecheck`, `pnpm lint`, `pnpm verify` and `pnpm test` in the foreground without output redirects or Monitor.',
+      'Run `pnpm check`, `pnpm typecheck`, `pnpm lint`, `pnpm verify` and `pnpm test` in the foreground without output redirects or Monitor.',
     );
+    expect(input).toContain(
+      'While you work, run `pnpm check`: it checks what this change touched, reusing saved results. `pnpm verify` is the full check, run before a ship.',
+    );
+    expect(input).not.toContain('--force');
+    expect(rules).toContain('Bash(pnpm check:*)');
     expect(input).toContain(ADD);
   },
 );

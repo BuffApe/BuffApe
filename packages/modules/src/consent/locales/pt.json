@@ -1,0 +1,13 @@
+{
+  "consent.errors.kindUnknown": "Não existe consentimento desse tipo.",
+  "consent.errors.profileNeeded": "Escolha para quem é este consentimento.",
+  "consent.errors.profileUnexpected": "Este consentimento é para a conta toda, não para um perfil.",
+  "consent.errors.methodRefused": "Essa forma de verificação não é aceita para este consentimento.",
+  "consent.errors.textUnavailable": "Este texto ainda não está disponível nesse idioma.",
+  "consent.errors.textChanged": "O texto mudou desde que você o abriu. Leia a nova versão e concorde de novo.",
+  "consent.errors.alreadyGiven": "Este consentimento já foi dado.",
+  "consent.errors.alreadyWithdrawn": "Este consentimento já foi retirado.",
+  "consent.errors.notVerified": "A verificação não passou. Tente de novo ou escolha outra forma.",
+  "consent.errors.required": "Isso precisa primeiro do consentimento da conta.",
+  "consent.errors.profileRequired": "Este perfil precisa primeiro do consentimento da conta."
+}

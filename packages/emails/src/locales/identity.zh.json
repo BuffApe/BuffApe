@@ -1,0 +1,20 @@
+{
+  "emails.signInCode.subject": "{code} 是您的 {product} 验证码",
+  "emails.signInCode.intro": "请使用此验证码继续：",
+  "emails.signInCode.expires": "有效期为 {minutes, plural, other {# 分钟}}。",
+  "emails.signInCode.ignore": "如果您没有请求此验证码，可以忽略这封电子邮件。",
+  "emails.newDeviceCode.subject": "{code} 用于确认您在 {product} 上的新设备",
+  "emails.newDeviceCode.intro": "有人使用您的密码从一台新设备登录了 {product}。如果是您本人，请使用此验证码确认该设备：",
+  "emails.newDeviceCode.device": "设备：{name}。",
+  "emails.newDeviceCode.notYou": "如果不是您本人，说明有人知道您的密码：请立即更改。没有此验证码，对方无法登录。",
+  "emails.accountExists.subject": "您已经有 {product} 账户",
+  "emails.accountExists.intro": "有人刚刚尝试使用此电子邮件地址创建 {product} 账户，但该地址已有账户。",
+  "emails.accountExists.signIn": "如果是您本人，请使用密码登录。忘记密码了？请在登录页面选择“忘记密码？”。",
+  "emails.accountExists.notYou": "如果不是您本人，可以忽略这封电子邮件，没有任何更改。",
+  "emails.accountInvite.subject": "您收到了加入 {product} 的邀请",
+  "emails.accountInvite.intro": "您被邀请加入 {product} 中的一个账户。请登录，或免费注册并保留您自己的账户，然后接受邀请。",
+  "emails.accountInvite.open": "在此接受邀请：{link}",
+  "emails.accountInvite.token": "或使用此邀请令牌接受：",
+  "emails.accountInvite.expires": "请在 {at}（UTC）之前接受。",
+  "emails.accountInvite.ignore": "如果您没有预期收到此邀请，可以忽略这封电子邮件。"
+}

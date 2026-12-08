@@ -1,0 +1,17 @@
+{
+  "shell.notices.maintenance.title": "Bientôt de retour",
+  "shell.notices.maintenance.heading": "Nous effectuons une maintenance",
+  "shell.notices.maintenance.soon": "Veuillez réessayer dans un moment.",
+  "shell.notices.maintenance.backBy": "Nous serons de retour d’ici {backBy}.",
+  "shell.notices.maintenance.checks": "L’app se rouvre d’elle-même dès qu’elle est prête.",
+  "shell.notices.maintenance.retry": "Réessayer",
+  "shell.notices.paused.title": "En pause",
+  "shell.notices.paused.heading": "{name} est en pause pour le moment",
+  "shell.notices.paused.body": "Une personne de votre compte a mis ce profil en pause. Demandez-lui de le réactiver.",
+  "shell.notices.paused.other": "Choisir un autre profil",
+  "shell.notices.staff.title": "Compte d’équipe",
+  "shell.notices.staff.heading": "Vous êtes connecté en tant que membre de l’équipe",
+  "shell.notices.staff.body": "{email} est un compte d’équipe pour la console d’administration, pas un compte de membre. Déconnectez-vous, puis connectez-vous en tant que membre pour utiliser l’app.",
+  "shell.notices.staff.signOut": "Se déconnecter",
+  "shell.notices.staff.console": "Ouvrir la console"
+}

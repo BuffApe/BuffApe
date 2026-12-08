@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { StudioRoot } from './mount.tsx';
 
@@ -21,13 +21,15 @@ describe('the studio language', () => {
   });
 
   it.each([
-    [['fr-FR', 'es-MX'], 'es', /casi siempre porque/],
+    [['de-DE', 'es-MX'], 'es', /casi siempre porque/],
+    // French is one of the studio's languages; until its strings exist it reads in English.
+    [['fr-FR', 'es-MX'], 'fr', /usually because/],
     [['en-GB'], 'en', /usually because/],
   ])('without a locale uses browser languages %j', async (languages, locale, text) => {
     vi.spyOn(navigator, 'languages', 'get').mockReturnValue(languages);
     render(<StudioRoot token="t" fetch={fetch} />);
     expect(await screen.findByText(text)).toBeTruthy();
-    expect(document.documentElement.lang).toBe(locale);
+    await waitFor(() => expect(document.documentElement.lang).toBe(locale));
   });
 
   it('follows a host changing its explicit locale', async () => {

@@ -1,0 +1,8 @@
+{
+  "privacy.actions.request_export": "Bir hesabın veri dışa aktarımını iste",
+  "privacy.actions.request_deletion": "Bir hesabın veya profilin silinmesini iste",
+  "privacy.actions.cancel_deletion": "Bekleyen bir silme işlemini iptal et",
+  "privacy.errors.notCancellable": "Yalnızca hâlâ bekleyen bir silme işlemi iptal edilebilir.",
+  "privacy.errors.exportNotReady": "Bu dışa aktarım henüz hazır değil.",
+  "privacy.errors.exportExpired": "Bu dışa aktarımın süresi doldu. Yenisini isteyin."
+}

@@ -1,0 +1,21 @@
+{
+  "admin.people.tabs.devices": "Устройства",
+  "admin.devices.sub": "Устройства, которые участник настроил в режиме профиля. Каждое действует только как указанные профили; удаление сразу его останавливает.",
+  "admin.devices.listLabel": "Устройства в режиме профиля",
+  "admin.devices.cols.device": "Устройство",
+  "admin.devices.cols.profiles": "Может действовать как",
+  "admin.devices.cols.paired": "Настроено",
+  "admin.devices.cols.lastSeen": "Использовалось",
+  "admin.devices.cols.action": "Действие",
+  "admin.devices.pairedBy": "кем: {name}",
+  "admin.devices.notUsed": "Ещё не использовалось",
+  "admin.devices.remove": "Удалить",
+  "admin.devices.removeNamed": "Удалить: {name}",
+  "admin.devices.empty": "Устройств в режиме профиля нет. Участник настраивает его в приложении на самом устройстве.",
+  "admin.devices.confirm.title": "Удалить «{name}»?",
+  "admin.devices.confirm.stops": "«{name}» сразу перестаёт работать: следующий запрос будет отклонён.",
+  "admin.devices.confirm.profiles": "Оно больше не сможет действовать как {profiles}.",
+  "admin.devices.confirm.live": "Открытая на нём живая сессия завершится при следующем переподключении, в течение нескольких минут.",
+  "admin.devices.confirm.undo": "Участник может снова настроить его в приложении.",
+  "admin.devices.confirm.done": "«{name}» удалено."
+}

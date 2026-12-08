@@ -1,0 +1,12 @@
+{
+  "feedback.admin.rail": "Feedback",
+  "feedback.admin.title": "Feedback",
+  "feedback.admin.listLabel": "Feedback dos membros",
+  "feedback.admin.cols.sent": "Enviado",
+  "feedback.admin.cols.text": "Feedback",
+  "feedback.admin.cols.status": "Status",
+  "feedback.admin.open": "Aberto",
+  "feedback.admin.closed": "Fechado",
+  "feedback.admin.close": "Fechar",
+  "feedback.admin.empty": "Nenhum feedback ainda."
+}

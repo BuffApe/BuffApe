@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { extendTheme } from './extend.ts';
-import { colorTokens, numberTokens, shadowTokens, themes } from './index.ts';
+import {
+  colorTokens,
+  fallbackOrder,
+  numberTokens,
+  scripts,
+  shadowTokens,
+  themes,
+} from './index.ts';
 import { toCss } from './outputs/css.ts';
 import { scaleNative, toNative } from './outputs/native.ts';
 import type { Theme } from './theme.ts';
@@ -49,11 +56,42 @@ describe('toCss', () => {
     expect(root).toContain('--motion-distance: 1;');
     expect(root).toContain('--ease-standard: cubic-bezier(0.2, 0, 0, 1);');
     expect(root).toContain(
-      '--font-body: "Public Sans", "Noto Sans", "Noto Sans Ethiopic", "Noto Sans SC", "Noto Sans KR", "Noto Sans Arabic", system-ui, sans-serif;',
+      '--font-body: "Public Sans", "Noto Sans", "Noto Sans Ethiopic", "Noto Sans SC", "Noto Sans KR", "Noto Sans JP", "Noto Sans Arabic", system-ui, sans-serif;',
     );
     expect(root).toContain(
       '--font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;',
     );
+  });
+
+  it("puts the reader's own Chinese, Japanese or Korean face first", () => {
+    const css = toCss(themes.neutral);
+    const block = (selector: string) => css.slice(css.indexOf(`${selector} {`)).split('}')[0];
+    expect(block(':root:lang(ja)')).toContain(
+      '--font-body: "Public Sans", "Noto Sans", "Noto Sans Ethiopic", "Noto Sans JP", "Noto Sans SC", "Noto Sans KR", "Noto Sans Arabic", system-ui, sans-serif;',
+    );
+    expect(block(':root:lang(ko)')).toContain(
+      '--font-display: "Public Sans", "Noto Sans", "Noto Sans Ethiopic", "Noto Sans KR", "Noto Sans SC", "Noto Sans JP", "Noto Sans Arabic", system-ui, sans-serif;',
+    );
+    // Chinese and every other language read the default order: no rule of their own.
+    expect(css).not.toContain(':lang(zh)');
+    expect(fallbackOrder('zh-CN')).toEqual([...scripts]);
+    expect(fallbackOrder('ru')).toEqual([...scripts]);
+    expect(fallbackOrder('ja')).toEqual([
+      'latin',
+      'ethiopic',
+      'japanese',
+      'chinese',
+      'korean',
+      'arabic',
+    ]);
+    expect(fallbackOrder('ko-KR')).toEqual([
+      'latin',
+      'ethiopic',
+      'korean',
+      'chinese',
+      'japanese',
+      'arabic',
+    ]);
   });
 
   it('follows the device dark setting and reduced motion', () => {

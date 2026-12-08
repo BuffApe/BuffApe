@@ -1,0 +1,20 @@
+{
+  "generation.actions.start_run": "Gerar conteúdo",
+  "generation.actions.start_translation": "Traduzir um conjunto de conteúdo",
+  "generation.actions.cancel_run": "Cancelar uma execução de geração",
+  "generation.actions.send_back_item": "Devolver um item para gerar de novo",
+  "generation.errors.kindNotGenerated": "As execuções não podem gerar esse tipo de conteúdo.",
+  "generation.errors.runEnded": "Esta execução já terminou.",
+  "generation.errors.notGenerated": "Só um rascunho escrito por uma execução de geração pode ser devolvido para gerar de novo. Edite este à mão.",
+  "generation.errors.humanTranslationOnly": "Pessoas traduzem este tipo de conteúdo, nunca a IA. Peça a um tradutor qualificado.",
+  "generation.errors.setNotTranslatable": "A IA traduz um conjunto publicado cujos itens são todos de um tipo e num idioma, para outro idioma que o app oferece.",
+  "generation.checks.shape": "{path} não tem o mesmo formato da origem. Mantenha cada campo, lista e número como está.",
+  "generation.checks.placeholders": "{path} precisa manter os marcadores da origem: {names}.",
+  "generation.checks.glossary": "Use o glossário: {terms}.",
+  "generation.checks.glossaryTerm": "“{term}” como “{approved}”",
+  "generation.checks.icu": "O texto não é uma mensagem válida: confira as chaves e as formas de plural.",
+  "generation.checks.markup": "O texto adiciona tags que a origem não tem: {tags}.",
+  "generation.checks.length": "O texto tem {length, number} caracteres; mantenha-o em até {max, number}, perto da origem.",
+  "generation.switches.content.qa": "QA por IA de um item de conteúdo gerado, segundo o playbook do produto: aprovado, ou os motivos da falha.",
+  "generation.switches.i18n.translate": "Traduzir os itens de conteúdo de um conjunto para outro idioma, mantendo o formato, os marcadores e os termos do glossário."
+}

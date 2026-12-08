@@ -4,8 +4,8 @@ import { createI18n } from '@buffcore/i18n';
 import { themes } from '@buffcore/tokens';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import es from '../../../cli/templates/example/apps/app/src/i18n/es.json' with { type: 'json' };
 import en from '../../../cli/templates/product/apps/app/src/i18n/en.ts';
-import es from '../../../cli/templates/product/apps/app/src/i18n/es.json' with { type: 'json' };
 import { type State, seed, states } from '../../../cli/templates/product/prototype/seeds.ts';
 import {
   type Action,
@@ -26,14 +26,26 @@ import {
 import { prototypeInbox } from './home-challenge.ts';
 import type { PrototypeJourney } from './home-types.ts';
 
+/** The template's journeys, with its second journey's look in Spanish (the template is English only). */
+const inSpanish = (list: readonly PrototypeJourney<State, Screen, Action>[]) =>
+  list.map((j) =>
+    j.key === 'j2'
+      ? { ...j, steps: j.steps.map((s) => (s.look ? { ...s, look: { locale: 'es' } } : s)) }
+      : j,
+  );
+
 const catalogs = [{ en, es }];
 const documentNonce = '4a4b4c4d-1234-4abc-9abc-abcdefabcdef';
 const journeysFile = pathToFileURL(
   resolve(import.meta.dirname, '../../../cli/templates/product/prototype/journeys.ts'),
 ).href;
-const { journeys } = (await import(journeysFile)) as {
-  journeys: readonly PrototypeJourney<State, Screen, Action>[];
-};
+const journeys = inSpanish(
+  (
+    (await import(journeysFile)) as {
+      journeys: readonly PrototypeJourney<State, Screen, Action>[];
+    }
+  ).journeys,
+);
 const translator = createI18n({ catalogs, locale: 'en', pseudo: true });
 beforeEach(() => prototypeTestChannels());
 beforeAll(() => configureThemes(themes.neutral, { dev: true }));

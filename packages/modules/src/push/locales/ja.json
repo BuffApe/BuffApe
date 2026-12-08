@@ -1,0 +1,4 @@
+{
+  "push.serviceTest.title": "{product} からのテスト",
+  "push.serviceTest.body": "これは {product} のプッシュ通知サービスからのテストです。届いたので、プッシュ通知は正常に動作しています。"
+}

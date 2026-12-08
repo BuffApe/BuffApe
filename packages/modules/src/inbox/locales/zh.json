@@ -1,0 +1,14 @@
+{
+  "inbox.errors.assigneeInvalid": "此人不是有效的操作员，因此无法分配。",
+  "inbox.errors.reportClosed": "已有人关闭了此报告。重新打开即可查看关闭方式。",
+  "inbox.errors.tooManyReports": "您在这一小时内已发送 {max, plural, other {# 份报告}}。请稍后再试。",
+  "inbox.errors.reporterUnreachable": "应收到此回复的人都已无法通过电子邮件联系。请不回复直接关闭报告。",
+  "inbox.reports.subject": "报告：{category}",
+  "inbox.actions.assign_item": "分配收件箱条目",
+  "inbox.actions.close_report": "不回复直接关闭报告",
+  "inbox.actions.reply_to_report": "回复报告",
+  "inbox.reply.toMember": "以{language}通过电子邮件将回复发送给提交报告的成员。",
+  "inbox.reply.toMembers": "以{language}通过电子邮件将回复发送给提交报告的个人资料所属账户的成员，并注明该个人资料。",
+  "inbox.reply.closes": "关闭报告 {displayId}。",
+  "inbox.notifications.reply": "对您报告的回复"
+}

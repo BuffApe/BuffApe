@@ -21,6 +21,11 @@ export interface ProfilePickerProps {
   /** The gate's button, at the top end: the product names it ("Members"). */
   gateLabel: string;
   onGate: () => void;
+  /**
+   * The reader's language (`tr`), so each initial is capitalised its way: `ilker` → `İ`.
+   * Without it, the device's own language decides.
+   */
+  locale?: string;
   /** The product's art above the title (its character, its logo). */
   art?: ReactNode;
   testID?: string;
@@ -29,8 +34,9 @@ export interface ProfilePickerProps {
 /** Each profile gets a tone by its place, so neighbours never match. */
 const TONES: readonly Tone[] = ['brand', 'info', 'success', 'attention', 'not-started'];
 
-/** A name's first letter (a whole character, so accents and emoji stay whole). */
-const initial = (name: string) => Array.from(name.trim())[0]?.toLocaleUpperCase() ?? '';
+/** A name's first letter (a whole character, so accents and emoji stay whole), in the reader's casing. */
+const initial = (name: string, locale: string | undefined) =>
+  Array.from(name.trim())[0]?.toLocaleUpperCase(locale) ?? '';
 
 /** Who's using this device: a card per profile, and the gate's door at the top. No passwords. */
 export function ProfilePicker({
@@ -39,6 +45,7 @@ export function ProfilePicker({
   onPick,
   gateLabel,
   onGate,
+  locale,
   art,
   testID,
 }: ProfilePickerProps) {
@@ -71,7 +78,7 @@ export function ProfilePicker({
               >
                 <View style={styles.avatar(tone.tint, tone.border, phone)}>
                   <NativeText aria-hidden style={styles.letter(tone.ink)}>
-                    {initial(profile.name)}
+                    {initial(profile.name, locale)}
                   </NativeText>
                 </View>
                 <NativeText style={styles.name}>{profile.name}</NativeText>

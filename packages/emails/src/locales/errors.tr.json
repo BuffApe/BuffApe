@@ -1,0 +1,8 @@
+{
+  "emails.errorAlert.subjectNew": "{product} içinde yeni hata",
+  "emails.errorAlert.subjectBack": "{product} içinde bir hata yeniden ortaya çıktı",
+  "emails.errorAlert.introNew": "Yeni türde bir hata oluştu:",
+  "emails.errorAlert.introBack": "Çözdüğünüz bir hata yeniden oluştu:",
+  "emails.errorAlert.where": "Yer: {where}. {count, plural, one {# kez} other {# kez}} görüldü.",
+  "emails.errorAlert.open": "Yönetim konsolunda açın: {link}"
+}

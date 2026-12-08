@@ -1,10 +1,12 @@
-import { type Catalog, createI18n, isRtl } from '@buffcore/i18n';
+import { type Catalog, coreLanguages, createI18n, isRtl } from '@buffcore/i18n';
 import { I18nProvider } from '@buffcore/i18n/react';
 import { DirectionProvider } from '@buffcore/ui';
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { Platform } from 'react-native';
 import { UnistylesRuntime } from 'react-native-unistyles';
 import { shellCatalog } from '../catalog.ts';
+import { shellLanguages } from '../lang/index.ts';
+import { useLanguageReady } from '../languages.ts';
 import prototypeEn from '../locales/prototype.en.ts';
 import prototypeEs from '../locales/prototype.es.json' with { type: 'json' };
 import { resolveThemeMode } from '../theme-mode.ts';
@@ -15,6 +17,7 @@ import { askedLook } from './home-look.ts';
 import type { PrototypeHomeRouteProps, PrototypeLook } from './home-types.ts';
 
 const prototypeHomeCatalog: Catalog = { en: prototypeEn, es: prototypeEs };
+const languages = [coreLanguages, shellLanguages];
 
 export function PrototypeHomeRoute<
   Page extends { screen: Screen },
@@ -67,6 +70,9 @@ export function PrototypeHomeRoute<
     () => createI18n({ catalogs, pseudo: true, locale: look.locale }),
     [catalogs, look.locale],
   );
+  // A language loaded on demand arrives before the page shows, so it never flashes English.
+  const languageReady = useLanguageReady(translator, look.locale, languages);
+  if (!languageReady) return null;
   return (
     <I18nProvider translator={translator}>
       <DirectionProvider dir={dir}>

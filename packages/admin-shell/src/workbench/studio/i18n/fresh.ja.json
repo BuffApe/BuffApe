@@ -1,0 +1,18 @@
+{
+  "studio.fresh.title": "保存の前に、新しい目で",
+  "studio.fresh.intro": "2人目のエージェントが新しい目で計画を読みました。役立つものを取り入れてください。どちらでも保存できます。",
+  "studio.fresh.running": "2人目のエージェントが新しい目でこのステップを読んでいます。その間も保存できます。",
+  "studio.fresh.none": "2人目のエージェントが新しい目でこのステップを読み、追加することはありませんでした。",
+  "studio.fresh.take": "取り入れる",
+  "studio.fresh.leave": "見送る",
+  "studio.fresh.taken": "取り入れました：エージェントが計画に加えます",
+  "studio.fresh.busy": "エージェントはまだ作業中です。ターンが終わったら、もう一度取り入れてください。",
+  "studio.fresh.message": "新しい目の指摘から：{finding}",
+  "studio.fresh.turn": "{agent} · 新しい目 · {seconds, plural, other {#秒}}",
+  "studio.fresh.setting.label": "保存の前に新しい目で見る",
+  "studio.fresh.setting.help": "エージェントがブリーフ、計画、ジャーニー、構成を変えたあと、2人目のエージェントがそのステップを読み、直すべき点を挙げます。ターンが1回増えます。今はClaude Codeでのみ動きます。CodexやOpenCodeではありません。",
+  "studio.fresh.critique.title": "批評",
+  "studio.fresh.critique.running": "批評を実行中です：新しいエージェントが、自分で描いていないシーンをレビューします。",
+  "studio.fresh.critique.done": "批評の書き込み先：",
+  "studio.fresh.critique.failed": "批評が終わりませんでした。フルスナップショットをもう一度撮ると、再実行されます。"
+}

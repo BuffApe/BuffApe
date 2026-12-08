@@ -44,6 +44,7 @@ export * from './workbench-outside.ts';
 export * from './workbench-places.ts';
 export * from './workbench-prototype.ts';
 export * from './workbench-save.ts';
+export * from './workbench-start-sources.ts';
 export * from './workbench-studio.ts';
 export * from './workbench-viewer.ts';
 export * from './workbench-work.ts';

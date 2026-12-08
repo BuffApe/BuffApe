@@ -7,7 +7,8 @@ export interface MeterProps {
   max: number;
   /** What it measures, in words, for screen readers: "$0.42 of the $0.50 daily cap". */
   label: string;
-  tone?: Extract<Tone, 'brand' | 'attention' | 'error'>;
+  /** Neutral for a plain amount (no accent mark), brand by default, attention or error near a cap. */
+  tone?: Extract<Tone, 'neutral' | 'brand' | 'attention' | 'error'>;
 }
 
 /** A bar filled to `value` of `max`; full when over. The words beside it say the numbers. */

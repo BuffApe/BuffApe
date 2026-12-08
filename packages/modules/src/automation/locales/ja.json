@@ -1,0 +1,9 @@
+{
+  "automation.actions.set_dial": "操作の実行方法を選ぶ",
+  "automation.actions.approve_draft": "待機中の下書きを承認",
+  "automation.actions.reject_draft": "待機中の下書きを却下",
+  "automation.notifications.weeklySummary": "週間サマリー",
+  "automation.switches.automation.draft_conversation": "サポートのプレイブックに基づき、相手の言語で、ビジネスの次の会話の返信を下書きします。人が編集して送信します。",
+  "automation.switches.support.draft_reply": "プロダクトのサポートのプレイブックに基づき、報告者の言語で、サポートの報告への返信を下書きします。下書きは「AI の下書き」で、人が編集して送信するのを待ちます。",
+  "automation.switches.ops.weekly_summary": "先週の数字から、オーナー向けの週間サマリーをオーナーの言語ごとに 1 ページずつ作成します。この用途がオフの場合、サマリーは数字だけになります。"
+}

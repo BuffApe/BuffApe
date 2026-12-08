@@ -1,0 +1,20 @@
+{
+  "generation.actions.start_run": "コンテンツを生成",
+  "generation.actions.start_translation": "コンテンツセットを翻訳",
+  "generation.actions.cancel_run": "生成の実行をキャンセル",
+  "generation.actions.send_back_item": "アイテムを差し戻して再生成",
+  "generation.errors.kindNotGenerated": "その種類のコンテンツは生成できません。",
+  "generation.errors.runEnded": "この実行はすでに終了しています。",
+  "generation.errors.notGenerated": "再生成のために差し戻せるのは、生成の実行が書いた下書きだけです。これは手で編集してください。",
+  "generation.errors.humanTranslationOnly": "この種類のコンテンツは、AI ではなく人が翻訳します。資格のある翻訳者に依頼してください。",
+  "generation.errors.setNotTranslatable": "AI が翻訳できるのは、すべてのアイテムが同じ種類・同じ言語の公開済みセットで、翻訳先はアプリが提供する別の言語です。",
+  "generation.checks.shape": "{path} の構造が元と異なります。すべての項目、リスト、数値をそのまま残してください。",
+  "generation.checks.placeholders": "{path} には元のプレースホルダーを残す必要があります：{names}。",
+  "generation.checks.glossary": "用語集を使ってください：{terms}。",
+  "generation.checks.glossaryTerm": "「{term}」は「{approved}」に",
+  "generation.checks.icu": "テキストが有効なメッセージではありません。波かっこと複数形を確認してください。",
+  "generation.checks.markup": "テキストに元にないタグが追加されています：{tags}。",
+  "generation.checks.length": "テキストは {length, number} 文字です。元の長さに近い {max, number} 文字以内にしてください。",
+  "generation.switches.content.qa": "プロダクトのプレイブックに基づく、生成されたコンテンツアイテム 1 件の AI による QA：合格、または不合格の理由。",
+  "generation.switches.i18n.translate": "セットのコンテンツアイテムを別の言語に翻訳します。構造、プレースホルダー、用語集の用語は保ちます。"
+}

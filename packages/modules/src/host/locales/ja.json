@@ -1,0 +1,17 @@
+{
+  "host.actions.read_settings": "ホストサービスの設定を読む",
+  "host.actions.propose_settings": "ホストサービスの設定を変更",
+  "host.effects.plain": "{service}.{field} は {was} から {value} になります。",
+  "host.effects.plainNew": "{service}.{field} は未設定から {value} になります。",
+  "host.effects.reference": "{service}.{field} はホストのシークレット {ref} を使います。",
+  "host.effects.secretMoves": "保存済みの {service}.{field} はそのまま残り、新しいサーバー {server} に送信されます。",
+  "host.effects.secretMovesUnencrypted": "保存済みの {service}.{field} はそのまま残り、新しいサーバー {server} に暗号化なしで送信されます。",
+  "host.effects.secretMovesSettings": "保存済みの {service}.{field} はそのまま残り、新しい設定とともに送信されます。",
+  "host.effects.secretMovesSettingsUnencrypted": "保存済みの {service}.{field} はそのまま残り、新しい設定とともに暗号化なしで送信されます。",
+  "host.errors.keyInvalid": "このホストキーはここでは使えません。",
+  "host.errors.fieldClosed": "ホストは {field} を読むことも変更することもできません。",
+  "host.errors.secretLiteral": "{field} は値ではなく、ホストのシークレットへの参照として提案してください。",
+  "host.errors.referencePlain": "{field} はシークレットではありません。参照ではなく値を提案してください。",
+  "host.errors.valueUnsafe": "{field} に制御文字、方向指示文字、または不可視文字が含まれています。それらを除いて提案してください。",
+  "host.errors.nothingProposed": "1 つ以上の項目を提案してください。"
+}

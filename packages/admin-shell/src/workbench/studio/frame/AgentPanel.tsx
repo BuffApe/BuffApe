@@ -79,7 +79,7 @@ interface AgentPanelProps {
   /** The machine, as a sentence takes it: "this computer". */
   where: string;
   onSend?: (text: string) => unknown;
-  onAttach?: () => void;
+  onAttach?: (dropped?: DataTransfer) => void;
   onRemoveAttachment?: (id: string) => void;
 }
 

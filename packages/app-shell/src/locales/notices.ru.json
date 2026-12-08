@@ -1,0 +1,17 @@
+{
+  "shell.notices.maintenance.title": "Скоро вернёмся",
+  "shell.notices.maintenance.heading": "Идут технические работы",
+  "shell.notices.maintenance.soon": "Пожалуйста, попробуйте чуть позже.",
+  "shell.notices.maintenance.backBy": "Мы вернёмся к {backBy}.",
+  "shell.notices.maintenance.checks": "Приложение откроется само, как только всё будет готово.",
+  "shell.notices.maintenance.retry": "Повторить",
+  "shell.notices.paused.title": "Приостановлено",
+  "shell.notices.paused.heading": "Профиль {name} пока приостановлен",
+  "shell.notices.paused.body": "Кто-то в вашем аккаунте приостановил этот профиль. Попросите его снова включить профиль.",
+  "shell.notices.paused.other": "Выбрать другой профиль",
+  "shell.notices.staff.title": "Служебный аккаунт",
+  "shell.notices.staff.heading": "Вы вошли как сотрудник",
+  "shell.notices.staff.body": "{email} — служебный аккаунт для консоли администратора, а не аккаунт участника. Выйдите и войдите как участник, чтобы пользоваться приложением.",
+  "shell.notices.staff.signOut": "Выйти",
+  "shell.notices.staff.console": "Открыть консоль"
+}

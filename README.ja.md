@@ -2,11 +2,24 @@
 
 <img src=".github/readme/icon.png" width="88" height="88" alt="BuffApe">
 
-# BuffApe
+<sub><b>オープンソース · フルスタック · ロックインなし</b></sub>
 
-**Lovable、Bolt、Replit のオープンソース代替。**
+# あなたのスタック、どれだけ Buff？
 
-Web、iPhone、Android 向けの本番品質のアプリを、運用のための管理コンソールと一緒にリリースできます。あなたが承認したプロトタイプから、あなた自身の AI エージェントが構築します。コード、ユーザー、データはあなたのものです。
+### マッスルを備えたオープンソースのアプリビルダー。
+
+Claude Code、Codex、OpenCode に、開発の土台となるフルスタックを。Web、iPhone、Android 向けの本番品質のアプリを、運用のための管理ダッシュボードと一緒に。TypeScript のコードベースはひとつ。すべてあなたのものです。
+
+<table>
+<tr>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/web-dark.svg"><img src=".github/readme/icons/web-light.svg" width="36" height="36" alt=""></picture><br><b>Web</b></td>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/mobile-dark.svg"><img src=".github/readme/icons/mobile-light.svg" width="36" height="36" alt=""></picture><br><b>iOS と Android</b></td>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/admin-dark.svg"><img src=".github/readme/icons/admin-light.svg" width="36" height="36" alt=""></picture><br><b>管理ダッシュボード</b></td>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/servers-dark.svg"><img src=".github/readme/icons/servers-light.svg" width="36" height="36" alt=""></picture><br><b>あなたのサーバー</b></td>
+</tr>
+</table>
+
+**あなたのエージェント。あなたのコード。あなたのデータ。あなたのルール。**
 
 [ウェブサイト](https://buffape.com) · [クイックスタート](#クイックスタート) · [ドキュメント](docs/README.md) · [例：Reach](https://github.com/buffape/reach) · [ディスカッション](https://github.com/buffape/buffape/discussions)
 
@@ -37,7 +50,7 @@ Web、iPhone、Android 向けの本番品質のアプリを、運用のための
 - **自動運転か、自分で操縦か。** テスト済みでマージされた変更まで、エージェントに任せることも、すべてのステップを自分で承認することもできます。計画を承認するのはあなたで、リリースとお金が動く操作は、必ずあなたの承認を待ちます。
 - **エンタープライズ対応の開発ライフサイクルを内蔵。** すべての変更はマージ前に計画、テスト、チェックされます。新しい画面にはまずプロトタイプを作り、その後ヘルスチェック、バックアップ、ロールバック付きでステージングと本番にリリースします。
 
-さらに、Lovable、Bolt、Replit、v0 を含め、[比較した 10 の AI アプリビルダーのどれも](https://buffape.com/compare)提供していないもの：
+**Lovable、Bolt、Replit に対抗する、ヘビー級のオープンソース代替。** Lovable、Bolt、Replit、v0 を含め、[比較した 10 の AI アプリビルダーのどれも](https://buffape.com/compare)提供していないもの：
 
 - **管理コンソール付きの Web、iPhone、Android アプリ**を 1 つのコードベースから：ユーザー、ロール、2 段階サインイン、監査ログ、サポート受信箱、決済、翻訳。
 - **ビルダーのすべてを、自分のコンピューターで無料で。** Apache-2.0 のオープンソースで、借りるものは何もありません。

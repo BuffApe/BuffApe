@@ -1,0 +1,14 @@
+{
+  "inbox.errors.assigneeInvalid": "Bu kişi etkin bir operatör değil, bu yüzden atanamaz.",
+  "inbox.errors.reportClosed": "Bu bildirimi biri zaten kapattı. Nasıl kapatıldığını görmek için yeniden açın.",
+  "inbox.errors.tooManyReports": "Bu saat içinde zaten {max, plural, one {# bildirim} other {# bildirim}} gönderdiniz. Lütfen daha sonra tekrar deneyin.",
+  "inbox.errors.reporterUnreachable": "Bu yanıtı alacak kimseye artık e-posta gönderilemiyor. Bildirimi yanıtsız kapatın.",
+  "inbox.reports.subject": "Bildirim: {category}",
+  "inbox.actions.assign_item": "Gelen kutusu öğesi ata",
+  "inbox.actions.close_report": "Bildirimi yanıtsız kapat",
+  "inbox.actions.reply_to_report": "Bildirimi yanıtla",
+  "inbox.reply.toMember": "Yanıtı {language} dilinde, bildirimi gönderen üyeye e-postayla gönderir.",
+  "inbox.reply.toMembers": "Yanıtı {language} dilinde, bildirimi gönderen profilin ait olduğu hesabın üyelerine, profilin adını belirterek e-postayla gönderir.",
+  "inbox.reply.closes": "{displayId} bildirimini kapatır.",
+  "inbox.notifications.reply": "Sorun bildirimlerinize gelen yanıtlar"
+}

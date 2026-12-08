@@ -74,7 +74,7 @@ export function launchInput(run: Active, root: string, context: string, save: ()
       adapter.id,
       scrubLaunchIds(context) +
         (run.selection?.instructions ?? '') +
-        composePrompt(run.chat, root, run.retryNotice ? run.accepted : undefined),
+        composePrompt(run.chat, root, run.retryNotice ? run.accepted : undefined, run.locale),
       run.images,
     );
     let env = buildEnv(adapter.id, {

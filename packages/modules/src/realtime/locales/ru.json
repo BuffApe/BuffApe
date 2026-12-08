@@ -1,0 +1,4 @@
+{
+  "realtime.errors.previewProfile": "Сеанс предпросмотра возможен только для тестового профиля.",
+  "realtime.errors.sessionEnded": "Этот сеанс завершён. Начните новый."
+}

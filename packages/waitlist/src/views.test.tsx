@@ -1,6 +1,6 @@
 // The console's and the app's views, as HTML: every word from the catalogs, in English, Spanish
 // and en-XA (no plain English left).
-import { adminCatalog } from '@buffcore/admin-shell';
+import { adminCatalog } from '@buffcore/admin-shell/catalogs';
 import { createI18n } from '@buffcore/i18n';
 import { I18nProvider } from '@buffcore/i18n/react';
 import type { ReactNode } from 'react';

@@ -1,0 +1,20 @@
+{
+  "affiliates.actions.create_affiliate": "创建推广伙伴",
+  "affiliates.actions.close_affiliate": "关闭推广伙伴",
+  "affiliates.actions.create_link": "创建推广链接",
+  "affiliates.actions.publish_terms": "发布推广条款",
+  "affiliates.actions.register_client": "登记被推荐的客户",
+  "affiliates.actions.approve_payout": "批准推广佣金支付",
+  "affiliates.effects.create_affiliate": "创建一条包含其联系地址的推广伙伴记录。",
+  "affiliates.effects.close_affiliate": "停止该推广伙伴获得新的推荐和收益。",
+  "affiliates.effects.create_link": "创建一个带标记的推广链接。",
+  "affiliates.effects.publish_terms": "发布已配置的费率和期限，适用于今后的推荐。",
+  "affiliates.effects.register_client": "为此账户设置一次登记销售方。",
+  "affiliates.errors.terms": "请先发布推广条款。",
+  "affiliates.errors.sellerExists": "此账户已有登记销售方。",
+  "affiliates.errors.silent": "静默模式不允许批准佣金支付。",
+  "affiliates.csv.affiliate": "推广伙伴",
+  "affiliates.csv.month": "月份",
+  "affiliates.csv.currency": "货币",
+  "affiliates.csv.minorUnits": "金额（最小货币单位）"
+}

@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { ExtensionGrant } from '@buffcore/config';
 import { checkStrings, type Messages } from '@buffcore/i18n';
-import { englishFiles, localeFileFor, readCatalog } from './catalog-files.ts';
+import { englishFiles, readLanguage } from './catalog-files.ts';
 
 /**
  * The folder of an installed extension package: resolved from the product's API (where `ape add`
@@ -55,7 +55,7 @@ export async function extensionReport(
         en: (await import(pathToFileURL(file).href)).default,
       };
       for (const locale of locales.filter((l) => l !== 'en'))
-        catalog[locale] = await readCatalog(localeFileFor(file, locale));
+        catalog[locale] = await readLanguage(file, locale);
       const found = checkStrings(catalog, locales);
       total += found.total;
       for (const p of found.problems) {

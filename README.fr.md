@@ -2,11 +2,24 @@
 
 <img src=".github/readme/icon.png" width="88" height="88" alt="BuffApe">
 
-# BuffApe
+<sub><b>OPEN SOURCE · FULL STACK · SANS VERROUILLAGE</b></sub>
 
-**L'alternative open source à Lovable, Bolt et Replit.**
+# Votre stack est-elle assez Buff ?
 
-Lancez une app prête pour la production sur le web, l'iPhone et Android, avec la console d'administration pour la piloter. Vos propres agents IA la construisent à partir d'un prototype que vous avez validé, et le code, les utilisateurs et les données restent à vous.
+### Le générateur d'apps open source qui a du muscle.
+
+Donnez à Claude Code, Codex et OpenCode une stack complète sur laquelle construire : des apps prêtes pour la production sur le web, l'iPhone et Android, avec un tableau de bord d'administration pour les piloter. Une seule base de code TypeScript. Tout est à vous.
+
+<table>
+<tr>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/web-dark.svg"><img src=".github/readme/icons/web-light.svg" width="36" height="36" alt=""></picture><br><b>Web</b></td>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/mobile-dark.svg"><img src=".github/readme/icons/mobile-light.svg" width="36" height="36" alt=""></picture><br><b>iOS et Android</b></td>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/admin-dark.svg"><img src=".github/readme/icons/admin-light.svg" width="36" height="36" alt=""></picture><br><b>Tableau de bord d'administration</b></td>
+<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/servers-dark.svg"><img src=".github/readme/icons/servers-light.svg" width="36" height="36" alt=""></picture><br><b>Vos propres serveurs</b></td>
+</tr>
+</table>
+
+**Vos agents. Votre code. Vos données. Vos règles.**
 
 [Site web](https://buffape.com) · [Démarrage rapide](#démarrage-rapide) · [Documentation](docs/README.md) · [Exemple : Reach](https://github.com/buffape/reach) · [Discussions](https://github.com/buffape/buffape/discussions)
 
@@ -37,7 +50,7 @@ Ce dépôt contient tout le générateur d'apps : le studio, la CLI `ape`, la c
 - **Pilote automatique, ou vous aux commandes.** Laissez vos agents travailler seuls, jusqu'à un changement testé et fusionné, ou validez chaque étape vous-même. Vous validez le plan, et les mises en production et l'argent vous attendent toujours.
 - **Un cycle de développement prêt pour l'entreprise, sous le capot.** Chaque changement est planifié, testé et vérifié avant d'être fusionné, avec d'abord un prototype pour tout nouvel écran, puis livré en staging et en production avec contrôles de santé, sauvegardes et retour arrière.
 
-Et ce qu'[aucun des dix générateurs d'apps IA que nous avons comparés](https://buffape.com/compare), dont Lovable, Bolt, Replit et v0, ne vous offre :
+**L'alternative open source poids lourd à Lovable, Bolt et Replit.** Ce qu'[aucun des dix générateurs d'apps IA que nous avons comparés](https://buffape.com/compare), dont Lovable, Bolt, Replit et v0, ne vous offre :
 
 - **Des apps web, iPhone et Android avec une console d'administration**, à partir d'une seule base de code : personnes, rôles, connexion en deux étapes, journal d'audit, boîte de support, paiements et traductions.
 - **Le générateur complet, gratuit sur votre propre ordinateur.** Open source sous Apache-2.0, sans rien à louer.

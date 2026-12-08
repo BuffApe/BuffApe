@@ -374,6 +374,11 @@ describe('the studio is the only page', () => {
         '/api/outside/merge',
         '/api/studio',
         '/api/level',
+        // SRC3: the start page's files, before the brief starts.
+        '/api/studio/sources',
+        '/api/studio/sources',
+        '/api/studio/sources/remove',
+        '/api/studio/sources/started',
         '/api/brand/icon',
         '/api/brand/icon',
         '/api/fresh/:step',

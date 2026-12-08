@@ -1,0 +1,19 @@
+{
+  "admin.people.tabs.consent": "同意",
+  "admin.consent.sub": "成员同意了什么，以及如何核验。成员在应用中给予或撤回同意；这里的任何操作都不会改变它。",
+  "admin.consent.listLabel": "同意记录",
+  "admin.consent.cols.kind": "同意",
+  "admin.consent.cols.method": "核验方式",
+  "admin.consent.cols.text": "所读文本",
+  "admin.consent.cols.given": "同意人",
+  "admin.consent.cols.state": "状态",
+  "admin.consent.about": "{name} 的同意",
+  "admin.consent.aboutAccount": "账户的同意",
+  "admin.consent.version": "版本 {version}",
+  "admin.consent.method.test": "测试（仅限开发）",
+  "admin.consent.method.seed": "示例数据（种子）",
+  "admin.consent.given": "已同意",
+  "admin.consent.withdrawn": "已撤回",
+  "admin.consent.withdrawnBy": "由 {name} 于 {date}",
+  "admin.consent.empty": "尚无同意记录。"
+}

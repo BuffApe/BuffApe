@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/modules",
-  "version": "0.8.50",
+  "version": "0.8.51",
   "description": "The BuffCore modules (identity, audit, events, AI gateway, content and more), one entry each.",
   "license": "Apache-2.0",
   "author": "BuffApe",
@@ -103,7 +103,7 @@
     "@buffcore/i18n": "workspace:*",
     "@buffcore/server": "workspace:*",
     "@buffcore/storage": "workspace:*",
-    "@fastify/websocket": "11.3.1",
+    "@fastify/websocket": "11.3.8",
     "@modelcontextprotocol/sdk": "1.32.2",
     "ai": "7.0.137",
     "better-auth": "1.7.7",

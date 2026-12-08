@@ -26,7 +26,7 @@ import {
 import type { SaveConfiguration } from './host-save.ts';
 import type { HostMerge } from './merge-authority.ts';
 import type { OutsideConfiguration } from './outside.ts';
-import { type HostPageOptions, pageHtml } from './page.ts';
+import { type HostPageOptions, pageChunk, pageHtml } from './page.ts';
 import { localStudioOrigin } from './prototype-origin.ts';
 import { type ImageType, matchRoute, sendPng, type UiRoute } from './routes.ts';
 import type { Runner } from './runner.ts';
@@ -52,7 +52,7 @@ export {
   settleHostMerge,
 } from './merge-settle.ts';
 export type { AnswerResult, HostOutside, HostOutsideReadInput } from './outside.ts';
-export { pageScript } from './page.ts';
+export { pageChunk, pageScript } from './page.ts';
 export { readProductPlan } from './product-plan.ts';
 export type { UiAnswer, UiRequest, UiRoute } from './routes.ts';
 export { type AgentTurn, Runner, type Start } from './runner.ts';
@@ -221,6 +221,8 @@ async function handleRequest(
   }
   if (req.method === 'GET' && path === '/page.js')
     return send(res, 200, await script(), 'text/javascript');
+  const chunk = path.startsWith('/chunks/') ? await pageChunk(path.slice(8)) : undefined;
+  if (req.method === 'GET' && chunk !== undefined) return send(res, 200, chunk, 'text/javascript');
   if (req.method === 'GET' && (await studioFont(path, res))) return;
   if (!path.startsWith('/api/')) return json(res, 404, { error: 'Not found.' });
   if (path === workbenchApi.code) {

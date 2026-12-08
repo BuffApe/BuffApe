@@ -29,14 +29,6 @@ export const member: Actor = {
   accountIds: [MINIMAL.account.id],
 };
 
-async function closeProductTestApp(t: TestApp): Promise<void> {
-  try {
-    await closeAuth(t.app);
-  } finally {
-    await t.close();
-  }
-}
-
 /**
  * The product's own composition (`apps/api/src/app.ts`) as a test app: a throwaway database,
  * migrated and seeded with `minimal`, Redis keys under a random prefix, and no outbound calls.
@@ -46,15 +38,14 @@ export async function createProductTestApp(
   composition: Composition,
   options: { http?: HttpClient; env?: Record<string, string> } = {},
 ): Promise<TestApp> {
-  const t = await createTestApp({ ...composition, ...options });
+  // The sign-in library opens its own connections when the server starts; they end before the
+  // database drops, after a start that another module refuses too.
+  const t = await createTestApp({ ...composition, ...options, close: closeAuth });
   try {
     await runSeeds(t.app.orm.em.fork(), 'minimal', t.app.seedSets(), t.app);
   } catch (error) {
-    await closeProductTestApp(t).catch(() => undefined);
+    await t.close().catch(() => undefined);
     throw error;
   }
-  return {
-    ...t,
-    close: () => closeProductTestApp(t),
-  };
+  return t;
 }

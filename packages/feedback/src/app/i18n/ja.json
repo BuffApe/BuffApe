@@ -1,0 +1,9 @@
+{
+  "feedback.app.title": "フィードバックを送信",
+  "feedback.app.back": "戻る",
+  "feedback.app.intro": "うまくいっていること、いないこと、次に欲しいものをチームにお知らせください。",
+  "feedback.app.label": "フィードバック",
+  "feedback.app.help": "チームだけが読みます。",
+  "feedback.app.send": "送信",
+  "feedback.app.sent": "ありがとうございます。フィードバックはチームに届きました。"
+}

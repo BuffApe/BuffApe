@@ -1,0 +1,9 @@
+{
+  "assistant.errors.retention_time": "请选择此请求创建后 30 天内的时间。",
+  "assistant.errors.locked_input": "地址、收件人以及面板中未显示的字段无法在这里更改。",
+  "assistant.errors.not_editable": "只有尚未批准的计划可以更改。",
+  "assistant.errors.refused": "批准前，请修正或移除每个被拒绝的步骤。",
+  "assistant.errors.not_ready": "此计划尚未准备好执行该操作。",
+  "assistant.errors.not_decided": "继续之前，请先在“审批”中决定待处理的操作。",
+  "assistant.switches.assistant.ask": "仅使用操作员可读取的内容回答其问题，并起草计划，但不执行任何操作。"
+}

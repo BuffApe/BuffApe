@@ -72,7 +72,7 @@ describe('ape create: the prototype', () => {
       'prototype/invariants.test.ts',
       'prototype/number-copy.test.ts',
       'apps/app/src/i18n/activity.en.ts',
-      'apps/app/src/i18n/activity.es.json',
+      'apps/app/src/i18n/catalogs.gen.ts',
       'prototype/scenes.ts',
       'apps/app/src/prototype/home-route.tsx',
       'apps/app/src/prototype/views.ts',
@@ -80,7 +80,6 @@ describe('ape create: the prototype', () => {
       'apps/app/src/app/_scene.tsx',
       'apps/app/src/app/_layout.tsx',
       'apps/app/src/i18n/en.ts',
-      'apps/app/src/i18n/es.json',
     ]) {
       const text = read(path);
       expect(text, path).not.toBeNull();
@@ -115,7 +114,9 @@ describe('ape create: the prototype', () => {
     for (const param of ['embed', 'mode', 'locale', 'scale']) expect(query).toContain(param);
 
     expect(read('apps/app/src/i18n/en.ts')).toContain('Settings holds your language and display.');
-    expect(read('apps/app/src/i18n/es.json')).toContain('tu idioma y tu pantalla');
+    // English only: other languages come with `ape i18n add`.
+    expect(read('apps/app/src/i18n/es.json')).toBeNull();
+    expect(read('apps/app/src/i18n/activity.es.json')).toBeNull();
   }, 30_000);
 
   it('copies the app font files as binary and wires them into both entry points', async () => {
@@ -142,8 +143,8 @@ describe('ape create: the prototype', () => {
     }
   }, 30_000);
 
-  it("has the app's English and Spanish catalogs the same keys", async () => {
-    const { target } = await made();
+  it("gives an --example product's English and Spanish app catalogs the same keys", async () => {
+    const { target } = await made({ example: true });
     const en = join(target, 'apps', 'app', 'src', 'i18n', 'en.ts');
     const es = join(target, 'apps', 'app', 'src', 'i18n', 'es.json');
     const script = `
@@ -172,7 +173,7 @@ describe('ape create: the prototype', () => {
       expect(roles.length).toBe(3);
       for (const [, key] of roles) {
         expect(read('apps/app/src/i18n/en.ts'), key).toContain(`'${key}'`);
-        expect(read('apps/app/src/i18n/es.json'), key).toContain(`"${key}"`);
+        if (example) expect(read('apps/app/src/i18n/es.json'), key).toContain(`"${key}"`);
       }
     }
   }, 60_000);
@@ -204,7 +205,6 @@ describe('ape create: the prototype', () => {
       expect(en, key).toContain(key);
     expect(read('apps/app/src/i18n/es.json')).toContain('prototype.signIn.wrongPassword');
     expect(read('apps/app/src/i18n/activity.en.ts')).toContain('prototype.activity.balance');
-    expect(read('apps/app/src/i18n/activity.es.json')).toContain('prototype.activity.balance');
   }, 30_000);
 });
 

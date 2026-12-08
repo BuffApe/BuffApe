@@ -1,0 +1,20 @@
+{
+  "affiliates.actions.create_affiliate": "アフィリエイトを作成",
+  "affiliates.actions.close_affiliate": "アフィリエイトを終了",
+  "affiliates.actions.create_link": "アフィリエイトリンクを作成",
+  "affiliates.actions.publish_terms": "アフィリエイト条件を公開",
+  "affiliates.actions.register_client": "紹介された顧客を登録",
+  "affiliates.actions.approve_payout": "アフィリエイトへの支払いを承認",
+  "affiliates.effects.create_affiliate": "連絡先アドレス付きのアフィリエイトの記録を作成します。",
+  "affiliates.effects.close_affiliate": "アフィリエイトへの新しい紹介と報酬の発生を終了します。",
+  "affiliates.effects.create_link": "タグ付きのアフィリエイトリンクを作成します。",
+  "affiliates.effects.publish_terms": "今後の紹介に適用する料率と期間を公開します。",
+  "affiliates.effects.register_client": "このアカウントの販売元を 1 回だけ設定します。",
+  "affiliates.errors.terms": "先にアフィリエイト条件を公開してください。",
+  "affiliates.errors.sellerExists": "このアカウントにはすでに販売元が設定されています。",
+  "affiliates.errors.silent": "サイレントモードでは支払いを承認できません。",
+  "affiliates.csv.affiliate": "アフィリエイト",
+  "affiliates.csv.month": "月",
+  "affiliates.csv.currency": "通貨",
+  "affiliates.csv.minorUnits": "補助単位での金額"
+}

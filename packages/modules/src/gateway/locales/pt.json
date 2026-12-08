@@ -1,0 +1,11 @@
+{
+  "gateway.errors.invalidKey": "Isso precisa de uma chave do gateway que funcione, enviada como Authorization: Bearer seguido da chave. A chave está ausente, é desconhecida, foi revogada ou expirou, ou não é uma chave do gateway.",
+  "gateway.errors.invalidRequest": "O pedido não é válido: {problem}.",
+  "gateway.errors.modelNotFound": "Não existe o modelo {model} aqui. Indique um de GET /v1/gateway/models, escrito como provedor/modelo.",
+  "gateway.errors.modelNotAllowed": "Nenhum modelo que você indicou pode responder a este pedido aqui: {reasons}.",
+  "gateway.errors.modelResting": "Os modelos que você indicou estão em pausa depois de um limite de taxa ou de um erro do servidor. Tente de novo em um minuto.",
+  "gateway.errors.modelFailed": "O modelo não conseguiu terminar uma resposta: {reason}.",
+  "gateway.errors.switchedOff": "O gateway de IA está desativado por enquanto. Tente de novo mais tarde.",
+  "gateway.errors.dailyCap": "O gateway de IA atingiu o limite diário de custo. Ele abre de novo amanhã (UTC).",
+  "gateway.switches.ai.gateway": "Chamadas de outros apps pelo endpoint compatível com OpenAI do gateway de IA."
+}
