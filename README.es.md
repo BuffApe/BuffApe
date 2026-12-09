@@ -122,6 +122,56 @@ Son cuentas de ejemplo, solo para desarrollo. Para construir con un agente, inic
 
 No la hay. BuffApe es gratis y de código abierto bajo Apache-2.0. BuffApe Cloud, que llegará más adelante, es BuffApe gestionado por nosotros, para quien prefiera no administrar servidores. BuffApe sigue siendo gratis y abierto de todos modos.
 
+## Lo que viene
+
+Esto es lo próximo que construimos, en este orden. Las tres cosas llegan aquí, gratis bajo Apache-2.0.
+
+<sub><b>EN MARCHA</b></sub>
+
+### Construye con el agente que ya te encanta
+
+Usa el agente que te gusta y que ya pagas, y cámbialo cuando salga uno mejor, sin mover tu código. O dale a cada tarea su propio agente: uno planifica, otro construye y un tercero revisa el trabajo.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/agents-dark.webp">
+  <img src=".github/readme/agents-light.webp" width="820" alt="Veinte agentes de programación. Claude Code, Codex y OpenCode funcionan hoy; GitHub Copilot CLI, Cursor, Gemini CLI, Antigravity, Amp, Cline, Kilo Code, Goose, Kiro CLI, Qwen Code, Kimi Code, Auggie, Factory Droid, Qoder CLI, CodeBuddy Code, Grok Build y Muse Code están en camino.">
+</picture>
+
+Claude Code, Codex y OpenCode funcionan hoy. El resto llega a través del protocolo abierto Agent Client Protocol (ACP), y cada uno dice con claridad si lo hemos probado nosotros.
+
+<sub><b>LO SIGUIENTE</b></sub>
+
+### Tu sitio, tu blog y tu documentación, gestionados por tu agente
+
+Páginas de aterrizaje para cada campaña, un blog y documentación, con el aspecto de tu app y guardados en su base de datos. Constrúyelo con tu agente. Luego gestiónalo con tu agente.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/content-dark.webp">
+  <img src=".github/readme/content-light.webp" width="1232" alt="Riverbend Dental, un producto de ejemplo, con su propio aspecto: la página de aterrizaje de una campaña de primavera, un artículo de su blog y su documentación de ayuda.">
+</picture>
+
+- **Cada página, fiel a tu marca.** Tu agente diseña los bloques y las plantillas una vez. Cada página, artículo y documento se construye con ellos.
+- **Publica sin desplegar.** Escribe, programa y publica desde tu panel de administración, con cada cambio en el historial.
+- **Gestiónalo desde cualquier agente.** Pídele al tuyo que redacte un artículo, corrija un documento o lance la página de una campaña, por el MCP de tu propia app, solo con los permisos que tú le des.
+- **Fácil de encontrar.** Páginas rápidas, sitemaps, tarjetas para compartir y RSS, y documentación que las herramientas de IA leen como Markdown y `llms.txt`.
+
+<sub><b>PLANEADO</b></sub>
+
+### Flujos de trabajo: automatiza el trabajo alrededor de tu app
+
+Describe una tarea en una frase: seguir a la competencia, investigar clientes potenciales, probar tu registro después de cada versión. Tu agente construye el flujo, lo prueba con datos reales y te pregunta antes de activarlo.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/workflows-dark.webp">
+  <img src=".github/readme/workflows-light.webp" width="1232" alt="La prueba de un flujo de trabajo con datos reales, de su prototipo con datos de ejemplo: el grafo se ilumina paso a paso, 14 elementos esperan a una persona y un paso de IA muestra su configuración, lo que produjo, cuánto tardó y cuánto costó.">
+</picture>
+
+- **Los resultados llegan a tu app,** a sus propias tablas, gráficos y pantallas, no al panel de otra herramienta.
+- **Manual hasta que confíes en él.** Cualquier paso puede esperar tu sí. Cuando sus ejecuciones lo demuestren, lo dejas funcionar solo.
+- **Cada ejecución a la vista:** qué leyó y produjo cada paso, cuánto tardó y cuánto costó, dentro de los límites de gasto que tú fijes.
+
+Dale una estrella al repositorio para seguir el avance, o cuéntanos qué construirías con esto en [Discusiones](https://github.com/buffape/buffape/discussions/categories/ideas).
+
 ## Documentación
 
 La documentación está en inglés: [el proceso](docs/PROCESS.md), [el prototipo](docs/PROTOTYPE.md), [la arquitectura](docs/ARCHITECTURE.md), [funciones y módulos](docs/FEATURES.md), [extensiones](docs/EXTENSIONS.md), [el estudio](docs/WORKBENCH.md) y [versiones y actualizaciones](docs/RELEASES_AND_UPGRADES.md). [Toda la documentación](docs/README.md) · Para agentes: [llms.txt](llms.txt)

@@ -141,6 +141,56 @@ These are sample accounts for development only. To build with an agent, sign it 
 
 There isn't one. BuffApe is free and open source under Apache-2.0. BuffApe Cloud, coming later, is BuffApe run for you, for people who would rather not run servers. BuffApe stays free and open either way.
 
+## What's next
+
+What we're building next, in this order. All three land here, free under Apache-2.0.
+
+<sub><b>IN PROGRESS</b></sub>
+
+### Build with the agent you already love
+
+Use the agent you like and already pay for, and switch when a better one ships, without moving your code. Or give each job its own agent: one plans, another builds, a third checks the work.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/agents-dark.webp">
+  <img src=".github/readme/agents-light.webp" width="820" alt="Twenty coding agents. Claude Code, Codex and OpenCode work today; GitHub Copilot CLI, Cursor, Gemini CLI, Antigravity, Amp, Cline, Kilo Code, Goose, Kiro CLI, Qwen Code, Kimi Code, Auggie, Factory Droid, Qoder CLI, CodeBuddy Code, Grok Build and Muse Code are coming.">
+</picture>
+
+Claude Code, Codex and OpenCode work today. The rest arrive through the open Agent Client Protocol (ACP), and each one says plainly whether we've tested it ourselves.
+
+<sub><b>UP NEXT</b></sub>
+
+### Your site, blog and docs, run by your agent
+
+Landing pages for every campaign, a blog and docs, in your app's own look and kept in its database. Build it with your agent. Then run it with your agent.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/content-dark.webp">
+  <img src=".github/readme/content-light.webp" width="1232" alt="Riverbend Dental, a sample product, in its own look: a spring campaign's landing page, a journal post and its help docs.">
+</picture>
+
+- **On brand, every page.** Your agent designs the blocks and templates once. Every page, post and doc is built from them.
+- **Publish without a deploy.** Write, schedule and publish from your admin console, with every change in the history.
+- **Run it from any agent.** Ask yours to draft a post, fix a doc or launch a campaign page, over your app's own MCP, with only the rights you give it.
+- **Easy to find.** Fast pages, sitemaps, share cards and RSS, and docs that AI tools read as Markdown and `llms.txt`.
+
+<sub><b>PLANNED</b></sub>
+
+### Workflows: automate the work around your app
+
+Describe a job in a sentence: track competitors, research leads, test your sign-up after every release. Your agent builds the workflow, tests it on real data and asks before turning it on.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/workflows-dark.webp">
+  <img src=".github/readme/workflows-light.webp" width="1232" alt="A workflow's test run on real data, from its prototype with sample data: the graph lights up step by step, 14 items wait for a person, and one AI step shows its settings, what it made, how long it took and what it cost.">
+</picture>
+
+- **Results land in your app,** in its own tables, charts and screens, not in another tool's dashboard.
+- **Manual until you trust it.** Any step can wait for your yes. Once its runs prove it, you let it run by itself.
+- **Every run in plain sight:** what each step read and made, how long it took and what it cost, within the spending limits you set.
+
+Star the repository to follow along, or tell us what you'd build with them in [Discussions](https://github.com/buffape/buffape/discussions/categories/ideas).
+
 ## Docs
 
 - [The process](docs/PROCESS.md): brief, plan, prototype, build, release.

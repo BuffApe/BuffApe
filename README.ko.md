@@ -122,6 +122,56 @@ pnpm dev
 
 없습니다. BuffApe는 Apache-2.0의 무료 오픈 소스입니다. 나중에 나올 BuffApe Cloud는 서버를 직접 운영하고 싶지 않은 분들을 위해 저희가 대신 운영하는 BuffApe입니다. 어느 쪽이든 BuffApe는 계속 무료이고 열려 있습니다.
 
+## 다음 계획
+
+다음에 만들 것들을 이 순서대로 소개합니다. 세 가지 모두 이 저장소에 Apache-2.0으로 무료로 들어옵니다.
+
+<sub><b>진행 중</b></sub>
+
+### 이미 좋아하는 에이전트로 만드세요
+
+좋아하고 이미 비용을 내고 있는 에이전트를 쓰세요. 더 좋은 에이전트가 나오면 코드를 옮기지 않고 바꿀 수 있습니다. 작업마다 다른 에이전트를 맡길 수도 있습니다. 하나는 계획하고, 다른 하나는 만들고, 세 번째는 결과를 검토합니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/agents-dark.webp">
+  <img src=".github/readme/agents-light.webp" width="820" alt="코딩 에이전트 20개. Claude Code, Codex, OpenCode는 지금 바로 쓸 수 있고, GitHub Copilot CLI, Cursor, Gemini CLI, Antigravity, Amp, Cline, Kilo Code, Goose, Kiro CLI, Qwen Code, Kimi Code, Auggie, Factory Droid, Qoder CLI, CodeBuddy Code, Grok Build, Muse Code는 곧 지원됩니다.">
+</picture>
+
+Claude Code, Codex, OpenCode는 지금 바로 쓸 수 있습니다. 나머지는 개방형 Agent Client Protocol(ACP)로 연결되며, 저희가 직접 테스트했는지 각각 분명하게 표시합니다.
+
+<sub><b>다음 차례</b></sub>
+
+### 사이트, 블로그, 문서를 에이전트가 운영합니다
+
+캠페인마다 랜딩 페이지, 블로그, 문서를 앱 고유의 디자인으로, 앱의 데이터베이스에 담습니다. 에이전트로 만들고, 에이전트로 운영하세요.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/content-dark.webp">
+  <img src=".github/readme/content-light.webp" width="1232" alt="샘플 제품 Riverbend Dental의 고유한 디자인: 봄 캠페인 랜딩 페이지, 블로그 글, 도움말 문서.">
+</picture>
+
+- **모든 페이지가 브랜드 그대로.** 에이전트가 블록과 템플릿을 한 번 디자인하면, 모든 페이지와 글과 문서가 그것으로 만들어집니다.
+- **배포 없이 게시.** 관리자 대시보드에서 쓰고, 예약하고, 게시하세요. 모든 변경은 기록에 남습니다.
+- **어떤 에이전트로든 운영.** 글 초안 작성, 문서 수정, 캠페인 페이지 오픈을 앱의 MCP를 통해 에이전트에게 맡기세요. 권한은 여러분이 준 만큼만입니다.
+- **쉽게 찾아지는 콘텐츠.** 빠른 페이지, 사이트맵, 공유 카드, RSS, 그리고 AI 도구가 Markdown과 `llms.txt`로 읽는 문서.
+
+<sub><b>계획됨</b></sub>
+
+### 워크플로: 앱을 둘러싼 일을 자동화하세요
+
+할 일을 한 문장으로 설명하세요. 경쟁사 추적, 잠재 고객 조사, 릴리스마다 가입 흐름 테스트. 에이전트가 워크플로를 만들고, 실제 데이터로 테스트하고, 켜기 전에 여러분에게 묻습니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/workflows-dark.webp">
+  <img src=".github/readme/workflows-light.webp" width="1232" alt="실제 데이터로 하는 워크플로 테스트 실행(샘플 데이터를 쓴 프로토타입): 그래프가 단계별로 켜지고, 14개 항목이 사람을 기다리며, AI 단계 하나가 설정, 결과, 걸린 시간, 비용을 보여 줍니다.">
+</picture>
+
+- **결과는 여러분의 앱으로.** 다른 도구의 대시보드가 아니라 앱 자체의 테이블, 차트, 화면에 들어갑니다.
+- **믿을 수 있을 때까지는 수동으로.** 어떤 단계든 여러분의 승인을 기다리게 할 수 있습니다. 실행 기록으로 확인되면 스스로 돌아가게 하세요.
+- **모든 실행을 한눈에:** 각 단계가 무엇을 읽고 만들었는지, 얼마나 걸렸고 얼마가 들었는지, 여러분이 정한 지출 한도 안에서.
+
+저장소에 별표를 눌러 소식을 받아 보거나, 이것으로 무엇을 만들고 싶은지 [토론](https://github.com/buffape/buffape/discussions/categories/ideas)에서 알려 주세요.
+
 ## 문서
 
 문서는 영어로 되어 있습니다: [프로세스](docs/PROCESS.md), [프로토타입](docs/PROTOTYPE.md), [아키텍처](docs/ARCHITECTURE.md), [기능과 모듈](docs/FEATURES.md), [확장](docs/EXTENSIONS.md), [스튜디오](docs/WORKBENCH.md), [릴리스와 업그레이드](docs/RELEASES_AND_UPGRADES.md). [전체 문서](docs/README.md) · 에이전트용: [llms.txt](llms.txt)

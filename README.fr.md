@@ -122,6 +122,56 @@ Ce sont des comptes d'exemple, réservés au développement. Pour construire ave
 
 Il n'y en a pas. BuffApe est gratuit et open source sous Apache-2.0. BuffApe Cloud, prévu plus tard, c'est BuffApe géré pour vous, pour ceux qui préfèrent ne pas administrer de serveurs. BuffApe reste gratuit et ouvert dans tous les cas.
 
+## La suite
+
+Ce que nous construisons ensuite, dans cet ordre. Les trois arrivent ici, gratuits sous Apache-2.0.
+
+<sub><b>EN COURS</b></sub>
+
+### Construisez avec l'agent que vous aimez déjà
+
+Utilisez l'agent que vous aimez et que vous payez déjà, et changez-en quand un meilleur sort, sans déplacer votre code. Ou confiez chaque tâche à son propre agent : l'un planifie, un autre construit, un troisième vérifie le travail.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/agents-dark.webp">
+  <img src=".github/readme/agents-light.webp" width="820" alt="Vingt agents de code. Claude Code, Codex et OpenCode fonctionnent aujourd'hui ; GitHub Copilot CLI, Cursor, Gemini CLI, Antigravity, Amp, Cline, Kilo Code, Goose, Kiro CLI, Qwen Code, Kimi Code, Auggie, Factory Droid, Qoder CLI, CodeBuddy Code, Grok Build et Muse Code arrivent.">
+</picture>
+
+Claude Code, Codex et OpenCode fonctionnent aujourd'hui. Les autres arrivent via le protocole ouvert Agent Client Protocol (ACP), et chacun indique clairement si nous l'avons testé nous-mêmes.
+
+<sub><b>ENSUITE</b></sub>
+
+### Votre site, votre blog et votre documentation, pilotés par votre agent
+
+Des landing pages pour chaque campagne, un blog et une documentation, dans le style de votre app et stockés dans sa base de données. Construisez-le avec votre agent. Puis pilotez-le avec votre agent.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/content-dark.webp">
+  <img src=".github/readme/content-light.webp" width="1232" alt="Riverbend Dental, un produit d'exemple, dans son propre style : la landing page d'une campagne de printemps, un article de blog et sa documentation d'aide.">
+</picture>
+
+- **Fidèle à votre marque, partout.** Votre agent conçoit les blocs et les modèles une fois. Chaque page, article et document est construit avec eux.
+- **Publiez sans déployer.** Rédigez, planifiez et publiez depuis votre tableau de bord d'administration, avec chaque modification dans l'historique.
+- **Pilotez-le depuis n'importe quel agent.** Demandez au vôtre de rédiger un article, de corriger une page de documentation ou de lancer la page d'une campagne, via le MCP de votre propre app, avec uniquement les droits que vous lui donnez.
+- **Facile à trouver.** Des pages rapides, des sitemaps, des cartes de partage et un flux RSS, et une documentation que les outils d'IA lisent en Markdown et `llms.txt`.
+
+<sub><b>PRÉVU</b></sub>
+
+### Workflows : automatisez le travail autour de votre app
+
+Décrivez une tâche en une phrase : suivre la concurrence, rechercher des prospects, tester votre inscription après chaque version. Votre agent construit le workflow, le teste sur des données réelles et vous demande avant de l'activer.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/workflows-dark.webp">
+  <img src=".github/readme/workflows-light.webp" width="1232" alt="Le test d'un workflow sur des données réelles, tiré de son prototype avec des données d'exemple : le graphe s'allume étape par étape, 14 éléments attendent une personne, et une étape d'IA montre ses réglages, ce qu'elle a produit, sa durée et son coût.">
+</picture>
+
+- **Les résultats arrivent dans votre app,** dans ses propres tables, graphiques et écrans, pas dans le tableau de bord d'un autre outil.
+- **Manuel tant que vous n'avez pas confiance.** Chaque étape peut attendre votre accord. Quand ses exécutions l'ont prouvé, vous la laissez tourner seule.
+- **Chaque exécution, en toute transparence :** ce que chaque étape a lu et produit, combien de temps elle a pris et ce qu'elle a coûté, dans les limites de dépense que vous fixez.
+
+Mettez une étoile au dépôt pour suivre l'avancée, ou dites-nous ce que vous construiriez avec dans les [Discussions](https://github.com/buffape/buffape/discussions/categories/ideas).
+
 ## Documentation
 
 La documentation est en anglais : [le processus](docs/PROCESS.md), [le prototype](docs/PROTOTYPE.md), [l'architecture](docs/ARCHITECTURE.md), [fonctionnalités et modules](docs/FEATURES.md), [extensions](docs/EXTENSIONS.md), [le studio](docs/WORKBENCH.md) et [versions et mises à jour](docs/RELEASES_AND_UPGRADES.md). [Toute la documentation](docs/README.md) · Pour les agents : [llms.txt](llms.txt)

@@ -122,6 +122,56 @@ pnpm dev
 
 ありません。BuffApe は Apache-2.0 の無料のオープンソースです。後日提供予定の BuffApe Cloud は、サーバーを運用したくない人のために私たちが運用する BuffApe です。どちらにしても、BuffApe は無料でオープンなままです。
 
+## 今後の予定
+
+次に作るものを、この順番で紹介します。3 つともこのリポジトリに、Apache-2.0 で無料で入ります。
+
+<sub><b>開発中</b></sub>
+
+### お気に入りのエージェントで開発
+
+気に入っていて、すでに料金を払っているエージェントを使えます。もっと良いものが出たら、コードはそのままで乗り換えられます。仕事ごとに別のエージェントを割り当てることもできます。ひとつが計画し、別のひとつが開発し、3 つ目が仕上がりを確認します。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/agents-dark.webp">
+  <img src=".github/readme/agents-light.webp" width="820" alt="20 のコーディングエージェント。Claude Code、Codex、OpenCode は今すぐ使えます。GitHub Copilot CLI、Cursor、Gemini CLI、Antigravity、Amp、Cline、Kilo Code、Goose、Kiro CLI、Qwen Code、Kimi Code、Auggie、Factory Droid、Qoder CLI、CodeBuddy Code、Grok Build、Muse Code は近日対応予定です。">
+</picture>
+
+Claude Code、Codex、OpenCode は今すぐ使えます。それ以外はオープンな Agent Client Protocol（ACP）経由で対応し、私たち自身がテストしたかどうかをそれぞれはっきり表示します。
+
+<sub><b>次の予定</b></sub>
+
+### サイト、ブログ、ドキュメントをエージェントで運用
+
+キャンペーンごとのランディングページ、ブログ、ドキュメントを、アプリ独自のデザインで、アプリのデータベースに。エージェントで作り、エージェントで運用します。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/content-dark.webp">
+  <img src=".github/readme/content-light.webp" width="1232" alt="サンプル製品の Riverbend Dental を独自のデザインで：春のキャンペーンのランディングページ、ブログ記事、ヘルプドキュメント。">
+</picture>
+
+- **すべてのページがブランドどおりに。** ブロックとテンプレートはエージェントが一度デザインするだけ。ページも記事もドキュメントも、それで組み立てます。
+- **デプロイなしで公開。** 管理ダッシュボードから書いて、予約して、公開できます。変更はすべて履歴に残ります。
+- **どのエージェントからでも運用。** 記事の下書き、ドキュメントの修正、キャンペーンページの公開を、アプリ自身の MCP 経由でエージェントに頼めます。権限はあなたが与えた分だけです。
+- **見つけてもらいやすい。** 高速なページ、サイトマップ、共有カード、RSS。ドキュメントは AI ツールが Markdown と `llms.txt` で読めます。
+
+<sub><b>計画中</b></sub>
+
+### ワークフロー：アプリまわりの仕事を自動化
+
+仕事を一文で伝えるだけ：競合の追跡、見込み客のリサーチ、リリースのたびのサインアップのテスト。エージェントがワークフローを組み、実データでテストし、有効にする前にあなたに確認します。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/workflows-dark.webp">
+  <img src=".github/readme/workflows-light.webp" width="1232" alt="実データでのワークフローのテスト実行（サンプルデータを使ったプロトタイプから）：グラフがステップごとに点灯し、14 件が人の確認を待ち、AI ステップのひとつが設定、出力、所要時間、コストを表示しています。">
+</picture>
+
+- **結果はあなたのアプリに。** ほかのツールのダッシュボードではなく、アプリ自身のテーブル、グラフ、画面に入ります。
+- **信頼できるまでは手動で。** どのステップも、あなたの承認を待たせられます。実行結果で確かめられたら、自動で動かせます。
+- **すべての実行が見える：** 各ステップが何を読み、何を作り、どれだけ時間がかかり、いくらかかったか。あなたが決めた支出上限の範囲内で。
+
+リポジトリにスターを付けて進捗を追うか、これで何を作りたいかを[ディスカッション](https://github.com/buffape/buffape/discussions/categories/ideas)で教えてください。
+
 ## ドキュメント
 
 ドキュメントは英語です：[プロセス](docs/PROCESS.md)、[プロトタイプ](docs/PROTOTYPE.md)、[アーキテクチャ](docs/ARCHITECTURE.md)、[機能とモジュール](docs/FEATURES.md)、[拡張機能](docs/EXTENSIONS.md)、[スタジオ](docs/WORKBENCH.md)、[リリースとアップグレード](docs/RELEASES_AND_UPGRADES.md)。[すべてのドキュメント](docs/README.md) · エージェント向け：[llms.txt](llms.txt)

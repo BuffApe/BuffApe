@@ -122,6 +122,56 @@ Bunlar yalnızca geliştirme için örnek hesaplardır. Bir ajanla inşa etmek i
 
 Yok. BuffApe, Apache-2.0 altında ücretsiz ve açık kaynaktır. Daha sonra gelecek olan BuffApe Cloud, sunucu yönetmek istemeyenler için bizim çalıştırdığımız BuffApe'tir. BuffApe her durumda ücretsiz ve açık kalır.
 
+## Sırada ne var
+
+Sırada inşa edeceklerimiz, bu sırayla. Üçü de buraya, Apache-2.0 altında ücretsiz olarak geliyor.
+
+<sub><b>ÜZERİNDE ÇALIŞIYORUZ</b></sub>
+
+### Zaten sevdiğiniz ajanla geliştirin
+
+Sevdiğiniz ve zaten ücretini ödediğiniz ajanı kullanın; daha iyisi çıktığında kodunuzu taşımadan geçin. Ya da her işe kendi ajanını verin: biri planlar, biri geliştirir, üçüncüsü işi kontrol eder.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/agents-dark.webp">
+  <img src=".github/readme/agents-light.webp" width="820" alt="Yirmi kodlama ajanı. Claude Code, Codex ve OpenCode bugün çalışıyor; GitHub Copilot CLI, Cursor, Gemini CLI, Antigravity, Amp, Cline, Kilo Code, Goose, Kiro CLI, Qwen Code, Kimi Code, Auggie, Factory Droid, Qoder CLI, CodeBuddy Code, Grok Build ve Muse Code yolda.">
+</picture>
+
+Claude Code, Codex ve OpenCode bugün çalışıyor. Diğerleri açık Agent Client Protocol (ACP) üzerinden geliyor ve her biri bizim tarafımızdan test edilip edilmediğini açıkça söylüyor.
+
+<sub><b>SIRADAKİ</b></sub>
+
+### Siteniz, blogunuz ve dokümantasyonunuz, ajanınızın yönetiminde
+
+Her kampanya için açılış sayfaları, bir blog ve dokümantasyon; uygulamanızın kendi görünümünde ve onun veritabanında. Ajanınızla kurun. Sonra ajanınızla yönetin.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/content-dark.webp">
+  <img src=".github/readme/content-light.webp" width="1232" alt="Örnek bir ürün olan Riverbend Dental, kendi görünümünde: bir bahar kampanyasının açılış sayfası, bir blog yazısı ve yardım dokümanları.">
+</picture>
+
+- **Her sayfa markanıza uygun.** Ajanınız blokları ve şablonları bir kez tasarlar. Her sayfa, yazı ve doküman bunlarla oluşturulur.
+- **Deploy etmeden yayınlayın.** Admin panelinizden yazın, zamanlayın ve yayınlayın; her değişiklik geçmişte kalır.
+- **Herhangi bir ajandan yönetin.** Ajanınızdan bir yazı taslağı hazırlamasını, bir dokümanı düzeltmesini ya da bir kampanya sayfası açmasını isteyin; uygulamanızın kendi MCP'si üzerinden, yalnızca verdiğiniz yetkilerle.
+- **Kolay bulunur.** Hızlı sayfalar, site haritaları, paylaşım kartları ve RSS; AI araçlarının Markdown ve `llms.txt` olarak okuduğu dokümanlar.
+
+<sub><b>PLANLANDI</b></sub>
+
+### İş akışları: uygulamanızın etrafındaki işi otomatikleştirin
+
+Bir işi tek cümleyle anlatın: rakipleri takip etmek, potansiyel müşterileri araştırmak, her sürümden sonra kayıt akışınızı test etmek. Ajanınız iş akışını kurar, gerçek verilerle test eder ve açmadan önce size sorar.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/workflows-dark.webp">
+  <img src=".github/readme/workflows-light.webp" width="1232" alt="Bir iş akışının gerçek verilerle testi, örnek verili prototipinden: graf adım adım yanıyor, 14 öğe bir kişiyi bekliyor ve bir AI adımı ayarlarını, ne ürettiğini, ne kadar sürdüğünü ve neye mal olduğunu gösteriyor.">
+</picture>
+
+- **Sonuçlar uygulamanıza gelir:** başka bir aracın panosuna değil, uygulamanın kendi tablolarına, grafiklerine ve ekranlarına.
+- **Güvenene kadar elle.** Her adım sizin onayınızı bekleyebilir. Çalışmaları kendini kanıtladığında, kendi başına çalışmasına izin verirsiniz.
+- **Her çalışma göz önünde:** her adımın ne okuduğu ve ne ürettiği, ne kadar sürdüğü ve neye mal olduğu, belirlediğiniz harcama limitleri içinde.
+
+Gelişmeleri takip etmek için depoya yıldız verin ya da bunlarla ne yapacağınızı [Tartışmalar](https://github.com/buffape/buffape/discussions/categories/ideas) bölümünde bize anlatın.
+
 ## Dokümantasyon
 
 Dokümantasyon İngilizcedir: [süreç](docs/PROCESS.md), [prototip](docs/PROTOTYPE.md), [mimari](docs/ARCHITECTURE.md), [özellikler ve modüller](docs/FEATURES.md), [eklentiler](docs/EXTENSIONS.md), [stüdyo](docs/WORKBENCH.md) ve [sürümler ve yükseltmeler](docs/RELEASES_AND_UPGRADES.md). [Tüm dokümantasyon](docs/README.md) · Ajanlar için: [llms.txt](llms.txt)

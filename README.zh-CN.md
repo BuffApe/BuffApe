@@ -122,6 +122,56 @@ pnpm dev
 
 没有。BuffApe 基于 Apache-2.0 免费开源。BuffApe Cloud 稍后推出，由我们替你运行 BuffApe，适合不想自己管服务器的人。无论如何，BuffApe 都会保持免费和开源。
 
+## 接下来
+
+这是我们接下来要做的，按这个顺序。三项都会出现在这里，基于 Apache-2.0 免费提供。
+
+<sub><b>进行中</b></sub>
+
+### 用你已经喜欢的智能体来构建
+
+用你喜欢、并且已经在付费的智能体；有更好的出来时随时切换，代码不用搬。也可以给每项工作分配各自的智能体：一个做规划，一个写代码，第三个检查成果。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/agents-dark.webp">
+  <img src=".github/readme/agents-light.webp" width="820" alt="二十个编程智能体。Claude Code、Codex 和 OpenCode 现已可用；GitHub Copilot CLI、Cursor、Gemini CLI、Antigravity、Amp、Cline、Kilo Code、Goose、Kiro CLI、Qwen Code、Kimi Code、Auggie、Factory Droid、Qoder CLI、CodeBuddy Code、Grok Build 和 Muse Code 即将到来。">
+</picture>
+
+Claude Code、Codex 和 OpenCode 现在就能用。其余的通过开放的 Agent Client Protocol（ACP）接入，每一个都会明确标出我们是否亲自测试过。
+
+<sub><b>下一个</b></sub>
+
+### 你的网站、博客和文档，交给你的智能体打理
+
+每个活动的落地页、博客和文档，都用你应用自己的风格，存放在它自己的数据库里。用你的智能体搭建，再用你的智能体运营。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/content-dark.webp">
+  <img src=".github/readme/content-light.webp" width="1232" alt="示例产品 Riverbend Dental，使用它自己的风格：一个春季活动的落地页、一篇博客文章和帮助文档。">
+</picture>
+
+- **每一页都符合品牌。** 你的智能体一次设计好区块和模板，每个页面、文章和文档都由它们构成。
+- **发布无需部署。** 在管理后台撰写、定时和发布内容，每次修改都记录在历史中。
+- **用任何智能体来运营。** 让你的智能体起草文章、修改文档或上线活动页面，通过你应用自己的 MCP，只拥有你授予的权限。
+- **容易被找到。** 快速的页面、站点地图、分享卡片和 RSS，文档还能被 AI 工具以 Markdown 和 `llms.txt` 读取。
+
+<sub><b>计划中</b></sub>
+
+### 工作流：把应用周边的工作自动化
+
+用一句话描述一项工作：追踪竞品、调研潜在客户、每次发布后测试注册流程。你的智能体搭建工作流，用真实数据测试，并在启用前先问你。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/workflows-dark.webp">
+  <img src=".github/readme/workflows-light.webp" width="1232" alt="一个工作流在真实数据上的测试运行，来自其使用示例数据的原型：流程图逐步亮起，14 项等待人工处理，一个 AI 步骤显示它的设置、产出、耗时和花费。">
+</picture>
+
+- **结果直接进入你的应用，** 存进它自己的表格、图表和页面，而不是另一个工具的仪表盘。
+- **在你信任之前保持手动。** 任何一步都可以等你点头。等运行结果证明它可靠，再让它自动运行。
+- **每次运行一目了然：** 每一步读了什么、产出了什么、用了多久、花了多少钱，都在你设定的花费上限之内。
+
+给仓库点个 Star 关注进展，或者在[讨论区](https://github.com/buffape/buffape/discussions/categories/ideas)告诉我们你会用它们做什么。
+
 ## 文档
 
 文档为英文：[流程](docs/PROCESS.md)、[原型](docs/PROTOTYPE.md)、[架构](docs/ARCHITECTURE.md)、[功能和模块](docs/FEATURES.md)、[扩展](docs/EXTENSIONS.md)、[工作室](docs/WORKBENCH.md)以及[版本与升级](docs/RELEASES_AND_UPGRADES.md)。[全部文档](docs/README.md) · 面向智能体：[llms.txt](llms.txt)

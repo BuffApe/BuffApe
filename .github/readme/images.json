@@ -49,5 +49,23 @@
   },
   ".github/readme/icons/servers-dark.svg": {
     "source": "the same, dark"
+  },
+  ".github/readme/agents-light.webp": {
+    "source": "drawn for the README in Dawn: the twenty coding agents in the studio's agent list, Claude Code, Codex and OpenCode solid (they work today) and the rest dashed (coming); made with design/open-source/roadmap/, light"
+  },
+  ".github/readme/agents-dark.webp": {
+    "source": "the same, dark"
+  },
+  ".github/readme/content-light.webp": {
+    "source": "the content design's sample product, Riverbend Dental, in its own look: a campaign landing page, a journal post and a help page, each at 1280 wide, in three browser frames; made with design/open-source/roadmap/, light (sample data)"
+  },
+  ".github/readme/content-dark.webp": {
+    "source": "the same, dark"
+  },
+  ".github/readme/workflows-light.webp": {
+    "source": "the workflows prototype's test-run moment, with the AI · Positioning step selected, at 1760 by 1000; made with design/open-source/roadmap/, light (sample data)"
+  },
+  ".github/readme/workflows-dark.webp": {
+    "source": "the same, dark"
   }
 }
