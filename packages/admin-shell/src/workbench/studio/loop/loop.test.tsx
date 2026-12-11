@@ -34,7 +34,7 @@ describe('the loop’s pages', () => {
     const hashes = ['en', 'es'].map((locale) => {
       const { container, unmount } = renderIn(
         <>
-          <BriefPage sample={sample} level="guide" />
+          <BriefPage sample={sample} />
           <JourneysPage sample={sample} />
         </>,
         locale,
@@ -50,10 +50,11 @@ describe('the loop’s pages', () => {
       unmount();
       return hash;
     });
-    // Re-baselined when one "Your turn" card replaced the header's Next and the save column (S1T).
+    // Re-baselined when one "Your turn" card replaced the header's Next and the save column, and
+    // again when the card became the only place a step asks (the Brief's question column went).
     expect(hashes).toEqual([
-      'c206ad2a12572eb8bcd30f0175b2f514048c4d26896c7bcf11aa4a1020f6fdb1',
-      'a080cf4ac36ea818468a7fa7a9b38fe4c10436b94850d5d93a8dc3a9b0303777',
+      'd4e94f068bdfda226076ded16265ad8ce2fc264108c48ce04e3ae663dc2d5654',
+      'a51980670e38dc0cc223ac572a9333fa933abb9861d9f47dcee71d282fbb735a',
     ]);
   });
 
@@ -62,7 +63,7 @@ describe('the loop’s pages', () => {
     (locale) => {
       const { container } = renderIn(
         <>
-          <BriefPage sample={sample} level="guide" />
+          <BriefPage sample={sample} />
           <JourneysPage sample={sample} />
         </>,
         locale,
@@ -272,16 +273,6 @@ describe('the loop’s pages', () => {
     ];
     renderIn(<AgentsPage sample={{ ...sample, agents }} onSet={() => {}} />);
     expect(screen.getAllByText(/can read this project’s development secrets/)).toHaveLength(1);
-  });
-
-  it('the brief shows the questions open, and answered on Auto', () => {
-    const { unmount } = renderIn(<BriefPage sample={sample} level="guide" />);
-    expect(screen.getByText('How long may a note be?')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Choose for me' })).toBeTruthy();
-    unmount();
-    renderIn(<BriefPage sample={sample} level="auto" />);
-    expect(screen.getByText('Chosen for you')).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'Choose for me' })).toBeNull();
   });
 
   it('the plan counts its milestones and changes, and seals the money', () => {

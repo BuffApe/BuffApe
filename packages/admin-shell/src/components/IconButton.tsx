@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react';
 import { Icon } from './Icon.tsx';
 import type { IconName } from './icons.ts';
 import { focusRing, useInteraction } from './interaction.ts';
+import { usePendingPress } from './pending-press.ts';
 
 export interface IconButtonProps {
   id?: string;
@@ -15,7 +16,8 @@ export interface IconButtonProps {
   /** A pressed button keeps the plain look; `aria-pressed` still says it is on. */
   quiet?: boolean;
   disabled?: boolean;
-  onClick?: () => void;
+  /** A returned promise keeps the button off, and deaf to another press, until it settles. */
+  onClick?: () => unknown;
   style?: CSSProperties;
   'aria-expanded'?: boolean;
   'aria-controls'?: string;
@@ -28,12 +30,14 @@ export function IconButton({
   size = 'md',
   pressed,
   quiet = false,
-  disabled = false,
+  disabled: asDisabled = false,
   onClick,
   style,
   ...aria
 }: IconButtonProps) {
   const [st, h] = useInteraction();
+  const [pending, press] = usePendingPress(onClick);
+  const disabled = asDisabled || pending;
   const d = { sm: 'var(--control-sm)', md: 'var(--control-md)', lg: 'var(--control-lg)' }[size];
   const on = pressed === true && !quiet;
   const bg = disabled
@@ -53,8 +57,11 @@ export function IconButton({
       aria-label={label}
       title={label}
       aria-pressed={pressed}
-      disabled={disabled}
-      onClick={onClick}
+      // Pending work keeps the attribute off: a disabled button would drop focus to the page.
+      disabled={asDisabled}
+      aria-disabled={pending || undefined}
+      aria-busy={pending || undefined}
+      onClick={press}
       {...aria}
       {...h}
       style={{

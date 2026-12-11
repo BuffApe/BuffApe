@@ -50,9 +50,8 @@ export default {
   'studio.files.read.understood': 'What I understood',
   'studio.files.read.conflicts': 'What conflicts',
   'studio.files.read.missing': 'What is missing',
-  'studio.files.read.questions': 'First questions',
-  'studio.files.read.answer':
-    'Answer in the chat; each answer goes into the brief with its source.',
   'studio.files.read.pointer':
-    'My first read of your files is on the Brief page: what I understood, what conflicts or is missing, and {count, plural, one {# question} other {# questions}} to answer here.',
+    'My first read of your files is on the Brief page: what I understood, and what conflicts or is missing. When I need you to decide something, I ask in its Your turn card.',
+  'studio.files.read.pointerOlder':
+    'My first read of your files is on the Brief page: what I understood, and what conflicts or is missing. My first questions, to answer here in the chat:',
 };

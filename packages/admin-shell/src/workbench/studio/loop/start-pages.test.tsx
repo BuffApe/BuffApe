@@ -21,12 +21,12 @@ const renderIn = (ui: React.ReactElement) => {
 
 describe('the cards on the pages', () => {
   it('the Brief draws Not this project only when given, also with no lines', () => {
-    const { rerender } = renderIn(<BriefPage sample={studioSample} level="guide" />);
+    const { rerender } = renderIn(<BriefPage sample={studioSample} />);
     expect(screen.queryByText('Not this project')).toBeNull();
     const translator = createI18n({ catalogs: [adminCatalog, studioCatalog], locale: 'en' });
     rerender(
       <I18nProvider translator={translator}>
-        <BriefPage sample={studioSample} level="guide" notThis={[]} />
+        <BriefPage sample={studioSample} notThis={[]} />
       </I18nProvider>,
     );
     expect(screen.getByText('Not this project')).toBeTruthy();

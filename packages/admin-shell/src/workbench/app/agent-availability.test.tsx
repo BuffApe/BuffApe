@@ -175,6 +175,7 @@ it('leaves a coding request notice in place while checking agents', async () => 
     },
     trouble,
     'Offline',
+    'no answer yet',
   );
   await post('/api/chats/coding/send', { text: 'Build Notes' });
   expect(notice).toEqual({ text: 'Offline', chat: 'coding' });

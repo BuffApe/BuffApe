@@ -1,10 +1,12 @@
 // The one way ape runs git on this computer in a checkout an agent may have written (a change's
 // worktree, the merge's own checkout, a catch-up), with git-safety.ts's settings: none of that
 // checkout's hooks, no fsmonitor, filter-free reads of content, no transport, no pager, editor or
-// credential helper, no system config and only the person's name, email and line endings from
-// theirs; also no untracked cache, no `diff.relative`, no signing program and no optional locks;
-// and no caller GIT_* settings beyond exact linked-worktree trust (a scoped studio turn). While an
-// agent's turn runs on the repository, a call first passes the hold (git-hold.ts).
+// credential helper, no system config and only the person's own settings git-safety.ts lists in
+// `CARRIED` (name, email, line endings, safe.directory, filters and Git LFS) from their system and
+// global config; also no untracked cache, no `diff.relative`, no signing program and no optional
+// locks; and no caller GIT_* settings beyond exact linked-worktree trust (a scoped studio turn),
+// in which no carried safe.directory trusts anything else. While an agent's turn runs on the
+// repository, a call first passes the hold (git-hold.ts).
 import { execFile, execFileSync } from 'node:child_process';
 import { promisify } from 'node:util';
 import { checkHeld, NOWHERE, safeGitArgs, safeGitEnv } from './git-safety.ts';

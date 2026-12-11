@@ -208,7 +208,7 @@ export function composePrompt(
   // Autopilot's planning has no command list: its edits stay in plan/ by the studio's save.
   const listed = isPlanning(chat.work) && current !== 'auto';
   const planning = isPlanning(chat.work)
-    ? `${t(listed ? 'chat.planningCommands' : 'chat.planningAutopilot')}\n`
+    ? `${t(listed ? 'chat.planningCommands' : 'chat.planningAutopilot')}\n${t('chat.planningQuestions')}\n`
     : '';
   const sources =
     isPlanning(chat.work) && readsSourcesFirst(product) ? `${t('chat.planningSources')}\n` : '';

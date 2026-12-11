@@ -113,6 +113,7 @@ it('refreshes the sent chat without waiting for a slow studio-facts refresh', as
       () => {},
       () => {},
       'offline',
+      'no answer yet',
     ),
   );
   const hook = renderHook(

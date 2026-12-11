@@ -81,31 +81,21 @@ export function ServedPlanning(props: Props) {
 }
 
 type BriefProps = Pick<Props, 'state' | 'actions'> &
-  Pick<ReturnType<typeof usePlanningDraft>, 'draft' | 'hasContent' | 'writing' | 'onNext'> & {
+  Pick<ReturnType<typeof usePlanningDraft>, 'draft' | 'hasContent' | 'onNext'> & {
     card: ReactNode;
   };
-function ServedBrief({ state, actions, draft, hasContent, writing, onNext, card }: BriefProps) {
+function ServedBrief({ state, actions, draft, hasContent, onNext, card }: BriefProps) {
   const sample = briefProps(state);
   return (
     <BriefPage
       sample={sample}
       notThis={sample.notThis}
       card={card}
-      level={state.effectiveLevel}
       saved={hasContent && draft.save?.state === 'saved'}
       firstRead={hasContent && draft.save?.state === 'saved' ? undefined : actions.firstRead}
       draft={draft}
       onNext={onNext}
       onAnswer={actions.answerInChat}
-      questionControls={
-        actions.chooseQuestion
-          ? {
-              choices: actions.questionChoices,
-              onChoose: actions.chooseQuestion,
-              busy: actions.questionBusy ?? writing,
-            }
-          : undefined
-      }
     />
   );
 }

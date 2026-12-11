@@ -10,6 +10,7 @@ export function ReplyBox({
   start = '',
   label,
   send,
+  help,
   onSend,
   onCancel,
   resend,
@@ -19,6 +20,8 @@ export function ReplyBox({
   start?: string;
   label: string;
   send: string;
+  /** What happens to the words; by default, they go to the step's chat. */
+  help?: string;
   onSend?: (text: string) => void;
   onCancel: () => void;
   /** The words came back after a send that did not go: they can go again unchanged. */
@@ -31,7 +34,7 @@ export function ReplyBox({
     <>
       <TextArea
         label={label}
-        help={t('studio.one.reply.help', { agent })}
+        help={help ?? t('studio.one.reply.help', { agent })}
         value={text}
         onChange={setText}
         rows={3}

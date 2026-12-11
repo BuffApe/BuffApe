@@ -89,4 +89,4 @@ and what it replaces or keeps. Wait for the owner's confirmation before drafting
 
 ## Open questions
 
-<What only a person can answer before or during the build. A question here beats an invented answer.>
+<Only questions the person must answer, each also asked in the studio's card. A question here beats an invented answer; notes for a later step or points already resolved go elsewhere.>

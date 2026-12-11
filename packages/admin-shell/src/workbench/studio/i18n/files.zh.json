@@ -42,7 +42,6 @@
   "studio.files.read.understood": "我的理解",
   "studio.files.read.conflicts": "有冲突的地方",
   "studio.files.read.missing": "缺少的内容",
-  "studio.files.read.questions": "最初的问题",
-  "studio.files.read.answer": "在聊天里回答；每个回答都会连同来源写进产品简介。",
-  "studio.files.read.pointer": "我对你的文件的初读在“产品简介”页面：我的理解、有冲突或缺少的内容，以及要在这里回答的{count, plural, other {# 个问题}}。"
+  "studio.files.read.pointer": "我对你的文件的初读在“产品简介”页面：我的理解，以及有冲突或缺少的内容。需要你做决定时，我会在该页的“轮到你了”卡片里问你。",
+  "studio.files.read.pointerOlder": "我对你的文件的初读在“产品简介”页面：我的理解，以及有冲突或缺少的内容。我的第一批问题，请在这里的聊天中回答："
 }

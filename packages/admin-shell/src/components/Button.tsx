@@ -1,10 +1,11 @@
 // Button. Ported from BuffCore's design system. Components read only semantic tokens; every word is a prop
 // or comes through t().
-import { type ButtonHTMLAttributes, type CSSProperties, useContext } from 'react';
+import { type ButtonHTMLAttributes, type CSSProperties, type MouseEvent, useContext } from 'react';
 import { Icon } from './Icon.tsx';
 import type { IconName } from './icons.ts';
 import { focusRing, useInteraction } from './interaction.ts';
 import { QuietPrimary, useStudioLook } from './look.ts';
+import { usePendingPress } from './pending-press.ts';
 
 const SIZES = {
   sm: {
@@ -29,7 +30,10 @@ const SIZES = {
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'tonal' | 'danger';
 
-export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'style'> {
+export interface ButtonProps
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'style' | 'onClick'> {
+  /** A returned promise keeps the button loading, and deaf to another press, until it settles. */
+  onClick?: (event: MouseEvent<HTMLButtonElement>) => unknown;
   variant?: ButtonVariant;
   size?: keyof typeof SIZES;
   icon?: IconName;
@@ -45,16 +49,19 @@ export function Button({
   size = 'md',
   icon,
   iconEnd,
-  loading = false,
+  loading: asLoading = false,
   disabled = false,
   fullWidth = false,
   type = 'button',
   onClick,
   children,
   style,
+  'aria-disabled': ariaDisabled,
   ...rest
 }: ButtonProps) {
   const [st, h] = useInteraction();
+  const [pending, press] = usePendingPress(onClick);
+  const loading = asLoading || pending;
   const studio = useStudioLook();
   const quietPrimary = useContext(QuietPrimary);
   const variant = asked === 'primary' && quietPrimary ? 'secondary' : asked;
@@ -113,9 +120,12 @@ export function Button({
   return (
     <button
       type={type}
-      disabled={off}
+      // Pending work keeps the attribute off: a disabled button would drop focus to the page.
+      disabled={disabled || asLoading}
+      aria-disabled={pending || ariaDisabled}
       aria-busy={loading || undefined}
-      onClick={off ? undefined : onClick}
+      // While pending the press still runs: it cancels the click's default (a form's submit).
+      onClick={disabled || asLoading ? undefined : press}
       {...h}
       {...rest}
       style={{

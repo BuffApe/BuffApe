@@ -83,7 +83,6 @@ function MomentPage({
         <BriefPage
           {...inert}
           sample={sample}
-          level={level}
           notThis={brief?.notThis}
           reading={brief?.reading}
           onAnswer={brief ? inert.onAction : undefined}

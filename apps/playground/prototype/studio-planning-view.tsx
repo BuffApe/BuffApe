@@ -41,7 +41,7 @@ export function StudioPlanning(props: StudioPlanningProps) {
 
 function PlanningPage(props: StudioPlanningProps) {
   const t = useT();
-  const { sample, page, save, writing, why, open, answer } = props;
+  const { sample, page, save, writing, why, open } = props;
   const [change, setChange] = useState(open?.id);
   const draft: StepDraft = {
     save,
@@ -51,17 +51,7 @@ function PlanningPage(props: StudioPlanningProps) {
       ? t(`studio.loop.planning.why.${why}`, { agent: sample.product.agent.name })
       : undefined,
   };
-  if (page === 'brief')
-    return (
-      <BriefPage
-        sample={sample}
-        level="guide"
-        draft={draft}
-        onNext={tap}
-        onAnswer={answer ? tap : undefined}
-        onAction={tap}
-      />
-    );
+  if (page === 'brief') return <BriefPage sample={sample} draft={draft} onNext={tap} />;
   if (page === 'plan')
     return (
       <PlanPage

@@ -97,9 +97,9 @@ function usePrototypePage(props: ServedPrototypeProps): { page: Page } {
                 ? model.t('studio.loop.design.approving')
                 : model.recording.result.why,
             },
-            onSave: () => void model.recording.save(),
+            onSave: () => model.recording.save(),
             onStart: model.snapshot.start,
-            onStop: () => void model.snapshot.stop(),
+            onStop: () => model.snapshot.stop(),
             critique:
               !model.critique?.change || model.critique.change === model.change
                 ? model.critique
@@ -199,7 +199,7 @@ function prototypeHandlers(model: PrototypeModel): Partial<Page> {
   const { actions, change, onStep, onComment, ui, setUi, player, sample, t, locale } = model;
   return {
     onConsoleRetry: model.source.retry,
-    onCatchUp: actions.catchUp && (() => void catchUpChange(actions, change, t, onStep)),
+    onCatchUp: actions.catchUp && (() => catchUpChange(actions, change, t, onStep)),
     onDevice: (device) => setUi({ device }),
     onData: (data) => setUi({ data }),
     onOrientation: (orientation) => setUi({ orientation }),
@@ -242,8 +242,8 @@ function versionHandlers(model: PrototypeModel): Partial<Page> {
         )
           void signing.approve(() => actions.approvePrototype?.(change, number(view.version)));
       }),
-    onReopen: actions.reopenPrototype && (() => void actions.reopenPrototype?.(change)),
-    onRecord: change && !model.snapshot.reply?.linked ? () => void recording.record() : undefined,
+    onReopen: actions.reopenPrototype && (() => actions.reopenPrototype?.(change)),
+    onRecord: change && !model.snapshot.reply?.linked ? () => recording.record() : undefined,
     onCompare: compare,
     onPair: sample.proto.versions.length >= 3 ? compare : undefined,
   };

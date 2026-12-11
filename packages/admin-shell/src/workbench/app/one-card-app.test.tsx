@@ -71,6 +71,9 @@ it('an answer that lands after the person moved on leaves them on the page they 
   await read();
   const card = await screen.findByRole('region', { name: t('studio.one.turn') });
   fireEvent.click(within(card).getByRole('button', { name: 'Warm' }));
+  fireEvent.click(
+    within(card).getByRole('button', { name: t('studio.one.decide.send', { count: 1 }) }),
+  );
   await waitFor(() =>
     expect(fetch.mock.calls.some(([path]) => path === '/api/chats/brief/send')).toBe(true),
   );

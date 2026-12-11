@@ -42,7 +42,6 @@
   "studio.files.read.understood": "이해한 것",
   "studio.files.read.conflicts": "서로 맞지 않는 것",
   "studio.files.read.missing": "빠진 것",
-  "studio.files.read.questions": "첫 질문",
-  "studio.files.read.answer": "채팅에서 답하세요. 답마다 출처와 함께 브리프에 들어가요.",
-  "studio.files.read.pointer": "파일을 처음 읽은 결과는 브리프 페이지에 있어요: 이해한 것, 맞지 않거나 빠진 것, 그리고 여기서 답할 {count, plural, other {질문 #개}}."
+  "studio.files.read.pointer": "파일을 처음 읽은 결과는 브리프 페이지에 있어요: 이해한 것, 맞지 않거나 빠진 것. 정해 주셔야 할 게 있으면 그 페이지의 ‘내 차례’ 카드에서 물어볼게요.",
+  "studio.files.read.pointerOlder": "파일을 처음 읽은 결과는 브리프 페이지에 있어요: 이해한 것, 맞지 않거나 빠진 것. 첫 질문이에요. 여기 채팅에서 답해 주세요:"
 }

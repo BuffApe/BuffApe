@@ -70,13 +70,14 @@ describe('the loop uses the destination page chat', () => {
     const button = await screen.findByRole('button', { name: 'Looks right. Make the plan' });
     await settle(async () => {
       fireEvent.click(button);
+      // The button is busy from the first press, so the second one sends nothing.
       fireEvent.click(button);
     });
-    await waitFor(() => expect(sent(f)).toHaveLength(2));
+    await waitFor(() => expect(sent(f)).toHaveLength(1));
     expect(f.chats.size).toBe(1);
     fireEvent.click(screen.getByRole('button', { name: /Brief$/ }));
     fireEvent.click(await screen.findByRole('button', { name: 'Looks right. Make the plan' }));
-    await waitFor(() => expect(sent(f)).toHaveLength(3));
+    await waitFor(() => expect(sent(f)).toHaveLength(2));
     expect(f.chats.size).toBe(1);
     f.unmount();
   });

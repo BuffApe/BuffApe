@@ -95,10 +95,10 @@ function AgentLine({
   a: AgentRow;
   actions: boolean;
   contained?: boolean;
-  onSet?: (work: 'loop', agent: AgentId) => void;
+  onSet?: (work: 'loop', agent: AgentId) => unknown;
   onHelp?: (agent: string, state: SetupNeed) => void;
   /** Add an agent (one that asks unreliably after its warning), or remove one. */
-  onAdd?: (agent: AgentId, on: boolean) => void;
+  onAdd?: (agent: AgentId, on: boolean) => unknown;
 } & { onAction?: (action: string) => void }) {
   const t = useT();
   return (
@@ -135,10 +135,10 @@ export function AgentList({
   /** The jobs a removed agent held, now back with the default. */
   reset?: readonly Work[];
   contained?: boolean;
-  onSet?: (work: 'loop', agent: AgentId) => void;
+  onSet?: (work: 'loop', agent: AgentId) => unknown;
   onHelp?: (agent: string, state: SetupNeed) => void;
   /** Add an agent (one that asks unreliably after its warning), or remove one. */
-  onAdd?: (agent: AgentId, on: boolean) => void;
+  onAdd?: (agent: AgentId, on: boolean) => unknown;
 } & { onAction?: (action: string) => void }) {
   const target = useTarget();
   return (
@@ -181,10 +181,10 @@ export function AgentList({
 type ActionProps = {
   a: AgentRow;
   contained?: boolean;
-  onSet?: (work: 'loop', agent: AgentId) => void;
+  onSet?: (work: 'loop', agent: AgentId) => unknown;
   onHelp?: (agent: string, state: SetupNeed) => void;
   /** Add an agent (one that asks unreliably after its warning), or remove one. */
-  onAdd?: (agent: AgentId, on: boolean) => void;
+  onAdd?: (agent: AgentId, on: boolean) => unknown;
   onAction?: (action: string) => void;
 };
 
@@ -256,11 +256,11 @@ export function InstalledAgents({
   reset,
 }: {
   sample: Pick<LoopSample, 'product' | 'agents' | 'contained'>;
-  onSet?: (work: 'loop', agent: AgentId) => void;
+  onSet?: (work: 'loop', agent: AgentId) => unknown;
   onAction?: (action: string) => void;
   onHelp?: (agent: string, state: SetupNeed) => void;
   /** Add an agent (one that asks unreliably after its warning), or remove one. */
-  onAdd?: (agent: AgentId, on: boolean) => void;
+  onAdd?: (agent: AgentId, on: boolean) => unknown;
   reset?: readonly Work[];
 }) {
   const t = useT();

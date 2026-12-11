@@ -15,20 +15,7 @@ const brief = briefShort(parseBrief(longBrief));
 const sample: LoopSample = {
   ...studioSample,
   product: { ...studioSample.product, name: 'Lantern' },
-  brief: {
-    ...brief,
-    questions: [
-      {
-        question: 'Do volunteers need an account?',
-        answer: 'No: a code by text or email, every time.',
-      },
-      {
-        question: 'Which languages from day one?',
-        answer: 'English and Spanish, chosen by each volunteer.',
-      },
-      ...brief.questions,
-    ],
-  },
+  brief,
   talk: {
     ...studioSample.talk,
     brief: [

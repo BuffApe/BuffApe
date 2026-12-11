@@ -28,6 +28,7 @@
   "workbench.stack.start": "Başlatın",
   "workbench.stack.output": "Yığının çıktısı",
   "workbench.trouble.offline": "Stüdyo yanıt vermiyor. ape ui hâlâ çalışıyor mu?",
+  "workbench.trouble.noAnswerYet": "Henüz yanıt yok. Stüdyo hâlâ bunun üzerinde çalışıyor olabilir; bu sayfa bitirdiklerini gösteriyor.",
   "workbench.trouble.checking": "Kontrol ediliyor…",
   "workbench.trouble.unanswered": "Stüdyo {count, plural, one {# dakikadır} other {# dakikadır}} yanıt vermedi.",
   "workbench.trouble.noPlan": "Stüdyo yanıt veriyor ama {count, plural, one {# dakikadır} other {# dakikadır}} planı okumadı.",

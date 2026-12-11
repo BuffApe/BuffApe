@@ -44,7 +44,8 @@ export function ServedBrand(props: Props) {
     pickDirection(id);
     const name = brand.directions.find((item) => item.id === id)?.name;
     const words = looks ? 'studio.looks.use' : 'studio.loop.brand.apply';
-    if (name) onStep?.(newChatFor('brand'), t(words, { name }));
+    // The send's promise keeps the pressed button busy until the brand's chat answers.
+    return name ? onStep?.(newChatFor('brand'), t(words, { name })) : undefined;
   };
   return (
     <BrandStep

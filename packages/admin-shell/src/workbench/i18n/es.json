@@ -29,6 +29,7 @@
   "workbench.stack.start": "Arrancar",
   "workbench.stack.output": "La salida de los servidores",
   "workbench.trouble.offline": "El estudio no responde. ¿Sigue en marcha ape ui?",
+  "workbench.trouble.noAnswerYet": "Aún no hay respuesta. Puede que el estudio siga trabajando en ello; esta página muestra lo que ya terminó.",
   "workbench.trouble.checking": "Comprobando…",
   "workbench.trouble.unanswered": "El estudio lleva {count, plural, one {# minuto} other {# minutos}} sin responder.",
   "workbench.trouble.noPlan": "El estudio responde, pero lleva {count, plural, one {# minuto} other {# minutos}} sin leer el plan.",

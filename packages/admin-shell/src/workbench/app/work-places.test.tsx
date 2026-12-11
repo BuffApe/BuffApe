@@ -150,6 +150,7 @@ it('reports a failed background refresh after a post that does not wait for it',
     vi.fn(),
     trouble,
     'Offline',
+    'no answer yet',
   );
   await expect(post('/api/chats', {}, undefined, false)).resolves.toEqual({ ok: true });
   await waitFor(() => expect(trouble).toHaveBeenCalledWith('offline'));

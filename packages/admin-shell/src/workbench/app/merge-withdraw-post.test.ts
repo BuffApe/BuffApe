@@ -12,7 +12,15 @@ it.each([
     notice = update(notice);
   });
   const setTrouble = vi.fn();
-  const post = studioPost(fetch as typeof globalThis.fetch, {}, read, setDetail, setTrouble, 'off');
+  const post = studioPost(
+    fetch as typeof globalThis.fetch,
+    {},
+    read,
+    setDetail,
+    setTrouble,
+    'off',
+    'no answer yet',
+  );
   await post('/api/merge/withdraw', { change: 'C-001' });
   expect(setTrouble).not.toHaveBeenCalled();
   expect(notice).toMatchObject({ text: body.detail, merge: 'outcome' });

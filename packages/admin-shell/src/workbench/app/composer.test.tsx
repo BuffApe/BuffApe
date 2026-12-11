@@ -245,26 +245,40 @@ it('drops the echo when the stored message arrives in other words, never showing
   expect(screen.getAllByText('Hello, studio.')).toHaveLength(1);
 });
 
-it('answers a served Brief question by focusing this chat without sending or starting a turn', async () => {
-  const f = fixture();
+/** A brief with its whole text, so the Brief page offers Read the whole brief. */
+function withWholeBrief(f: ReturnType<typeof fixture>) {
   if (!f.state.plan?.brief) throw new Error('Missing brief fixture');
-  const question = 'Who will use this?';
-  f.state.plan.brief.sections['Open questions'] = `- ${question}`;
+  f.state.plan.brief.parts = [{ heading: 'The idea', summary: [], text: 'Write notes' }];
+  return f;
+}
+
+/** Opens the whole brief's reading sheet and asks for a change from it: its title, as asked. */
+async function askFromBrief() {
+  fireEvent.click(await screen.findByRole('button', { name: 'Read the whole brief' }));
+  const sheet = await screen.findByRole('dialog');
+  const about = within(sheet).getAllByRole('heading')[0]?.textContent ?? '';
+  fireEvent.click(within(sheet).getByRole('button', { name: 'Ask for a change' }));
+  return about;
+}
+
+it('asks about the Brief by focusing this chat without sending or starting a turn', async () => {
+  const f = withWholeBrief(fixture());
   mount(f);
   const box = await input();
   fireEvent.change(box, { target: { value: 'Small teams' } });
-  fireEvent.click(await screen.findByRole('button', { name: 'Answer in chat' }));
+  const about = await askFromBrief();
+  expect(about).not.toBe('');
   expect(document.activeElement).toBe(box);
   expect(box).toHaveProperty('value', 'Small teams');
   expect(
-    within(screen.getByRole('complementary', { name: 'Your agent' })).getByText(question),
-  ).toBeTruthy();
+    within(screen.getByRole('complementary', { name: 'Your agent' })).getAllByText(about).length,
+  ).toBeGreaterThan(0);
   expect(f.fetch.mock.calls.filter(([, init]) => init?.method === 'POST')).toEqual([]);
   expect(f.current.state).toBe('idle');
   expect(f.current.messages).toEqual([]);
 });
 
-it('opens the phone Agent tab before focusing an answer in this chat', async () => {
+it('opens the phone Agent tab before focusing a question about the Brief in this chat', async () => {
   const width = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(375);
   vi.stubGlobal(
     'ResizeObserver',
@@ -273,10 +287,7 @@ it('opens the phone Agent tab before focusing an answer in this chat', async () 
       disconnect() {}
     },
   );
-  const f = fixture();
-  if (!f.state.plan?.brief) throw new Error('Missing brief fixture');
-  const question = 'Who will use this on a phone?';
-  f.state.plan.brief.sections['Open questions'] = `- ${question}`;
+  const f = withWholeBrief(fixture());
   const ui = mount(f);
   try {
     await waitFor(() =>
@@ -285,14 +296,14 @@ it('opens the phone Agent tab before focusing an answer in this chat', async () 
       ),
     );
     expect(screen.queryByRole('textbox', { name: 'About: Brief' })).toBeNull();
-    fireEvent.click(await screen.findByRole('button', { name: 'Answer in chat' }));
+    const about = await askFromBrief();
     expect(screen.getByRole('tab', { name: 'Agent' }).getAttribute('aria-selected')).toBe('true');
     const box = await input();
     expect(screen.getByRole('tab', { name: 'Agent' }).getAttribute('aria-selected')).toBe('true');
     expect(document.activeElement).toBe(box);
     expect(
-      within(screen.getByRole('complementary', { name: 'Your agent' })).getByText(question),
-    ).toBeTruthy();
+      within(screen.getByRole('complementary', { name: 'Your agent' })).getAllByText(about).length,
+    ).toBeGreaterThan(0);
     expect(f.fetch.mock.calls.filter(([, init]) => init?.method === 'POST')).toEqual([]);
     expect(f.current.state).toBe('idle');
   } finally {

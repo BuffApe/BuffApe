@@ -18,7 +18,6 @@ import loop from '../loop.ru.json' with { type: 'json' };
 import marks from '../marks.ru.json' with { type: 'json' };
 import one from '../one.ru.json' with { type: 'json' };
 import prototype from '../prototype.ru.json' with { type: 'json' };
-import questions from '../questions.ru.json' with { type: 'json' };
 import release from '../release.ru.json' with { type: 'json' };
 import save from '../save.ru.json' with { type: 'json' };
 import simple from '../simple.ru.json' with { type: 'json' };
@@ -37,7 +36,6 @@ const messages: Messages = {
   ...prototype,
   ...simple,
   ...release,
-  ...questions,
   ...save,
   ...drawn,
   ...frame,

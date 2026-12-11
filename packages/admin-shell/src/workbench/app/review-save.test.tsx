@@ -52,7 +52,15 @@ it('a busy answer to the switch’s save comes back as its sentence, with no pag
   const fetch = vi.fn(async () => Response.json({ ok: false, error: busy }, { status: 409 }));
   const setDetail = vi.fn();
   const setTrouble = vi.fn();
-  const post = studioPost(fetch as typeof globalThis.fetch, {}, vi.fn(), setDetail, setTrouble, '');
+  const post = studioPost(
+    fetch as typeof globalThis.fetch,
+    {},
+    vi.fn(),
+    setDetail,
+    setTrouble,
+    '',
+    'no answer yet',
+  );
   expect(await freshActions(fetch as typeof globalThis.fetch, {}, post).setting(false)).toBe(busy);
   expect(setDetail).not.toHaveBeenCalled();
   expect(setTrouble).not.toHaveBeenCalled();

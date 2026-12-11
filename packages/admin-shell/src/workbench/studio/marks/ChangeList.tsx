@@ -147,7 +147,7 @@ export function ChangeList({
         <Banner
           tone="error"
           action={
-            <Button size="sm" variant="secondary" disabled={!!why} onClick={() => void send(true)}>
+            <Button size="sm" variant="secondary" disabled={!!why} onClick={() => send(true)}>
               {t('studio.marks.withoutPictures')}
             </Button>
           }
@@ -161,7 +161,7 @@ export function ChangeList({
         loading={shooting}
         disabled={!ready || !!why}
         title={why || undefined}
-        onClick={() => void send()}
+        onClick={() => send()}
       >
         {shooting
           ? t('studio.marks.shooting')

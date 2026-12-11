@@ -69,7 +69,7 @@ it('preserves the approved writing-plan files, empty plan and conversation', () 
   ]);
 });
 it('preserves D2 conversations on the Brief and Plan reading and saving scenes', () => {
-  for (const state of ['save-brief', 'brief-answer', 'save-plan', 'plan-change']) {
+  for (const state of ['save-brief', 'save-plan', 'plan-change']) {
     const props = studioPlanningScenes.find((scene) => scene.props.state === state)?.props;
     expect(props?.talk.length).toBeGreaterThan(0);
     expect(props?.talk.some((message) => message.from === 'system')).toBe(false);

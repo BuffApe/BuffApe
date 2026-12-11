@@ -48,13 +48,23 @@ export const chatEventSchema = z.discriminatedUnion('kind', [
 ]);
 export type ChatEvent = z.infer<typeof chatEventSchema>;
 /** A turn asks at most this many questions, and lists at most this many choices it made. */
-export const MAX_QUESTIONS = 3;
+export const MAX_QUESTIONS = 7;
 export const MAX_CHOICES = 7;
 export const CHOICE_LENGTH = 300;
-/** One question the agent asked, with the answer it recommends (absent when it has none). */
+/** A chat remembers at most this many choices the person settled (kept or changed), newest last. */
+export const MAX_SETTLED = 50;
+/** Bounds of one question the agent asked: its words, why it matters, and its recommendation. */
+export const QUESTION_LENGTH = 500;
+export const CONTEXT_LENGTH = 300;
+export const RECOMMEND_LENGTH = 120;
+/**
+ * One question the agent asked, with a line on why it matters or what it changes, and the answer it
+ * recommends (each absent when it gave none).
+ */
 export const askedQuestionSchema = z.object({
-  question: z.string().min(1).max(500),
-  recommend: z.string().min(1).max(120).optional(),
+  question: z.string().min(1).max(QUESTION_LENGTH),
+  context: z.string().min(1).max(CONTEXT_LENGTH).optional(),
+  recommend: z.string().min(1).max(RECOMMEND_LENGTH).optional(),
 });
 export type AskedQuestion = z.infer<typeof askedQuestionSchema>;
 export const chatIdSchema = z.string().regex(/^[a-z0-9-]{1,40}$/);
@@ -90,6 +100,7 @@ export const chatSchema = z.object({
   /**
    * What the agent chose for the person in its last turn (Autopilot), each in plain words, through
    * its own turn's choice lines. `kept` once the person keeps them; a later turn replaces them.
+   * `settled` carries the choices of earlier kept lists, so a later turn never asks them again.
    */
   chosen: z
     .object({
@@ -97,6 +108,7 @@ export const chatSchema = z.object({
       at: z.iso.datetime(),
       turn: z.string().min(1).max(128),
       kept: z.boolean().optional(),
+      settled: z.array(z.string().min(1).max(CHOICE_LENGTH)).max(MAX_SETTLED).optional(),
     })
     .optional(),
   /**

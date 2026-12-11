@@ -10,7 +10,7 @@ import { useStartFiles } from './start-files.ts';
 type Props = {
   state: StudioState;
   actions: StudioActions;
-  onStep?: (body: NewChat, text: string) => void;
+  onStep?: (body: NewChat, text: string) => unknown;
   onLevel?: StudioActions['level'];
   agentName?: string;
 };
@@ -32,9 +32,12 @@ export function ServedStart({ state, actions, onStep, onLevel, agentName }: Prop
       onStart={
         send &&
         ((idea, name) => {
-          send(name ? t('studio.start.namedIdea', { idea, name }) : idea);
+          const sent = send(name ? t('studio.start.namedIdea', { idea, name }) : idea);
           // The server removes the idea only once the brief's chat exists, so a failed send keeps it.
           void actions.startSources?.started().catch(() => undefined);
+          // The button stays busy until the send answers: by then the brief's chat is read and listed,
+          // so the page has moved on; a refused send gives the button back.
+          return sent;
         })
       }
     />

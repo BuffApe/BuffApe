@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "ape": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["packages/cli/bin/ape.mjs", "mcp"]
+    }
+  }
+}

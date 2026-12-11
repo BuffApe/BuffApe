@@ -35,7 +35,6 @@ import {
 import type { FirstRead } from './first-read.ts';
 import type { FreshActions } from './fresh.ts';
 import { type SnapshotRead, type SnapshotRequest, snapshotRead } from './prototype-snapshot.ts';
-import type { QuestionChoice } from './question-choices.ts';
 import type { StartSourcesApi } from './start-sources.ts';
 
 export { type SaveResult, type SaveStep, studioRefusal } from './action-answers.ts';
@@ -53,7 +52,7 @@ export interface StudioActions {
   comp?: import('./prototype-comp.ts').CompReads;
   uploadIcon?: (file: File) => Promise<unknown>;
   run: (id: string, server?: ServerForm) => unknown;
-  stack: (action: 'start' | 'stop') => void;
+  stack: (action: 'start' | 'stop') => unknown;
   level: (level: (typeof LEVELS)[number], neverAsk?: boolean) => void;
   /** A person's answer to the paused turn's card: true, or the refusal sentence. */
   answerPermission?: (
@@ -98,9 +97,6 @@ export interface StudioActions {
     signal?: AbortSignal,
   ) => Promise<import('zod').infer<typeof stopAnswer> | undefined>;
   answerInChat?: (question: string, key?: string) => void;
-  chooseQuestion?: (question: string, number?: number) => void;
-  questionChoices?: Record<string, QuestionChoice>;
-  questionBusy?: boolean;
   /** True once the server saved it; a refusal or an outage is worded by the page-wide notice. */
   setAgents: (assignment: AgentAssignment) => Promise<boolean>;
   merge: (change: string) => Promise<unknown>;

@@ -10,7 +10,7 @@ export function AgentAddWarning({
   onCancel,
 }: {
   name: string;
-  onOk: () => void;
+  onOk: () => unknown;
   onCancel: () => void;
 }) {
   const t = useT();

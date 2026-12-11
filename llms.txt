@@ -29,6 +29,7 @@ Without these flags and a terminal, the commands exit 2 rather than wait for an 
 - [AI-native tooling](docs/AI_NATIVE.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Automating the business](docs/AUTOMATION.md)
+- [Build with your agent](docs/BUILD_WITH_YOUR_AGENT.md)
 - [APIs, MCP and connected apps](docs/CONNECT.md)
 - [Content pipeline](docs/CONTENT_PIPELINE.md)
 - [Data model](docs/DATA_MODEL.md)

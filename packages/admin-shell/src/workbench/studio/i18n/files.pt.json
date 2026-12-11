@@ -42,7 +42,6 @@
   "studio.files.read.understood": "O que entendi",
   "studio.files.read.conflicts": "O que conflita",
   "studio.files.read.missing": "O que falta",
-  "studio.files.read.questions": "Primeiras perguntas",
-  "studio.files.read.answer": "Responda no chat; cada resposta entra no briefing com a sua fonte.",
-  "studio.files.read.pointer": "Minha primeira leitura dos seus arquivos está na página Briefing: o que entendi, o que conflita ou falta e {count, plural, one {# pergunta} other {# perguntas}} para responder aqui."
+  "studio.files.read.pointer": "Minha primeira leitura dos seus arquivos está na página Briefing: o que entendi e o que conflita ou falta. Quando eu precisar que você decida algo, pergunto no cartão “Sua vez” dela.",
+  "studio.files.read.pointerOlder": "Minha primeira leitura dos seus arquivos está na página Briefing: o que entendi e o que conflita ou falta. Minhas primeiras perguntas, para responder aqui no chat:"
 }

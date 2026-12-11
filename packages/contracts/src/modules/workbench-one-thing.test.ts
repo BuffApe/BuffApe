@@ -14,10 +14,12 @@ const chat = {
 } as const;
 const at = '2026-12-10T06:00:00.000Z';
 
-test('a waiting turn carries up to three questions, each with an optional recommended answer', () => {
+test('a waiting turn carries up to seven questions, each with an optional context and recommended answer', () => {
+  expect(MAX_QUESTIONS).toBe(7);
   const questions = [
     {
       question: 'Keep new shifts hidden until the week is published?',
+      context: 'Volunteers see a half-made week otherwise.',
       recommend: 'Yes, keep them hidden',
     },
     { question: 'How far ahead can volunteers book?' },
@@ -45,6 +47,13 @@ test('a waiting turn carries up to three questions, each with an optional recomm
       },
     }).success,
   ).toBe(false);
+  for (const context of ['', 'x'.repeat(301)])
+    expect(
+      chatSchema.safeParse({
+        ...chat,
+        waiting: { question: 'Why?', questions: [{ question: 'Why?', context }], at, turn: 't1' },
+      }).success,
+    ).toBe(false);
 });
 
 test('a turn lists at most seven choices it made for the person, and records when they are kept', () => {

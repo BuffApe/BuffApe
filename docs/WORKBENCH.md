@@ -8,7 +8,9 @@ The page title, terminal help and startup address call it the studio (estudio in
 
 The studio has four levels of how much the agent does before it asks (`plan/agents.md`; the Level chooser). **You drive** proposes each step and waits for you. **Review** completes one step, then asks for your approval. **Lead** drafts only when you ask. **Autopilot** lets the agent go on by itself: at the end of a turn it takes the loop's choices, saves the step, approves where the product's rule lets an agent (a prototype version only through a fresh approver turn, below), and merges a finished change once its checks pass. It never starts the next build by itself, and a release, deploy or money action always waits for a person.
 
-**What Autopilot decides.** On Autopilot a planning or design turn is told the person chose Autopilot to let it carry on: it decides everything that has a clear best answer, lists each decision as an `ape-for-you` choice line, and asks (`ape-ask`) only what only the person can decide: confirming the Brief's read-back, a fact about them or their business that isn't in their files, or a choice with no clear best answer that would be costly to undo. Its note after the save says what Autopilot did: "Autopilot saved the Brief.", with "It still needs your answer." (or "your answers to N questions") when the turn ended with questions open, and "Autopilot merged C-012. To undo, copy: …" for a merge. The work is saved either way, so nothing is lost.
+**What Autopilot decides.** On Autopilot a planning or design turn is told the person chose Autopilot to let it carry on: it decides everything that has a clear best answer, lists each decision as an `ape-for-you` choice line, and asks (`ape-ask`) only what only the person can decide: confirming the Brief's read-back, a fact about them or their business that isn't in their files, or a choice with no clear best answer that would be costly to undo. Its note after the save says what Autopilot did: "Autopilot saved the Brief.", with "It still needs your answer." (or "your answers to N questions") when the turn ended with questions open, and "Autopilot merged C-012. To undo, copy: …" for a merge. The work is saved either way, so nothing is lost. The agent is told to list only the choices it made in that reply. A choice the person kept or changed is settled (the chat remembers the newest 50): listed again with the same words, it is dropped, and a list with nothing new leaves the kept record in place, so the card asks nothing.
+
+**One card asks.** A planning step asks the person anything only in its "Your turn" card (`one/`, `useOneCard.ts`); the pages show no second list, and the brief's Open questions are its own text. The agent's questions from its last ended turn (`ape-ask: turn=<launch-id> <question> // <why it matters> => <recommended answer>`, up to seven) and, on Autopilot, the choices it made (`ape-for-you`, what and why) are one list, asked one at a time with Back: a question with its context, its recommendation as the primary and Answer differently; a choice with Keep and Change. Nothing goes until each has an answer; a review lists them, and Send N answers keeps the choices (`POST /api/chats/:id/chosen/keep`) and sends every other answer as one message, one turn (`one-decide.ts`). Answers wait in the tab's session storage per chat and question set (`one-answers.ts`), so a poll or the page drawn again keeps them. The second look's findings stay their own part.
 
 **The second look on Autopilot.** After a planning step's turn writes the step's files, a fresh, read-only reviewer reads the step (`fresh.ts`; off with `review: false` in `plan/agents.md`) and the page shows its findings to fix or leave. On Autopilot the studio fixes them itself (`fresh-auto.ts`): when a look ends with findings, it marks every one taken, records `auto: { at }` on the review and sends them to the step's chat as one turn, in the words the page's Fix sends ("Fix these 3 things from the second look:" and one line each), marked `fresh` so that turn starts no new look. It acts for the person whose turn or Look again started the look, as Autopilot's save does; with no such person, or once the level is no longer Autopilot, the findings wait for the person and the chat says why ("Autopilot left the second look's findings for you: …"). While any turn holds the step's folder (planning chats share the product's), they go when a turn ends. The fix turn answers none of the person's open questions: they stay through it, on the card and in `openQuestions`, and only questions the fix turn asks (and a turn that ends well) replace them; a person's send still answers them. A fix turn that ended failed or stopped without an edit or write tool call gives its findings back, untaken and with `auto` cleared, and the chat says "Autopilot's fix for the second look didn't finish, so its findings wait for you." **Limit:** edits made only through a shell command aren't seen, so such a turn can be given back and its fix sent again. A step gets one look on Autopilot: a planning turn's end sends findings still open (from before Autopilot, say) instead of looking, starts a look only when the step never had a finished one, and otherwise starts none; Look again still runs one, and its findings are sent too. `/api/fresh/:step/answers` (and `/answer`) refuse findings Autopilot already took with 409, so a person's press can't start a second fix turn. Below Autopilot every planning turn's end starts a look and the findings wait for the person, as before.
 
@@ -180,10 +182,8 @@ build time, or from source when running in the checkout.
   (`committedLevel` and `effectiveLevel` in the studio's state, read together on every poll without
   blocking the server), never worked out from the working copy, so a reset of main shows at the next read.
   A server that does not report them, a viewer without `read:agents` and a failed read all read as not
-  confirmed, with no level selected (the working copy alone never selects one); the Brief page then names
-  no level and no approver. At Autopilot it names only release, money, data and plan as waiting for a
-  person (the agent approves Brand and Prototype); at You drive with Choose for me choices it says the agent
-  proposes each step and waits for a person's OK; otherwise it says only to answer in chat. The page
+  confirmed, with no level selected (the working copy alone never selects one); the pages then show no
+  agent seal and no Autopilot door. The page
   keeps only the answer of the last save, never a level: in flight, refused or partial, with the server's
   own words under the sheet's status and a cue on the top bar, whose button is named by what it shows. That
   answer lasts until the next save or until a successful read shows main moved on from it (a refusal once
@@ -391,8 +391,8 @@ Stored messages may carry optional `tool`, `permission` and `end` facts alongsid
 older chats need no migration.
 
 Enter sends a chat message; Shift+Enter adds a newline, and input composition never sends.
-Answer in chat on a Brief question focuses this page's composer with the question as context;
-it sends nothing until the person sends their answer.
+Asking about a part of the brief from its reading sheet focuses this page's composer with that part as
+context; it sends nothing until the person sends.
 On a phone it opens the Agent tab before focusing the box.
 The draft stays until a send succeeds; its local echo says Sending until polling finds the stored message.
 Send waits during the open chat's turn. Enter queues one message for that turn's successful end;
@@ -730,7 +730,7 @@ beside the prototype. The nineteen place families:
 | `tabs:<page>` | After that page's own tabs, or above its content | Nothing |
 | `page` | Rail entries opening in the main area | Nothing |
 | `screen` | Replaces the entire frame while registered | Nothing |
-| `side:brief` | End of Brief's side column | Nothing |
+| `side:brief` | End of the Brief, below its document | Nothing |
 | `side:release` | Beside the release's checks | Nothing |
 | `side:prototype` | A column beside the prototype; on a phone a tab named with its first part's label (else the host's `label`) | Nothing; subject `{ change, version }` |
 | `side:work` | Beside the Work board | Nothing |

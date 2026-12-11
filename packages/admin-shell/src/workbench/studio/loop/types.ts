@@ -56,14 +56,6 @@ export interface RoleRow {
   who?: string;
 }
 
-export interface BriefQuestion {
-  /** The question and the person's answer, as written; no answer yet means a choice is open. */
-  question: string;
-  answer?: string;
-  /** The choice that answers it, when it is one of the loop's. */
-  choice?: ChoiceKey;
-}
-
 /** A section of plan/brief.md: its heading there, and its whole Markdown, to read. */
 export interface BriefPart {
   heading: string;
@@ -89,7 +81,6 @@ export interface BriefDoc {
   mustCount?: number;
   later?: readonly string[];
   laterCount?: number;
-  questions: readonly BriefQuestion[];
   /** Each short section's whole text, for its Read more; none, no Read more. */
   read?: Partial<Record<BriefShort, BriefPart>>;
   /** Every section of plan/brief.md in order, for Read the whole brief. */

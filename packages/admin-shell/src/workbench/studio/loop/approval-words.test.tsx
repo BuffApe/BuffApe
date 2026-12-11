@@ -70,10 +70,10 @@ describe.each(['en', 'es'] as const)('%s: approval words follow the current leve
     ).toBeTruthy();
   });
 
-  it.each(LEVELS)('money requires a person at %s', (level) => {
+  it('money requires a person, whatever the level', () => {
     render(
       <LoopLocale locale={locale}>
-        <BriefPage sample={studioSample} level={level} />
+        <BriefPage sample={studioSample} />
       </LoopLocale>,
     );
     expect(

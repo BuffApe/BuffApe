@@ -82,11 +82,11 @@ export function ServedAgents({ state, actions }: { state: StudioState; actions: 
   const add = (agent: AgentId, on: boolean) => {
     const held = on ? [] : WORK.filter((work) => state.agents.file?.work[work] === agent);
     setReset([]);
-    // The note says what the server did, so it waits for the save.
-    void actions.setAgents({ role: 'added', agent, on }).then((saved) => {
+    void discover();
+    // The note says what the server did, so it waits for the save; so does the pressed button.
+    return actions.setAgents({ role: 'added', agent, on }).then((saved) => {
       if (saved && mounted.current) setReset(held);
     });
-    void discover();
   };
   return (
     <>
@@ -98,7 +98,7 @@ export function ServedAgents({ state, actions }: { state: StudioState; actions: 
             : (agent, on) => {
                 // One that may act without asking is added only after its warning.
                 if (on && agentRow(agent).asks === 'unreliably') setWarn(agent);
-                else add(agent, on);
+                else return add(agent, on);
               }
         }
         review={{
@@ -130,21 +130,19 @@ export function ServedAgents({ state, actions }: { state: StudioState; actions: 
                   )
                 )
                   return;
-                if (role === 'loop') {
-                  if (!agent) return;
-                  void actions.setAgents({ role, agent });
-                } else void actions.setAgents({ role, agent: agent ?? null });
+                if (role === 'loop' && !agent) return;
                 void discover();
+                // The pressed button stays busy until the save is answered and read.
+                if (role !== 'loop') return actions.setAgents({ role, agent: agent ?? null });
+                if (agent) return actions.setAgents({ role, agent });
               }
         }
       />
       {warn && (
         <AgentAddWarning
           name={agentRow(warn).name}
-          onOk={() => {
-            add(warn, true);
-            setWarn(undefined);
-          }}
+          // The confirm stays busy until the save is answered, as the other Add does; then it closes.
+          onOk={() => add(warn, true).finally(() => setWarn(undefined))}
           onCancel={() => setWarn(undefined)}
         />
       )}

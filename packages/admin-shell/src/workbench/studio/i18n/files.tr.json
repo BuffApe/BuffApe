@@ -42,7 +42,6 @@
   "studio.files.read.understood": "Anladıklarım",
   "studio.files.read.conflicts": "Çelişenler",
   "studio.files.read.missing": "Eksikler",
-  "studio.files.read.questions": "İlk sorular",
-  "studio.files.read.answer": "Sohbette yanıtlayın; her yanıt kaynağıyla birlikte brief'e eklenir.",
-  "studio.files.read.pointer": "Dosyalarınızı ilk okumam Brief sayfasında: anladıklarım, çelişenler veya eksikler ve burada yanıtlanacak {count, plural, one {# soru} other {# soru}}."
+  "studio.files.read.pointer": "Dosyalarınızı ilk okumam Brief sayfasında: anladıklarım ve çelişenler veya eksikler. Karar vermeniz gereken bir şey olduğunda o sayfanın “Sıra sizde” kartında sorarım.",
+  "studio.files.read.pointerOlder": "Dosyalarınızı ilk okumam Brief sayfasında: anladıklarım ve çelişenler veya eksikler. İlk sorularım; burada, sohbette yanıtlayın:"
 }

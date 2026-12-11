@@ -42,7 +42,6 @@
   "studio.files.read.understood": "理解したこと",
   "studio.files.read.conflicts": "食い違っていること",
   "studio.files.read.missing": "足りないこと",
-  "studio.files.read.questions": "最初の質問",
-  "studio.files.read.answer": "チャットで答えてください。各回答は出典付きでブリーフに入ります。",
-  "studio.files.read.pointer": "ファイルを最初に読んだ結果はブリーフのページにあります：理解したこと、食い違いや足りないこと、ここで答える{count, plural, other {#個の質問}}です。"
+  "studio.files.read.pointer": "ファイルを最初に読んだ結果はブリーフのページにあります：理解したこと、食い違いや足りないこと。決めてほしいことがあるときは、そのページの「あなたの番」カードでたずねます。",
+  "studio.files.read.pointerOlder": "ファイルを最初に読んだ結果はブリーフのページにあります：理解したこと、食い違いや足りないこと。最初の質問です。このチャットで答えてください："
 }

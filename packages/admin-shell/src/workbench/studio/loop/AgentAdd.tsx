@@ -105,7 +105,7 @@ export function AddAgent({
   target,
 }: {
   agents: readonly AgentRow[];
-  onAdd?: (agent: AgentId) => void;
+  onAdd?: (agent: AgentId) => unknown;
   /** At phone width: the Add button's 44 px. */
   target?: CSSProperties;
 }) {
@@ -150,8 +150,9 @@ export function AddAgent({
           disabled={!onAdd || !picked}
           style={target}
           onClick={() => {
-            onAdd?.(picked as AgentId);
+            const adding = onAdd?.(picked as AgentId);
             setChosen('');
+            return adding;
           }}
         >
           {t('studio.loop.agents.add.button')}

@@ -3,19 +3,17 @@
 // the brief does not have stays empty, so the page leaves it out.
 import type { PlanFacts } from '@buffcore/contracts/workbench';
 import type { BriefDoc, BriefPart, BriefShort } from '../studio/loop/types.ts';
-import { questionLines } from './questions.ts';
 
 type Facts = NonNullable<PlanFacts['brief']>;
 
 /** The headings each short section is read from, as the template names them. */
-const HEADINGS: Record<BriefShort | 'questions', (heading: string) => boolean> = {
+const HEADINGS: Record<BriefShort, (heading: string) => boolean> = {
   what: (h) => h === 'the idea',
   who: (h) => h === 'who it is for',
   kind: (h) => /b2b|b2c|kind/.test(h),
   earns: (h) => h === 'how it earns',
   must: (h) => h === 'must do',
   later: (h) => h === 'later' || h === 'not this time',
-  questions: (h) => h === 'open questions' || h === 'preguntas abiertas',
 };
 
 const MARKER = /^\s*(?:[-*+]|\d+[.)])\s+/;
@@ -124,7 +122,6 @@ export function briefShort(facts: Facts | null | undefined): BriefDoc {
     ...(must.count > must.shown.length ? { mustCount: must.count } : {}),
     later: later.shown,
     ...(later.count > later.shown.length ? { laterCount: later.count } : {}),
-    questions: questionLines(text('questions')),
     ...(Object.keys(read).length ? { read } : {}),
     ...(whole.length ? { whole } : {}),
   };

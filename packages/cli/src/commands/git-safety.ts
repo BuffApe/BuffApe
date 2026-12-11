@@ -7,7 +7,8 @@
  *   nothing, no credential helper, no attributes file of the person's;
  * - no system config, and a global config and HOME of ape's own: the global file holds only the
  *   person's name, email, line-ending and safe.directory settings, and their own filters and Git
- *   LFS settings (`CARRIED`), from their system and global config only, never a repository's;
+ *   LFS settings (`CARRIED`), from their system and global config only, never a repository's; in
+ *   a scoped turn the carried safe.directory trusts nothing beyond the turn's own worktree;
  *   `diff`, `show` and `log` add `--no-ext-diff --no-textconv`, and commands that never read the
  *   working tree read no attributes from it (`GIT_ATTR_SOURCE`, the empty tree, on git
  *   2.40 and later).
@@ -18,6 +19,7 @@ import { mkdirSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } 
 import { homedir, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { checkHeld } from './git-hold.ts';
+import { scopedTurn, startOver, worktreeGitTrust } from './worktree-git-trust.ts';
 
 export { checkHeld, GitBusy, holdGit, releaseGit } from './git-hold.ts';
 
@@ -220,7 +222,8 @@ const FIXED = {
 /**
  * `base` without its `GIT_*`, HOME, pager and editor, then `extra` (ape's own `GIT_*`, such as an
  * index file or an author), then the fixed settings; with `args`, no attributes from the tree for
- * a command that never reads it.
+ * a command that never reads it. When `base` is a scoped turn's, the carried safe.directory
+ * trusts nothing (`startOver`): only the exact worktree trust in `extra` trusts anything.
  */
 export function safeGitEnv(
   base: NodeJS.ProcessEnv,
@@ -230,6 +233,7 @@ export function safeGitEnv(
 ): Record<string, string> {
   const env: Record<string, string> = withoutGit(base);
   for (const [key, value] of Object.entries(extra)) if (value !== undefined) env[key] = value;
+  if (scopedTurn(base)) startOver(env);
   const home = ownFolder().home;
   Object.assign(env, FIXED, {
     HOME: home,
@@ -243,7 +247,8 @@ export function safeGitEnv(
 }
 
 /**
- * One studio git call in `cwd`: the program, its arguments and options to spawn it with. Throws
+ * One studio git call in `cwd`: the program, its arguments and options to spawn it with, with a
+ * scoped turn's exact worktree trust as safe-git.ts gives it. Throws
  * `GitBusy` while an agent's turn has the repository's git settings changed (git-hold.ts).
  */
 export function safeGit(
@@ -255,6 +260,10 @@ export function safeGit(
   return {
     file: 'git',
     args: safeGitArgs(args),
-    options: { cwd, env: safeGitEnv(process.env, extra, args), windowsHide: true },
+    options: {
+      cwd,
+      env: safeGitEnv(process.env, { ...worktreeGitTrust(cwd), ...extra }, args),
+      windowsHide: true,
+    },
   };
 }

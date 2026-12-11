@@ -1,6 +1,7 @@
 // The Brief page's first read of the files a person brought: what the agent understood, what
-// conflicts, what is missing, each point with the files it came from, then its first questions.
-// Every word here is the agent's or a file's name: rendered as text, never as markup.
+// conflicts, what is missing, each point with the files it came from. Its questions are asked in
+// the "Your turn" card only. Every word here is the agent's or a file's name: rendered as text,
+// never as markup.
 import { useT } from '@buffcore/i18n/react';
 import { Chip } from '../../../components/Chip.tsx';
 import { Panel } from '../../../components/Panel.tsx';
@@ -27,21 +28,12 @@ function Sources({ sources }: { sources: readonly string[] }) {
   );
 }
 
-function Lines({
-  title,
-  lines,
-  ordered,
-}: {
-  title: string;
-  lines: readonly FirstReadLine[];
-  ordered?: boolean;
-}) {
+function Lines({ title, lines }: { title: string; lines: readonly FirstReadLine[] }) {
   if (!lines.length) return null;
-  const List = ordered ? 'ol' : 'ul';
   return (
     <section style={{ display: 'grid', gap: 'var(--space-2)' }}>
       <h3 style={heading}>{title}</h3>
-      <List
+      <ul
         style={{
           margin: 0,
           paddingInlineStart: 'var(--space-5)',
@@ -56,7 +48,7 @@ function Lines({
             <Sources sources={line.sources} />
           </li>
         ))}
-      </List>
+      </ul>
     </section>
   );
 }
@@ -72,12 +64,6 @@ export function FirstReadPanel({ read, agent }: { read: FirstRead; agent: string
         <Lines title={t('studio.files.read.understood')} lines={read.understood} />
         <Lines title={t('studio.files.read.conflicts')} lines={read.conflicts} />
         <Lines title={t('studio.files.read.missing')} lines={read.missing} />
-        <section style={{ display: 'grid', gap: 'var(--space-2)' }}>
-          <Lines title={t('studio.files.read.questions')} lines={read.questions} ordered />
-          <span style={{ ...captionText, fontWeight: 'var(--weight-regular)' }}>
-            {t('studio.files.read.answer')}
-          </span>
-        </section>
       </div>
     </Panel>
   );

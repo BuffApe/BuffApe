@@ -131,13 +131,11 @@ it.each(['en', 'es'])(
       for (const running of [false, true]) {
         const page = await mount(width, locale, running);
         try {
-          await page
-            .getByRole('button', {
-              name: locale === 'es' ? 'Responder en el chat' : 'Answer in chat',
-              exact: true,
-            })
-            .first()
-            .click();
+          // On a phone the agent is its own tab; wide, it sits beside the page.
+          if (width === 390)
+            await page
+              .getByRole('tab', { name: locale === 'es' ? 'Agente' : 'Agent', exact: true })
+              .click();
           const panel = page.getByRole('complementary', {
             name: locale === 'es' ? 'Tu agente' : 'Your agent',
           });

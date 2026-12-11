@@ -9,7 +9,6 @@ export type PlanningState =
   | 'save-plan'
   | 'writing-brief'
   | 'writing-plan'
-  | 'brief-answer'
   | 'plan-change'
   | 'journeys-empty'
   | 'saved-brief'
@@ -21,7 +20,6 @@ export interface PlanningData {
   writing?: boolean;
   why?: 'writing' | 'journeys' | 'save';
   open?: ChangeDetail;
-  answer?: boolean;
   talk: readonly AgentMessage[];
   facts: StudioState;
   /** The commands the pages show as code (Plan's foot names `ape add`), so the data check reads them. */
@@ -76,22 +74,6 @@ const definitions: Record<PlanningState, Definition> = {
     page: 'brief',
     ...busy('plan/brief.md'),
     talk: writing('Yes. And nobody should ever lose a word.'),
-  },
-  'brief-answer': {
-    page: 'brief',
-    answer: true,
-    sample: {
-      ...sample,
-      brief: {
-        ...sample.brief,
-        questions: [
-          ...sample.brief.questions.slice(0, 1),
-          { question: 'Who may read a member\u2019s notes in the console?' },
-          { question: 'How long may a note be?', choice: 'length' },
-        ],
-      },
-    },
-    talk: said(sample.talk.brief),
   },
   'save-plan': {
     page: 'plan',

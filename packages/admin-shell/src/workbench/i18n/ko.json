@@ -28,6 +28,7 @@
   "workbench.stack.start": "시작",
   "workbench.stack.output": "스택의 출력",
   "workbench.trouble.offline": "스튜디오가 응답하지 않아요. ape ui가 아직 실행 중인가요?",
+  "workbench.trouble.noAnswerYet": "아직 응답이 없어요. 스튜디오가 아직 작업 중일 수 있어요. 이 페이지에는 끝난 내용이 보여요.",
   "workbench.trouble.checking": "확인 중…",
   "workbench.trouble.unanswered": "스튜디오가 {count, plural, other {#분}} 동안 응답하지 않았어요.",
   "workbench.trouble.noPlan": "스튜디오는 응답하지만 {count, plural, other {#분}} 동안 계획을 읽지 않았어요.",

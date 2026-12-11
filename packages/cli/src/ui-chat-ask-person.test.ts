@@ -48,15 +48,64 @@ describe('the ask lines', () => {
     ]);
   });
 
-  it('drops a fourth line and a repeated question', () => {
-    const lines = ['One?', 'Two?', 'One?', 'Three?', 'Four?'].map(
+  it('drops an eighth line and a repeated question', () => {
+    const lines = ['1?', '2?', '1?', '3?', '4?', '5?', '6?', '7?', '8?'].map(
       (question) => `ape-ask: turn=${id} ${question}`,
     );
     expect(asked(lines.join('\n')).map((item) => item.question)).toEqual([
-      'One?',
-      'Two?',
-      'Three?',
+      '1?',
+      '2?',
+      '3?',
+      '4?',
+      '5?',
+      '6?',
+      '7?',
     ]);
+  });
+
+  it('reads why a question matters after " // ", before or without a recommendation', () => {
+    expect(
+      asked(
+        [
+          `ape-ask: turn=${id} Hide new shifts? // Volunteers see a half-made week otherwise. => Yes, hide them`,
+          `ape-ask: turn=${id} How far ahead can they book? // It sets how long the calendar is.`,
+          `ape-ask: turn=${id} Open on Sundays? => No`,
+          `ape-ask: turn=${id} See https://example.com/a//b? // Links keep their slashes.`,
+        ].join('\n'),
+      ),
+    ).toEqual([
+      {
+        question: 'Hide new shifts?',
+        context: 'Volunteers see a half-made week otherwise.',
+        recommend: 'Yes, hide them',
+      },
+      { question: 'How far ahead can they book?', context: 'It sets how long the calendar is.' },
+      { question: 'Open on Sundays?', recommend: 'No' },
+      { question: 'See https://example.com/a//b?', context: 'Links keep their slashes.' },
+    ]);
+  });
+
+  it('drops an empty, too long or placeholder context and keeps the question and recommendation', () => {
+    expect(asked(`ape-ask: turn=${id} Warm? //  => Yes`)).toEqual([
+      { question: 'Warm?', recommend: 'Yes' },
+    ]);
+    expect(asked(`ape-ask: turn=${id} Warm? // ${'c'.repeat(301)} => Yes`)).toEqual([
+      { question: 'Warm?', recommend: 'Yes' },
+    ]);
+    expect(asked(`ape-ask: turn=${id} Warm? // <why it matters> => <recommended answer>`)).toEqual([
+      { question: 'Warm?' },
+    ]);
+    expect(asked(`ape-ask: turn=${id} Warm? // ${'c'.repeat(300)}`)).toEqual([
+      { question: 'Warm?', context: 'c'.repeat(300) },
+    ]);
+    // A context alone is no question; a second separator stays inside the context.
+    expect(asked(`ape-ask: turn=${id} // Only why.`)).toEqual([]);
+    expect(asked(`ape-ask: turn=${id} Warm? // One // two.`)).toEqual([
+      { question: 'Warm?', context: 'One // two.' },
+    ]);
+    expect(
+      asked(`ape-ask: turn=${id} <question> // <why it matters> => <recommended answer>`),
+    ).toEqual([]);
   });
 
   it('keeps every protection: this launch id, the lengths, control characters and placeholders', () => {
@@ -67,7 +116,10 @@ describe('the ask lines', () => {
     expect(asked(`ape-ask: turn=${id} Warm? => <launch-id>`)).toEqual([]);
     expect(asked(`ape-ask: turn=${id} <question> => <recommended answer>`)).toEqual([]);
     expect(asked(`ape-ask: turn=${id} ${'x'.repeat(501)}`)).toEqual([]);
-    expect(asked(`ape-ask: turn=${id} ${'x'.repeat(500)} => ${'y'.repeat(200)}`)).toEqual([]);
+    // A line longer than every part's bound together is no line at all.
+    expect(
+      asked(`ape-ask: turn=${id} ${'x'.repeat(500)} // ${'z'.repeat(300)} => ${'y'.repeat(200)}`),
+    ).toEqual([]);
     expect(asked(`ape-ask: turn=${id}    `)).toEqual([]);
     expect(asked(`I would ape-ask: turn=${id} inline`)).toEqual([]);
     expect(asked(`ape-ask: turn=${id} Warm\u0007 or\u200b Bold?`)).toEqual([
@@ -91,26 +143,35 @@ describe('the ask lines', () => {
     expect(plainAsk('ape-ask: launchid Hide them? => Yes, hide them\nape-ask: launchid Why?')).toBe(
       'Hide them? Recommended: Yes, hide them\nWhy?',
     );
+    expect(plainAsk('ape-ask: launchid Hide them? // They are half made. => Yes')).toBe(
+      'Hide them? They are half made. Recommended: Yes',
+    );
     expect(plainAsk('No question here.')).toBe('No question here.');
     vi.unstubAllEnvs();
   });
 
-  it('tells the agent the form, one decision a line, at most three, and its own launch id, in English and Spanish', () => {
+  it('tells the agent the form, one decision a line, at most seven, and its own launch id, in English and Spanish', () => {
     vi.stubEnv('LC_ALL', 'en');
     const english = askInstructions(id);
-    expect(english).toContain('ape-ask: turn=<launch-id> <question> => <recommended answer>');
+    expect(english).toContain(
+      'ape-ask: turn=<launch-id> <question> // <why it matters> => <recommended answer>',
+    );
     expect(english).toContain(id);
     for (const rule of [
-      'at most three questions',
+      'ask only what only they can decide',
+      'at most seven questions',
+      'Every open question for the person goes out as such a line',
+      'Never ask a note to yourself, something for a later step, or something already resolved',
+      'why it matters or what the answer changes',
       'Never put two questions on one line',
-      'never write "=>" inside a question',
+      'never write " // " or "=>" inside a question',
       'never ask for a password',
     ])
       expect(english).toContain(rule);
     vi.stubEnv('LC_ALL', 'es');
-    expect(askInstructions(id)).toMatch(/como máximo tres preguntas/);
+    expect(askInstructions(id)).toMatch(/como máximo siete preguntas/);
     expect(askInstructions(id)).toMatch(/Nunca pongas dos preguntas/);
-    expect(askInstructions(id)).toContain('ni escribas "=>" dentro de una pregunta');
+    expect(askInstructions(id)).toContain('ni escribas " // " o "=>" dentro de una pregunta');
     vi.unstubAllEnvs();
   });
 });

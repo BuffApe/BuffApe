@@ -1,5 +1,6 @@
-// The planning steps' one "Your turn" card (docs/plans/studio-one-thing.md): the agent's questions,
-// the second look, the choices made for the person, then the step itself; one thing at a time.
+// The planning steps' one "Your turn" card (docs/plans/studio-one-thing.md): the step's decisions
+// (the agent's questions and the choices made for the person, sent as one batch), the second look,
+// then the step itself; one thing at a time.
 export default {
   'studio.one.turn': 'Your turn',
   'studio.one.busy': '{agent} is working',
@@ -8,14 +9,12 @@ export default {
   'studio.one.sending': 'Sending…',
   'studio.one.failed': 'That didn’t go. Try again.',
 
-  'studio.one.ask.from': '{agent} asks · Question {n} of {total}',
   'studio.one.ask.fromOne': '{agent} asks',
   'studio.one.ask.other': 'Answer differently',
   'studio.one.ask.line': '{question} — {answer}',
   'studio.one.reply.label': 'Your answer',
   'studio.one.reply.change': 'What to change',
   'studio.one.reply.help': 'It goes to {agent} in this step’s chat.',
-  'studio.one.reply.send': 'Send answer',
   'studio.one.reply.sendChange': 'Send',
 
   'studio.one.look.title':
@@ -42,13 +41,26 @@ export default {
   'studio.one.next.cancel': 'Cancel {what}',
   'studio.one.next.quote': '“{text}”',
 
-  'studio.one.chose.title': '{agent} chose {count, plural, one {# thing} other {# things}} for you',
-  'studio.one.chose.lead': 'Keep them, or change any one.',
-  'studio.one.chose.list': 'What {agent} chose',
-  'studio.one.chose.keep': 'Keep them',
   'studio.one.chose.change': 'Change',
-  'studio.one.chose.changeAbout': 'Change: {choice}',
-  'studio.one.chose.draft': 'About “{choice}”: ',
+
+  'studio.one.decide.ask': '{agent} asks · {n} of {total}',
+  'studio.one.decide.chose': '{agent} chose this for you · {n} of {total}',
+  'studio.one.decide.choseOne': '{agent} chose this for you',
+  'studio.one.decide.choseLead': 'Keep it, or change it.',
+  'studio.one.decide.keep': 'Keep',
+  'studio.one.decide.kept': 'Keep as chosen',
+  'studio.one.decide.use': 'Use this answer',
+  'studio.one.decide.help': '{agent} gets it with your other answers, all at once.',
+  'studio.one.decide.back': 'Back',
+  'studio.one.decide.yours': 'Your answer: {answer}',
+  'studio.one.decide.review': 'Check your answers',
+  'studio.one.decide.reviewLead': 'Change any of them, then send them to {agent} all at once.',
+  'studio.one.decide.list': 'Your answers',
+  'studio.one.decide.changeAbout': 'Change your answer to: {item}',
+  'studio.one.decide.send': 'Send {count, plural, one {# answer} other {# answers}}',
+  'studio.one.decide.changeLine': 'Change “{choice}”: {answer}',
+  'studio.one.decide.again':
+    '{agent} asked again before your answers went. Your own words are here: send them, or cancel.',
 
   'studio.one.read.brief': 'Read your brief. Does it say what you want?',
   'studio.one.read.brief.lead': 'When it does, {agent} makes the plan from it.',
@@ -62,7 +74,7 @@ export default {
   'studio.one.save.title': 'Save this step',
 
   'studio.one.done.label': 'Done on this step',
-  'studio.one.done.answered': 'Answered {count, plural, one {# question} other {# questions}}',
+  'studio.one.done.answered': 'Sent {count, plural, one {# answer} other {# answers}}',
   'studio.one.done.auto':
     'Autopilot sent {count, plural, one {# thing} other {# things}} from the second look to {agent}',
   'studio.one.done.fixed': 'Fixed {count, plural, one {# thing} other {# things}}',

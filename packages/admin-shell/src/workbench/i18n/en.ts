@@ -34,6 +34,8 @@ export default {
   'workbench.stack.start': 'Start',
   'workbench.stack.output': "The stack's output",
   'workbench.trouble.offline': "The studio isn't answering. Is ape ui still running?",
+  'workbench.trouble.noAnswerYet':
+    'No answer yet. The studio may still be working on it; this page shows what it has finished.',
   'workbench.trouble.checking': 'Checking…',
   'workbench.trouble.unanswered':
     'The studio has not answered for {count, plural, one {# minute} other {# minutes}}.',

@@ -28,6 +28,7 @@
   "workbench.stack.start": "Iniciar",
   "workbench.stack.output": "A saída da stack",
   "workbench.trouble.offline": "O estúdio não está respondendo. O ape ui ainda está rodando?",
+  "workbench.trouble.noAnswerYet": "Ainda sem resposta. O estúdio pode ainda estar trabalhando nisso; esta página mostra o que ele já terminou.",
   "workbench.trouble.checking": "Verificando…",
   "workbench.trouble.unanswered": "O estúdio não responde há {count, plural, one {# minuto} other {# minutos}}.",
   "workbench.trouble.noPlan": "O estúdio está respondendo, mas não lê o plano há {count, plural, one {# minuto} other {# minutos}}.",

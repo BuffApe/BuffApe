@@ -3,13 +3,10 @@ import { type ReactNode, useState } from 'react';
 import { Page } from '../../../components/Page.tsx';
 import type { FirstRead } from '../../app/first-read.ts';
 import { Place } from '../frame/Place.tsx';
-import type { Level } from '../types.ts';
 import { BriefDocument } from './BriefDocument.tsx';
-import { BriefSide } from './BriefQuestions.tsx';
 import { type BriefRead, BriefReading } from './BriefReading.tsx';
 import { FirstReadPanel } from './FirstReadPanel.tsx';
 import { DocHeading, SavedMark, StepSlot } from './one/StepParts.tsx';
-import type { QuestionControls } from './QuestionReply.tsx';
 import type { StepDraft } from './SaveStep.tsx';
 import type { BriefDoc, BriefShort, LoopSample } from './types.ts';
 
@@ -22,15 +19,16 @@ export interface BriefSample {
 
 interface BriefPageProps {
   sample: BriefSample;
-  level?: Level;
   saved?: boolean;
   onNext?: (label: string) => void;
-  onAction?: (action: string) => void;
-  onAnswer?: (question: string, key?: string) => void;
-  questionControls?: QuestionControls;
+  /** Ask about a part of the brief from its reading sheet (the chat's composer). */
+  onAnswer?: (question: string) => void;
   /** (BC-D41): the step's save, why its next waits, its turn still writing. */
   draft?: StepDraft;
-  /** The step's "Your turn" card; drawn without one, the page shows only the step's own. */
+  /**
+   * The step's "Your turn" card, the only place the step asks the person anything; drawn without
+   * one, the page shows only the step's own.
+   */
   card?: ReactNode;
   /** "Not this project": the lines in plan/not-this.md, to read; unset draws no card. */
   notThis?: readonly string[];
@@ -52,12 +50,9 @@ const NAMES: Record<BriefShort, string> = {
 
 export function BriefPage({
   sample,
-  level,
   saved = true,
   onNext,
-  onAction,
   onAnswer,
-  questionControls,
   draft,
   card,
   notThis,
@@ -82,33 +77,16 @@ export function BriefPage({
       <Place id="tabs:brief" />
       <StepSlot card={card} shown step="brief" agent={agent} draft={draft} onNext={onNext} />
       <DocHeading step="brief" />
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: 'var(--space-4)',
-          alignItems: 'flex-start',
-        }}
-      >
-        <div style={{ flex: '3 1 34rem', minWidth: 0, display: 'grid', gap: 'var(--space-4)' }}>
-          {firstRead && <FirstReadPanel read={firstRead} agent={agent} />}
-          <BriefDocument
-            brief={brief}
-            title={title}
-            onRead={setRead}
-            notThis={notThis && { lines: notThis, name: sample.product.name }}
-          />
-        </div>
-        <div style={{ flex: '1 1 20rem', minWidth: 0, display: 'grid', gap: 'var(--space-4)' }}>
-          <BriefSide
-            sample={sample}
-            level={level}
-            onAction={onAction}
-            onAnswer={onAnswer}
-            questionControls={questionControls}
-          />
-          <Place id="side:brief" />
-        </div>
+      {/* The brief's Open questions are its own text here; the card above asks them. */}
+      <div style={{ minWidth: 0, display: 'grid', gap: 'var(--space-4)' }}>
+        {firstRead && <FirstReadPanel read={firstRead} agent={agent} />}
+        <BriefDocument
+          brief={brief}
+          title={title}
+          onRead={setRead}
+          notThis={notThis && { lines: notThis, name: sample.product.name }}
+        />
+        <Place id="side:brief" />
       </div>
       {read && (
         <BriefReading

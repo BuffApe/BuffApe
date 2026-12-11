@@ -1,8 +1,10 @@
 // The agent's first read of the files a person brought: its opening message in the brief's chat,
-// written under four headings (## Understood, ## Conflicts, ## Missing, ## Questions; the planning
-// prompt asks for them), each point ending with its source files in backticks. The Brief page
-// shows it; the chat shows a pointer instead, so the questions are listed once. The words are the
-// agent's and the file names come from the person's files: both are shown as text, never markup.
+// written under three headings (## Understood, ## Conflicts, ## Missing; the planning prompt asks
+// for them), each point ending with its source files in backticks. The Brief page shows it; the
+// chat shows a pointer instead. Its questions are ask lines, asked only in the "Your turn" card. An
+// opening written before that keeps its Questions section in the chat, under the pointer: those
+// were never asked in the card. The words are the agent's and the file names come from the
+// person's files: both are shown as text, never markup.
 import type { Chat } from '@buffcore/contracts/workbench';
 import type { T } from '@buffcore/i18n';
 
@@ -14,6 +16,7 @@ export interface FirstRead {
   understood: FirstReadLine[];
   conflicts: FirstReadLine[];
   missing: FirstReadLine[];
+  /** An older opening's Questions section: listed in the chat only, never on the Brief page. */
   questions: FirstReadLine[];
 }
 type Part = keyof FirstRead;
@@ -56,7 +59,7 @@ function point(body: string): FirstReadLine {
   return { text, sources: [...new Set(sources)] };
 }
 
-/** The four parts of a first read, or undefined when the text is not one. */
+/** The parts of a first read, or undefined when the text is not one. */
 export function parseFirstRead(text: string): FirstRead | undefined {
   const read: FirstRead = { understood: [], conflicts: [], missing: [], questions: [] };
   const seen = new Set<Part>();
@@ -74,8 +77,11 @@ export function parseFirstRead(text: string): FirstRead | undefined {
     const found = point(bullet[1] as string);
     if (found.text) read[part].push(found);
   }
-  // At least what it understood and its questions: a message that merely uses a heading is not one.
-  return seen.has('understood') && seen.has('questions') ? read : undefined;
+  // What it understood and what conflicts or is missing: a message that merely uses a heading is
+  // not one.
+  return seen.has('understood') && (seen.has('conflicts') || seen.has('missing'))
+    ? read
+    : undefined;
 }
 
 /** The first read in the brief's chat: its first agent message that is one. */
@@ -96,10 +102,16 @@ export function withReadPointer<C extends Pick<Chat, 'page' | 'change' | 'messag
 ): C {
   const found = firstReadOf(chat);
   if (!found) return chat;
+  // An older opening's questions were never asked in the card: they stay here, once.
+  const { questions } = found.read;
+  const text = questions.length
+    ? [
+        t('studio.files.read.pointerOlder'),
+        ...questions.map((line, at) => `${at + 1}. ${line.text}`),
+      ].join('\n')
+    : t('studio.files.read.pointer');
   const messages = chat.messages.map((message, at) =>
-    at === found.at
-      ? { ...message, text: t('studio.files.read.pointer', { count: found.read.questions.length }) }
-      : message,
+    at === found.at ? { ...message, text } : message,
   );
   return { ...chat, messages };
 }

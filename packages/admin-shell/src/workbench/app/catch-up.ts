@@ -13,9 +13,10 @@ export async function catchUpChange(
   actions: StudioActions,
   change: string,
   t: T,
-  onStep?: (body: NewChat, text: string) => void,
-): Promise<void> {
+  onStep?: (body: NewChat, text: string) => unknown,
+): Promise<unknown> {
   const result = conflict.safeParse(await actions.catchUp?.(change));
+  // The fixes' send is awaited too: the pressed button stays busy until its chat answers.
   if (result.success)
-    onStep?.({ page: 'work', work: 'fixes', change }, t('studio.loop.lane.fixConflicts'));
+    return onStep?.({ page: 'work', work: 'fixes', change }, t('studio.loop.lane.fixConflicts'));
 }

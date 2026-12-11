@@ -7,7 +7,6 @@ const states: readonly [PlanningState, string][] = [
   ['save-plan', 'Plan: Save this step'],
   ['writing-brief', 'Brief: being written'],
   ['writing-plan', 'Plan: being written'],
-  ['brief-answer', 'Brief: answer in place'],
   ['plan-change', 'Plan: read a change'],
   ['journeys-empty', 'Journeys: write the journeys'],
   ['saved-brief', 'Brief: saved commit'],

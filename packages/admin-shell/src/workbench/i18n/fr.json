@@ -28,6 +28,7 @@
   "workbench.stack.start": "Démarrer",
   "workbench.stack.output": "La sortie de la pile",
   "workbench.trouble.offline": "Le studio ne répond pas. ape ui tourne-t-il encore ?",
+  "workbench.trouble.noAnswerYet": "Pas encore de réponse. Le studio y travaille peut-être encore ; cette page montre ce qu'il a terminé.",
   "workbench.trouble.checking": "Vérification…",
   "workbench.trouble.unanswered": "Le studio ne répond plus depuis {count, plural, one {# minute} other {# minutes}}.",
   "workbench.trouble.noPlan": "Le studio répond mais n’a pas lu le plan depuis {count, plural, one {# minute} other {# minutes}}.",

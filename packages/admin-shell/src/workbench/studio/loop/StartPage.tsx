@@ -34,8 +34,8 @@ export interface StartPageProps {
   /** The idea typed so far and the chip open at the start (a scene or a test). */
   idea?: string;
   open?: 'name' | 'level';
-  /** The name goes only when the person changed it. */
-  onStart?: (idea: string, name?: string) => void;
+  /** The name goes only when the person changed it. A returned promise keeps the button busy. */
+  onStart?: (idea: string, name?: string) => unknown;
   /** Files for plan/sources/; unset, the page is the idea alone. */
   files?: StartFilesView;
 }
@@ -60,7 +60,7 @@ export function StartPage(props: StartPageProps) {
   const start = () => {
     if (!ready) return;
     const changed = name.trim() && name.trim() !== props.name ? name.trim() : undefined;
-    props.onStart?.(written || t('studio.files.fromFiles'), changed);
+    return props.onStart?.(written || t('studio.files.fromFiles'), changed);
   };
   const choice: LevelChoice = props.levelChoice ?? {
     proposed: props.level,

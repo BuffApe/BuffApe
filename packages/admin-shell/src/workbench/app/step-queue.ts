@@ -18,6 +18,11 @@ export interface StepJob extends OneQueued {
   act?: () => Promise<boolean>;
   /** What it answered is gone (a newer list of choices): it is dropped, never called an error. */
   stale?: () => boolean;
+  /** The person's own words in a dropped press: back in the box, never lost without a word. */
+  back?: string;
+  /** Once its words are back in the box: what the card held for the press goes, so no line can
+   * go twice (from the box and again from the card). */
+  forget?: () => void;
   /** Marks what the press answered, once it is sent or waiting; undone by Cancel. */
   mark: () => void;
   unmark: () => void;
@@ -42,9 +47,9 @@ export function useStepQueue(busy: boolean, read: unknown, run: (job: StepJob) =
   }, [busy, line, read]);
   return {
     line,
-    /** Sends now, or waits behind the agent's turn and anything already waiting. */
-    push: (job: StepJob) => {
-      if (!busy && line.length === 0) return void run(job);
+    /** Sends now (its promise, for the button's busy state), or waits behind the agent's turn. */
+    push: (job: StepJob): Promise<void> | undefined => {
+      if (!busy && line.length === 0) return run(job);
       job.mark();
       setLine((old) => [...old, job]);
     },

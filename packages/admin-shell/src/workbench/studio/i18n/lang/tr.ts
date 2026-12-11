@@ -18,7 +18,6 @@ import loop from '../loop.tr.json' with { type: 'json' };
 import marks from '../marks.tr.json' with { type: 'json' };
 import one from '../one.tr.json' with { type: 'json' };
 import prototype from '../prototype.tr.json' with { type: 'json' };
-import questions from '../questions.tr.json' with { type: 'json' };
 import release from '../release.tr.json' with { type: 'json' };
 import save from '../save.tr.json' with { type: 'json' };
 import simple from '../simple.tr.json' with { type: 'json' };
@@ -36,7 +35,6 @@ const messages: Messages = {
   ...prototype,
   ...simple,
   ...release,
-  ...questions,
   ...save,
   ...drawn,
   ...files,

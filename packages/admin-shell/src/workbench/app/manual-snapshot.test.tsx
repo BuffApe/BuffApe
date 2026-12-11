@@ -408,7 +408,7 @@ it('snapshot polling does not recursively refresh studio state', async () => {
   const fetch = vi.fn(async () =>
     Response.json({ source, status: 'idle' }),
   ) as unknown as typeof globalThis.fetch;
-  const post = studioPost(fetch, {}, refresh, vi.fn(), vi.fn(), 'offline');
+  const post = studioPost(fetch, {}, refresh, vi.fn(), vi.fn(), 'offline', 'no answer yet');
   await post('/api/prototype/snapshot', { action: 'read' });
   expect(refresh).not.toHaveBeenCalled();
 });

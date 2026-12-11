@@ -63,9 +63,10 @@ export function usePlanningDraft({ state, page, actions, onStep }: Props) {
         : page === 'journeys'
           ? 'structure'
           : 'prototype';
+  // Both return the send's promise: the pressed button stays busy until the step's chat answers.
   const onNext =
-    !draft.why && onStep ? (label: string) => void onStep(newChatFor(next), label) : undefined;
-  const send = onStep && ((label: string) => void onStep(newChatFor(step), label));
+    !draft.why && onStep ? (label: string) => onStep(newChatFor(next), label) : undefined;
+  const send = onStep && ((label: string) => onStep(newChatFor(step), label));
   /** The card's messages to the step's chat; a fix's turn starts no new second look. */
   const say =
     onStep && ((text: string, fresh?: true) => onStep(newChatFor(step), text, fresh, true));

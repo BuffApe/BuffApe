@@ -28,6 +28,7 @@
   "workbench.stack.start": "Запустить",
   "workbench.stack.output": "Вывод стека",
   "workbench.trouble.offline": "Студия не отвечает. ape ui ещё запущен?",
+  "workbench.trouble.noAnswerYet": "Ответа пока нет. Студия, возможно, ещё работает над этим; на этой странице видно, что она уже закончила.",
   "workbench.trouble.checking": "Проверяем…",
   "workbench.trouble.unanswered": "Студия не отвечает уже {count, plural, one {# минуту} few {# минуты} many {# минут} other {# минуты}}.",
   "workbench.trouble.noPlan": "Студия отвечает, но не читала план уже {count, plural, one {# минуту} few {# минуты} many {# минут} other {# минуты}}.",

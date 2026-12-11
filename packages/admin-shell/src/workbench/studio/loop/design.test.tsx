@@ -26,7 +26,15 @@ function transport(answer: () => Response | Promise<Response>) {
   return {
     fetch,
     actions: studioActions(
-      studioPost(fetch as typeof globalThis.fetch, {}, noWork, vi.fn(), vi.fn(), 'Offline'),
+      studioPost(
+        fetch as typeof globalThis.fetch,
+        {},
+        noWork,
+        vi.fn(),
+        vi.fn(),
+        'Offline',
+        'no answer yet',
+      ),
     ),
   };
 }

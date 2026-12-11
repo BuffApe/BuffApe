@@ -375,44 +375,7 @@ describe.each(['en', 'es'])('%s: the answer of the last level save', (locale) =>
     },
   );
 
-  describe('the Brief banner', () => {
-    const banner = () =>
-      screen.queryByText(t('studio.loop.brief.onAuto'))?.textContent ??
-      screen.queryByText(t('studio.loop.brief.answer'))?.textContent ??
-      screen.queryByText(t('studio.loop.brief.onGuide'))?.textContent;
-    const level = async (working: 'lead' | 'review' | 'auto', options = {}) => {
-      const server = levelServer(options);
-      server.working = working;
-      server.committed = working;
-      server.plan = true;
-      mount(server, 50);
-      await screen.findByRole('button', { name: barName });
-      goTo('brief');
-      return server;
-    };
-
-    it('at Autopilot names only the approvals that still wait for a person', async () => {
-      await level('auto');
-      await waitFor(() => expect(banner()).toBe(t('studio.loop.brief.onAuto')));
-      // The agent approves Brand and Prototype at Autopilot, so the banner never says they wait.
-      expect(banner()).not.toMatch(/six|seis|brand|marca|prototype|prototipo/i);
-    });
-
-    it.each(['lead', 'review'] as const)('at %s names no level and no approver', async (at) => {
-      await level(at);
-      await waitFor(() => expect(banner()).toBe(t('studio.loop.brief.answer')));
-      expect(banner()).not.toMatch(/guide|guía|approv|aprob/i);
-    });
-
-    it.each([
-      ['an older server', { fields: false }],
-      ['a viewer without read:agents', { rights: ['comment', 'read:runs'] }],
-    ] as const)('for %s says nothing about approvals', async (_, options) => {
-      await level('auto', options);
-      await waitFor(() => expect(banner()).toBe(t('studio.loop.brief.answer')));
-      expect(banner()).not.toMatch(/approv|aprob/i);
-    });
-
+  describe('the level everywhere', () => {
     it('treats a read with only one of the two level facts as not confirmed everywhere', async () => {
       const server = levelServer();
       server.working = 'auto';
@@ -430,9 +393,6 @@ describe.each(['en', 'es'])('%s: the answer of the last level save', (locale) =>
       });
       mount(server, 50);
       await screen.findByRole('button', { name: barName });
-      goTo('brief');
-      await waitFor(() => expect(banner()).toBe(t('studio.loop.brief.answer')));
-      expect(screen.queryByText(t('studio.loop.brief.onAuto'))).toBeNull();
       goTo('prototype');
       expect(screen.queryByText(t('studio.level.agentSeal'))).toBeNull();
       expect(screen.queryAllByText(t('studio.level.sealUnknown')).length).toBeGreaterThan(0);

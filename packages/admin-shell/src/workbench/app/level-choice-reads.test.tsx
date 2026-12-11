@@ -25,7 +25,6 @@ describe.each(['en', 'es'])('%s: levels the page cannot confirm', (locale) => {
     await within(dialog).findByText(t('studio.level.status.saved'));
     expect(row(dialog, 'effective')).toBe(t('studio.level.level.auto'));
     goTo('brief');
-    expect(screen.queryByText(t('studio.loop.brief.onAuto'))).toBeTruthy();
     // The rail's seals (folded to icons on the Prototype) show Autopilot's door.
     expect(door().length).toBeGreaterThan(0);
     goTo('prototype');
@@ -44,13 +43,12 @@ describe.each(['en', 'es'])('%s: levels the page cannot confirm', (locale) => {
     expect(bar()).not.toContain(t('studio.frame.level.auto'));
     expect(row(dialog, 'proposed')).toBe(t('studio.level.unknown'));
     expect(dialog.querySelectorAll('[aria-pressed="true"]')).toHaveLength(0);
-    // The pages say so too: no agent seal on Prototype or Brand, no Autopilot wording on Brief.
+    // The pages say so too: no agent seal on Prototype or Brand, and no Autopilot door.
     expect(screen.queryByText(t('studio.level.agentSeal'))).toBeNull();
     expect(screen.queryAllByText(t('studio.level.sealUnknown')).length).toBeGreaterThan(0);
     goTo('brand');
     expect(screen.queryByText(t('studio.level.agentSeal'))).toBeNull();
     goTo('brief');
-    expect(screen.queryByText(t('studio.loop.brief.onAuto'))).toBeNull();
     expect(door()).toHaveLength(0);
     // A read that works again shows the server's levels.
     server.fields = true;
@@ -234,73 +232,4 @@ describe.each(['en', 'es'])('%s: levels the page cannot confirm', (locale) => {
       expect(t('studio.level.status.unknown')).not.toMatch(/working|trabajo/i);
     },
   );
-
-  describe('the Brief page', () => {
-    const onAuto = () => screen.queryByText(t('studio.loop.brief.onAuto'));
-    const onGuide = () => screen.queryByText(t('studio.loop.brief.onGuide'));
-    // What the page says when it can name no level: nothing about approvals.
-    const unknown = () => screen.queryByText(t('studio.loop.brief.answer'));
-    it.each([
-      ['a viewer without read:agents', { rights: ['comment', 'read:runs', 'read:chats'] }, false],
-      ['an older server', { fields: false }, false],
-      ['a real unknown answer after Autopilot', {}, true],
-    ] as const)('names no level for %s, not even Autopilot', async (_, options, losesLevel) => {
-      const server = levelServer(options as Parameters<typeof levelServer>[0]);
-      server.plan = true;
-      server.working = 'auto';
-      server.committed = 'auto';
-      mount(server, 50);
-      await screen.findByRole('button', { name: barName });
-      goTo('brief');
-      if (losesLevel) {
-        await waitFor(() => expect(onAuto()).toBeTruthy());
-        expect(unknown()).toBeNull();
-        server.fields = false;
-      }
-      await waitFor(() => expect(unknown()).toBeTruthy());
-      expect(onGuide()).toBeNull();
-      expect(onAuto()).toBeNull();
-    });
-
-    it('says Autopilot only while the server says it is in effect, through a reset of main', async () => {
-      const server = levelServer();
-      server.working = 'auto';
-      server.committed = 'auto';
-      server.plan = true;
-      mount(server, 50);
-      await screen.findByRole('button', { name: barName });
-      goTo('brief');
-      await waitFor(() => expect(onAuto()).toBeTruthy());
-      // reset --soft: the file still says Autopilot, main says You drive.
-      server.reset('guide');
-      await waitFor(() => expect(onAuto()).toBeNull());
-      server.reset('auto');
-      await waitFor(() => expect(onAuto()).toBeTruthy());
-    });
-
-    it('does not say Autopilot from an older server, or from a refused upgrade', async () => {
-      const older = levelServer({ fields: false });
-      older.working = 'auto';
-      older.plan = true;
-      const { unmount } = mount(older);
-      await screen.findByRole('button', { name: barName });
-      goTo('brief');
-      expect(
-        screen.getAllByText(t('studio.loop.brief.questions', { agent: 'Claude Code' })),
-      ).toBeTruthy();
-      expect(onAuto()).toBeNull();
-      unmount();
-      const refused = levelServer();
-      refused.plan = true;
-      refused.refuse = true;
-      mount(refused, 50);
-      const dialog = await openSheet();
-      goTo('brief');
-      press(dialog, 'auto');
-      await within(dialog).findByText(t('studio.level.status.refused'));
-      await settle();
-      expect(refused.working).toBe('auto');
-      expect(onAuto()).toBeNull();
-    });
-  });
 });

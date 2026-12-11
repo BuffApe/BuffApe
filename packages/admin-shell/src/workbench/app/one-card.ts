@@ -1,20 +1,16 @@
 // What a planning step's "Your turn" card asks, in order (docs/plans/studio-one-thing.md): the
-// agent's questions, the second look's findings, the choices made for the person, then the step.
-// Pure: the step's chat and review in, the items left out; what this page already answered is
-// held here until the next read shows it.
+// step's decisions (the agent's questions and the choices made for the person, as one list), the
+// second look's findings, then the step. Pure: the step's chat and review in, the items left out;
+// what this page already answered is held here until the next read shows it.
 import type { Chat, FreshReview } from '@buffcore/contracts/workbench';
 import type { T } from '@buffcore/i18n';
-import type { OneItem } from '../studio/loop/one/OneCard.tsx';
+import type { OneAnswer, OneDecision, OneItem } from '../studio/loop/one/OneCard.tsx';
 
 export interface OneHandled {
-  /** The answers given so far to one waiting set, by its key. */
-  asked?: { key: string; answers: readonly string[] };
-  /** Waiting sets whose answers went (or wait to go) to the chat. */
+  /** Decisions whose answers went (or wait to go) to the chat, by their id. */
   sent: ReadonlySet<string>;
   /** Findings fixed or left here, before the review read shows it. */
   findings: ReadonlySet<string>;
-  /** The chosen set kept here, by its key. */
-  kept?: string;
 }
 
 export const noneHandled: OneHandled = { sent: new Set(), findings: new Set() };
@@ -28,20 +24,56 @@ export function askedQuestions(waiting: NonNullable<Chat['waiting']>) {
   return waiting.questions ?? [{ question: waiting.question }];
 }
 
+/**
+ * The chat's decisions as one list: an ended turn's questions (a running turn will replace them),
+ * then the choices made for the person not yet kept. A kept set stays when `kept` names it (this
+ * page kept it and its message has not gone yet), or with `true` (to tell a sent set from a new
+ * one). Each decision's id names its set and its place, so an answer outlives a re-read.
+ */
+export function decisions(chat: Chat | undefined, kept?: true | string): OneDecision[] {
+  const waiting = chat?.state === 'running' ? undefined : chat?.waiting;
+  const stays = (set: NonNullable<Chat['chosen']>) =>
+    !set.kept || kept === true || kept === chosenKey(set);
+  const chosen = chat?.chosen && stays(chat.chosen) ? chat.chosen : undefined;
+  const asked = waiting ? waitingKey(waiting) : '';
+  const chose = chosen ? chosenKey(chosen) : '';
+  return [
+    ...(waiting ? askedQuestions(waiting) : []).map((q, i) => ({
+      kind: 'question' as const,
+      id: `ask:${asked}:${i}`,
+      ...q,
+    })),
+    ...(chosen?.items ?? []).map((choice, i) => ({
+      kind: 'choice' as const,
+      id: `chose:${chose}:${i}`,
+      choice,
+    })),
+  ];
+}
+
 export function oneItems(
   chat: Chat | undefined,
   review: FreshReview | undefined,
   handled: OneHandled,
   hasContent: boolean,
+  answers: Readonly<Record<string, OneAnswer>> = {},
+  /** The set of choices this page kept while its message waits to go. */
+  kept?: string,
 ): OneItem[] {
   const items: OneItem[] = [];
-  // A running turn will replace its questions; only an ended turn's questions are asked.
-  const waiting = chat?.state === 'running' ? undefined : chat?.waiting;
-  if (waiting && !handled.sent.has(waitingKey(waiting))) {
-    const key = waitingKey(waiting);
-    const questions = askedQuestions(waiting);
-    const at = handled.asked?.key === key ? handled.asked.answers.length : 0;
-    if (at < questions.length) items.push({ kind: 'ask', key, questions, at });
+  const open = decisions(chat, kept).filter((decision) => !handled.sent.has(decision.id));
+  if (open.length) {
+    const given: Record<string, OneAnswer> = {};
+    for (const { id } of open) {
+      const answer = answers[id];
+      if (answer) given[id] = answer;
+    }
+    items.push({
+      kind: 'decide',
+      key: open.map((decision) => decision.id).join('|'),
+      items: open,
+      answers: given,
+    });
   }
   // On Autopilot the studio sent the findings itself: the card shows a done line, not the look.
   if (review?.state === 'done' && !review.auto) {
@@ -50,9 +82,6 @@ export function oneItems(
       .map(({ id, text }) => ({ id, text }));
     if (findings.length) items.push({ kind: 'look', key: review.at, findings });
   }
-  const chosen = chat?.chosen;
-  if (chosen && !chosen.kept && handled.kept !== chosenKey(chosen))
-    items.push({ kind: 'choices', key: chosenKey(chosen), items: chosen.items });
   if (hasContent) items.push({ kind: 'step' });
   return items;
 }
@@ -72,14 +101,23 @@ export function autoTook(review: FreshReview | undefined, ids: readonly string[]
   return ids.length > 0 && ids.every((id) => taken.has(id));
 }
 
-/** One message for a set of answers: a line per question and its answer, in order. */
-export function answersMessage(
-  questions: readonly { question: string }[],
-  answers: readonly string[],
+/**
+ * One message for a set of decisions: a line per question and its answer, and a line per choice
+ * the person changed, in order. A kept choice says nothing: Keep marks it.
+ */
+export function decisionsMessage(
+  items: readonly OneDecision[],
+  answers: Readonly<Record<string, OneAnswer>>,
   t: T,
 ) {
-  return questions
-    .map((q, i) => t('studio.one.ask.line', { question: q.question, answer: answers[i] ?? '' }))
+  return items
+    .flatMap((item) => {
+      const answer = answers[item.id];
+      if (!answer || answer.keep) return [];
+      return item.kind === 'question'
+        ? [t('studio.one.ask.line', { question: item.question, answer: answer.text })]
+        : [t('studio.one.decide.changeLine', { choice: item.choice, answer: answer.text })];
+    })
     .join('\n');
 }
 

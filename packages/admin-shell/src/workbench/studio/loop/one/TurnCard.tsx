@@ -2,6 +2,7 @@
 // is in the step. While the agent works the same card says so; nothing else on the page asks.
 import { useT } from '@buffcore/i18n/react';
 import type { CSSProperties, ReactNode } from 'react';
+import { Button } from '../../../../components/Button.tsx';
 import { visuallyHidden } from '../../../../components/field.tsx';
 import { Icon } from '../../../../components/Icon.tsx';
 import { studioEyebrow, useStudioLook } from '../../../../components/look.ts';
@@ -63,6 +64,16 @@ export function CardActions({ children }: { children: ReactNode }) {
     >
       {children}
     </div>
+  );
+}
+
+/** Back to the decision before, to change its answer: quiet, beside the card's own buttons. */
+export function DecideBack({ onBack }: { onBack: () => void }) {
+  const t = useT();
+  return (
+    <Button size="lg" variant="ghost" icon="arrow-left" style={tall} onClick={onBack}>
+      {t('studio.one.decide.back')}
+    </Button>
   );
 }
 

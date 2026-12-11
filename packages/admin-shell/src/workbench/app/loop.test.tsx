@@ -116,7 +116,7 @@ function api(state: StudioState) {
 }
 
 describe('the loop mappers', () => {
-  it('U4 keeps the brief audience, numbered items and questions as lists', () => {
+  it('U4 keeps the brief audience and numbered items as lists', () => {
     const state = fixture();
     state.plan.brief = {
       sections: {
@@ -134,10 +134,6 @@ describe('the loop mappers', () => {
       ],
       must: ['Book without an account.', 'Confirm by email.'],
       later: ['Export a calendar.'],
-      questions: [
-        { question: 'Which plan and how long a trial?' },
-        { question: 'Who can cancel?' },
-      ],
     });
   });
 
@@ -269,7 +265,6 @@ describe('the loop mappers', () => {
       earns: '',
       must: [],
       later: [],
-      questions: [],
     });
     expect(planProps(state).milestones).toEqual([]);
     expect(journeysProps(state).journeys).toEqual([]);

@@ -90,7 +90,7 @@ it.each(['en', 'es'])(
     const r = render(
       wrap(
         <>
-          <BriefPage sample={sample} level="guide" draft={draft} />
+          <BriefPage sample={sample} draft={draft} />
           <PlanPage sample={sample} draft={draft} />
           <JourneysPage sample={sample} draft={draft} />
         </>,
@@ -104,7 +104,7 @@ it.each([BriefPage, PlanPage])(
   'holds Next until a save even if a callback is supplied: %s',
   (View) => {
     const next = vi.fn();
-    const r = render(wrap(<View sample={sample} level="guide" draft={draft} onNext={next} />));
+    const r = render(wrap(<View sample={sample} draft={draft} onNext={next} />));
     const button = screen.getByRole('button', { name: /Looks right/ });
     expect(button).toHaveProperty('disabled', true);
     expect(screen.getByText('Save this step first')).toBeTruthy();
@@ -114,7 +114,6 @@ it.each([BriefPage, PlanPage])(
       wrap(
         <View
           sample={sample}
-          level="guide"
           draft={{ save: { ...unsaved, state: 'saved', commit: 'abc1234' } }}
           onNext={next}
         />,
@@ -152,43 +151,6 @@ it('marks the running Plan chat, never an unfinished Brief or global busy', () =
   expect(screen.getByText(/is writing this page/)).toBeTruthy();
   expect(screen.getByRole('heading', { name: 'Plan' })).toBeTruthy();
   expect(r.container.textContent).not.toContain('0 milestones');
-});
-it('keeps option questions in the choice card and gives only open text questions Answer in chat', () => {
-  const answer = vi.fn();
-  const brief = {
-    ...sample.brief,
-    questions: [
-      { question: 'Who can read notes?' },
-      { question: 'Length?', choice: 'length' as const },
-    ],
-  };
-  const r = render(
-    wrap(
-      <BriefPage
-        sample={{ ...sample, brief }}
-        level="guide"
-        onAnswer={answer}
-        onAction={vi.fn()}
-      />,
-    ),
-  );
-  expect(screen.getAllByRole('button', { name: 'Answer in chat' })).toHaveLength(1);
-  fireEvent.click(screen.getByRole('button', { name: 'Answer in chat' }));
-  expect(answer).toHaveBeenCalledExactlyOnceWith('Who can read notes?');
-  expect(screen.getAllByRole('button', { name: 'Choose for me' })).toHaveLength(1);
-  r.rerender(
-    wrap(
-      <BriefPage
-        sample={{
-          ...sample,
-          brief: { ...brief, questions: [{ question: 'Who can read notes?' }] },
-        }}
-        level="guide"
-        onAnswer={answer}
-      />,
-    ),
-  );
-  expect(r.container.textContent).not.toContain('Choose for me');
 });
 it('empty Journeys sends exactly its start label', () => {
   const start = vi.fn();
@@ -334,16 +296,6 @@ it('served Read C-002 opens its row read only and closes it without a mutation',
   expect(r.post).not.toHaveBeenCalled();
   fireEvent.click(button);
   expect(screen.queryByText('Open the list')).toBeNull();
-});
-it('served text questions show a hint without sending or starting a turn', () => {
-  const state = facts();
-  state.plan.unsaved = [];
-  const brief = served('brief', state);
-  expect(screen.getByText('Who can read notes?')).toBeTruthy();
-  expect(screen.queryByRole('button', { name: 'Answer in chat' })).toBeNull();
-  fireEvent.click(screen.getByText('Answer in the chat on the right'));
-  expect(brief.post).not.toHaveBeenCalled();
-  expect(brief.onStep).not.toHaveBeenCalled();
 });
 it('empty served Journeys still starts its own step chat', () => {
   const journeys = served('journeys');

@@ -54,6 +54,17 @@ export function studioReadNotice(
   };
 }
 
+/**
+ * How long a POST may go unanswered before its button comes back: a generous bound for a connection
+ * that died, not a promise that the server has stopped. Some work behind a POST has no limit of its
+ * own: a merge's checks, and a send's catch-up, worktree add and first install before its turn
+ * starts. A later press still cannot start that work twice, because the server refuses it while the
+ * first is at work: a merge per change (`beginLocalMerge`, through `personMerge`'s `beforeLock`, and
+ * `change.merge.busy`), a turn per working tree (`reserveTurn`, a 409), a save per project
+ * (`withStudioSave`), and a run or snapshot that is running (`runner.run`, `sessions.busy`).
+ */
+export const POST_LIMIT_MS = 11 * 60_000;
+
 export function studioPost(
   fetch: typeof globalThis.fetch,
   headers: Record<string, string>,
@@ -61,7 +72,20 @@ export function studioPost(
   setDetail: (update: (notice: Notice | undefined) => Notice | undefined) => void,
   setTrouble: (trouble: Trouble) => void,
   offline: string,
+  /** Said when the limit ends a request: the server may still be at work on it. */
+  noAnswerYet: string,
+  limit = POST_LIMIT_MS,
 ) {
+  /**
+   * No answer in time: the page says so, and the button comes back only after a fresh read, so
+   * whatever the request did reach the server (a new chat, a running turn) is on the page first.
+   */
+  async function unanswered(path: string, quiet?: boolean) {
+    if (!quiet) setDetail(() => ({ text: noAnswerYet, chat: chatNotice(path) }));
+    await read().catch(() => undefined);
+    return undefined;
+  }
+
   return async (
     path: string,
     body: unknown,
@@ -72,15 +96,21 @@ export function studioPost(
     quiet?: boolean,
   ) => {
     if (signal?.aborted) return;
+    // The caller's signal, or the limit: whichever comes first ends a request with no answer.
+    const clock = new AbortController();
+    const end = () => clock.abort();
+    const timer = setTimeout(end, limit);
+    signal?.addEventListener('abort', end);
     try {
       const res = await fetch(path, {
         method: 'POST',
         headers: match ? { ...headers, 'if-match': `"${match}"` } : headers,
         body: JSON.stringify(body),
-        ...(signal ? { signal } : {}),
+        signal: clock.signal,
       });
       if (signal?.aborted) return;
       const result = await res.json();
+      clearTimeout(timer);
       if (signal?.aborted) return;
       if (
         !res.ok ||
@@ -140,6 +170,7 @@ export function studioPost(
           .catch(() => setTrouble('offline'));
       if (!signal?.aborted) return result;
     } catch {
+      if (clock.signal.aborted && !signal?.aborted) return unanswered(path, quiet);
       // The card says its own send did not go; the next read says whether the studio is offline.
       if (signal?.aborted || path === '/api/agents/check' || quiet) return;
       // An interrupted send keeps its sentence until a later send to that chat succeeds; a
@@ -147,6 +178,9 @@ export function studioPost(
       const chat = chatNotice(path);
       if (chat) setDetail(() => ({ text: offline, chat }));
       else setTrouble('offline');
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', end);
     }
   };
 }

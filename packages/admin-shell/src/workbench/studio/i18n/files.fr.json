@@ -42,7 +42,6 @@
   "studio.files.read.understood": "Ce que j’ai compris",
   "studio.files.read.conflicts": "Ce qui se contredit",
   "studio.files.read.missing": "Ce qui manque",
-  "studio.files.read.questions": "Premières questions",
-  "studio.files.read.answer": "Répondez dans le chat ; chaque réponse entre dans le brief avec sa source.",
-  "studio.files.read.pointer": "Ma première lecture de vos fichiers est sur la page Brief : ce que j’ai compris, ce qui se contredit ou manque, et {count, plural, one {# question} other {# questions}} à traiter ici."
+  "studio.files.read.pointer": "Ma première lecture de vos fichiers est sur la page Brief : ce que j’ai compris, et ce qui se contredit ou manque. Quand j’ai besoin que vous décidiez quelque chose, je le demande dans sa carte « À vous ».",
+  "studio.files.read.pointerOlder": "Ma première lecture de vos fichiers est sur la page Brief : ce que j’ai compris, et ce qui se contredit ou manque. Mes premières questions, à traiter ici dans le chat :"
 }

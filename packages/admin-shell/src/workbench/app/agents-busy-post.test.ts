@@ -12,7 +12,15 @@ it('shows a busy agents answer as the server sentence, never as offline or saved
     notice = update(notice);
   });
   const setTrouble = vi.fn();
-  const post = studioPost(fetch as typeof globalThis.fetch, {}, read, setDetail, setTrouble, 'off');
+  const post = studioPost(
+    fetch as typeof globalThis.fetch,
+    {},
+    read,
+    setDetail,
+    setTrouble,
+    'off',
+    'no answer yet',
+  );
   const answer = await post('/api/agents', { role: 'loop', agent: 'codex' });
   expect(setTrouble).not.toHaveBeenCalled();
   expect(notice).toMatchObject({ text: busy });

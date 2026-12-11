@@ -1,4 +1,4 @@
-import { type Chat, chatSchema } from '@buffcore/contracts/workbench';
+import { type Chat, chatSchema, MAX_CHOICES, MAX_SETTLED } from '@buffcore/contracts/workbench';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import {
   forYouItems,
@@ -47,7 +47,7 @@ describe('the for-you lines', () => {
     expect(chose(`ape-choice: turn=${id} model=opus`)).toEqual([]);
   });
 
-  it('collects a taught turn’s choices across its replies: each once, at most seven', () => {
+  it('collects a taught turn’s choices across its replies: each once, within a bound', () => {
     const untaught: { launchId: string; chosen?: string[] } = { launchId: id };
     forYouReporter(untaught)(`ape-for-you: turn=${id} Choice 0`);
     expect(untaught.chosen).toBeUndefined();
@@ -59,8 +59,12 @@ describe('the for-you lines', () => {
     report('Nothing chosen yet.');
     expect(selection.chosen).toBeUndefined();
     report(`ape-for-you: turn=${id} Choice 0\nape-for-you: turn=${id} Choice 1`);
-    report(Array.from({ length: 8 }, (_, i) => `ape-for-you: turn=${id} Choice ${i}`).join('\n'));
-    expect(selection.chosen).toEqual(Array.from({ length: 7 }, (_, i) => `Choice ${i}`));
+    // More than seven: the settled ones drop at the turn's end, and the record keeps seven.
+    const bound = MAX_CHOICES + MAX_SETTLED;
+    report(
+      Array.from({ length: bound + 5 }, (_, i) => `ape-for-you: turn=${id} Choice ${i}`).join('\n'),
+    );
+    expect(selection.chosen).toEqual(Array.from({ length: bound }, (_, i) => `Choice ${i}`));
   });
 
   it('is taught only on Autopilot’s planning and design turns', () => {
@@ -82,7 +86,13 @@ describe('the for-you lines', () => {
       const taught = teachForYou(selection, 'auto', work);
       expect(taught).toContain('ape-for-you: turn=<launch-id> <your choice>');
       expect(taught).toContain('English and Spanish from day one');
-      expect(taught).toContain('every choice that still stands, updated');
+      // A kept or changed choice is settled: the agent never lists it back.
+      expect(taught).toContain('List only the choices you made in this reply.');
+      expect(taught).toContain(
+        'A choice the person kept or changed is settled: never list it again.',
+      );
+      expect(taught).toContain('apply their words and don’t list it back');
+      expect(taught).not.toContain('list again');
       // Autopilot decides, and asks only what only the person can decide.
       expect(taught).toContain('The person chose Autopilot so you carry on without them.');
       expect(taught).toContain('confirming the Brief’s read-back');
@@ -90,7 +100,9 @@ describe('the for-you lines', () => {
       expect(selection.forYou).toBe(true);
     }
     vi.stubEnv('LC_ALL', 'es');
-    expect(teachForYou({ launchId: id }, 'auto', 'planning')).toMatch(/que sigan en pie/);
+    expect(teachForYou({ launchId: id }, 'auto', 'planning')).toMatch(
+      /conservó o cambió está resuelta: nunca la vuelvas a escribir/,
+    );
     expect(teachForYou({ launchId: id }, 'auto', 'planning')).toMatch(/no hacer ninguna pregunta/);
     vi.unstubAllEnvs();
   });

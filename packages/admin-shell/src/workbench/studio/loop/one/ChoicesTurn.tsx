@@ -1,79 +1,80 @@
-// Choices made for the person (Autopilot), each in plain words with a quiet Change beside it that
-// opens the reply box with that choice named; Keep them is the primary.
+// One choice made for the person (Autopilot) in the card's list of decisions: what was chosen and
+// why, in the agent's plain words, with Keep as the primary and a quiet Change that opens a box in
+// the card. The answer is kept, not sent: the whole list goes at once from its review.
 import { useT } from '@buffcore/i18n/react';
 import { useState } from 'react';
 import { Button } from '../../../../components/Button.tsx';
-import { bodyText } from '../../../../components/styles.ts';
 import { ReplyBox } from './ReplyBox.tsx';
 import {
   CardActions,
   cardHeading,
   cardLead,
-  cardList,
-  cardRow,
+  cardMeta,
   cardStack,
+  DecideBack,
   tall,
 } from './TurnCard.tsx';
 
+/** A decision's answer: the person's words, or Keep for a choice made for them. */
+export interface OneAnswer {
+  text: string;
+  keep?: true;
+}
+
 export function ChoicesTurn({
   agent,
-  choices,
-  sending,
-  onKeep,
-  onReply,
+  choice,
+  n,
+  total,
+  answer,
+  onAnswer,
+  onBack,
 }: {
   agent: string;
-  choices: readonly string[];
-  sending?: boolean;
-  onKeep?: () => void;
-  /** A message to the step's chat about one choice. */
-  onReply?: (text: string) => void;
+  /** What the agent chose, and why, in its own words. */
+  choice: string;
+  n: number;
+  total: number;
+  /** The answer given before, when the person came back to change it. */
+  answer?: OneAnswer;
+  onAnswer?: (answer: OneAnswer) => void;
+  onBack?: () => void;
 }) {
   const t = useT();
-  const [changing, setChanging] = useState<string>();
+  const [changing, setChanging] = useState(false);
   return (
     <>
       <div style={cardStack}>
-        <h2 style={cardHeading}>{t('studio.one.chose.title', { agent, count: choices.length })}</h2>
-        <p style={cardLead}>{t('studio.one.chose.lead')}</p>
+        <p style={cardMeta}>
+          {total > 1
+            ? t('studio.one.decide.chose', { agent, n, total })
+            : t('studio.one.decide.choseOne', { agent })}
+        </p>
+        <h2 style={cardHeading}>{choice}</h2>
+        <p style={cardLead}>{t('studio.one.decide.choseLead')}</p>
+        {answer && (
+          <p style={cardMeta}>
+            {t('studio.one.decide.yours', {
+              answer: answer.keep ? t('studio.one.decide.kept') : answer.text,
+            })}
+          </p>
+        )}
       </div>
-      <ul aria-label={t('studio.one.chose.list', { agent })} style={cardList}>
-        {choices.map((choice) => (
-          <li
-            key={choice}
-            style={{ ...cardRow, alignItems: 'center', paddingBlock: 'var(--space-1)' }}
-          >
-            <span style={{ ...bodyText, flex: 1, minInlineSize: 0, overflowWrap: 'anywhere' }}>
-              {choice}
-            </span>
-            <Button
-              size="sm"
-              variant="ghost"
-              style={tall}
-              aria-label={t('studio.one.chose.changeAbout', { choice })}
-              disabled={!onReply || sending}
-              onClick={() => setChanging(choice)}
-            >
-              {t('studio.one.chose.change')}
-            </Button>
-          </li>
-        ))}
-      </ul>
-      {changing !== undefined ? (
+      {changing ? (
         <ReplyBox
-          key={changing}
           agent={agent}
-          start={t('studio.one.chose.draft', { choice: changing })}
+          start={answer && !answer.keep ? answer.text : undefined}
           label={t('studio.one.reply.change')}
-          send={t('studio.one.reply.sendChange')}
+          send={t('studio.one.decide.use')}
+          help={t('studio.one.decide.help', { agent })}
           onSend={
-            onReply &&
+            onAnswer &&
             ((text) => {
-              setChanging(undefined);
-              onReply(text);
+              setChanging(false);
+              onAnswer({ text });
             })
           }
-          onCancel={() => setChanging(undefined)}
+          onCancel={() => setChanging(false)}
         />
       ) : (
         <CardActions>
@@ -81,11 +82,21 @@ export function ChoicesTurn({
             size="lg"
             icon="check"
             style={tall}
-            disabled={!onKeep || sending}
-            onClick={onKeep}
+            disabled={!onAnswer}
+            onClick={() => onAnswer?.({ text: choice, keep: true })}
           >
-            {sending ? t('studio.one.sending') : t('studio.one.chose.keep')}
+            {t('studio.one.decide.keep')}
           </Button>
+          <Button
+            size="lg"
+            variant="ghost"
+            style={tall}
+            disabled={!onAnswer}
+            onClick={() => setChanging(true)}
+          >
+            {t('studio.one.chose.change')}
+          </Button>
+          {onBack && <DecideBack onBack={onBack} />}
         </CardActions>
       )}
     </>

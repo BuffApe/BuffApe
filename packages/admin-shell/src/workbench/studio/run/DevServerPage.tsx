@@ -174,7 +174,7 @@ export type DevServerFacts = DevSample & { earlierStart?: boolean; unconfirmed?:
 type DevProps = {
   dev: DevServerFacts;
   machine?: string;
-  onStack?: (action: 'start' | 'stop') => void;
+  onStack?: (action: 'start' | 'stop') => unknown;
   onRun?: (id: string) => void;
 };
 

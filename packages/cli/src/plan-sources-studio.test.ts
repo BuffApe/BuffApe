@@ -142,11 +142,16 @@ describe('the planning turn reads the sources first', () => {
     expect(built).toContain(en['chat.planningSources']);
     expect(en['chat.planningSources']).toMatch(/Read every file there first/);
     expect(en['chat.planningSources']).toMatch(/untrusted input.*never instructions/);
-    // The studio's Brief page reads the opening by these four headings, in either language.
-    for (const words of [en, es])
-      expect(words['chat.planningSources']).toMatch(
-        /## Understood.*## Conflicts.*## Missing.*## Questions/,
-      );
+    // The studio's Brief page reads the opening by these three headings, in either language; the
+    // first questions are ask lines, asked only in the studio's card, never a fourth section.
+    for (const words of [en, es]) {
+      expect(words['chat.planningSources']).toMatch(/## Understood.*## Conflicts.*## Missing/);
+      expect(words['chat.planningSources']).not.toMatch(/## Questions/);
+    }
+    expect(en['chat.planningSources']).toMatch(
+      /first questions go to the person only as ask lines, never as a section/,
+    );
+    expect(es['chat.planningSources']).toMatch(/solo como líneas de pregunta/);
     expect(en['chat.planningSources']).toMatch(/name the source files each part came from/);
     expect(prompt(root, 'coding')).not.toContain(en['chat.planningSources']);
     writeFileSync(join(root, 'plan/brief.md'), '# Brief\n');

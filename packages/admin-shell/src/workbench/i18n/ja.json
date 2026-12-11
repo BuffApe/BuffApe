@@ -29,6 +29,7 @@
   "workbench.stack.start": "起動",
   "workbench.stack.output": "スタックの出力",
   "workbench.trouble.offline": "スタジオが応答しません。ape uiはまだ動いていますか？",
+  "workbench.trouble.noAnswerYet": "まだ応答がありません。スタジオはまだ作業中かもしれません。このページには完了した内容が表示されます。",
   "workbench.trouble.checking": "確認中…",
   "workbench.trouble.unanswered": "スタジオが{count, plural, other {#分}}応答していません。",
   "workbench.trouble.noPlan": "スタジオは応答していますが、{count, plural, other {#分}}計画を読んでいません。",

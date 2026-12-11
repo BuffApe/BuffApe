@@ -31,7 +31,6 @@ const brief: BriefDoc = {
   must: ['Create a group', 'Post shifts', 'Who is in', 'Who is late', 'What is empty'],
   mustCount: 12,
   later: ['Several sites'],
-  questions: [],
   read: {
     what: { heading: 'The idea', text: 'Lantern fills volunteer shifts for small groups.' },
     must: { heading: 'Must do', text: must },
@@ -50,7 +49,7 @@ const sample = (doc: BriefDoc): BriefSample => ({
 const page = (doc = brief, more: Partial<Parameters<typeof BriefPage>[0]> = {}) =>
   render(
     <LoopLocale>
-      <BriefPage sample={sample(doc)} level="guide" {...more} />
+      <BriefPage sample={sample(doc)} {...more} />
     </LoopLocale>,
   );
 
@@ -124,6 +123,21 @@ describe('the Brief, short first', () => {
     if (!close) throw new Error('No Close');
     fireEvent.click(close);
     expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('keeps Open questions as the brief’s own text: no second list asks them beside it', () => {
+    const asked = 'Which plan, and how long a trial?';
+    page({
+      ...brief,
+      whole: [...(brief.whole ?? []), { heading: 'Open questions', text: `- ${asked}` }],
+    });
+    expect(screen.queryByText(asked)).toBeNull();
+    for (const name of [/Questions from/, /Answer in chat/, /Choose for me/])
+      expect(screen.queryByRole('button', { name }) ?? screen.queryByText(name)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Read the whole brief' }));
+    const sheet = screen.getByRole('dialog', { name: 'Lantern: the brief' });
+    expect(within(sheet).getByRole('heading', { name: 'Open questions' })).toBeTruthy();
+    expect(within(sheet).getByText(asked)).toBeTruthy();
   });
 
   it('reads the whole brief from one button, naming the sections the page does not show', () => {

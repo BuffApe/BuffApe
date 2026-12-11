@@ -18,7 +18,6 @@ import loop from '../loop.zh.json' with { type: 'json' };
 import marks from '../marks.zh.json' with { type: 'json' };
 import one from '../one.zh.json' with { type: 'json' };
 import prototype from '../prototype.zh.json' with { type: 'json' };
-import questions from '../questions.zh.json' with { type: 'json' };
 import release from '../release.zh.json' with { type: 'json' };
 import save from '../save.zh.json' with { type: 'json' };
 import simple from '../simple.zh.json' with { type: 'json' };
@@ -36,7 +35,6 @@ const messages: Messages = {
   ...prototype,
   ...simple,
   ...release,
-  ...questions,
   ...save,
   ...drawn,
   ...files,

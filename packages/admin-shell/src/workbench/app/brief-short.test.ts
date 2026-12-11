@@ -74,7 +74,6 @@ describe('the brief, short first', () => {
       earns: '',
       must: [],
       later: [],
-      questions: [],
     });
     expect(briefShort(null).what).toBe('');
   });

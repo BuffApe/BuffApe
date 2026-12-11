@@ -69,7 +69,6 @@ export default {
   'studio.auto.changeRequest': 'Change the {step} choice you made for me.',
   'studio.loop.planning.save.unlisted':
     'The studio cannot list the files first. Save still commits them.',
-  'studio.loop.planning.answerHint': 'Answer in the chat on the right',
 
   'studio.loop.planning.why.unavailable': 'This action is not available here',
   'studio.loop.planning.why.wait': 'Waits for this step to finish',
@@ -103,7 +102,6 @@ export default {
   'studio.loop.planning.writing.emptyBody':
     'The milestones and changes show here as {file} is written.',
   'studio.loop.planning.writing.rail': 'Being written now',
-  'studio.loop.planning.answer': 'Answer in chat',
   'studio.loop.planning.journeys.write': 'Write the journeys',
   'studio.loop.planning.journeys.empty': 'No journeys yet',
   'studio.loop.planning.journeys.emptyBody':
@@ -316,12 +314,6 @@ export default {
   'studio.loop.brief.read.where': 'plan/brief.md › {section}',
   'studio.loop.brief.read.ask': 'Ask for a change',
   'studio.loop.brief.read.about': 'The brief, {section}',
-  'studio.loop.brief.questions': 'Questions from {agent}',
-  'studio.loop.brief.onAuto':
-    'On Autopilot, the agent takes every choice and shows what it chose; change any of them. Release, money, data and plan approvals still wait for a person.',
-  'studio.loop.brief.onGuide':
-    'The agent proposes each step and waits for a person’s OK. Each choice has Choose for me when you’d rather it picked.',
-  'studio.loop.brief.answer': 'Answer the open questions in chat.',
 
   // The plan
   'studio.loop.plan.title':

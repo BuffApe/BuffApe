@@ -1,5 +1,6 @@
 // The agent's first read of brought files: parsed from its opening in the brief's chat, shown on
 // the Brief page with a chip per source file (as text, never markup), and only a pointer in the chat.
+// Its questions are asked in the "Your turn" card only, never listed here.
 import type { Chat } from '@buffcore/contracts/workbench';
 import { createI18n } from '@buffcore/i18n';
 import { I18nProvider } from '@buffcore/i18n/react';
@@ -23,13 +24,17 @@ const opening = [
   '- Your idea says pickup only, but the chat plans delivery — `idea.md` `chat/day-4.md`',
   '## Missing',
   '- What happens to an order nobody collects',
+].join('\n');
+// An opening written before the questions went to the card only: its Questions section is not read.
+const older = [
+  opening,
   '## Questions',
   '1. Is delivery part of the first version?',
   '2. Can an order change after 8 pm?',
 ].join('\n');
 
 describe('the first read', () => {
-  it('reads the four parts with their sources', () => {
+  it('reads the three parts with their sources', () => {
     const read = parseFirstRead(opening);
     expect(read?.understood).toEqual([
       {
@@ -42,15 +47,18 @@ describe('the first read', () => {
     expect(read?.missing).toEqual([
       { text: 'What happens to an order nobody collects', sources: [] },
     ]);
-    expect(read?.questions.map((line) => line.text)).toEqual([
+    expect(read?.questions).toEqual([]);
+    expect(parseFirstRead(older)?.questions.map((line) => line.text)).toEqual([
       'Is delivery part of the first version?',
       'Can an order change after 8 pm?',
     ]);
     expect(parseFirstRead('## Understood\n- only this')).toBeUndefined();
+    expect(parseFirstRead('## Understood\n- this\n## Questions\n1. Q?')).toBeUndefined();
     expect(parseFirstRead('A plain answer.')).toBeUndefined();
   });
 
   it('is found only in the brief’s own chat, and the chat keeps a pointer instead', () => {
+    // An opening that asked nothing: the pointer claims no questions, only where they would be.
     const chat = {
       page: 'brief',
       messages: [
@@ -62,9 +70,36 @@ describe('the first read', () => {
     expect(firstReadOf({ ...chat, page: 'plan' })).toBeUndefined();
     const pointed = withReadPointer(chat, translator.t.bind(translator, 'en'));
     expect(pointed.messages[1]?.text).toBe(
-      'My first read of your files is on the Brief page: what I understood, what conflicts or is missing, and 2 questions to answer here.',
+      'My first read of your files is on the Brief page: what I understood, and what conflicts or is missing. When I need you to decide something, I ask in its Your turn card.',
     );
-    expect(pointed.messages[1]?.text).not.toContain('Is delivery');
+  });
+
+  it('an older opening keeps its questions in the chat, once, under the pointer', () => {
+    const chat = {
+      page: 'brief',
+      messages: [{ from: 'agent', text: older }],
+    } as unknown as Chat;
+    const pointed = withReadPointer(chat, translator.t.bind(translator, 'en'));
+    expect(pointed.messages[0]?.text).toBe(
+      [
+        'My first read of your files is on the Brief page: what I understood, and what conflicts or is missing. My first questions, to answer here in the chat:',
+        '1. Is delivery part of the first version?',
+        '2. Can an order change after 8 pm?',
+      ].join('\n'),
+    );
+  });
+
+  it('lists no questions: the card asks them', () => {
+    const read = parseFirstRead(older);
+    render(
+      <I18nProvider translator={translator}>
+        {read && <FirstReadPanel read={read} agent="Claude" />}
+      </I18nProvider>,
+    );
+    expect(screen.getByText('What I took from your files')).toBeTruthy();
+    expect(screen.queryByText(/Is delivery/)).toBeNull();
+    expect(screen.queryByText(/First questions|Answer in the chat/)).toBeNull();
+    expect(screen.getAllByRole('listitem')).toHaveLength(4);
   });
 
   it('shows file names and the agent’s words as text, never markup', () => {
@@ -80,7 +115,7 @@ describe('the first read', () => {
     expect(screen.getByText('Claude · first read')).toBeTruthy();
     expect(screen.getByText('<img src=x onerror=alert(1)>.md')).toBeTruthy();
     expect(container.querySelector('img')).toBeNull();
-    expect(screen.getAllByRole('listitem')).toHaveLength(6);
+    expect(screen.getAllByRole('listitem')).toHaveLength(4);
   });
 
   it('reads long runs of spaces and separators in linear time', () => {
@@ -90,16 +125,16 @@ describe('the first read', () => {
       '## Understood',
       `- a point${run}x`,
       `- ends in separators \`a.md\`${' (—'.repeat(100_000)}`,
-      `## Questions${run}`,
-      '1. One?',
+      `## Missing${run}`,
+      '- One',
     ].join('\r\n');
     const started = performance.now();
     const read = parseFirstRead(text);
     expect(performance.now() - started).toBeLessThan(1000);
     expect(read?.understood.map((line) => line.text)).toEqual(['a point x', 'ends in separators']);
-    expect(read?.questions.map((line) => line.text)).toEqual(['One?']);
+    expect(read?.missing.map((line) => line.text)).toEqual(['One']);
     expect(
-      parseFirstRead('## Understood\n- see (the menu)\n## Questions\n1. Q?')?.understood[0]?.text,
+      parseFirstRead('## Understood\n- see (the menu)\n## Missing\n- Q')?.understood[0]?.text,
     ).toBe('see (the menu)');
   });
 });

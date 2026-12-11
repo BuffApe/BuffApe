@@ -155,14 +155,6 @@ export const studioSample: LoopSample = {
       'Writing works on a bad network, and no word is lost',
     ],
     later: ['Editing or deleting a note', 'Search, tags and folders', 'Sharing between accounts'],
-    questions: [
-      {
-        question: 'Do people edit a note after saving it?',
-        answer: 'Not this time: write and keep.',
-      },
-      { question: 'Which languages from day one?', answer: 'English and Spanish, the whole app.' },
-      { question: 'How long may a note be?', choice: 'length' },
-    ],
   },
   choices: {
     length: {

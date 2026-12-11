@@ -3,11 +3,12 @@
  * on the ask lines' private channel: one `ape-for-you: turn=<launch id> <the choice in plain words>`
  * line per choice. Only a planning or design turn on Autopilot is taught the line, and only such a
  * turn's lines are recorded. The chat keeps the last list until a later turn lists others; the
- * person's Keep marks it kept.
+ * person's Keep marks it kept. A kept choice is settled: listed again, it is dropped, and a list of
+ * only settled choices leaves the kept record as it is.
  */
 import { randomUUID } from 'node:crypto';
 import type { AgentsFile } from '@buffcore/contracts/workbench';
-import { CHOICE_LENGTH, type Chat, MAX_CHOICES } from '@buffcore/contracts/workbench';
+import { CHOICE_LENGTH, type Chat, MAX_CHOICES, MAX_SETTLED } from '@buffcore/contracts/workbench';
 import { askText } from './ask-person.ts';
 import { ownLines, PLACEHOLDER, plainLines } from './own-lines.ts';
 import { isPlanning } from './permissions.ts';
@@ -41,13 +42,19 @@ export function forYouItems(text: string, launchId: string): string[] {
   );
 }
 
-/** Collects a taught turn's choices across its replies: at most seven, each once. */
+/**
+ * A turn's choices collected before the settled ones drop: enough that seven new ones survive a
+ * re-list of every settled choice. The record keeps seven (`endChosen`).
+ */
+const COLLECTED = MAX_CHOICES + MAX_SETTLED;
+
+/** Collects a taught turn's choices across its replies, each once, within `COLLECTED`. */
 export function forYouReporter(selection: ForYou) {
   return (text: string) => {
     if (!selection.forYou) return;
     for (const choice of forYouItems(text, selection.launchId)) {
       const chosen = selection.chosen ?? [];
-      if (chosen.length < MAX_CHOICES && !chosen.includes(choice)) chosen.push(choice);
+      if (chosen.length < COLLECTED && !chosen.includes(choice)) chosen.push(choice);
       selection.chosen = chosen;
     }
   };
@@ -58,7 +65,18 @@ export function plainForYou(text: string): string {
   return plainLines(text, 'ape-for-you', (choice) => askText('ask.chosen', { choice }));
 }
 
-/** A turn's end: one that ended well and listed choices replaces the record; any other keeps it. */
+/** The choices the person settled in this chat: the earlier ones, then a kept list's, newest last. */
+function settledChoices(previous: Chat['chosen']): string[] {
+  const all = [...(previous?.settled ?? []), ...(previous?.kept ? previous.items : [])];
+  // Each once, at its latest place, so the cap drops the oldest.
+  const latest = [...new Set(all.map((choice) => choice.trim()).reverse())].reverse();
+  return latest.filter(Boolean).slice(-MAX_SETTLED);
+}
+
+/**
+ * A turn's end: one that ended well and listed choices the person has not settled replaces the
+ * record with the first seven of them, carrying the settled ones forward; any other keeps it.
+ */
 export function endChosen(
   chat: Chat,
   chosen: string[] | undefined,
@@ -66,5 +84,13 @@ export function endChosen(
   failed: boolean,
 ): void {
   if (failed || !chosen?.length) return;
-  chat.chosen = { items: chosen, at: new Date().toISOString(), turn: turn ?? randomUUID() };
+  const settled = settledChoices(chat.chosen);
+  const items = chosen.filter((choice) => !settled.includes(choice.trim())).slice(0, MAX_CHOICES);
+  if (!items.length) return;
+  chat.chosen = {
+    items,
+    at: new Date().toISOString(),
+    turn: turn ?? randomUUID(),
+    ...(settled.length ? { settled } : {}),
+  };
 }

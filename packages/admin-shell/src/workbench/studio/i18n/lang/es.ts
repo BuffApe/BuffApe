@@ -14,7 +14,6 @@ import loop from '../loop.es.json' with { type: 'json' };
 import marks from '../marks.es.json' with { type: 'json' };
 import one from '../one.es.json' with { type: 'json' };
 import prototype from '../prototype.es.json' with { type: 'json' };
-import questions from '../questions.es.json' with { type: 'json' };
 import release from '../release.es.json' with { type: 'json' };
 import save from '../save.es.json' with { type: 'json' };
 import simple from '../simple.es.json' with { type: 'json' };
@@ -32,7 +31,6 @@ const spanish: Messages = {
   ...prototype,
   ...simple,
   ...release,
-  ...questions,
   ...save,
   ...drawn,
   ...files,

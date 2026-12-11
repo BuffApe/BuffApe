@@ -9,8 +9,8 @@ import { saveNext } from '../studio/loop/one/StepTurn.tsx';
 import type { StepDraft } from '../studio/loop/SaveStep.tsx';
 import type { StudioActions } from './actions.ts';
 import { useFresh } from './fresh.ts';
+import { useOneAnswers } from './one-answers.ts';
 import {
-  answersMessage,
   autoSent,
   autoTook,
   fixMessage,
@@ -19,8 +19,8 @@ import {
   oneItems,
   turnStart,
   turnsStarted,
-  waitingKey,
 } from './one-card.ts';
+import { decidePresses } from './one-decide.ts';
 import { RETRIES, type Started, turnEnded, useNow } from './one-turn.ts';
 import { type StepJob, useStepQueue } from './step-queue.ts';
 
@@ -53,13 +53,15 @@ export function useOneCard(input: OneCardInput): OneCardProps {
   const { reply, refresh, read: reviewRead } = useFresh(actions, step);
   const review = reply?.review;
   const [handled, setHandled] = useState<OneHandled>(noneHandled);
+  const held = useOneAnswers(chat?.id);
   const [done, setDone] = useState<readonly OneDone[]>([]);
   const [started, setStarted] = useState<Started>();
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string>();
   /** A fix's answer the studio refused: said on that second look's card only, never another's. */
   const [refused, setRefused] = useState<{ text: string; look?: string }>();
-  const [back, setBack] = useState<string>();
+  /** Words back in the box: a reply that did not go, or own words whose question was replaced. */
+  const [back, setBack] = useState<{ text: string; again?: true }>();
   const unfixed = useRef(new Map<string, Started>());
   const latest = useRef(chat);
   latest.current = chat;
@@ -83,22 +85,30 @@ export function useOneCard(input: OneCardInput): OneCardProps {
   const read = useRef(input.read);
   read.current = input.read;
 
+  // What a press answered is gone: it drops, and the person's own words come back in the box.
+  const dropped = (job: StepJob) => {
+    job.unmark();
+    if (!job.back) return;
+    // The box holds the only copy of those words: the card forgets the set's answers and its Keep.
+    job.forget?.();
+    setBack({ text: job.back, again: true });
+  };
   const run = async (job: StepJob) => {
     setError(undefined);
     setRefused(undefined);
-    if (job.stale?.()) return job.unmark();
+    if (job.stale?.()) return dropped(job);
     setSending(true);
     const turns = turnsStarted(latest.current);
     const message = () => send?.(job.message, job.fresh ? true : undefined);
     const went = job.act ? await job.act() : !!send && (await message()) !== false;
     setSending(false);
     if (!went) {
-      if (job.stale?.()) return job.unmark();
+      if (job.stale?.()) return dropped(job);
       // A busy tree (another step's turn) only delays the press: it waits for a newer read.
       if ((job.tries ?? 0) < RETRIES) return queue.requeue(job, read.current);
       job.unmark();
       // What the person typed goes back in the box, to send again.
-      if (job.kind === 'reply') setBack(job.text);
+      if (job.kind === 'reply') setBack({ text: job.text ?? job.message });
       return setError(t('studio.one.failed'));
     }
     job.mark();
@@ -128,7 +138,14 @@ export function useOneCard(input: OneCardInput): OneCardProps {
   // The card waits for its first reads: it never shows the step, then the question it missed.
   const items =
     input.chatRead && reviewRead
-      ? oneItems(chat, review, handled, input.hasContent || saveNext(input.draft))
+      ? oneItems(
+          chat,
+          review,
+          handled,
+          input.hasContent || saveNext(input.draft),
+          held.answers,
+          held.kept,
+        )
       : [];
   const item = items[0];
   const findings = (ids: readonly string[], on: boolean) => () =>
@@ -147,37 +164,26 @@ export function useOneCard(input: OneCardInput): OneCardProps {
     id: `job-${++jobs}`,
   });
 
-  const onAnswer = (answer: string) => {
-    if (item?.kind !== 'ask') return;
-    const before = handled.asked?.key === item.key ? handled.asked.answers : [];
-    const answers = [...before, answer];
-    if (answers.length < item.questions.length)
-      return setHandled((old) => ({ ...old, asked: { key: item.key, answers } }));
-    const message = answersMessage(item.questions, answers, t);
-    const sent = (on: boolean) => () =>
+  const { onAnswer, onSendAnswers } = decidePresses({
+    item,
+    chat,
+    sending,
+    t,
+    latest: () => latest.current,
+    held,
+    keep: actions.keepChosen,
+    send: send && ((text) => send(text)),
+    setSent: (ids, on) =>
       setHandled((old) => {
         const next = new Set(old.sent);
-        if (on) next.add(item.key);
-        else next.delete(item.key);
-        return { ...old, asked: old.asked?.key === item.key ? undefined : old.asked, sent: next };
-      });
-    queue.push(
-      job({
-        kind: 'answers',
-        count: answers.length,
-        text: message,
-        message,
-        items: message.split('\n'),
-        // New questions replaced these: the answers drop and the new questions show.
-        stale: () => {
-          const waiting = latest.current?.waiting;
-          return !waiting || waitingKey(waiting) !== item.key;
-        },
-        mark: sent(true),
-        unmark: sent(false),
+        for (const id of ids) {
+          if (on) next.add(id);
+          else next.delete(id);
+        }
+        return { ...old, sent: next };
       }),
-    );
-  };
+    push: (fields) => queue.push(job(fields)),
+  });
   const onFix = (fix: readonly OneFinding[], leave: readonly OneFinding[]) => {
     const ids = [...fix, ...leave].map((finding) => finding.id);
     queue.push(
@@ -206,25 +212,6 @@ export function useOneCard(input: OneCardInput): OneCardProps {
     findings(ids, true)();
     addDone({ kind: 'skipped', count: ids.length });
     void refresh();
-  };
-  const onKeep = () => {
-    if (item?.kind !== 'choices' || !chat?.chosen || !actions.keepChosen) return;
-    const { key } = item;
-    const { turn } = chat.chosen;
-    const keep = actions.keepChosen;
-    queue.push(
-      job({
-        kind: 'keep',
-        count: item.items.length,
-        message: '',
-        items: [],
-        act: () => keep(chat.id, turn),
-        // A newer list replaced the one the person kept: the card shows the new one instead.
-        stale: () => latest.current?.chosen?.turn !== turn,
-        mark: () => setHandled((old) => ({ ...old, kept: key })),
-        unmark: () => setHandled((old) => ({ ...old, kept: undefined })),
-      }),
-    );
   };
   const onReply = (text: string) => {
     setBack(undefined);
@@ -281,10 +268,10 @@ export function useOneCard(input: OneCardInput): OneCardProps {
     reviewing: review?.state === 'running',
     draft: input.draft,
     onNext: input.onNext,
-    onAnswer: send ? onAnswer : undefined,
+    onAnswer: send || actions.keepChosen ? onAnswer : undefined,
+    onSendAnswers: send || actions.keepChosen ? onSendAnswers : undefined,
     onFix: send && actions.fresh ? onFix : undefined,
     onSkip: actions.fresh ? onSkip : undefined,
-    onKeep: actions.keepChosen && chat ? onKeep : undefined,
     onReply: send ? onReply : undefined,
     onCancel: queue.cancel,
     onAgain:
@@ -292,7 +279,8 @@ export function useOneCard(input: OneCardInput): OneCardProps {
         ? () => void onAgain()
         : undefined,
     onRetry: send ? onRetry : undefined,
-    back,
+    back: back?.text,
+    backNote: back?.again && t('studio.one.decide.again', { agent }),
     onBack: () => setBack(undefined),
   };
 }

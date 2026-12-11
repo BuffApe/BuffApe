@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/storage",
-  "version": "0.8.52",
+  "version": "0.8.53",
   "description": "Private object storage over the S3 API for BuffCore.",
   "license": "Apache-2.0",
   "author": "BuffApe",

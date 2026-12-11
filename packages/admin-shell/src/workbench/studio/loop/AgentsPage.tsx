@@ -225,7 +225,7 @@ export function AgentsPage({
   onChoose?: () => void;
   onHelp?: (agent: string, state: SetupNeed) => void;
   /** Add an agent (one that asks unreliably after its warning), or remove one. */
-  onAdd?: (agent: AgentId, on: boolean) => void;
+  onAdd?: (agent: AgentId, on: boolean) => unknown;
 } & { onAction?: (action: string) => void }) {
   const t = useT();
   const machine = useMachine(sample.product);

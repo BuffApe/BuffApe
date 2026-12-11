@@ -114,6 +114,7 @@ describe('the studio notice for host merges', () => {
         },
         trouble,
         'Offline',
+        'no answer yet',
       );
       await post('/api/merge', { change: 'C-001' });
       expect(notice).toMatchObject({ text, merge: status === 202 ? 'waiting' : 'outcome' });

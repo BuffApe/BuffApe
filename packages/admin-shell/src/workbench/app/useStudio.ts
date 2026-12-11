@@ -125,7 +125,9 @@ export function useStudio({ token, fetch = globalThis.fetch, every }: StudioAppP
       if (!readFailed) setReturnedAt(performance.now());
     },
   );
-  const offline = useT()('workbench.trouble.offline');
+  const t = useT();
+  const offline = t('workbench.trouble.offline');
+  const noAnswerYet = t('workbench.trouble.noAnswerYet');
   // A save changes what the server holds. The levels held from before it are dropped when it is
   // sent and again when it is answered (before the refresh that follows): a read that began while
   // it was pending may carry the old level, so only a read that began after the answer is kept.
@@ -147,7 +149,7 @@ export function useStudio({ token, fetch = globalThis.fetch, every }: StudioAppP
     },
     [fetch, dropLevels],
   );
-  const send = studioPost(sendFetch, headers, refresh, setDetail, setTrouble, offline);
+  const send = studioPost(sendFetch, headers, refresh, setDetail, setTrouble, offline, noAnswerYet);
   const post: typeof send = (path, ...rest) => {
     if (path === '/api/level') {
       dropLevels();

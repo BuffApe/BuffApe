@@ -18,7 +18,6 @@ import loop from '../loop.ja.json' with { type: 'json' };
 import marks from '../marks.ja.json' with { type: 'json' };
 import one from '../one.ja.json' with { type: 'json' };
 import prototype from '../prototype.ja.json' with { type: 'json' };
-import questions from '../questions.ja.json' with { type: 'json' };
 import release from '../release.ja.json' with { type: 'json' };
 import save from '../save.ja.json' with { type: 'json' };
 import simple from '../simple.ja.json' with { type: 'json' };
@@ -36,7 +35,6 @@ const messages: Messages = {
   ...prototype,
   ...simple,
   ...release,
-  ...questions,
   ...save,
   ...drawn,
   ...files,

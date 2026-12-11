@@ -12,7 +12,6 @@ import loop from './loop.en.ts';
 import marks from './marks.en.ts';
 import one from './one.en.ts';
 import prototype from './prototype.en.ts';
-import questions from './questions.en.ts';
 import release from './release.en.ts';
 import save from './save.en.ts';
 import simple from './simple.en.ts';
@@ -37,7 +36,6 @@ export const studioEnglish: Messages = {
   ...prototype,
   ...simple,
   ...release,
-  ...questions,
   ...save,
   ...drawn,
   ...frame,

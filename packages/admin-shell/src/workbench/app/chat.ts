@@ -10,7 +10,6 @@ import { agentName, agentT, workingAgent } from './agents.ts';
 import { useChatControls } from './chat-controls.ts';
 import { useChatRead, useEcho } from './chat-session.ts';
 import { useChatTarget } from './chat-target.ts';
-import { useQuestionChoices } from './question-choices.ts';
 import type { StudioAppProps } from './StudioApp.tsx';
 import { useSourceFiles } from './sources.ts';
 import { codingPrerequisite } from './work.ts';
@@ -174,7 +173,6 @@ export function useChat(
     refresh,
     !!state && (!rights || rights === 'all' || rights.includes('build')),
   );
-  const questions = useQuestionChoices(active, (text) => echo.send(text, false), echo.clear);
   const draft = useTurnDraft(
     id || `page:${scope}`,
     blocked ? 'failed' : echo.chat.state,
@@ -193,7 +191,6 @@ export function useChat(
     trouble,
     send: draft.send,
     sendTo,
-    questions,
     newChat,
     answer: draft.answer,
     focus: draft.focus,

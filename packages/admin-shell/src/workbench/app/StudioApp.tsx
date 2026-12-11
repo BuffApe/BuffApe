@@ -104,16 +104,7 @@ function StudioSession(props: StudioAppProps) {
     setPanel(true);
     conversation.answer(question, key);
   };
-  actions.chooseQuestion = (question, number) => {
-    void conversation.questions.choose(question, number);
-  };
-  actions.questionChoices = conversation.questions.choices;
   actions.firstRead = firstReadOf(conversation.chat)?.read;
-  actions.questionBusy =
-    conversation.questions.sending ||
-    conversation.chat.state === 'running' ||
-    conversation.controls.sending ||
-    Object.values(conversation.questions.choices).some((q) => q.status === 'pending');
   const chatNotice = detail?.chat === conversation.chat.id ? detail?.text : undefined;
   const codingNotice = page === 'work' && workChange ? chatNotice : undefined;
   const pageNotice = detail?.chat ? codingNotice : detail?.text;

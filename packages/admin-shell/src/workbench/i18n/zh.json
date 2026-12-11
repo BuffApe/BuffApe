@@ -28,6 +28,7 @@
   "workbench.stack.start": "启动",
   "workbench.stack.output": "整套服务的输出",
   "workbench.trouble.offline": "工作台没有响应。ape ui 还在运行吗？",
+  "workbench.trouble.noAnswerYet": "还没有响应。工作台可能仍在处理；此页面会显示它已完成的内容。",
   "workbench.trouble.checking": "正在检查…",
   "workbench.trouble.unanswered": "工作台已有{count, plural, other {# 分钟}}没有响应。",
   "workbench.trouble.noPlan": "工作台有响应，但已有{count, plural, other {# 分钟}}没有读取计划。",

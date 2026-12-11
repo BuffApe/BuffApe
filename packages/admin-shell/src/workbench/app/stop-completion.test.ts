@@ -16,7 +16,15 @@ it.each(['response', 'rejection'] as const)(
     const read = vi.fn(async () => {});
     const detail = vi.fn();
     const trouble = vi.fn();
-    const post = studioPost(fetch as typeof globalThis.fetch, {}, read, detail, trouble, 'Offline');
+    const post = studioPost(
+      fetch as typeof globalThis.fetch,
+      {},
+      read,
+      detail,
+      trouble,
+      'Offline',
+      'no answer yet',
+    );
     const controller = new AbortController();
     const pending = post('/api/chats/brief/stop', {}, controller.signal);
     controller.abort();
