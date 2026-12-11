@@ -5,6 +5,7 @@
 // drive, Review and Lead a person approves, and releases, deploys and money are never AI approvals.
 import type { PrototypeVersion } from '@buffcore/contracts/approvals';
 import type { Chat } from '@buffcore/contracts/workbench';
+import { agentName } from '../agent-names.ts';
 import { critiqueBlock, reportBlock } from '../prototype/ai-approval.ts';
 import {
   APPROVER_SECONDS,
@@ -45,7 +46,7 @@ export interface AiTurns {
 const waiting = (result: { state: string; agent?: string; file?: string }, seconds: number) =>
   new AutoAsk(
     autoT(`auto.ai.${result.state}` as 'auto.ai.failed', {
-      agent: result.agent ?? '',
+      agent: agentName(result.agent ?? ''),
       seconds,
       file: result.file ?? '',
     }),

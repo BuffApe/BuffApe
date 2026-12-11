@@ -64,14 +64,5 @@ export default {
   'studio.start.not.title': 'Not this project',
   'studio.start.not.lead':
     'What {name} will not do. Your agents quote these lines and ask you when an idea conflicts with one. Only you change them.',
-  'studio.start.not.empty': 'Nothing yet. Add a line for anything you never want.',
-  'studio.start.not.field': 'Add a line',
-  'studio.start.not.add': 'Add',
-  'studio.start.not.request': 'Add this line to plan/not-this.md: {line}',
-  'studio.start.not.edit': 'Edit',
-  'studio.start.not.editAbout': 'Edit: {line}',
-  'studio.start.not.editField': 'The line, as it should read',
-  'studio.start.not.editSend': 'Ask for the change',
-  'studio.start.not.editRequest': 'In plan/not-this.md, change the line “{line}” to: {to}',
-  'studio.start.not.note': 'Your agent changes the file when you ask; Save keeps it.',
+  'studio.start.not.empty': 'Nothing yet.',
 };

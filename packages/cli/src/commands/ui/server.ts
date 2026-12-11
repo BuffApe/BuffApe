@@ -3,6 +3,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import type { AddressInfo, Socket } from 'node:net';
 import type { PlannedChange } from '@buffcore/admin-shell/workbench';
 import { workbenchApi } from '@buffcore/contracts/workbench';
+import { GitBusy } from '../git-safety.ts';
 import { migrationRoute } from '../migrate-create-protocol.ts';
 import { MilestoneVersionsPending } from '../prototype/milestone-key.ts';
 import type { HostApproval } from './approval-authority.ts';
@@ -148,10 +149,11 @@ export function createUiServer(input: UiServerOptions): Server {
       () => (script ??= options.script()),
       shutdown.signal,
     ).catch((error) => {
-      if (!res.headersSent)
-        error instanceof MilestoneVersionsPending
-          ? json(res, 409, { error: error.message })
-          : json(res, 400, { error: studioT('ui.request.invalid') });
+      if (res.headersSent) return;
+      // A studio git call held while an agent's turn changed git's settings: busy, not refused.
+      if (error instanceof GitBusy) json(res, 409, { error: studioT('ui.gitBusy'), busy: true });
+      else if (error instanceof MilestoneVersionsPending) json(res, 409, { error: error.message });
+      else json(res, 400, { error: studioT('ui.request.invalid') });
     });
   });
   const key = options.runner.cwd ? runnerKey(options.runner.cwd) : undefined;

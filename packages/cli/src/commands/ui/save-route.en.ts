@@ -38,8 +38,6 @@ export const en = {
   'ui.save.done': 'Saved: {files}.',
   'ui.save.staged':
     'Still staged (a terminal commit would apply these changes, including any deletions): {files}{count, plural, =0 {} other { and # more}}.',
-  'ui.save.other':
-    "{count, plural, one {# other changed file wasn't saved} other {# other changed files weren't saved}}: {files}.",
   'ui.save.index':
     "Commit {commit} exists, but refreshing the index failed. Close any other Git operation; remove .git/index.lock only if it is stale, then, in the product's folder, run git reset HEAD -- with these paths: {files}.",
   'ui.save.indexUnread':
@@ -51,6 +49,8 @@ export const en = {
     'The Save stopped before running any hook: these files in the hooks folder differ from the last commit: {files}. Commit or discard them, then save again. Nothing was committed.',
   'ui.save.hooksMore': '{count, number} more',
   'ui.save.gitVersion': 'Saving from the studio needs Git 2.36 or later.',
+  'ui.save.gitBusy':
+    'Git is busy: an agent’s turn changed git’s settings, and the check after it will restore them. Nothing was saved; save again when the turn ends.',
   'ui.save.busy': 'Another save is running. Wait for it to finish.',
   'ui.save.mainMoved':
     'Main changed or was locked while this save ran, so nothing was committed. Reload the file list and save again. If this repeats while no other Git command runs, remove the stale lock file that git rev-parse --git-path refs/heads/main.lock names in the product folder.',

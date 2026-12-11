@@ -3,6 +3,7 @@
 // picked from the library.
 import { PLAN_EXTENSION_KINDS } from '@buffcore/contracts/workbench';
 import { useT } from '@buffcore/i18n/react';
+import type { ReactNode } from 'react';
 import { Disclosure } from '../../../components/Disclosure.tsx';
 import { Icon } from '../../../components/Icon.tsx';
 import { Page } from '../../../components/Page.tsx';
@@ -23,9 +24,10 @@ const list = {
   gap: 'var(--space-3)',
 } as const;
 
+import { DocHeading, SavedMark, StepSlot } from './one/StepParts.tsx';
 import { PlanningChoice as ChoiceCard } from './PlanningChoice.tsx';
 import { Path, row, Seal } from './parts.tsx';
-import { nextReason, type StepDraft, StepNotes } from './SaveStep.tsx';
+import type { StepDraft } from './SaveStep.tsx';
 import type { LoopSample } from './types.ts';
 
 export type PlanSample = Pick<LoopSample, 'milestones' | 'extensions'> & {
@@ -145,6 +147,8 @@ type PlanPageProps = {
   onAction?: (action: string) => void;
   /** (BC-D41): the step's save, why its next waits, its turn still writing. */
   draft?: StepDraft;
+  /** The step's "Your turn" card; drawn without one, the page shows only the step's own. */
+  card?: ReactNode;
 } & Opening;
 
 export function PlanPage({
@@ -153,10 +157,10 @@ export function PlanPage({
   onLibrary,
   onAction,
   draft,
+  card,
   ...opening
 }: PlanPageProps) {
   const t = useT();
-  const label = t('studio.loop.plan.next');
   const { milestones, choices } = sample;
   const total = milestones.reduce((n, m) => n + m.changes.length, 0);
   const writing = draft?.writing && milestones.length === 0;
@@ -174,20 +178,18 @@ export function PlanPage({
           <Path>plan/changes/</Path>
         </>
       }
-      actions={
-        (writing || milestones.length > 0) && (
-          <ReasonButton
-            size="sm"
-            why={nextReason(draft, t)}
-            disabled={!onNext}
-            onClick={() => onNext?.(label)}
-          >
-            {label}
-          </ReasonButton>
-        )
-      }
+      actions={<SavedMark saved={draft?.save?.state === 'saved'} />}
     >
       <Place id="tabs:plan" />
+      <StepSlot
+        card={card}
+        shown={milestones.length > 0}
+        step="plan"
+        agent={sample.product.agent.name}
+        draft={draft}
+        onNext={onNext}
+      />
+      {milestones.length > 0 && <DocHeading step="plan" />}
       <PlanBody
         sample={sample}
         draft={draft}
@@ -199,7 +201,7 @@ export function PlanPage({
   );
 }
 
-type BodyProps = Omit<Parameters<typeof PlanPage>[0], 'onNext'>;
+type BodyProps = Omit<Parameters<typeof PlanPage>[0], 'onNext' | 'card'>;
 function PlanBody({ sample, draft, onLibrary, onAction, ...opening }: BodyProps) {
   const t = useT();
   const tx = useTx();
@@ -209,7 +211,6 @@ function PlanBody({ sample, draft, onLibrary, onAction, ...opening }: BodyProps)
   const writing = draft?.writing && milestones.length === 0;
   return (
     <>
-      {draft && <StepNotes draft={draft} agent={agent} />}
       {writing ? (
         <EmptyState icon="pencil" title={t('studio.loop.planning.writing.empty', { agent })}>
           {t('studio.loop.planning.writing.emptyBody', { file: 'plan/roadmap.md' })}

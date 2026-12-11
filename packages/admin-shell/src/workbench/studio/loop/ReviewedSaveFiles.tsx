@@ -34,6 +34,25 @@ export const fileList = {
   ].join(', '),
 } as const;
 
+/** Every path in the review card's collapsed, scrolling list; the summary says what they are. */
+export function FileNames({ files, summary }: { files: readonly string[]; summary?: string }) {
+  const t = useT();
+  return (
+    <details>
+      <summary style={fileSummary}>
+        {summary ?? t('studio.save.proposedCount', { count: files.length })}
+      </summary>
+      <ul aria-label={t('studio.loop.planning.save.files')} style={fileList}>
+        {files.map((file) => (
+          <li key={file} translate="no" style={{ ...monoText, color: 'var(--text-body)' }}>
+            {savePathLabel(file)}
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 /** One native disclosure, with at most 100 rows and every path reachable. */
 export function ReviewedSaveFiles({ save }: { save: ReviewedSave }) {
   const t = useT();

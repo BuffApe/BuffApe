@@ -1,21 +1,31 @@
-// A fresh agent's turns, as the page reads them: a planning step's review (its findings, Take and
-// Leave) and the prototype's critique, polled from `/api/fresh/:step`; and the review's setting.
+// A fresh agent's turns, as the page reads them: a planning step's review (its findings, fixed or
+// left several at once, and asked for again) and the prototype's critique, polled
+// from `/api/fresh/:step`; and the review's setting.
 import {
   type FreshReply,
   type FreshStep,
+  type freshAnswersBody,
   freshReplySchema,
   type ReviewStep,
 } from '@buffcore/contracts/workbench';
-import { useT } from '@buffcore/i18n/react';
 import { useCallback, useState } from 'react';
-import type { FreshLook } from '../studio/loop/FreshLookPanel.tsx';
+import type { z } from 'zod';
+import { studioRefusal } from './action-answers.ts';
 import type { StudioActions } from './actions.ts';
 import { usePolling } from './usePolling.ts';
 
 export interface FreshActions {
   read: (step: FreshStep, signal: AbortSignal) => Promise<FreshReply | undefined>;
-  answer: (step: ReviewStep, id: string, answer: 'take' | 'leave') => Promise<boolean>;
-  setting: (on: boolean) => void;
+  /** Fix (take) or Not now (leave) several findings in one request: true, or the refusal sentence. */
+  answers: (
+    step: ReviewStep,
+    ids: readonly string[],
+    answer: 'take' | 'leave',
+  ) => Promise<true | string>;
+  /** A new second look at the step, on the person's ask: true, or the refusal sentence. */
+  again: (step: ReviewStep) => Promise<true | string>;
+  /** The fresh look on or off: true once saved, or the refusal sentence ('' when none). */
+  setting: (on: boolean) => Promise<true | string>;
 }
 
 type Post = (path: string, body: unknown, signal?: AbortSignal, wait?: false) => Promise<unknown>;
@@ -32,60 +42,41 @@ export function freshActions(
       const reply = freshReplySchema.safeParse(await res.json());
       return reply.success ? reply.data : undefined;
     },
-    answer: async (step, id, answer) => {
-      const reply = await post(`/api/fresh/${step}/answer`, { id, answer }, undefined, false);
-      return (reply as { ok?: unknown } | undefined)?.ok === true;
+    answers: async (step, ids, answer) => {
+      const body: z.infer<typeof freshAnswersBody> = { ids: [...ids], answer };
+      const reply = await post(`/api/fresh/${step}/answers`, body, undefined, false);
+      return (reply as { ok?: unknown } | undefined)?.ok === true || (studioRefusal(reply) ?? '');
     },
-    setting: (on) => void post('/api/agents/review', { on }),
+    again: async (step) => {
+      // 202 when the review starts or waits its turn; a refusal answers `{ error }`.
+      const reply = await post(`/api/fresh/${step}/again`, undefined, undefined, false);
+      return reply === undefined ? '' : (studioRefusal(reply) ?? true);
+    },
+    setting: async (on) => {
+      const reply = await post('/api/agents/review', { on });
+      return (reply as { ok?: unknown } | undefined)?.ok === true || (studioRefusal(reply) ?? '');
+    },
   };
 }
 
 /** The step's fresh turn, read every few seconds while the page is open (faster while it runs). */
 export function useFresh(actions: StudioActions, step: FreshStep) {
   const [reply, setReply] = useState<FreshReply>();
+  const [tried, setTried] = useState(false);
   const read = useCallback(
     async (signal: AbortSignal) => {
-      const next = await actions.fresh?.read(step, signal);
-      if (!signal.aborted && next) setReply(next);
-      return next;
+      try {
+        const next = await actions.fresh?.read(step, signal);
+        if (!signal.aborted && next) setReply(next);
+        return next;
+      } finally {
+        if (!signal.aborted) setTried(true);
+      }
     },
     [actions.fresh, step],
   );
   const running = reply?.review?.state === 'running' || reply?.critique?.state === 'running';
   const refresh = usePolling(read, running ? 2000 : 5000, undefined, step);
-  return { reply, refresh };
-}
-
-/**
- * A planning step's findings with Take and Leave. Take sends the finding to the step's chat as the
- * person's next message; only a message that was sent marks it taken.
- */
-export function useFreshLook(
-  actions: StudioActions,
-  step: ReviewStep,
-  agent: string,
-  send?: (text: string) => unknown,
-): FreshLook | undefined {
-  const t = useT();
-  const { reply, refresh } = useFresh(actions, step);
-  const [busy, setBusy] = useState<string>();
-  const fresh = actions.fresh;
-  if (!fresh || !reply?.review) return;
-  const answer = async (id: string, choice: 'take' | 'leave') => {
-    if (await fresh.answer(step, id, choice)) await refresh();
-  };
-  return {
-    review: reply.review,
-    agent,
-    busy,
-    onTake: send
-      ? async (finding) => {
-          const sent = await send(t('studio.fresh.message', { finding: finding.text }));
-          if (sent === false) return setBusy(finding.id);
-          setBusy(undefined);
-          await answer(finding.id, 'take');
-        }
-      : undefined,
-    onLeave: (finding) => void answer(finding.id, 'leave'),
-  };
+  /** `read`: the first read answered (or failed), so what the step has is known. */
+  return { reply, refresh, read: tried || !actions.fresh };
 }

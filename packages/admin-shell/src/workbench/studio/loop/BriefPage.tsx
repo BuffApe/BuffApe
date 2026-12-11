@@ -1,6 +1,5 @@
 import { useT } from '@buffcore/i18n/react';
-import { useState } from 'react';
-import { Badge } from '../../../components/Badge.tsx';
+import { type ReactNode, useState } from 'react';
 import { Page } from '../../../components/Page.tsx';
 import type { FirstRead } from '../../app/first-read.ts';
 import { Place } from '../frame/Place.tsx';
@@ -9,10 +8,9 @@ import { BriefDocument } from './BriefDocument.tsx';
 import { BriefSide } from './BriefQuestions.tsx';
 import { type BriefRead, BriefReading } from './BriefReading.tsx';
 import { FirstReadPanel } from './FirstReadPanel.tsx';
-import { Path } from './parts.tsx';
+import { DocHeading, SavedMark, StepSlot } from './one/StepParts.tsx';
 import type { QuestionControls } from './QuestionReply.tsx';
-import { ReasonButton } from './ReasonButton.tsx';
-import { nextReason, type StepDraft, StepNotes } from './SaveStep.tsx';
+import type { StepDraft } from './SaveStep.tsx';
 import type { BriefDoc, BriefShort, LoopSample } from './types.ts';
 
 export interface BriefSample {
@@ -32,12 +30,10 @@ interface BriefPageProps {
   questionControls?: QuestionControls;
   /** (BC-D41): the step's save, why its next waits, its turn still writing. */
   draft?: StepDraft;
-  /** "Not this project": the lines in plan/not-this.md; unset draws no card. */
+  /** The step's "Your turn" card; drawn without one, the page shows only the step's own. */
+  card?: ReactNode;
+  /** "Not this project": the lines in plan/not-this.md, to read; unset draws no card. */
   notThis?: readonly string[];
-  notThisTyping?: string;
-  onAddNot?: (line: string) => void;
-  /** Asks the agent to change a line of plan/not-this.md. */
-  onEditNot?: (line: string, to: string) => void;
   /** A section open to read at the start (a scene or a test). */
   reading?: BriefShort | 'whole';
   /** The agent's first read of the files brought, while the brief is written from them. */
@@ -63,15 +59,12 @@ export function BriefPage({
   onAnswer,
   questionControls,
   draft,
+  card,
   notThis,
-  notThisTyping,
-  onAddNot,
-  onEditNot,
   reading,
   firstRead,
 }: BriefPageProps) {
   const t = useT();
-  const label = t('studio.loop.brief.next');
   const { brief } = sample;
   const agent = sample.product.agent.name;
   const title = t('studio.loop.brief.title', { name: sample.product.name });
@@ -84,28 +77,11 @@ export function BriefPage({
     <Page
       crumbs={[t('studio.frame.rail.step', { n: 1 }), t('studio.frame.page.brief')]}
       title={title}
-      sub={saved ? t('studio.loop.brief.lead', { agent }) : undefined}
-      actions={
-        <>
-          <Path>plan/brief.md</Path>
-          {saved && !draft?.save && (
-            <Badge tone="success" icon="check">
-              {t('studio.loop.brief.saved')}
-            </Badge>
-          )}
-          <ReasonButton
-            size="sm"
-            why={nextReason(draft, t)}
-            disabled={!onNext}
-            onClick={() => onNext?.(label)}
-          >
-            {label}
-          </ReasonButton>
-        </>
-      }
+      actions={<SavedMark saved={saved && (!draft?.save || draft.save.state === 'saved')} />}
     >
       <Place id="tabs:brief" />
-      {draft && <StepNotes draft={draft} agent={agent} />}
+      <StepSlot card={card} shown step="brief" agent={agent} draft={draft} onNext={onNext} />
+      <DocHeading step="brief" />
       <div
         style={{
           display: 'flex',
@@ -120,15 +96,7 @@ export function BriefPage({
             brief={brief}
             title={title}
             onRead={setRead}
-            notThis={
-              notThis && {
-                lines: notThis,
-                name: sample.product.name,
-                typing: notThisTyping,
-                onAdd: onAddNot,
-                onEdit: onEditNot,
-              }
-            }
+            notThis={notThis && { lines: notThis, name: sample.product.name }}
           />
         </div>
         <div style={{ flex: '1 1 20rem', minWidth: 0, display: 'grid', gap: 'var(--space-4)' }}>

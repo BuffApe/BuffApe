@@ -1,9 +1,9 @@
-import type { NewChat, StudioState } from '@buffcore/contracts/workbench';
+import type { NewChat, ReviewStep, StudioState } from '@buffcore/contracts/workbench';
 import { useT } from '@buffcore/i18n/react';
 import type { StudioActions } from '../../app/actions.ts';
+import { agentName, workingAgent } from '../../app/agents.ts';
 import { newChatFor } from '../../app/chat.ts';
-import { useFreshLook } from '../../app/fresh.ts';
-import { briefHasContent, briefProps } from '../../app/loop.ts';
+import { briefHasContent } from '../../app/loop.ts';
 import { stepWaiting } from '../../app/loop-stage.ts';
 import type { StudioPage } from '../types.ts';
 import { nextReason } from './SaveStep.tsx';
@@ -13,10 +13,11 @@ interface Props {
   state: StudioState;
   page: StudioPage;
   actions: StudioActions;
-  onStep?: (body: NewChat, text: string) => void;
+  /** Sends to a step's chat: `false` when the message did not go. */
+  onStep?: (body: NewChat, text: string, fresh?: boolean, quiet?: boolean) => unknown;
 }
 
-function planningStep(page: StudioPage) {
+function planningStep(page: StudioPage): ReviewStep {
   return page === 'structure'
     ? 'structure'
     : page === 'plan'
@@ -39,21 +40,15 @@ function planningContent(state: StudioState, page: StudioPage) {
 export function usePlanningDraft({ state, page, actions, onStep }: Props) {
   const t = useT();
   const step = planningStep(page);
-  const writing =
-    state.chats?.some((chat) => chat.title === step && !chat.change && chat.state === 'running') ??
-    false;
+  const own = state.chats?.filter((chat) => chat.title === step && !chat.change) ?? [];
+  const writing = own.some((chat) => chat.state === 'running');
   const draft = usePlanningSave(state, step, actions, writing);
-  const agentName = briefProps(state).product.agent.name;
-  const fresh = useFreshLook(
-    actions,
-    step,
-    agentName,
-    onStep && ((text: string) => onStep(newChatFor(step), text)),
-  );
+  // The agent that works this step: its own chat's, or the one planning runs on (as the card says).
+  const agent = agentName(own.at(-1)?.agent ?? workingAgent(state, 'planning'));
   useListOnArrival(draft, step, state.plan?.unsaved, viewerCanBuild(state));
   const hasContent = planningContent(state, page);
   draft.why = writing
-    ? t('studio.loop.planning.why.writing', { agent: agentName })
+    ? t('studio.loop.planning.why.writing', { agent })
     : stepWaiting(state, page)
       ? t('studio.loop.planning.why.failed')
       : !hasContent
@@ -69,8 +64,10 @@ export function usePlanningDraft({ state, page, actions, onStep }: Props) {
           ? 'structure'
           : 'prototype';
   const onNext =
-    !draft.why && onStep ? (label: string) => onStep(newChatFor(next), label) : undefined;
-  const send = onStep && ((label: string) => onStep(newChatFor(step), label));
-  draft.fresh = fresh;
-  return { step, draft, hasContent, writing, onNext, send };
+    !draft.why && onStep ? (label: string) => void onStep(newChatFor(next), label) : undefined;
+  const send = onStep && ((label: string) => void onStep(newChatFor(step), label));
+  /** The card's messages to the step's chat; a fix's turn starts no new second look. */
+  const say =
+    onStep && ((text: string, fresh?: true) => onStep(newChatFor(step), text, fresh, true));
+  return { step, draft, hasContent, writing, onNext, send, say, agentName: agent };
 }

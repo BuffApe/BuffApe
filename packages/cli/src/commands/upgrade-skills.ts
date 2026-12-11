@@ -48,6 +48,27 @@ export async function replaceSkills(root: string, from: string): Promise<SkillCh
   return changes;
 }
 
+/**
+ * Copies BuffCore's skills in the product's `.claude/skills` (the source) to `.agents/skills`, the
+ * folder other agents load skills from: a byte-equal copy of each, a copy whose skill is gone
+ * removed. The product's own skills are never touched. Returns the copies it wrote, by name.
+ */
+export async function mirrorSkills(root: string): Promise<string[]> {
+  const [from, to] = [join(root, '.claude', 'skills'), join(root, '.agents', 'skills')];
+  const [source, copies] = [await skillsIn(from), await skillsIn(to)];
+  for (const name of copies.filter((n) => !source.includes(n)))
+    await rm(join(to, name), { recursive: true, force: true });
+  const written: string[] = [];
+  for (const name of source) {
+    const [skill, copy] = [join(from, name), join(to, name)];
+    if (copies.includes(name) && (await textOf(skill)) === (await textOf(copy))) continue;
+    await rm(copy, { recursive: true, force: true });
+    await cp(skill, copy, { recursive: true });
+    written.push(name);
+  }
+  return written;
+}
+
 /** What `upgradeSkills` adds when AGENTS.md's list of the skills (what Codex reads) changed. */
 const LISTED: Record<ListChange, string> = {
   added: ' AGENTS.md now lists them.',
@@ -63,6 +84,7 @@ export async function upgradeSkills(root: string, cli: string | null): Promise<s
   const from = cli ? bundledPath(cli, 'skills') : null;
   if (!from) return 'No skills came with the installed @buffcore/cli: .claude/skills is as it was.';
   const { changed, added, removed } = await replaceSkills(root, from);
+  await mirrorSkills(root);
   const said = [
     changed.length ? `changed ${changed.join(', ')}` : '',
     added.length ? `added ${added.join(', ')}` : '',

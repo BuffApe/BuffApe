@@ -47,6 +47,9 @@ export function chatSummary(chat: Chat, turn = turnFact(chat)) {
     state: chat.state,
     agent: chat.agent,
     ...(chat.change ? { change: chat.change } : {}),
+    // The chat's step, and how many of the agent's questions still wait for the person.
+    ...(chat.page.length <= 40 ? { page: chat.page } : {}),
+    ...(chat.waiting ? { openQuestions: chat.waiting.questions?.length || 1 } : {}),
     ...(turn ? { turn } : {}),
   };
 }

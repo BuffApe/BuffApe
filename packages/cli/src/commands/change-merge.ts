@@ -13,6 +13,7 @@ import { protectedRefusal } from './change-merge-protected.ts';
 import { locked } from './change-merge-serial.ts';
 import { mergeTemporary } from './change-merge-temporary.ts';
 import { migrationClash } from './change-migrations.ts';
+import { GitBusy } from './git-safety.ts';
 import { MAIN_REF, mainCommit } from './main-ref.ts';
 import { mergeCheck } from './merge-check.ts';
 import { type MergeAuthority, mergeApprovalAt } from './prototype/merge-approval.ts';
@@ -281,6 +282,7 @@ export async function mergeOne(
   } catch (error) {
     if (error instanceof ApprovalRefusal)
       return { ok: false, reason: 'held', detail: error.message };
+    if (error instanceof GitBusy) return refuse('held', 'change.merge.gitBusy');
     return refuse('held', 'change.merge.held');
   }
 }

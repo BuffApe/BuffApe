@@ -1,4 +1,3 @@
-import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -10,6 +9,7 @@ import {
 } from '@buffcore/contracts/approvals';
 import { createI18n } from '@buffcore/i18n';
 import { ApprovalRefusal, approvalRule, ruleT, signApproval } from '../approval-rules.ts';
+import { hostGitSync } from '../safe-git.ts';
 import { t as checkT } from './command-environment.en.ts';
 import { en } from './release-approval.en.ts';
 import { es } from './release-approval.es.ts';
@@ -23,13 +23,7 @@ export const releaseT = (key: keyof typeof en) =>
     /^es(?:[-_.]|$)/i.test(process.env.LC_ALL || process.env.LANG || '') ? 'es' : 'en',
     key,
   );
-const git = (root: string, args: string[]) =>
-  execFileSync('git', args, {
-    cwd: root,
-    encoding: 'utf8',
-    stdio: 'pipe',
-    windowsHide: true,
-  }).trim();
+const git = (root: string, args: string[]) => hostGitSync(root, args).trim();
 
 function releaseFile(root: string): string {
   return join(

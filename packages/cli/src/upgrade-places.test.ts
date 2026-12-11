@@ -1,10 +1,11 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { afterEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, expect, it, vi } from 'vitest';
 import type { Grants } from './commands/extension/grants.ts';
 import { approvePlaces } from './commands/extension/places-approval.ts';
 import { upgrade } from './commands/upgrade.ts';
+import { warmGitSafety } from './test/git-warm.ts';
 import { cleanup, grant, product, put } from './test/places-fixture.ts';
 
 vi.setConfig({ testTimeout: 20_000 });
@@ -18,6 +19,14 @@ vi.mock('./project.ts', async (original) => ({
   ...(await original<typeof import('./project.ts')>()),
   loadEnv: () => ({ APE_ENV: 'test' }),
 }));
+
+// git-safety's first-use probes ask the real git what it supports, once, before any test counts
+// the spawnSync calls below: a mocked answer would claim options this git may not have.
+beforeAll(async () => {
+  const actual = await vi.importActual<typeof import('node:child_process')>('node:child_process');
+  vi.mocked(spawnSync).mockImplementation(actual.spawnSync);
+  warmGitSafety();
+});
 
 const previousExit = process.exitCode;
 afterEach(() => {

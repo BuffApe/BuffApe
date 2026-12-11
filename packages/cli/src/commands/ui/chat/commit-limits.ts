@@ -20,6 +20,8 @@ import { subcommandAt } from './git-words.ts';
 export interface Turn {
   work: string;
   level: string;
+  /** The product's root folder, when the hook was told it. */
+  root?: string;
 }
 
 const DESIGN = new Set(['design', 'validation']);

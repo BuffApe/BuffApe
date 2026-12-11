@@ -196,9 +196,8 @@ describe('saving a studio step', () => {
         files: ['plan/brief.md', 'plan/deleted.md', 'plan/new.md'],
         other: ['app.ts', 'other.txt'],
       });
-      expect(result.detail).toContain(
-        '2 other changed files weren\'t saved: "app.ts", "other.txt"',
-      );
+      // The files left out come apart in `other`; the reason names only what was saved.
+      expect(result.detail).not.toContain('other.txt');
       expect(
         git(f.root, 'diff-tree', '--no-commit-id', '--name-only', '-r', 'HEAD').split('\n'),
       ).toEqual(result.files);
@@ -317,11 +316,11 @@ describe('saving a studio step', () => {
     expect(git(f.root, 'rev-parse', 'HEAD')).toBe(f.head);
   });
 
-  it('translates refusals and leftover counts into Spanish', async () => {
+  it('translates refusals into Spanish', async () => {
     vi.stubEnv('LC_ALL', 'es');
     const f = fixture();
     f.write('other.txt');
-    expect((await f.save()).detail).toContain('No se guardó otro 1 archivo modificado');
+    expect(await f.save()).toMatchObject({ ok: true, other: ['other.txt'] });
     git(f.root, 'checkout', '-b', 'other');
     expect((await f.save()).detail).toBe('Abre main antes de guardar este paso.');
   });
@@ -403,7 +402,7 @@ describe('saving a studio step', () => {
     for (const file of denied) f.write(file);
     const result = await f.save();
     expect(result).toMatchObject({ ok: true, files: ['plan/new.md'], other: denied.sort() });
-    for (const file of denied) expect(result.detail).toContain(file);
+    for (const file of denied) expect(result.detail).not.toContain(file);
     expect(git(f.root, 'diff-tree', '--no-commit-id', '--name-only', '-r', 'HEAD')).toBe(
       'plan/new.md',
     );
@@ -456,16 +455,21 @@ describe('saving a studio step', () => {
     expect(await (await call('studio-token')).json()).toMatchObject({ ok: false, preview: [] });
   });
 
-  it.each(['en', 'es'])('uses the singular for one unsaved file in %s', async (locale) => {
-    vi.stubEnv('LC_ALL', locale);
-    const f = fixture();
-    f.write('other.txt');
-    expect((await f.save()).detail).toContain(
-      locale === 'en'
-        ? "1 other changed file wasn't saved"
-        : 'No se guardó otro 1 archivo modificado',
-    );
-  });
+  it.each(['en', 'es'])(
+    'answers its own reason and the files outside the save as separate fields in %s',
+    async (locale) => {
+      vi.stubEnv('LC_ALL', locale);
+      const f = fixture();
+      f.write('plan/brief.md', 'new brief');
+      f.write('other.txt');
+      const result = await f.save();
+      expect(result).toMatchObject({ ok: true, files: ['plan/brief.md'], other: ['other.txt'] });
+      // Each client words the files outside the save; the reason never lists them.
+      expect(result.detail).toBe(
+        locale === 'en' ? 'Saved: "plan/brief.md".' : 'Guardado: "plan/brief.md".',
+      );
+    },
+  );
 });
 
 it.each([...WORK, 'loop'] as const)(
@@ -551,7 +555,17 @@ it('U13 scopes each hosted poll to that viewer using the save Git reader', async
     );
     expect(readers.map(([, args]) => (args as string[]).slice(safe.length))).toEqual([
       ['rev-parse', '--verify', 'HEAD'],
-      ['diff', '--name-only', '--no-renames', '--relative', '-z', f.head],
+      // A diff never runs an external diff or textconv driver (git-safety.ts).
+      [
+        'diff',
+        '--no-ext-diff',
+        '--no-textconv',
+        '--name-only',
+        '--no-renames',
+        '--relative',
+        '-z',
+        f.head,
+      ],
       ['ls-files', '--others', '--exclude-standard', '-z'],
     ]);
   }

@@ -4,6 +4,17 @@ import { type ChatStore, message } from './store.ts';
 import type { Active } from './turn-state.ts';
 import { workingTree } from './worktree.ts';
 
+/**
+ * Chats whose next reserved turn is Autopilot's own fix turn: it answers none of the person's
+ * questions, so they keep waiting. Marked right before that send, read synchronously by its reserve.
+ */
+const keepQuestions = new Set<string>();
+/** Marks the chat; the returned cleanup drops a mark no reserve read (a send that failed first). */
+export function keepQuestionsFor(id: string): () => void {
+  keepQuestions.add(id);
+  return () => keepQuestions.delete(id);
+}
+
 /** Reserve before awaiting; re-read the chat instead of accepting a caller's old snapshot. */
 export async function reserveTurn(
   root: string,
@@ -15,6 +26,7 @@ export async function reserveTurn(
   closing: boolean,
   ready?: Promise<void>,
 ): Promise<Active | false | null> {
+  const keep = keepQuestions.delete(id);
   if (closing) return false;
   const before = store.get(id);
   if (!before) return null;
@@ -27,6 +39,7 @@ export async function reserveTurn(
     stopped: false,
     fallback: false,
     images: [],
+    ...(keep ? { keepQuestions: true } : {}),
   };
   active.set(tree, run);
   try {
@@ -38,8 +51,8 @@ export async function reserveTurn(
     }
     run.chat = store.get(id) as Chat;
     run.accepted = message(run.chat, 'you', text);
-    // The person answered: the agent's question no longer waits.
-    delete run.chat.waiting;
+    // The person answered: the agent's question no longer waits (Autopilot's fix turn answers none).
+    if (!keep) delete run.chat.waiting;
     run.chat.state = 'running';
     store.saveRetry(run.chat);
     return run;

@@ -1,6 +1,6 @@
-// Where the 0.8.42 pieces sit: Never ask inside the chosen Autopilot card, the page's primary going
-// quiet while a permission card waits, the card's answer folding, the phone's sheet naming the
-// level, and a reply's scene links as buttons.
+// Where the 0.8.42 pieces sit: Skip permission prompts as its own row while Autopilot is chosen, the
+// page's primary going quiet while a permission card waits, the card's answer folding, the phone's
+// sheet naming the level, and a reply's scene links as buttons.
 import type { Chat } from '@buffcore/contracts/workbench';
 import { act, cleanup, render, renderHook, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -10,6 +10,7 @@ import type { StudioActions } from '../../app/actions.ts';
 import { useAskCard } from '../../app/ask-card.ts';
 import { type LevelChoice, LevelChoiceContext } from '../../app/level-choice.tsx';
 import { LoopLocale } from '../../app/test/loop-fixture.tsx';
+import { LevelChip } from './LevelChip.tsx';
 import { LevelChoices } from './LevelChoices.tsx';
 import { PanelEnd } from './PanelNotice.tsx';
 import { SettingsSheet } from './SettingsSheet.tsx';
@@ -24,7 +25,7 @@ const asking = {
   at: '2026-12-01T12:00:00.000Z',
 };
 
-describe('Never ask in the level choices', () => {
+describe('Skip permission prompts in the level choices', () => {
   const choices = (store: LevelChoice) =>
     render(
       <LoopLocale>
@@ -32,19 +33,30 @@ describe('Never ask in the level choices', () => {
       </LoopLocale>,
     );
 
-  it('sits inside the Autopilot card while Autopilot is chosen', () => {
+  it('is its own row under the four levels while Autopilot is chosen, its warning only once on', () => {
     choices({ proposed: 'auto', status: 'saved', onNeverAsk: vi.fn() });
-    const card = document.querySelector('[data-level-card="auto"]') as HTMLElement;
-    expect(within(card).getByRole('button', { name: 'Autopilot' })).toBeTruthy();
-    expect(within(card).getByRole('switch', { name: 'Never ask' })).toBeTruthy();
+    const levels = screen.getByRole('group', { name: 'Development level' });
+    const row = document.querySelector('[data-never-ask]') as HTMLElement;
+    expect(within(levels).queryByRole('switch')).toBeNull();
+    expect(within(row).getByRole('switch', { name: 'Skip permission prompts' })).toBeTruthy();
+    expect(levels.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getAllByRole('switch')).toHaveLength(1);
+    expect(screen.queryByText(/won’t stop for your OK/)).toBeNull();
+    cleanup();
+    choices({ proposed: 'auto', status: 'saved', neverAsk: true, onNeverAsk: vi.fn() });
+    expect(
+      screen.getByText('Your agent won’t stop for your OK before it runs commands or edits files.'),
+    ).toBeTruthy();
   });
 
   it('is not there under any other level', () => {
     for (const proposed of ['guide', 'review', 'lead'] as const) {
       choices({ proposed, status: 'saved', onNeverAsk: vi.fn() });
       expect(screen.queryByRole('switch')).toBeNull();
-      expect(document.querySelectorAll('[data-level-card]')).toHaveLength(4);
+      expect(document.querySelector('[data-never-ask]')).toBeNull();
+      expect(
+        within(screen.getByRole('group', { name: 'Development level' })).getAllByRole('button'),
+      ).toHaveLength(4);
       cleanup();
     }
   });
@@ -117,7 +129,7 @@ describe('the card for the chat', () => {
 });
 
 describe('the phone and the reply', () => {
-  it('names the level in words in the settings sheet, Never ask included', () => {
+  it('names the level in words in the settings sheet, permissions included', () => {
     render(
       <LoopLocale>
         <LevelChoiceContext value={{ proposed: 'auto', status: 'saved', neverAsk: true }}>
@@ -130,7 +142,7 @@ describe('the phone and the reply', () => {
         </LevelChoiceContext>
       </LoopLocale>,
     );
-    expect(screen.getByRole('button', { name: 'Autopilot · Never ask' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Autopilot · Skip permissions' })).toBeTruthy();
   });
 
   it('ends a reply that changed scenes with buttons that open them', () => {
@@ -148,5 +160,40 @@ describe('the phone and the reply', () => {
     const link = screen.getByRole('link', { name: 'Open Home in the preview' });
     expect(link.textContent).toBe('Home');
     expect(link.style.minBlockSize).toBe('var(--control-lg)');
+  });
+});
+
+describe('the chip and the sheet with permissions skipped', () => {
+  it('say "Skip permissions", never "Never ask"', () => {
+    const chip = (open: boolean) => (
+      <LoopLocale>
+        <LevelChoiceContext
+          value={{
+            proposed: 'auto',
+            effective: 'auto',
+            status: 'saved',
+            neverAsk: true,
+            onNeverAsk: vi.fn(),
+          }}
+        >
+          <LevelChip
+            level="auto"
+            compact={false}
+            open={open}
+            onOpen={() => {}}
+            agent="Claude Code"
+          />
+        </LevelChoiceContext>
+      </LoopLocale>
+    );
+    const { rerender } = render(chip(false));
+    const button = screen.getByRole('button', {
+      name: 'Development level: Autopilot · Skip permissions',
+    });
+    expect(button.textContent).toBe('Autopilot · Skip permissions');
+    expect(document.body.textContent).not.toMatch(/never ask/i);
+    rerender(chip(true));
+    expect(screen.getByRole('switch', { name: 'Skip permission prompts' })).toBeTruthy();
+    expect(document.body.textContent).not.toMatch(/never ask/i);
   });
 });

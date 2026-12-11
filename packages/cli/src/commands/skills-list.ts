@@ -3,9 +3,9 @@ import { join } from 'node:path';
 import { isProductSkill } from '../bundled.ts';
 
 /**
- * Skills live once, as plain Markdown in `.claude/skills/<name>/SKILL.md`: Claude Code and
- * OpenCode load that folder by name. Codex reads `AGENTS.md` (and, of skills, only a different
- * folder), so a product's `AGENTS.md` also lists BuffCore's skills with their paths, and any agent
+ * Skills live as plain Markdown in `.claude/skills/<name>/SKILL.md`: Claude Code and OpenCode
+ * load that folder by name. `ape create` and `ape upgrade` copy BuffCore's to `.agents/skills/`, the
+ * folder other agents load; a product's `AGENTS.md` also lists them with their paths, so any agent
  * can open the file. The list sits between two marker lines, written by `ape create` and
  * refreshed by `ape upgrade`; the rest of the file is the product's.
  */
@@ -17,7 +17,7 @@ export const skillPath = (name: string) => `.claude/skills/${name}/SKILL.md`;
 const INTRO = [
   '## Skills',
   '',
-  'A skill is a plain Markdown file, `.claude/skills/<name>/SKILL.md`, with the steps for one kind of job. When your task matches one below, read it first and follow it. Claude Code and OpenCode load these by name from that folder; for any other agent (such as Codex) this list is how they are found.',
+  'A skill is a plain Markdown file, `.claude/skills/<name>/SKILL.md`, with the steps for one kind of job. When your task matches one below, read it first and follow it. Claude Code and OpenCode load these by name from that folder, and agents that load `.agents/skills/` find a byte-equal copy there; for any other agent this list is how they are found.',
   '',
   "This block is BuffCore's: `ape create` writes it and `ape upgrade` refreshes it, so keep your edits outside the markers. List the product's own skills (names without the `ape-` prefix) after it.",
   '',

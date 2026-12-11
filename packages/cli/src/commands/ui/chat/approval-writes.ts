@@ -14,6 +14,7 @@ import { homedir } from 'node:os';
 import { resolve } from 'node:path';
 import { programName } from './command-parts.ts';
 import { subcommandAt } from './git-words.ts';
+import { sedSuffixes, sedTargets, sedWritesFile } from './sed-scripts.ts';
 
 /** Programs that only read the paths they name (they write only to standard output). */
 const READS = new Set(
@@ -121,6 +122,12 @@ export function wordPaths(word: string): string[] {
 export const names = (word: string, cwd: string) =>
   wordPaths(word).some((path) => inVersions(path, cwd));
 
+/** A path that spells out `prototype/versions` by name, `..` resolved; patterns don't count. */
+const namesLiterally = (path: string, cwd: string) => {
+  const segments = segmentsOf(path, cwd).segments.map((segment) => segment.toLowerCase());
+  return segments.some((name, index) => name === 'prototype' && segments[index + 1] === 'versions');
+};
+
 /** The paths a part's redirects write to: `>x`, `> x`, `2>> x`, `&> x`, `>& x`, not `>&2`. */
 function redirectTargets(words: string[]): string[] {
   const targets: string[] = [];
@@ -161,7 +168,10 @@ export function onlyReads(words: string[]): boolean {
   if (name === 'find') return !rest.some((word) => FIND_WRITES.test(word));
   // `sed -i` edits in place and a `w` command writes; awk can print to a file or a program.
   if (name === 'sed')
-    return !rest.some((word) => /^(?:-[a-zA-Z]*i|--in-place)/.test(word) || /\b[wW]\s/.test(word));
+    return (
+      !sedWritesFile(rest) &&
+      !rest.some((word) => /^(?:-[a-zA-Z]*i|--in-place)/.test(word) || /\b[wW]\s/.test(word))
+    );
   if (name === 'awk' || name === 'gawk')
     return !rest.some((word) => /[>|]|system\s*\(|-i\s*inplace/.test(word));
   if (name === 'sort') return !rest.some((word) => /^(?:-[a-zA-Z]*o|--output)/.test(word));
@@ -176,6 +186,11 @@ export function onlyReads(words: string[]): boolean {
  */
 export function approvalWrite(words: string[], cwd: string): boolean {
   if (redirectTargets(words).some((target) => names(target, cwd))) return true;
-  if (!words.some((word) => names(word, cwd))) return false;
+  const at = programAt(words);
+  const named =
+    words.some((word) => names(word, cwd)) ||
+    sedSuffixes(words, at).some((suffix) => names(suffix, cwd)) ||
+    sedTargets(words, at).some((target) => namesLiterally(target, cwd));
+  if (!named) return false;
   return !onlyReads(words);
 }

@@ -5,13 +5,13 @@ export const es = {
   'auto.mergeSubject': 'Merge {change}: {title}',
   'auto.mergeSubjectId': 'Merge {change}',
   'auto.turn': 'el turno de programación aún no ha terminado correctamente.',
-  'auto.step.brief': 'Resumen',
-  'auto.step.plan': 'Plan',
-  'auto.step.brand': 'Marca',
-  'auto.step.journeys': 'Recorridos',
-  'auto.step.structure': 'Estructura',
-  'auto.step.prototype': 'Prototipo',
-  'auto.step.merge': 'Integración',
+  'auto.step.brief': 'el Resumen',
+  'auto.step.plan': 'el Plan',
+  'auto.step.brand': 'la Marca',
+  'auto.step.journeys': 'los Recorridos',
+  'auto.step.structure': 'la Estructura',
+  'auto.step.prototype': 'el Prototipo',
+  'auto.step.merge': 'la integración',
   'auto.alreadyMerged': 'este cambio ya está en main; no se hizo otra integración.',
   'auto.unsaved':
     '{count, plural, one {# archivo está sin guardar} other {# archivos están sin guardar}} en este cambio, así que no se integró nada. {count, plural, one {Guárdalo} other {Guárdalos}} primero.',
@@ -40,11 +40,13 @@ export const es = {
   'auto.snapshot':
     'no ha pasado una captura nueva del prototipo; comprueba su ejecución antes de continuar.',
   'auto.rule': 'esta aprobación nombra personas y necesita sus propias firmas.',
-  'auto.chosen': 'Elegido por {agent} para ti. {detail}',
-  'auto.saved': 'Se guardó {step}.',
-  'auto.merged': 'Se integró {change}. Para deshacerlo, copia: {command}',
+  'auto.saved':
+    '{count, plural, =0 {Autopilot guardó {step}.} one {Autopilot guardó {step}. Aún necesita tu respuesta.} other {Autopilot guardó {step}. Aún necesita tus respuestas a # preguntas.}}',
+  'auto.merged': 'Autopilot integró {change}. Para deshacerlo, copia: {command}',
   'auto.revert':
     '{change} está en main, pero no se conoce un comando seguro para deshacer este tipo de integración; revisa main antes de continuar.',
+  'auto.notYet':
+    'Este agente aún no está en Piloto automático; elige Claude Code, Codex u OpenCode para el Piloto automático.',
   'auto.failed': 'no se pudo confirmar la acción. Comprueba su resultado antes de continuar.',
   'auto.ai.floor':
     'esta versión espera a una persona: su informe no dibujó el mínimo en cada escena.',

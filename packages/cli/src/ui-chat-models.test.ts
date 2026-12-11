@@ -5,6 +5,7 @@ import { join, resolve, sep } from 'node:path';
 import { PassThrough } from 'node:stream';
 import type { AgentsFile, Chat, FoundAgent } from '@buffcore/contracts/workbench';
 import { afterAll, afterEach, beforeAll, expect, it, vi } from 'vitest';
+import { agentName } from './commands/agent-names.ts';
 import { writeAgentsFile } from './commands/agents-file.ts';
 import { codexFilesystem, codexTrust } from './commands/ui/chat/codex-permissions.ts';
 import { claudeAdapter } from './commands/ui/chat/parse-claude.ts';
@@ -210,12 +211,12 @@ it.each(
     const note =
       scenario.owner === 'unknown'
         ? scenario.locale === 'en'
-          ? `Saved model settings are unavailable, so ${scenario.agent} used its own default model.`
-          : `La configuración guardada del modelo no está disponible, por eso ${scenario.agent} usó su propio modelo predeterminado.`
+          ? `Saved model settings are unavailable, so ${agentName(scenario.agent)} used its own default model.`
+          : `La configuración guardada del modelo no está disponible, por eso ${agentName(scenario.agent)} usó su propio modelo predeterminado.`
         : scenario.owner
           ? scenario.locale === 'en'
-            ? `The model you chose belongs to codex, so ${scenario.agent} used its own default.`
-            : `El modelo que elegiste corresponde a codex, por eso ${scenario.agent} usó su propio valor predeterminado.`
+            ? `The model you chose belongs to Codex, so ${agentName(scenario.agent)} used its own default.`
+            : `El modelo que elegiste corresponde a Codex, por eso ${agentName(scenario.agent)} usó su propio valor predeterminado.`
           : undefined;
     try {
       const chat = await f.engine.create({ work: 'design', page: 'brand' });
@@ -264,8 +265,8 @@ it.each(
               ? []
               : [
                   scenario.locale === 'en'
-                    ? `${scenario.agent} took over from ${asked}.`
-                    : `${scenario.agent} reemplazó a ${asked}.`,
+                    ? `${agentName(scenario.agent)} took over from ${agentName(asked)}.`
+                    : `${agentName(scenario.agent)} reemplazó a ${agentName(asked)}.`,
                 ],
           );
         }
@@ -286,7 +287,7 @@ it.each(
 it.each(['en', 'es'])('%s names unsupported overrides, separately and together', (locale) => {
   vi.stubEnv('LC_ALL', locale);
   const catalog = locale === 'en' ? en : es;
-  for (const agent of ['opencode', 'antigravity', 'cursor', 'muse', 'grok'] as const) {
+  for (const agent of ['opencode', 'antigravity', 'vibe', 'muse', 'grok'] as const) {
     expect(turnOverrides(agent, { model: 'model-1' })).toEqual({
       args: [],
       notice: catalog['overrides.model'],
@@ -518,8 +519,8 @@ it.each(['en', 'es'])('%s explains both unavailable and signed-out model takeove
     ]);
     expect(run.chat.messages.map((m) => m.text)).toEqual([
       locale === 'en'
-        ? 'The model you chose belongs to codex, so claude used its own default.'
-        : 'El modelo que elegiste corresponde a codex, por eso claude usó su propio valor predeterminado.',
+        ? 'The model you chose belongs to Codex, so Claude Code used its own default.'
+        : 'El modelo que elegiste corresponde a Codex, por eso Claude Code usó su propio valor predeterminado.',
     ]);
     for (const session of [undefined, 'session-1']) {
       const automatic = modelRun('claude', ready, 'auto');

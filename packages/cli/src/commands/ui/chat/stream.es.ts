@@ -27,6 +27,7 @@ export const es = {
   'chat.lines.askAlways': 'Siempre permitido en este paso: {command}',
   'chat.lines.askRefused': 'No permitido: {command}',
   'chat.lines.askEnded': 'Nadie respondió, así que esto no se ejecutó: {command}',
+  'chat.ask.switchMode': 'Cambiar al modo: {mode}',
   'chat.ask.none': 'El agente ya no espera esta respuesta.',
   'chat.ask.onceOnly': 'Esto solo se puede permitir una vez.',
   'chat.allow.none': 'Este mensaje no pide ninguna carpeta.',
@@ -46,4 +47,11 @@ export const es = {
   'chat.lines.end': 'Listo en {time}',
   'chat.lines.failed': 'Se detuvo tras {time}',
   'chat.lines.count': '{count, plural, one {# llamada denegada} other {# llamadas denegadas}}',
+  'chat.lines.undone': 'Deshecho tras este turno: {paths}{more, plural, =0 {} other { y # más}}',
+  'chat.lines.changedOutside':
+    'Cambiado fuera de este trabajo durante el turno: {paths}{more, plural, =0 {} other { y # más}}',
+  'chat.lines.checkRefused':
+    'Queda para una persona, porque la comprobación no podía escribir con seguridad más allá: {paths}{more, plural, =0 {} other { y # más}}',
+  'chat.lines.checkUnfinished':
+    'La comprobación no pudo terminar, así que este turno falló: {paths}{more, plural, =0 {} other { y # más}}',
 };

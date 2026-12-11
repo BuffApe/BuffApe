@@ -84,7 +84,8 @@ it('records valid snapshot proof after returning to the same confirmed Studio fa
   hide();
   wake('focus');
   await tick();
-  expect(unknown()).toBeTruthy();
+  // The level the last read said stays on the chip while the page reads again after the return.
+  expect(confirmed()).toBeTruthy();
   await act(async () => studio.resolve(Response.json(known)));
   expect(confirmed()).toBeTruthy();
   expect(reads).toBe(3);
@@ -111,10 +112,11 @@ it('cancels the pre-focus read in a still-visible window and reads only once on 
   f.answer.studio = () => fresh.promise;
   act(() => window.dispatchEvent(new Event('blur')));
   wake('focus');
-  expect(unknown()).toBeTruthy();
+  // The chip keeps what the last read said until a newer read answers.
+  expect(confirmed()).toBeTruthy();
   expect(preFocus?.aborted).toBe(true);
   await act(async () => old.resolve(Response.json(f.known)));
-  expect(unknown()).toBeTruthy();
+  expect(confirmed()).toBeTruthy();
   expect(f.studioReads()).toBe(3);
   await act(async () => fresh.resolve(Response.json(f.known)));
   expect(confirmed()).toBeTruthy();
@@ -126,7 +128,7 @@ it('cancels the pre-focus read in a still-visible window and reads only once on 
   f.answer.studio = async () => Response.json(f.known);
   act(() => window.dispatchEvent(new Event('blur')));
   wake('focus');
-  expect(unknown()).toBeTruthy();
+  expect(confirmed()).toBeTruthy();
   await tick();
   expect(f.studioReads()).toBe(4);
   expect(confirmed()).toBeTruthy();
@@ -247,7 +249,7 @@ it.each(['visibilitychange', 'focus'] as const)(
     wake(by === 'focus' ? 'visibilitychange' : 'focus');
     await tick();
     expect(f.studioReads()).toBe(3);
-    expect(unknown()).toBeTruthy();
+    expect(confirmed()).toBeTruthy();
     wake(by);
     await act(async () => fresh.resolve(Response.json({ ...f.known, committedLevel: undefined })));
     await tick(1);

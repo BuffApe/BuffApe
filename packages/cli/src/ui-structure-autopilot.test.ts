@@ -82,7 +82,9 @@ it.each([
     expect(existsSync(join(f.root, '.git/ape-release-approval.json'))).toBe(false);
     expect(
       chat?.messages.some((message) =>
-        message.text.includes(locale === 'es' ? 'Se guardó Estructura.' : 'Saved Structure.'),
+        message.text.includes(
+          locale === 'es' ? 'Autopilot guardó la Estructura.' : 'Autopilot saved the Structure.',
+        ),
       ),
     ).toBe(true);
     expect(

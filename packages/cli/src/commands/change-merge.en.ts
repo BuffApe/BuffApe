@@ -22,6 +22,8 @@ export const en = {
   'change.merge.before': 'The change checks failed in its worktree.',
   'change.merge.after': 'The change checks failed on the merged commit. Main has not moved.',
   'change.merge.held': 'Git held the merge. Check main before retrying.',
+  'change.merge.gitBusy':
+    'Git is busy: an agent’s turn changed git’s settings, and the check after it will restore them. Nothing was merged; merge again when the turn ends.',
   'change.merge.stopped': 'The automatic merge stopped before publishing.',
   'change.merge.protected':
     "Held for a person: this change touches protected paths or lowers coverage floors, by the list in main's committed buffcore.config.ts: {files}. Review it and merge it with Git yourself.",
@@ -108,6 +110,8 @@ const messages = createI18n({
         'change.merge.before': 'Las comprobaciones del cambio fallaron en su árbol de trabajo.',
         'change.merge.after': 'Las comprobaciones fallaron en la integración. Main no ha cambiado.',
         'change.merge.held': 'Git detuvo la integración. Revisa main antes de reintentar.',
+        'change.merge.gitBusy':
+          'Git está ocupado: el turno de un agente cambió los ajustes de git, y la revisión tras el turno los restaurará. No se integró nada; vuelve a integrar cuando termine el turno.',
         'change.merge.stopped': 'La integración automática se detuvo antes de publicarse.',
         'change.merge.protected':
           'En espera de una persona: este cambio afecta rutas protegidas o baja umbrales de cobertura, según la lista del buffcore.config.ts confirmado en main: {files}. Revísalo e intégralo tú con Git.',

@@ -177,7 +177,7 @@ describe('the selector turns', () => {
     };
     await selectForRun(options as unknown as SnapshotOptions, run);
     expect(log).toHaveBeenCalledWith(
-      expect.stringContaining('runs only with Claude Code or Codex (opencode is set'),
+      expect.stringContaining('runs only with Claude Code or Codex (OpenCode is set'),
     );
     log.mockRestore();
   });

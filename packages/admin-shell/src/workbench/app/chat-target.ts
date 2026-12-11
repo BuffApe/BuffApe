@@ -16,7 +16,7 @@ export function useChatTarget(
   const created = useRef(new Map<string, string>());
   const latest = useRef(state);
   latest.current = state;
-  return async (body: NewChat, text: string) => {
+  return async (body: NewChat, text: string, fresh?: boolean, quiet?: boolean) => {
     const started = generation.current;
     const prerequisite = codingPrerequisite(state, body.change);
     if (body.work === 'coding' && prerequisite.status !== 'ready') return false;
@@ -44,7 +44,11 @@ export function useChatTarget(
       )
         return false;
     }
-    const sent = await actions.send(id, text);
+    const sent = await (quiet
+      ? actions.send(id, text, undefined, undefined, fresh, true)
+      : fresh
+        ? actions.send(id, text, undefined, undefined, true)
+        : actions.send(id, text));
     if (started !== generation.current) return false;
     // A new chat can have a refusal to show before the studio poll lists it.
     select(body.page, id, body.change);

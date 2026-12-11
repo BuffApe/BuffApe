@@ -8,6 +8,8 @@ export interface SwitchProps {
   onChange?: (on: boolean) => void;
   label: string;
   disabled?: boolean;
+  /** Its change is saving: it keeps focus and shows the press, and takes no other until then. */
+  busy?: boolean;
   touchTarget?: boolean;
 }
 
@@ -43,11 +45,14 @@ function Toggle({
   on = false,
   onChange,
   label,
-  disabled = false,
+  disabled: off = false,
+  busy = false,
   touchTarget = false,
   id,
 }: SwitchProps & { id?: string }) {
   const [st, h] = useInteraction();
+  // Busy looks disabled but stays focusable, so a sheet's Escape and Tab keep working.
+  const disabled = off || busy;
   return (
     <button
       type="button"
@@ -55,8 +60,9 @@ function Toggle({
       role="switch"
       aria-checked={on}
       aria-label={label}
-      disabled={disabled}
-      onClick={() => onChange?.(!on)}
+      disabled={off}
+      aria-disabled={busy || undefined}
+      onClick={() => !busy && onChange?.(!on)}
       {...h}
       style={{
         flex: 'none',

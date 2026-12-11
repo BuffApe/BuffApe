@@ -107,9 +107,9 @@ Every product (and BuffCore itself) carries a small setup that saves agents time
 
 ## Limits for coding agents
 
-Coding agents (Claude Code, Codex, OpenCode) build, in development only; the product's own AI runs through the `ai` module. They are limited by the machine and the merge, not by their goodwill, from one list, `agents` in `buffcore.config.ts` (in BuffCore, the playground's):
+Coding agents (whichever you use: [Build with your agent](BUILD_WITH_YOUR_AGENT.md)) build, in development only; the product's own AI runs through the `ai` module. They are limited by the machine and the merge, not by their goodwill, from one list, `agents` in `buffcore.config.ts` (in BuffCore, the playground's):
 
-- **`hidden`:** what an agent may not read: secrets, the deploy approval key (keep it in `.secrets/`), dumps. `!pattern` keeps one readable (`!.env.example`).
+- **`hidden`:** what an agent may not read: secrets, the deploy approval key (keep it in `.secrets/`), dumps. `!pattern` keeps one readable (`!.env.example`). It fences Claude Code, Codex and OpenCode, through their settings below; the other agents can read the product's development secrets ([Build with your agent](BUILD_WITH_YOUR_AGENT.md)).
 - **`protected`:** what a person approves at merge: the checks that hold the rules (AGENTS.md). The list itself and the files written from it always are.
 - **`owners`:** who approves, for the code owners file.
 

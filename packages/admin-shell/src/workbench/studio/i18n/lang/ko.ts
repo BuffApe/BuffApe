@@ -12,6 +12,7 @@ import later from '../later.ko.json' with { type: 'json' };
 import levels from '../levels.ko.json' with { type: 'json' };
 import loop from '../loop.ko.json' with { type: 'json' };
 import marks from '../marks.ko.json' with { type: 'json' };
+import one from '../one.ko.json' with { type: 'json' };
 import prototype from '../prototype.ko.json' with { type: 'json' };
 import questions from '../questions.ko.json' with { type: 'json' };
 import release from '../release.ko.json' with { type: 'json' };
@@ -40,6 +41,7 @@ const messages: Messages = {
   ...levels,
   ...loop,
   ...marks,
+  ...one,
   ...start,
   ...later,
   ...snapshot,

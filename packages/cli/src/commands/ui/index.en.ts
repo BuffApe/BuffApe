@@ -13,4 +13,5 @@ export const en = {
   'ui.address': 'The studio is at {url}\nOnly this computer can open it. Ctrl+C stops it.',
   'ui.studio.noop':
     '--studio is no longer needed: ape ui opens the studio. Accepted for one release.',
+  'ui.reaped': 'Stopped {count} coding agents a previous studio left running.',
 };

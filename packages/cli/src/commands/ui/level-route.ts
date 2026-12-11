@@ -21,34 +21,39 @@ export function levelRoute(root: string): UiRoute {
       const person = personForTurn({ identity, hosted });
       if (!person) return { status: 403, body: { error: hostT('ui.host.private') } };
       const target = mainAgentsRoot(root);
-      const file = (await readAgentsFile(target)) ?? {
-        default: 'claude',
-        work: {},
-        level: 'guide',
-      };
-      // Never ask lives only with Autopilot: another level clears it, so coming back starts off.
-      const { neverAsk: saved, ...rest } = file;
-      const next =
-        level === 'auto' && (neverAsk ?? saved)
-          ? { ...rest, level, neverAsk: true }
-          : { ...rest, level };
-      const content = await agentsFileText(target, next);
-      if (!request.save) {
+      let content = '';
+      // Read and written inside the save lock: a save refused as busy never changes the working
+      // file, and so never lands under another save's commit; the next starts from this one.
+      const write = async () => {
+        const file = (await readAgentsFile(target)) ?? {
+          default: 'claude',
+          work: {},
+          level: 'guide',
+        };
+        // Never ask lives only with Autopilot: another level clears it, so coming back starts off.
+        const { neverAsk: saved, ...rest } = file;
+        const next =
+          level === 'auto' && (neverAsk ?? saved)
+            ? { ...rest, level, neverAsk: true }
+            : { ...rest, level };
+        content = await agentsFileText(target, next);
+        if (request.save) return;
         await writeAgentsFile(target, next);
         factsChanged('levels', 'unsaved');
         if (level !== 'auto') mergeEvent('level', target);
-      }
+      };
       const result = await studioSave(
         target,
         { step: 'level' },
         person.hosted ? person.identity.viewer : undefined,
         undefined,
-        request.save
-          ? {
-              source: request,
-              prepare: () => publishSave(target, 'level', 'plan/agents.md', content, request),
-            }
-          : undefined,
+        {
+          write,
+          ...(request.save && {
+            source: request,
+            prepare: () => publishSave(target, 'level', 'plan/agents.md', content, request),
+          }),
+        },
       );
       if (level !== 'auto') await afterLevel(target);
       return { status: result.ok ? 202 : 409, body: result };

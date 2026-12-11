@@ -28,6 +28,8 @@ export interface ReviewedSave {
   commit?: string;
   refusal?: SaveResult['refused'];
   detail?: string;
+  /** The changed files left out by the answer that gave `detail`; the view words them under it. */
+  leftOut?: readonly string[];
   toggle: (file: string) => void;
   confirm: () => void;
   reload: () => void;
@@ -69,15 +71,20 @@ export function useReviewedSave(
     setState((current) => (current.visit === visit ? { ...current, ...patch } : current));
   // A failed check or save keeps the person's selection to retry; a failed load lists nothing
   // old (a recovered commit keeps its files).
-  const failed = (detail: string, kept?: readonly string[]): Partial<ReviewedSave> =>
+  const failed = (
+    detail: string,
+    kept?: readonly string[],
+    leftOut?: readonly string[],
+  ): Partial<ReviewedSave> =>
     kept
-      ? { phase: 'preview', fingerprint: undefined, detail }
+      ? { phase: 'preview', fingerprint: undefined, detail, leftOut }
       : {
           phase: 'unknown',
           files: state.recovered ? state.files : [],
           candidates: state.recovered ? state.candidates : [],
           fingerprint: undefined,
           detail,
+          leftOut,
         };
   const listed = (answer: SaveResult, phase: ReviewedSave['phase']): Partial<ReviewedSave> => {
     selection.current = answer.preview ?? [];
@@ -92,6 +99,7 @@ export function useReviewedSave(
       fingerprint: answer.fingerprint,
       refusal: answer.refused,
       detail: undefined,
+      leftOut: undefined,
     };
   };
   // A changed tick asks for the fingerprint of the new list. One question at a time: ticks made
@@ -118,7 +126,7 @@ export function useReviewedSave(
       } while (again.current);
       if (answer.preview && answer.fingerprint)
         update(listed(answer, sameFiles(answer.preview, files) ? same : 'changed'));
-      else update(failed(answer.detail ?? t('studio.save.failed'), files));
+      else update(failed(answer.detail ?? t('studio.save.failed'), files, answer.other));
     } catch {
       update(failed(t('studio.save.failed'), selection.current));
     } finally {
@@ -134,6 +142,7 @@ export function useReviewedSave(
     update({
       phase: confirm ? 'saving' : 'loading',
       detail: undefined,
+      leftOut: undefined,
       ...(!confirm && !state.recovered ? { commit: undefined } : {}),
     });
     try {
@@ -155,6 +164,7 @@ export function useReviewedSave(
           fingerprint: undefined,
           refusal: undefined,
           detail: undefined,
+          leftOut: undefined,
           recovered: undefined,
         });
       } else if (answer.ok || answer.commit) {
@@ -165,6 +175,7 @@ export function useReviewedSave(
           other: answer.other,
           commit: answer.commit,
           detail: answer.ok ? undefined : answer.detail,
+          leftOut: answer.ok ? undefined : answer.other,
         });
         if (answer.ok) await onSaved?.(answer);
       } else if (answer.preview && answer.fingerprint) {
@@ -175,7 +186,7 @@ export function useReviewedSave(
           ...listed(answer, answer.refused ? 'refused' : confirm ? 'changed' : 'preview'),
           ...(recheck ? { fingerprint: undefined } : {}),
         });
-      } else update(failed(answer.detail ?? t('studio.save.failed'), files));
+      } else update(failed(answer.detail ?? t('studio.save.failed'), files, answer.other));
     } catch {
       update(failed(t('studio.save.failed'), files));
     } finally {
@@ -197,6 +208,7 @@ export function useReviewedSave(
     commit: current.commit,
     refusal: current.refusal,
     detail: current.detail,
+    leftOut: current.leftOut,
     toggle: (file) => {
       if (locked.current || writing || current.phase === 'saved') return;
       const ticked = selection.current.includes(file)

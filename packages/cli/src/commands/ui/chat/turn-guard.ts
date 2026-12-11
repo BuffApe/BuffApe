@@ -1,6 +1,6 @@
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Level } from '@buffcore/contracts/workbench';
 import { effectiveLevel, effectiveNeverAsk } from '../../agents-file.ts';
@@ -94,7 +94,10 @@ export function openTurnGuard(run: Active, root: string, save: () => void): Turn
   guard.settings = join(folder, 'settings.json');
   guard.mcp = join(folder, 'mcp.json');
   // The work and the level are code-owned words: the hook holds some limits only on some turns.
-  const command = `"${node}" "${hook}" ${run.chat.work} ${guard.level}`;
+  // The product's root places the approval records; a root a command line can't quote is left out.
+  const product = resolve(root).replaceAll('\\', '/');
+  const place = /["%!$`\r\n]/.test(product) ? '' : ` "${product}"`;
+  const command = `"${node}" "${hook}" ${run.chat.work} ${guard.level}${place}`;
   writeFileSync(
     guard.settings,
     JSON.stringify({

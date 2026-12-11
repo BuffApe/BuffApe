@@ -141,7 +141,7 @@ describe('a shell write into the approval records', () => {
   it('names the limit in the refusal and the card', () => {
     const limit = bash('cp forged.json prototype/versions/comp.json');
     expect(limitReason(limit as NonNullable<typeof limit>)).toBe(
-      '`cp forged.json prototype/versions/comp.json` is not allowed here: approval records are written only by the studio, when a person approves.',
+      '`cp forged.json prototype/versions/comp.json` is not allowed here: approval records (`prototype/versions/`) are written only by the studio, when a person approves.',
     );
     expect(refusalLimit(limitReason(limit as NonNullable<typeof limit>))).toBe('approval');
     const card = askCard(
@@ -149,6 +149,88 @@ describe('a shell write into the approval records', () => {
       { folder: cwd, allowed: [] },
     );
     expect(card.limit).toMatchObject({ decision: 'deny', kind: 'approval' });
+  });
+});
+
+describe("sed's pure-substitution scripts", () => {
+  // sed opens its words literally: in a word that is one pure s///, a quoted `\*` is no path.
+  // An unquoted glob, any other script and every other program's quoted `\*` still count.
+  const SIX = [
+    's/the first release lets them/the first milestone lets them/',
+    String.raw`s/\*\*The first release\*\* puts/**The first milestone** puts/`,
+    's/a release/a milestone/g',
+    String.raw`s|\*\*Release\*\*|**Milestone**|`,
+    String.raw`s/release\*/milestone*/2`,
+    String.raw`s/\[x\]/[ ]/I`,
+  ];
+  it('lets them edit a file outside the records', () => {
+    for (const command of [
+      "sed -i -e 's/the first release lets them/the first milestone lets them/' \\\n" +
+        String.raw` -e 's/\*\*The first release\*\* puts/**The first milestone** puts/' brief.md`,
+      `sed -i ${SIX.map((script) => `-e '${script}'`).join(' \\\n ')} brief.md`,
+      String.raw`sed -i 's/a\*b/c/' brief.md`,
+      String.raw`sed -i -E 's|\*\*x\*\*|y|g' plan/brief.md`,
+      String.raw`sed -i.bak -e 's/\*\*//' a.md`,
+      String.raw`sed -i --expression='s/\*\*x\*\*/y/' brief.md`,
+      String.raw`grep -l '\*\*x' a.md | xargs sed -i 's/\*\*x/y/'`,
+    ])
+      for (const turn of [undefined, DESIGN]) expect(bash(command, turn), command).toBeUndefined();
+  });
+
+  it('still refuses a write into the records, whatever the program', () => {
+    for (const command of [
+      String.raw`git rm 'prototype\*\C-001.json'`,
+      String.raw`git checkout -- 'prototype\*\C-001.json'`,
+      String.raw`git clean -fd 'prototype\*'`,
+      String.raw`python -c "import glob,os;[os.remove(p) for p in glob.glob('prototype/\*/C-001.json')]"`,
+      String.raw`perl -e 'unlink glob "prototype/\*/C-001.json"'`,
+      String.raw`perl -pi -e 's/\*\*x\*\*/y/' plan/brief.md`,
+      String.raw`rm 'prototype\*\C-001.json'`,
+      String.raw`cp a.json 'prototype\*\C-001.json'`,
+      String.raw`sed -i 's/.*/rm -rf prototype\/versions/e' a.md`,
+      "sed -i 's/x/y/w prototype/versions/C-001.json' a.md",
+      "sed -i '1e rm prototype/versions/C-001.json' a.md",
+      "sed -i 's/x/y/' prototype/versions/C-001.json",
+      "sed -ie 's/x/y/' prototype/versions/C-001.json",
+      'sed -i -f prototype/versions/C-001.json a.md',
+      'cp a.json prototype/*/C-001.json',
+      String.raw`cp a.json 'prototype\versions\C-001.json'`,
+      String.raw`cmd //c "del prototype\*\C-001.json"`,
+      'echo x > prototype/versions/C-001.json',
+      String.raw`POSIXLY_CORRECT=1 sed -i 's/a/b/' -e 'snn\..\prototype\versioNs\C-001.json'`,
+      "POSIXLY_CORRECT=1 sed -i 's/a/b/' -e 'snn/../prototype/versioNs/C-001.json'",
+      String.raw`sed -i 'snn\..\prototype\versioNs\C-001.json' 's/a/b/' a.md`,
+      "sed -i 'snn/../prototype/versioNs/C-001.json' 's/a/b/' a.md",
+      "sed -i'prototype/versions/*' 's/a/b/' a.md",
+      "sed 's/a/b/wprototype/versions/W.txt' a.md",
+      "sed -n 's/a/b/Wprototype/versions/W.txt' a.md",
+      "mkdir -p sn && sed -i -e 's/a/b/' -e sn/../prototype/v*n*/C-001.json x.md",
+      String.raw`sed -i 's/a/b/' -e 'snn\..\prototype\versioNs\C-001.json' x.md`,
+      "sed -i '1e rm prototype/v*/C-001.json' a.md",
+      String.raw`sed -i 's/.*/rm p*\/v*\/x/e' a.md`,
+      "sed -i 'sn/../prototype/v*n*/C-001.json' $'x.md'",
+      // A part the quote scan can't follow reads every glob as main does.
+      "sed -i 'sn/../prototype/v*n*/C-001.json' x.md $(true)",
+      "sed -i 'sn/../prototype/v*n*/C-001.json' x.md `true`",
+    ])
+      for (const turn of [undefined, DESIGN])
+        expect(bash(command, turn), command).toMatchObject({ decision: 'deny', kind: 'approval' });
+  });
+
+  it('reads Git Bash’s `cmd //c` script as cmd reads it', () => {
+    // Only cmd's own reading takes the `^` out of `proto^type`.
+    expect(bash('cmd //c "del /q proto^type"', DESIGN)).toMatchObject({
+      decision: 'deny',
+      kind: 'approval',
+    });
+  });
+
+  it('keeps a PowerShell backslash-star a pattern', () => {
+    for (const command of [
+      String.raw`Remove-Item prototype\*\C-001.json`,
+      String.raw`Set-Content prototype\versions\C-001.json x`,
+    ])
+      expect(pwsh(command), command).toMatchObject({ decision: 'deny', kind: 'approval' });
   });
 });
 

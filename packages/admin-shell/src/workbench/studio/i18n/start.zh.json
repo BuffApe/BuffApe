@@ -52,14 +52,5 @@
   "studio.start.icon.wrongSize": "图标必须正好是 1024 × 1024 像素；这个是 {width, number} × {height, number}。",
   "studio.start.not.title": "本项目不做的事",
   "studio.start.not.lead": "{name} 不会做的事。你的智能体会引用这些条目，想法与其中一条冲突时会问你。只有你能修改它们。",
-  "studio.start.not.empty": "还没有。为你绝不想要的东西添加一条。",
-  "studio.start.not.field": "添加一条",
-  "studio.start.not.add": "添加",
-  "studio.start.not.request": "把这一条加到 plan/not-this.md：{line}",
-  "studio.start.not.edit": "编辑",
-  "studio.start.not.editAbout": "编辑：{line}",
-  "studio.start.not.editField": "这一条应该怎么写",
-  "studio.start.not.editSend": "请求修改",
-  "studio.start.not.editRequest": "在 plan/not-this.md 中，把“{line}”这一条改为：{to}",
-  "studio.start.not.note": "你提出请求时，智能体会修改这个文件；保存后即生效。"
+  "studio.start.not.empty": "还没有。"
 }

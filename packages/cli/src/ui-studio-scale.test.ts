@@ -10,6 +10,7 @@ import type { UiRequest } from './commands/ui/routes.ts';
 import { Stack } from './commands/ui/stack.ts';
 import { studioRoutes } from './commands/ui/studio-routes.ts';
 import { studioState } from './commands/ui/studio-state.ts';
+import { warmGitSafety } from './test/git-warm.ts';
 import { brief, commit, git, put, roadmap } from './test/milestone-fixture.ts';
 
 // Real Git, 25 linked worktrees, 74 chats: its own timeouts (the default gate allows 5 s a test).
@@ -58,6 +59,8 @@ const options = () => ({
 });
 
 beforeAll(() => {
+  // git-safety's one-time probes run before the count: the product makes them once per process.
+  warmGitSafety();
   root = mkdtempSync(join(tmpdir(), 'buffcore-hot93-'));
   git(root, 'init', '-q', '-b', 'main');
   git(root, 'config', 'user.name', 'F');

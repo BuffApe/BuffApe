@@ -3,6 +3,7 @@ import { useT } from '@buffcore/i18n/react';
 import { Icon } from '../../../components/Icon.tsx';
 import { captionText } from '../../../components/styles.ts';
 import { useDisplayLevel } from '../../app/level-choice.tsx';
+import { stepAsking } from '../../app/loop-stage.ts';
 import { usePlaces } from '../../app/places.ts';
 import { openPrototype } from '../../app/prototype.ts';
 import { codingPrerequisite } from '../../app/work.ts';
@@ -76,9 +77,13 @@ function LoopRow(props: LoopStepsProps & { id: LoopStage; n: number; at: number 
       !!state &&
       codingPrerequisite(state, openPrototype(state)).status === 'ready');
   const writing = working?.includes(id);
+  // The agent's questions wait on the person: the step is theirs to answer, not the next to open.
+  const asking = !writing && !!state && stepAsking(state, id);
   const label = t(`studio.frame.page.${id}`);
   const next =
-    n === at && !done && available ? t('studio.frame.rail.next', { step: label }) : undefined;
+    n === at && !done && !asking && available
+      ? t('studio.frame.rail.next', { step: label })
+      : undefined;
   const sealed = SEALED_STAGES.includes(id);
   const row = (describedBy?: string) => (
     <Row
@@ -97,9 +102,9 @@ function LoopRow(props: LoopStepsProps & { id: LoopStage; n: number; at: number 
             <span style={{ color: 'var(--text-strong)', fontWeight: 'var(--weight-medium)' }}>
               {label}
             </span>
-            {writing && (
+            {(writing || asking) && (
               <span style={{ ...captionText, fontWeight: 'var(--weight-regular)' }}>
-                {t('studio.loop.planning.writing.rail')}
+                {t(writing ? 'studio.loop.planning.writing.rail' : 'studio.work.state.waiting')}
               </span>
             )}
           </span>

@@ -1,5 +1,3 @@
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
 import {
   type FoundAgent,
   type StudioState,
@@ -8,6 +6,7 @@ import {
 import { readAgentsFile } from '../agents-file.ts';
 import { snapshotsDir } from '../prototype/report.ts';
 import { recoverSnapshots } from '../prototype/snapshot-storage.ts';
+import { hostGit } from '../safe-git.ts';
 import { agentDiscovery } from './agent-discovery.ts';
 import { appIconFact } from './app-icon.ts';
 import { authorityStudio } from './approval-artifact.ts';
@@ -41,11 +40,7 @@ export const studioHelp = () => studioT('ui.studio');
 
 async function branchAt(root: string): Promise<string> {
   try {
-    const { stdout } = await promisify(execFile)('git', ['branch', '--show-current'], {
-      cwd: root,
-      timeout: 10_000,
-    });
-    return stdout.trim();
+    return (await hostGit(root, ['branch', '--show-current'], { timeout: 10_000 })).trim();
   } catch {
     return '';
   }

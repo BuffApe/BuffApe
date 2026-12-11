@@ -61,8 +61,8 @@ afterEach(() => {
 });
 
 it('quotes the question of this step’s own chat, two lines at most, and goes once the person answers', async () => {
-  const f = fixture([chat('brief', { waiting })]);
-  const ui = mount(f, '#/brief');
+  const f = fixture([chat('brand', { waiting, work: 'design' })]);
+  const ui = mount(f, '#/brand');
   try {
     expect(await screen.findByText('Waiting for your direction')).toBeTruthy();
     const quoted = screen.getByText(`Claude Code asks: “${question}”`);
@@ -73,7 +73,7 @@ it('quotes the question of this step’s own chat, two lines at most, and goes o
     const panel = screen.getByRole('complementary', { name: 'Your agent' });
     expect(within(panel).getByText(/Warm or Bold\?/)).toBeTruthy();
 
-    const box = await screen.findByRole('textbox', { name: 'About: Brief' });
+    const box = await screen.findByRole('textbox', { name: 'About: Brand' });
     fireEvent.click(screen.getByRole('button', { name: 'Answer' }));
     expect(document.activeElement).toBe(box);
     expect(f.fetch.mock.calls.filter(([, init]) => init?.method === 'POST')).toEqual([]);
@@ -108,6 +108,19 @@ it('shows nothing while the turn runs, without a question, or for another step�
   ui.unmount();
 });
 
+it('a planning step asks in its own card instead of the banner', async () => {
+  const f = fixture([chat('brief', { waiting, work: 'planning' })]);
+  const ui = mount(f, '#/brief');
+  try {
+    const card = await screen.findByRole('region', { name: 'Your turn' });
+    expect(within(card).getByRole('heading', { name: question })).toBeTruthy();
+    expect(within(card).getByRole('button', { name: 'Answer differently' })).toBeTruthy();
+    expect(banner()).toBeNull();
+  } finally {
+    ui.unmount();
+  }
+});
+
 it('opens the phone Agent tab, then puts the cursor in the answer box', async () => {
   vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(375);
   vi.stubGlobal(
@@ -117,8 +130,8 @@ it('opens the phone Agent tab, then puts the cursor in the answer box', async ()
       disconnect() {}
     },
   );
-  const f = fixture([chat('brief', { waiting })]);
-  const ui = mount(f, '#/brief');
+  const f = fixture([chat('brand', { waiting, work: 'design' })]);
+  const ui = mount(f, '#/brand');
   try {
     await waitFor(() =>
       expect(ui.container.querySelector('[data-layout]')?.getAttribute('data-layout')).toBe(
@@ -127,7 +140,7 @@ it('opens the phone Agent tab, then puts the cursor in the answer box', async ()
     );
     fireEvent.click(await screen.findByRole('button', { name: 'Answer' }));
     expect(screen.getByRole('tab', { name: 'Agent' }).getAttribute('aria-selected')).toBe('true');
-    const box = await screen.findByRole('textbox', { name: 'About: Brief' });
+    const box = await screen.findByRole('textbox', { name: 'About: Brand' });
     expect(document.activeElement).toBe(box);
     expect(f.fetch.mock.calls.filter(([, init]) => init?.method === 'POST')).toEqual([]);
   } finally {

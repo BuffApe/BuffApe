@@ -202,7 +202,7 @@ describe('the approver turn at Autopilot', () => {
     [
       'an agent with no read-only turn',
       { state: 'agent', agent: 'opencode' },
-      /only with Claude Code or Codex.*opencode/,
+      /only with Claude Code or Codex.*OpenCode/,
     ],
     [
       'a decline',

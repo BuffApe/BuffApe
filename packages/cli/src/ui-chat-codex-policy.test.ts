@@ -1,5 +1,5 @@
 import './test/without-studio-lock.ts';
-import * as childProcess from 'node:child_process';
+import type * as childProcess from 'node:child_process';
 import { type ChildProcessWithoutNullStreams, execFileSync, spawn } from 'node:child_process';
 import * as fs from 'node:fs';
 import { realpathSync } from 'node:fs';
@@ -9,6 +9,7 @@ import { createInterface } from 'node:readline';
 import { WORK } from '@buffcore/contracts/workbench';
 import { afterAll, afterEach, beforeAll, expect, it, vi } from 'vitest';
 import { writeAgentsFile } from './commands/agents-file.ts';
+import { readAuthoritySync } from './commands/authority-read.ts';
 import { codexFilesystem, codexTrust } from './commands/ui/chat/codex-permissions.ts';
 import { requireCodingApproval } from './commands/ui/chat/coding-approval.ts';
 import { buildArgs, t } from './commands/ui/chat/prompt.ts';
@@ -22,6 +23,11 @@ vi.mock('node:child_process', async (original) => {
 vi.mock('node:fs', async (original) => {
   const actual = await original<typeof fs>();
   return { ...actual, readFileSync: vi.fn(actual.readFileSync) };
+});
+// The unreadable and timed-out reads of main's file go in at its committed read.
+vi.mock('./commands/authority-read.ts', async (original) => {
+  const actual = await original<typeof import('./commands/authority-read.ts')>();
+  return { ...actual, readAuthoritySync: vi.fn(actual.readAuthoritySync) };
 });
 vi.mock('./commands/ui/chat/coding-approval.ts', async (original) => {
   const actual = await original<typeof import('./commands/ui/chat/coding-approval.ts')>();
@@ -468,7 +474,7 @@ it('uses the repository-root config.toml for a nested product', async () => {
 
 it('refuses a removed config.toml, an unreadable one or a directory in its place', async () => {
   const { tree, options } = await settingsFixture();
-  vi.spyOn(fs, 'readFileSync').mockImplementationOnce(() => {
+  vi.mocked(readAuthoritySync).mockImplementationOnce(() => {
     throw Object.assign(new Error('unreadable'), { code: 'EACCES' });
   });
   expect(() => buildArgs('codex', options)).toThrow(t('chat.codexSettings'));
@@ -510,26 +516,16 @@ it('reads the main branch instead of a tag named main', async () => {
   expect(() => buildArgs('codex', options)).toThrow(t('chat.codexSettings'));
 });
 
-it('bounds the local Git read and refuses a timeout even when both settings are absent', async () => {
+it('refuses a timed-out read of main even when both settings are absent', async () => {
   const { repo, options } = await settingsFixture(null);
-  const read = vi.spyOn(childProcess, 'execFileSync').mockImplementationOnce(() => {
-    throw Object.assign(new Error('timed out'), { code: 'ETIMEDOUT', status: null });
-  });
+  const read = vi.mocked(readAuthoritySync);
   read.mockClear();
+  read.mockImplementationOnce(() => {
+    throw Object.assign(new Error('timed out'), { code: 'ETIMEDOUT', signal: 'SIGTERM' });
+  });
   expect(() => buildArgs('codex', options)).toThrow(t('chat.codexSettings'));
   expect(read).toHaveBeenCalledOnce();
-  expect(read.mock.calls[0]?.slice(0, 2)).toEqual([
-    'git',
-    ['--no-replace-objects', 'show', 'refs/heads/main:.codex/config.toml'],
-  ]);
-  const gitOptions = read.mock.calls[0]?.[2] as childProcess.ExecFileSyncOptions;
-  expect(gitOptions.cwd).toBe(repo);
-  expect(gitOptions.encoding).toBe('utf8');
-  expect(gitOptions.windowsHide).toBe(true);
-  expect(gitOptions.stdio).toBe('pipe');
-  expect(gitOptions.timeout).toBe(2_000);
-  expect(gitOptions.env?.GIT_NO_LAZY_FETCH).toBe('1');
-  expect(gitOptions.env?.LC_ALL).toBe('C');
+  expect(read.mock.calls[0]?.slice(0, 2)).toEqual([repo, '.codex/config.toml']);
 });
 
 it.skipIf(process.platform !== 'win32')('compares Windows paths regardless of case', async () => {

@@ -31,6 +31,12 @@ export function levelServer(
     partial: false,
     /** What a refusing hook says, as the real route's detail carries it. */
     reason: '',
+    /** Never ask, kept only with Autopilot, as the real route keeps it. */
+    neverAsk: false,
+    /** The next save answers when this settles. */
+    saving: null as Promise<void> | null,
+    /** Saves are refused as busy, as when another save holds the lock: nothing changes. */
+    busy: false,
     reset(level: Level) {
       server.committed = level;
     },
@@ -38,9 +44,20 @@ export function levelServer(
   const effective = () => limitedLevel(server.committed, server.working);
   const fetch = vi.fn(async (path: string, init?: RequestInit) => {
     if (path === '/api/level') {
-      const { level } = JSON.parse(String(init?.body)) as { level: Level };
+      const sent = JSON.parse(String(init?.body)) as { level: Level; neverAsk?: boolean };
+      const { level } = sent;
+      const hold = server.saving;
+      server.saving = null;
+      if (hold) await hold;
+      if (server.busy)
+        return Response.json(
+          { ok: false, detail: 'Another save is running. Wait for it to finish.' },
+          { status: 409 },
+        );
       // Like levelRoute: the draft is written first, then committed unless refused.
       server.working = level;
+      if (sent.neverAsk !== undefined || level !== 'auto')
+        server.neverAsk = level === 'auto' && !!sent.neverAsk;
       if (server.refuse && server.reason)
         return Response.json(
           {
@@ -81,7 +98,11 @@ export function levelServer(
       ...(server.plan ? { plan: loopFacts().plan } : {}),
       ...(rights ? { viewer: { name: 'Rae', role: 'reviewer', rights } } : {}),
       ...(server.fields && reads
-        ? { committedLevel: server.committed, effectiveLevel: effective() }
+        ? {
+            committedLevel: server.committed,
+            effectiveLevel: effective(),
+            ...(server.neverAsk && { neverAsk: true }),
+          }
         : {}),
     };
     const hold = server.stall;

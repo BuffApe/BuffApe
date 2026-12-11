@@ -38,7 +38,7 @@ describe('the loop uses the destination page chat', () => {
     'sends only the rendered button words in %s, before going to the destination',
     async (locale) => {
       const f = await mount(locale);
-      const next = screen.getByRole('button', {
+      const next = await screen.findByRole('button', {
         name: locale === 'en' ? 'Looks right. Make the plan' : 'Est\u00e1 bien. Haz el plan',
       });
       const briefWords = next.textContent;
@@ -67,7 +67,7 @@ describe('the loop uses the destination page chat', () => {
 
   it('shares chat creation across double presses and before summaries arrive', async () => {
     const f = await mount('en', false);
-    const button = screen.getByRole('button', { name: 'Looks right. Make the plan' });
+    const button = await screen.findByRole('button', { name: 'Looks right. Make the plan' });
     await settle(async () => {
       fireEvent.click(button);
       fireEvent.click(button);
@@ -75,7 +75,7 @@ describe('the loop uses the destination page chat', () => {
     await waitFor(() => expect(sent(f)).toHaveLength(2));
     expect(f.chats.size).toBe(1);
     fireEvent.click(screen.getByRole('button', { name: /Brief$/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'Looks right. Make the plan' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Looks right. Make the plan' }));
     await waitFor(() => expect(sent(f)).toHaveLength(3));
     expect(f.chats.size).toBe(1);
     f.unmount();
@@ -117,7 +117,7 @@ describe('the loop uses the destination page chat', () => {
     expect(screen.queryByRole('button', { name: 'Next step' })).toBeNull();
     expect(screen.queryByText(/Step 1 of 0/)).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: /Journeys/ }));
-    fireEvent.click(screen.getByRole('button', { name: label }));
+    fireEvent.click(await screen.findByRole('button', { name: label }));
     await waitFor(() => expect(sent(f)).toEqual([label]));
     expect([...f.chats.values()][0]).toMatchObject({ page: 'structure', work: 'planning' });
     f.unmount();

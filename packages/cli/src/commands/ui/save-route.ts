@@ -6,6 +6,7 @@ import { VersionRefusal } from '../prototype/versions.ts';
 import { autoDeclarations } from './autopilot-declarations.ts';
 import { AutoAsk } from './autopilot-person.ts';
 import { autoProtection } from './autopilot-protection.ts';
+import { forgetStudioWrite, noteStudioWrite, studioExpected } from './chat/acp-hold.ts';
 import { requestRefusal } from './host.ts';
 import { HostSaveRefusal, type SaveSource } from './host-save.ts';
 import { factsChanged, mergeEvent } from './merge-events.ts';
@@ -20,21 +21,12 @@ import { changedFiles, saveSelection } from './save-files.ts';
 import { approvalGit, type Git, gitFor } from './save-git.ts';
 import { type AutomaticSave, absentRef, guard } from './save-guard.ts';
 import { linkedSaveReply } from './save-linked-snapshot.ts';
-import { names, t } from './save-messages.ts';
+import { t } from './save-messages.ts';
 import { savePathReason } from './save-paths.ts';
 import { SaveRefusal } from './save-protection.ts';
 import { prepareRecord } from './save-record.ts';
 
 export { planningSaveFiles } from './save-files.ts';
-
-function otherMessage(other: string[]): string {
-  return other.length
-    ? t('ui.save.other', {
-        count: other.length,
-        files: names(other),
-      })
-    : '';
-}
 
 function commitStep(
   root: string,
@@ -101,12 +93,8 @@ async function saveStep(
       files.length || (reviewed && (changed.length || ('fingerprint' in body && body.fingerprint)))
         ? await commitStep(root, git, body, head, files, automatic, options)
         : { ok: true, files: [], detail: t('ui.save.empty') };
-    return {
-      ...result,
-      ...(reviewed ? { candidates, kinds, earlierSnapshots } : {}),
-      other,
-      detail: [result.detail, otherMessage(other)].filter(Boolean).join('\n'),
-    };
+    // `detail` is the save's own reason; each client words the files outside it from `other`.
+    return { ...result, ...(reviewed ? { candidates, kinds, earlierSnapshots } : {}), other };
   } catch (error) {
     if (error instanceof HostSaveRefusal) return error.result();
     if (error instanceof VersionRefusal) return { ok: false, detail: error.message };
@@ -135,9 +123,11 @@ export async function studioSave(
   body: SaveBody,
   viewer?: Viewer,
   automatic?: AutomaticSave,
-  options: SaveOptions = {},
+  /** `write`: the working file's change, made inside the save lock, so a busy save makes none. */
+  { write, ...options }: SaveOptions & { write?: () => Promise<void> } = {},
 ) {
   return withStudioSave(root, async () => {
+    await write?.();
     const result =
       body.step === 'build' && body.change
         ? body.files || body.fingerprint
@@ -189,6 +179,7 @@ export async function saveApprovalRecord<T>(
   saving.add(root);
   const step = file === 'plan/places.json' ? 'places-approval' : 'prototype-approval';
   let before: Buffer | undefined;
+  let expected: ReturnType<typeof studioExpected>;
   let saved = false;
   let preparedBytes = false;
   try {
@@ -200,6 +191,8 @@ export async function saveApprovalRecord<T>(
       const prefix = (await git(['rev-parse', '--show-prefix'])).trim();
       await autoProtection(root, [`${prefix}${file}`]);
     }
+    // What an open ACP turn's check expects there, before this save records its own write.
+    expected = studioExpected(root, join(root, file));
     const prepared = await prepareRecord(root, file, approve, source, step, beforePublish, head);
     const { record, approved, authorized } = prepared;
     before = prepared.before;
@@ -227,7 +220,11 @@ export async function saveApprovalRecord<T>(
   } finally {
     try {
       if (!saved && preparedBytes) {
-        if (before) await writeFile(join(root, file), before);
+        // Back as the turn's check expects it; not known: as it was, left to the check.
+        const bytes = expected && expected !== 'unknown' ? expected.bytes : before;
+        if (expected === 'unknown') forgetStudioWrite(root, join(root, file));
+        else noteStudioWrite(join(root, file), bytes);
+        if (bytes) await writeFile(join(root, file), bytes);
         else await rm(join(root, file), { force: true });
       }
     } finally {

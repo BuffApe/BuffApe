@@ -202,6 +202,43 @@ describe.each(['en', 'es'])('FU35 served review (%s)', (locale) => {
       expect(hook.completed).toHaveBeenCalledOnce();
     },
   );
+  it('names the changed files a planning save left out under its reason, in its own words', async () => {
+    const actions = studioActions(vi.fn());
+    const save = vi.spyOn(actions, 'save');
+    const hook = renderHook(() => useReviewedSave(actions, 'brief', 'brief:1'), {
+      wrapper: Wrapper,
+    });
+    const other = ['scratch/notes.md', 'scripts/local.ts'];
+    // The server answers its reason and the files outside the save apart.
+    save.mockResolvedValueOnce({
+      ok: false,
+      commit: 'exists',
+      files: ['plan/brief.md'],
+      other,
+      detail: 'Recover the index',
+    });
+    await act(async () => hook.result.current.start());
+    expect(hook.result.current.review).toMatchObject({ phase: 'recovery', leftOut: other });
+    const ui = render(<ReviewedSaveView save={requiredReview(hook.result.current.review)} />, {
+      wrapper: Wrapper,
+    });
+    expect(screen.getByText('Recover the index')).toBeTruthy();
+    expect(screen.getByText(t('studio.loop.proto.save.other', { count: 2 }))).toBeTruthy();
+    for (const file of other) expect(screen.getByText(file, { selector: 'li' })).toBeTruthy();
+    ui.unmount();
+    // A refused save names its left-out files too; the studio's own failure names none.
+    save.mockResolvedValueOnce({ ok: false, other: other.slice(0, 1), detail: 'Hook refused' });
+    await act(async () => hook.result.current.review?.reload());
+    expect(hook.result.current.review).toMatchObject({
+      phase: 'unknown',
+      detail: 'Hook refused',
+      leftOut: other.slice(0, 1),
+    });
+    save.mockRejectedValueOnce(new Error('offline'));
+    await act(async () => hook.result.current.review?.reload());
+    expect(hook.result.current.review?.detail).toBe(t('studio.save.failed'));
+    expect(hook.result.current.review?.leftOut).toBeUndefined();
+  });
   it('names no step in the recovery note: Prototype approval and Brand both read it', () => {
     for (const lang of ['en', 'es']) {
       const note = createI18n({ catalogs: [studioCatalog], locale: lang })

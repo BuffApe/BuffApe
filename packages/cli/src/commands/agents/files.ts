@@ -19,8 +19,21 @@ export const OPENCODE_SETTINGS = 'opencode.json';
 export const CODEX_SETTINGS = '.codex/config.toml';
 export const CODEX_EXAMPLE_RULES = '# Ape test example rules: ';
 export const CODE_OWNERS = '.github/CODEOWNERS';
-/** Claude Code's MCP servers (`ape mcp`), which ape gives Codex and OpenCode too. */
+/**
+ * Claude Code's MCP servers (`ape mcp`), which ape gives the other agents too. GitHub Copilot CLI
+ * reads this file as it is (`mcpServers`, `command` and `args`; its `tools` default to all).
+ */
 export const MCP_SERVERS = '.mcp.json';
+/** Gemini CLI's project settings: `mcpServers`, its other keys kept. */
+export const GEMINI_SETTINGS = '.gemini/settings.json';
+/** Antigravity's workspace MCP servers (`mcpServers`; antigravity.google/docs/mcp). */
+export const ANTIGRAVITY_MCP = '.agents/mcp_config.json';
+/** Cursor's project MCP servers (`mcpServers`, each `type: "stdio"`; Cursor's MCP docs). */
+export const CURSOR_MCP = '.cursor/mcp.json';
+/** Kiro's workspace MCP servers (`mcpServers`; kiro.dev/docs/mcp/configuration). */
+export const KIRO_MCP = '.kiro/settings/mcp.json';
+/** The agents' own MCP files that hold `mcpServers` in .mcp.json's shape, as each one reads it. */
+const MCP_FILES = [GEMINI_SETTINGS, ANTIGRAVITY_MCP, CURSOR_MCP, KIRO_MCP];
 
 type Server = { command: string; args?: string[] };
 
@@ -36,6 +49,7 @@ export const WRITTEN = [
   CLAUDE_SETTINGS,
   OPENCODE_SETTINGS,
   CODEX_SETTINGS,
+  ...MCP_FILES,
   CODE_OWNERS,
   `${CONTAINER_DIR}/compose.yml`,
   `${CONTAINER_DIR}/Dockerfile`,
@@ -117,6 +131,18 @@ ${[...globs].map((g) => `${JSON.stringify(g)} = "deny"`).join('\n')}
 ${codexServers(servers)}`;
 }
 
+/** `.mcp.json`'s servers in each agent's own MCP file, the file's other keys kept. */
+function mcpFiles(repo: Repository, servers: Record<string, Server>): Record<string, string> {
+  const files: Record<string, string> = {};
+  for (const path of MCP_FILES) {
+    const local: Json = {};
+    for (const [name, { command, args = [] }] of Object.entries(servers))
+      local[name] = path === CURSOR_MCP ? { type: 'stdio', command, args } : { command, args };
+    files[path] = withKey(repo.read(path), ['mcpServers'], local);
+  }
+  return files;
+}
+
 function codeOwners(list: AgentLimits, config: string): string {
   const owners = list.owners.join(' ');
   const none = owners ? '' : '# No owners yet: name them in the agents list (owners).\n';
@@ -151,6 +177,7 @@ export function agentFiles(list: AgentLimits, repo: Repository): Record<string, 
     ),
     [OPENCODE_SETTINGS]: openCodeFile,
     [CODEX_SETTINGS]: codexSettings(list.hidden, servers),
+    ...mcpFiles(repo, servers),
     [CODE_OWNERS]: codeOwners(list, repo.config),
     [`${CONTAINER_DIR}/compose.yml`]: composeFile(),
     [`${CONTAINER_DIR}/Dockerfile`]: dockerfile(repo.pnpm),

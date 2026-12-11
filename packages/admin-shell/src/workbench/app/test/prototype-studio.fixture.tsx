@@ -68,7 +68,7 @@ function Fixture() {
         send: async () => false,
         newChat: async () => undefined,
         stop: async () => undefined,
-        setAgents: () => {},
+        setAgents: async () => true,
         merge: async () => {},
         removeWorktree: async () => {},
       }) satisfies StudioActions,

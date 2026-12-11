@@ -3,6 +3,7 @@ import { useT } from '@buffcore/i18n/react';
 import { Banner } from '../../../components/Banner.tsx';
 import { Button } from '../../../components/Button.tsx';
 import { monoText } from '../../../components/styles.ts';
+import { agentLabel } from '../../app/agents.ts';
 import { choiceForViewer } from '../../app/choice-person.ts';
 
 /** Saved studio facts in, UI out. Undo is text to copy; there is no revert action. */
@@ -32,7 +33,7 @@ export function AutoChoices({
             tone="success"
             title={t(
               choiceForViewer(choice.by, viewer) ? 'studio.auto.chosen' : 'studio.auto.chosenFor',
-              { agent: choice.agent, by: choice.by },
+              { agent: agentLabel(choice.agent), by: choice.by },
             )}
           >
             {choice.revert ? (

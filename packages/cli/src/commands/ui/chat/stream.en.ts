@@ -23,6 +23,7 @@ export const en = {
   'chat.lines.askAlways': 'Always allowed in this step: {command}',
   'chat.lines.askRefused': 'Not allowed: {command}',
   'chat.lines.askEnded': 'Nobody answered, so this did not run: {command}',
+  'chat.ask.switchMode': 'Switch to mode: {mode}',
   'chat.ask.none': 'The agent isn’t waiting for this answer any more.',
   'chat.ask.onceOnly': 'This one can only be allowed once.',
   'chat.allow.none': 'This message asks for no folder.',
@@ -44,4 +45,11 @@ export const en = {
   'chat.lines.codexIdle':
     'Codex was still waiting to start after {time}. The studio asked it to stop.',
   'chat.lines.count': '{count, plural, one {# call refused} other {# calls refused}}',
+  'chat.lines.undone': 'Undone after this turn: {paths}{more, plural, =0 {} other { and # more}}',
+  'chat.lines.changedOutside':
+    'Changed outside this work during the turn: {paths}{more, plural, =0 {} other { and # more}}',
+  'chat.lines.checkRefused':
+    'Left for a person, since the check could not safely write past it: {paths}{more, plural, =0 {} other { and # more}}',
+  'chat.lines.checkUnfinished':
+    'The check could not finish, so this turn failed: {paths}{more, plural, =0 {} other { and # more}}',
 };

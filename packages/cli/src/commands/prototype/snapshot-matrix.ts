@@ -10,7 +10,8 @@ import { lookKey, photographed } from './snapshot-themes.ts';
 /**
  * `floor`: the product's theme (the first starter when it names none), light and dark, its first
  * language and the pseudo-locales that stand in for the others (`floorLocales`), plus, for the scenes
- * it reaches, each language whose catalog changed. `full`: every theme, mode, language and pseudo-locale.
+ * it reaches, each language whose catalog changed. `full`: the floor, and every theme and mode in the
+ * first language, the pseudo-locales and a sample of the others (`fullLocales`), never every language.
  */
 export type Matrix = 'floor' | 'full';
 /** Why: the default, the `--full` switch, or a shared input changed since the last full report. */
@@ -22,11 +23,13 @@ export interface MatrixRun {
   looks: readonly Theme[];
   product: string;
   locales: readonly string[];
-  /** Unset: the full matrix (a caller that names none keeps what every run drew before). */
+  /** Unset: the full matrix. */
   matrix?: Matrix | undefined;
+  /** The commit a full run's sample of languages is picked by. */
+  commit?: string | undefined;
   /** The selector's added looks (S3c), by scene: drawn on top of the floor, never in its place. */
   extraLooks?: ReadonlyMap<string, ReadonlySet<string>> | undefined;
-  /** The floor's added languages, by scene: those whose catalog changed since the last report. */
+  /** The added languages, by scene: those whose catalog changed since the last report. */
   changedLocales?: ReadonlyMap<string, ReadonlySet<string>> | undefined;
 }
 
@@ -39,6 +42,22 @@ const isCjk = (locale: string) => CJK.has(baseLanguage(locale));
 export function runLocales(locales: readonly string[]): string[] {
   const cjk = locales.some((locale) => !isPseudo(locale) && isCjk(locale));
   return [...new Set([...locales, ...PSEUDO_LOCALES, ...(cjk ? [CJK_PSEUDO_LOCALE] : [])])];
+}
+
+/** How many languages beyond the first a full run draws in every theme and mode. */
+const FULL_SAMPLE = 2;
+
+/**
+ * A full run's languages: the first, every pseudo-locale, and two more of the product's, picked by
+ * the commit, so that over many commits each is drawn and a run never grows with their number.
+ */
+export function fullLocales(locales: readonly string[], commit = ''): string[] {
+  const own = locales.filter((locale) => !isPseudo(locale));
+  const others = own.slice(1);
+  const at = (Number.parseInt(commit.slice(0, 7), 16) || 0) % (others.length || 1);
+  const sample = [...others, ...others].slice(at, at + FULL_SAMPLE);
+  const kept = new Set([...own.slice(0, 1), ...sample, ...locales.filter(isPseudo)]);
+  return locales.filter((locale) => kept.has(locale));
 }
 
 /**
@@ -67,24 +86,37 @@ const every = (themes: readonly Theme[], locales: readonly string[], floor: bool
       .flatMap((mode) => locales.map((locale) => ({ theme, mode, locale }))),
   );
 
+/** Every look there is: what the selector may pick from. */
+export const allLooks = (run: MatrixRun): Look[] => every(run.looks, run.locales, false);
+
 /**
- * The looks a scene is drawn and checked in, in order: theme, then mode, then language. In the
- * floor, a scene also draws the languages whose catalog changed for it and the looks the selector
- * added for it, in the full matrix's order.
+ * The looks a scene is drawn and checked in, in order: theme, then mode, then language. Always the
+ * floor, with the languages whose catalog changed for the scene; the floor run adds the looks the
+ * selector picked, the full one every theme and mode in its sample of languages.
  */
 export function drawnLooks(run: MatrixRun, scene?: string): Look[] {
-  if (run.matrix !== 'floor') return every(run.looks, run.locales, false);
   const own = run.looks.find((theme) => theme.key === run.product) ?? run.looks[0];
   const changed = scene === undefined ? undefined : run.changedLocales?.get(scene);
   const languages = new Set([...floorLocales(run.locales), ...(changed ?? [])]);
   const locales = run.locales.filter((locale) => languages.has(locale));
-  const floor = every(own ? [own] : [], locales, true);
-  const extra = scene === undefined ? undefined : run.extraLooks?.get(scene);
-  if (!extra?.size) return floor;
-  const drawn = new Set(floor.map(lookName));
-  return every(run.looks, run.locales, false).filter(
-    (look) => drawn.has(lookName(look)) || extra.has(lookName(look)),
-  );
+  const floor = every(own ? [own] : [], locales, true).map(lookName);
+  const more =
+    run.matrix === 'floor'
+      ? [...((scene === undefined ? undefined : run.extraLooks?.get(scene)) ?? [])]
+      : every(run.looks, fullLocales(run.locales, run.commit), false).map(lookName);
+  const wanted = new Set([...floor, ...more]);
+  return allLooks(run).filter((look) => wanted.has(lookName(look)));
+}
+
+/**
+ * The product's languages a scene drawn in the full matrix was not drawn in, kept on its report
+ * entry (and so on every copy of it), so a sample never reads as every language.
+ */
+export function leftOut(run: MatrixRun, scene: string) {
+  if (run.matrix === 'floor') return {};
+  const drawn = new Set(drawnLooks(run, scene).map((look) => look.locale));
+  const languagesNotDrawn = run.locales.filter((locale) => !drawn.has(locale));
+  return languagesNotDrawn.length ? { languagesNotDrawn } : {};
 }
 
 /** Whether a scene drawn in `had` covers a run that draws `wants` (an older report's scene: full). */
@@ -113,13 +145,13 @@ export function runMatrix(
   root?: string,
   commit?: string,
 ) {
-  const ancestor = full || !root || !commit ? undefined : findAncestor(root, commit)?.report;
+  const ancestor = !root || !commit ? undefined : findAncestor(root, commit)?.report;
   const { matrix, reason } = chooseMatrix(full, parts, ancestor);
   return {
     matrix,
     matrixReason: reason,
     fullInputs: matrix === 'full' ? parts : ancestor?.fullInputs,
-    /** The last report's source commit: a floor run draws the languages changed since. */
+    /** The last report's source commit: a run draws the languages changed since. */
     base: ancestor?.commit,
   };
 }

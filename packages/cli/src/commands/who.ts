@@ -2,6 +2,7 @@ import { type AgentChoice, type AgentsFile, WORK, type Work } from '@buffcore/co
 import { createI18n } from '@buffcore/i18n';
 import { Argument, type Command, Option } from 'commander';
 import { findRoot } from '../project.ts';
+import { agentName } from './agent-names.ts';
 import { agentFor, committedOverrides, readAgentsFile } from './agents-file.ts';
 import { mainAgentsFile } from './agents-main-file.ts';
 import { findAgents } from './ui/chat/find.ts';
@@ -133,7 +134,9 @@ function printWords(result: Awaited<ReturnType<typeof whoResult>>): void {
     );
     if (choice.notice) console.log(choice.notice);
     if (choice.tookOver)
-      console.log(t('who.takeover', { agent: choice.agent, asked: choice.asked }));
+      console.log(
+        t('who.takeover', { agent: agentName(choice.agent), asked: agentName(choice.asked ?? '') }),
+      );
     if (choice.sameAsCoder) console.log(t('who.warning'));
   }
   for (const found of result.found) {

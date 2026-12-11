@@ -6,12 +6,10 @@ import { useT } from '@buffcore/i18n/react';
 import { Badge } from '../../../components/Badge.tsx';
 import { Banner } from '../../../components/Banner.tsx';
 import { Icon } from '../../../components/Icon.tsx';
-import { bodyText, captionText, monoText, panelSurface } from '../../../components/styles.ts';
-import { BesideSave, type FreshLook, freshShown } from './FreshLookPanel.tsx';
+import { bodyText, captionText, panelSurface } from '../../../components/styles.ts';
 import { ReasonButton } from './ReasonButton.tsx';
 import { ReviewedSaveView } from './ReviewedSave.tsx';
-import { fileList, fileSummary } from './ReviewedSaveFiles.tsx';
-import { savePathLabel } from './save-path-label.ts';
+import { FileNames } from './ReviewedSaveFiles.tsx';
 import type { ReviewedSave } from './useReviewedSave.ts';
 
 export interface StepSave {
@@ -37,27 +35,6 @@ export interface StepDraft {
   why?: string;
   writing?: boolean;
   error?: string;
-  /** A fresh agent's findings, beside Save (and beside the saved step on Autopilot). */
-  fresh?: FreshLook;
-}
-
-/** Every path in the review card's collapsed, scrolling list; the summary says what they are. */
-export function FileNames({ files, summary }: { files: readonly string[]; summary?: string }) {
-  const t = useT();
-  return (
-    <details>
-      <summary style={fileSummary}>
-        {summary ?? t('studio.save.proposedCount', { count: files.length })}
-      </summary>
-      <ul aria-label={t('studio.loop.planning.save.files')} style={fileList}>
-        {files.map((file) => (
-          <li key={file} translate="no" style={{ ...monoText, color: 'var(--text-body)' }}>
-            {savePathLabel(file)}
-          </li>
-        ))}
-      </ul>
-    </details>
-  );
 }
 
 export function SaveStep({
@@ -188,7 +165,7 @@ export function StepNotes({ draft, agent }: { draft: StepDraft; agent: string })
   return (
     <>
       {draft.writing && <WritingNote agent={agent} />}
-      {freshShown(draft.fresh) ? <BesideSave look={draft.fresh} save={save} /> : save}
+      {save}
       {draft.error && <Banner tone="error">{draft.error}</Banner>}
     </>
   );

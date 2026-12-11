@@ -1,21 +1,11 @@
-import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { promisify } from 'node:util';
 import { changeNeedsPrototype } from '@buffcore/contracts/workbench';
 import { readChange } from './change-file.ts';
+import { hostGit } from './safe-git.ts';
 
-const exec = promisify(execFile);
 const git = async (root: string, args: string[]) =>
-  (
-    await exec('git', ['--no-optional-locks', ...args], {
-      cwd: root,
-      encoding: 'utf8',
-      env: { ...process.env, GIT_NO_REPLACE_OBJECTS: '1' },
-      maxBuffer: 32 * 1024 * 1024,
-      windowsHide: true,
-    })
-  ).stdout;
+  (await hostGit(root, args, { maxBuffer: 32 * 1024 * 1024 })).toString();
 const MAIN = 'refs/heads/main';
 const CHANGE_FILE = /^plan\/changes\/(C-\d{3,})-[^/]*\.md$/;
 const VERSIONS = /^prototype\/versions\/(C-\d{3,})\.json$/;

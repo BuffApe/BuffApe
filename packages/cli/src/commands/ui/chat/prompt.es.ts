@@ -56,6 +56,16 @@ export const es = {
   'chat.imagesUnavailable': '{agent} no recibió las imágenes porque su CLI no admite imágenes.',
   'chat.title': 'Nuevo chat',
   'chat.takeover': '{agent} reemplazó a {asked}.',
+  'chat.notAdded':
+    '{agent} no está añadido en main. Añádelo en la página de agentes y guarda el archivo de agentes, luego inténtalo de nuevo.',
+  'chat.unverified':
+    'El archivo de agentes de main no coincidió con sus objetos de git, así que no concede nada y el agente no empezó.',
+  'chat.checkUnfinished':
+    'La revisión tras el turno de un agente no pudo terminar, así que este producto no concede nada a los agentes hasta que una persona lo mire. Revisa sus archivos y su historial de git, luego reinicia el estudio.',
+  'chat.noteFailed':
+    'El estudio no pudo anotar los archivos del producto antes del turno, así que no empezó.',
+  'chat.turnOpen':
+    'Hay otro turno de agente en curso en este proyecto. Envía esto de nuevo cuando termine.',
   'chat.unavailable': '{agent} no está listo. Revisa su instalación e inicio de sesión.',
   'chat.failed': 'El turno del agente falló. Revisa la CLI e inténtalo de nuevo.',
   'chat.stoppedError': 'El agente se detuvo: {error}',
@@ -95,6 +105,10 @@ export const es = {
   'chat.imagePath':
     'Codex no puede usar esta imagen: su ruta contiene una coma. Mueve el producto a una carpeta sin comas.',
   'chat.missing': 'No se encontró el chat.',
+  'chat.chosenNone': 'No hay elecciones que conservar.',
+  'chat.chosenChanged': 'Las elecciones del agente cambiaron desde que las viste. Mira las nuevas.',
+  'chat.chosenRunning':
+    'El agente todavía está trabajando. Conserva sus elecciones cuando termine.',
   'chat.busy':
     'El agente sigue trabajando en esto. Tus palabras se conservan; envíalas cuando termine.',
   'chat.studioBusy':

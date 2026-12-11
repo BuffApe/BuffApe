@@ -37,6 +37,10 @@ kernel-packages.test.ts @buffape/maintainers
 /.claude/settings.json @buffape/maintainers
 /opencode.json @buffape/maintainers
 /.codex/config.toml @buffape/maintainers
+/.gemini/settings.json @buffape/maintainers
+/.agents/mcp_config.json @buffape/maintainers
+/.cursor/mcp.json @buffape/maintainers
+/.kiro/settings/mcp.json @buffape/maintainers
 /.github/CODEOWNERS @buffape/maintainers
 /infra/agent/compose.yml @buffape/maintainers
 /infra/agent/Dockerfile @buffape/maintainers

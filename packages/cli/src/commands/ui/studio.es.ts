@@ -27,6 +27,8 @@ export const es = {
   'ui.theme.label': 'label: debe ser una sola línea de texto',
   'ui.theme.allow':
     'allow: el tema de un anfitrión solo puede apartar las comprobaciones propias del estudio (control-edges, status-words)',
+  'ui.gitBusy':
+    'Git está ocupado: el turno de un agente cambió los ajustes de git, y la revisión tras el turno los restaurará. Inténtalo de nuevo cuando termine el turno.',
   'ui.request.invalid': 'El estudio no admite esta solicitud.',
   'ui.address.local': 'Solo la dirección de este equipo abre el estudio.',
   'ui.studio': 'Abrir el estudio con datos reales (vista previa)',

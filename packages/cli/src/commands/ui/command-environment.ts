@@ -1,15 +1,13 @@
-import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { parseEnv } from 'node:util';
-import { hostGit } from '../safe-git.ts';
+import { hostGit, hostGitSync } from '../safe-git.ts';
 import { t } from './command-environment.en.ts';
 import { publicShellSetting } from './public-shell.ts';
 import { redactOutput } from './redacted-stream.ts';
 import { linkedWorktree, worktreeEnvironment } from './worktree-environment.ts';
 
-const git = (root: string, args: string[]) =>
-  execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: 'pipe', windowsHide: true });
+const git = (root: string, args: string[]) => hostGitSync(root, args);
 
 /** The product path in Git's primary checkout or a named branch, with its monorepo offset. */
 export function checkoutRoot(root: string, branch?: string): string {

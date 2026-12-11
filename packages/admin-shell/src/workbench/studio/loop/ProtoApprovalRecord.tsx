@@ -6,6 +6,7 @@ import { Chip } from '../../../components/Chip.tsx';
 import { KV } from '../../../components/KV.tsx';
 import { Panel } from '../../../components/Panel.tsx';
 import { bodyText, captionText, monoText } from '../../../components/styles.ts';
+import { agentLabel } from '../../app/agents.ts';
 import { Path, row, Seal } from './parts.tsx';
 import type { ProtoSample } from './types.ts';
 
@@ -84,7 +85,7 @@ function approvalItems(proto: ProtoSample, locale: string, t: ReturnType<typeof 
             })
           : a.agent
             ? t(a.forYou === true ? 'studio.auto.chosen' : 'studio.auto.chosenFor', {
-                agent: a.agent,
+                agent: agentLabel(a.agent),
                 by: a.by,
               })
             : a.by}

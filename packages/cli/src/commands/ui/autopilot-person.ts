@@ -1,6 +1,6 @@
-import { execFileSync } from 'node:child_process';
 import type { Right } from '@buffcore/contracts/workbench';
 import { createI18n } from '@buffcore/i18n';
+import { hostGitSync } from '../safe-git.ts';
 import { en } from './autopilot.en.ts';
 import { es } from './autopilot.es.ts';
 import { personForTurn, type TurnPerson } from './chat/person.ts';
@@ -20,12 +20,7 @@ export function autoPerson(root: string, source: TurnPerson | undefined, right: 
     throw new AutoAsk(autoT('auto.right', { right }));
   const by = person.hosted
     ? (viewer.email ?? viewer.name)
-    : execFileSync('git', ['config', 'user.email'], {
-        cwd: root,
-        encoding: 'utf8',
-        stdio: 'pipe',
-        windowsHide: true,
-      }).trim();
+    : hostGitSync(root, ['config', 'user.email']).trim();
   if (!by.trim()) throw new AutoAsk(autoT('auto.identity'));
   return {
     by,

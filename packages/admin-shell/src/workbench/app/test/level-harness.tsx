@@ -32,12 +32,15 @@ export function levelHarness(locale: string) {
     fireEvent.click(await screen.findByRole('button', { name: barName }));
     return screen.getByRole('dialog');
   };
+  // The selected level is the pressed row ("Reading…" when none is); the levels in effect and saved
+  // are in the sheet's Details.
   const row = (dialog: HTMLElement, kind: string) =>
-    dialog.querySelector(`[data-level="${kind}"] strong`)?.textContent;
+    kind === 'proposed'
+      ? (dialog.querySelector('[aria-pressed="true"]')?.getAttribute('aria-label') ??
+        t('studio.level.unknown'))
+      : dialog.querySelector(`[data-level="${kind}"] strong`)?.textContent;
   const bar = () => document.querySelector('button[aria-haspopup="dialog"]')?.textContent ?? '';
   const door = () =>
     screen.queryAllByRole('img', { name: t('studio.level.autoDoor'), hidden: true });
-  const seals = (dialog: HTMLElement) =>
-    [...dialog.querySelectorAll('[data-design-seal]')].map((el) => el.textContent);
-  return { t, mount, openSheet, row, bar, barName, door, seals };
+  return { t, mount, openSheet, row, bar, barName, door };
 }

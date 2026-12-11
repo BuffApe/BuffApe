@@ -1,5 +1,6 @@
 import { execFile } from 'node:child_process';
 import type { Viewer } from '@buffcore/contracts/workbench';
+import { checkHeld } from '../git-safety.ts';
 import { gitBinary, hostGitArgs, hostGitEnv } from '../safe-git.ts';
 import { stopTree } from './runner.ts';
 export type Git = (
@@ -16,6 +17,7 @@ export function gitFor(
 ): Git {
   return (args, index, input, maxBuffer = 4 * 1024 * 1024) =>
     new Promise((resolve, reject) => {
+      checkHeld(root); // not while an agent's turn has git's settings changed (git-hold.ts)
       if (automatic && args[0] === 'diff' && args.includes('--name-only'))
         args = [...args, '--relative'];
       const literal =

@@ -82,7 +82,8 @@ export function wrappedScripts(words: string[], cap = Number.POSITIVE_INFINITY):
         .join(' ');
       shell = 'powershell';
     } else if (name === 'cmd') {
-      const flag = words.findIndex((value, at) => at > index && /^\/[ck]$/i.test(value));
+      // Git Bash writes `/c` as `//c`, or it would turn it into a path.
+      const flag = words.findIndex((value, at) => at > index && /^\/\/?[ck]$/i.test(value));
       if (flag > 0) {
         script = words.slice(flag + 1).join(' ');
         shell = 'cmd';

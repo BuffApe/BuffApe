@@ -1,6 +1,7 @@
 import {
   type Chat,
   chatIdSchema,
+  chosenKeepBody,
   newChatBody,
   sendBody,
   stopAnswer,
@@ -119,6 +120,7 @@ export function chatRoutes(engine: ChatEngine): UiRoute[] {
           mergeServer: request.mergeServer,
           mergeSignal: request.signal,
           locale: body.locale,
+          fromFresh: body.fresh,
         },
       );
       if (sent === null) return error(404, 'chat.missing');
@@ -127,6 +129,7 @@ export function chatRoutes(engine: ChatEngine): UiRoute[] {
       return { status: 409, body: { error: busy.message } };
     }),
     stopRoute(engine),
+    keepChosenRoute(engine),
     guarded(
       'POST',
       '/api/chats/:id/sources',
@@ -148,6 +151,25 @@ function commentsRoute(engine: ChatEngine): UiRoute {
     return accepted;
   });
   return { ...route, own: true };
+}
+
+/**
+ * The person keeps the choices the page showed them, named by their turn: refused while a turn
+ * runs, with none, or once a later turn replaced them. The body is read before the chat, so nothing
+ * awaits between reading the chat and saving it.
+ */
+function keepChosenRoute(engine: ChatEngine): UiRoute {
+  return guarded('POST', '/api/chats/:id/chosen/keep', async (request) => {
+    const { turn } = await parsedBody(request, chosenKeepBody);
+    const chat = engine.get(request.params.id as string);
+    if (!chat) return error(404, 'chat.missing');
+    if (chat.state === 'running' || holds(engine, chat.id)) return error(409, 'chat.chosenRunning');
+    if (!chat.chosen) return error(409, 'chat.chosenNone');
+    if (chat.chosen.turn !== turn) return error(409, 'chat.chosenChanged');
+    chat.chosen.kept = true;
+    engine.store.saveRetry(chat);
+    return { status: 200, body: { ok: true } };
+  });
 }
 
 function stopRoute(engine: ChatEngine): UiRoute {

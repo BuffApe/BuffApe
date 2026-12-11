@@ -5,24 +5,51 @@ import { stopTree } from '../runner.ts';
 import { endWaiting } from './ask-person.ts';
 import type { UnsavedTurn } from './change-save-turn.ts';
 import { watchCodexIdle } from './codex-idle.ts';
+import { endChosen } from './for-you-lines.ts';
 import { recordTurn } from './orphans.ts';
 import type { ChatAdapter } from './prompt.ts';
 import { type ChatStore, message } from './store.ts';
 import { type TurnResult, watchTurn } from './stream.ts';
 import { lineLocale, lineText } from './stream-text.ts';
+import { writtenFiles } from './turn-scenes.ts';
 import type { Active } from './turn-state.ts';
 
 export function recordTurnEnd(run: Active, failed: boolean, unsaved?: UnsavedTurn): void {
+  try {
+    recordEnd(run, failed, unsaved);
+  } finally {
+    // Findings Autopilot holds for this chat, this turn's own included, go once it lets go of it. A
+    // fix turn that failed or was stopped before editing any file gives its findings back.
+    const first = run.firstMessage ?? run.chat.messages.length;
+    const idle = (failed || run.stopped) && writtenFiles(run.chat, first).size === 0;
+    run.fresh?.ended?.(run.chat.id, { fromFresh: run.fromFresh === true, idle });
+  }
+}
+
+function recordEnd(run: Active, failed: boolean, unsaved?: UnsavedTurn): void {
   if (!run.launched || run.startedAt === undefined) return;
   const startedAt = run.startedAt;
   endTurn(run.chat, run.startedAt, run.firstMessage ?? 0, failed, unsaved, run.stopped === true);
   const end = run.chat.messages.at(-1)?.end;
   if (end && !failed && !run.stopped && run.scenes?.length) end.scenes = run.scenes;
-  endWaiting(run.chat, run.selection?.asked, failed || run.stopped === true);
+  // Autopilot's fix turn replaces the person's open questions only with questions of its own.
+  const asked = run.selection?.asked;
+  if (!run.keepQuestions || (asked && !failed && !run.stopped))
+    endWaiting(run.chat, asked, failed || run.stopped === true);
+  endChosen(
+    run.chat,
+    run.selection?.chosen,
+    run.selection?.record.id,
+    failed || run.stopped === true,
+  );
   // The turn may have edited files: the unsaved list the studio holds is from before it.
   factsChanged('unsaved');
   delete run.startedAt;
-  if (!failed && !run.stopped) run.fresh?.afterTurn(run.chat, run.firstMessage ?? 0, startedAt);
+  if (!failed && !run.stopped)
+    run.fresh?.afterTurn(run.chat, run.firstMessage ?? 0, startedAt, run.fromFresh === true, {
+      person: run.person,
+      locale: run.locale,
+    });
 }
 
 /** End facts come from the studio clock and stored calls, never agent usage or timing. */

@@ -429,17 +429,14 @@ describe('agent CLIs on this computer', () => {
   it('uses fixed version/status commands, returns every agent, and never starts unsupported CLIs', async () => {
     const start = fakeStart();
     const found = await discovery.findAgents(start);
-    expect(found.filter((a) => a.state === 'ready').map((a) => a.id)).toEqual([
-      'claude',
-      'codex',
-      'opencode',
+    // Twenty agents: an ACP agent is ready at any version when its row names no minimum.
+    expect(found).toHaveLength(AGENT_DEFS.length);
+    expect(found.slice(0, 3).map((a) => [a.id, a.state])).toEqual([
+      ['claude', 'ready'],
+      ['codex', 'ready'],
+      ['opencode', 'ready'],
     ]);
-    expect(found.filter((a) => a.state === 'soon').map((a) => a.id)).toEqual([
-      'antigravity',
-      'cursor',
-      'muse',
-      'grok',
-    ]);
+    expect(found.some((a) => a.state === 'soon')).toBe(false);
     expect(start.mock.calls.map(([s]) => s.args)).toEqual(
       expect.arrayContaining([
         ['exec', 'claude', '--version'],
@@ -449,7 +446,10 @@ describe('agent CLIs on this computer', () => {
         ['exec', 'opencode', '--version'],
       ]),
     );
-    expect(start).toHaveBeenCalledTimes(5);
+    const acp = AGENT_DEFS.filter(
+      (def) => def.acp && (!def.os || def.os.includes(process.platform)),
+    );
+    expect(start).toHaveBeenCalledTimes(5 + acp.length);
     for (const [spec] of start.mock.calls)
       expect(spec.args.every((word) => /^[a-z-]+$/.test(word))).toBe(true);
     expect(JSON.stringify(found)).not.toContain('private');
@@ -485,8 +485,10 @@ describe('agent CLIs on this computer', () => {
 
   it('does not start status for an old or unreadable version', async () => {
     const start = fakeStart((bin) => ({ output: bin === 'claude' ? '2.1.40' : 'unknown version' }));
-    expect((await discovery.findAgents(start)).every((agent) => agent.state === 'soon')).toBe(true);
-    expect(start).toHaveBeenCalledTimes(3);
+    const found = (await discovery.findAgents(start)).slice(0, 3);
+    expect(found.every((agent) => agent.state === 'old')).toBe(true);
+    // Version probes only: three direct agents and every ACP agent on this system, no status.
+    expect(start.mock.calls.every(([s]) => s.args[2] === '--version')).toBe(true);
   });
 
   it('accepts exact minimums, newer patches and newer majors', async () => {
@@ -524,7 +526,7 @@ describe('agent CLIs on this computer', () => {
       const result = discovery.findAgents(start);
       await vi.advanceTimersByTimeAsync(10_000);
       expect((await result).slice(0, 3).every((agent) => agent.state === 'signin')).toBe(true);
-      expect(start).toHaveBeenCalledTimes(3);
+      expect(start.mock.calls.every(([s]) => s.args[2] === '--version')).toBe(true);
     } finally {
       vi.useRealTimers();
     }
@@ -725,8 +727,8 @@ describe('ape who and MCP', () => {
       const log = vi.spyOn(console, 'log').mockImplementation(() => {});
       const notice =
         locale === 'en'
-          ? 'The model you chose belongs to codex, so claude used its own default.'
-          : 'El modelo que elegiste corresponde a codex, por eso claude usó su propio valor predeterminado.';
+          ? 'The model you chose belongs to Codex, so Claude Code used its own default.'
+          : 'El modelo que elegiste corresponde a Codex, por eso Claude Code usó su propio valor predeterminado.';
       await who('design', { json: true });
       expect(JSON.parse(String(log.mock.calls[0]?.[0])).choices.design).toMatchObject({
         agent: 'claude',
@@ -778,7 +780,10 @@ describe('ape who and MCP', () => {
       join(root, 'plan', 'agents.md'),
       ...(process.platform === 'win32' ? [join(codexHome, 'config.toml')] : []),
     ]);
-    expect(syncReads.mock.calls.map(([path]) => path)).toEqual([join(root, 'plan', 'agents.md')]);
+    // Git's own ref and link files, read for main's verified commit, are neither.
+    const gitFiles = /[\\/]\.git(?:[\\/]|$)/;
+    const read = syncReads.mock.calls.map(([path]) => String(path));
+    expect(read.filter((path) => !gitFiles.test(path))).toEqual([join(root, 'plan', 'agents.md')]);
     expect(JSON.stringify(result)).not.toContain(privateBody);
     expect(log).not.toHaveBeenCalled();
   });
@@ -811,12 +816,12 @@ describe('ape who and MCP', () => {
     vi.stubEnv('LC_ALL', 'en_US.UTF-8');
     await who(undefined, {});
     expect(log.mock.calls.flat().join('\n')).toMatch(
-      /took over from codex[\s\S]*Warning: validation/,
+      /took over from Codex[\s\S]*Warning: validation/,
     );
     log.mockClear();
     vi.stubEnv('LC_ALL', 'es_ES.UTF-8');
     await who(undefined, {});
-    expect(log.mock.calls.flat().join('\n')).toMatch(/reemplazó a codex[\s\S]*Aviso:/);
+    expect(log.mock.calls.flat().join('\n')).toMatch(/reemplazó a Codex[\s\S]*Aviso:/);
   });
 
   it('prints the missing-settings notice and discovery states without JSON', async () => {
@@ -826,7 +831,7 @@ describe('ape who and MCP', () => {
       { id: 'opencode', state: 'signin' },
       { id: 'muse', state: 'missing' },
       { id: 'grok', state: 'soon' },
-      { id: 'cursor', state: 'setup' },
+      { id: 'vibe', state: 'setup' },
     ]);
     const log = vi.spyOn(console, 'log').mockImplementation(() => {});
     vi.stubEnv('LC_ALL', 'en_US.UTF-8');
@@ -837,7 +842,7 @@ describe('ape who and MCP', () => {
     expect(text).toContain('opencode: sign in');
     expect(text).toContain('muse: not installed');
     expect(text).toContain('grok: not supported yet');
-    expect(text).toContain('cursor: needs setup');
+    expect(text).toContain('vibe: needs setup');
   });
 
   it('registers a validated optional work argument and the read-only MCP tool', async () => {

@@ -1,3 +1,4 @@
+import { GitBusy } from '../git-safety.ts';
 import { MAIN_REF } from '../main-ref.ts';
 import { autoT } from './autopilot-person.ts';
 import { ChatStore } from './chat/store.ts';
@@ -11,7 +12,9 @@ export interface AutomaticSave {
 }
 
 export function absentRef(error: unknown): string {
-  if ((error as NodeJS.ErrnoException).code === 'ETIMEDOUT') throw error;
+  // A held call (an agent's turn changed git's settings) says nothing about the ref.
+  if (error instanceof GitBusy || (error as NodeJS.ErrnoException).code === 'ETIMEDOUT')
+    throw error;
   return '';
 }
 

@@ -58,7 +58,7 @@ it.each([
   ['codex', '0.166.0', { effort: 'max' }, 'choices.codexMax'],
   ['codex', undefined, { effort: 'max' }, 'choices.versionUnknown'],
   ['opencode', '1.0.0', { model: 'saved-model' }, 'choices.noFlags'],
-  ['cursor', undefined, { effort: 'high' }, 'choices.noFlags'],
+  ['vibe', undefined, { effort: 'high' }, 'choices.noFlags'],
   ['claude', '2.1.41', { model: 'bad;command' }, 'choices.invalidModel'],
   ['codex', '0.167.0', { effort: 'ultra' }, 'choices.invalidEffort'],
 ] as const)('refuses %s %s %j with the previous choice', (agent, version, proposed, reason) => {

@@ -16,6 +16,7 @@ import later from '../later.zh.json' with { type: 'json' };
 import levels from '../levels.zh.json' with { type: 'json' };
 import loop from '../loop.zh.json' with { type: 'json' };
 import marks from '../marks.zh.json' with { type: 'json' };
+import one from '../one.zh.json' with { type: 'json' };
 import prototype from '../prototype.zh.json' with { type: 'json' };
 import questions from '../questions.zh.json' with { type: 'json' };
 import release from '../release.zh.json' with { type: 'json' };
@@ -44,6 +45,7 @@ const messages: Messages = {
   ...levels,
   ...loop,
   ...marks,
+  ...one,
   ...start,
   ...later,
   ...snapshot,

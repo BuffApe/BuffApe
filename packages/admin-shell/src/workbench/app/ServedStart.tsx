@@ -12,9 +12,10 @@ type Props = {
   actions: StudioActions;
   onStep?: (body: NewChat, text: string) => void;
   onLevel?: StudioActions['level'];
+  agentName?: string;
 };
 
-export function ServedStart({ state, actions, onStep, onLevel }: Props) {
+export function ServedStart({ state, actions, onStep, onLevel, agentName }: Props) {
   const t = useT();
   const levelChoice = useContext(LevelChoiceContext) ?? undefined;
   const { send } = usePlanningDraft({ state, actions, onStep, page: 'brief' });
@@ -25,6 +26,7 @@ export function ServedStart({ state, actions, onStep, onLevel }: Props) {
       level={levelChoice ? levelChoice.effective : state.effectiveLevel}
       levelChoice={levelChoice}
       onLevel={onLevel}
+      agentName={agentName}
       idea={files.idea}
       files={files.view}
       onStart={

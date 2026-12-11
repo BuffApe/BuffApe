@@ -69,9 +69,7 @@
   "studio.frame.seal.todo": "このステップは人が承認します",
   "studio.frame.seal.done": "承認済み",
   "studio.frame.seal.unknown": "このステップの承認者を読み込み中です。スタジオはまもなく再確認します",
-  "studio.frame.seal.legend": "常に人",
   "studio.frame.seal.key": "人が承認するステップ",
-  "studio.frame.seal.what": "開発：リリース、デプロイ、お金、本番での操作、指名承認。業務の自動化：子どもの安全、同意、プライバシー請求の承認、データの削除、プレイブックの上限を超える返金、セキュリティとアクセスの変更、コンテンツセットの公開、AI用途のプロファイルの公開やロールバック。",
   "studio.frame.seal.only": "承認が必要",
 
   "studio.frame.agent.default": "{name} · 既定",

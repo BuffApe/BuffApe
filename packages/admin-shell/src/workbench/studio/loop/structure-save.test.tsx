@@ -123,6 +123,7 @@ it('uses the same step decision for missing, clean, unsaved and invalid files', 
   expect(screen.getByRole('alert').textContent).toContain('Archive');
   expect(screen.queryByText('Saved')).toBeNull();
   expect(screen.getByText('Drafted')).toBeTruthy();
+  // Saving comes first; Next waits below it, saying why.
   expect(screen.getByRole('button', { name: 'Looks right. Make the prototype' })).toHaveProperty(
     'disabled',
     true,

@@ -149,7 +149,7 @@ it('marks the running Plan chat, never an unfinished Brief or global busy', () =
   expect(screen.getByRole('button', { name: 'Brief — Next' }).textContent).not.toContain(
     'Being written now',
   );
-  expect(screen.getByText(/is still writing this step/)).toBeTruthy();
+  expect(screen.getByText(/is writing this page/)).toBeTruthy();
   expect(screen.getByRole('heading', { name: 'Plan' })).toBeTruthy();
   expect(r.container.textContent).not.toContain('0 milestones');
 });
@@ -369,9 +369,12 @@ it('a writing step with an unreadable preview never invents a zero file count', 
   delete state.plan.unsaved;
   state.chats = [{ id: 'writing', title: 'brief', state: 'running', agent: 'claude' }];
   const r = served('brief', state);
-  expect(screen.getByRole('button', { name: 'Save this step' })).toHaveProperty('disabled', true);
-  expect(r.container.textContent).toContain('review and select');
+  // While the turn writes, the card says so and keeps Save for when it ends.
+  expect(screen.getByRole('region', { name: /is working$/ })).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Save this step' })).toBeNull();
   expect(r.container.textContent).not.toContain('0 files');
   r.rerender(r.view({ ...state, chats: [] }));
   expect(screen.getByRole('button', { name: 'Save this step' })).toHaveProperty('disabled', false);
+  expect(r.container.textContent).toContain('review and select');
+  expect(r.container.textContent).not.toContain('0 files');
 });

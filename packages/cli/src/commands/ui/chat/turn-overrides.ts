@@ -6,6 +6,7 @@ import {
   type FoundAgent,
 } from '@buffcore/contracts/workbench';
 import { createI18n, matchLocale } from '@buffcore/i18n';
+import { agentName } from '../../agent-names.ts';
 import { AGENT_DEFS } from './defs.ts';
 import { en } from './turn-overrides.en.ts';
 import { es } from './turn-overrides.es.ts';
@@ -26,8 +27,8 @@ const t = (key: string, values?: Record<string, string>) =>
 
 export function modelTakeoverNotice(agent: AgentId, asked: AgentId | undefined): string {
   return asked
-    ? t('overrides.takeoverModel', { asked, agent })
-    : t('overrides.modelUnavailable', { agent });
+    ? t('overrides.takeoverModel', { asked: agentName(asked), agent: agentName(agent) })
+    : t('overrides.modelUnavailable', { agent: agentName(agent) });
 }
 
 /** Discovery already captured the version; no additional CLI probe is needed. */

@@ -1,5 +1,6 @@
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { configDefaults, defineConfig } from 'vitest/config';
 import { coverage, maxWorkers } from '../../vitest.shared.ts';
 
@@ -9,8 +10,14 @@ export default defineConfig({
   // Floors (docs/TESTING.md): when coverage rises, raise them in the same commit.
   test: {
     maxWorkers,
-    // create and `ape dev` keep claimed port blocks in the user's config folder: never the real one.
-    env: { APE_CONFIG_HOME: join(tmpdir(), `buffcore-cli-tests-${process.pid}`) },
+    env: {
+      // create and `ape dev` keep claimed port blocks in the user's config folder: never the real one.
+      APE_CONFIG_HOME: join(tmpdir(), `buffcore-cli-tests-${process.pid}`),
+      // Git never climbs out of a fixture under `.ape` into this checkout: a fixture that lost its
+      // `.git` fails there instead of committing on the checkout's own branch. safe-git drops every
+      // inherited GIT_* setting, so this fences the tests' and the code's plain git calls only.
+      GIT_CEILING_DIRECTORIES: fileURLToPath(new URL('./.ape', import.meta.url)),
+    },
     // Tests never depend on this computer's free memory (the snapshot's memory floor).
     setupFiles: ['./src/test/min-free-memory-setup.ts', './src/test/port-claims-setup.ts'],
     // The studio page is bundled once per run; test files that serve it replay that build.

@@ -81,6 +81,8 @@ export interface SnapshotReport {
     matrix?: Matrix;
     /** The looks the selector added beyond the floor for this scene (S3c), `<theme>.<mode>.<locale>`. */
     extraLooks?: string[];
+    /** The product's languages a full-matrix scene was not drawn in (its sample left them out). */
+    languagesNotDrawn?: string[];
   }[];
   /** The ancestor commit that holds the exact report used for every reused scene. */
   reuseReport?: string;

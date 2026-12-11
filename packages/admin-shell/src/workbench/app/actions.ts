@@ -24,52 +24,23 @@ import { z } from 'zod';
 import { readBytes } from '../studio/loop/icon-check.ts';
 import type { StudioPage } from '../studio/types.ts';
 import type { ServerForm } from '../types.ts';
+import {
+  actionRefusal,
+  ok,
+  readSaveResult,
+  type SaveResult,
+  type SaveStep,
+  studioRefusal,
+} from './action-answers.ts';
 import type { FirstRead } from './first-read.ts';
 import type { FreshActions } from './fresh.ts';
 import { type SnapshotRead, type SnapshotRequest, snapshotRead } from './prototype-snapshot.ts';
 import type { QuestionChoice } from './question-choices.ts';
 import type { StartSourcesApi } from './start-sources.ts';
 
-const actionRefusal = z.object({ error: z.string() });
-const checkedAgents = z.object({ found: foundAgentSchema.array() });
-const sendAck = z.object({ ok: z.literal(true) });
-export function studioRefusal(answer: unknown): string | undefined {
-  return actionRefusal.safeParse(answer).data?.error;
-}
-const saveResult = z.object({
-  ok: z.boolean(),
-  count: z.number().int().nonnegative().optional(),
-  commit: z.string().optional(),
-  files: z.array(z.string()).optional(),
-  other: z.array(z.string()).optional(),
-  /** A repository check changed these staged paths after review; main was not moved. */
-  changed: z.array(z.string()).optional(),
-  kinds: z.record(z.string(), z.enum(['add', 'modify', 'delete'])).optional(),
-  candidates: z.array(z.string()).optional(),
-  earlierSnapshots: z.array(z.string()).optional(),
-  refused: z.object({ file: z.string().optional(), reason: z.string() }).optional(),
-  preview: z.array(z.string()).optional(),
-  fingerprint: z.string().optional(),
-  detail: z.string().optional(),
-});
-export type SaveStep =
-  | 'brief'
-  | 'plan'
-  | 'journeys'
-  | 'structure'
-  | 'brand'
-  | 'prototype'
-  | 'build'
-  | 'release';
-export type SaveResult = z.infer<typeof saveResult>;
+export { type SaveResult, type SaveStep, studioRefusal } from './action-answers.ts';
 
-function readSaveResult(answer: unknown): SaveResult {
-  const result = saveResult.safeParse(answer);
-  const refused = actionRefusal.safeParse(answer);
-  return result.success
-    ? result.data
-    : { ok: false, ...(refused.success ? { detail: refused.data.error } : {}) };
-}
+const checkedAgents = z.object({ found: foundAgentSchema.array() });
 
 export interface StudioActions {
   prototypeHome?: import('./prototype-home.ts').HomeRead;
@@ -104,10 +75,14 @@ export interface StudioActions {
     text: string,
     waitForRefresh?: false,
     attachments?: readonly Attachment[],
+    fresh?: boolean, // Fixing a second look's findings: the turn starts no new look.
+    quiet?: boolean, // The step's card words a refusal itself.
   ) => Promise<boolean>;
   /** A picture of the running app at one screen and device, with its marks drawn. */
   markShot?: (body: MarkShotBody) => Promise<Attachment | undefined>;
   newChat: (body: NewChat) => Promise<Chat | undefined>;
+  /** Keeps the choices the person saw (their list's `turn`); false once a newer list replaced it. */
+  keepChosen?: (chat: string, turn: string) => Promise<boolean>;
   /** A person's "Allow this folder" on the chat's notice at `at`: true, or the refusal sentence. */
   allowFolder?: (id: string, at: number) => Promise<true | string>;
   /** Files for plan/sources/ from a planning chat: what was added, or the refusal sentence. */
@@ -126,7 +101,8 @@ export interface StudioActions {
   chooseQuestion?: (question: string, number?: number) => void;
   questionChoices?: Record<string, QuestionChoice>;
   questionBusy?: boolean;
-  setAgents: (assignment: AgentAssignment) => void;
+  /** True once the server saved it; a refusal or an outage is worded by the page-wide notice. */
+  setAgents: (assignment: AgentAssignment) => Promise<boolean>;
   merge: (change: string) => Promise<unknown>;
   markBuilt?: (change: string, version: number, commit: string) => Promise<SaveResult>;
   previewMerge?: (change: string, signal: AbortSignal) => Promise<MergePreview | undefined>;
@@ -158,6 +134,7 @@ export function studioActions(
     signal?: AbortSignal,
     waitForRefresh?: false,
     match?: string,
+    quiet?: boolean,
   ) => Promise<unknown>,
   prototypeScenes?: StudioActions['prototypeScenes'],
   prototypeHome?: StudioActions['prototypeHome'],
@@ -214,16 +191,23 @@ export function studioActions(
       if (signed.success && signed.data.kind === 'release') return post('/api/run', { id, server });
     },
     catchUp: (change) => post('/api/worktree', { change, action: 'catch-up' }),
-    send: async (id, text, waitForRefresh, attachments) => {
+    send: async (id, text, waitForRefresh, attachments, fresh, quiet) => {
       const path = `/api/chats/${id}/send`;
       // The agent answers in the language the studio shows (English and pseudo-locales need none).
       const lang = globalThis.document?.documentElement.lang ?? '';
       const locale = lang && !/^en(?:-|$)|-X[A-Z]$/.test(lang) ? { locale: lang } : {};
-      const body = attachments?.length ? { text, attachments, ...locale } : { text, ...locale };
-      const answer = await (waitForRefresh === false
-        ? post(path, body, undefined, false)
-        : post(path, body));
-      return sendAck.safeParse(answer).success;
+      const body = {
+        text,
+        ...(attachments?.length ? { attachments } : {}),
+        ...locale,
+        ...(fresh ? { fresh: true } : {}),
+      };
+      const answer = await (quiet
+        ? post(path, body, undefined, waitForRefresh, undefined, true)
+        : waitForRefresh === false
+          ? post(path, body, undefined, false)
+          : post(path, body));
+      return ok(answer);
     },
     markShot: async (body) => {
       const answer = markShotAnswer.safeParse(
@@ -241,6 +225,8 @@ export function studioActions(
       if (allowFolderAnswer.safeParse(answer).success) return true;
       return studioRefusal(answer) ?? '';
     },
+    keepChosen: (id, turn) =>
+      post(`/api/chats/${id}/chosen/keep`, { turn }, undefined, false).then(ok),
     newChat: async (body) => {
       const result = await post('/api/chats', body);
       return result === undefined ? undefined : chatSchema.parse(result);
@@ -253,7 +239,8 @@ export function studioActions(
       );
       return result.success ? result.data : undefined;
     },
-    setAgents: (assignment) => void post('/api/agents', assignment),
+    setAgents: async (assignment) =>
+      ((await post('/api/agents', assignment)) as { ok?: unknown } | undefined)?.ok === true,
     merge: (change) => post('/api/merge', { change }),
     markBuilt: async (change, version, commit) =>
       readSaveResult(

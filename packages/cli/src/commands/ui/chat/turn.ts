@@ -2,11 +2,11 @@ import type { ChildProcess } from 'node:child_process';
 import type { Attachment, Chat, FoundAgent, NewChat } from '@buffcore/contracts/workbench';
 import { agentFor } from '../../agents-file.ts';
 import { agentDiscovery } from '../agent-discovery.ts';
-import { finishAutopilot } from '../autopilot.ts';
 import { type Start, stopTree } from '../runner.ts';
+import { AcpTurns, stopAcp } from './acp-input.ts';
 import { finishChild, stopChild } from './agent-process.ts';
 import { withTranscripts } from './attachments.ts';
-import { finishChangeSave, readUnsavedTurn, type UnsavedTurn } from './change-save-turn.ts';
+import { readUnsavedTurn, type UnsavedTurn } from './change-save-turn.ts';
 import { withLinkedPermissions } from './codex-permissions.ts';
 import { CodingApprovalRefusal, requireCodingApproval } from './coding-approval.ts';
 import { HeldMerges } from './held-merges.ts';
@@ -16,19 +16,17 @@ import { type personForTurn, turnOptions, turnPerson } from './person.ts';
 import { agentStart } from './process.ts';
 import { chatError, chatErrorMessage, t } from './prompt.ts';
 import { recordTurnEnd, watchRecordedTurn } from './recorded-turn.ts';
-import { retryStart } from './retry-start.ts';
 import { stopActiveTurns, waitForTurns } from './shutdown.ts';
 import { stepContext } from './step-context.ts';
 import { ChatStore, message } from './store.ts';
 import type { TurnResult } from './stream.ts';
 import { StudioSession } from './studio-session.ts';
+import { endTurn, type TurnEnding } from './turn-end.ts';
 import { selectTakeover, selectTurnAgent, turnChoices } from './turn-input.ts';
 import { reserveTurn } from './turn-reserve.ts';
-import { mayChangeScenes, turnScenes } from './turn-scenes.ts';
 import { startSelection } from './turn-selection.ts';
 import { type Active, type ChatEngineOptions, LOST_TURN } from './turn-state.ts';
-import { noteFailure } from './unsent.ts';
-import { openWorktree, workingTree, writesInChange } from './worktree.ts';
+import { openWorktree, workingTree } from './worktree.ts';
 
 export type { ChatEngineOptions } from './turn-state.ts';
 
@@ -44,6 +42,8 @@ export class ChatEngine {
   private readonly detect: () => Promise<FoundAgent[]>;
   private closing = false;
   private readonly studio: StudioSession;
+  private readonly ending: TurnEnding;
+  private readonly acp = new AcpTurns();
 
   constructor(root: string, options: ChatEngineOptions = {}) {
     this.root = root;
@@ -58,6 +58,16 @@ export class ChatEngine {
     this.studio = new StudioSession(root, () => {
       for (const chat of this.store.all()) orphans.recoverTurn(this.store, chat, this.kill);
     });
+    this.ending = {
+      root,
+      store: this.store,
+      heldMerges: this.heldMerges,
+      attemptedTips: this.attemptedTips,
+      acp: this.acp,
+      relaunch: (run) => this.relaunch(run),
+      takeover: (run) => this.takeover(run),
+      finish: (run, failed, unsaved) => this.finish(run, failed, unsaved),
+    };
   }
 
   get ready(): Promise<void> {
@@ -91,9 +101,9 @@ export class ChatEngine {
     text: string,
     attachments: Attachment[] = [],
     contained = false,
-    person?: Parameters<typeof personForTurn>[0] & { locale?: string },
+    person?: Parameters<typeof personForTurn>[0] & { locale?: string; fromFresh?: boolean },
   ): Promise<boolean | null> {
-    const locale = person?.locale;
+    const { locale, fromFresh } = person ?? {};
     const startedAt = Date.now();
     const actor = turnPerson(this.options, person);
     const run = await reserveTurn(
@@ -109,7 +119,7 @@ export class ChatEngine {
     if (!run) return run;
     this.heldMerges.supersede(run);
     if (actor) run.person = actor;
-    Object.assign(run, { fresh: this.options.fresh, startedAt, ...(locale ? { locale } : {}) });
+    Object.assign(run, { fresh: this.options.fresh, startedAt, locale, fromFresh });
     run.firstMessage = run.chat.messages.length;
     if (run.stopped) {
       this.finish(run, false);
@@ -137,11 +147,9 @@ export class ChatEngine {
     }
     return true;
   }
-
   private launch(run: Active): Promise<void> {
     return withLinkedPermissions(() => this.launchTurn(run));
   }
-
   private async launchTurn(run: Active): Promise<void> {
     const holder = await orphans.treeHolder(this.store, this.root, run.tree);
     if (run.stopped || this.closing) {
@@ -159,6 +167,11 @@ export class ChatEngine {
     if (run.stopped || this.closing) return this.finish(run, false);
     this.store.saveRetry(run.chat);
     const save = () => this.store.checkpoint(run.chat);
+    const ended = () => run.stopped || this.closing;
+    if (!(await this.acp.open(run, this.root, this.options.repo, save, ended))) {
+      run.stopped = true;
+      return this.finish(run, false);
+    }
     const { adapter, input, spec, examples, guard } = launchInput(run, this.root, context, save);
     const child = startCodingTurn(this.start, spec, run, this.options.migrations, examples, guard);
     run.child = child;
@@ -182,7 +195,6 @@ export class ChatEngine {
       return;
     if (run.child === child && !run.stopped) child.stdin?.end(input);
   }
-
   private async closed(run: Active, result: TurnResult, child: ChildProcess): Promise<void> {
     if (this.active.get(run.tree) !== run) return;
     delete run.child;
@@ -196,42 +208,7 @@ export class ChatEngine {
       if (this.active.get(run.tree) !== run || run.ending !== child) return;
       delete run.ending;
     }
-    orphans.clearTurnProcess(this.store, run.chat.id);
-    const failed = result.code !== 0 || result.failed || !result.done;
-    if (failed && !result.idle && !run.stopped && retryStart(run)) return this.relaunch(run);
-    if (failed && !run.stopped && result.resume === 'fresh' && !run.retryNotice && run.accepted) {
-      run.retryNotice = message(run.chat, 'system', t('chat.resumeRestarted'));
-      await this.relaunch(run);
-      return;
-    }
-    if (failed && !result.idle && !run.stopped) {
-      noteFailure(run, result);
-      if (result.signedOut && (await this.takeover(run))) return;
-    }
-    const first = run.firstMessage ?? 0;
-    if (!failed && !run.stopped && mayChangeScenes(run.chat, first))
-      run.scenes = await turnScenes(run.tree, run.chat, first);
-    const saved = writesInChange(run.chat)
-      ? await finishChangeSave(this.root, run, failed, this.attemptedTips.get(run.tree))
-      : undefined;
-    const unsaved = saved?.unsaved;
-    if (!unsaved && !failed && !run.stopped && !run.person?.merge && writesInChange(run.chat))
-      recordTurnEnd(run, false);
-    const automatic =
-      !saved?.quiet && !unsaved && !failed && !run.stopped
-        ? finishAutopilot(
-            this.root,
-            run,
-            this.store,
-            this.heldMerges.pause(run, () => this.attemptedTips.delete(run.tree)),
-          )
-        : undefined;
-    if (automatic) {
-      if (saved?.commit) this.attemptedTips.set(run.tree, saved.commit);
-      await automatic;
-    }
-    if (!failed && !run.stopped && result.session) run.chat.session = result.session;
-    this.finish(run, failed, unsaved);
+    return endTurn(this.ending, run, result);
   }
 
   private retryClosing(run: Active): Promise<void> | undefined {
@@ -279,7 +256,7 @@ export class ChatEngine {
     run.stopped = true;
     run.install?.abort();
     const child = run.child ?? run.ending;
-    if (child) await stopChild(child, this.kill);
+    if (child) await (run.acp ? stopAcp(child, this.kill) : stopChild(child, this.kill));
     if (run.ending) await this.retryClosing(run);
   }
   stopAll(force = false): Promise<void> {
@@ -289,10 +266,12 @@ export class ChatEngine {
   async shutdown(): Promise<void> {
     this.closing = true;
     this.heldMerges.close();
-    const children = [...this.active.values()].flatMap((run) => run.child ?? run.ending ?? []);
+    const runs = [...this.active.values()];
+    const children = runs.flatMap((run) => run.child ?? run.ending ?? []);
     try {
       await this.stopAll();
       await waitForTurns(children, (child) => stopChild(child, this.kill, true));
+      await this.acp.drain(runs); // every ACP turn's check, before the studio lets go
     } finally {
       await this.studio.release();
     }

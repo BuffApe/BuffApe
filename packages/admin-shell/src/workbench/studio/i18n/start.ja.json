@@ -12,7 +12,6 @@
   "studio.start.later": "スマートフォンアプリ、アプリアイコン、コードの置き場所はあとで大丈夫です：セットアップとブランドで設定できます。",
   "studio.start.go": "ブリーフを始める",
   "studio.start.namedIdea": "{idea}\n\nブリーフのタイトルには{name}という名前を使ってください。",
-
   "studio.start.where.title": "動かす場所",
   "studio.start.where.web": "Web",
   "studio.start.where.ios": "iOS",
@@ -38,7 +37,6 @@
   "studio.start.where.turnOff": "オフにする",
   "studio.start.where.cancel": "キャンセル",
   "studio.start.where.runFailed": "プラットフォームの変更を完了できませんでした。",
-
   "studio.start.icon.title": "アプリアイコン",
   "studio.start.icon.lead": "スマートフォンに表示される画像です。ファイルは{file}です。",
   "studio.start.icon.alt": "アプリアイコン",
@@ -52,17 +50,7 @@
   "studio.start.icon.notPng": "アイコンはPNGファイルにしてください。",
   "studio.start.icon.tooBig": "アイコンは1 MB以下にしてください。このファイルは{size, number} MBです。",
   "studio.start.icon.wrongSize": "アイコンはちょうど1024×1024ピクセルにしてください。このファイルは{width, number}×{height, number}です。",
-
   "studio.start.not.title": "このプロジェクトでやらないこと",
   "studio.start.not.lead": "{name}がやらないこと。エージェントはこれらの行を引用し、アイデアがどれかと食い違うときはあなたに確認します。変更できるのはあなただけです。",
-  "studio.start.not.empty": "まだありません。絶対に望まないことがあれば1行追加してください。",
-  "studio.start.not.field": "1行追加",
-  "studio.start.not.add": "追加",
-  "studio.start.not.request": "この行をplan/not-this.mdに追加してください：{line}",
-  "studio.start.not.edit": "編集",
-  "studio.start.not.editAbout": "編集：{line}",
-  "studio.start.not.editField": "その行の、あるべき文面",
-  "studio.start.not.editSend": "変更を依頼",
-  "studio.start.not.editRequest": "plan/not-this.mdで、「{line}」の行を次のように変えてください：{to}",
-  "studio.start.not.note": "頼むとエージェントがファイルを変更し、保存で残ります。"
+  "studio.start.not.empty": "まだありません。"
 }

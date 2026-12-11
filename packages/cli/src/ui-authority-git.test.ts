@@ -272,6 +272,6 @@ it('runs local recorded and latest snapshot reads through safe-git.ts, with no t
   for (const [, args, options] of calls) {
     expect(options?.timeout).toBeUndefined();
     expect(own(args)).not.toBe(args);
-    expect(options?.env?.GIT_NO_LAZY_FETCH).toBeUndefined();
+    expect(options?.env?.GIT_NO_LAZY_FETCH).toBe('1');
   }
 });

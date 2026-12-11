@@ -16,6 +16,7 @@ import later from '../later.tr.json' with { type: 'json' };
 import levels from '../levels.tr.json' with { type: 'json' };
 import loop from '../loop.tr.json' with { type: 'json' };
 import marks from '../marks.tr.json' with { type: 'json' };
+import one from '../one.tr.json' with { type: 'json' };
 import prototype from '../prototype.tr.json' with { type: 'json' };
 import questions from '../questions.tr.json' with { type: 'json' };
 import release from '../release.tr.json' with { type: 'json' };
@@ -44,6 +45,7 @@ const messages: Messages = {
   ...levels,
   ...loop,
   ...marks,
+  ...one,
   ...start,
   ...later,
   ...snapshot,

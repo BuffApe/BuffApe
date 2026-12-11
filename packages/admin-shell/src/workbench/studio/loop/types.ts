@@ -1,8 +1,9 @@
 // The loop's pages: the moments a person walks through (a fresh product to a plan changed from the
 // prototype) and the sample each draws. The sample is the product's own files and the agent's words,
 // so it comes in as data; the words around it come from the catalog.
-import type { FoundAgent } from '@buffcore/contracts/workbench';
+import type { AgentAsks, FoundAgent } from '@buffcore/contracts/workbench';
 import type { AgentMessage, PlanExtension, PlanMilestone, StudioProduct } from '../types.ts';
+import type { AgentLabel, AgentSetup } from './agent-setup.ts';
 
 /** The moments the studio's states panel lists for the loop, in order. */
 export const LOOP_MOMENTS = [
@@ -37,6 +38,16 @@ export interface AgentRow {
   job?: 'default' | 'codes';
   /** A setup route the person chose keeps it out of assignment; the state shown stays discovery's. */
   held?: boolean;
+  /** Its honest label: tested by us, works over ACP, or not tested by us. */
+  label?: AgentLabel;
+  /** Its install and sign-in steps; read from the agent table when absent. */
+  setup?: AgentSetup;
+  /** Can read the project's development secrets: an ACP agent, not fenced from `.env`. */
+  unfenced?: boolean;
+  /** How reliably it asks before acting (the agent table's `asks`). */
+  asks?: AgentAsks;
+  /** Added by the person beside the three direct agents: its row can be removed. */
+  added?: boolean;
 }
 
 /** The jobs the default agent can hand to another, and who has each now (an agent's id). */

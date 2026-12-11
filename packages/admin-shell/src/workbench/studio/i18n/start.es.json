@@ -12,7 +12,6 @@
   "studio.start.later": "Las apps de móvil, el icono de la app y dónde vive el código pueden esperar: Preparación y Marca los tienen.",
   "studio.start.go": "Empezar el resumen",
   "studio.start.namedIdea": "{idea}\n\nUsa {name} como nombre en el título del resumen.",
-
   "studio.start.where.title": "Dónde funciona",
   "studio.start.where.web": "Web",
   "studio.start.where.ios": "iOS",
@@ -38,7 +37,6 @@
   "studio.start.where.turnOff": "Desactivar",
   "studio.start.where.cancel": "Cancelar",
   "studio.start.where.runFailed": "No se pudo completar el cambio de plataforma.",
-
   "studio.start.icon.title": "Icono de la app",
   "studio.start.icon.lead": "La imagen que la gente ve en su móvil. Es el archivo {file}.",
   "studio.start.icon.alt": "El icono de la app",
@@ -52,17 +50,7 @@
   "studio.start.icon.notPng": "El icono debe ser un archivo PNG.",
   "studio.start.icon.tooBig": "El icono debe pesar 1 MB o menos; este pesa {size, number} MB.",
   "studio.start.icon.wrongSize": "El icono debe medir exactamente 1024 por 1024 píxeles; este mide {width, number} por {height, number}.",
-
   "studio.start.not.title": "Este proyecto no",
   "studio.start.not.lead": "Lo que {name} no hará. Tus agentes citan estas líneas y te preguntan cuando una idea choca con una. Solo tú las cambias.",
-  "studio.start.not.empty": "Todavía nada. Añade una línea para lo que nunca quieras.",
-  "studio.start.not.field": "Añadir una línea",
-  "studio.start.not.add": "Añadir",
-  "studio.start.not.request": "Añade esta línea a plan/not-this.md: {line}",
-  "studio.start.not.edit": "Editar",
-  "studio.start.not.editAbout": "Editar: {line}",
-  "studio.start.not.editField": "La línea, como debe quedar",
-  "studio.start.not.editSend": "Pedir el cambio",
-  "studio.start.not.editRequest": "En plan/not-this.md, cambia la línea «{line}» por: {to}",
-  "studio.start.not.note": "Tu agente cambia el archivo cuando se lo pides; Guardar lo conserva."
+  "studio.start.not.empty": "Todavía nada."
 }

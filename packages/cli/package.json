@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/cli",
-  "version": "0.8.51",
+  "version": "0.8.52",
   "description": "The `ape` command: create, dev, migrate, seed, prototype, deploy and a local MCP server for coding agents.",
   "license": "Apache-2.0",
   "author": "BuffApe",
@@ -43,12 +43,14 @@
   },
   "scripts": {
     "build": "node ../../scripts/build-package.mjs && node scripts/bundle.mjs",
+    "docs:agents": "node scripts/agent-table.mjs --write",
     "docs:site": "node scripts/docs-site.mjs",
     "plugin:skills": "node scripts/plugin-skills.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run --coverage"
   },
   "dependencies": {
+    "@agentclientprotocol/sdk": "2.13.2",
     "@buffcore/build-agent": "workspace:*",
     "@buffcore/config": "workspace:*",
     "@buffcore/contracts": "workspace:*",

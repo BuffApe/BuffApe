@@ -84,10 +84,7 @@ export default {
   'studio.frame.seal.done': 'Approved',
   'studio.frame.seal.unknown':
     'Reading who approves this step; the studio checks again in a moment',
-  'studio.frame.seal.legend': 'Always a person',
   'studio.frame.seal.key': 'Steps a person approves',
-  'studio.frame.seal.what':
-    'Development: release, deployment, money, production actions and named-person approvals. Business automation: child safety, consent, privacy-request sign-off, deleting data, refunds above the playbook limit, security and access changes, publishing content sets, and publishing or rolling back an AI purpose’s profile.',
   'studio.frame.seal.only': 'Approval needed',
 
   // The default agent, on the rail's foot

@@ -31,6 +31,8 @@ const freshTurnSchema = z.object({
 });
 export const freshReviewSchema = freshTurnSchema.extend({
   findings: z.array(freshFindingSchema).max(MAX_FINDINGS),
+  /** On Autopilot the studio sent every finding to the step's chat in one turn, at this time. */
+  auto: z.object({ at: z.iso.datetime() }).optional(),
 });
 export type FreshReview = z.infer<typeof freshReviewSchema>;
 export const freshCritiqueSchema = freshTurnSchema.extend({
@@ -58,6 +60,14 @@ export type FreshReply = z.infer<typeof freshReplySchema>;
 /** `POST /api/fresh/:step/answer`: Take or Leave one finding. */
 export const freshAnswerBody = z.strictObject({
   id: freshFindingSchema.shape.id,
+  answer: z.enum(['take', 'leave']),
+});
+/**
+ * `POST /api/fresh/:step/answers`: Fix (take) or Not now (leave) several findings at once (S1T).
+ * `POST /api/fresh/:step/again` (no body) starts a new review of the step on demand.
+ */
+export const freshAnswersBody = z.strictObject({
+  ids: z.array(freshFindingSchema.shape.id).min(1).max(MAX_FINDINGS),
   answer: z.enum(['take', 'leave']),
 });
 /** `POST /api/agents/review`: the review before Save, on or off. */

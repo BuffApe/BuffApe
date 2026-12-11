@@ -18,4 +18,10 @@ export const es: Record<keyof typeof en, string> = {
   'skills.rounds':
     '{skill}: hace que el agente pregunte al dueño, pero nunca dice que pregunte por rondas',
   'skills.roundWording': '{skill}: falta el texto de las preguntas por rondas "{words}"',
+  'skills.copyMissing':
+    '{skill}: .agents/skills no tiene una copia: copia ahí .claude/skills/{skill}',
+  'skills.copyDiffers':
+    '{skill}: su copia en .agents/skills es distinta de .claude/skills/{skill}: cópiala de nuevo',
+  'skills.copyStray':
+    '{skill}: .agents/skills tiene una copia, pero .claude/skills no tiene esa habilidad: borra la copia',
 };

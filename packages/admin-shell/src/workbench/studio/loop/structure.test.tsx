@@ -131,9 +131,8 @@ it('offers a draft without inventing sections when the file or journeys are abse
   expect(screen.getByText(/No journeys are listed yet/)).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Draft structure from journeys' }));
   expect(start.mock.calls[0]?.[0]).toBe('Draft structure from journeys');
-  const button = screen.getByRole('button', { name: 'Looks right. Make the prototype' });
-  expect(button).toHaveProperty('disabled', true);
-  fireEvent.click(button);
+  // Nothing drafted yet: no Next to press.
+  expect(screen.queryByRole('button', { name: 'Looks right. Make the prototype' })).toBeNull();
   expect(next).not.toHaveBeenCalled();
 });
 it('lets a person correct a refusal and keeps the next step closed', () => {

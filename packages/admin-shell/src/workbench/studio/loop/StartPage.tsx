@@ -29,6 +29,8 @@ export interface StartPageProps {
   /** Saved facts for the involvement choice; without them the level alone is shown as saved. */
   levelChoice?: LevelChoice;
   onLevel?: (level: Level) => void;
+  /** The default agent's name, as the top bar names it, for the level's rows. */
+  agentName?: string;
   /** The idea typed so far and the chip open at the start (a scene or a test). */
   idea?: string;
   open?: 'name' | 'level';
@@ -127,7 +129,9 @@ export function StartPage(props: StartPageProps) {
             help={t('studio.start.nameHelp')}
           />
         )}
-        {open === 'level' && <LevelChoices store={choice} onLevel={props.onLevel} />}
+        {open === 'level' && (
+          <LevelChoices store={choice} onLevel={props.onLevel} agent={props.agentName} />
+        )}
         <p style={{ ...bodyText, margin: 0, color: 'var(--text-muted)' }}>
           {t('studio.start.later')}
         </p>

@@ -130,7 +130,7 @@ describe('the deploy script, run with Docker faked', { timeout: 120_000 }, () =>
     const steps = log.filter((line) => !line.startsWith('docker compose exec'));
     expect(steps).toEqual([
       expect.stringMatching(
-        /^docker run --rm --network none --user root --entrypoint sh shop:new -c for c in claude /,
+        /^docker run --rm --network none --user root --entrypoint sh shop:new -c for c in codex claude /,
       ),
       'docker compose ps -a -q api',
       'docker inspect --format {{.Image}} api-container',

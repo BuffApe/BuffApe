@@ -3,6 +3,7 @@ import { createI18n } from '@buffcore/i18n';
 import type { Command } from 'commander';
 import { findRoot } from '../project.ts';
 import { en } from './change-trailers.en.ts';
+import { safeGit } from './git-safety.ts';
 import { printJson } from './json.ts';
 
 const es: typeof en = {
@@ -24,7 +25,8 @@ const es: typeof en = {
 export const t = createI18n({ catalogs: [{ en, es }] }).forLocale('en');
 
 function git(root: string, args: string[]): string {
-  const run = spawnSync('git', args, { cwd: root, encoding: 'utf8' });
+  const git = safeGit(root, args);
+  const run = spawnSync(git.file, git.args, { ...git.options, encoding: 'utf8' });
   if (run.status !== 0)
     throw new Error(
       t('change.trailers.git', {
@@ -35,9 +37,10 @@ function git(root: string, args: string[]): string {
   return run.stdout.trim();
 }
 
-const known = (root: string, ref: string) =>
-  spawnSync('git', ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], { cwd: root })
-    .status === 0;
+const known = (root: string, ref: string) => {
+  const git = safeGit(root, ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`]);
+  return spawnSync(git.file, git.args, git.options).status === 0;
+};
 
 /** The range when none is given: since origin/main, else since main (a product without a remote). */
 export function defaultRange(root: string): string {

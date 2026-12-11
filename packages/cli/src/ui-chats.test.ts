@@ -13,6 +13,7 @@ import {
   type FoundAgent,
 } from '@buffcore/contracts/workbench';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { agentName } from './commands/agent-names.ts';
 import { writeAgentsFile } from './commands/agents-file.ts';
 import { readSendBody } from './commands/ui/chat/attachments.ts';
 import { codexFilesystem } from './commands/ui/chat/codex-permissions.ts';
@@ -44,11 +45,15 @@ import { initFixtureGit } from './test/fixture-git.ts';
 import { withoutGuard } from './test/guard-args.ts';
 import { promptText } from './test/prompt-text.ts';
 
-vi.mock('node:child_process', async (original) => ({
-  ...(await original<typeof import('node:child_process')>()),
-  spawn: vi.fn(),
-  spawnSync: vi.fn(),
-}));
+vi.mock('node:child_process', async (original) => {
+  const actual = await original<typeof import('node:child_process')>();
+  // Git still runs: the studio's verified reads of main (authority-read.ts) spawn it.
+  const git = ((file: string, ...rest: never[]) =>
+    /(?:^|[\\/])git(?:\.exe)?$/i.test(file)
+      ? actual.spawnSync(file, ...rest)
+      : undefined) as typeof actual.spawnSync;
+  return { ...actual, spawn: vi.fn(), spawnSync: vi.fn(git) };
+});
 vi.mock('node:fs', async (original) => {
   const actual = await original<typeof fs>();
   return {
@@ -420,7 +425,7 @@ describe('chat routes and turns', () => {
           })
         ).status,
       ).toBe(202);
-      const warning = t('chat.imagesUnavailable', { agent: 'claude' });
+      const warning = t('chat.imagesUnavailable', { agent: 'Claude Code' });
       expect((await get(chat)).messages).toContainEqual(
         expect.objectContaining({ from: 'system', text: warning }),
       );
@@ -496,6 +501,7 @@ describe('chat routes and turns', () => {
         {
           id: chat.id,
           title: 'plan',
+          page: 'plan',
           state: 'running',
           agent,
           turn: expect.objectContaining({ state: 'running' }),
@@ -587,7 +593,10 @@ describe('chat routes and turns', () => {
       expect(saved.state).toBe('idle');
       expect(saved.agent).toBe(fallback);
       expect(saved.messages).toContainEqual(
-        expect.objectContaining({ from: 'system', text: `${fallback} took over from ${agent}.` }),
+        expect.objectContaining({
+          from: 'system',
+          text: `${agentName(fallback)} took over from ${agentName(agent)}.`,
+        }),
       );
     },
   );
@@ -686,11 +695,11 @@ describe('chat routes and turns', () => {
       ...buildArgs('codex', { folder: root, work: 'design' }),
     ]);
     replay(children[1] as ChildProcess, await fixture('codex'));
-    await writeAgentsFile(root, { ...defaults, work: { design: 'cursor' } });
+    await writeAgentsFile(root, { ...defaults, work: { design: 'vibe' } });
     await send(chat);
-    expect((await get(chat)).messages.some((m) => m.text === 'claude took over from cursor.')).toBe(
-      true,
-    );
+    expect(
+      (await get(chat)).messages.some((m) => m.text === 'Claude Code took over from Mistral Vibe.'),
+    ).toBe(true);
   });
 
   it('persists a stopped or interrupted turn honestly across engine restarts', async () => {
@@ -712,7 +721,7 @@ describe('chat routes and turns', () => {
   });
 
   it('resumes the default with the person’s message after an initial assignment takeover', async () => {
-    await writeAgentsFile(root, { ...defaults, work: { planning: 'cursor' } });
+    await writeAgentsFile(root, { ...defaults, work: { planning: 'vibe' } });
     const chat = await create('planning');
     await send(chat, 'First task');
     replay(children[0] as ChildProcess, await fixture('claude'));
@@ -735,7 +744,7 @@ describe('chat routes and turns', () => {
         .get(chat.id)
         ?.messages.filter((message) => !message.end)
         .at(-1)?.text,
-    ).toBe(t('chat.unavailable', { agent: 'claude' }));
+    ).toBe(t('chat.unavailable', { agent: 'Claude Code' }));
     expect(start).not.toHaveBeenCalled();
     const noTree = new ChatEngine(root, {
       start,
@@ -1437,7 +1446,7 @@ describe('adapter boundaries and child launch', () => {
       expect(() => safeSession(id)).toThrow();
       expect(() => buildArgs('claude', { session: id })).toThrow();
     }
-    expect(() => buildArgs('cursor', {})).toThrow();
+    expect(() => buildArgs('vibe', {})).toThrow();
   });
 
   it('recognizes OpenCode’s structured sign-out even without a sign-in phrase', () => {
@@ -1810,7 +1819,7 @@ describe('external CLI resolution and process groups', () => {
           { program: 'pnpm', args: ['exec', 'claude', '--version'], json: false },
           root,
         ),
-      ).toThrow(t('chat.unavailable', { agent: 'claude' }));
+      ).toThrow(t('chat.unavailable', { agent: 'Claude Code' }));
     } finally {
       fs.unlinkSync(alias);
     }
@@ -1826,7 +1835,7 @@ describe('external CLI resolution and process groups', () => {
     const spec = { program: 'pnpm' as const, args: ['exec', 'codex', '--version'], json: false };
     const name = process.platform === 'win32' ? 'codex.exe' : 'codex';
     await writeFile(join(root, name), '', { mode: 0o755 });
-    expect(() => start(spec, root)).toThrow(t('chat.unavailable', { agent: 'codex' }));
+    expect(() => start(spec, root)).toThrow(t('chat.unavailable', { agent: 'Codex' }));
     source.PATH = root;
     await mkdir(external);
     await writeFile(join(external, name), '', { mode: 0o755 });

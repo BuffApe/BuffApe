@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Chat } from '@buffcore/contracts/workbench';
-import { chatSchema } from '@buffcore/contracts/workbench';
+import { chatSchema, studioStateSchema } from '@buffcore/contracts/workbench';
 import { expect, it, vi } from 'vitest';
 import { chatRoutes } from './commands/ui/chat/routes.ts';
 import { ChatEngine } from './commands/ui/chat/turn.ts';
@@ -136,4 +136,22 @@ it('marks the comments route messages as comments', async () => {
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+it('names each chat’s step and how many of its questions wait, as the studio state accepts', () => {
+  const asked = (waiting: Chat['waiting']) => ({ ...chat('idle'), page: 'brief', waiting });
+  const at0 = at(1);
+  const three = asked({
+    question: 'A?',
+    questions: [{ question: 'A?' }, { question: 'B?' }, { question: 'C?' }],
+    at: at0,
+    turn: 't',
+  });
+  const one = asked({ question: 'A?', at: at0, turn: 't' });
+  expect(chatSummary(three)).toMatchObject({ page: 'brief', openQuestions: 3 });
+  expect(chatSummary(one)).toMatchObject({ openQuestions: 1 });
+  expect(chatSummary(chat('idle'))).toMatchObject({ page: 'work' });
+  expect(chatSummary(chat('idle'))).not.toHaveProperty('openQuestions');
+  const summaries = [three, one, chat('idle')].map((c) => chatSummary(c));
+  expect(studioStateSchema.shape.chats.parse(summaries)).toEqual(summaries);
 });

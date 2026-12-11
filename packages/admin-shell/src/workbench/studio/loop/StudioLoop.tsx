@@ -87,8 +87,6 @@ function MomentPage({
           notThis={brief?.notThis}
           reading={brief?.reading}
           onAnswer={brief ? inert.onAction : undefined}
-          onAddNot={inert.onAction}
-          onEditNot={inert.onAction}
         />
       );
     case 'plan':

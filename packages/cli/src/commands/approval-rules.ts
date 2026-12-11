@@ -1,4 +1,3 @@
-import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
@@ -18,7 +17,9 @@ import { parse } from 'yaml';
 import { z } from 'zod';
 import { en } from './approval-rules.en.ts';
 import { es } from './approval-rules.es.ts';
-import { MAIN_REF, mainCommitSync } from './main-ref.ts';
+import { readAuthoritySync } from './authority-read.ts';
+import { GitBusy } from './git-safety.ts';
+import { authorityBlocked, authorityRev } from './ui/chat/acp-hold.ts';
 
 const messages = createI18n({ catalogs: [{ en, es }] });
 export const ruleT = (key: keyof typeof en, values?: Record<string, unknown>) =>
@@ -31,31 +32,28 @@ export class ApprovalRefusal extends Error {}
 
 const rulesSchema = z.partialRecord(z.enum([...APPROVAL_KINDS, 'merge']), ruleSchema.nullable());
 
-/** Missing files and null entries preserve the single-person defaults. Bad files fail closed. */
+/**
+ * Missing files and null entries preserve the single-person defaults. Bad files fail closed. Main's
+ * policy is read verified (authority-read.ts): at `main` when given, else at the commit an open ACP
+ * turn noted, else main by name; with no main yet, the working file. A read held while an agent's
+ * turn changed git's settings (`GitBusy`) refuses as busy.
+ */
 export function approvalRule(
   root: string,
   kind: ApprovalKind | 'merge',
   main?: string,
 ): ApprovalRule | undefined {
-  // Main's policy as committed, never through a `refs/replace` swap.
-  const env = { ...process.env, GIT_NO_REPLACE_OBJECTS: '1' };
-  const git = (args: string[]) =>
-    execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: 'pipe', env }).trim();
+  // After a check that could not finish, no rule grants anything (acp-hold.ts).
+  if (authorityBlocked(root)) throw new ApprovalRefusal(ruleT('approvals.blocked'));
   try {
-    const committed =
-      main ??
-      (git(['for-each-ref', '--format=%(refname)', MAIN_REF]).split(/\r?\n/).includes(MAIN_REF)
-        ? mainCommitSync(git)
-        : undefined);
-    if (committed) {
-      const file = './plan/approvals.md';
-      if (!git(['ls-tree', '--name-only', committed, '--', file])) return undefined;
-      return ruleFromText(git(['show', `${committed}:${file}`]), kind);
-    }
+    const committed = readAuthoritySync(root, 'plan/approvals.md', main ?? authorityRev(root));
+    if (committed.commit)
+      return committed.bytes ? ruleFromText(committed.bytes.toString('utf8'), kind) : undefined;
     const file = join(root, 'plan', 'approvals.md');
     return existsSync(file) ? ruleFromText(readFileSync(file, 'utf8'), kind) : undefined;
   } catch (error) {
     if (error instanceof ApprovalRefusal) throw error;
+    if (error instanceof GitBusy) throw new ApprovalRefusal(ruleT('approvals.busy'));
     throw new ApprovalRefusal(ruleT('approvals.config'));
   }
 }

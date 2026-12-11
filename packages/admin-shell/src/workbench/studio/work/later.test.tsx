@@ -1,6 +1,7 @@
 // The studio's later pages (building, running, extensions): each moment draws its sample in English
 // and Spanish with every string through the catalog (no plain English left under en-XA), and the
 // pages say what the moment is about. The sample is the playground's own (Notes), as the scenes use it.
+import { AGENT_TABLE } from '@buffcore/contracts/workbench';
 import { createI18n } from '@buffcore/i18n';
 import { I18nProvider } from '@buffcore/i18n/react';
 import { render } from '@testing-library/react';
@@ -38,7 +39,9 @@ function words(value: unknown, out = new Set<string>()): Set<string> {
   return out;
 }
 const intl = 'Jan Feb Mar Apr May Jun Jul Aug Sep Sept Oct Nov Dec AM PM UTC'.split(' ');
-const data = [...words(studioLater), ...intl].sort((a, b) => b.length - a.length);
+// The agent table's names and makers are data too: "Add an agent" lists them, never translated.
+const agents = AGENT_TABLE.flatMap((row) => [row.name, row.by]);
+const data = [...words(studioLater), ...intl, ...agents].sort((a, b) => b.length - a.length);
 
 describe('the studio’s later moments', () => {
   it('lists twenty-five moments', () => {

@@ -108,7 +108,7 @@ export function folderWrite(words: string[], cwd: string): boolean {
 }
 
 /** A write after `cd` (or `pushd`, `Set-Location`) in the same command: its folder is unknown. */
-const MOVES_FOLDER = new Set([
+export const MOVES_FOLDER = new Set([
   'cd',
   'pushd',
   'popd',

@@ -1,16 +1,18 @@
 /**
- * The agent asks the person for a decision on the same private channel as an Auto choice: one line
- * of its own top-level reply, carrying this launch's id. Only the turn the studio started for this
- * chat knows the id, so no request from outside the turn can make the page wait.
+ * The agent asks the person for decisions on the same private channel as an Auto choice: up to
+ * three lines of its own top-level reply, each carrying this launch's id, one question and perhaps
+ * the answer it recommends. Only the turn the studio started for this chat knows the id, so no
+ * request from outside the turn can make the page wait.
  */
-import { randomUUID, timingSafeEqual } from 'node:crypto';
-import type { Chat } from '@buffcore/contracts/workbench';
+import { randomUUID } from 'node:crypto';
+import { type AskedQuestion, type Chat, MAX_QUESTIONS } from '@buffcore/contracts/workbench';
 import { createI18n, matchLocale } from '@buffcore/i18n';
 import { en } from './ask-person.en.ts';
 import { es } from './ask-person.es.ts';
+import { ownLines, PLACEHOLDER, plainLines } from './own-lines.ts';
 
 const words = createI18n({ catalogs: [{ en, es }] });
-const askText = (key: string, values?: Record<string, unknown>) =>
+export const askText = (key: string, values?: Record<string, unknown>) =>
   words.t(
     matchLocale(
       (process.env.LC_ALL || process.env.LC_MESSAGES || process.env.LANG || 'en')
@@ -23,50 +25,67 @@ const askText = (key: string, values?: Record<string, unknown>) =>
   );
 
 export type Waiting = NonNullable<Chat['waiting']>;
-const PLACEHOLDER = '<launch-id>';
-const LINE = /^[ \t]*(?:>[ \t]*)*ape-ask: turn=(ape-[a-f0-9]{32}) (.+)$/;
-// After launch ids are scrubbed from stored text, the line reads as the question alone.
-const SCRUBBED = /^([ \t]*(?:>[ \t]*)*)ape-ask: (?:launchid|turn=\S+) (.+)$/gm;
+/** The instructions' own words for the parts of a line: echoed back, they are no question. */
+const QUESTION = '<question>';
+const RECOMMEND = '<recommended answer>';
+/** A question of at most 500 characters, then ` => ` and a recommendation of at most 120. */
+const LONGEST = 700;
+const RECOMMENDED = /^(.*\S)\s+=>(?:\s+(.*))?$/;
 
 export function askInstructions(launchId: string): string {
-  return `${askText('ask.instructions', { line: `ape-ask: turn=${PLACEHOLDER} <question>` })}\n${askText('ask.launchId', { id: launchId, placeholder: PLACEHOLDER })}\n`;
+  const line = `ape-ask: turn=${PLACEHOLDER} ${QUESTION} => ${RECOMMEND}`;
+  return `${askText('ask.instructions', { line })}\n${askText('ask.launchId', { id: launchId, placeholder: PLACEHOLDER })}\n`;
 }
 
-/** The last valid ask line of this launch in the text, or nothing. */
-export function askedQuestion(text: string, launchId: string): string | undefined {
-  if (!/^ape-[a-f0-9]{32}$/.test(launchId)) return;
-  let asked: string | undefined;
-  for (const line of text.split(/\r?\n/)) {
-    if (line.length > 600) continue;
-    const match = LINE.exec(line);
-    if (!match || !timingSafeEqual(Buffer.from(match[1] as string), Buffer.from(launchId)))
-      continue;
-    const question = (match[2] as string).replace(/[\p{Cc}\p{Cf}]/gu, '').trim();
-    if (question && question.length <= 500 && !question.includes(PLACEHOLDER)) asked = question;
+/** One line's question, and its recommendation when it gave a usable one. */
+function question(words: string): AskedQuestion | undefined {
+  const split = RECOMMENDED.exec(words);
+  const asked = (split?.[1] ?? words).trim();
+  const recommend = split?.[2]?.trim();
+  if (!asked || asked.length > 500 || asked === QUESTION) return;
+  return recommend && recommend.length <= 120 && recommend !== RECOMMEND
+    ? { question: asked, recommend }
+    : { question: asked };
+}
+
+/** This launch's questions in the text, in order: at most three; a repeated question counts once. */
+export function askedQuestions(text: string, launchId: string): AskedQuestion[] {
+  const questions: AskedQuestion[] = [];
+  for (const line of ownLines(text, 'ape-ask', launchId, LONGEST)) {
+    const asked = question(line);
+    if (asked && !questions.some((known) => known.question === asked.question))
+      questions.push(asked);
   }
-  return asked;
+  return questions.slice(0, MAX_QUESTIONS);
 }
 
-/** Records the turn's question on the launch; the chat shows it once the turn ends. */
+/** Records the questions of the turn's last reply that asked; the chat shows them once it ends. */
 export function askReporter(selection: {
   launchId: string;
   record: { id?: string };
   asked?: Waiting;
 }) {
   return (text: string) => {
-    const question = askedQuestion(text, selection.launchId);
-    if (question)
+    const questions = askedQuestions(text, selection.launchId);
+    const [first] = questions;
+    if (first)
       selection.asked = {
-        question,
+        question: first.question,
+        questions,
         at: new Date().toISOString(),
         turn: selection.record.id ?? randomUUID(),
       };
   };
 }
 
-/** The panel shows the agent's question as plain words, without the line's marker. */
+/** The panel shows the agent's questions as plain words, without the lines' marker. */
 export function plainAsk(text: string): string {
-  return text.includes('ape-ask: ') ? text.replace(SCRUBBED, '$1$2') : text;
+  return plainLines(text, 'ape-ask', (line) => {
+    const asked = question(line);
+    return asked?.recommend
+      ? askText('ask.recommended', { question: asked.question, answer: asked.recommend })
+      : line;
+  });
 }
 
 /** A turn's end: waiting only when it ended well and asked; anything else clears the question. */

@@ -47,6 +47,16 @@ export const chatEventSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('done'), session: z.string().optional() }),
 ]);
 export type ChatEvent = z.infer<typeof chatEventSchema>;
+/** A turn asks at most this many questions, and lists at most this many choices it made. */
+export const MAX_QUESTIONS = 3;
+export const MAX_CHOICES = 7;
+export const CHOICE_LENGTH = 300;
+/** One question the agent asked, with the answer it recommends (absent when it has none). */
+export const askedQuestionSchema = z.object({
+  question: z.string().min(1).max(500),
+  recommend: z.string().min(1).max(120).optional(),
+});
+export type AskedQuestion = z.infer<typeof askedQuestionSchema>;
 export const chatIdSchema = z.string().regex(/^[a-z0-9-]{1,40}$/);
 export const chatSchema = z.object({
   id: chatIdSchema,
@@ -62,13 +72,31 @@ export const chatSchema = z.object({
   state: z.enum(['idle', 'running', 'failed']),
   /** Added on every read from the record; absent on older studios and before any turn. */
   turn: turnFactSchema.optional(),
-  /** The agent's last turn ended asking the person this, through its own turn's ask line. */
+  /** The agent's last turn ended asking the person this, through its own turn's ask lines. */
   waiting: z
     .object({
+      /** The first question, as one line (older pages and notices read only this). */
       question: z.string().min(1).max(500),
+      /**
+       * Every question the turn asked, in order, each with the answer the agent recommends as
+       * short words the person can click (S1T: the step's "Your turn" card asks them one by one).
+       */
+      questions: z.array(askedQuestionSchema).min(1).max(MAX_QUESTIONS).optional(),
       at: z.iso.datetime(),
       /** The turn record's id on the person's message that started the asking turn. */
       turn: z.string().min(1).max(128),
+    })
+    .optional(),
+  /**
+   * What the agent chose for the person in its last turn (Autopilot), each in plain words, through
+   * its own turn's choice lines. `kept` once the person keeps them; a later turn replaces them.
+   */
+  chosen: z
+    .object({
+      items: z.array(z.string().min(1).max(CHOICE_LENGTH)).min(1).max(MAX_CHOICES),
+      at: z.iso.datetime(),
+      turn: z.string().min(1).max(128),
+      kept: z.boolean().optional(),
     })
     .optional(),
   /**
@@ -240,9 +268,13 @@ export const sendBody = z.object({
     .regex(/^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/)
     .max(35)
     .optional(),
+  /** The message is a fresh reviewer's finding the person took: its turn starts no new review. */
+  fresh: z.boolean().optional(),
 });
 export const stopBody = z.object({ confirm: z.boolean().optional() });
 export const stopAnswer = z.object({ ok: z.literal(true), confirmation: z.string().optional() });
+/** Keep them: the person keeps the choices the page showed, named by their `chosen.turn`. */
+export const chosenKeepBody = z.strictObject({ turn: z.string().min(1).max(128) });
 /** A person's click on "Allow this folder": which notice in the chat; the server reads its path. */
 export const allowFolderBody = z
   .object({ at: z.number().int().nonnegative().max(100_000) })

@@ -1,4 +1,4 @@
-// One scene of a snapshot: opened in every theme, mode and language, checked in each, and
+// One scene of a snapshot: opened in each of its looks, checked in each, and
 // screenshotted in the looks a person reviews.
 import { join } from 'node:path';
 import { type Frame, type FrameSize, type Scene, type Surface, sceneUrl } from '@buffcore/config';
@@ -126,7 +126,7 @@ export async function warmSurface(browser: Browser, scene: Scene, run: Run, sign
 /** The facts a scene attempt has drawn with: a second attempt (a retry) is not tracked. */
 const attempts = new WeakSet<SceneRequestFacts>();
 
-/** One scene in every theme, mode and language: its screenshots and its problems. */
+/** One scene in each of its looks: its screenshots and its problems. */
 export async function snapScene(browser: Browser, scene: Scene, run: Run, signal: AbortSignal) {
   const requests = run.requests ?? { apiCalls: false, untrackedRequests: false };
   if (attempts.has(requests)) requests.untrackedRequests = true;

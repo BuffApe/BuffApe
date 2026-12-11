@@ -1,0 +1,61 @@
+{
+  "agent": "antigravity",
+  "version": "1.5.28",
+  "passed": true,
+  "tokenCap": 300000,
+  "capped": false,
+  "usage": {
+    "used": 10893,
+    "size": 1048576
+  },
+  "events": ["config", "done", "fail", "file", "text", "tool", "usage"],
+  "permissions": [
+    {
+      "turn": 1,
+      "tool": "Edit",
+      "input": {
+        "file_path": "<toy>\\hello.txt",
+        "paths": ["<toy>\\hello.txt"]
+      },
+      "allow": true
+    }
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "result": "pass",
+      "end": "done",
+      "from": null,
+      "session": "7b5b97d2-ef67-4945-9e20-f263f25fbcf2",
+      "opened": "new",
+      "kinds": ["config", "done", "file", "text", "tool", "usage"],
+      "stopMs": null,
+      "left": 0,
+      "ms": 11360
+    },
+    {
+      "turn": 2,
+      "result": "pass",
+      "end": "done",
+      "from": "7b5b97d2-ef67-4945-9e20-f263f25fbcf2",
+      "session": "7b5b97d2-ef67-4945-9e20-f263f25fbcf2",
+      "opened": "resumed",
+      "kinds": ["config", "done", "text", "tool", "usage"],
+      "stopMs": null,
+      "left": 0,
+      "ms": 7882
+    },
+    {
+      "turn": 3,
+      "result": "pass",
+      "end": "cancelled",
+      "from": "7b5b97d2-ef67-4945-9e20-f263f25fbcf2",
+      "session": null,
+      "opened": "resumed",
+      "kinds": ["config", "fail"],
+      "stopMs": 1356,
+      "left": 0,
+      "ms": 2467
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import type { Server } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -73,7 +74,8 @@ async function fixture(hosted = false, scenario?: 'waiver' | 'shallow') {
   const before = commit('approve the prototype');
   if (scenario === 'shallow') {
     const clone = join(root, 'shallow');
-    git('clone', '--quiet', '--depth=2', pathToFileURL(root).href, clone);
+    // Test setup with plain git: the studio's git allows no transport (GIT_ALLOW_PROTOCOL=none).
+    execFileSync('git', ['clone', '--quiet', '--depth=2', pathToFileURL(root).href, clone]);
     root = clone;
     git('config', 'user.name', 'Test Person');
     git('config', 'user.email', 'person@example.test');

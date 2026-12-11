@@ -113,11 +113,16 @@ export function useChat(
   const scope = chatScope(page, change);
   const id = selected[scope] ?? (state && openChatFor(state, page, change)?.id);
   const { chat, trouble, refresh } = useChatRead(props, id);
-  const send: StudioActions['send'] = async (id, text, _wait, attachments) => {
-    // Only a message of marks carries pictures; every other send keeps its three arguments.
-    const result = await (attachments
-      ? actions.send(id, text, false, attachments)
-      : actions.send(id, text, false));
+  const send: StudioActions['send'] = async (id, text, _wait, attachments, fresh, quiet) => {
+    // Only a message of marks carries pictures, a fix says it is one, and the step's card words its
+    // own refusals; every other send keeps its three arguments.
+    const result = await (quiet
+      ? actions.send(id, text, false, attachments, fresh, true)
+      : fresh
+        ? actions.send(id, text, false, attachments, true)
+        : attachments
+          ? actions.send(id, text, false, attachments)
+          : actions.send(id, text, false));
     void refresh();
     return result;
   };
@@ -183,6 +188,8 @@ export function useChat(
   );
   return {
     chat: turn.cleared ? { ...echo.chat, state: 'idle' as const } : echo.chat,
+    /** The open chat was read (or there is none, or it cannot be read): its questions are known. */
+    read: !id || !!open || trouble,
     trouble,
     send: draft.send,
     sendTo,

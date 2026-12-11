@@ -65,14 +65,28 @@ function supported(version: string, minimum: string | null): boolean {
   return true;
 }
 
-async function find(def: AgentDef, start: Start): Promise<FoundAgent> {
-  if (!def.headless) return { id: def.id, state: 'soon' };
+/** An ACP agent: on PATH and on this system, at least its minimum; sign-in shows on its first turn. */
+async function findAcp(
+  def: AgentDef,
+  start: Start,
+  platform: NodeJS.Platform,
+): Promise<FoundAgent> {
+  if (def.os && !def.os.includes(platform)) return { id: def.id, state: 'missing' };
+  const result = await probe(def, def.version, true, start);
+  if (result.missing) return { id: def.id, state: 'missing' };
+  const version = /(?:^|\D)(\d+\.\d+\.\d+)\b/.exec(result.output)?.[1];
+  if (version && !supported(version, def.minimum)) return { id: def.id, state: 'old', version };
+  return { id: def.id, state: 'ready', ...(version ? { version } : {}) };
+}
+
+async function find(def: AgentDef, start: Start, platform: NodeJS.Platform): Promise<FoundAgent> {
+  if (def.acp) return findAcp(def, start, platform);
   const result = await probe(def, def.version, true, start);
   if (result.missing) return { id: def.id, state: 'missing' };
   const version = /(?:^|\D)(\d+\.\d+\.\d+)\b/.exec(result.output)?.[1];
   if (result.code !== 0) return { id: def.id, state: 'signin', ...(version ? { version } : {}) };
   if (!version || !supported(version, def.minimum))
-    return { id: def.id, state: 'soon', ...(version ? { version } : {}) };
+    return { id: def.id, state: 'old', ...(version ? { version } : {}) };
   const status = def.status
     ? await probe(def, def.status, false, start)
     : { code: 0, missing: false };
@@ -126,7 +140,11 @@ export function codexElevated(): boolean {
 }
 
 /** Fixed CLI probes and Codex's config only, never sign-in files. */
-export function findAgents(start?: Start, root = findRoot()): Promise<FoundAgent[]> {
+export function findAgents(
+  start?: Start,
+  root = findRoot(),
+  platform: NodeJS.Platform = process.platform,
+): Promise<FoundAgent[]> {
   const launch = start ?? agentStart(root);
-  return Promise.all(AGENT_DEFS.map((def) => find(def, launch)));
+  return Promise.all(AGENT_DEFS.map((def) => find(def, launch, platform)));
 }

@@ -2,6 +2,7 @@ import type { T } from '@buffcore/i18n';
 import { useLocale, useT } from '@buffcore/i18n/react';
 import { Banner } from '../../../components/Banner.tsx';
 import { Button } from '../../../components/Button.tsx';
+import { agentLabel } from '../../app/agents.ts';
 
 export const brandFrom = (base: string, t: T): string =>
   t('studio.loop.brand.from', { base: t(`studio.loop.brand.base.${base}`) });
@@ -43,7 +44,7 @@ export function BrandApprovalCard({
       title={
         approval.agent
           ? t(approval.forYou === true ? 'studio.auto.chosen' : 'studio.auto.chosenFor', {
-              agent: approval.agent,
+              agent: agentLabel(approval.agent),
               by: approval.name,
             })
           : t('studio.loop.design.approvedBy', { name: approval.name })

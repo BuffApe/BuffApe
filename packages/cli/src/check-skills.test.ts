@@ -10,8 +10,10 @@ import {
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+  checkSkills,
+  copyProblems,
   DESCRIPTION_LIMIT,
   DIAGNOSE_GATES,
   LONG_SKILLS,
@@ -154,5 +156,66 @@ describe('ape check skills', () => {
     expect(descriptionOf(text)).toContain(work);
     expect(descriptionOf(text)).toContain('read it by path');
     expect(text).toContain(`\`.claude/skills/${skill}/SKILL.md\``);
+  });
+
+  it("needs a byte-equal copy of each of a product's skills in .agents/skills, and no stray one", () => {
+    const root = mkdtempSync(join(tmpdir(), 'ape-check-copies-'));
+    made.push(root);
+    for (const folder of ['.claude', '.agents']) {
+      for (const name of ['ape-migration', 'ape-prototype'])
+        cpSync(join(skills, name), join(root, folder, 'skills', name), { recursive: true });
+      put(root, `${folder}/skills/our-own/SKILL.md`, `${folder}'s own`);
+    }
+    expect(copyProblems(root)).toEqual([]);
+
+    const copy = '.agents/skills/ape-migration/SKILL.md';
+    put(root, copy, `${read(root, copy)} `);
+    expect(copyProblems(root)).toEqual([expect.stringContaining('ape-migration: its copy')]);
+    cpSync(join(skills, 'ape-migration'), join(root, '.agents', 'skills', 'ape-migration'), {
+      recursive: true,
+    });
+    put(root, '.agents/skills/ape-prototype/references/extra.md', 'not in the source');
+    expect(copyProblems(root)).toEqual([expect.stringContaining('ape-prototype: its copy')]);
+
+    rmSync(join(root, '.agents', 'skills', 'ape-prototype'), { recursive: true });
+    expect(copyProblems(root)).toEqual([
+      expect.stringContaining('ape-prototype: .agents/skills has no copy'),
+    ]);
+    cpSync(join(skills, 'ape-prototype'), join(root, '.agents', 'skills', 'ape-prototype'), {
+      recursive: true,
+    });
+    put(root, '.agents/skills/ape-gone/SKILL.md', 'a copy whose skill is gone');
+    expect(copyProblems(root)).toEqual([
+      expect.stringContaining('ape-gone: .agents/skills has a copy'),
+    ]);
+  });
+
+  it("checks a product's copies when run from its root, and not from a root with no buffcore.config.ts", () => {
+    const root = mkdtempSync(join(tmpdir(), 'ape-check-root-'));
+    made.push(root);
+    for (const folder of ['.claude', '.agents'])
+      for (const name of ['ape-migration', 'ape-diagnose'])
+        cpSync(join(skills, name), join(root, folder, 'skills', name), { recursive: true });
+    const copy = '.agents/skills/ape-migration/SKILL.md';
+    put(root, copy, `${read(root, copy)} `);
+    const run = () => {
+      const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
+      const before = process.exitCode;
+      process.exitCode = undefined;
+      checkSkills(root);
+      const result = { code: process.exitCode, said: errors.mock.calls.flat().join('\n') };
+      process.exitCode = before;
+      errors.mockRestore();
+      return result;
+    };
+
+    put(root, 'buffcore.config.ts', 'export default {};\n');
+    const product = run();
+    expect(product.code).toBe(1);
+    expect(product.said).toMatch(/^ape-migration: its copy in \.agents\/skills differs/);
+    expect(product.said.split('\n')).toHaveLength(1);
+
+    rmSync(join(root, 'buffcore.config.ts'));
+    expect(run()).toEqual({ code: undefined, said: '' });
   });
 });

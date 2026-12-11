@@ -1,6 +1,14 @@
-import type { FoundAgent, StudioState } from '@buffcore/contracts/workbench';
+import {
+  type AgentId,
+  agentRow,
+  type FoundAgent,
+  type StudioState,
+  WORK,
+  type Work,
+} from '@buffcore/contracts/workbench';
 import { useT } from '@buffcore/i18n/react';
 import { useEffect, useRef, useState } from 'react';
+import { AgentAddWarning } from '../studio/loop/AgentAddWarning.tsx';
 import {
   AgentSetupSheet,
   type AvailabilityCheck,
@@ -9,6 +17,7 @@ import {
 import { AgentsPage } from '../studio/loop/AgentsPage.tsx';
 import type { StudioActions } from './actions.ts';
 import { agentRows, footLine, roleRows } from './agents.ts';
+import { useReviewSave } from './review-save.ts';
 
 // Discovery can run a version probe and a sign-in probe, each with a 10 s server limit.
 const CHECK_LIMIT = 30_000;
@@ -17,6 +26,9 @@ export function ServedAgents({ state, actions }: { state: StudioState; actions: 
   const t = useT();
   const [setup, setSetup] = useState<{ agent: string; need: SetupNeed }>();
   const [check, setCheck] = useState<AvailabilityCheck>('idle');
+  const [warn, setWarn] = useState<AgentId>();
+  // The jobs the last removed agent held: the save puts them back to the default.
+  const [reset, setReset] = useState<readonly Work[]>([]);
   const probe = useRef<{
     controller: AbortController;
     result: Promise<FoundAgent[] | undefined>;
@@ -30,6 +42,7 @@ export function ServedAgents({ state, actions }: { state: StudioState; actions: 
       probe.current?.controller.abort();
     };
   }, []);
+  const review = useReviewSave(state.agents.file?.review !== false, actions.fresh?.setting);
   const agents = agentRows(state);
   const blocked = check === 'pending';
   const open = setup && agents.find((agent) => agent.id === setup.agent);
@@ -66,12 +79,31 @@ export function ServedAgents({ state, actions }: { state: StudioState; actions: 
       busy.current = false;
     }
   };
+  const add = (agent: AgentId, on: boolean) => {
+    const held = on ? [] : WORK.filter((work) => state.agents.file?.work[work] === agent);
+    setReset([]);
+    // The note says what the server did, so it waits for the save.
+    void actions.setAgents({ role: 'added', agent, on }).then((saved) => {
+      if (saved && mounted.current) setReset(held);
+    });
+    void discover();
+  };
   return (
     <>
       <AgentsPage
+        reset={reset}
+        onAdd={
+          blocked
+            ? undefined
+            : (agent, on) => {
+                // One that may act without asking is added only after its warning.
+                if (on && agentRow(agent).asks === 'unreliably') setWarn(agent);
+                else add(agent, on);
+              }
+        }
         review={{
-          on: state.agents.file?.review !== false,
-          onChange: blocked ? undefined : actions.fresh?.setting,
+          ...review,
+          onChange: blocked || !review.onChange ? undefined : (on) => void review.onChange?.(on),
         }}
         onChoose={() => {
           if (agents.some((agent) => agent.state === 'missing')) void discover();
@@ -100,12 +132,22 @@ export function ServedAgents({ state, actions }: { state: StudioState; actions: 
                   return;
                 if (role === 'loop') {
                   if (!agent) return;
-                  actions.setAgents({ role, agent });
-                } else actions.setAgents({ role, agent: agent ?? null });
+                  void actions.setAgents({ role, agent });
+                } else void actions.setAgents({ role, agent: agent ?? null });
                 void discover();
               }
         }
       />
+      {warn && (
+        <AgentAddWarning
+          name={agentRow(warn).name}
+          onOk={() => {
+            add(warn, true);
+            setWarn(undefined);
+          }}
+          onCancel={() => setWarn(undefined)}
+        />
+      )}
       {setup && open && (
         <AgentSetupSheet
           agent={open}

@@ -68,6 +68,8 @@ export function studioPost(
     signal?: AbortSignal,
     waitForRefresh = true,
     match?: string,
+    /** The caller words its own refusal (the step's card): no page-wide notice. */
+    quiet?: boolean,
   ) => {
     if (signal?.aborted) return;
     try {
@@ -89,11 +91,17 @@ export function studioPost(
         if (path === '/api/prototype/snapshot') return res.status < 500 ? result : undefined;
         if (res.status === 403 && localTokenRefusalSchema.safeParse(result).success)
           return setTrouble('local-token');
+        if (quiet) return typeof result?.error === 'string' ? result : undefined;
         const id = (body as { id?: unknown } | null)?.id;
         if (
           path === '/api/brand/icon' ||
           path.endsWith('/allow-folder') ||
           path.endsWith('/permission') ||
+          // The step's card retries a busy answer itself; a refusal never reads as offline.
+          path.endsWith('/chosen/keep') ||
+          path.startsWith('/api/fresh/') ||
+          // The review switch says its own refusal beside itself (a busy save, say).
+          path === '/api/agents/review' ||
           (path === '/api/run' && typeof id === 'string' && /^(?:enable|disable):/.test(id))
         )
           // Only a refusal sentence is shown; any other failed answer is a failure the page words.
@@ -101,6 +109,8 @@ export function studioPost(
         // The level sheet tells its own refusal; a page-wide sentence would outlive the choice.
         if (path !== '/api/level')
           setDetail(() => failureNotice(path, result ?? {}, res.status, offline));
+        // A busy save changed no agent setting: its sentence above says so, never offline.
+        if (path === '/api/agents' && res.status === 409) return result;
         if (path === '/api/worktree' && result.reason === 'conflict') {
           await read();
           return result;
@@ -130,7 +140,8 @@ export function studioPost(
           .catch(() => setTrouble('offline'));
       if (!signal?.aborted) return result;
     } catch {
-      if (signal?.aborted || path === '/api/agents/check') return;
+      // The card says its own send did not go; the next read says whether the studio is offline.
+      if (signal?.aborted || path === '/api/agents/check' || quiet) return;
       // An interrupted send keeps its sentence until a later send to that chat succeeds; a
       // page-wide notice would be cleared by the next poll before the person could read it.
       const chat = chatNotice(path);

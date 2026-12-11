@@ -2,7 +2,7 @@ import { useT } from '@buffcore/i18n/react';
 import { Button } from '../../../components/Button.tsx';
 import { Panel } from '../../../components/Panel.tsx';
 import { bodyText, monoText } from '../../../components/styles.ts';
-import { ReviewedSaveFiles } from './ReviewedSaveFiles.tsx';
+import { FileNames, ReviewedSaveFiles } from './ReviewedSaveFiles.tsx';
 import { savePathLabel } from './save-path-label.ts';
 import type { ReviewedSave } from './useReviewedSave.ts';
 
@@ -130,6 +130,13 @@ export function ReviewedSaveView({ save }: { save: ReviewedSave }) {
         <p role="status" style={{ margin: 0, whiteSpace: 'pre-wrap' }}>
           {save.detail}
         </p>
+      )}
+      {/* The server answers the files outside the save apart from its reason: named here. */}
+      {save.detail && !!save.leftOut?.length && (
+        <FileNames
+          files={save.leftOut}
+          summary={t('studio.loop.proto.save.other', { count: save.leftOut.length })}
+        />
       )}
     </section>
   );

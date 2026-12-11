@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { createI18n } from '@buffcore/i18n';
+import { isProductSkill } from '../bundled.ts';
 import { en } from './check-skills.en.ts';
 import { es } from './check-skills.es.ts';
 import { descriptionOf } from './skills-list.ts';
@@ -147,9 +148,46 @@ export function skillsProblems(skillsDir: string): string[] {
   return problems;
 }
 
-/** Run from a product's root (or BuffCore's): exit 1 with each problem on its own line. */
+/** A skill folder's files, by path, with their bytes. */
+function bytesOf(dir: string): Map<string, Buffer> {
+  return new Map(filesUnder(dir).map((file) => [file, readFileSync(join(dir, file))]));
+}
+
+/**
+ * Problems with a product's copies of BuffCore's skills in `.agents/skills`: each `ape-*` skill in
+ * `.claude/skills` (the source) has a byte-equal copy, and no copy outlives its skill.
+ */
+export function copyProblems(root: string): string[] {
+  const [from, to] = [join(root, '.claude', 'skills'), join(root, '.agents', 'skills')];
+  const skills = (dir: string) =>
+    existsSync(dir)
+      ? readdirSync(dir)
+          .filter((n) => isProductSkill(n) && existsSync(join(dir, n, 'SKILL.md')))
+          .sort()
+      : [];
+  const [source, copies] = [skills(from), skills(to)];
+  const problems: string[] = [];
+  for (const skill of source) {
+    if (!copies.includes(skill)) {
+      problems.push(t('skills.copyMissing', { skill }));
+      continue;
+    }
+    const [a, b] = [bytesOf(join(from, skill)), bytesOf(join(to, skill))];
+    const same = a.size === b.size && [...a].every(([file, bytes]) => b.get(file)?.equals(bytes));
+    if (!same) problems.push(t('skills.copyDiffers', { skill }));
+  }
+  for (const skill of copies.filter((n) => !source.includes(n)))
+    problems.push(t('skills.copyStray', { skill }));
+  return problems;
+}
+
+/**
+ * Run from a product's root (or BuffCore's): exit 1 with each problem on its own line. A product
+ * (a `buffcore.config.ts` at its root) also keeps its copies in `.agents/skills`; BuffCore does not.
+ */
 export function checkSkills(root = process.cwd()): void {
   const problems = skillsProblems(join(root, '.claude', 'skills'));
+  if (existsSync(join(root, 'buffcore.config.ts'))) problems.push(...copyProblems(root));
   if (!problems.length) return;
   console.error(problems.join('\n'));
   process.exitCode = 1;

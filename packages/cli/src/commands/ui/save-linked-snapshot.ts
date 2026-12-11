@@ -161,12 +161,12 @@ async function commitRun(
   where: Where,
   branch: Branch,
   head: string,
-  selection: { files: string[]; other: string[]; rest: string },
+  selection: { files: string[]; other: string[] },
   body: Asked,
   options: SaveOptions,
 ) {
   const { root, checkout, change, git, snapshot } = where;
-  const { files, other, rest } = selection;
+  const { files, other } = selection;
   const fingerprint =
     'fingerprint' in body && body.fingerprint ? { fingerprint: body.fingerprint } : {};
   const result = await commitFiles(
@@ -189,12 +189,8 @@ async function commitRun(
     },
   );
   if (result.ok && 'commit' in result) mergeEvent('save', root);
-  return {
-    ...result,
-    candidates: files,
-    other,
-    detail: [result.detail, rest].filter(Boolean).join('\n'),
-  };
+  // `detail` is the save's own reason; each client words the files outside it from `other`.
+  return { ...result, candidates: files, other };
 }
 
 async function saveSnapshot(
@@ -220,18 +216,9 @@ async function saveSnapshot(
     if (notReady) return refuse(notReady);
     const held = await protectedSaveFiles(git, head, files);
     if (held.length) return refuse(t('ui.save.protected', { files: names(held) }));
-    const rest = other.length
-      ? t('ui.save.other', { count: other.length, files: names(other) })
-      : '';
-    if (!files.length)
-      return {
-        ok: true as const,
-        files: [],
-        other,
-        detail: [t('ui.save.empty'), rest].filter(Boolean).join('\n'),
-      };
+    if (!files.length) return { ok: true as const, files: [], other, detail: t('ui.save.empty') };
     const where = { root, checkout, change, git, snapshot };
-    return await commitRun(where, branch, head, { files, other, rest }, body, options);
+    return await commitRun(where, branch, head, { files, other }, body, options);
   } catch (error) {
     if (error instanceof HostSaveRefusal) return error.result();
     if (error instanceof SaveRefusal) return refuse(error.message);

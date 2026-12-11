@@ -11,6 +11,10 @@ export interface LevelChoice {
   status: 'unknown' | 'unsaved' | 'pending' | 'saved' | 'refused' | 'partial';
   /** The server's own words for a refused or partial save, shown beside its status. */
   detail?: string;
+  /** How many changed files outside this save the server named beside that answer. */
+  other?: number;
+  /** The save threw or its reply could not be read: it may have landed all the same. */
+  unconfirmed?: boolean;
   /** Host-owned settings place and the commit supplying the saved level. */
   where?: string;
   commit?: string;
@@ -40,11 +44,13 @@ export function useDisplayLevel(fallback?: Level) {
 }
 
 const reason = z.string().trim().min(1).optional().catch(undefined);
+// A reply answers when it says ok or gives a refusal; anything else confirms nothing.
 const savedChoice = z.object({
-  ok: z.boolean(),
+  ok: z.boolean().optional(),
   commit: z.string().trim().min(1).optional(),
   detail: reason,
   error: reason,
+  other: z.array(z.string()).optional().catch(undefined),
 });
 
 /**
@@ -55,14 +61,20 @@ export interface LevelFacts {
   working?: Level;
   committed?: Level;
   effective?: Level;
+  /** Never ask, as main holds it beside those levels. */
+  neverAsk?: boolean;
 }
 
 interface Local {
   session: string;
   proposed: Level;
+  /** The Never ask press saved with it, when the save was the switch's. */
+  neverAsk?: boolean;
   status: 'pending' | 'refused' | 'partial';
   /** What the server said about the save, when it said anything. */
   detail?: string;
+  other?: number;
+  unconfirmed?: boolean;
   /**
    * Main's committed level beside a refusal: from the read it first renders with, or, when that read
    * failed, from the last successful one before it.
@@ -111,6 +123,10 @@ export function useLevelChoice(
     [],
   );
   const current = local?.session === session ? local : undefined;
+  // Main holds a choice when it has its level and, for the switch's save, its Never ask.
+  const holds = (choice: Local) =>
+    committed === choice.proposed &&
+    (choice.neverAsk === undefined || !!facts.neverAsk === choice.neverAsk);
   // The rule above, read beside main only: a settled answer is dropped, never hidden, so it cannot
   // come back when main moves again. A save in flight always holds.
   const answer = current?.status === 'pending' ? undefined : current;
@@ -119,9 +135,7 @@ export function useLevelChoice(
     known &&
     !readFailed &&
     answer !== undefined &&
-    (answer.status === 'partial'
-      ? committed !== answer.proposed
-      : committed === answer.proposed || committed !== base);
+    (answer.status === 'partial' ? !holds(answer) : holds(answer) || committed !== base);
   // A refusal's base is main in this read, or in the last successful read when this one failed.
   if (settled) setLocal(undefined);
   else if (
@@ -139,27 +153,48 @@ export function useLevelChoice(
       ? 'saved'
       : 'unsaved';
   // A partial save's "Level saved" needs main's level to be true, so it waits for a successful read.
-  const told = own && (own.status !== 'partial' || committed === own.proposed) ? own : undefined;
+  const told = own && (own.status !== 'partial' || holds(own)) ? own : undefined;
+  // The switch shows its press while it saves; otherwise what main holds.
+  const neverAsk =
+    own?.status === 'pending' && own.neverAsk !== undefined
+      ? own.neverAsk
+      : known && facts.neverAsk;
   const status: LevelChoice['status'] = told?.status ?? derived;
   const detail = told?.detail;
-  const choice: LevelChoice = { proposed, committed, effective, status, ...(detail && { detail }) };
+  const other = told?.other;
+  const choice: LevelChoice = {
+    proposed,
+    committed,
+    effective,
+    status,
+    ...(neverAsk && { neverAsk: true }),
+    ...(detail && { detail }),
+    ...(other && { other }),
+    ...(told?.unconfirmed && { unconfirmed: true }),
+  };
 
-  const choose = async (level: Level) => {
+  /** A level, or Never ask (`neverAsk`, with Autopilot): one save at a time, the rest wait. */
+  const choose = async (level: Level, neverAsk?: boolean) => {
     if (active.current.busy) return;
     active.current.busy = true;
     const operation = ++active.current.operation;
-    setLocal({ session, proposed: level, status: 'pending' });
-    let ok = false;
-    let withCommit = false;
-    let detail: string | undefined;
+    // Retry after a refused switch press saves that press again.
+    const again = current?.status === 'refused' && current.proposed === level;
+    const pressed = neverAsk ?? (again ? current.neverAsk : undefined);
+    const press = pressed === undefined ? {} : { neverAsk: pressed };
+    setLocal({ session, proposed: level, status: 'pending', ...press });
+    let reply: z.infer<typeof savedChoice> | undefined;
     try {
-      const result = savedChoice.safeParse(await save(level));
-      ok = result.success && result.data.ok;
-      withCommit = result.success && !!result.data.commit;
-      detail = result.success ? (result.data.detail ?? result.data.error) : undefined;
+      const result = savedChoice.safeParse(await save(level, pressed));
+      if (result.success && (result.data.ok !== undefined || result.data.error))
+        reply = result.data;
     } catch {
       /* No confirmation. */
     }
+    const ok = reply?.ok === true;
+    // The server's reason words stay whole; the files outside this save are only counted.
+    const detail = reply?.detail ?? reply?.error;
+    const other = reply?.other ?? [];
     if (operation !== active.current.operation || session !== active.current.session) return;
     active.current.busy = false;
     setLocal(
@@ -168,8 +203,11 @@ export function useLevelChoice(
         : {
             session,
             proposed: level,
-            status: withCommit ? 'partial' : 'refused',
+            ...press,
+            status: reply?.commit ? 'partial' : 'refused',
             ...(detail && { detail }),
+            ...(other.length && { other: other.length }),
+            ...(!reply && { unconfirmed: true }),
           },
     );
   };

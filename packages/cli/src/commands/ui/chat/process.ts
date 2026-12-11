@@ -2,9 +2,11 @@ import { type SpawnOptions, spawn } from 'node:child_process';
 import { accessSync, constants, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { delimiter, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { parseEnv } from 'node:util';
+import { agentName } from '../../agent-names.ts';
 import { migrationTurnEnv } from '../../migrate-create-protocol.ts';
 import { worktreeGitTrust } from '../../worktree-git-trust.ts';
 import type { Start } from '../runner.ts';
+import { ACP_BRIDGE, acpBridgeArgs, acpBridgeStdio } from './acp-bridge-path.ts';
 import { CODEX_EXAMPLES_ENV } from './codex-examples.ts';
 import { CODEX_WINDOWS_OVERRIDES, codexGitShell } from './codex-overrides.ts';
 import { codexFilesystem, codexTrust } from './codex-permissions.ts';
@@ -227,16 +229,24 @@ export function agentStart(root: string, source: NodeJS.ProcessEnv = process.env
   );
   return (spec, cwd) => {
     const bin = spec.args[1] as string;
+    // The bridge gets the studio's turn environment; it passes the agent only its own allowlist.
+    if (bin === ACP_BRIDGE)
+      return spawn(process.execPath, acpBridgeArgs(spec.args[2] as string), {
+        ...agentOptions(spec, cwd, env, bin, []),
+        stdio: acpBridgeStdio(),
+      });
     const target = paths.get(bin) ?? (paths.has(bin) ? locate(bin) : null);
     if (!target)
-      throw Object.assign(chatError('chat.unavailable', { agent: bin }), { code: 'ENOENT' });
+      throw Object.assign(chatError('chat.unavailable', { agent: agentName(bin) }), {
+        code: 'ENOENT',
+      });
     paths.set(bin, target);
     const { file, shim } = target;
     const args = spec.args.slice(2);
     const options = agentOptions(spec, cwd, env, bin, args);
     if (shim) return spawn(shim.file, [...shim.args, ...args], options);
     if (process.platform === 'win32' && /\.(cmd|bat)$/i.test(file)) {
-      if (!shell) throw chatError('chat.unavailable', { agent: bin });
+      if (!shell) throw chatError('chat.unavailable', { agent: agentName(bin) });
       return shellChild(
         spawn(`"${file}" ${shimArguments(args, root, cwd, spec.env?.[CODEX_EXAMPLES_ENV])}`, {
           ...options,

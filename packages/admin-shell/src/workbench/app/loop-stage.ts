@@ -53,8 +53,20 @@ export function stepWaiting(state: StudioState, step: string): boolean {
   );
 }
 
-/** Running, stopped and failed loop turns keep their step current. */
+const PLANNING: readonly string[] = ['brief', 'plan', 'journeys', 'structure'];
+
+/** A planning step whose chat still has the agent's questions waits on the person: not done. */
+export function stepAsking(state: StudioState, step: string): boolean {
+  if (!PLANNING.includes(step)) return false;
+  return !!state.chats?.some((chat) => !chat.change && !!chat.openQuestions && chat.page === step);
+}
+
+/** Running, stopped and failed loop turns, and open questions, keep their step current. */
 export function railStage(state: StudioState): LoopStage {
   const stage = loopStage(state);
-  return LOOP_STAGES.find((step) => step === stage || stepWaiting(state, step)) ?? stage;
+  return (
+    LOOP_STAGES.find(
+      (step) => step === stage || stepWaiting(state, step) || stepAsking(state, step),
+    ) ?? stage
+  );
 }

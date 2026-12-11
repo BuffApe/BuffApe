@@ -41,6 +41,7 @@ import {
 } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, isAbsolute, join, relative } from 'node:path';
+import { safeGit } from '../git-safety.ts';
 import { portablePaths } from './record-look-paths.ts';
 import { git } from './report.ts';
 
@@ -77,8 +78,9 @@ const inside = (folder: string, file: string) => {
  */
 export function readGit(top: string, args: string[], max: number, input?: string): Promise<Buffer> {
   return new Promise((resolve, reject) => {
-    const child = spawn('git', ['--no-replace-objects', ...args], {
-      cwd: top,
+    const git = safeGit(top, ['--no-replace-objects', ...args]);
+    const child = spawn(git.file, git.args, {
+      ...git.options,
       stdio: [input === undefined ? 'ignore' : 'pipe', 'pipe', 'ignore'],
       windowsHide: true,
     });

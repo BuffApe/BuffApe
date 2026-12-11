@@ -19,7 +19,10 @@ import { siblingFolder } from './commands/ui/chat/read-target.ts';
 import type { ChatStore } from './commands/ui/chat/store.ts';
 import { watchTurn } from './commands/ui/chat/stream.ts';
 
-vi.mock('node:os', () => ({ homedir: vi.fn() }));
+vi.mock('node:os', async (original) => ({
+  ...(await original<typeof import('node:os')>()),
+  homedir: vi.fn(),
+}));
 
 mkdirSync('.ape', { recursive: true });
 const sandbox = mkdtempSync(resolve('.ape/af2-'));

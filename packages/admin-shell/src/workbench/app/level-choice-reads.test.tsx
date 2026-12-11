@@ -7,7 +7,7 @@ import { settle } from './test/settle.ts';
 // What the level surfaces say when a read reports unknown, after a partial save, for a viewer who
 // may not read the agents' file, and on the Brief page.
 describe.each(['en', 'es'])('%s: levels the page cannot confirm', (locale) => {
-  const { t, mount, openSheet, row, bar, barName, door, seals } = levelHarness(locale);
+  const { t, mount, openSheet, row, bar, barName, door } = levelHarness(locale);
   const press = (dialog: HTMLElement, level: string) =>
     fireEvent.click(within(dialog).getByRole('button', { name: t(`studio.level.level.${level}`) }));
   const goTo = (page: string) =>
@@ -15,7 +15,6 @@ describe.each(['en', 'es'])('%s: levels the page cannot confirm', (locale) => {
       screen.getByRole('button', { name: new RegExp(`^${t(`studio.frame.page.${page}`)}`) }),
     );
   const refusal = 'Git or a product hook refused the save. Nothing was committed.';
-  const unknownSeals = [t('studio.level.sealUnknown'), t('studio.level.sealUnknown')];
 
   it('V3: a real unknown answer drops the saved and in-effect levels everywhere', async () => {
     const server = levelServer();
@@ -30,7 +29,8 @@ describe.each(['en', 'es'])('%s: levels the page cannot confirm', (locale) => {
     // The rail's seals (folded to icons on the Prototype) show Autopilot's door.
     expect(door().length).toBeGreaterThan(0);
     goTo('prototype');
-    expect(screen.queryAllByText(t('studio.level.agentSeal')).length).toBeGreaterThan(2);
+    // The Prototype page says Autopilot may approve it (the sheet no longer repeats it).
+    expect(screen.queryAllByText(t('studio.level.agentSeal')).length).toBeGreaterThan(0);
     // The server answers without level facts.
     server.fields = false;
     server.reset('guide');
@@ -38,7 +38,6 @@ describe.each(['en', 'es'])('%s: levels the page cannot confirm', (locale) => {
     expect(row(dialog, 'effective')).toBe(t('studio.level.unknown'));
     expect(within(dialog).getByText(t('studio.level.status.unknown'))).toBeTruthy();
     expect(within(dialog).queryByText(t('studio.level.status.saved'))).toBeNull();
-    expect(seals(dialog)).toEqual(unknownSeals);
     expect(within(dialog).queryByText(t('studio.level.agentSeal'))).toBeNull();
     // Nothing is read, so nothing is selected either: the bar and the Selected row say so.
     expect(bar()).toContain(t('studio.level.unknown'));
@@ -47,7 +46,7 @@ describe.each(['en', 'es'])('%s: levels the page cannot confirm', (locale) => {
     expect(dialog.querySelectorAll('[aria-pressed="true"]')).toHaveLength(0);
     // The pages say so too: no agent seal on Prototype or Brand, no Autopilot wording on Brief.
     expect(screen.queryByText(t('studio.level.agentSeal'))).toBeNull();
-    expect(screen.queryAllByText(t('studio.level.sealUnknown')).length).toBeGreaterThan(2);
+    expect(screen.queryAllByText(t('studio.level.sealUnknown')).length).toBeGreaterThan(0);
     goTo('brand');
     expect(screen.queryByText(t('studio.level.agentSeal'))).toBeNull();
     goTo('brief');
@@ -233,7 +232,6 @@ describe.each(['en', 'es'])('%s: levels the page cannot confirm', (locale) => {
       expect(dialog.querySelectorAll('[aria-pressed="true"]')).toHaveLength(0);
       expect(within(dialog).getByText(t('studio.level.status.unknown'))).toBeTruthy();
       expect(t('studio.level.status.unknown')).not.toMatch(/working|trabajo/i);
-      expect(seals(dialog)).toEqual(unknownSeals);
     },
   );
 

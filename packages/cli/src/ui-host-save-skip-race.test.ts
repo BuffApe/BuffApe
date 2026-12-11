@@ -37,10 +37,13 @@ it.each(['draft', 'commit'] as const)(
             const authorized = await options.prepare?.(git);
             expect(authorized).toBeUndefined();
             expect(save).not.toHaveBeenCalled();
-            // The agents draft door takes no save lock and can run after the skip decision.
+            // Another writer outside the studio's doors (they take the save lock) can change the
+            // file after the skip decision; the agents door is refused as busy meanwhile.
             expect((await f.call('/api/agents', { role: 'loop', agent: 'codex' })).status).toBe(
-              202,
+              409,
             );
+            f.put('plan/agents.md', before.replace('default: claude', 'default: codex'));
+            expect(f.read('plan/agents.md')).not.toBe(before);
             if (writer === 'commit') {
               expectedHead = commit(f.root);
               // Reproduce the prepared write landing after the other writer's commit.

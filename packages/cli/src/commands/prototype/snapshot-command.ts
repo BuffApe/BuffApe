@@ -217,7 +217,7 @@ function print(result: Extract<CapturedSnapshotCommand, { kind: 'passed' }>['res
     `\n${result.screenshots} screenshots, report.json, data.json and design.json in ${where}${cut}`,
   );
   console.log(
-    `Checked in every language, pseudo-locales included: text not translated (en-XA), text cut off, touch targets under 44 px (app scenes), text too faint to read (every mode)${result.scene ? '' : ", each theme's contrast in every mode"}.`,
+    `Checked in the languages drawn, pseudo-locales included: text not translated (en-XA), text cut off, touch targets under 44 px (app scenes), text too faint to read (every mode)${result.scene ? '' : ", each theme's contrast in every mode"}.`,
   );
   console.log(t(result.scene ? 'prototype.selectedPassed' : 'prototype.fullPassed'));
 }

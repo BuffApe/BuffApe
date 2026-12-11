@@ -1,4 +1,9 @@
-import type { NewChat, StudioState } from '@buffcore/contracts/workbench';
+import {
+  type Chat,
+  type NewChat,
+  REVIEW_STEPS,
+  type StudioState,
+} from '@buffcore/contracts/workbench';
 import { useT } from '@buffcore/i18n/react';
 import { type ComponentProps, useEffect, useRef, useState } from 'react';
 import { Page } from '../../components/Page.tsx';
@@ -23,6 +28,7 @@ import { ServedPrototype } from './ServedPrototype.tsx';
 import { ServedSetup } from './ServedSetup.tsx';
 import { ServedStart } from './ServedStart.tsx';
 import { ServedWork, type WorkPosition } from './ServedWork.tsx';
+import { useShownChoices } from './shown-choices.ts';
 import { useIcon } from './useIcon.ts';
 
 /** Route built pages through their fact mappers and container callbacks. */
@@ -34,13 +40,19 @@ interface StudioPagesProps {
   page: StudioPage;
   actions: StudioActions;
   onLevel?: StudioActions['level'];
+  /** The agent the top bar names, for the Start page's level rows. */
+  agentName?: string;
   onComment?: (text: string) => void;
-  onStep?: (body: NewChat, text: string) => void;
+  /** Sends to a step's chat: `false` when the message did not go. */
+  onStep?: (body: NewChat, text: string, fresh?: boolean, quiet?: boolean) => unknown;
   prototypeTurn?: React.ComponentProps<typeof ServedPrototype>['prototypeTurn'];
+  /** The chat the panel shows: a planning step's own carries its questions and choices. */
+  stepChat?: Chat;
+  /** The step's chat was read: until then its card does not guess what it asks. */
+  stepRead?: boolean;
 }
 
 export function StudioPages(props: StudioPagesProps) {
-  const t = useT();
   const iconSrc = useIcon(props.state.appIcon?.fingerprint, props.actions.readIcon);
   const [journey, pickJourney] = useState<string>();
   const [chosen, pickChange] = useState<string>();
@@ -61,6 +73,7 @@ export function StudioPages(props: StudioPagesProps) {
     props.actions.go?.('prototype');
   };
   const onPlayed = () => pickJourney(undefined);
+  const choices = useShownChoices(props.state.work);
   // A Play request lives only until the person leaves Prototype, so it never starts later.
   const shown = useRef(props.page);
   useEffect(() => {
@@ -69,25 +82,10 @@ export function StudioPages(props: StudioPagesProps) {
   }, [props.page]);
   return (
     <>
-      <AutoChoices
-        viewer={props.state.viewer}
-        choices={props.state.work?.autopilot}
-        page={props.page}
-        onChange={
-          props.onStep &&
-          ((choice) =>
-            props.onStep?.(
-              {
-                page: choice.step,
-                work: ['brand', 'prototype'].includes(choice.step) ? 'design' : 'loop',
-                change: choice.change,
-              },
-              t('studio.auto.changeRequest', {
-                step: t(`studio.frame.page.${choice.step === 'merge' ? 'work' : choice.step}`),
-              }),
-            ))
-        }
-      />
+      {/* A planning step's card says what was chosen there; Work keeps its merges' banner. */}
+      {!(REVIEW_STEPS as readonly string[]).includes(props.page) && (
+        <AutoChoices viewer={props.state.viewer} choices={choices} page={props.page} />
+      )}
       <PageRoute
         {...props}
         change={change}
@@ -127,7 +125,16 @@ function PageRoute(props: PageRouteProps) {
       </Page>
     );
   if (page === 'structure')
-    return <ServedLoop state={state} page={page} actions={actions} onStep={onStep} />;
+    return (
+      <ServedLoop
+        state={state}
+        page={page}
+        actions={actions}
+        onStep={onStep}
+        chat={props.stepChat}
+        chatRead={props.stepRead}
+      />
+    );
   if (page === 'prototype')
     return (
       <ServedPrototype
@@ -149,7 +156,15 @@ function PageRoute(props: PageRouteProps) {
     );
   // Fresh means chats known to be none; chats the viewer cannot read are unknown, so the Brief.
   if (page === 'brief' && !briefHasContent(state) && state.chats?.length === 0)
-    return <ServedStart state={state} actions={actions} onStep={onStep} onLevel={props.onLevel} />;
+    return (
+      <ServedStart
+        state={state}
+        actions={actions}
+        onStep={onStep}
+        onLevel={props.onLevel}
+        agentName={props.agentName}
+      />
+    );
   if (['brief', 'plan', 'journeys', 'brand'].includes(page))
     return (
       <ServedLoop
@@ -159,6 +174,8 @@ function PageRoute(props: PageRouteProps) {
         onStep={onStep}
         onPlay={onPlay}
         iconSrc={props.iconSrc}
+        chat={props.stepChat}
+        chatRead={props.stepRead}
       />
     );
   if (page === 'agents') return <ServedAgents state={state} actions={actions} />;
@@ -188,9 +205,11 @@ function PageRoute(props: PageRouteProps) {
 type PageProps = { state: StudioState; page: StudioPage; actions: StudioActions };
 
 type LoopPageProps = PageProps & {
-  onStep?: (body: NewChat, text: string) => void;
+  onStep?: (body: NewChat, text: string, fresh?: boolean, quiet?: boolean) => unknown;
   onPlay?: (id: string) => void;
   iconSrc?: string;
+  chat?: Chat;
+  chatRead?: boolean;
 };
 
 function ServedLoop(props: LoopPageProps) {
@@ -198,7 +217,8 @@ function ServedLoop(props: LoopPageProps) {
   return props.page === 'brand' ? (
     <ServedBrand {...props} />
   ) : (
-    <ServedPlanning {...props} role={role} onRole={pickRole} />
+    // Keyed by step: a card's queue, its working line and its done lines never cross steps.
+    <ServedPlanning key={props.page} {...props} role={role} onRole={pickRole} />
   );
 }
 

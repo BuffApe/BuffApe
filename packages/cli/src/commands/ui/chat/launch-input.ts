@@ -1,11 +1,14 @@
 import type { Chat } from '@buffcore/contracts/workbench';
+import { agentName } from '../../agent-names.ts';
 import { effectiveLevel } from '../../agents-file.ts';
 import { migrationTurnEnv } from '../../migrate-create-protocol.ts';
 import type { AgentTurn, Start } from '../runner.ts';
+import { acpLaunchInput } from './acp-input.ts';
 import { stdinInput } from './attachments.ts';
 import { startWithClaudeTaskOutput } from './claude-task-output.ts';
 import { codexExampleEnv, copyCodexExamples } from './codex-examples.ts';
 import { AGENT_DEFS } from './defs.ts';
+import { teachForYou } from './for-you-lines.ts';
 import { scrubLaunchIds } from './launch-ids.ts';
 import type { TurnMigrations } from './migration-turn.ts';
 import { inTree } from './permissions.ts';
@@ -48,6 +51,7 @@ export function startCodingTurn(
     if (guard) for (const event of ['error', 'close']) child.once(event, guard.close);
     return child;
   } catch (error) {
+    run.acp?.close();
     grant?.close();
     examples?.close();
     guard?.close();
@@ -57,11 +61,12 @@ export function startCodingTurn(
 
 /** Resolve flags, the start record and stdin from the same per-launch settings. */
 export function launchInput(run: Active, root: string, context: string, save: () => void) {
+  if (run.acp) return acpLaunchInput(run, root, context);
   const adapter = adapterFor(run.chat.agent);
-  if (!adapter) throw chatError('chat.unavailable', { agent: run.chat.agent });
+  if (!adapter) throw chatError('chat.unavailable', { agent: agentName(run.chat.agent) });
   const def = AGENT_DEFS.find((def) => def.id === adapter.id);
   if (run.images.length && !def?.turn?.images)
-    message(run.chat, 'system', t('chat.imagesUnavailable', { agent: adapter.id }));
+    message(run.chat, 'system', t('chat.imagesUnavailable', { agent: agentName(adapter.id) }));
   const examples =
     adapter.id === 'codex' && inTree(run.chat.work) ? copyCodexExamples(root) : undefined;
   let guard: TurnGuard | undefined;
@@ -74,6 +79,8 @@ export function launchInput(run: Active, root: string, context: string, save: ()
       adapter.id,
       scrubLaunchIds(context) +
         (run.selection?.instructions ?? '') +
+        // Only Autopilot lets the agent choose for the person; it lists what it chose.
+        teachForYou(run.selection, level, run.chat.work) +
         composePrompt(run.chat, root, run.retryNotice ? run.accepted : undefined, run.locale),
       run.images,
     );

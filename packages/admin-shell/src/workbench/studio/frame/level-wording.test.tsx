@@ -10,7 +10,8 @@ import { LevelChoices } from './LevelChoices.tsx';
 import { LoopSteps } from './LoopSteps.tsx';
 
 // The server needs approve:release, approve:brand, approve:prototype or named people, not the
-// viewer, and the rail and sheet do not know the viewer's rights: they say "a person".
+// viewer, and the rail does not know the viewer's rights: it says "a person". The level sheet makes
+// no approval claim of its own: who approves Brand and Prototype is on those pages.
 const words = {
   en: { step: 'A person approves this step', seal: 'A person approves', you: /\bYou approve\b/ },
   es: {
@@ -24,7 +25,7 @@ describe.each(['en', 'es'] as const)('%s: FU36 round 4, role approvals are not "
   const translator = createI18n({ catalogs: [adminCatalog, studioCatalog], locale });
   const w = words[locale];
 
-  it.each([...LEVELS, undefined])('the rail and the sheet at %s name "a person"', (level) => {
+  it.each([...LEVELS, undefined])('the rail at %s names "a person", beside the sheet', (level) => {
     const store = level && {
       proposed: level,
       committed: level,
@@ -43,7 +44,7 @@ describe.each(['en', 'es'] as const)('%s: FU36 round 4, role approvals are not "
     expect(screen.getAllByRole('img', { name: w.step }).length).toBeGreaterThanOrEqual(1);
     expect(screen.queryAllByRole('img', { name: w.you })).toHaveLength(0);
     if (level && level !== 'auto') {
-      expect(screen.getAllByText(w.seal)).toHaveLength(2);
+      expect(screen.queryAllByText(w.seal)).toHaveLength(0);
       expect(screen.getAllByRole('img', { name: w.step })).toHaveLength(3);
     }
     expect(container.textContent).not.toMatch(w.you);

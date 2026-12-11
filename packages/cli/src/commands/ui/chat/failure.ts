@@ -1,5 +1,6 @@
 import { stripVTControlCharacters } from 'node:util';
 import type { AgentId } from '@buffcore/contracts/workbench';
+import { agentName } from '../../agent-names.ts';
 import { diagnosticText } from './detail.ts';
 import { failure, jsonLine, object, t } from './prompt.ts';
 
@@ -174,12 +175,7 @@ export function failureSentence(agent: AgentId, raw: string, signedOut = false):
     .split(/\r?\n/)
     .map((line) => jsonError(line) ?? line)
     .join('\n');
-  const names: Partial<Record<AgentId, string>> = {
-    claude: 'Claude Code',
-    codex: 'Codex',
-    opencode: 'OpenCode',
-  };
-  const name = names[agent] ?? agent;
+  const name = agentName(agent);
   if (
     /windows unelevated restricted-token sandbox|cannot enforce deny-read restrictions directly/i.test(
       text,

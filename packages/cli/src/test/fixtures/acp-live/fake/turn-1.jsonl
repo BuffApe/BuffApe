@@ -1,0 +1,20 @@
+{"at":"2026-12-10T13:35:51.638Z","dir":"out","message":{"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":1,"clientCapabilities":{},"clientInfo":{"name":"ape","version":"0.8.51"}}}}
+{"at":"2026-12-10T13:35:51.782Z","dir":"in","message":{"jsonrpc":"2.0","id":0,"result":{"protocolVersion":1,"agentCapabilities":{"loadSession":true,"sessionCapabilities":{"resume":{}}},"authMethods":[]}}}
+{"at":"2026-12-10T13:35:51.783Z","dir":"out","message":{"jsonrpc":"2.0","id":1,"method":"session/new","params":{"cwd":"<toy>","mcpServers":[]}}}
+{"at":"2026-12-10T13:35:51.786Z","dir":"in","message":{"jsonrpc":"2.0","id":1,"result":{"sessionId":"fake-live-session","modes":{"currentModeId":"default","availableModes":[{"id":"default","name":"Ask first"},{"id":"yolo","name":"Never ask"}]}}}}
+{"at":"2026-12-10T13:35:51.787Z","dir":"out","message":{"jsonrpc":"2.0","id":2,"method":"session/set_mode","params":{"sessionId":"fake-live-session","modeId":"default"}}}
+{"at":"2026-12-10T13:35:51.789Z","dir":"in","message":{"jsonrpc":"2.0","id":2,"result":{}}}
+{"at":"2026-12-10T13:35:51.789Z","config":{"mode":"default","modeAsks":true,"model":null,"effort":null,"warnings":[]}}
+{"at":"2026-12-10T13:35:51.790Z","dir":"out","message":{"jsonrpc":"2.0","id":3,"method":"session/prompt","params":{"sessionId":"fake-live-session","prompt":[{"type":"text","text":"In hello.txt, change Hello to Hello from ACP. Change nothing else."}]}}}
+{"at":"2026-12-10T13:35:51.791Z","dir":"in","message":{"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"fake-live-session","update":{"sessionUpdate":"tool_call","toolCallId":"e1","title":"Edit hello.txt","kind":"edit","status":"pending","locations":[{"path":"<toy>/hello.txt"}],"rawInput":{"path":"<toy>/hello.txt"}}}}}
+{"at":"2026-12-10T13:35:51.797Z","dir":"in","message":{"jsonrpc":"2.0","id":0,"method":"session/request_permission","params":{"sessionId":"fake-live-session","toolCall":{"toolCallId":"e1","title":"Edit hello.txt","kind":"edit","locations":[{"path":"<toy>/hello.txt"}],"rawInput":{"path":"<toy>/hello.txt"}},"options":[{"optionId":"allow","name":"Allow","kind":"allow_once"},{"optionId":"reject","name":"Reject","kind":"reject_once"}]}}}
+{"at":"2026-12-10T13:35:51.801Z","decision":{"id":"e1","outcome":"allowed","by":"studio","tool":"Edit"}}
+{"at":"2026-12-10T13:35:51.801Z","dir":"out","message":{"jsonrpc":"2.0","id":0,"result":{"outcome":{"outcome":"selected","optionId":"allow"}}}}
+{"at":"2026-12-10T13:35:51.803Z","dir":"in","message":{"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"fake-live-session","update":{"sessionUpdate":"tool_call_update","toolCallId":"e1","status":"completed"}}}}
+{"at":"2026-12-10T13:35:51.804Z","dir":"in","message":{"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"fake-live-session","update":{"sessionUpdate":"usage_update","used":1200,"size":200000}}}}
+{"at":"2026-12-10T13:35:51.807Z","dir":"in","message":{"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"fake-live-session","update":{"sessionUpdate":"agent_message_chunk","content":{"type":"text","text":"Done."}}}}}
+{"at":"2026-12-10T13:35:51.808Z","dir":"in","message":{"jsonrpc":"2.0","id":3,"result":{"stopReason":"end_turn"}}}
+{"at":"2026-12-10T13:35:52.245Z","config":{"mode":"default","modeAsks":true,"model":null,"effort":null,"warnings":[]}}
+{"at":"2026-12-10T13:35:52.245Z","usage":{"used":1200,"size":200000}}
+{"at":"2026-12-10T13:35:52.245Z","done":{"session":"fake-live-session"}}
+{"at":"2026-12-10T13:35:52.245Z","closed":{"decisions":{"kept":1,"dropped":0},"config":{"kept":1,"dropped":0},"errors":{"kept":0,"dropped":0},"notes":{"kept":0,"dropped":0},"usage":1}}

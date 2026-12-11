@@ -110,7 +110,7 @@ describe('Agents work choices', () => {
 
 type Found = 'ready' | 'signin' | 'missing' | 'soon' | 'setup';
 function mountStates(
-  states: { claude: Found; codex: Found; cursor?: Found },
+  states: { claude: Found; codex: Found; vibe?: Found },
   who?: string,
   held = false,
   locale = 'en',
@@ -121,8 +121,8 @@ function mountStates(
   const agents = [
     { id: 'claude', name: 'Claude Code', by: 'Anthropic', state: states.claude },
     { id: 'codex', name: 'Codex', by: 'OpenAI', state: states.codex, ...(held ? { held } : {}) },
-    ...(states.cursor
-      ? [{ id: 'cursor', name: 'Cursor', by: 'Anysphere', state: states.cursor }]
+    ...(states.vibe
+      ? [{ id: 'vibe', name: 'Mistral Vibe', by: 'Mistral AI', state: states.vibe }]
       : []),
   ].map((agent) => ({ ...agent, ...(agent.id === first ? { job: 'default' as const } : {}) }));
   const sample = {
@@ -167,10 +167,10 @@ describe('Agents that are not found or not here yet', () => {
   });
 
   it('keeps a saved choice that is missing or soon, says so and lets the person change it', () => {
-    const onSet = mountStates({ claude: 'ready', codex: 'ready', cursor: 'soon' }, 'cursor');
+    const onSet = mountStates({ claude: 'ready', codex: 'ready', vibe: 'soon' }, 'vibe');
     const coding = screen.getByRole('combobox', { name: 'Coding' });
-    expect(coding).toHaveProperty('value', 'cursor');
-    expect(within(coding).getByRole('option', { name: 'Cursor (coming soon)' })).toBeTruthy();
+    expect(coding).toHaveProperty('value', 'vibe');
+    expect(within(coding).getByRole('option', { name: 'Mistral Vibe (coming soon)' })).toBeTruthy();
     expect(screen.getAllByText(/Your saved choice is kept/).length).toBeGreaterThan(0);
     fireEvent.change(coding, { target: { value: 'claude' } });
     expect(onSet).toHaveBeenCalledWith('coding', 'claude');

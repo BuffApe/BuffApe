@@ -70,7 +70,7 @@ A product keeps its design system in one folder at its root, so a change of look
 | `design/looks.ts` | Optional: `looks`, up to three looks of the product's own (`{ theme, line, voice }`, each theme extending a starter) that the studio's Brand step offers before one is picked; the picked one becomes `design/theme.ts` (`export const theme = looks[n].theme`) |
 | `design/references.md` | The reference study: each picture under `## Pictures` (`~/refs/<product>/…`, the pictures kept outside the repository), each product skipped under `## Skipped`, then what people expect and where the product can stand apart |
 | `design/components/` | The product's own components, one per file named as the file (`Card.tsx` exports `Card`), built from BuffCore's and reading only tokens |
-| `design/showcase.ts` | `showcase`: one scene per component, its view (`<Name>Showcase`) showing every state side by side; `prototype/scenes.ts` adds them to its scenes, so the snapshot's checks cover every state in every theme, mode and language |
+| `design/showcase.ts` | `showcase`: one scene per component, its view (`<Name>Showcase`) showing every state side by side; `prototype/scenes.ts` adds them to its scenes, so the snapshot's checks cover every state in every look it draws ([PROTOTYPE.md](PROTOTYPE.md)) |
 
 - **BuffCore's own components have showcase views:** `@buffcore/app-shell/showcase` (the app's, from `@buffcore/ui`) and `@buffcore/admin-shell/showcase` (the admin's). A product made with `ape create` starts with their scenes in its showcase, in its theme; the playground's is the example. Their words are the shells' (`shell.showcase.*`, `admin.showcase.*`).
 - **`ape design check [--json]`** reads the screens (each surface's `src/`, leaving out tests, `i18n/`, `prototype/` and the app's routes), `design/components/` and the design contract (`DESIGN.md`, `manifest.json`), comments skipped. It gives capped, source-level hints on repeated icons, monospace prose, chips, nested cards and tinted rows, as well as narrow screen layouts, unloaded theme fonts, a theme that still has its starter's brand color, and reference pictures `design/references.md` names that are not on this computer, with no effect on the exit code. It fails on:
@@ -212,7 +212,7 @@ Every change with screens starts as an approved prototype ([PROTOTYPE.md](PROTOT
 
 1. Read any reference design in `prototype/reference/` (for example an export from Claude Design) and the existing components.
 2. Port it, keeping names, props and token usage: generic app components to `@buffcore/ui`, generic admin components to `@buffcore/admin-shell`, product components to the product's `design/components/`, with a showcase scene ([below](#the-design-system-design)).
-3. Add a test for every state in the design (Vitest with Testing Library) and a scene for each state people see; `ape prototype snapshot` checks them in every theme, mode and language, and screenshots them, before the version is approved.
+3. Add a test for every state in the design (Vitest with Testing Library) and a scene for each state people see; `ape prototype snapshot` checks them in the looks it draws ([PROTOTYPE.md](PROTOTYPE.md)) and screenshots them, before the version is approved.
 4. If a screen needs something the system lacks, add it to the design system as a proper component, not a one-off style. A product that needs a new shell component files a request ([RELEASES_AND_UPGRADES.md](RELEASES_AND_UPGRADES.md#product-requests)).
 
 ## What products own

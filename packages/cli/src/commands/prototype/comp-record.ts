@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { type Approval, approvalHolds, approvalSchema } from '@buffcore/contracts/approvals';
 import { ApprovalRefusal, approvalRule, signApproval } from '../approval-rules.ts';
 import { hostGitBytes } from '../safe-git.ts';
+import { noteStudioWrite } from '../ui/chat/acp-hold.ts';
 import { type CompSnapshot, newestComp } from './comp.ts';
 import { compT } from './comp-words.ts';
 
@@ -120,6 +121,8 @@ function writeRecord(root: string, record: CompRecord) {
   const file = join(root, COMP_FILE);
   mkdirSync(join(root, 'prototype', 'versions'), { recursive: true });
   const temporary = `${file}.${randomUUID()}.tmp`;
-  writeFileSync(temporary, `${JSON.stringify(record, null, 2)}\n`);
+  const text = `${JSON.stringify(record, null, 2)}\n`;
+  writeFileSync(temporary, text);
+  noteStudioWrite(file, text);
   renameSync(temporary, file);
 }

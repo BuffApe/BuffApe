@@ -1,0 +1,61 @@
+{
+  "agent": "fake",
+  "version": "fake-acp 1.0.0",
+  "passed": true,
+  "tokenCap": 300000,
+  "capped": false,
+  "usage": {
+    "used": 1200,
+    "size": 200000
+  },
+  "events": ["config", "done", "fail", "file", "text", "tool", "usage"],
+  "permissions": [
+    {
+      "turn": 1,
+      "tool": "Edit",
+      "input": {
+        "file_path": "<toy>\\hello.txt",
+        "paths": ["<toy>\\hello.txt"]
+      },
+      "allow": true
+    }
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "result": "pass",
+      "end": "done",
+      "from": null,
+      "session": "fake-live-session",
+      "opened": "new",
+      "kinds": ["config", "done", "file", "text", "tool", "usage"],
+      "stopMs": null,
+      "left": 0,
+      "ms": 623
+    },
+    {
+      "turn": 2,
+      "result": "pass",
+      "end": "done",
+      "from": "fake-live-session",
+      "session": "fake-live-session",
+      "opened": "resumed",
+      "kinds": ["config", "done", "text"],
+      "stopMs": null,
+      "left": 0,
+      "ms": 586
+    },
+    {
+      "turn": 3,
+      "result": "pass",
+      "end": "cancelled",
+      "from": "fake-live-session",
+      "session": null,
+      "opened": "resumed",
+      "kinds": ["config", "fail"],
+      "stopMs": 530,
+      "left": 0,
+      "ms": 713
+    }
+  ]
+}

@@ -1,7 +1,7 @@
-import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { CODEX_SETTINGS } from '../../agents/files.ts';
+import { readAuthoritySync } from '../../authority-read.ts';
 
 /**
  * A trusted folder's `.codex/config.toml` is read by Codex, and the studio passes no `sandbox_mode`
@@ -24,32 +24,14 @@ export function repositoryRoot(folder: string): string {
   }
 }
 
+/**
+ * Main's committed file, read verified (authority-read.ts) at the commit an open ACP turn noted or
+ * main by name; throws when there is no main, or when the read is forged, held or blocked.
+ */
 function mainSettings(root: string): string | undefined {
-  try {
-    return execFileSync(
-      'git',
-      ['--no-replace-objects', 'show', `refs/heads/main:${CODEX_SETTINGS}`],
-      {
-        cwd: root,
-        encoding: 'utf8',
-        windowsHide: true,
-        stdio: 'pipe',
-        timeout: 2_000,
-        env: { ...process.env, GIT_NO_LAZY_FETCH: '1', LC_ALL: 'C' },
-      },
-    ).replaceAll('\r\n', '\n');
-  } catch (error) {
-    // Git distinguishes an absent path on main from a missing ref or an unsuccessful read.
-    const { status, stderr } = error as { status?: number; stderr?: string };
-    if (
-      status === 128 &&
-      /^fatal: path '\.codex\/config\.toml' (?:does not exist in|exists on disk, but not in) 'refs\/heads\/main'\r?\n$/.test(
-        stderr ?? '',
-      )
-    )
-      return undefined;
-    throw error;
-  }
+  const { bytes, commit } = readAuthoritySync(root, CODEX_SETTINGS);
+  if (!commit) throw new Error('no main');
+  return bytes?.toString('utf8').replaceAll('\r\n', '\n');
 }
 
 function settings(folder: string): string | undefined {

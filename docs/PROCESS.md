@@ -129,7 +129,7 @@ In the studio, Save this step precedes Take snapshot for a change that lives in 
   outside them, in the chosen look.
 
 The person can play a journey, step it, take over, and switch states. `ape prototype snapshot`
-checks every saved state (contrast, cut-off text, touch targets, every language including the
+checks every saved state (contrast, cut-off text, touch targets, the languages it draws, including the
 pseudo-locales); `ape prototype data` gives the records and fields the build must match. The scenes
 are saved states for approval and regression; the app is what gets reviewed. The commit is the
 approval.

@@ -10,6 +10,7 @@ import { studioStateSchema } from '@buffcore/contracts/workbench';
 import { afterEach, expect, it, vi } from 'vitest';
 import * as mergeActions from './commands/change-merge.ts';
 import * as processIdentity from './commands/ui/chat/process-facts.ts';
+import { localViewer, startLocalViewer } from './commands/ui/local-viewer.ts';
 import * as snapshots from './commands/ui/post-merge.ts';
 import * as evidence from './commands/ui/release-fact.ts';
 import { Runner, type Start } from './commands/ui/runner.ts';
@@ -181,6 +182,12 @@ it('final failure boundaries sanitize state, studio, run and merge bodies', asyn
     reason: 'busy',
     diagnostics: snapshotFailure(f.root, [], { sentence: 'ui.snapshot.lock.failed' }),
   });
+  // The studio names its local viewer by Git (SFX): this repository's own, never the machine's,
+  // read from the studio's start as `ape ui` does.
+  f.git('config', 'user.email', 'fixture@example.test');
+  f.git('config', 'user.name', 'Fixture Person');
+  startLocalViewer(f.root);
+  await localViewer(f.root, { name: 'x', role: 'owner', rights: 'all' }, { waitMs: 60_000 });
   for (const [path, body] of [
     ['/api/state', undefined],
     ['/api/studio', undefined],

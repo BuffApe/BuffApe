@@ -384,6 +384,9 @@ describe('the studio is the only page', () => {
         '/api/fresh/:step',
         '/api/fresh/:step/answer',
         '/api/agents/review',
+        // S1T: Fix or Not now for several findings at once, and Look again.
+        '/api/fresh/:step/answers',
+        '/api/fresh/:step/again',
       ]);
       expect(paths).toContain('/api/chats');
       // A passing full snapshot starts the critique as a fresh turn.

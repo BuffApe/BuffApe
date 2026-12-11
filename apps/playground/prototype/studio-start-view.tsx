@@ -50,15 +50,7 @@ function Page(props: StudioStartProps) {
         />
       );
     case 'brief':
-      return (
-        <BriefPage
-          sample={sample}
-          level="guide"
-          notThis={props.notThis?.lines}
-          notThisTyping={props.notThis?.typing}
-          onAddNot={tap}
-        />
-      );
+      return <BriefPage sample={sample} level="guide" notThis={props.notThis?.lines} />;
     default:
       return (
         <StartPage

@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -222,7 +223,8 @@ it('keeps evidence in a shallow clone and skips inference from its surviving bra
     'side',
   );
   const shallow = join(root, 'shallow');
-  run(root, 'clone', '--quiet', '--depth=3', pathToFileURL(root).href, shallow);
+  // Test setup with plain git: the studio's git allows no transport (GIT_ALLOW_PROTOCOL=none).
+  execFileSync('git', ['clone', '--quiet', '--depth=3', pathToFileURL(root).href, shallow]);
   mkdirSync(join(shallow, 'plan/changes'), { recursive: true });
   change(shallow, 'C-001');
   change(shallow, 'C-002');

@@ -7,6 +7,8 @@ import { CONSOLE_LANGUAGES, type ConsoleLanguage, createI18n, fileCode } from '@
 import { type Command, InvalidArgumentError } from 'commander';
 import { findRoot, loadEnv, loadProduct } from '../../project.ts';
 import { startSweeps } from '../worktree-sweep.ts';
+import { reapLeftAgents } from './chat/acp/leftovers.ts';
+import { studioRepo } from './chat/acp-launch.ts';
 import { FreshLooks } from './chat/fresh.ts';
 import { freshRoutes } from './chat/fresh-routes.ts';
 import { hostLaunchedEnv } from './chat/host-launched.ts';
@@ -20,6 +22,7 @@ import { type LocalCode, localCode } from './code.ts';
 import { newToken } from './guard.ts';
 import { en } from './index.en.ts';
 import { es } from './index.es.ts';
+import { startLocalViewer } from './local-viewer.ts';
 import { pageScript } from './page.ts';
 import { readProductPlan } from './product-plan.ts';
 import { defaultStudioPort, localStudioOrigin } from './prototype-origin.ts';
@@ -80,6 +83,8 @@ export async function ui(options: UiOptions): Promise<void> {
   const locale = options.lang === undefined ? undefined : uiLocale(options.lang);
   if (options.studio) console.log(t('ui.studio.noop', undefined, locale));
   const root = findRoot();
+  // The person's Git identity is read now, so the first page rarely waits for it.
+  startLocalViewer(root);
   const { agentEnvironment, env, hostLaunched } = uiEnvironment(root);
   const { name } = await loadProduct(root);
   const port = options.port ? Number(options.port) : defaultStudioPort(env.APE_API_PORT);
@@ -88,8 +93,14 @@ export async function ui(options: UiOptions): Promise<void> {
   // The terminal speaks English and Spanish; the studio any of the nine.
   const migrations = new TurnMigrations(root, env, locale && (locale === 'es' ? 'es' : 'en'));
   const fresh = new FreshLooks(root, agentStart(root, agentEnvironment));
-  const chats = new ChatEngine(root, { environment: agentEnvironment, migrations, fresh });
+  // The repository the ACP turns' checks pin to, found before any agent runs.
+  const repo = await studioRepo(root);
+  const chats = new ChatEngine(root, { environment: agentEnvironment, migrations, fresh, repo });
+  // On Autopilot a second look's findings go to the step's chat as one turn.
+  fresh.connect(chats);
   await chats.ready;
+  const reaped = await reapLeftAgents();
+  if (reaped > 0) console.log(t('ui.reaped', { count: reaped }, locale));
   // Merged, clean, unused change worktrees go now and after each merge.
   startSweeps(root);
   const stack = new Stack(root, {
@@ -120,7 +131,7 @@ export async function ui(options: UiOptions): Promise<void> {
     runner,
     plan: () => plan,
     refreshPlan,
-    routes: [...routes, ...chatRoutes(chats), ...freshRoutes(fresh, root)],
+    routes: [...routes, ...chatRoutes(chats), ...freshRoutes(fresh, root, chats)],
     onFullSnapshot: (source, report) => void fresh.afterSnapshot(source, report),
   });
   await openStudio(server, port, token, code, options, locale);

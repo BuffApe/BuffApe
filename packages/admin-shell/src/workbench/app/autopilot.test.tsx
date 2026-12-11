@@ -40,7 +40,7 @@ it.each(['en', 'es'])('shows an agent choice and actually offers Change in %s', 
     wrapper: wrap(locale),
   });
   expect(
-    screen.getByText(locale === 'en' ? 'Chosen by codex for you' : 'Elegido por codex para ti'),
+    screen.getByText(locale === 'en' ? 'Chosen by Codex for you' : 'Elegido por Codex para ti'),
   ).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: locale === 'en' ? 'Change' : 'Cambiar' }));
   expect(change).toHaveBeenCalledWith(choice);
@@ -69,8 +69,8 @@ it('does not call another hosted person’s choice the current viewer’s', () =
     />,
     { wrapper: wrap() },
   );
-  expect(screen.getByText('Chosen by codex for person@example.test')).toBeTruthy();
-  expect(screen.queryByText('Chosen by codex for you')).toBeNull();
+  expect(screen.getByText('Chosen by Codex for person@example.test')).toBeTruthy();
+  expect(screen.queryByText('Chosen by Codex for you')).toBeNull();
 });
 
 it('attributes the brand to its actual agent and lets the person request a replacement', () => {
@@ -89,7 +89,7 @@ it('attributes the brand to its actual agent and lets the person request a repla
     />,
     { wrapper: wrap() },
   );
-  expect(screen.getByText('Chosen by codex for you')).toBeTruthy();
+  expect(screen.getByText('Chosen by Codex for you')).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Change' }));
   expect(change).toHaveBeenCalledOnce();
 });
@@ -159,7 +159,7 @@ it('restores the saved prototype version and screen and preserves its signature 
   expect(sample.proto.scenes.app).toBe('notes-editor');
   expect(sample.proto.approved.agent).toBe('codex');
   render(<ApprovalRecord proto={sample.proto} version="v1" />, { wrapper: wrap() });
-  expect(screen.getByText('Chosen by codex for you')).toBeTruthy();
+  expect(screen.getByText('Chosen by Codex for you')).toBeTruthy();
   expect(protoView(state, record.change, { version: 2 }).version).toBe('v2');
 });
 
@@ -190,14 +190,56 @@ it.each(['brief', 'brand', 'prototype'] as const)(
         wrapper: wrap(),
       });
     }
-    expect(screen.getByText(`Chosen by codex for ${choice.by}`)).toBeTruthy();
-    expect(screen.queryByText('Chosen by codex for you')).toBeNull();
+    expect(screen.getByText(`Chosen by Codex for ${choice.by}`)).toBeTruthy();
+    expect(screen.queryByText('Chosen by Codex for you')).toBeNull();
   },
 );
 
+// A local studio (ape ui): the server names the viewer by the repository's Git user.email and
+// user.name, and a choice made for them records that email as `by`. A teammate's committed choice
+// names the teammate on every machine.
+it.each(
+  (['brief', 'brand', 'prototype'] as const).flatMap((page) => [
+    [page, choice.by, 'Chosen by Codex for you'],
+    [page, 'teammate@example.test', 'Chosen by Codex for teammate@example.test'],
+  ]),
+)('on a local studio, the %s choice by %s reads "%s"', (page, by, shown) => {
+  const state = loopFacts();
+  state.viewer = { name: 'Person', email: choice.by, role: 'owner', rights: 'all', own: true };
+  const made = { ...choice, by };
+  if (page === 'brief') {
+    render(<AutoChoices choices={[made]} page="brief" viewer={state.viewer} />, {
+      wrapper: wrap(),
+    });
+  } else if (page === 'brand') {
+    const approval = state.plan?.brand;
+    if (!approval) throw new Error('fixture');
+    approval.signatures[0] = { ...made, fingerprint: `neutral:${'1'.repeat(64)}` };
+    render(<ServedBrand state={state} actions={{ run: vi.fn() } as unknown as StudioActions} />, {
+      wrapper: wrap(),
+    });
+  } else {
+    const approval = state.versions?.[0]?.approved?.approval;
+    if (!approval) throw new Error('fixture');
+    approval.signatures[0] = { ...made, fingerprint: 'report:data:design' };
+    render(<ApprovalRecord proto={protoSample(state, 'C-001').proto} version="v2" />, {
+      wrapper: wrap(),
+    });
+  }
+  expect(screen.getByText(shown)).toBeTruthy();
+  expect(screen.queryByText(/Chosen by codex/)).toBeNull();
+});
+
+it('shows an agent the studio does not know by its recorded id', () => {
+  render(<AutoChoices choices={[{ ...choice, agent: 'other' }]} page="brief" viewer={viewer} />, {
+    wrapper: wrap(),
+  });
+  expect(screen.getByText('Chosen by other for you')).toBeTruthy();
+});
+
 it('requires a matching identity, including a matching name when no email exists', () => {
   const { rerender } = render(<AutoChoices choices={[choice]} page="brief" />, { wrapper: wrap() });
-  expect(screen.queryByText('Chosen by codex for you')).toBeNull();
+  expect(screen.queryByText('Chosen by Codex for you')).toBeNull();
   rerender(
     <AutoChoices
       choices={[{ ...choice, by: 'Bob' }]}
@@ -205,7 +247,7 @@ it('requires a matching identity, including a matching name when no email exists
       viewer={{ name: 'Bob', role: 'viewer', rights: [] }}
     />,
   );
-  expect(screen.getByText('Chosen by codex for you')).toBeTruthy();
+  expect(screen.getByText('Chosen by Codex for you')).toBeTruthy();
 });
 
 it('preserves the Spanish accents in the Autopilot instructions', () => {

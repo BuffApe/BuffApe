@@ -1,8 +1,6 @@
-import { execFile, execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { promisify } from 'node:util';
 import {
   type AgentChoice,
   type AgentId,
@@ -15,7 +13,11 @@ import {
 } from '@buffcore/contracts/workbench';
 import { parse, stringify } from 'yaml';
 import { AGENTS_FILE_LIMIT, type AgentsFileBytes, mainAgentsFile } from './agents-main-file.ts';
-import { MAIN_REF, mainCheckoutIn } from './main-ref.ts';
+import { readAuthority, readAuthoritySync } from './authority-read.ts';
+import { GitBusy } from './git-safety.ts';
+import { mainCheckoutIn } from './main-ref.ts';
+import { hostGit, hostGitSync } from './safe-git.ts';
+import { noteStudioWrite } from './ui/chat/acp-hold.ts';
 import { modelForAgent, modelTakeoverNotice, turnOverrides } from './ui/chat/turn-overrides.ts';
 
 /** Model provenance kept in memory, outside the agents file's YAML schema. */
@@ -97,23 +99,13 @@ export function committedLevel(root: string): AgentsFile['level'] {
   return committedAgents(root)?.level ?? 'guide';
 }
 
+/** Main's committed file, read verified (authority-read.ts); undefined when it grants nothing. */
 function committedAgents(root: string): AgentsFile | undefined {
   try {
-    const text = execFileSync(
-      'git',
-      ['--no-optional-locks', 'show', `${MAIN_REF}:./plan/agents.md`],
-      {
-        cwd: root,
-        encoding: 'utf8',
-        stdio: 'pipe',
-        windowsHide: true,
-        timeout: 10_000,
-        maxBuffer: AGENTS_FILE_LIMIT,
-      },
-    );
-    return parseCommittedAgents(text);
+    const { bytes } = readAuthoritySync(root, 'plan/agents.md');
+    return bytes && parseCommittedAgents(bytes.toString('utf8'));
   } catch {
-    return undefined;
+    return undefined; // busy, forged, blocked or damaged: nothing is granted
   }
 }
 
@@ -126,14 +118,7 @@ function mainCheckout(list: string): string {
 
 /** Find the product in main's registered checkout, never in an agent's change worktree. */
 export function mainAgentsRoot(root: string): string {
-  const git = (args: string[]) =>
-    execFileSync('git', ['--no-optional-locks', ...args], {
-      cwd: root,
-      encoding: 'utf8',
-      stdio: 'pipe',
-      windowsHide: true,
-      timeout: 10_000,
-    });
+  const git = (args: string[]) => hostGitSync(root, args, { timeout: 10_000 });
   const path = mainCheckout(git(['worktree', 'list', '--porcelain', '-z']));
   return join(path, git(['rev-parse', '--show-prefix']).trim());
 }
@@ -171,23 +156,16 @@ export function effectiveNeverAsk(root: string): boolean {
   }
 }
 
-const gitAsync = promisify(execFile);
-const asyncGit = async (root: string, args: string[], maxBuffer?: number) =>
-  (
-    await gitAsync('git', ['--no-optional-locks', ...args], {
-      cwd: root,
-      encoding: 'utf8',
-      windowsHide: true,
-      timeout: 10_000,
-      maxBuffer,
-    })
-  ).stdout;
-
-/** A Git call that never ran or was killed (a timeout) failed; a non-zero exit is an answer. */
+/**
+ * A Git call that never ran, was killed (a timeout) or was held (`GitBusy`) failed; a non-zero
+ * exit is an answer.
+ */
 function failedRun(error: unknown): boolean {
   const { code, killed } = error as { code?: unknown; killed?: boolean };
   return (
-    killed === true || (typeof code === 'string' && code !== 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER')
+    error instanceof GitBusy ||
+    killed === true ||
+    (typeof code === 'string' && code !== 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER')
   );
 }
 
@@ -217,12 +195,12 @@ export async function committedOverrides(
 }
 
 /**
- * Main's committed level and the level in effect, both from one read of main and one of its
- * checkout, without blocking the event loop (the studio state polls this every second). Same
- * safe fallbacks as `committedLevel` and `effectiveLevel`: damaged settings resolve as guide.
- * Nothing is kept between calls, so a moved main shows on the next read. With `strict` (the
- * studio's cache), a Git call that could not run or timed out rejects instead of answering guide,
- * so the caller can tell a failed read from damaged or missing settings.
+ * Main's committed level and the level in effect, both from one verified read of main
+ * (authority-read.ts) and one of its checkout, without blocking the event loop (the studio state
+ * polls this every second). Same safe fallbacks as `committedLevel` and `effectiveLevel`: damaged,
+ * forged or held settings resolve as guide. A moved main shows on the next read. With `strict`
+ * (the studio's cache), a Git call that could not run, timed out or was held (`GitBusy`) rejects
+ * instead of answering guide, so the caller can tell a failed read from damaged or missing settings.
  */
 export async function agentLevels(
   root: string,
@@ -235,21 +213,20 @@ export async function agentLevels(
   commit?: string;
 }> {
   let unread = false;
-  const read = (args: string[], maxBuffer?: number) =>
-    asyncGit(root, args, maxBuffer).catch((error: unknown) => {
-      if (failedRun(error)) unread = true;
-      throw error;
-    });
-  let commit = withCommit
-    ? await asyncGit(root, ['rev-parse', MAIN_REF])
-        .then((text) => text.trim())
-        .catch(() => undefined)
-    : undefined;
-  const committed = read(['show', `${commit ?? MAIN_REF}:./plan/agents.md`], AGENTS_FILE_LIMIT)
-    .then((text) => parseCommittedAgents(text))
-    .catch((): undefined => {
-      commit = undefined;
-    });
+  const failed = (error: unknown) => {
+    if (failedRun(error)) unread = true;
+    throw error;
+  };
+  const read = (args: string[]) => hostGit(root, args, { timeout: 10_000 }).catch(failed);
+  let commit: string | undefined;
+  const committed = readAuthority(root, 'plan/agents.md')
+    .catch(failed)
+    .then(({ bytes, commit: read }) => {
+      const parsed = bytes && parseCommittedAgents(bytes.toString('utf8'));
+      if (parsed && withCommit) commit = read;
+      return parsed;
+    })
+    .catch((): undefined => undefined);
   const working = Promise.all([
     read(['worktree', 'list', '--porcelain', '-z']),
     read(['rev-parse', '--show-prefix']),
@@ -278,6 +255,7 @@ export async function agentLevels(
 export async function writeAgentsFile(root: string, file: AgentsFile): Promise<void> {
   const content = await agentsFileText(root, file);
   await mkdir(join(root, 'plan'), { recursive: true });
+  noteStudioWrite(join(root, 'plan', 'agents.md'), content);
   await writeFile(join(root, 'plan', 'agents.md'), content, 'utf8');
 }
 

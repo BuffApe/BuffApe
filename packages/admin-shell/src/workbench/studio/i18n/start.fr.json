@@ -52,14 +52,5 @@
   "studio.start.icon.wrongSize": "L’icône doit faire exactement 1024 sur 1024 pixels ; celle-ci fait {width, number} sur {height, number}.",
   "studio.start.not.title": "Pas ce projet",
   "studio.start.not.lead": "Ce que {name} ne fera pas. Vos agents citent ces lignes et vous demandent quand une idée en contredit une. Vous seul les modifiez.",
-  "studio.start.not.empty": "Rien pour l’instant. Ajoutez une ligne pour tout ce que vous ne voulez jamais.",
-  "studio.start.not.field": "Ajouter une ligne",
-  "studio.start.not.add": "Ajouter",
-  "studio.start.not.request": "Ajoutez cette ligne à plan/not-this.md : {line}",
-  "studio.start.not.edit": "Modifier",
-  "studio.start.not.editAbout": "Modifier : {line}",
-  "studio.start.not.editField": "La ligne, telle qu’elle doit se lire",
-  "studio.start.not.editSend": "Demander le changement",
-  "studio.start.not.editRequest": "Dans plan/not-this.md, remplacez la ligne « {line} » par : {to}",
-  "studio.start.not.note": "Votre agent modifie le fichier quand vous le demandez ; Enregistrer le garde."
+  "studio.start.not.empty": "Rien pour l’instant."
 }

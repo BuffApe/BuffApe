@@ -33,35 +33,47 @@ describe.each(['en', 'es'])('%s: served development choices', (locale) => {
       </I18nProvider>,
     );
 
-  it('describes every choice and keeps release, money and named-person doors sealed at every level', () => {
+  it('gives every choice one line, opens only the selected one, and says what a person always approves', () => {
     for (const level of LEVELS) {
-      const { container, unmount } = mount({
+      const { unmount } = mount({
         proposed: level,
         committed: level,
         effective: level,
         status: 'saved',
       });
       const choices = screen.getByRole('group', { name: t('studio.level.choices') });
+      // As drawn: the most the agent does first.
+      expect(
+        within(choices)
+          .getAllByRole('button')
+          .map((b) => b.getAttribute('aria-label')),
+      ).toEqual(
+        ['auto', 'review', 'guide', 'lead'].map((option) => t(`studio.level.level.${option}`)),
+      );
       for (const option of LEVELS) {
         const button = within(choices).getByRole('button', {
           name: t(`studio.level.level.${option}`),
         });
-        expect(button.textContent).toContain(t(`studio.level.description.${option}`));
+        expect(button.textContent).toContain(
+          translator.t(locale, `studio.level.line.${option}`, {
+            agent: t('studio.level.yourAgent'),
+          }),
+        );
+        expect(button.textContent?.includes(t(`studio.level.more.${option}.1`))).toBe(
+          option === level,
+        );
         expect(button.getAttribute('aria-pressed')).toBe(String(option === level));
       }
-      expect(screen.getAllByText(t(`studio.level.design.${level}`))).toHaveLength(4);
-      expect(container.querySelectorAll('[data-person-door]')).toHaveLength(3);
-      expect(screen.getAllByText(t('studio.level.only'))).toHaveLength(3);
-      expect(screen.getByText(t('studio.level.boundary'))).toBeTruthy();
-      // The sheet cannot know the viewer's rights, so its seals say "a person". These drawn Brand
-      // and Prototype pages have no right missing, so they say "you"; the served pages say
-      // "Person only" when the viewer lacks approve:brand or approve:prototype.
+      expect(screen.getByText(t('studio.level.always'))).toBeTruthy();
+      // Who approves Brand and Prototype is said on those pages only. These drawn pages have no
+      // right missing, so they say "you"; the served pages say "Person only" when the viewer
+      // lacks approve:brand or approve:prototype.
+      expect(screen.getAllByText(t(`studio.level.design.${level}`))).toHaveLength(2);
       expect(
         screen.getAllByText(
-          t(level === 'auto' ? 'studio.level.agentSeal' : 'studio.level.personSeal'),
+          t(level === 'auto' ? 'studio.level.agentSeal' : 'studio.level.youSeal'),
         ),
-      ).toHaveLength(level === 'auto' ? 4 : 2);
-      if (level !== 'auto') expect(screen.getAllByText(t('studio.level.youSeal'))).toHaveLength(2);
+      ).toHaveLength(2);
       expect(screen.queryAllByRole('img', { name: t('studio.level.autoDoor') })).toHaveLength(
         level === 'auto' ? 2 : 0,
       );
@@ -84,15 +96,23 @@ describe.each(['en', 'es'])('%s: served development choices', (locale) => {
           effective: 'guide',
           status,
         });
-        expect(screen.getAllByText(t('studio.level.design.guide'))).toHaveLength(4);
+        expect(screen.getAllByText(t('studio.level.design.guide'))).toHaveLength(2);
         expect(screen.queryByText(t('studio.level.agentSeal'))).toBeNull();
         expect(
           screen.getByText(t(upgrade ? 'studio.level.upgrade' : 'studio.level.downgrade')),
         ).toBeTruthy();
-        expect(screen.queryByText(t('studio.level.status.saved'))).toBeNull();
-        expect(screen.getByRole(status === 'refused' ? 'alert' : 'status').textContent).toBe(
-          t(`studio.level.status.${status}`),
-        );
+        const line = screen.getByRole(status === 'refused' ? 'alert' : 'status');
+        expect(within(line).queryByText(t('studio.level.status.saved'))).toBeNull();
+        expect(within(line).getByText(t(`studio.level.status.${status}`))).toBeTruthy();
+        // A refusal says which level is still in effect; a save in flight says when it lands.
+        if (status === 'refused')
+          expect(line.textContent).toContain(
+            translator.t(locale, 'studio.level.still', { level: t('studio.level.level.guide') }),
+          );
+        else
+          expect(line.textContent).toContain(
+            t(upgrade ? 'studio.level.upgrade' : 'studio.level.downgrade'),
+          );
         unmount();
       }
   });
@@ -192,7 +212,9 @@ describe.each(['en', 'es'])('%s: served development choices', (locale) => {
       screen.getByRole('group', { name: t('studio.level.choices') }),
     ).getAllByRole('button'))
       expect(button.getAttribute('aria-pressed')).toBe('false');
-    expect(screen.getAllByText(t('studio.level.unknown'))).toHaveLength(3);
+    // Details: neither the level in effect nor the saved one is known.
+    expect(screen.getAllByText(t('studio.level.unknown'))).toHaveLength(2);
+    expect(screen.getByRole('status').textContent).toBe(t('studio.level.status.unknown'));
     expect(screen.queryByText(t('studio.level.downgrade'))).toBeNull();
   });
 
@@ -201,10 +223,11 @@ describe.each(['en', 'es'])('%s: served development choices', (locale) => {
       { proposed: 'auto', effective: 'auto', committed: 'auto', status: 'saved' },
       true,
     );
-    expect(screen.getAllByText(t('studio.level.people'))).toHaveLength(2);
+    // The Brand page's named people; the Prototype page here has no named rule.
+    expect(screen.getAllByText(t('studio.level.people'))).toHaveLength(1);
     unmount();
     mount({ proposed: 'auto', status: 'unknown' });
-    expect(screen.getAllByText(t('studio.level.design.unknown'))).toHaveLength(4);
+    expect(screen.getAllByText(t('studio.level.design.unknown'))).toHaveLength(2);
     expect(screen.getAllByText(t('studio.level.unknown'))).toHaveLength(2);
     expect(screen.queryByText(t('studio.level.agentSeal'))).toBeNull();
   });

@@ -475,10 +475,9 @@ describe('the served loop pages', () => {
     render(<StudioRoot token="local" fetch={fetch as typeof globalThis.fetch} />);
     await screen.findByRole('heading', { name: 'Product from disk: the brief' });
     expect(screen.queryByText('Saved')).toBeNull();
-    expect(screen.queryByText(/Written by .* from your chat/)).toBeNull();
-    const next = screen.getByRole('button', { name: 'Looks right. Make the plan' });
-    expect(next).toHaveProperty('disabled', true);
-    fireEvent.click(next);
+    // Nothing to read yet: the step's card does not offer Next.
+    expect(screen.queryByRole('button', { name: 'Looks right. Make the plan' })).toBeNull();
+    expect(screen.queryByRole('region', { name: 'Your turn' })).toBeNull();
     expect(fetch.mock.calls.filter(([, init]) => init?.method === 'POST')).toHaveLength(0);
   });
 
@@ -486,7 +485,7 @@ describe('the served loop pages', () => {
     ['plan', 'Plan — Next', 'Looks right. On to the brand'],
     ['journeys', 'Journeys', 'Looks right. Plan the structure'],
   ] as const)(
-    'disables the next step for empty %s, even with headings or roles',
+    'offers no next step for empty %s, even with headings or roles',
     async (page, name, nextLabel) => {
       window.history.replaceState(null, '', '#/brief');
       const state = fixture();
@@ -497,9 +496,8 @@ describe('the served loop pages', () => {
       render(<StudioRoot token="local" fetch={fetch as typeof globalThis.fetch} />);
       await screen.findByText('Keep the work in one place');
       fireEvent.click(screen.getByRole('button', { name }));
-      const next = screen.getByRole('button', { name: nextLabel });
-      expect(next).toHaveProperty('disabled', true);
-      fireEvent.click(next);
+      await screen.findByRole('heading', { level: 1 });
+      expect(screen.queryByRole('button', { name: nextLabel })).toBeNull();
       expect(fetch.mock.calls.filter(([, init]) => init?.method === 'POST')).toHaveLength(0);
     },
   );
@@ -510,11 +508,9 @@ describe('the served loop pages', () => {
     render(<StudioRoot token="local" fetch={api(state) as typeof globalThis.fetch} />);
     await screen.findByText('An actual answer');
     expect(screen.getByText('Saved')).toBeTruthy();
-    expect(screen.getByText(/Written by .* from your chat/)).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Looks right. Make the plan' })).toHaveProperty(
-      'disabled',
-      false,
-    );
+    expect(
+      await screen.findByRole('button', { name: 'Looks right. Make the plan' }),
+    ).toHaveProperty('disabled', false);
   });
 
   it('renders unanswered files without invented kind, saved badge or undefined translations', async () => {

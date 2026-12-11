@@ -20,6 +20,8 @@ import {
   covers,
   drawnLooks,
   floorLocales,
+  fullLocales,
+  leftOut,
   meetsFloor,
   runLocales,
 } from './commands/prototype/snapshot-matrix.ts';
@@ -110,12 +112,12 @@ describe('the looks a run draws', () => {
     expect(languagesByScene([{ key: 'x' }], nine, ['/p/en.ts'], () => undefined).size).toBe(0);
   });
 
-  it('draws every language with --full, whatever changed', () => {
+  it('draws every theme and mode with --full, in a sample of the languages', () => {
     const full = drawnLooks({ ...many, matrix: 'full' }, 'a');
     const neutral = full.filter(({ theme, mode }) => theme.key === 'neutral' && mode === 'light');
-    expect(neutral.map(({ locale }) => locale)).toEqual(runLocales(nine));
+    expect(neutral.map(({ locale }) => locale)).toEqual(fullLocales(many.locales));
     expect(full).toHaveLength(
-      run.looks.reduce((n, theme) => n + Object.keys(theme.color).length, 0) * 12,
+      run.looks.reduce((n, theme) => n + Object.keys(theme.color).length, 0) * 6,
     );
   });
 
@@ -282,5 +284,48 @@ describe('what a version accepts', () => {
     expect(covers('floor', 'floor')).toBe(true);
     expect(covers('floor', 'full')).toBe(false);
     expect(covers('floor', undefined)).toBe(false);
+  });
+});
+
+describe('a full run’s languages', () => {
+  const nine = ['en', 'es', 'fr', 'pt', 'tr', 'ru', 'ja', 'ko', 'zh'];
+  const many = { ...run, locales: runLocales(nine), matrix: 'full' as const };
+  const drawn = (commit: string, changedLocales?: Map<string, Set<string>>) => [
+    ...new Set(drawnLooks({ ...many, commit, changedLocales }, 'a').map((l) => l.locale)),
+  ];
+
+  it('is the first, the pseudo-locales and two more picked by the commit, never all nine', () => {
+    expect(drawn('0000000')).toEqual(['en', 'es', 'fr', 'en-XA', 'ar-XB', 'en-XC']);
+    expect(drawn('0000007')).toEqual(['en', 'es', 'zh', 'en-XA', 'ar-XB', 'en-XC']);
+  });
+
+  it('draws every language over enough commits', () => {
+    const seen = new Set(
+      Array.from({ length: 8 }, (_, i) => fullLocales(many.locales, `000000${i}`)).flat(),
+    );
+    expect(seen).toEqual(new Set(many.locales));
+  });
+
+  it('keeps every language of a product with three or fewer', () => {
+    const three = runLocales(['en', 'es', 'fr']);
+    expect(fullLocales(three, 'abc1234')).toEqual(three);
+    expect(fullLocales(runLocales(['en']), 'abc1234')).toEqual(runLocales(['en']));
+  });
+
+  it('adds a changed language in the product theme’s light and dark only', () => {
+    const changed = new Map([['a', new Set(['ru'])]]);
+    const looks = drawnLooks({ ...many, commit: '0000000', changedLocales: changed }, 'a');
+    expect(names(looks).filter((name) => name.endsWith('.ru'))).toEqual([
+      'neutral.light.ru',
+      'neutral.dark.ru',
+    ]);
+  });
+
+  it('is named on each scene that left a language out', () => {
+    expect(leftOut({ ...many, commit: '0000000' }, 'a')).toEqual({
+      languagesNotDrawn: ['pt', 'tr', 'ru', 'ja', 'ko', 'zh'],
+    });
+    expect(leftOut({ ...many, matrix: 'floor' }, 'a')).toEqual({});
+    expect(leftOut(run, 'a')).toEqual({});
   });
 });

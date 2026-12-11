@@ -24,7 +24,9 @@ const cases: (LevelChoice & { readOnly?: boolean })[] = [
     { proposed: 'guide' as const, committed: 'auto' as const, effective: 'guide' as const, status },
   ]),
   { proposed: 'auto', status: 'unknown' },
-  { proposed: 'auto', committed: 'auto', status: 'partial' },
+  { proposed: 'auto', committed: 'auto', status: 'partial', other: 3 },
+  // Skip permission prompts on: its own row and its warning, under the four.
+  { proposed: 'auto', committed: 'auto', effective: 'auto', status: 'saved', neverAsk: true },
   { proposed: 'guide', status: 'unknown', readOnly: true },
 ];
 

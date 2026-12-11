@@ -18,7 +18,8 @@ const PINNED: Record<string, string> = {
   [`${CLI}/agents/floors.ts`]: 'protected (agents/**): the same hook, reading the floors it holds',
   [`${CLI}/agents/run.ts`]:
     "protected (agents/**): ape agents run's status, a person's command that then runs an agent there",
-  [`${CLI}/create.ts`]: 'a new product folder ape create made a moment before',
+  [`${CLI}/create.ts`]:
+    "ape create, a person's command: a new product folder it made a moment before",
   [`${CLI}/change-refactor.ts`]: "ape change refactor, which runs that checkout's tests anyway",
   [`${CLI}/server/build.ts`]:
     "ape deploy, a person's command on their own checkout: its status refreshes the index there",
@@ -28,23 +29,10 @@ const PINNED: Record<string, string> = {
   [`${CLI}/check-boundaries.ts`]: READS,
   [`${CLI}/change-facts.ts`]: READS,
   [`${CLI}/extension/remove.ts`]: READS,
-  [`${CLI}/change-trailers.ts`]: READS,
   [`${CLI}/server/deploy-chain.ts`]: READS,
-  [`${CLI}/prototype/record-look-copy.ts`]:
-    "Record's clean copy: ls-tree and cat-file of a commit (plumbing that reads objects, fires no hook, writes nothing in the checkout)",
   [`${CLI}/build/android.ts`]: "ape build's archive of a commit, in the person's own checkout",
   [`${CLI}/build/mac.ts`]: "ape build's archive of a commit, in the person's own checkout",
   'packages/build-agent/src/client.ts': "a build's archive of a commit, in the person's checkout",
-  [`${CLI}/agents-file.ts`]: READS,
-  [`${CLI}/agents-main-file.ts`]: READS,
-  [`${CLI}/approval-rules.ts`]: READS,
-  [`${CLI}/change-screens.ts`]: READS,
-  [`${CLI}/extension/places-approval.ts`]: READS,
-  [`${CLI}/ui/autopilot-person.ts`]: READS,
-  [`${CLI}/ui/command-environment.ts`]: READS,
-  [`${CLI}/ui/chat/codex-settings.ts`]: READS,
-  [`${CLI}/ui/release-approval.ts`]: READS,
-  [`${CLI}/ui/studio-state.ts`]: READS,
 };
 /** Files that name git commands in words or lists a person or a turn reads, and run none. */
 const NAMES_ONLY: Record<string, string> = {
@@ -55,6 +43,8 @@ const NAMES_ONLY: Record<string, string> = {
   [`${CLI}/ui/chat/approval-writes.ts`]: 'the limits it recognises in a command',
   [`${CLI}/ui/chat/commit-limits.ts`]: 'the limits it recognises in a command',
   [`${CLI}/ui/chat/approval-folders.ts`]: 'the limits it recognises in a command',
+  [`${CLI}/ui/chat/git-pathspecs.ts`]: 'the limits it recognises in a command',
+  [`${CLI}/ui/chat/limit-words.ts`]: 'the limits it recognises in a command',
   [`${CLI}/ui/chat/planning-limits.ts`]: "a planning turn's denied commands",
   [`${CLI}/ui/chat/prompt.en.ts`]: "a turn's instructions",
   [`${CLI}/ui/chat/prompt.es.ts`]: "a turn's instructions",
@@ -204,17 +194,73 @@ const files = readdirSync(join(TOP, 'packages'), { withFileTypes: true })
     text: readFileSync(path, 'utf8'),
   }));
 
+/** git-safety.ts and its users that spawn git with its settings themselves. */
+const HELPERS: Record<string, string> = {
+  [`${CLI}/git-safety.ts`]: 'the settings every studio git call uses',
+  [`${CLI}/git-hold.ts`]: 'the mid-turn hold, which runs no git (its message names git)',
+  [`${CLI}/ui/chat/turn-check-run.ts`]: "the after-turn check's git, with git-safety.ts's settings",
+  [`${CLI}/ui/chat/turn-check-objects.ts`]: 'readVerified, through turn-check-run.ts',
+  [`${CLI}/ui/chat/turn-check.ts`]: 'the after-turn check, through turn-check-run.ts',
+  [`${CLI}/prototype/record-look-copy.ts`]: "Record's clean copy, through git-safety.ts's safeGit",
+  'packages/cli/src/ui-chat-turn-check.fixture.ts': "the turn-check tests' own repository",
+};
+/**
+ * The pinned files the studio (`ape ui`) imports, each with why it may spawn git itself: a command
+ * a person runs, or a pure helper the studio imports without its git.
+ */
+const STUDIO_PINNED: Record<string, string> = {
+  [`${CLI}/agents/held.ts`]: "the studio imports heldPaths only; its git runs in a person's hook",
+  [`${CLI}/agents/floors.ts`]: "the studio imports fallen only; its git runs in a person's hook",
+  [`${CLI}/change-refactor.ts`]: "ape change refactor, a person's command",
+  [`${CLI}/change-facts.ts`]: "ape change's facts, a person's command",
+  [`${CLI}/check-boundaries.ts`]: "ape check, a person's command",
+  [`${CLI}/check-secrets.ts`]: "ape check-secrets, a person's command",
+  [`${CLI}/coverage.ts`]: "ape coverage, a person's command",
+  [`${CLI}/size.ts`]: "ape size, a person's command",
+};
+/** Pinned commands only a person runs, which the studio never imports, each with why. */
+const PERSON_RUN: Record<string, string> = {
+  [`${CLI}/create.ts`]: 'ape create runs git in the new product folder it made, before any agent',
+};
+/** The source files `ape ui` imports, from its entry, by their static relative imports. */
+function studioFiles(): Set<string> {
+  const seen = new Set<string>();
+  const next = [`${CLI}/ui/index.ts`];
+  while (next.length) {
+    const name = next.pop() as string;
+    const file = files.find((item) => item.name === name);
+    if (!file || seen.has(name)) continue;
+    seen.add(name);
+    for (const [, path] of file.text.matchAll(/(?:from|import\()\s*'(\.{1,2}\/[^']+\.ts)'/g))
+      next.push(relative(TOP, join(TOP, name, '..', path as string)).replaceAll('\\', '/'));
+  }
+  return seen;
+}
+
 describe('every host-side git call in an agent-touched checkout goes through safe-git.ts', () => {
   it('no other source file in any package names git in its code, except the listed ones', () => {
     const listed: Record<string, string> = {
       ...PINNED,
       ...NAMES_ONLY,
       [`${CLI}/safe-git.ts`]: 'the helper itself',
+      ...HELPERS,
     };
     const naming = files.filter((file) => runsGit(file.text)).map((file) => file.name);
     expect(naming.filter((name) => !listed[name])).toEqual([]);
     // A listed file that moved to safe-git.ts leaves the list in the same change.
     expect(Object.keys(listed).filter((name) => !naming.includes(name))).toEqual([]);
+  });
+
+  it('a studio code path spawns git only through git-safety.ts, or says why', () => {
+    const studio = studioFiles();
+    expect(studio.size).toBeGreaterThan(300);
+    const pinned = Object.keys(PINNED).filter((name) => studio.has(name));
+    expect(pinned.sort()).toEqual(Object.keys(STUDIO_PINNED).sort());
+    expect(studio.has(`${CLI}/git-safety.ts`)).toBe(true);
+    for (const name of Object.keys(PERSON_RUN)) {
+      expect(PINNED[name], name).toBeDefined();
+      expect(studio.has(name), name).toBe(false);
+    }
   });
 
   it('a pinned file writes no index, moves no ref and runs no hook, unless it says why', () => {

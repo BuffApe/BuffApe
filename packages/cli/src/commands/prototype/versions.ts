@@ -24,6 +24,7 @@ import {
   ApprovalRefusal as VersionRefusal,
 } from '../approval-rules.ts';
 import { readChanges } from '../change-file.ts';
+import { noteStudioWrite } from '../ui/chat/acp-hold.ts';
 import { openP0Refusal } from './critique-gate.ts';
 import { t } from './messages.ts';
 import { MilestoneVersionsPending, requireLegacyChange } from './milestone-key.ts';
@@ -91,7 +92,10 @@ function save(root: string, records: readonly PrototypeVersions[]): void {
     mkdirSync(join(root, 'prototype', 'versions'), { recursive: true });
     // Every file is written beside its record first, so a full disk replaces none of them.
     for (const file of files) writeFileSync(file.temporary, file.text);
-    for (const file of files) renameSync(file.temporary, file.path);
+    for (const file of files) {
+      noteStudioWrite(file.path, file.text);
+      renameSync(file.temporary, file.path);
+    }
   } finally {
     for (const file of files) if (existsSync(file.temporary)) unlinkSync(file.temporary);
   }

@@ -7,11 +7,14 @@ import {
   readAgentsFile,
 } from './commands/agents-file.ts';
 import { agentsRoute } from './commands/ui/agents-route.ts';
+import { FreshLooks } from './commands/ui/chat/fresh.ts';
+import { freshRoutes } from './commands/ui/chat/fresh-routes.ts';
 import { localIdentity } from './commands/ui/host.ts';
 import { levelRoute } from './commands/ui/level-route.ts';
 import { onFactsChanged } from './commands/ui/merge-events.ts';
 import * as saves from './commands/ui/save-route.ts';
 import { clearProducts, fixtureEngine, git, product, put } from './test/autopilot-fixture.ts';
+import { fakeAgent } from './test/fresh-fixture.ts';
 
 afterAll(clearProducts);
 afterEach(() => vi.restoreAllMocks());
@@ -22,10 +25,16 @@ function holdSelection() {
     release = done;
   });
   const original = saves.studioSave;
-  vi.spyOn(saves, 'studioSave').mockImplementation(async (...args) => {
-    if (args[1].step === 'level') await pending;
-    return original(...args);
-  });
+  // Held inside the save lock, once the working file holds the selection.
+  vi.spyOn(saves, 'studioSave').mockImplementation((root, body, viewer, auto, options = {}) =>
+    original(root, body, viewer, auto, {
+      ...options,
+      write: async () => {
+        await options.write?.();
+        if (body.step === 'level') await pending;
+      },
+    }),
+  );
   return release;
 }
 
@@ -124,7 +133,8 @@ it("tells the studio's cache the level and the unsaved files changed, from both 
       body: async () => ({ role: 'coding', agent: 'codex' }),
     } as never);
     expect(answer.status).toBe(202);
-    expect(seen).toEqual(['levels+unsaved']);
+    // Under the save lock, which tells the cache the unsaved files again as it ends.
+    expect(seen).toEqual(['levels+unsaved', 'unsaved']);
   } finally {
     off();
   }
@@ -155,4 +165,95 @@ it('keeps Never ask only with Autopilot: on, in effect once saved, and cleared b
   // Never ask with another level is never written.
   expect((await choose({ level: 'review', neverAsk: true })).status).toBe(202);
   expect((await readAgentsFile(root))?.neverAsk).toBeUndefined();
+}, 60_000);
+
+it('a second save while the first commits is refused as busy and leaves the working file alone', async () => {
+  const root = product('auto');
+  const choose = (body: Record<string, unknown>) =>
+    levelRoute(root).handle({
+      req: {} as IncomingMessage,
+      params: {},
+      body: async () => body,
+      identity: localIdentity(),
+      hosted: false,
+    });
+  let release!: () => void;
+  const held = new Promise<void>((done) => {
+    release = done;
+  });
+  let reached!: () => void;
+  const committing = new Promise<void>((done) => {
+    reached = done;
+  });
+  const original = saves.studioSave;
+  // The first save stops after it staged its tree, just before its commit.
+  vi.spyOn(saves, 'studioSave').mockImplementationOnce((target, body, viewer, auto, options = {}) =>
+    original(target, body, viewer, auto, {
+      ...options,
+      review: async () => {
+        reached();
+        await held;
+      },
+    }),
+  );
+  const first = choose({ level: 'auto', neverAsk: true });
+  await committing;
+  const second = await choose({ level: 'auto', neverAsk: false });
+  release();
+  const answer = await first;
+  expect(second.status).toBe(409);
+  expect(second.body).not.toHaveProperty('commit');
+  expect((await readAgentsFile(root))?.neverAsk).toBe(true);
+  expect(answer.status).toBe(202);
+  expect(answer.body).toMatchObject({ ok: true });
+  expect(git(root, 'show', 'HEAD:plan/agents.md')).toContain('neverAsk: true');
+  expect(git(root, 'status', '--porcelain', '--', 'plan/agents.md')).toBe('');
+}, 60_000);
+
+it('the review setting waits for no level save: refused as busy, it leaves the file alone', async () => {
+  const root = product('auto');
+  const review = freshRoutes(new FreshLooks(root, fakeAgent().start, vi.fn()), root).find(
+    (route) => route.path === '/api/agents/review',
+  );
+  let release!: () => void;
+  const held = new Promise<void>((done) => {
+    release = done;
+  });
+  let reached!: () => void;
+  const committing = new Promise<void>((done) => {
+    reached = done;
+  });
+  const original = saves.studioSave;
+  vi.spyOn(saves, 'studioSave').mockImplementationOnce((target, body, viewer, auto, options = {}) =>
+    original(target, body, viewer, auto, {
+      ...options,
+      review: async () => {
+        reached();
+        await held;
+      },
+    }),
+  );
+  const level = levelRoute(root).handle({
+    req: {} as IncomingMessage,
+    params: {},
+    body: async () => ({ level: 'auto', neverAsk: true }),
+    identity: localIdentity(),
+    hosted: false,
+  });
+  await committing;
+  const before = await readAgentsFile(root);
+  const turnedOff = await review?.handle({
+    params: {},
+    body: async () => ({ on: false }),
+  } as never);
+  expect(turnedOff).toMatchObject({ status: 409, body: { ok: false } });
+  expect(await readAgentsFile(root)).toEqual(before);
+  release();
+  expect(await level).toMatchObject({ status: 202, body: { ok: true } });
+  expect(git(root, 'status', '--porcelain', '--', 'plan/agents.md')).toBe('');
+  // Once the level save is done, the setting goes.
+  expect(
+    await review?.handle({ params: {}, body: async () => ({ on: false }) } as never),
+  ).toMatchObject({ status: 202 });
+  expect((await readAgentsFile(root))?.review).toBe(false);
 }, 60_000);

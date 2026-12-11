@@ -194,11 +194,12 @@ describe.each(['en', 'es'])('%s agent setup sheet', (locale) => {
     fireEvent.click(within(row('Codex')).getByRole('button', { name: w('install') }));
     const sheet = screen.getByRole('dialog');
     expect(within(sheet).getByText(w('sheet.install', { name: 'Codex' }))).toBeTruthy();
-    expect(within(sheet).getByText(w('command.codex.missing'))).toBeTruthy();
-    expect(within(sheet).getByText(w('sheet.signinStep'))).toBeTruthy();
+    // The table's install command and sign-in, shown as code; the studio runs neither.
+    expect(within(sheet).getByText('npm install -g @openai/codex')).toBeTruthy();
+    expect(within(sheet).getByText(w('sheet.signinRun'))).toBeTruthy();
+    expect(within(sheet).getByText('codex login')).toBeTruthy();
     expect(within(sheet).getByText(w('sheet.back'))).toBeTruthy();
-    expect(within(sheet).getByText(w('sheet.windows'))).toBeTruthy();
-    expect(within(sheet).getByText(w('sheet.cli'))).toBeTruthy();
+    expect(within(sheet).getByText(w('sheet.never'))).toBeTruthy();
     expect(within(sheet).getByRole('status').textContent).toBe('');
     expect(within(sheet).getByRole('button', { name: w('sheet.check') })).toHaveProperty(
       'disabled',
@@ -212,9 +213,9 @@ describe.each(['en', 'es'])('%s agent setup sheet', (locale) => {
     fireEvent.click(within(row('Codex')).getByRole('button', { name: w('signIn') }));
     const sheet = screen.getByRole('dialog');
     expect(within(sheet).getByText(w('sheet.signin', { name: 'Codex' }))).toBeTruthy();
-    expect(within(sheet).getByText(w('command.codex.signin'))).toBeTruthy();
-    expect(within(sheet).queryByText(w('sheet.signinStep'))).toBeNull();
-    expect(within(sheet).queryByText(w('sheet.windows'))).toBeNull();
+    expect(within(sheet).getByText('codex login')).toBeTruthy();
+    expect(within(sheet).queryByText('npm install -g @openai/codex')).toBeNull();
+    expect(within(sheet).queryByText(w('sheet.signinRun'))).toBeNull();
     expect(within(sheet).getByText(w('sheet.back'))).toBeTruthy();
   });
 
@@ -271,24 +272,26 @@ describe.each(['en', 'es'])('%s agent setup sheet', (locale) => {
 
   it('keeps what discovery found while a check runs and after it fails', async () => {
     const { w, post, failed } = mount(locale, 'missing', {
-      file: { default: 'claude', work: {}, level: 'guide' },
+      file: { default: 'claude', work: {}, level: 'guide', added: ['vibe'] },
       found: [
         { id: 'claude', state: 'ready' },
         { id: 'codex', state: 'missing' },
-        { id: 'cursor', state: 'soon' },
+        { id: 'opencode', state: 'ready' },
+        { id: 'vibe', state: 'soon' },
       ],
     });
+    // An added agent discovery still calls "soon" keeps its row and its state.
     const facts = () => [
       screen.queryAllByText(w('state.missing')).length,
       screen.queryAllByText(w('state.ready')).length,
-      document.body.textContent?.includes(w('soon', { names: 'Cursor' })),
+      screen.queryAllByText(w('state.soon')).length,
     ];
-    expect(facts()).toEqual([1, 1, true]);
+    expect(facts()).toEqual([1, 2, 1]);
     fireEvent.click(within(row('Codex')).getByRole('button', { name: w('install') }));
     post.mockResolvedValueOnce(undefined);
     fireEvent.click(screen.getByRole('button', { name: w('sheet.check') }));
     await screen.findByText(failed);
-    expect(facts()).toEqual([1, 1, true]);
+    expect(facts()).toEqual([1, 2, 1]);
   });
 
   it('lets a signed-out agent be chosen, as the page offers it', () => {

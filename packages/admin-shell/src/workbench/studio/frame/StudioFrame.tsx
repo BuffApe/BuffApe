@@ -74,6 +74,7 @@ function FrameTop({ props, layout }: { props: StudioFrameProps; layout: FrameLay
         product={props.product}
         level={props.level}
         onLevel={props.onLevel}
+        agentName={props.agent.name}
         onProject={props.onProject}
         onHelp={props.onHelp}
         dark={props.dark}

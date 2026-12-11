@@ -307,7 +307,7 @@ it('gives the refusal on a takeover too, when the draft changed since the first 
     .get(id)
     ?.messages.filter((m) => !m.end)
     .map((m) => m.text);
-  expect(words).toContain('claude took over from opencode.');
+  expect(words).toContain('Claude Code took over from OpenCode.');
   // The new draft (v2) waits for approval beside v1's: the refusal says so.
   expect(words?.at(-1)).toBe('A newer version (v2) is recorded and waits for approval.');
   expect(f.start).toHaveBeenCalledTimes(1);

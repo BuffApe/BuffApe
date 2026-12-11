@@ -86,8 +86,8 @@ it('unmounts a running served panel with no polling or Working clock left', asyn
   );
   try {
     await act(async () => {});
-    // The step's fresh look (its review before Save) adds one poll to the page's timers.
-    expect(vi.getTimerCount()).toBe(5);
+    // The step's second look adds one poll, and its card's working clock one tick.
+    expect(vi.getTimerCount()).toBe(6);
     ui.unmount();
     expect(vi.getTimerCount()).toBe(0);
     expect(signals.every((signal) => signal.aborted)).toBe(true);

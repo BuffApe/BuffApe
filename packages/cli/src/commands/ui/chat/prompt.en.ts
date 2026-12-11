@@ -55,6 +55,15 @@ export const en = {
     '{agent} did not receive the images because its CLI cannot take images.',
   'chat.title': 'New chat',
   'chat.takeover': '{agent} took over from {asked}.',
+  'chat.notAdded':
+    '{agent} isn’t added on main. Add it on the Agents page and commit the agents file, then try again.',
+  'chat.unverified':
+    'Main’s agents file didn’t match its git objects, so it grants nothing and the agent didn’t start.',
+  'chat.checkUnfinished':
+    'The check after an agent’s turn couldn’t finish, so this product grants agents nothing until a person looks. Check its files and its git history, then restart the studio.',
+  'chat.noteFailed':
+    'The studio couldn’t note the product’s files before the turn, so it didn’t start.',
+  'chat.turnOpen': 'Another agent turn is running in this project. Send this again once it ends.',
   'chat.unavailable': '{agent} is not ready. Check its installation and sign-in.',
   'chat.failed': 'The agent turn failed. Check the CLI and try again.',
   'chat.stoppedError': 'The agent stopped: {error}',
@@ -91,6 +100,9 @@ export const en = {
   'chat.imagePath':
     'Codex can’t take this image: its path holds a comma. Move the product to a folder without one.',
   'chat.missing': 'Chat not found.',
+  'chat.chosenNone': 'There are no choices to keep.',
+  'chat.chosenChanged': 'The agent’s choices changed since you saw them. Look at the new ones.',
+  'chat.chosenRunning': 'The agent is still working. Keep its choices once it’s done.',
   'chat.busy': "The agent is still working on this. Your words are kept; send them when it's done.",
   'chat.studioBusy': 'Another ape ui already runs for this product; use its tab or stop it first.',
   'chat.studioRetry': 'Another studio may be starting or running; wait and try again.',

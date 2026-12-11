@@ -61,4 +61,4 @@ structure.
 ## Agent guide
 
 Start from Neutral, replace the fonts and the brand ramp, keep the contrast checks. Run
-`ape design check`; take the full snapshot when the look is done, in every language; `ape-critique` after a look change.
+`ape design check`; take the full snapshot when the look is done; `ape-critique` after a look change.

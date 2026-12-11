@@ -58,12 +58,7 @@ const levels = [
     'Autopilot puede aprobar esto',
   ],
   ['studio.level.youSeal', 'fu36.personSeal', 'You approve', 'Tú apruebas'],
-  [
-    'studio.level.downgrade',
-    'fu36.downgrade',
-    'When you choose less autonomy, it takes effect immediately, even if saving fails. The earlier saved level stays in history until the choice is committed.',
-    'Cuando eliges menos autonomía, se aplica de inmediato, aunque falle el guardado. El nivel anterior permanece en el historial hasta registrar la elección.',
-  ],
+  // The level sheet's own words follow the studio-one-thing drawing (9 Dec), not fu36's.
 ] as const;
 
 it.each(levels)('%s matches the drawn English and Spanish', (key, drawnKey, english, spanish) => {

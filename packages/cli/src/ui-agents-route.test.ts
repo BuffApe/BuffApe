@@ -1,7 +1,7 @@
 import { mkdir, mkdtemp, readFile, rm, stat, utimes, writeFile } from 'node:fs/promises';
 import type { Server } from 'node:http';
 import { join, resolve, sep } from 'node:path';
-import { studioStateSchema } from '@buffcore/contracts/workbench';
+import { type AgentsFile, studioStateSchema } from '@buffcore/contracts/workbench';
 import { afterEach, describe, expect, it } from 'vitest';
 import { readAgentsFile, writeAgentsFile } from './commands/agents-file.ts';
 import { ChatStore } from './commands/ui/chat/store.ts';
@@ -172,6 +172,67 @@ describe('POST /api/agents', () => {
     expect(await readAgentsFile(f.root)).toEqual({ ...settings, default: 'codex' });
   }, 120_000);
 
+  it('adds and removes only an ACP agent, kept in added', async () => {
+    const f = await fixture();
+    const settings = { default: 'claude', work: { coding: 'codex' }, level: 'guide' } as const;
+    await writeAgentsFile(f.root, settings);
+    expect((await f.call({ role: 'added', agent: 'amp', on: true })).status).toBe(202);
+    expect((await f.call({ role: 'added', agent: 'amp', on: true })).status).toBe(202);
+    expect((await f.call({ role: 'added', agent: 'goose', on: true })).status).toBe(202);
+    expect(await readAgentsFile(f.root)).toEqual({ ...settings, added: ['amp', 'goose'] });
+    // The three direct agents are always listed, so they are never added.
+    expect((await f.call({ role: 'added', agent: 'codex', on: true })).status).toBe(400);
+    expect((await f.call({ role: 'added', agent: 'amp' })).status).toBe(400);
+    expect((await f.call({ role: 'added', agent: 'goose', on: false })).status).toBe(202);
+    expect((await f.call({ role: 'added', agent: 'amp', on: false })).status).toBe(202);
+    expect(await readAgentsFile(f.root)).toEqual(settings);
+  }, 120_000);
+
+  it('puts the jobs a removed agent held back to the default, in the same save', async () => {
+    const f = await fixture();
+    const settings: AgentsFile = {
+      default: 'claude',
+      work: { coding: 'amp', tests: 'amp', validation: 'codex' },
+      model: { coding: 'amp-model', validation: 'gpt-6.1-sol' },
+      level: 'guide',
+      added: ['amp'],
+    };
+    await writeAgentsFile(f.root, settings);
+    expect((await f.call({ role: 'added', agent: 'amp', on: false })).status).toBe(202);
+    const after = await readAgentsFile(f.root);
+    expect(after?.added).toBeUndefined();
+    expect(after?.work).toEqual({ validation: 'codex' });
+    expect(after?.model?.validation).toBe('gpt-6.1-sol');
+  }, 120_000);
+
+  it('refuses to remove the agent that is the default', async () => {
+    const f = await fixture();
+    await writeAgentsFile(f.root, { default: 'claude', work: {}, level: 'guide' });
+    expect((await f.call({ role: 'added', agent: 'amp', on: true })).status).toBe(202);
+    expect((await f.call({ role: 'loop', agent: 'amp' })).status).toBe(202);
+    const path = join(f.root, 'plan', 'agents.md');
+    const kept = await readFile(path, 'utf8');
+    const response = await f.call({ role: 'added', agent: 'amp', on: false });
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: 'agent_is_default' });
+    expect(await readFile(path, 'utf8')).toBe(kept);
+  }, 120_000);
+
+  it('refuses a job for an ACP agent that is not added, the loop included', async () => {
+    const f = await fixture();
+    const settings: AgentsFile = { default: 'claude', work: {}, level: 'guide', added: ['goose'] };
+    await writeAgentsFile(f.root, settings);
+    for (const role of ['coding', 'loop']) {
+      const response = await f.call({ role, agent: 'amp' });
+      expect(response.status).toBe(400);
+      expect(await response.json()).toEqual({ error: 'agent_not_added' });
+    }
+    expect(await readAgentsFile(f.root)).toEqual(settings);
+    expect((await f.call({ role: 'coding', agent: 'goose' })).status).toBe(202);
+    expect((await f.call({ role: 'tests', agent: 'opencode' })).status).toBe(202);
+    expect((await readAgentsFile(f.root))?.work).toEqual({ coding: 'goose', tests: 'opencode' });
+  }, 120_000);
+
   it('requires this run token before writing and rejects malformed assignments', async () => {
     const f = await fixture();
     for (const token of [null, 'wrong'])
@@ -202,7 +263,7 @@ describe('POST /api/agents', () => {
         ).json(),
       );
     expect((await read()).chats).toEqual([
-      { id: chat.id, title: 'brief', agent: 'claude', state: 'idle' },
+      { id: chat.id, title: 'brief', page: 'brief', agent: 'claude', state: 'idle' },
     ]);
     chat.state = 'running';
     store.save(chat);

@@ -3,15 +3,19 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { syncBuiltinESMExports } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, expect, it } from 'vitest';
+import { afterEach, beforeAll, expect, it } from 'vitest';
 import { autoChoiceFacts } from './commands/ui/autopilot-facts.ts';
 import { recordKnown } from './commands/ui/autopilot-records.ts';
+import { warmGitSafety } from './test/git-warm.ts';
 
 // The refresh reads the record's place without blocking: no synchronous Git while it is unknown.
 const patched = cp as unknown as Record<string, (...args: unknown[]) => unknown>;
 const names = ['spawnSync', 'execFileSync', 'execSync'];
 const originals = names.map((name) => patched[name]);
 const dirs: string[] = [];
+
+// git-safety's one-time probes run before any count: the product makes them once per process.
+beforeAll(warmGitSafety);
 
 function countSync() {
   const calls: string[] = [];

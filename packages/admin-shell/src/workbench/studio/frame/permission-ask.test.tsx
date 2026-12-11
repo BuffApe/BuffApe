@@ -210,29 +210,35 @@ describe('the answered card', () => {
   });
 });
 
-describe('Never ask', () => {
+describe('Skip permission prompts', () => {
   it('is a switch with its help; on, it warns plainly without an alert', () => {
     const onChange = vi.fn();
     const { rerender } = render(
       <LoopLocale locale="en">
-        <NeverAskSetting on={false} onChange={onChange} />
+        <NeverAskSetting on={false} onChange={onChange} agent="Claude Code" />
       </LoopLocale>,
     );
     expect(
-      screen.getByText('Your agent runs every command without asking you first.'),
+      screen.getByText(
+        'The agent runs commands and edits files without stopping for your OK. It still asks about your product when only you can decide.',
+      ),
     ).toBeTruthy();
-    expect(screen.queryByText(/won’t ask before it runs anything/)).toBeNull();
-    fireEvent.click(screen.getByRole('switch', { name: 'Never ask' }));
+    expect(screen.queryByText(/won’t stop for your OK/)).toBeNull();
+    fireEvent.click(screen.getByRole('switch', { name: 'Skip permission prompts' }));
     expect(onChange).toHaveBeenCalledWith(true);
     rerender(
       <LoopLocale locale="en">
-        <NeverAskSetting on />
+        <NeverAskSetting on agent="Claude Code" />
       </LoopLocale>,
     );
-    expect(screen.getByText('Your agent won’t ask before it runs anything.')).toBeTruthy();
-    expect(screen.getByText(/Only the limits still stop it/)).toBeTruthy();
+    expect(
+      screen.getByText(
+        'Claude Code won’t stop for your OK before it runs commands or edits files.',
+      ),
+    ).toBeTruthy();
+    expect(screen.getByText(/Only the hard limits still stop it/)).toBeTruthy();
     expect(screen.queryByRole('alert')).toBeNull();
-    const toggle = screen.getByRole('switch', { name: 'Never ask' });
+    const toggle = screen.getByRole('switch', { name: 'Skip permission prompts' });
     expect(toggle.getAttribute('aria-checked')).toBe('true');
     expect(toggle.hasAttribute('disabled')).toBe(true);
   });

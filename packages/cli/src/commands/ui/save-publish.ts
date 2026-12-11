@@ -2,6 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { MAIN_REF } from '../main-ref.ts';
 import { COMP_FILE, COMP_SUBJECT } from '../prototype/comp-record.ts';
+import { toldMainMove } from './chat/acp-hold.ts';
 import type { SaveBody } from './save-body.ts';
 import { changedByChecks, held, onHead, refFailure, unknown } from './save-failure.ts';
 import type { Git } from './save-git.ts';
@@ -139,15 +140,19 @@ export async function publish(
     const expected = head || '0'.repeat(commit.length);
     // Stop or a level change can land while the last Git guard is awaiting its result.
     if (allowed && !allowed()) return { ok: false, detail: t('ui.save.exact') };
-    await git([
-      'update-ref',
-      ...(beforePublish ? ['--no-deref'] : []),
-      '-m',
-      `commit: ${message.split('\n')[0]}`,
-      ref,
-      commit,
-      expected,
-    ]);
+    const update = () =>
+      git([
+        'update-ref',
+        ...(beforePublish ? ['--no-deref'] : []),
+        '-m',
+        `commit: ${message.split('\n')[0]}`,
+        ref,
+        commit,
+        expected,
+      ]);
+    // An open ACP turn's check hears of main's move first (acp-hold.ts).
+    const common = () => git(['rev-parse', '--path-format=absolute', '--git-common-dir']);
+    await (ref === MAIN_REF ? toldMainMove(common, [ref, head, commit], update) : update());
   } catch (error) {
     // An error or a timeout can come after the update: main itself says whether it holds the commit.
     const holds = await git(['merge-base', '--is-ancestor', commit, ref]).then(

@@ -28,6 +28,8 @@ type TopBarProps = Pick<
   | 'settingsOpen'
   | 'language'
 > & {
+  /** The default agent's name, for the level's rows. */
+  agentName?: string;
   compact: boolean;
   bounded?: boolean;
   page?: StudioPage;
@@ -151,6 +153,7 @@ export function TopBar({
   product,
   level,
   onLevel,
+  agentName,
   dark,
   onDark,
   panelOpen = true,
@@ -192,6 +195,7 @@ export function TopBar({
         <LevelChip
           level={level}
           onLevel={onLevel}
+          agent={agentName}
           compact={compact}
           open={levelOpen}
           onOpen={setLevelOpen}

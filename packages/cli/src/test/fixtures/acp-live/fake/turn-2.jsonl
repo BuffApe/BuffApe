@@ -1,0 +1,13 @@
+{"at":"2026-12-10T13:35:52.263Z","dir":"out","message":{"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":1,"clientCapabilities":{},"clientInfo":{"name":"ape","version":"0.8.51"}}}}
+{"at":"2026-12-10T13:35:52.405Z","dir":"in","message":{"jsonrpc":"2.0","id":0,"result":{"protocolVersion":1,"agentCapabilities":{"loadSession":true,"sessionCapabilities":{"resume":{}}},"authMethods":[]}}}
+{"at":"2026-12-10T13:35:52.405Z","dir":"out","message":{"jsonrpc":"2.0","id":1,"method":"session/resume","params":{"sessionId":"fake-live-session","cwd":"<toy>","mcpServers":[]}}}
+{"at":"2026-12-10T13:35:52.407Z","dir":"in","message":{"jsonrpc":"2.0","id":1,"result":{"modes":{"currentModeId":"default","availableModes":[{"id":"default","name":"Ask first"},{"id":"yolo","name":"Never ask"}]}}}}
+{"at":"2026-12-10T13:35:52.408Z","dir":"out","message":{"jsonrpc":"2.0","id":2,"method":"session/set_mode","params":{"sessionId":"fake-live-session","modeId":"default"}}}
+{"at":"2026-12-10T13:35:52.408Z","dir":"in","message":{"jsonrpc":"2.0","id":2,"result":{}}}
+{"at":"2026-12-10T13:35:52.409Z","config":{"mode":"default","modeAsks":true,"model":null,"effort":null,"warnings":[]}}
+{"at":"2026-12-10T13:35:52.409Z","dir":"out","message":{"jsonrpc":"2.0","id":3,"method":"session/prompt","params":{"sessionId":"fake-live-session","prompt":[{"type":"text","text":"What does hello.txt say now? Answer in one line."}]}}}
+{"at":"2026-12-10T13:35:52.410Z","dir":"in","message":{"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"fake-live-session","update":{"sessionUpdate":"agent_message_chunk","content":{"type":"text","text":"Hello from ACP"}}}}}
+{"at":"2026-12-10T13:35:52.410Z","dir":"in","message":{"jsonrpc":"2.0","id":3,"result":{"stopReason":"end_turn"}}}
+{"at":"2026-12-10T13:35:52.840Z","config":{"mode":"default","modeAsks":true,"model":null,"effort":null,"warnings":[]}}
+{"at":"2026-12-10T13:35:52.841Z","done":{"session":"fake-live-session"}}
+{"at":"2026-12-10T13:35:52.841Z","closed":{"decisions":{"kept":0,"dropped":0},"config":{"kept":1,"dropped":0},"errors":{"kept":0,"dropped":0},"notes":{"kept":0,"dropped":0},"usage":0}}

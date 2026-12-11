@@ -251,6 +251,7 @@ export { FU37Snapshot } from '../../../prototype/0811/fu37d/App.tsx';
 export { FU40Recovery } from '../../../prototype/0811/fu40d/App.tsx';
 export { FU42BrandSave } from '../../../prototype/0811/fu42d/App.tsx';
 export { FU49Orientation } from '../../../prototype/0811/fu49d/App.tsx';
+export { StudioAcpAgents } from '../../../prototype/studio-acp-agents-view.tsx';
 export { StudioHostParts } from '../../../prototype/studio-host-parts-view.tsx';
 export { StudioPolish } from '../../../prototype/studio-polish-view.tsx';
 export { StudioSimple } from '../../../prototype/studio-simple-view.tsx';

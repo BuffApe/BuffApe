@@ -2,15 +2,16 @@ import type { PlanFacts, StudioState } from '@buffcore/contracts/workbench';
 import { createI18n } from '@buffcore/i18n';
 import { I18nProvider } from '@buffcore/i18n/react';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { adminCatalog } from '../../i18n/index.ts';
 import { StudioRail } from '../studio/frame/StudioRail.tsx';
 import { studioCatalog } from '../studio/i18n/index.ts';
 import type { StudioPage } from '../studio/types.ts';
 import { studioActions } from './actions.ts';
 import { BUILT_PLACES } from './built-places.ts';
-import { railStage } from './loop-stage.ts';
+import { railStage, stepAsking } from './loop-stage.ts';
 import { StudioPages } from './pages.tsx';
+import { StudioPlaces } from './places.ts';
 
 function fixture(): StudioState & { plan: PlanFacts } {
   return {
@@ -71,14 +72,14 @@ it.each([
   const chat = { id: 'step', title: page, agent: 'claude' as const, state: 'running' as const };
   state.chats = [chat];
   const { rerender, view, onStep } = draw(page, state);
-  for (const status of ['running', 'failed'] as const) {
-    const chats = [{ ...chat, state: status }];
-    rerender(view({ ...state, chats }));
-    const button = screen.getByRole('button', { name: label });
-    expect(button).toHaveProperty('disabled', true);
-    fireEvent.click(button);
-    expect(onStep).not.toHaveBeenCalled();
-  }
+  // While the turn runs, the card says the agent works and offers no Next.
+  expect(screen.getByRole('region', { name: /is working$/ })).toBeTruthy();
+  expect(screen.queryByRole('button', { name: label })).toBeNull();
+  rerender(view({ ...state, chats: [{ ...chat, state: 'failed' }] }));
+  const held = screen.getByRole('button', { name: label });
+  expect(held).toHaveProperty('disabled', true);
+  fireEvent.click(held);
+  expect(onStep).not.toHaveBeenCalled();
   rerender(view({ ...state, chats: [{ ...chat, state: 'idle' }] }));
   const button = screen.getByRole('button', { name: label });
   expect(button).toHaveProperty('disabled', false);
@@ -226,4 +227,75 @@ it('frees a step once any of its chats ended well, and holds it while one runs',
   expect(railStage(state)).toBe('plan');
   state.chats = [chat('done', 'idle'), chat('again', 'running')];
   expect(railStage(state)).toBe('plan');
+});
+
+describe('a step whose chat still asks the person', () => {
+  const asking = (page: string, count?: number) =>
+    ({
+      id: `${page}-chat`,
+      title: page,
+      page,
+      agent: 'claude',
+      state: 'idle',
+      ...(count ? { openQuestions: count } : {}),
+    }) as NonNullable<StudioState['chats']>[number];
+  const rail = (state: StudioState) => {
+    const translator = createI18n({ catalogs: [studioCatalog], locale: 'en' });
+    return render(
+      <I18nProvider translator={translator}>
+        <StudioPlaces state={state} page="plan">
+          <StudioRail
+            rail={{ form: 'loop', stage: railStage(state) }}
+            places={BUILT_PLACES}
+            page="plan"
+            collapsed={false}
+            onGo={vi.fn()}
+            product={{ ...state.product, agent: { name: '', line: '' } }}
+          />
+        </StudioPlaces>
+      </I18nProvider>,
+    );
+  };
+
+  it('a saved Brief with two questions open is not done, and the rail offers no next step', () => {
+    const state = fixture();
+    state.chats = [asking('brief', 2)];
+    expect(railStage(state)).toBe('brief');
+    rail(state);
+    const brief = screen.getByRole('button', { name: /^Brief/ });
+    expect(within(brief).getByText('1')).toBeTruthy();
+    expect(within(brief).getByText('Waiting for you')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: / — Next$/ })).toBeNull();
+  });
+
+  it('with no open questions the rail moves on as before', () => {
+    const state = fixture();
+    state.chats = [asking('brief')];
+    expect(railStage(state)).toBe('brand');
+    rail(state);
+    expect(screen.getByRole('button', { name: 'Brand — Next' })).toBeTruthy();
+    expect(screen.queryByText('Waiting for you')).toBeNull();
+  });
+
+  it('questions on another step’s chat hold that step only', () => {
+    const state = fixture();
+    state.chats = [asking('plan', 1)];
+    expect(railStage(state)).toBe('plan');
+    rail(state);
+    expect(within(screen.getByRole('button', { name: /^Brief/ })).queryByText('1')).toBeNull();
+    const plan = screen.getByRole('button', { name: /^Plan/ });
+    expect(within(plan).getByText('Waiting for you')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: / — Next$/ })).toBeNull();
+  });
+
+  it('reads only a chat that names its step, and holds only planning steps', () => {
+    const state = fixture();
+    const untitled = { ...asking('brief', 2), page: undefined };
+    state.chats = [untitled];
+    expect(railStage(state)).toBe('brand');
+    state.chats = [asking('brand', 1), asking('prototype', 1), asking('plan', 1)];
+    expect(stepAsking(state, 'brand')).toBe(false);
+    expect(stepAsking(state, 'prototype')).toBe(false);
+    expect(stepAsking(state, 'plan')).toBe(true);
+  });
 });

@@ -1,5 +1,6 @@
 import { approvalHolds } from '@buffcore/contracts/approvals';
 import { type AutoChoice, BRAND_DIRECTIONS, type Chat } from '@buffcore/contracts/workbench';
+import { agentName } from '../agent-names.ts';
 import { approvalRule } from '../approval-rules.ts';
 import { defaultMergeTools } from '../change-merge.ts';
 import { personHeld, personOnly } from '../prototype/supersede.ts';
@@ -190,7 +191,7 @@ async function recordPrototype(
   const record = await recordVersion(
     root,
     change,
-    autoT('auto.prototypeWhy', { agent: chat.agent }),
+    autoT('auto.prototypeWhy', { agent: agentName(chat.agent) }),
     new Date(),
     !person?.save,
   ).catch((error) => {

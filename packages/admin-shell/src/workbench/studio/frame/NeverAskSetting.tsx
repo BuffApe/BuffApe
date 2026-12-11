@@ -1,6 +1,6 @@
-// "Never ask": a switch inside the Autopilot card, only while Autopilot is the chosen level, off by
-// default, with its plain warning once on. The server keeps it only with Autopilot and lets it hold
-// only once saved.
+// "Skip permission prompts" (`neverAsk`): its own row under the levels, only while Autopilot is the
+// selected level, off by default, with its plain warning once on. The agent still asks about the
+// product; only the permission prompts go. The server keeps it only with Autopilot, once saved.
 import { useT } from '@buffcore/i18n/react';
 import { Icon } from '../../../components/Icon.tsx';
 import { SettingRow } from '../../../components/SettingRow.tsx';
@@ -13,15 +13,36 @@ interface Props {
   on: boolean;
   /** Absent without the settings right, or while the level is chosen elsewhere. */
   onChange?: (on: boolean) => void;
+  /** Its save is on its way: the switch shows the press and takes no other until it is answered. */
+  busy?: boolean;
+  /** The agent's name, as the level rows say it. */
+  agent: string;
 }
 
-export function NeverAskSetting({ on, onChange }: Props) {
+export function NeverAskSetting({ on, onChange, busy, agent }: Props) {
   const t = useT();
   const label = t('studio.level.neverAsk.label');
   return (
-    <div data-never-ask={on ? 'on' : 'off'} style={{ display: 'grid', gap: 'var(--space-2)' }}>
-      <SettingRow first label={label} help={t('studio.level.neverAsk.help')}>
-        <Switch on={on} label={label} onChange={onChange} disabled={!onChange} touchTarget />
+    <div
+      data-never-ask={on ? 'on' : 'off'}
+      style={{
+        display: 'grid',
+        gap: 'var(--space-2)',
+        paddingInline: 'var(--space-4)',
+        paddingBlockEnd: on ? 'var(--space-3)' : 0,
+        borderRadius: 'var(--radius-control)',
+        border: 'var(--border-width-control) solid var(--border-control)',
+      }}
+    >
+      <SettingRow first label={label} help={t('studio.level.neverAsk.help', { agent })}>
+        <Switch
+          on={on}
+          label={label}
+          onChange={onChange}
+          disabled={!onChange}
+          busy={busy}
+          touchTarget
+        />
       </SettingRow>
       {on && (
         // A standing warning drawn as a banner, not an alert: the sheet keeps one alert for its save.
@@ -41,7 +62,10 @@ export function NeverAskSetting({ on, onChange }: Props) {
             <Icon name="triangle-alert" />
           </span>
           <p style={{ margin: 0, display: 'grid', gap: 'var(--space-1)', minInlineSize: 0 }}>
-            <strong style={{ color: warn.ink }}>{t('studio.level.neverAsk.warnTitle')}</strong>
+            {/* The attention ink stays on the icon: on its tint it is too light for words. */}
+            <strong style={{ color: 'var(--text-strong)' }}>
+              {t('studio.level.neverAsk.warnTitle', { agent })}
+            </strong>
             <span style={{ fontSize: 'var(--font-size-body-sm)' }}>
               {t('studio.level.neverAsk.warning')}
             </span>

@@ -7,6 +7,7 @@ import {
   newTurnChoice,
   startedChoice,
 } from './auto-choice.ts';
+import { forYouReporter } from './for-you-lines.ts';
 import { newLaunchId } from './launch-ids.ts';
 import { TranslatedChatError } from './prompt.ts';
 import { acceptChoice, supportedChoices } from './supported-choices.ts';
@@ -64,15 +65,24 @@ export type TurnSelection = {
   choice: AgentOverrides;
   supported: ReturnType<typeof supportedChoices>;
   instructions: string;
-  /** The question this launch's own reply asked the person, if any. */
+  /** The questions this launch's own reply asked the person, if any. */
   asked?: Waiting;
+  /** Taught the for-you lines (Autopilot, planning or design): only then are they recorded. */
+  forYou?: boolean;
+  /** What this launch's own replies said it chose for the person, if anything. */
+  chosen?: string[];
 };
 
 export function startSelection(run: Active): ((text: string) => void) | undefined {
   const selection = run.selection;
   if (!selection) return;
   startedChoice(selection.record, selection.choice, selection.supported);
-  const ask = askReporter(selection);
+  const asked = askReporter(selection);
+  const chose = forYouReporter(selection);
+  const ask = (text: string) => {
+    asked(text);
+    chose(text);
+  };
   if (selection.record.model.requested !== 'auto' && selection.record.effort.requested !== 'auto')
     return ask;
   const choice = choiceReporter(selection.record, selection.supported, selection.launchId);

@@ -6,7 +6,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { runUpgrade, shellSteps, type UpgradeSteps, upgrade } from './commands/upgrade.ts';
 
 // The real steps spawn pnpm; here they only record what they would run.
-vi.mock('node:child_process', () => ({ spawnSync: vi.fn(() => ({ status: 0 })) }));
+vi.mock('node:child_process', async (original) => ({
+  ...(await original<typeof import('node:child_process')>()),
+  spawnSync: vi.fn(() => ({ status: 0 })),
+}));
 
 // A temporary product, never an install: the steps that would touch the network or a database are
 // stubs, and the parts that decide (which files change, what is refused, which notes print) run.
@@ -452,6 +455,9 @@ describe('ape upgrade: after the install', () => {
       '.claude/skills/ape-migration/SKILL.md': 'same',
       '.claude/skills/ape-gone/SKILL.md': 'no longer in the release',
       '.claude/skills/our-deploy/SKILL.md': "the product's own",
+      '.agents/skills/ape-gone/SKILL.md': 'no longer in the release',
+      '.agents/skills/ape-migration/SKILL.md': 'an old copy',
+      '.agents/skills/our-agents/SKILL.md': "the product's own copy",
     });
     const skills = {
       'ape-add-module/SKILL.md': 'new steps',
@@ -472,6 +478,16 @@ describe('ape upgrade: after the install', () => {
     expect(readdirSync(join(folder, 'ape-add-module'))).toEqual(['SKILL.md']);
     expect(read(root, '.claude/skills/ape-add-module/SKILL.md')).toBe('new steps');
     expect(read(root, '.claude/skills/our-deploy/SKILL.md')).toBe("the product's own");
+    // Every agent that loads .agents/skills gets a byte-equal copy; a gone skill's copy goes.
+    expect(readdirSync(join(root, '.agents', 'skills')).sort()).toEqual([
+      'ape-add-module',
+      'ape-migration',
+      'ape-new',
+      'our-agents',
+    ]);
+    expect(read(root, '.agents/skills/ape-add-module/SKILL.md')).toBe('new steps');
+    expect(read(root, '.agents/skills/ape-migration/SKILL.md')).toBe('same');
+    expect(read(root, '.agents/skills/our-agents/SKILL.md')).toBe("the product's own copy");
 
     // Run again: nothing to change.
     await runUpgrade(root, '0.6.0', stubs({ skills }).steps);

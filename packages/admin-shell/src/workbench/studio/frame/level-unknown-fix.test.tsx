@@ -33,9 +33,9 @@ describe.each(['en', 'es'])('%s: FU36 round 3, an unknown level is never an appr
         </>,
       ),
     );
-    // Brand page seal plus the sheet's Brand and Prototype seals.
-    expect(screen.getAllByText(t('studio.level.sealUnknown'))).toHaveLength(3);
-    expect(screen.queryByText(t('studio.level.personSeal'))).toBeNull();
+    // The Brand page's seal: the sheet no longer says who approves Brand and Prototype.
+    expect(screen.getAllByText(t('studio.level.sealUnknown'))).toHaveLength(1);
+    expect(screen.queryByText(t('studio.level.youSeal'))).toBeNull();
     expect(screen.queryByText(t('studio.level.agentSeal'))).toBeNull();
     for (const page of ['brand', 'prototype']) {
       const row = screen.getByRole('button', {

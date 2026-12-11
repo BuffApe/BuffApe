@@ -31,6 +31,7 @@ export const localTokenRefusalSchema = z.object({
 });
 export const codeExchangeBodySchema = z.object({ code: z.string().max(200) }).strict();
 export const codeExchangeReplySchema = z.object({ token: z.string().min(1) }).strict();
+export * from './agent-table.ts';
 export * from './workbench-agents.ts';
 export * from './workbench-approval-copy.ts';
 export * from './workbench-autopilot.ts';

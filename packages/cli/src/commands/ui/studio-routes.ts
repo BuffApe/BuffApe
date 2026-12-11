@@ -10,6 +10,7 @@ import { recordKnown } from './autopilot-records.ts';
 import { commentRoutes } from './comments.ts';
 import type { UiIdentity } from './host.ts';
 import { levelRoute } from './level-route.ts';
+import { localViewer } from './local-viewer.ts';
 import { mergeRoutes } from './merge-route.ts';
 import { mergeStudio } from './merge-state.ts';
 import { outsideState } from './outside.ts';
@@ -118,6 +119,8 @@ export function studioRoutes(
       readable: true,
       handle: async (request) => {
         const { identity, hosted, approval, level, contained = false, hostLaunched } = request;
+        // Read beside the facts, never after them: its own wait is bounded and starts no later.
+        const shown = hosted ? identity?.viewer : localViewer(root, identity?.viewer);
         const current = await merged(await state({ identity, hosted, approval, level }), request);
         const context = authorityFor({ identity, approval });
         const checked = context
@@ -129,7 +132,8 @@ export function studioRoutes(
             {
               ...checked,
               plan: readablePlan(await onMain(checked.plan, checked.versions), identity?.viewer),
-              viewer: identity?.viewer,
+              // Shown only: rights below are still the signed-in or local identity's own.
+              viewer: await shown,
               machine: identity?.machine,
               contained,
               hostLaunched: hostLaunched === true,

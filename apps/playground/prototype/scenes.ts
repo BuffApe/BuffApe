@@ -53,6 +53,7 @@ import { rightsFlows, rightsScenes } from './rights.ts';
 import { servicesFlows, servicesScenes } from './services.ts';
 import { sheetScrollScenes } from './sheet-scroll.ts';
 import { signUpFlows, signUpScenes } from './sign-up.ts';
+import { studioAcpAgentsScenes } from './studio-acp-agents.ts';
 import { studioCompScenes } from './studio-comp.tsx';
 import { studioDesignScenes } from './studio-design.ts';
 import { studioDrawnScenes } from './studio-drawn.ts';
@@ -112,6 +113,7 @@ const drawn0811: SceneInput<{ app: typeof app; admin: typeof admin }>[] = [
   ...approvalEvidenceScenes,
   ...studioHostPartsScenes,
   ...studioPolishScenes,
+  ...studioAcpAgentsScenes,
   ...studioHostPlacesScenes,
   ...studioHostMoreScenes,
   ...languagePickerScenes,
@@ -120,10 +122,13 @@ const drawn0811: SceneInput<{ app: typeof app; admin: typeof admin }>[] = [
 // Each inline scene typed on its own: beside the typed lists, a bare literal makes the scene list one
 // union too large for TypeScript (TS2590) once the views pass a certain number.
 const scene = (one: SceneInput<{ app: typeof app; admin: typeof admin }>) => one;
+// The list itself as arguments, not an array literal: a literal's element type is the union of
+// every list's scene types, which grew too large (TS2590) with the agents page.
+const list = (...all: SceneInput<{ app: typeof app; admin: typeof admin }>[]) => all;
 
 export default defineScenes<{ app: typeof app; admin: typeof admin }>({
   theme,
-  scenes: [
+  scenes: list(
     ...pr1Scenes,
     ...drawn0811,
     ...autoScenes,
@@ -205,7 +210,7 @@ export default defineScenes<{ app: typeof app; admin: typeof admin }>({
     ...phoneWidthScenes,
     ...passkeysScenes,
     ...doorScenes,
-  ],
+  ),
   flows: [
     ...fu32Flows,
     ...fu34Flows,

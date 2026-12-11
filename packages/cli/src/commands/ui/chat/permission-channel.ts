@@ -7,6 +7,8 @@ import { join } from 'node:path';
 export interface PermissionCall {
   tool: string;
   input: unknown;
+  /** A question's text, shortened by the ACP bridge, for the person's card. */
+  excerpt?: string;
 }
 export interface PermissionAnswer {
   allow: boolean;
@@ -44,7 +46,11 @@ export function openPermissionChannel(answer: (call: PermissionCall) => Promise<
       try {
         const value = JSON.parse(text.slice(0, end)) as Partial<PermissionCall>;
         if (typeof value.tool !== 'string') throw new Error('call');
-        call = { tool: value.tool, input: value.input ?? {} };
+        call = {
+          tool: value.tool,
+          input: value.input ?? {},
+          ...(typeof value.excerpt === 'string' ? { excerpt: value.excerpt.slice(0, 200) } : {}),
+        };
       } catch {
         return socket.end(`${JSON.stringify({ allow: false })}\n`);
       }

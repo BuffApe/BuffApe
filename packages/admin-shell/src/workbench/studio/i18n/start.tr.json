@@ -52,14 +52,5 @@
   "studio.start.icon.wrongSize": "Simge tam olarak 1024 x 1024 piksel olmalı; bu simge {width, number} x {height, number}.",
   "studio.start.not.title": "Bu proje değil",
   "studio.start.not.lead": "{name} neleri yapmayacak. Ajanlarınız bu satırları alıntılar ve bir fikir biriyle çeliştiğinde size sorar. Onları yalnızca siz değiştirirsiniz.",
-  "studio.start.not.empty": "Henüz bir şey yok. Asla istemediğiniz her şey için bir satır ekleyin.",
-  "studio.start.not.field": "Bir satır ekleyin",
-  "studio.start.not.add": "Ekleyin",
-  "studio.start.not.request": "Bu satırı plan/not-this.md dosyasına ekleyin: {line}",
-  "studio.start.not.edit": "Düzenleyin",
-  "studio.start.not.editAbout": "Düzenleyin: {line}",
-  "studio.start.not.editField": "Satırın olması gereken hâli",
-  "studio.start.not.editSend": "Değişikliği isteyin",
-  "studio.start.not.editRequest": "plan/not-this.md dosyasında “{line}” satırını şununla değiştirin: {to}",
-  "studio.start.not.note": "Siz istediğinizde ajanınız dosyayı değiştirir; Kaydedin düğmesi onu saklar."
+  "studio.start.not.empty": "Henüz bir şey yok."
 }

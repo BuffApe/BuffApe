@@ -1,6 +1,6 @@
 import { createI18n } from '@buffcore/i18n';
 import { I18nProvider } from '@buffcore/i18n/react';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { adminCatalog } from '../../../i18n/index.ts';
 import { type LevelChoice, LevelChoiceContext } from '../../app/level-choice.tsx';
@@ -47,7 +47,6 @@ describe.each(['en', 'es'] as const)('%s: FU36 honest descriptions', (locale) =>
     expect(legend.textContent).not.toMatch(/brand|prototype|marca|prototipo/i);
     // The long list left the rail: nothing in it claims to be the full list any more.
     expect(screen.queryByText(personOnly[locale])).toBeNull();
-    expect(screen.queryByText(t('studio.frame.seal.legend'))).toBeNull();
   });
 
   it.each([
@@ -81,19 +80,31 @@ describe.each(['en', 'es'] as const)('%s: FU36 honest descriptions', (locale) =>
     },
   );
 
-  it('MUST6: explains that every unsaved change in plan/agents.md is committed', () => {
+  it('MUST6: Details explain that saving commits every change in plan/agents.md', () => {
     render(
       <I18nProvider translator={translator}>
         <LevelChoices store={saved} onLevel={() => {}} />
       </I18nProvider>,
     );
+    // The surface says only "Saved"; Details say where the level is kept and what a save takes.
+    const details = screen.getByRole('button', { name: t('studio.level.details') });
+    expect(details.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(details);
     expect(
       screen.getByText(
         locale === 'en'
-          ? 'This saves plan/agents.md, including any other unsaved change in that file. Edits in other files stay outside this save.'
-          : 'Esto guarda plan/agents.md, incluido cualquier otro cambio sin guardar en ese archivo. Los cambios en otros archivos quedan fuera de este guardado.',
+          ? 'Your level is kept in plan/agents.md, with your product’s code.'
+          : 'Tu nivel se guarda en plan/agents.md, junto al código de tu producto.',
       ),
     ).toBeTruthy();
+    expect(
+      screen.getByText(
+        locale === 'en'
+          ? 'Saving it saves that file, with any other change you made in it.'
+          : 'Guardarlo guarda ese archivo, con cualquier otro cambio que hayas hecho en él.',
+      ),
+    ).toBeTruthy();
+    expect(screen.getByRole('status').textContent).toBe(t('studio.level.status.saved'));
   });
 });
 

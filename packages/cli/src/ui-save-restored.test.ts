@@ -24,8 +24,15 @@ vi.setConfig({ testTimeout: 60_000 });
  */
 const base = resolve('.ape/fu35-restored');
 const roots: string[] = [];
+// Git stops at the fixtures' folder: a case that lost its `.git` fails, never reaching this checkout.
 const run = (cwd: string, ...args: string[]) =>
-  execFileSync('git', args, { cwd, encoding: 'utf8', windowsHide: true, stdio: 'pipe' });
+  execFileSync('git', args, {
+    cwd,
+    encoding: 'utf8',
+    windowsHide: true,
+    stdio: 'pipe',
+    env: { ...process.env, GIT_CEILING_DIRECTORIES: base },
+  });
 const git = (cwd: string, ...args: string[]) => run(cwd, ...args).trim();
 const put = (root: string, file: string, text: string) => {
   mkdirSync(dirname(join(root, file)), { recursive: true });

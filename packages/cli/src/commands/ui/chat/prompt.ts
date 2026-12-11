@@ -1,5 +1,6 @@
 import type { AgentId, Chat, ChatEvent, Level } from '@buffcore/contracts/workbench';
 import { createI18n, matchLocale } from '@buffcore/i18n';
+import { agentName } from '../../agent-names.ts';
 import { effectiveLevel } from '../../agents-file.ts';
 import { changeWorktreeGit } from '../../worktree-git-trust.ts';
 import { claudePermissions } from './claude-permissions.ts';
@@ -84,10 +85,9 @@ export function buildArgs(id: AgentId, options: TurnOptions): string[] {
     contained = false,
   } = options;
   const turn = AGENT_DEFS.find((def) => def.id === id)?.turn;
-  if (!turn) throw chatError('chat.unavailable', { agent: id });
+  if (!turn) throw chatError('chat.unavailable', { agent: agentName(id) });
   if (isPlanning(work) && (!contained || id === 'claude')) {
-    if (id !== 'claude')
-      throw chatError('chat.planningUnavailable', { agent: id === 'codex' ? 'Codex' : 'OpenCode' });
+    if (id !== 'claude') throw chatError('chat.planningUnavailable', { agent: agentName(id) });
     const folderWithClaude = planningClaudeFolder(folder);
     if (folderWithClaude) throw chatError('chat.planningFolder', { folder: folderWithClaude });
   }

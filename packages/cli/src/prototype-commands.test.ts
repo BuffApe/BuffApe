@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.setConfig({ testTimeout: 120_000, hookTimeout: 120_000 });
@@ -30,13 +30,17 @@ vi.mock('./project.ts', async (original) => ({
   loadEnv: () => env,
 }));
 
-// The builds write what Expo and Vite would: each an index.html.
+// The builds write what Expo and Vite would: each an index.html. Git itself (git-safety's
+// first-use probes, the verified reads of turn-check-run.ts, by name or full path) runs for real.
 vi.mock('node:child_process', async (original) => {
   const actual = await original<typeof import('node:child_process')>();
   const { mkdirSync, writeFileSync } = await import('node:fs');
   return {
     ...actual,
-    spawnSync: (command: string, options: { cwd: string; env: NodeJS.ProcessEnv }) => {
+    spawnSync: (command: string, ...rest: unknown[]) => {
+      if (/^git(?:\.exe)?$/i.test(basename(command)))
+        return (actual.spawnSync as (...a: unknown[]) => unknown)(command, ...rest);
+      const options = rest[0] as { cwd: string; env: NodeJS.ProcessEnv };
       state.builds.push({ cwd: options.cwd, command, env: options.env });
       const out = command.match(/--(?:output-dir|outDir) "([^"]+)"/)?.[1] as string;
       mkdirSync(out, { recursive: true });

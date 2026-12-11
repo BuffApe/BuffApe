@@ -1,11 +1,11 @@
 export const en = {
-  'auto.step.brief': 'Brief',
-  'auto.step.plan': 'Plan',
-  'auto.step.brand': 'Brand',
-  'auto.step.journeys': 'Journeys',
-  'auto.step.structure': 'Structure',
-  'auto.step.prototype': 'Prototype',
-  'auto.step.merge': 'Merge',
+  'auto.step.brief': 'the Brief',
+  'auto.step.plan': 'the Plan',
+  'auto.step.brand': 'the Brand',
+  'auto.step.journeys': 'the Journeys',
+  'auto.step.structure': 'the Structure',
+  'auto.step.prototype': 'the Prototype',
+  'auto.step.merge': 'the merge',
   'auto.mergeSubject': 'Merge {change}: {title}',
   'auto.mergeSubjectId': 'Merge {change}',
   'auto.mergeHeld': 'Autopilot merges are held by a person.',
@@ -38,11 +38,13 @@ export const en = {
   'auto.servers': 'start the dev server from Dev server, then Autopilot goes on.',
   'auto.snapshot': 'a fresh prototype snapshot has not passed; check its run before continuing.',
   'auto.rule': 'this approval names people and needs their own signatures.',
-  'auto.chosen': 'Chosen by {agent} for you. {detail}',
-  'auto.saved': 'Saved {step}.',
-  'auto.merged': 'Merged {change}. To undo, copy: {command}',
+  'auto.saved':
+    '{count, plural, =0 {Autopilot saved {step}.} one {Autopilot saved {step}. It still needs your answer.} other {Autopilot saved {step}. It still needs your answers to # questions.}}',
+  'auto.merged': 'Autopilot merged {change}. To undo, copy: {command}',
   'auto.revert':
     '{change} is on main, but no safe command to undo this kind of merge is known; look at main before continuing.',
+  'auto.notYet':
+    'This agent isn’t on Autopilot yet; pick Claude Code, Codex or OpenCode for Autopilot.',
   'auto.failed': 'the action could not be confirmed. Check its result before continuing.',
   'auto.ai.floor':
     'this version waits for a person: its report did not draw the floor for every scene.',

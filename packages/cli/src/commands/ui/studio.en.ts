@@ -17,6 +17,8 @@ export const en = {
   'ui.theme.label': 'label: must be one line of text',
   'ui.theme.allow':
     "allow: a host's theme may set aside only the studio's own checks (control-edges, status-words)",
+  'ui.gitBusy':
+    'Git is busy: an agent’s turn changed git’s settings, and the check after it will restore them. Try again when the turn ends.',
   'ui.request.invalid': 'Not a request the studio takes.',
   'ui.outside.signIn': 'Outside sources need host sign-in.',
   'ui.outside.timeout':

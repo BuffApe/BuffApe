@@ -12,6 +12,7 @@ import later from '../later.es.json' with { type: 'json' };
 import levels from '../levels.es.json' with { type: 'json' };
 import loop from '../loop.es.json' with { type: 'json' };
 import marks from '../marks.es.json' with { type: 'json' };
+import one from '../one.es.json' with { type: 'json' };
 import prototype from '../prototype.es.json' with { type: 'json' };
 import questions from '../questions.es.json' with { type: 'json' };
 import release from '../release.es.json' with { type: 'json' };
@@ -40,6 +41,7 @@ const spanish: Messages = {
   ...levels,
   ...loop,
   ...marks,
+  ...one,
   ...start,
   ...later,
   ...snapshot,

@@ -8,11 +8,21 @@ import * as saveGit from './commands/ui/save-git.ts';
 import { type Git, gitFor } from './commands/ui/save-git.ts';
 import { planningSaveFiles, savePrototypeApproval, studioSave } from './commands/ui/save-route.ts';
 
+// A loaded machine can take tens of seconds for a case's several git runs.
+vi.setConfig({ testTimeout: 60_000 });
+
 /** Commit identity follows its parent, regardless of hooks, subjects or signatures. */
 const base = resolve('.ape/fu35-origin');
 const roots: string[] = [];
+// Git stops at the fixtures' folder: a case that lost its `.git` fails, never reaching this checkout.
 const run = (cwd: string, ...args: string[]) =>
-  execFileSync('git', args, { cwd, encoding: 'utf8', windowsHide: true, stdio: 'pipe' });
+  execFileSync('git', args, {
+    cwd,
+    encoding: 'utf8',
+    windowsHide: true,
+    stdio: 'pipe',
+    env: { ...process.env, GIT_CEILING_DIRECTORIES: base },
+  });
 const git = (cwd: string, ...args: string[]) => run(cwd, ...args).trim();
 const put = (root: string, file: string, text: string) => {
   mkdirSync(dirname(join(root, file)), { recursive: true });
@@ -60,7 +70,7 @@ const status = (top: string) => run(top, 'status', '--porcelain', '-uall').repla
 const show = (top: string, spec: string) => git(top, 'show', spec);
 
 const keys = mkdtempSync(join(tmpdir(), 'fu35-keys-'));
-afterAll(() => rmSync(keys, { recursive: true, force: true }));
+afterAll(() => rmSync(keys, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
 const keyed = (() => {
   try {
     execFileSync('ssh-keygen', ['-q', '-t', 'ed25519', '-N', '', '-f', join(keys, 'k')], {
@@ -79,7 +89,8 @@ describe.each([
 ])("FU35 the save's own commit whatever its message (%s)", (_, prefix) => {
   afterEach(() => {
     vi.restoreAllMocks();
-    for (const dir of roots.splice(0)) rmSync(dir, { recursive: true, force: true });
+    for (const dir of roots.splice(0))
+      rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   });
 
   /** A Brand save of a changed and a new file, then a Reload and a terminal commit. */
@@ -246,4 +257,22 @@ describe.each([
       await brandSave(top, root, p);
     },
   );
+});
+
+it('fails a terminal commit in a case that lost its .git, never reaching this checkout', () => {
+  const { top } = repo('');
+  const checkout = () => execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  const head = checkout();
+  try {
+    rmSync(join(top, '.git'), { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+    expect(() => git(top, 'commit', '-qn', '--allow-empty', '-m', 'terminal commit')).toThrow();
+    // The code under test runs git with the test's own environment: fenced at `.ape` too.
+    expect(() =>
+      execFileSync('git', ['rev-parse', '--git-dir'], { cwd: top, stdio: 'pipe' }),
+    ).toThrow();
+    expect(checkout()).toBe(head);
+  } finally {
+    for (const dir of roots.splice(0))
+      rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+  }
 });

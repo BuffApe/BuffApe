@@ -50,11 +50,87 @@ describe.each(['en', 'es'])('%s: FU36 save and rights regressions', (locale) => 
     expect(container.querySelector('[data-level="committed"] strong')?.textContent).toBe(
       t('studio.level.level.auto'),
     );
+    // One line on the surface; the plain note and the server's own words wait in Details.
     expect(screen.getByRole('alert').textContent).toBe(
-      locale === 'en'
-        ? 'Level saved. Git index cleanup failed.'
-        : 'Nivel guardado. Falló la limpieza del índice de Git.',
+      locale === 'en' ? 'Saved, with a note in Details.' : 'Guardado, con una nota en Detalles.',
     );
+    expect(
+      screen.getByText(locale === 'en' ? 'Saved, with a note.' : 'Guardado, con una nota.'),
+    ).toBeTruthy();
+    expect(container.querySelector('[data-reason]')?.textContent).toBe('index failure');
+  });
+
+  it('shows a reason that names a file outside the save whole, and counts those files', async () => {
+    let answer!: (value: unknown) => void;
+    const save = vi.fn().mockReturnValueOnce(
+      new Promise((done) => {
+        answer = done;
+      }),
+    );
+    // The hook refusal names an edited hook that is also a changed file outside this save.
+    const reason = 'Repository hooks were edited: ".githooks/pre-commit". Nothing was committed.';
+    const reply = { ok: false, other: ['.githooks/pre-commit', 'src/a.ts'], detail: reason };
+    const { result } = renderHook(({ facts }) => useLevelChoice(facts, save, 'session'), {
+      initialProps: {
+        facts: { working: 'guide', committed: 'guide', effective: 'guide' } as LevelFacts,
+      },
+    });
+    act(() => {
+      void result.current.choose('auto');
+    });
+    await act(async () => answer(reply));
+    expect(result.current.choice).toMatchObject({ status: 'refused', other: 2, detail: reason });
+    expect(result.current.choice.unconfirmed).toBeUndefined();
+    const { container } = render(
+      <I18nProvider translator={translator}>
+        <LevelChoices store={result.current.choice} onLevel={() => {}} />
+      </I18nProvider>,
+    );
+    expect(screen.getByText(t('studio.level.why'))).toBeTruthy();
+    expect(container.querySelector('[data-reason]')?.textContent).toBe(reason);
+    expect(screen.getByText(translator.t(locale, 'studio.level.other', { count: 2 }))).toBeTruthy();
+    expect(container.textContent).not.toContain('src/a.ts');
+    expect(container.querySelector('[data-unconfirmed]')).toBeNull();
+  });
+
+  it.each([
+    ['throws', () => Promise.reject(new Error('offline'))],
+    ['answers nothing readable', () => Promise.resolve(undefined)],
+    ['answers without ok or a refusal', () => Promise.resolve({ commit: 'abc' })],
+  ])('says the studio could not confirm a save that %s', async (_, reply) => {
+    const save = vi.fn(reply);
+    const { result } = renderHook(({ facts }) => useLevelChoice(facts, save, 'session'), {
+      initialProps: {
+        facts: { working: 'guide', committed: 'guide', effective: 'guide' } as LevelFacts,
+      },
+    });
+    await act(() => result.current.choose('auto'));
+    expect(result.current.choice).toMatchObject({ status: 'refused', unconfirmed: true });
+    const { container } = render(
+      <I18nProvider translator={translator}>
+        <LevelChoices store={result.current.choice} onLevel={() => {}} />
+      </I18nProvider>,
+    );
+    // The line keeps "Couldn't save."; Details says the save may have landed.
+    expect(screen.getByRole('alert').textContent).toContain(t('studio.level.status.refused'));
+    expect(container.querySelector('[data-unconfirmed]')?.textContent).toBe(
+      t('studio.level.unconfirmed'),
+    );
+  });
+
+  it('reads a bare refusal as an answer, with its words', async () => {
+    const save = vi.fn().mockResolvedValueOnce({ error: 'Only the owner can change this.' });
+    const { result } = renderHook(({ facts }) => useLevelChoice(facts, save, 'session'), {
+      initialProps: {
+        facts: { working: 'guide', committed: 'guide', effective: 'guide' } as LevelFacts,
+      },
+    });
+    await act(() => result.current.choose('auto'));
+    expect(result.current.choice).toMatchObject({
+      status: 'refused',
+      detail: 'Only the owner can change this.',
+    });
+    expect(result.current.choice.unconfirmed).toBeUndefined();
   });
 
   it('MUST3: a hosted viewer without settings cannot choose or post a level', async () => {

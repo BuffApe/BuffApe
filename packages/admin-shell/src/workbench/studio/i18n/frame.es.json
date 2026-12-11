@@ -73,8 +73,6 @@
   "studio.frame.seal.todo": "Una persona aprueba este paso",
   "studio.frame.seal.done": "Aprobado",
   "studio.frame.seal.unknown": "Leyendo quién aprueba este paso; el estudio vuelve a mirar en un momento",
-  "studio.frame.seal.legend": "Siempre una persona",
-  "studio.frame.seal.what": "Desarrollo: lanzamiento, despliegue, dinero, acciones en producción y aprobaciones de personas concretas. Automatización del negocio: seguridad infantil, consentimiento, aprobación de solicitudes de privacidad, eliminación de datos, reembolsos por encima del límite del manual, cambios de seguridad y acceso, publicación de conjuntos de contenido y publicación o reversión del perfil de un propósito de IA.",
   "studio.frame.seal.only": "Hace falta aprobación",
   "studio.frame.agent.default": "{name} · por defecto",
   "studio.frame.seal.key": "Pasos que aprueba una persona",

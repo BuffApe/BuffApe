@@ -1,10 +1,13 @@
 import { existsSync } from 'node:fs';
 import { stripVTControlCharacters } from 'node:util';
+import { GitBusy } from '../git-safety.ts';
 import { diagnosticDetail } from './chat/detail.ts';
 import type { Git } from './save-git.ts';
 import { names, t } from './save-messages.ts';
 
 export function failure(error: unknown) {
+  // Held while an agent's turn changed git's settings: nothing ran, the check restores them.
+  if (error instanceof GitBusy) return { ok: false, detail: t('ui.save.gitBusy') };
   if ((error as NodeJS.ErrnoException).code === 'ETIMEDOUT')
     return { ok: false, detail: t('ui.save.timeout') };
   const output = error as { stdout?: string; stderr?: string };

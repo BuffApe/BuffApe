@@ -1,11 +1,13 @@
-import type { NewChat, StudioState } from '@buffcore/contracts/workbench';
-import { useT } from '@buffcore/i18n/react';
-import { useState } from 'react';
+import type { Chat, NewChat, StudioState } from '@buffcore/contracts/workbench';
+import { type ReactNode, useState } from 'react';
 import type { StudioActions } from '../../app/actions.ts';
+import { agentName } from '../../app/agents.ts';
 import { briefProps, journeysProps, planProps } from '../../app/loop.ts';
+import { useOneCard } from '../../app/useOneCard.ts';
 import type { StudioPage } from '../types.ts';
 import { BriefPage } from './BriefPage.tsx';
 import { JourneysPage } from './JourneysPage.tsx';
+import { OneCard } from './one/OneCard.tsx';
 import { PlanPage } from './PlanPage.tsx';
 import { StructurePage } from './StructurePage.tsx';
 import { usePlanningDraft } from './usePlanningDraft.ts';
@@ -14,7 +16,11 @@ interface Props {
   state: StudioState;
   page: StudioPage;
   actions: StudioActions;
-  onStep?: (body: NewChat, text: string) => void;
+  /** The chat the panel shows; the step's own carries its questions and choices. */
+  chat?: Chat;
+  /** The step's chat was read; `false` while its first read is on its way. */
+  chatRead?: boolean;
+  onStep?: (body: NewChat, text: string, fresh?: boolean, quiet?: boolean) => unknown;
   onPlay?: (id: string) => void;
   role?: string;
   onRole: (role: string) => void;
@@ -24,10 +30,28 @@ export function ServedPlanning(props: Props) {
   const { state } = props;
   const planning = usePlanningDraft(props);
   const { step, draft, onNext, send } = planning;
+  const own = props.chat?.page === step && !props.chat.change ? props.chat : undefined;
+  // The agent that works this step: its own chat's, or the one planning runs on.
+  const agent = own ? agentName(own.agent) : planning.agentName;
+  const one = useOneCard({
+    step,
+    actions: props.actions,
+    chat: own,
+    chatRead: props.chatRead !== false,
+    agent,
+    hasContent: planning.hasContent,
+    writing: planning.writing,
+    held: !!state.chats?.some((chat) => !chat.change && chat.state === 'running'),
+    read: state,
+    draft,
+    onNext,
+    send: planning.say,
+  });
+  const card: ReactNode = <OneCard {...one} />;
   if (step === 'structure')
     return (
       <StructurePage
-        agent={briefProps(state).product.agent.name}
+        agent={agent}
         structure={state.plan?.structure}
         problem={state.plan?.structure?.problem}
         journeys={state.plan?.journeys ?? []}
@@ -36,10 +60,12 @@ export function ServedPlanning(props: Props) {
         onStart={send}
         onNext={onNext}
         onSurface={props.actions.chooseSurface}
+        card={card}
       />
     );
-  if (step === 'brief') return <ServedBrief {...props} {...planning} />;
-  if (step === 'plan') return <ServedPlan state={state} draft={draft} onNext={onNext} />;
+  if (step === 'brief') return <ServedBrief {...props} {...planning} card={card} />;
+  if (step === 'plan')
+    return <ServedPlan state={state} draft={draft} onNext={onNext} card={card} />;
   return (
     <JourneysPage
       sample={journeysProps(state)}
@@ -49,21 +75,22 @@ export function ServedPlanning(props: Props) {
       onNext={onNext}
       onStart={send}
       draft={draft}
+      card={card}
     />
   );
 }
 
 type BriefProps = Pick<Props, 'state' | 'actions'> &
-  Pick<ReturnType<typeof usePlanningDraft>, 'draft' | 'hasContent' | 'writing' | 'onNext' | 'send'>;
-function ServedBrief({ state, actions, draft, hasContent, writing, onNext, send }: BriefProps) {
-  const t = useT();
+  Pick<ReturnType<typeof usePlanningDraft>, 'draft' | 'hasContent' | 'writing' | 'onNext'> & {
+    card: ReactNode;
+  };
+function ServedBrief({ state, actions, draft, hasContent, writing, onNext, card }: BriefProps) {
   const sample = briefProps(state);
   return (
     <BriefPage
       sample={sample}
       notThis={sample.notThis}
-      onAddNot={send && ((line) => send(t('studio.start.not.request', { line })))}
-      onEditNot={send && ((line, to) => send(t('studio.start.not.editRequest', { line, to })))}
+      card={card}
       level={state.effectiveLevel}
       saved={hasContent && draft.save?.state === 'saved'}
       firstRead={hasContent && draft.save?.state === 'saved' ? undefined : actions.firstRead}
@@ -83,7 +110,9 @@ function ServedBrief({ state, actions, draft, hasContent, writing, onNext, send 
   );
 }
 
-type PlanProps = Pick<Parameters<typeof PlanPage>[0], 'draft' | 'onNext'> & { state: StudioState };
+type PlanProps = Pick<Parameters<typeof PlanPage>[0], 'draft' | 'onNext' | 'card'> & {
+  state: StudioState;
+};
 function ServedPlan({ state, ...props }: PlanProps) {
   const [opened, setOpened] = useState<string>();
   const change = state.plan?.changes.find((change) => change.id === opened);

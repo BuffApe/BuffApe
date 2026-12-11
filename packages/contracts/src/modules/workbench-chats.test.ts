@@ -12,6 +12,13 @@ import {
   WORK,
 } from './workbench.ts';
 
+it('marks a taken fresh finding with a boolean only (SFX)', () => {
+  expect(sendBody.parse({ text: 'Fix it.', fresh: true }).fresh).toBe(true);
+  expect(sendBody.parse({ text: 'Fix it.' }).fresh).toBeUndefined();
+  for (const fresh of ['true', 1, null, {}])
+    expect(sendBody.safeParse({ text: 'Fix it.', fresh }).success).toBe(false);
+});
+
 it('shares a boolean Stop confirmation and its answer', () => {
   expect(stopBody.parse({})).toEqual({});
   expect(stopBody.parse({ confirm: true })).toEqual({ confirm: true });

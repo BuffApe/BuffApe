@@ -1,5 +1,5 @@
 import { createI18n } from '@buffcore/i18n';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { studioActions } from '../../app/actions.ts';
 import { StudioPages } from '../../app/pages.tsx';
@@ -64,7 +64,8 @@ it.each(['en', 'es'])(
       </LoopLocale>
     );
     const ui = render(view(state));
-    await screen.findByText(t('studio.loop.planning.save.clean'));
+    // Clean: the header says Saved, and the card asks only to read the step.
+    await screen.findByText(t('studio.loop.brief.saved'));
     expect(screen.getByRole('button', { name: t('studio.loop.brief.next') })).toHaveProperty(
       'disabled',
       false,
@@ -77,7 +78,12 @@ it.each(['en', 'es'])(
     );
     // A fresh poll listing the Brief lists its files again by itself.
     expect(post).toHaveBeenCalledTimes(2);
-    await screen.findByText(t('studio.loop.planning.save.clean'));
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: t('studio.loop.brief.next') })).toHaveProperty(
+        'disabled',
+        false,
+      ),
+    );
   },
 );
 

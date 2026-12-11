@@ -1,56 +1,53 @@
 // The one way ape runs git on this computer in a checkout an agent may have written (a change's
-// worktree, the merge's own checkout, a catch-up): none of that checkout's hooks, no fsmonitor or
-// untracked cache, no `diff.relative`, no `ext::` transport, no signing program, no global
-// attributes file, no optional locks, and no caller GIT_* settings beyond exact linked-worktree
-// trust (a scoped studio turn). The repository's own `.git/config` (and a
-// `config.worktree`) is still read, with every filter, merge driver or other setting in it: this
-// holds only while no agent can write `.git` (WORKBENCH.md says what is still owed).
+// worktree, the merge's own checkout, a catch-up), with git-safety.ts's settings: none of that
+// checkout's hooks, no fsmonitor, filter-free reads of content, no transport, no pager, editor or
+// credential helper, no system config and only the person's name, email and line endings from
+// theirs; also no untracked cache, no `diff.relative`, no signing program and no optional locks;
+// and no caller GIT_* settings beyond exact linked-worktree trust (a scoped studio turn). While an
+// agent's turn runs on the repository, a call first passes the hold (git-hold.ts).
 import { execFile, execFileSync } from 'node:child_process';
 import { promisify } from 'node:util';
+import { checkHeld, NOWHERE, safeGitArgs, safeGitEnv } from './git-safety.ts';
 import { worktreeGitTrust } from './worktree-git-trust.ts';
 
 /** The git ape runs; a later change resolves an absolute one here, and every caller follows. */
 export const gitBinary = (): string => 'git';
 
 /** A read that may encounter a missing object in a partial clone must stay local. */
-export const localGitEnv = { GIT_NO_LAZY_FETCH: '1', GIT_ALLOW_PROTOCOL: '' };
+export const localGitEnv = { GIT_NO_LAZY_FETCH: '1', GIT_ALLOW_PROTOCOL: 'none' };
 
-/**
- * A path under which nothing can exist, for the hooks folder and the global attributes file. On
- * POSIX, `/dev/null` (a device, no folder). Git for Windows reads `/dev/null/pre-commit` as
- * `\dev\null\pre-commit` on the current drive, a folder any account may create, so there it is
- * this Node's own executable with its drive letter: a file, so `node.exe/…/pre-commit` never is.
- */
-export const NOWHERE =
-  process.platform === 'win32' ? `${process.execPath.replaceAll('\\', '/')}/no-hooks` : '/dev/null';
+export { NOWHERE };
 
-/** `args` with the settings no checkout can override; `hooks` keeps its hooks (only the Save). */
+/** `args` with the settings no checkout can override; `hooks` keeps the Save's own. */
 export function hostGitArgs(args: readonly string[], hooks = false): string[] {
-  return [
-    '--no-optional-locks',
-    ...(hooks ? [] : ['-c', `core.hooksPath=${NOWHERE}`]),
-    ...['-c', 'core.fsmonitor=false', '-c', 'core.untrackedCache=false'],
-    ...['-c', 'diff.relative=false', '-c', 'protocol.ext.allow=never'],
-    ...['-c', 'commit.gpgSign=false', '-c', 'tag.gpgSign=false'],
-    ...['-c', `core.attributesFile=${NOWHERE}`],
-    ...args,
-  ];
+  return safeGitArgs(
+    [
+      '--no-optional-locks',
+      ...['-c', 'core.untrackedCache=false', '-c', 'diff.relative=false'],
+      ...[
+        '-c',
+        'protocol.ext.allow=never',
+        '-c',
+        'commit.gpgSign=false',
+        '-c',
+        'tag.gpgSign=false',
+      ],
+      ...args,
+    ],
+    { hooks },
+  );
 }
 
 /**
- * This process's environment without any GIT_* it inherited, plus `extra` (ape's own). The
- * system's config is still read: only an administrator writes it, and Git for Windows keeps
- * `core.autocrlf` there, so without it every checkout written with it would read as changed.
+ * The environment of git-safety.ts, from this process's without any GIT_* it inherited, plus
+ * `extra` (ape's own); with `args`, no attributes from the tree for a command that never reads it.
  */
-export function hostGitEnv(extra: Record<string, string | undefined> = {}): NodeJS.ProcessEnv {
-  const kept = Object.entries(process.env).filter(([key]) => !/^GIT_/i.test(key));
-  return {
-    ...Object.fromEntries(kept),
-    GIT_TERMINAL_PROMPT: '0',
-    // Main's commits as written, never through a `refs/replace` swap.
-    GIT_NO_REPLACE_OBJECTS: '1',
-    ...extra,
-  };
+export function hostGitEnv(
+  extra: Record<string, string | undefined> = {},
+  args?: readonly string[],
+): NodeJS.ProcessEnv {
+  // Main's commits as written, never through a `refs/replace` swap.
+  return safeGitEnv(process.env, { GIT_NO_REPLACE_OBJECTS: '1', ...extra }, args);
 }
 
 interface HostGitOptions {
@@ -64,18 +61,22 @@ const exec = promisify(execFile);
 export const HOST_GIT_MAX_BUFFER = 4 * 1024 * 1024;
 const spawnOptions = (
   cwd: string,
+  args: readonly string[],
   { maxBuffer = HOST_GIT_MAX_BUFFER, timeout, env }: HostGitOptions,
-) => ({
-  cwd,
-  windowsHide: true,
-  maxBuffer,
-  ...(timeout ? { timeout } : {}),
-  env: hostGitEnv({ ...worktreeGitTrust(cwd), ...env }),
-});
+) => {
+  checkHeld(cwd);
+  return {
+    cwd,
+    windowsHide: true,
+    maxBuffer,
+    ...(timeout ? { timeout } : {}),
+    env: hostGitEnv({ ...worktreeGitTrust(cwd), ...env }, args),
+  };
+};
 
 /** git in `cwd`, as above; resolves with its whole output. */
 export async function hostGit(cwd: string, args: readonly string[], options: HostGitOptions = {}) {
-  const result = exec(gitBinary(), hostGitArgs(args), spawnOptions(cwd, options));
+  const result = exec(gitBinary(), hostGitArgs(args), spawnOptions(cwd, args, options));
   if (options.input !== undefined) {
     // A Git refusal can close the pipe first. The command's result carries the failure.
     result.child.stdin?.on('error', () => {});
@@ -87,7 +88,7 @@ export async function hostGit(cwd: string, args: readonly string[], options: Hos
 /** The same, synchronously, as bytes (a read that must finish before the next step). */
 export function hostGitBytes(cwd: string, args: readonly string[], options: HostGitOptions = {}) {
   return execFileSync(gitBinary(), hostGitArgs(args), {
-    ...spawnOptions(cwd, options),
+    ...spawnOptions(cwd, args, options),
     stdio: 'pipe',
     ...(options.input === undefined ? {} : { input: options.input }),
   });
@@ -100,7 +101,7 @@ export async function hostGitBuffer(
   options: HostGitOptions = {},
 ) {
   const { stdout } = await exec(gitBinary(), hostGitArgs(args), {
-    ...spawnOptions(cwd, options),
+    ...spawnOptions(cwd, args, options),
     encoding: 'buffer',
   });
   return stdout;

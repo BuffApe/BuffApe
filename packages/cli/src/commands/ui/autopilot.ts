@@ -9,6 +9,7 @@ import {
 import { automaticMerge } from './autopilot-merge.ts';
 import { AutoAsk, autoPerson, autoT } from './autopilot-person.ts';
 import { readAutoChoices, recordAutoChoice } from './autopilot-records.ts';
+import { isAcpAgent } from './chat/defs.ts';
 import { type ChatStore, message } from './chat/store.ts';
 import type { Active } from './chat/turn-state.ts';
 import { writesInChange } from './chat/worktree.ts';
@@ -34,6 +35,12 @@ export function finishAutopilot(
   pause?: PauseMerge,
 ): Promise<void> | undefined {
   if (effectiveLevel(root) !== 'auto' || run.stopped) return;
+  // Only Claude Code, Codex and OpenCode are on Autopilot yet.
+  if (isAcpAgent(run.chat.agent)) {
+    message(run.chat, 'system', autoT('auto.notYet'));
+    store.checkpoint(run.chat);
+    return;
+  }
   if (!run.person?.merge && run.chat.change) {
     if (run.chat.work === 'validation') return;
     if (writesInChange(run.chat)) {
@@ -69,16 +76,16 @@ async function performAutopilot(
       store.checkpoint(run.chat);
       return;
     }
-    const detail =
+    // Autopilot's own words for what it did; the agent's choices show as their own lines.
+    const asked = run.selection?.asked;
+    const note =
       choice.step === 'merge'
         ? autoT('auto.merged', { change: choice.change, command: choice.revert })
-        : autoT('auto.saved', { step: autoT(`auto.step.${choice.step}`) });
-    message(
-      run.chat,
-      'system',
-      autoT('auto.chosen', { agent: choice.agent, detail }),
-      run.chat.agent,
-    );
+        : autoT('auto.saved', {
+            step: autoT(`auto.step.${choice.step}`),
+            count: asked ? asked.questions?.length || 1 : 0,
+          });
+    message(run.chat, 'system', note, run.chat.agent);
     store.checkpoint(run.chat);
     recordAutoChoice(root, choice);
   } catch (error) {

@@ -16,6 +16,7 @@ import later from '../later.ja.json' with { type: 'json' };
 import levels from '../levels.ja.json' with { type: 'json' };
 import loop from '../loop.ja.json' with { type: 'json' };
 import marks from '../marks.ja.json' with { type: 'json' };
+import one from '../one.ja.json' with { type: 'json' };
 import prototype from '../prototype.ja.json' with { type: 'json' };
 import questions from '../questions.ja.json' with { type: 'json' };
 import release from '../release.ja.json' with { type: 'json' };
@@ -44,6 +45,7 @@ const messages: Messages = {
   ...levels,
   ...loop,
   ...marks,
+  ...one,
   ...start,
   ...later,
   ...snapshot,

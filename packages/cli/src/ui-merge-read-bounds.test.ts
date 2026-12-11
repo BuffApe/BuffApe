@@ -44,7 +44,7 @@ it('disables lazy fetch and every Git transport on every preview subprocess', as
   for (const [program, args, options] of git) {
     expect(program).toBe('git');
     expect(args.slice(0, safe.length)).toEqual(safe);
-    expect(options.env).toMatchObject({ GIT_NO_LAZY_FETCH: '1', GIT_ALLOW_PROTOCOL: '' });
+    expect(options.env).toMatchObject({ GIT_NO_LAZY_FETCH: '1', GIT_ALLOW_PROTOCOL: 'none' });
   }
 });
 

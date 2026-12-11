@@ -1,7 +1,8 @@
 // The studio's slow facts (worktrees, plan, release proof, levels) answer from a cache that one
-// refresh fills off the request path (HOT93). A request never waits for Git beyond the first
-// start and the first one after a save of the level or the files (`expire`); a fact that cannot be
-// read keeps its last good value, marked stale.
+// refresh fills off the request path (HOT93). A request waits for Git only when the cache's facts
+// would all answer stale by age (the first start, a page coming back to an idle cache) and after a
+// save of the level or the files (`expire`); a fact that cannot be read keeps its last good value,
+// marked stale.
 
 export interface FactsOptions {
   /** How long a read is fresh; a refresh also waits twice the last refresh's own duration. */
@@ -34,6 +35,7 @@ export class FactsCache<T extends Record<string, unknown>> {
   private readonly settling = new Map<keyof T, Promise<void>>();
   private readonly generation: Partial<Record<keyof T, number>> = {};
   private running: Promise<void> | undefined;
+  private started = -Infinity;
   private finished = -Infinity;
   private took = 0;
   private readonly ttl: number;
@@ -80,6 +82,7 @@ export class FactsCache<T extends Record<string, unknown>> {
   private refresh(): Promise<void> {
     this.running ??= (async () => {
       const started = this.now();
+      this.started = started;
       await Promise.all((Object.keys(this.readers) as (keyof T)[]).map((key) => this.readKey(key)));
       this.took = this.now() - started;
       this.finished = this.now();
@@ -121,7 +124,13 @@ export class FactsCache<T extends Record<string, unknown>> {
     }
     this.pending.clear();
     const waits = [...this.settling.values()];
-    if (running && this.finished === -Infinity) waits.push(running);
+    // An idle cache (no refresh within the stale bound: the first start, or viewers that stopped
+    // polling and came back) would answer every fact stale, so a blinking Autopilot choice or level:
+    // the request waits for the refresh instead, up to the first wait from its start. The bound
+    // itself is not stretched, so a read that is late past the wait still answers stale, and stale
+    // work never counts for a merge or the coding gate.
+    const idle = now - this.finished > 2 * interval;
+    if (running && idle && now - this.started < this.firstWait) waits.push(running);
     if (waits.length) {
       let timer: ReturnType<typeof setTimeout> | undefined;
       await Promise.race([

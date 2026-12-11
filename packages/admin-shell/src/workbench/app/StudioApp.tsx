@@ -1,29 +1,22 @@
-import type { HostPartSources, StudioState } from '@buffcore/contracts/workbench';
-import type { T } from '@buffcore/i18n';
+import type { HostPartSources } from '@buffcore/contracts/workbench';
 import { useT } from '@buffcore/i18n/react';
 import { useEffect, useRef, useState } from 'react';
-import { Banner } from '../../components/Banner.tsx';
-import { QuietPrimary } from '../../components/look.ts';
 import { EmptyState, Loading } from '../../components/states.tsx';
 import { captionText } from '../../components/styles.ts';
 import { CodeDoor, useCodeDoor } from '../studio/frame/CodeDoor.tsx';
 import type { ControlledAgent } from '../studio/frame/panelControls.ts';
 import { StudioFrame } from '../studio/frame/StudioFrame.tsx';
-import { WaitingBanner } from '../studio/frame/WaitingBanner.tsx';
 import { PreviewChoiceContext, type SavedPreview } from '../studio/loop/PrototypeApp.tsx';
-import type { StudioPage } from '../studio/types.ts';
-import type { studioActions } from './actions.ts';
-import { canAnswerAsk, useAskCard } from './ask-card.ts';
+import { useAskCard } from './ask-card.ts';
+import { ConversationPage, turnPanel } from './ConversationPage.tsx';
 import { canReadAgents, useChat } from './chat.ts';
 import { firstReadOf, withReadPointer } from './first-read.ts';
 import { frameProps, useStudioPage, useStudioTitle } from './frame.ts';
 import { StudioHostParts } from './host-parts.tsx';
 import { hostLevelChoice, LevelChoiceContext, useLevelChoice } from './level-choice.tsx';
-import { StudioPages } from './pages.tsx';
 import { withPanelCards } from './panel-cards.ts';
 import type { HostParts } from './places.ts';
 import { withSources } from './sources.ts';
-import type { Trouble } from './studio-post.ts';
 import { useStudio } from './useStudio.ts';
 
 export interface StudioAppProps {
@@ -45,7 +38,17 @@ export function StudioApp(props: StudioAppProps) {
 
 function StudioSession(props: StudioAppProps) {
   const t = useT();
-  const { state, gate, readFailed, unreached, age, trouble, detail, actions } = useStudio(props);
+  const {
+    state,
+    levels: shown,
+    gate,
+    readFailed,
+    unreached,
+    age,
+    trouble,
+    detail,
+    actions,
+  } = useStudio(props);
   useStudioTitle(state?.product.name);
   const memberLocale = state?.viewer?.locale;
   useEffect(() => props.onMemberLocale?.(memberLocale), [memberLocale, props.onMemberLocale]);
@@ -65,8 +68,9 @@ function StudioSession(props: StudioAppProps) {
   const levels = useLevelChoice(
     {
       working: state && canReadAgents(state) ? state.agents.file?.level : undefined,
-      committed: state?.committedLevel,
-      effective: state?.effectiveLevel,
+      committed: shown?.committed,
+      effective: shown?.effective,
+      neverAsk: shown?.neverAsk,
     },
     actions.level,
     props.token,
@@ -141,10 +145,13 @@ function StudioSession(props: StudioAppProps) {
       : undefined;
   const choice = {
     ...(state.level
-      ? hostLevelChoice(levels.choice, state.level.where, state.levelCommit)
+      ? {
+          ...hostLevelChoice(levels.choice, state.level.where, state.levelCommit),
+          ...(shown?.neverAsk && { neverAsk: true }),
+        }
       : levels.choice),
-    ...(state.neverAsk ? { neverAsk: true } : {}),
-    ...(frame.onLevel ? { onNeverAsk: (on: boolean) => void actions.level('auto', on) } : {}),
+    // The switch saves like a level: "Saving…" until the answer, and a refusal says so.
+    ...(frame.onLevel ? { onNeverAsk: (on: boolean) => void levels.choose('auto', on) } : {}),
   };
   return (
     <LevelChoiceContext value={choice}>
@@ -185,112 +192,5 @@ function StudioSession(props: StudioAppProps) {
         </StudioFrame>
       </StudioHostParts>
     </LevelChoiceContext>
-  );
-}
-
-type Conversation = ReturnType<typeof useChat>;
-function turnPanel(
-  agent: ControlledAgent,
-  conversation: Conversation,
-  onGo: (page: StudioPage) => void,
-  t: T,
-  reason?: string,
-): ControlledAgent {
-  const ready = !agent.running && !agent.turn?.unready && !conversation.controls.sending;
-  return {
-    ...agent,
-    note: reason ?? agent.note,
-    turn: {
-      ...agent.turn,
-      ...conversation.controls,
-      onAgents: () => onGo('agents'),
-      onStop: (confirm) => {
-        conversation.controls.composer.onUnqueue?.();
-        return conversation.controls.onStop?.(confirm);
-      },
-      onRetry: ready ? conversation.retry : undefined,
-      onSkip: ready
-        ? () => conversation.skip(t('studio.frame.turn.permission.continue'))
-        : undefined,
-      onSay: ready ? conversation.skip : undefined,
-    },
-  };
-}
-
-interface ConversationPageProps {
-  every?: number;
-  onLevel?: ReturnType<typeof studioActions>['level'];
-  selectionGeneration: { current: number };
-  workChange?: string;
-  setWorkChange: (change?: string) => void;
-  state: StudioState;
-  page: StudioPage;
-  actions: ReturnType<typeof studioActions>;
-  conversation: Conversation;
-  notice?: string;
-  trouble: Trouble | null;
-  agentName: string;
-  onAnswer: () => void;
-  onGo: (page: StudioPage) => void;
-}
-function ConversationPage({
-  every,
-  onLevel,
-  state,
-  page,
-  actions,
-  conversation,
-  notice,
-  trouble,
-  agentName,
-  onAnswer,
-  onGo,
-  workChange,
-  setWorkChange,
-  selectionGeneration,
-}: ConversationPageProps) {
-  const t = useT();
-  // Only this step's own chat, once its turn has ended: a question from another chat never shows.
-  const chat = conversation.chat;
-  const waiting = chat.page === page && chat.state !== 'running' ? chat.waiting : undefined;
-  // While the agent's permission card waits in the chat, its answer is the one primary action.
-  const asking = chat.state === 'running' && !!chat.asking && canAnswerAsk(state, actions);
-  return (
-    <>
-      {trouble && trouble !== 'offline' && (
-        <Banner tone="attention" title={t(`workbench.trouble.${trouble}`)} />
-      )}
-      {notice && <Banner tone="attention" title={notice} />}
-      {waiting && (
-        <WaitingBanner agent={agentName} question={waiting.question} onAnswer={onAnswer} />
-      )}
-      <QuietPrimary value={asking}>
-        <StudioPages
-          every={every}
-          onLevel={onLevel}
-          change={workChange}
-          onChange={(change) => {
-            conversation.controls.composer.onUnqueue?.();
-            conversation.controls.composer.onChange('');
-            setWorkChange(change);
-          }}
-          state={state}
-          page={page}
-          actions={actions}
-          prototypeTurn={page === 'prototype' ? conversation.chat : undefined}
-          onComment={(text) => void conversation.send(text)}
-          onStep={async (body, text) => {
-            const generation = selectionGeneration.current;
-            const sent = await conversation.sendTo(body, text);
-            if (generation !== selectionGeneration.current) return false;
-            if (sent) {
-              if (body.work === 'coding') setWorkChange(body.change);
-              onGo(body.page as StudioPage);
-            }
-            return sent;
-          }}
-        />
-      </QuietPrimary>
-    </>
   );
 }

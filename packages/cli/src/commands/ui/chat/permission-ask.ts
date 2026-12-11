@@ -58,9 +58,20 @@ export const shortened = (text: string, cap: number) =>
 
 function describe(call: PermissionCall): string {
   const input = (call.input ?? {}) as Record<string, unknown>;
-  const target = [input.command, input.file_path, input.path, input.url, input.pattern].find(
-    (value): value is string => typeof value === 'string' && value.length > 0,
-  );
+  // An ACP agent's mode change names the mode it would switch to.
+  if (call.tool === 'mode')
+    return lineText('chat.ask.switchMode', {
+      mode: typeof input.mode === 'string' && input.mode ? input.mode : '?',
+    });
+  const target = [
+    call.excerpt,
+    input.command,
+    input.file_path,
+    input.path,
+    input.url,
+    input.mode,
+    input.pattern,
+  ].find((value): value is string => typeof value === 'string' && value.length > 0);
   const text = SHELLS.has(call.tool) ? (target ?? '') : `${call.tool} ${target ?? ''}`.trim();
   return text || call.tool;
 }

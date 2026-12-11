@@ -1,3 +1,4 @@
+import { AGENT_TABLE } from '@buffcore/contracts/workbench';
 import { createI18n } from '@buffcore/i18n';
 import { I18nProvider } from '@buffcore/i18n/react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -49,10 +50,13 @@ function texts(html: string) {
     .filter(Boolean);
 }
 
+// The agent table's names and makers are data too: "Add an agent" lists them, never translated.
+const agents = AGENT_TABLE.flatMap((row) => [row.name, row.by]);
+
 describe('H14 host part drawings', () => {
   it.each(studioHostPartsScenes)('$key carries its sample words in props', (scene) => {
     const visible = texts(draw(scene, 'en-XA'));
-    expect(hardCodedText(visible, dataWords(scene.props))).toEqual([]);
+    expect(hardCodedText(visible, dataWords({ props: scene.props, agents }))).toEqual([]);
     expect(hardCodedText(visible, dataWords({ state: scene.props.state }))).not.toEqual([]);
   });
 

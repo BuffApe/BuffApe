@@ -48,9 +48,17 @@ function fixture(initial = structuredClone(state)) {
     const body = init?.body ? JSON.parse(String(init.body)) : undefined;
     if (path === '/api/studio') return Response.json(initial);
     if (path === '/api/agents') {
-      const { role, agent } = agentAssignmentSchema.parse(body);
+      const assignment = agentAssignmentSchema.parse(body);
       initial.agents.file ??= { default: 'claude', work: {}, level: 'guide' };
       const file = initial.agents.file;
+      if (assignment.role === 'added') {
+        const kept = (file.added ?? []).filter((id) => id !== assignment.agent);
+        file.added = assignment.on ? [...kept, assignment.agent] : kept;
+        for (const [work, id] of Object.entries(file.work))
+          if (!assignment.on && id === assignment.agent) delete file.work[work as 'coding'];
+        return Response.json({ ok: true });
+      }
+      const { role, agent } = assignment;
       if (role === 'loop') file.default = agent;
       else if (agent === null) delete file.work[role];
       else file.work[role] = agent;
@@ -182,6 +190,89 @@ describe('the live studio agent', () => {
     await waitFor(() => expect(f.data.agents.file?.default).toBe('opencode'));
   });
 
+  it('adds an agent that may act without asking only after its warning, and removes it', async () => {
+    const f = fixture();
+    mount(f.fetch);
+    await openAgents();
+    const add = (value: string) => {
+      fireEvent.change(screen.getByRole('combobox', { name: 'Add an agent' }), {
+        target: { value },
+      });
+      fireEvent.click(screen.getByRole('button', { name: 'Add' }));
+    };
+    // Choosing alone adds nothing (keyboard arrows fire change); Add does.
+    expect((screen.getByRole('button', { name: 'Add' }) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.change(screen.getByRole('combobox', { name: 'Add an agent' }), {
+      target: { value: 'amp' },
+    });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }));
+    let dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByText('You can remove it here at any time.')).toBeTruthy();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+    expect(f.data.agents.file?.added).toBeUndefined();
+    add('amp');
+    dialog = await screen.findByRole('dialog');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }));
+    await waitFor(() => expect(f.data.agents.file?.added).toEqual(['amp']));
+    // One that asks before acting is added at once.
+    add('goose');
+    await waitFor(() => expect(f.data.agents.file?.added).toEqual(['amp', 'goose']));
+    const amp = (await screen.findByText('Amp', { selector: 'strong' })).closest(
+      'li',
+    ) as HTMLElement;
+    fireEvent.click(within(amp).getByRole('button', { name: 'Remove' }));
+    await waitFor(() => expect(f.data.agents.file?.added).toEqual(['goose']));
+  });
+
+  it('says which jobs went back to the default when their agent is removed', async () => {
+    const data = structuredClone(state);
+    data.agents.file = {
+      default: 'claude',
+      work: { coding: 'amp' },
+      level: 'guide',
+      added: ['amp'],
+    };
+    const f = fixture(data);
+    mount(f.fetch);
+    await openAgents();
+    expect(screen.queryByText('Coding now uses the default.')).toBeNull();
+    const amp = (await screen.findByText('Amp', { selector: 'strong' })).closest(
+      'li',
+    ) as HTMLElement;
+    fireEvent.click(within(amp).getByRole('button', { name: 'Remove' }));
+    await waitFor(() => expect(f.data.agents.file?.added).toEqual([]));
+    expect(await screen.findByText('Coding now uses the default.')).toBeTruthy();
+  });
+
+  it('says nothing about the default when the removal was not saved', async () => {
+    const data = structuredClone(state);
+    data.agents.file = {
+      default: 'claude',
+      work: { coding: 'amp' },
+      level: 'guide',
+      added: ['amp'],
+    };
+    const f = fixture(data);
+    const refused = vi.fn(async (path: string, init?: RequestInit) =>
+      path === '/api/agents'
+        ? Response.json({ error: 'agent_is_default' }, { status: 400 })
+        : f.fetch(path, init),
+    );
+    mount(refused as unknown as typeof f.fetch);
+    await openAgents();
+    const amp = (await screen.findByText('Amp', { selector: 'strong' })).closest(
+      'li',
+    ) as HTMLElement;
+    fireEvent.click(within(amp).getByRole('button', { name: 'Remove' }));
+    await waitFor(() =>
+      expect(refused.mock.calls.some(([path]) => path === '/api/agents')).toBe(true),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(screen.queryByText('Coding now uses the default.')).toBeNull();
+    expect(f.data.agents.file?.added).toEqual(['amp']);
+  });
+
   it('edits contained assignments and the default without dropping the level', async () => {
     const f = fixture();
     f.data.contained = true;
@@ -260,9 +351,35 @@ describe('pure agent mappers and actions', () => {
   it('maps real names and roles without mutation or an inferred authentication type', () => {
     const copy = structuredClone(state);
     expect(agentRows(copy)).toEqual([
-      { id: 'claude', name: 'Claude Code', by: 'Anthropic', state: 'ready', job: 'default' },
-      { id: 'codex', name: 'Codex', by: 'OpenAI', state: 'ready', job: 'codes' },
-      { id: 'opencode', name: 'OpenCode', by: 'Anomaly', state: 'signin' },
+      {
+        id: 'claude',
+        name: 'Claude Code',
+        by: 'Anthropic',
+        state: 'ready',
+        job: 'default',
+        label: 'tested',
+        unfenced: false,
+        asks: 'reliably',
+      },
+      {
+        id: 'codex',
+        name: 'Codex',
+        by: 'OpenAI',
+        state: 'ready',
+        job: 'codes',
+        label: 'tested',
+        unfenced: false,
+        asks: 'reliably',
+      },
+      {
+        id: 'opencode',
+        name: 'OpenCode',
+        by: 'Anomaly',
+        state: 'signin',
+        label: 'untested',
+        unfenced: false,
+        asks: 'reliably',
+      },
     ]);
     expect(roleRows(copy).find((row) => row.id === 'coding')?.who).toBe('codex');
     expect(footLine(copy).line).toContain('Codex');
@@ -270,6 +387,32 @@ describe('pure agent mappers and actions', () => {
     copy.agents.file = null;
     expect(footLine(copy).name).toBe('Claude Code');
     expect(roleRows(copy).every((row) => row.who === undefined)).toBe(true);
+  });
+
+  it('lists the three direct agents always, then only the added ones', () => {
+    const copy: StudioState = structuredClone(state);
+    copy.agents.found = [
+      { id: 'claude', state: 'ready' },
+      { id: 'amp', state: 'ready' },
+      { id: 'goose', state: 'ready' },
+    ];
+    copy.agents.file = { default: 'claude', work: {}, level: 'guide', added: ['goose', 'kiro'] };
+    expect(agentRows(copy).map(({ id, state, added }) => [id, state, !!added])).toEqual([
+      ['claude', 'ready', false],
+      ['codex', 'missing', false],
+      ['opencode', 'missing', false],
+      ['goose', 'ready', true],
+      ['kiro', 'missing', true],
+    ]);
+    // A default that is neither direct nor added follows them.
+    copy.agents.file = { ...copy.agents.file, default: 'amp', added: ['goose'] };
+    expect(agentRows(copy).map(({ id }) => id)).toEqual([
+      'claude',
+      'codex',
+      'opencode',
+      'goose',
+      'amp',
+    ]);
   });
 
   it('filters a different page or change, with no same-agent warning in the panel', () => {

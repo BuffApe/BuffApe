@@ -35,6 +35,7 @@ You need Node 24.16 or newer, pnpm 9, Docker and Git. The API runs on 4400, the 
 
 ## Work with agents
 
+- [Build with your agent](BUILD_WITH_YOUR_AGENT.md): the coding agents a product works with, how to install, sign in and start each.
 - [AI-native tooling](AI_NATIVE.md): the CLI, the development MCP server and the skills agents read.
 - [The studio](WORKBENCH.md): `pnpm ape ui`, the page that runs your product's commands and your agent's chat.
 - [The prototype](PROTOTYPE.md): approved screens are the screens that ship.

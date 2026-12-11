@@ -15,7 +15,7 @@ it.each(autoScenes)('$key is driven by saved choice props in both languages', (s
       </I18nProvider>,
     );
     expect(html).toContain(
-      locale === 'en' ? 'Chosen by codex for you' : 'Elegido por codex para ti',
+      locale === 'en' ? 'Chosen by Codex for you' : 'Elegido por Codex para ti',
     );
     if (scene.key.endsWith('merge')) expect(html).toContain('git revert -m 1');
     else expect(html).toContain(locale === 'en' ? 'Change' : 'Cambiar');

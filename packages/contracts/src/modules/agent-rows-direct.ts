@@ -1,0 +1,47 @@
+import type { AgentTableRow } from './agent-table.ts';
+
+/** The agents the studio runs directly, through their own JSON streams (December 2026). */
+export const DIRECT_ROWS = [
+  {
+    id: 'codex',
+    name: 'Codex',
+    by: 'OpenAI',
+    path: 'direct',
+    asks: 'reliably',
+    bin: 'codex',
+    minimum: '0.50.0',
+    package: '@openai/codex',
+    install: 'npm install -g @openai/codex',
+    signIn: { run: 'codex login' },
+    docs: 'https://developers.openai.com/codex/cli',
+    tested: '2026-11-05',
+  },
+  {
+    id: 'claude',
+    name: 'Claude Code',
+    by: 'Anthropic',
+    path: 'direct',
+    asks: 'reliably',
+    bin: 'claude',
+    minimum: '2.1.41',
+    package: '@anthropic-ai/claude-code',
+    install: 'npm install -g @anthropic-ai/claude-code',
+    signIn: { run: 'claude', type: '/login' },
+    docs: 'https://code.claude.com/docs',
+    tested: '2026-11-05',
+  },
+  {
+    id: 'opencode',
+    name: 'OpenCode',
+    by: 'Anomaly',
+    path: 'direct',
+    asks: 'reliably',
+    bin: 'opencode',
+    minimum: '1.0.0',
+    package: 'opencode-ai',
+    install: 'npm install -g opencode-ai',
+    signIn: { run: 'opencode auth login' },
+    docs: 'https://opencode.ai/docs',
+    tested: null,
+  },
+] as const satisfies readonly AgentTableRow[];

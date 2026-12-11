@@ -121,6 +121,14 @@ function seedErrors(em: Em, f: Family, row: Row) {
   }
 }
 
+/** A new id that sorts after `after`, even when both are made in the same millisecond. */
+function idAfter(after: string): string {
+  for (;;) {
+    const id = uuidv7();
+    if (id > after) return id;
+  }
+}
+
 function seedSessions(em: Em, f: Family, row: Row) {
   const now = new Date();
   em.create(RtSession, {
@@ -128,8 +136,9 @@ function seedSessions(em: Em, f: Family, row: Row) {
     userId: f.memberId,
     profileId: f.childId,
   });
+  // The export lists the log by session id (realtime/privacy.ts): the child's session comes first.
   em.create(RtSession, {
-    id: row('rt_sessions', 'sibling'),
+    id: row('rt_sessions', 'sibling', idAfter(f.sessionId)),
     userId: f.siblingId,
     profileId: f.siblingId,
   });

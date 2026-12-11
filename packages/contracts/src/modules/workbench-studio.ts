@@ -7,7 +7,7 @@ import { planFactsSchema } from './workbench-plan.ts';
 export * from './workbench-diagnostics.ts';
 export * from './workbench-plan.ts';
 
-import { chatSchema } from './workbench-chats.ts';
+import { chatSchema, MAX_QUESTIONS } from './workbench-chats.ts';
 import { machineSchema, viewerSchema } from './workbench-viewer.ts';
 import { workFactsSchema } from './workbench-work.ts';
 
@@ -65,6 +65,7 @@ export const studioStateSchema = z.object({
   contained: z.boolean().optional(),
   /** The host's own launcher starts the agent's turns and applies the limits; from the server. */
   hostLaunched: z.boolean().optional(),
+  /** Hosted, the signed-in person; on `ape ui`, named by the repository's Git `user.email`. */
   viewer: viewerSchema.optional(),
   machine: machineSchema.optional(),
   product: z.object({ name: z.string(), branch: z.string() }),
@@ -86,14 +87,21 @@ export const studioStateSchema = z.object({
   plan: planFactsSchema.optional(),
   chats: z
     .array(
-      chatSchema.pick({
-        id: true,
-        title: true,
-        state: true,
-        agent: true,
-        change: true,
-        turn: true,
-      }),
+      chatSchema
+        .pick({
+          id: true,
+          title: true,
+          state: true,
+          agent: true,
+          change: true,
+          turn: true,
+        })
+        .extend({
+          /** The step the chat belongs to (S1T); absent from older servers. */
+          page: z.string().max(40).optional(),
+          /** How many of the agent's questions still wait for the person (S1T): the step isn't done. */
+          openQuestions: z.number().int().min(1).max(MAX_QUESTIONS).optional(),
+        }),
     )
     .optional(),
   work: workFactsSchema.optional(),

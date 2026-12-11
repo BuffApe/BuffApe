@@ -1,4 +1,4 @@
-// The snapshot: every scene (or one) in every theme, mode and language, checked and screenshotted,
+// The snapshot: every scene (or one) in its matrix's looks, checked and screenshotted,
 // from the development servers that are running; or a committed report's screenshots made again.
 import { mkdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -16,7 +16,7 @@ import { previousSnapshot } from './snapshot-completion.ts';
 import { sceneData, sha256 } from './snapshot-hashes.ts';
 import { snapshotInputs } from './snapshot-inputs.ts';
 import { floorLanguages } from './snapshot-languages.ts';
-import { runLocales, runMatrix } from './snapshot-matrix.ts';
+import { fullLocales, runLocales, runMatrix } from './snapshot-matrix.ts';
 import {
   type SnapshotProgress,
   type SnapshotProgressSource,
@@ -103,8 +103,8 @@ function runOf(options: SnapshotOptions): Run {
 }
 
 /**
- * Check each scene (or the one `options.scene` names) in every theme, mode and language,
- * pseudo-locales included, and screenshot it in the first language: each theme in light mode,
+ * Check each scene (or the one `options.scene` names) in its matrix's looks (`drawnLooks`),
+ * and screenshot it in the first language: each theme in light mode,
  * and the product's theme (else the first starter theme) in dark mode too. A snapshot of every
  * scene also checks each theme's tokens. Writes the screenshots and `report.json` to
  * `<dir>/<commit>/`: every scene's replace what was there; one scene's (`--scene`) replace only
@@ -155,7 +155,8 @@ async function writeRun(options: SnapshotOptions, run: Run, picked: readonly Sce
       run.commit,
     );
     Object.assign(run, matrix);
-    if (run.matrix === 'floor')
+    // A full run with no last report has nothing to compare: its sample alone, never every language.
+    if (run.matrix === 'floor' || base)
       run.changedLocales = floorLanguages(picked, options.locales, options.root, base, inputs);
     // Before drawing: the selector's picks join the floor (S3c).
     await selectForRun(options, run);
@@ -211,6 +212,8 @@ async function writeRun(options: SnapshotOptions, run: Run, picked: readonly Sce
                   : []),
               ]
             : run.matrix,
+          // A full run's sample is picked by the commit: a kept entry serves the same sample only.
+          run.matrix === 'floor' ? null : fullLocales(run.locales, run.commit),
           run.fontTheme,
           options.locales,
           SURFACES,

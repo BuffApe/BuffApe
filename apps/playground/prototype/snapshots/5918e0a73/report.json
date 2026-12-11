@@ -1,0 +1,292 @@
+{
+  "commit": "5918e0a73",
+  "createdAt": "2026-12-09T19:58:41.269Z",
+  "scene": "studio-acp-agents*",
+  "partialReason": "This report is partial because there is no earlier full report with failed scenes for this commit.",
+  "design": "48a015e4f24d5ac7fe0bddd7dc2af22381b276a3cf73f5cf1f3271e50b737d32",
+  "api": "stand-in",
+  "dirty": true,
+  "themes": [
+    "playground"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "matrix": "full",
+  "matrixReason": "shared",
+  "fullInputs": "91df841d81a0d65703a594fa258d24e70fd58a32137e435841c7a7e5fe26735c",
+  "selector": {
+    "skipped": "full",
+    "turns": [],
+    "picks": [],
+    "dropped": [],
+    "floor": [
+      "playground.light.en",
+      "playground.light.en-XA",
+      "playground.dark.en",
+      "playground.dark.en-XA"
+    ]
+  },
+  "scenes": [
+    {
+      "key": "studio-acp-agents-turn-on",
+      "title": "Agents over ACP · turning on Amp (may act without asking)",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "5918e0a73/studio-acp-agents-turn-on.playground.png",
+        "playground.dark": "5918e0a73/studio-acp-agents-turn-on.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "15bc8c52be24ca232a3c7e643bef078d3a576cd45acae5c8672d45f4aa5560ae",
+        "playground.dark": "dd5d48d4f719e0511f6272fd33b84c8ec950ded1e9868568ac48e5bef073c6fc"
+      },
+      "fingerprint": "85f02cf23443be1ed2445cea661181901f3e3e8e5779fc08bc4c43ae8437a5a2"
+    },
+    {
+      "key": "studio-acp-agents-turn-on-phone",
+      "title": "Agents over ACP · turning on Amp (may act without asking) · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "5918e0a73/studio-acp-agents-turn-on-phone.playground.png",
+        "playground.dark": "5918e0a73/studio-acp-agents-turn-on-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "52dd7d12caa1a8bec2e2231b6463253c98a456116269ba9095d55405dce60c82",
+        "playground.dark": "94f9875ba3b338d8e7aed34bbf5ec9a76f5574a2527497b01e91e90395b648e5"
+      },
+      "fingerprint": "be946db5700f7fd31c799e3864a08cdf1a695d4c24cd2094f710c61d5e6a85ca"
+    },
+    {
+      "key": "studio-acp-agents",
+      "title": "Agents over ACP · the three direct agents and three added: ready, signed out, too old, not installed",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "5918e0a73/studio-acp-agents.playground.png",
+        "playground.dark": "5918e0a73/studio-acp-agents.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "e41168b7da2223ccedf05dfaf71bdb568d49d2a43b57742a3d899eae66b51a05",
+        "playground.dark": "2caf0556bb2ac8e716b99642c7d53250ca542724d10d5d2deb736c2748d75940"
+      },
+      "fingerprint": "b5ebad7a39ad77c53fc3c2eebc85f1cdaa42135a4ca468ca34d652eafbade237"
+    },
+    {
+      "key": "studio-acp-agents-phone",
+      "title": "Agents over ACP · the three direct agents and three added: ready, signed out, too old, not installed · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "5918e0a73/studio-acp-agents-phone.playground.png",
+        "playground.dark": "5918e0a73/studio-acp-agents-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "ec457768d6431a5b2fd273f2e61b7ba9020803798fa5cfb7367a49ae7f71e8b6",
+        "playground.dark": "86c2c35e3c72ae0ed682cbb8d03c34d3cc68eacb5efb55c857330047ea185799"
+      },
+      "fingerprint": "3675c5b010a57f0017a48840cb659e12bb0b8f82c8ce8cdb6ec6a8f4fffcf488"
+    },
+    {
+      "key": "studio-acp-agents-none",
+      "title": "Agents over ACP · nothing added yet: no .env sentence",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "5918e0a73/studio-acp-agents-none.playground.png",
+        "playground.dark": "5918e0a73/studio-acp-agents-none.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "45851cf801495e77c8322ef08d4353294867f9dfb4e3282c6c3335c272a33a72",
+        "playground.dark": "af4132dcff6c76243f1563ee58225b8c37096a41ed5627b0bbf2fa7d1897cd9c"
+      },
+      "fingerprint": "a0455ec76ce5db793e149baad6fd620bb725bf132649ab66872d20a4b8081ec9"
+    },
+    {
+      "key": "studio-acp-agents-none-phone",
+      "title": "Agents over ACP · nothing added yet: no .env sentence · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "5918e0a73/studio-acp-agents-none-phone.playground.png",
+        "playground.dark": "5918e0a73/studio-acp-agents-none-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "1f6e2ac41b8526b535c0d269e962091bf6b88e4ebde3e1184364f5d11bea5c9f",
+        "playground.dark": "2675196f0f702517628485efb712036ac2258292baf4b8efeb2f8a2ab66c6393"
+      },
+      "fingerprint": "616200b9ccf04c6fc332eb3ecce7feb0dd642be99a9553394f9b327ae195935b"
+    },
+    {
+      "key": "studio-acp-agents-sheet-npm",
+      "title": "Agents over ACP · installing Cline (an npm command, then sign in)",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "5918e0a73/studio-acp-agents-sheet-npm.playground.png",
+        "playground.dark": "5918e0a73/studio-acp-agents-sheet-npm.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "0521a7dfd191c0a8ed9629cde51411443636d1f4186c7bc5070d4b5ae85169e2",
+        "playground.dark": "844821ea7539faad487ccb08d77e9dcaaf69d441c3a882c557a0ab906dae9577"
+      },
+      "fingerprint": "50b465d905e2a8ee09554b58b3ec39ef1a887e213a34f0e85116d3e1e1dffead"
+    },
+    {
+      "key": "studio-acp-agents-sheet-npm-phone",
+      "title": "Agents over ACP · installing Cline (an npm command, then sign in) · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "5918e0a73/studio-acp-agents-sheet-npm-phone.playground.png",
+        "playground.dark": "5918e0a73/studio-acp-agents-sheet-npm-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "46d1eec07e7a9c11bd3a9d31a09b3a7c0e26f5acee8b1312c4696dcf77699688",
+        "playground.dark": "a50ce8e383cbe3ed05bfadd07df598a61048d511675b8e02ddcd3683ee17da3f"
+      },
+      "fingerprint": "ff8c9db53fa4c3ede690c386c4fa017748c71b1fb11df5e91a4f63903008575e"
+    },
+    {
+      "key": "studio-acp-agents-sheet-docs",
+      "title": "Agents over ACP · installing Goose (no command: its docs page)",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "5918e0a73/studio-acp-agents-sheet-docs.playground.png",
+        "playground.dark": "5918e0a73/studio-acp-agents-sheet-docs.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "417642fd8f65c1fb08f7b6ba69c2021e89da966018b9158340a087794788ad2e",
+        "playground.dark": "5a19472922bb4f21fae3f760901f5df4ededa0a1b6ca71a35190b7f3fb9febc5"
+      },
+      "fingerprint": "91484be81dd7a4c28710a579d18ad3681054c487136b731750f2b83d5683d8de"
+    },
+    {
+      "key": "studio-acp-agents-sheet-docs-phone",
+      "title": "Agents over ACP · installing Goose (no command: its docs page) · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "5918e0a73/studio-acp-agents-sheet-docs-phone.playground.png",
+        "playground.dark": "5918e0a73/studio-acp-agents-sheet-docs-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "a7df3b57261b9d02a320fd88b9bc0ec625ad82a856aa219a0469009c67b46709",
+        "playground.dark": "dda547e56326eacfefecbed1a801f77d0aadf15e63eef4198990ca14bc7198e4"
+      },
+      "fingerprint": "25eabb383d070b09481c25b2dd641df8326af3a70dd1e38dd85fea02e1388517"
+    },
+    {
+      "key": "studio-acp-agents-sheet-kiro-windows",
+      "title": "Agents over ACP · Kiro CLI on Windows (not available)",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "5918e0a73/studio-acp-agents-sheet-kiro-windows.playground.png",
+        "playground.dark": "5918e0a73/studio-acp-agents-sheet-kiro-windows.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "8ac52b377a87de93558e7674f63553281bf43c88271d77c3e44c3e717a4d317e",
+        "playground.dark": "1b0683527bd97933190ca1ae196cd5c2d7795deae6ed0a56a2a9d702ab4b3af7"
+      },
+      "fingerprint": "950fae81596ae63ffe336e9d80a8cf8bf13d9d3c7f917bd22e06eeb1d19933c2"
+    },
+    {
+      "key": "studio-acp-agents-sheet-kiro-windows-phone",
+      "title": "Agents over ACP · Kiro CLI on Windows (not available) · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "5918e0a73/studio-acp-agents-sheet-kiro-windows-phone.playground.png",
+        "playground.dark": "5918e0a73/studio-acp-agents-sheet-kiro-windows-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "f37654ca7a5b78b52b4732cbc409e263ae75f30d1130d7cd74638f86e2201d51",
+        "playground.dark": "84d62270e7dbef7af6c3b519646dc127752a5a50deeeaa30f0ba67f0ebdcaa6a"
+      },
+      "fingerprint": "4cc3e9368a1c59d51fb133d0629bf219c1720f6ac4c64ecccfbf6e33966ff104"
+    },
+    {
+      "key": "studio-acp-agents-sheet-update",
+      "title": "Agents over ACP · updating Qwen Code (too old)",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "5918e0a73/studio-acp-agents-sheet-update.playground.png",
+        "playground.dark": "5918e0a73/studio-acp-agents-sheet-update.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "0b56cd12ccc55715c04a6ec48d493b16a00a37818f7df8ed69c6ebfd1c7f56d9",
+        "playground.dark": "52d676981c620c0436e4666e95a1c0aed01c42aed4993c57e5a22ad633e9e943"
+      },
+      "fingerprint": "bcba4b21d0b9da97a13f6da61e20db08f2a741cb673050ecd63c268b0c595d55"
+    },
+    {
+      "key": "studio-acp-agents-sheet-update-phone",
+      "title": "Agents over ACP · updating Qwen Code (too old) · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "5918e0a73/studio-acp-agents-sheet-update-phone.playground.png",
+        "playground.dark": "5918e0a73/studio-acp-agents-sheet-update-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "0e9477951eb91857e614910d235ac4ea7933d912775edf548ebe76e998c09f80",
+        "playground.dark": "b5d9a0434eb4c87c0ca1a7e20c3e8a7f7ef6245db92efc42e14e0a1bc7e782cf"
+      },
+      "fingerprint": "112de9c40a55a6805ccb1c3a8a7fe14ac4f30f06998b104904a274cdee58fe16"
+    },
+    {
+      "key": "studio-acp-agents-add-warning",
+      "title": "Agents over ACP · adding Amp (may act without asking)",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "5918e0a73/studio-acp-agents-add-warning.playground.png",
+        "playground.dark": "5918e0a73/studio-acp-agents-add-warning.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "2ef6d587670b5b3b8ac92036f80cb12b61bb7965fe01549ecda33677e04118ec",
+        "playground.dark": "88e1f456ac69a164c4e507b12d30c98b83d86c8434710c6d21717d386dfc6b66"
+      },
+      "fingerprint": "8d66af655a95fe42b8617c56c3868ea0af9c0181205a6cff04a478dcfefe9d04"
+    },
+    {
+      "key": "studio-acp-agents-add-warning-phone",
+      "title": "Agents over ACP · adding Amp (may act without asking) · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "5918e0a73/studio-acp-agents-add-warning-phone.playground.png",
+        "playground.dark": "5918e0a73/studio-acp-agents-add-warning-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "392d7aa33fee957cc1525a0810db687af57a9d71cc57d99e05b97a7a85d57faf",
+        "playground.dark": "a87aa45bce683392218cc8405029fe6561f127ce767dac111fb63a83631402b7"
+      },
+      "fingerprint": "771eaf1a681617ee247968c83995ebc3479399ac29938b0c3480e9dab49183e5"
+    }
+  ],
+  "problems": []
+}

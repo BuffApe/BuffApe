@@ -116,12 +116,15 @@ describe.each(['en', 'es'])('%s: settings, level chip and why', (locale) => {
       expect(onLevel).toHaveBeenCalledWith('lead');
     });
 
-    it('lists what always waits for a person under the level choices, as Settings promises', () => {
-      bar();
+    it('says in one sentence what always waits for a person, as Settings promises', () => {
+      bar({ agentName: 'Codex' });
       fireEvent.click(screen.getByRole('button', { name: chip(t('studio.frame.level.review')) }));
       const dialog = screen.getByRole('dialog', { name: t('studio.level.title') });
-      expect(within(dialog).getByText(t('studio.frame.seal.legend'))).toBeTruthy();
-      expect(dialog.textContent).toContain(t('studio.frame.seal.what'));
+      expect(within(dialog).getByText(t('studio.level.always'))).toBeTruthy();
+      // The rows name the default agent the frame passes in.
+      expect(dialog.textContent).toContain(
+        translator.t(locale, 'studio.level.line.review', { agent: 'Codex' }),
+      );
     });
 
     it('keeps the chip name for screen readers when compact, with the words hidden', () => {

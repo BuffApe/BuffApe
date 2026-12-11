@@ -27,6 +27,7 @@ import { writeTemplates } from './create-template.ts';
 import { listedPlatforms, parsePlatforms, setPlatformsText } from './platforms-list.ts';
 import { machineClaims, type PortClaims } from './port-claims.ts';
 import { writeSkillsList } from './skills-list.ts';
+import { mirrorSkills } from './upgrade-skills.ts';
 
 export { nextSteps } from './create-steps.ts';
 
@@ -71,6 +72,8 @@ async function writeSkills(target: string, skills: string, written: string[]) {
       written.push(relative(target, join(dest, 'SKILL.md')));
     }
   }
+  for (const skill of await mirrorSkills(target))
+    written.push(relative(target, join(target, '.agents', 'skills', skill, 'SKILL.md')));
   return writeSkillsList(target);
 }
 

@@ -26,6 +26,7 @@ import { plainAsk } from './ask-person.ts';
 import type { ChatImage } from './defs.ts';
 import { diagnosticDetail, diagnosticEvent } from './detail.ts';
 import { failureSentence } from './failure.ts';
+import { plainForYou } from './for-you-lines.ts';
 import { scrubLaunchIds } from './launch-ids.ts';
 import type { TurnProcess } from './process-facts.ts';
 import { t } from './prompt.ts';
@@ -257,7 +258,7 @@ export function message(
 export function applyEvent(chat: Chat, event: ChatEvent): void {
   switch (event.kind) {
     case 'text':
-      message(chat, 'agent', plainAsk(event.text), chat.agent);
+      message(chat, 'agent', plainForYou(plainAsk(event.text)), chat.agent);
       break;
     case 'tool':
       message(

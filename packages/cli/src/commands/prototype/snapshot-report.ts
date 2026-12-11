@@ -23,6 +23,7 @@ import {
 } from './snapshot-completion.ts';
 import { identicalProblems } from './snapshot-identical.ts';
 import type { SnapshotInputs } from './snapshot-inputs.ts';
+import { leftOut } from './snapshot-matrix.ts';
 import type { SnapshotProgress } from './snapshot-progress.ts';
 import { reuseScenes, sceneFacts } from './snapshot-reuse.ts';
 import { snapAll } from './snapshot-runner.ts';
@@ -247,6 +248,7 @@ async function collectScenes(
     };
     if (result.cut?.length) scene.cut = result.cut;
     if (run.matrix === 'floor') scene.matrix = 'floor';
+    Object.assign(scene, leftOut(run, key));
     const extra = run.matrix === 'floor' ? run.extraLooks?.get(key) : undefined;
     if (extra?.size) scene.extraLooks = [...extra];
     if (typeof result.apiCalls === 'boolean') scene.apiCalls = result.apiCalls;

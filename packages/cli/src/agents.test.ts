@@ -26,6 +26,12 @@ const here = dirname(fileURLToPath(import.meta.url));
 const workspace = join(here, '..', '..', '..');
 const template = join(here, '..', 'templates', 'product');
 
+const MCP_PATHS = [
+  '.gemini/settings.json',
+  '.agents/mcp_config.json',
+  '.cursor/mcp.json',
+  '.kiro/settings/mcp.json',
+];
 const list: AgentLimits = {
   hidden: ['.env', '.env.*', '!.env.example', '.secrets/', '*.pem'],
   protected: ['/package.json', '/.github/'],
@@ -140,6 +146,29 @@ describe('the files ape writes', () => {
     );
     expect(JSON.parse(files['opencode.json'] as string).mcp).toBeUndefined();
     expect(files['.codex/config.toml']).not.toContain('mcp_servers');
+  });
+
+  it("gives Gemini CLI, Antigravity, Cursor and Kiro the same ape server, in each one's own file", () => {
+    const mcp =
+      '{ "mcpServers": { "ape": { "command": "node", "args": ["bin/ape.mjs", "mcp"] } } }';
+    const withServers = agentFiles(list, {
+      config: 'buffcore.config.ts',
+      pnpm: '9.15.4',
+      read: (path) =>
+        path === '.mcp.json'
+          ? mcp
+          : path === '.gemini/settings.json'
+            ? '{ "theme": "x" }'
+            : undefined,
+    });
+    const ape = { command: 'node', args: ['bin/ape.mjs', 'mcp'] };
+    const servers = (path: string) => JSON.parse(withServers[path] as string).mcpServers;
+    expect(servers('.gemini/settings.json')).toEqual({ ape });
+    expect(JSON.parse(withServers['.gemini/settings.json'] as string).theme).toBe('x');
+    expect(servers('.agents/mcp_config.json')).toEqual({ ape });
+    expect(servers('.kiro/settings/mcp.json')).toEqual({ ape });
+    expect(servers('.cursor/mcp.json')).toEqual({ ape: { type: 'stdio', ...ape } });
+    for (const path of MCP_PATHS) expect(WRITTEN).toContain(path);
   });
 
   it('names the owners of every protected path, the list and its files among them', () => {
@@ -325,6 +354,16 @@ describe('ape agents, in a repository', () => {
     await expect(agentsCheck(repo)).rejects.toThrow(/opencode\.json\. Run pnpm ape agents write/);
     await expect(agentsRun([], repo)).rejects.toThrow(/opencode\.json differ from the list/);
     await agentsWrite(repo);
+    write('.mcp.json', '{ "mcpServers": { "ape": { "command": "node", "args": ["mcp"] } } }\n');
+    await expect(agentsCheck(repo)).rejects.toThrow(/\.cursor\/mcp\.json/);
+    await agentsWrite(repo);
+    for (const path of MCP_PATHS) expect(readFileSync(join(repo, path), 'utf8')).toContain('"ape"');
+    write('.kiro/settings/mcp.json', '{}\n');
+    await expect(agentsCheck(repo)).rejects.toThrow(/\.kiro\/settings\/mcp\.json/);
+    rmSync(join(repo, '.gemini', 'settings.json'));
+    await expect(agentsCheck(repo)).rejects.toThrow(/\.gemini\/settings\.json/);
+    await agentsWrite(repo);
+    await agentsCheck(repo);
     git('add', '-A');
     git('commit', '-q', '-m', 'start');
   }, 30_000);

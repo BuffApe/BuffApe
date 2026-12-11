@@ -279,7 +279,7 @@ it('keeps the version bar’s save action when Prototype has no snapshot transpo
   );
 });
 
-it('routes a person’s request to change a saved planning choice to the planning turn', () => {
+it('shows a planning step’s choice in its own card, never as a banner with Change', () => {
   const facts = loopFacts();
   if (!facts.work) throw new Error('Missing work fixture');
   facts.work.autopilot = [
@@ -291,20 +291,16 @@ it('routes a person’s request to change a saved planning choice to the plannin
       commit: 'a'.repeat(40),
     },
   ];
-  const onStep = vi.fn();
   render(
     <LoopLocale>
       <StudioPages
         state={facts}
         page="journeys"
         actions={studioActions(async () => undefined)}
-        onStep={onStep}
+        onStep={vi.fn()}
       />
     </LoopLocale>,
   );
-  fireEvent.click(screen.getByRole('button', { name: 'Change' }));
-  expect(onStep).toHaveBeenCalledExactlyOnceWith(
-    { page: 'journeys', work: 'loop', change: undefined },
-    'Change the Journeys choice you made for me.',
-  );
+  expect(screen.queryByText(/Chosen by Codex/)).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Change' })).toBeNull();
 });

@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 // English and Spanish with every string found, and under en-XA with no plain English left over.
 import { createI18n } from '@buffcore/i18n';
 import { I18nProvider } from '@buffcore/i18n/react';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { studioSample } from '../../../../../../apps/playground/prototype/studio-sample.ts';
 import { adminCatalog } from '../../../i18n/index.ts';
@@ -50,10 +50,10 @@ describe('the loop’s pages', () => {
       unmount();
       return hash;
     });
-    // Re-baselined when the Brief became short first (0.8.45: sections, Read more, Who as a table).
+    // Re-baselined when one "Your turn" card replaced the header's Next and the save column (S1T).
     expect(hashes).toEqual([
-      '2cdae3407d82c1a304bf8b0d2f0fbbd0f6002f0de051c2615813cde1c10c1d92',
-      '8bfcf7bf4d2a18589f13b018620d882567254525d4754807f0e0421a9a37a940',
+      'c206ad2a12572eb8bcd30f0175b2f514048c4d26896c7bcf11aa4a1020f6fdb1',
+      'a080cf4ac36ea818468a7fa7a9b38fe4c10436b94850d5d93a8dc3a9b0303777',
     ]);
   });
 
@@ -79,7 +79,8 @@ describe('the loop’s pages', () => {
   it('agents lists the jobs and who holds each', () => {
     renderIn(<AgentsPage sample={sample} />);
     expect(screen.getAllByText('Final validation').length).toBeGreaterThan(0);
-    expect(screen.getAllByRole('combobox').length).toBe(6);
+    // Six jobs, and "Add an agent".
+    expect(screen.getAllByRole('combobox').length).toBe(7);
     expect(screen.queryByRole('tab')).toBeNull();
   });
 
@@ -128,18 +129,149 @@ describe('the loop’s pages', () => {
       },
       { id: 'codex', name: 'Codex', by: 'OpenAI', state: 'ready' as const },
       { id: 'opencode', name: 'OpenCode', by: 'Anomaly', state: 'ready' as const },
-      { id: 'cursor', name: 'Cursor', by: 'Anysphere', state: 'signin' as const },
+      { id: 'vibe', name: 'Mistral Vibe', by: 'Mistral AI', state: 'signin' as const },
     ];
     renderIn(<AgentsPage sample={{ ...sample, agents, contained: true }} onSet={() => {}} />);
     const planning = screen.getByRole('combobox', { name: 'Planning a change' });
     for (const name of ['Claude Code', 'Codex', 'OpenCode'])
       expect(within(planning).getByRole('option', { name })).toBeTruthy();
     // An agent that still needs a sign-in stays a choice for later, as on the person's own computer.
-    expect(within(planning).getByRole('option', { name: /Cursor/ })).toBeTruthy();
+    expect(within(planning).getByRole('option', { name: /Mistral Vibe/ })).toBeTruthy();
     for (const name of ['Codex', 'OpenCode']) {
       const entry = screen.getByText(name, { selector: 'strong' }).closest('li') as HTMLElement;
       expect(within(entry).getByRole('button', { name: 'Make default' })).toBeTruthy();
     }
+  });
+
+  it('lists the direct agents and the added ones, adds from one choice and removes', () => {
+    const agents = [
+      {
+        id: 'claude',
+        name: 'Claude Code',
+        by: 'Anthropic',
+        state: 'ready' as const,
+        job: 'default' as const,
+      },
+      { id: 'codex', name: 'Codex', by: 'OpenAI', state: 'missing' as const },
+      { id: 'opencode', name: 'OpenCode', by: 'Anomaly', state: 'ready' as const },
+      {
+        id: 'goose',
+        name: 'Goose',
+        by: 'Block',
+        state: 'ready' as const,
+        label: 'acp' as const,
+        asks: 'reliably' as const,
+        added: true,
+        unfenced: true,
+      },
+    ];
+    const calls: [string, boolean][] = [];
+    renderIn(
+      <AgentsPage
+        sample={{ ...sample, agents }}
+        onSet={() => {}}
+        onHelp={() => {}}
+        onAdd={(id, on) => {
+          calls.push([id, on]);
+        }}
+      />,
+    );
+    const codex = screen.getByText('Codex', { selector: 'strong' }).closest('li') as HTMLElement;
+    expect(within(codex).getByText('Not installed')).toBeTruthy();
+    expect(within(codex).getByRole('button', { name: 'How to install' })).toBeTruthy();
+    const goose = screen.getByText('Goose', { selector: 'strong' }).closest('li') as HTMLElement;
+    expect(within(goose).getByText('Works over ACP, not tested by us')).toBeTruthy();
+    within(goose).getByRole('button', { name: 'Remove' }).click();
+    // The added agent takes a job; the .env sentence shows once one is added.
+    const coding = screen.getByRole('combobox', { name: 'Coding' });
+    expect(within(coding).getByRole('option', { name: 'Goose' })).toBeTruthy();
+    expect(screen.getAllByText(/can read this project’s development secrets/)).toHaveLength(1);
+    // The other 16 (Goose is listed), sorted by how they ask, then by name.
+    const add = screen.getByRole('combobox', { name: 'Add an agent' });
+    const options = within(add)
+      .getAllByRole('option')
+      .slice(1)
+      .map((o) => o.textContent ?? '');
+    expect(options).toHaveLength(16);
+    expect(options.some((o) => o.startsWith('Goose'))).toBe(false);
+    const grade = (o: string) =>
+      ['Asks before acting', 'Mostly asks', 'May act without'].findIndex((g) => o.includes(g));
+    expect(options.map(grade)).toEqual([...options.map(grade)].sort());
+    // Within a grade, by name.
+    const named = options.map((o) => [grade(o), o.split(' · ')[0] ?? ''] as const);
+    const sorted = [...named].sort((a, b) => a[0] - b[0] || a[1].localeCompare(b[1], 'en'));
+    expect(named).toEqual(sorted);
+    expect(options.every((o) => /Tested by us|not tested by us/.test(o))).toBe(true);
+    // A community adapter says so in place of its maker.
+    expect(options.find((o) => o.startsWith('Amp ·'))).toMatch(/^Amp · community adapter · /);
+    expect(options.find((o) => o.startsWith('Goose') || o.startsWith('Cline'))).not.toMatch(
+      /community/,
+    );
+    // Choosing alone adds nothing; Add adds the one chosen.
+    const button = screen.getByRole('button', { name: 'Add' }) as HTMLButtonElement;
+    expect(button.disabled).toBe(true);
+    fireEvent.change(add, { target: { value: 'amp' } });
+    expect(calls).toEqual([['goose', false]]);
+    fireEvent.click(button);
+    expect(calls).toEqual([
+      ['goose', false],
+      ['amp', true],
+    ]);
+  });
+
+  it('gives the row buttons and Add a 44 px target at phone width only', () => {
+    const agents = [
+      {
+        id: 'claude',
+        name: 'Claude Code',
+        by: 'Anthropic',
+        state: 'ready' as const,
+        job: 'default' as const,
+      },
+      { id: 'codex', name: 'Codex', by: 'OpenAI', state: 'missing' as const },
+      { id: 'opencode', name: 'OpenCode', by: 'Anomaly', state: 'signin' as const },
+      { id: 'qwen', name: 'Qwen Code', by: 'Alibaba', state: 'old' as const, added: true },
+    ];
+    const names = ['How to install', 'Sign in', 'How to update', 'Remove', 'Add'];
+    const heights = () =>
+      names.map((name) => (screen.getByRole('button', { name }) as HTMLElement).style.minHeight);
+    const page = <AgentsPage sample={{ ...sample, agents }} onSet={() => {}} onAdd={() => {}} />;
+    const { unmount } = renderIn(page);
+    expect(heights().every((h) => h !== 'var(--target)')).toBe(true);
+    unmount();
+    const before = globalThis.matchMedia;
+    globalThis.matchMedia = ((query: string) => ({
+      matches: true,
+      media: query,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    })) as unknown as typeof globalThis.matchMedia;
+    try {
+      renderIn(page);
+      expect(heights()).toEqual(names.map(() => 'var(--target)'));
+    } finally {
+      globalThis.matchMedia = before;
+    }
+  });
+
+  it('shows no .env sentence before an agent is added, and shows it for an added default', () => {
+    const { unmount } = renderIn(<AgentsPage sample={sample} onSet={() => {}} />);
+    expect(screen.queryByText(/can read this project’s development secrets/)).toBeNull();
+    unmount();
+    const agents = [
+      ...sample.agents.map(({ job: _job, ...a }) => a),
+      {
+        id: 'goose',
+        name: 'Goose',
+        by: 'Block',
+        state: 'ready' as const,
+        job: 'default' as const,
+        added: true,
+        unfenced: true,
+      },
+    ];
+    renderIn(<AgentsPage sample={{ ...sample, agents }} onSet={() => {}} />);
+    expect(screen.getAllByText(/can read this project’s development secrets/)).toHaveLength(1);
   });
 
   it('the brief shows the questions open, and answered on Auto', () => {

@@ -13,7 +13,7 @@ export const es: Record<keyof typeof en, string> = {
   'limits.release':
     '`{part}` no está permitido aquí: publicar una versión queda en manos de una persona, desde su propia terminal.',
   'limits.approval':
-    '`{part}` no está permitido aquí: los registros de aprobación solo los escribe el estudio, cuando una persona aprueba.',
+    '`{part}` no está permitido aquí: los registros de aprobación (`prototype/versions/`) solo los escribe el estudio, cuando una persona aprueba.',
   'limits.commit':
     '`{part}` no está permitido aquí: en Piloto automático el estudio guarda el trabajo de un paso de diseño; el agente no hace commits.',
   'limits.download': '`{part}` descarga de la red: la persona debe permitirlo, y no lo hizo.',

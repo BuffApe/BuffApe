@@ -1,5 +1,6 @@
 import {
   chatSchema,
+  levelBody,
   localTokenRefusalSchema,
   type StudioState,
   studioStateSchema,
@@ -27,7 +28,15 @@ const readableStudioSchema = studioStateSchema.extend({
   stack: studioStateSchema.shape.stack.default({ state: 'stopped', app: '', admin: '', api: '' }),
 });
 
-export type StudioAnswer = StudioState & { stackUnconfirmed?: true };
+/** `levelsAside`: the page set this answer's level facts aside (see `setAside`), the server did not. */
+export type StudioAnswer = StudioState & { stackUnconfirmed?: true; levelsAside?: true };
+
+/** The level facts a read said, for display only: the level sheet, its chip and the pages' words. */
+export interface ShownLevels {
+  committed: NonNullable<StudioState['committedLevel']>;
+  effective: NonNullable<StudioState['effectiveLevel']>;
+  neverAsk?: boolean;
+}
 
 export function useStudio({ token, fetch = globalThis.fetch, every }: StudioAppProps) {
   const [startedAt] = useState(() => performance.now());
@@ -41,8 +50,12 @@ export function useStudio({ token, fetch = globalThis.fetch, every }: StudioAppP
   useEffect(() => {
     if (typeof age === 'number') setLastRead(undefined);
   }, [age]);
-  // Counts level saves: an answer that began before the latest save cannot confirm the levels.
+  // Counts level saves: an answer that began before the latest save cannot confirm the levels, nor
+  // one that lands while a save is unanswered (`pending`).
   const saves = useRef(0);
+  const pending = useRef(0);
+  // The level facts of the last read that could confirm them; see `shown` below.
+  const [held, setHeld] = useState<ShownLevels>();
   const [readFailed, setReadFailed] = useState(false);
   const [trouble, setTrouble] = useState<Trouble | null>(null);
   const [detail, setDetail] = useState<Notice>();
@@ -87,7 +100,9 @@ export function useStudio({ token, fetch = globalThis.fetch, every }: StudioAppP
       }
       const next = readableStudioSchema.parse(await res.json());
       if (signal.aborted) return;
-      setLastRead(asked === saves.current ? next : withoutLevels(next));
+      const confirms = asked === saves.current && pending.current === 0;
+      setLastRead(confirms ? next : setAside(next));
+      if (confirms) setHeld(levelsOf(next));
       setAnsweredAt(performance.now());
       setReadFailed(false);
       setDetail(studioReadNotice(next, seen.current));
@@ -105,7 +120,7 @@ export function useStudio({ token, fetch = globalThis.fetch, every }: StudioAppP
     token,
     undefined,
     () => {
-      setLastRead((held) => held && withoutHealth(withoutLevels(held)));
+      setLastRead((held) => held && withoutHealth(setAside(held)));
       // A read that really failed keeps its clock: coming back must not hide an outage.
       if (!readFailed) setReturnedAt(performance.now());
     },
@@ -116,25 +131,41 @@ export function useStudio({ token, fetch = globalThis.fetch, every }: StudioAppP
   // it was pending may carry the old level, so only a read that began after the answer is kept.
   const dropLevels = useCallback(() => {
     saves.current++;
-    setLastRead((held) => held && withoutLevels(held));
+    setLastRead((held) => held && setAside(held));
   }, []);
   const sendFetch = useMemo<typeof globalThis.fetch>(
     () => (input, init) => {
       const answer = fetch(input, init);
-      if (input === '/api/level') void answer.then(dropLevels, dropLevels);
+      if (input !== '/api/level') return answer;
+      pending.current++;
+      const answered = () => {
+        pending.current--;
+        dropLevels();
+      };
+      void answer.then(answered, answered);
       return answer;
     },
     [fetch, dropLevels],
   );
   const send = studioPost(sendFetch, headers, refresh, setDetail, setTrouble, offline);
   const post: typeof send = (path, ...rest) => {
-    if (path === '/api/level') dropLevels();
+    if (path === '/api/level') {
+      dropLevels();
+      // Saving another level drops the held facts: the old level is never shown as saved. Saving
+      // the same one (Never ask) keeps them; the level choice shows the switch's press meanwhile.
+      const sent = levelBody.safeParse(rest[0]);
+      setHeld((old) =>
+        old && sent.success && sent.data.level === old.committed ? old : undefined,
+      );
+    }
     return send(path, ...rest);
   };
   // A real answer naming only one level invalidates both. A missed answer never replaces them.
   const state = useMemo(
     () =>
-      lastRead && (lastRead.committedLevel === undefined || lastRead.effectiveLevel === undefined)
+      lastRead &&
+      !lastRead.levelsAside &&
+      (lastRead.committedLevel === undefined || lastRead.effectiveLevel === undefined)
         ? withoutLevels(lastRead)
         : (lastRead ?? null),
     [lastRead],
@@ -162,8 +193,19 @@ export function useStudio({ token, fetch = globalThis.fetch, every }: StudioAppP
     () => compReads(fetch, headers, (path, body) => latestSend.current(path, body)),
     [fetch, headers],
   );
+  // Display only, never authorization (that reads `state`, without them): a read the page set
+  // aside shows the levels the last confirming read said, until a newer read says; a failed read
+  // shows none, and so does an answer without them.
+  const shown = !state
+    ? undefined
+    : !state.levelsAside
+      ? levelsOf(state)
+      : readFailed
+        ? undefined
+        : held;
   return {
     state,
+    levels: shown,
     gate,
     readFailed,
     // The first read failed (rejected, a server error or timed out): the studio is not heard from yet.
@@ -177,6 +219,20 @@ export function useStudio({ token, fetch = globalThis.fetch, every }: StudioAppP
 
 function withoutLevels(state: StudioAnswer): StudioAnswer {
   return { ...state, committedLevel: undefined, effectiveLevel: undefined };
+}
+
+/**
+ * An answer that cannot confirm the levels: it began before a level save, landed while one was
+ * unanswered, or is held from before the page came back. Its levels and Never ask are not used.
+ */
+function setAside(state: StudioAnswer): StudioAnswer {
+  return { ...withoutLevels(state), neverAsk: undefined, levelsAside: true };
+}
+
+function levelsOf(state: StudioAnswer): ShownLevels | undefined {
+  const { committedLevel: committed, effectiveLevel: effective, neverAsk } = state;
+  if (committed === undefined || effective === undefined) return undefined;
+  return { committed, effective, ...(neverAsk && { neverAsk }) };
 }
 
 function withoutHealth(state: StudioAnswer): StudioAnswer {

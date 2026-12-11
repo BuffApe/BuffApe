@@ -1,12 +1,14 @@
 import { isAbsolute, relative } from 'node:path';
 import type { Chat, FoundAgent, Level } from '@buffcore/contracts/workbench';
+import { agentName } from '../../agent-names.ts';
 import {
   type AgentSettings,
   agentFor,
   committedOverrides,
   readAgentsFile,
 } from '../../agents-file.ts';
-import type { ChatImage } from './defs.ts';
+import { acpAdapter } from './acp-adapter.ts';
+import { type ChatImage, isAcpAgent } from './defs.ts';
 import { claudeAdapter } from './parse-claude.ts';
 import { codexAdapter } from './parse-codex.ts';
 import { opencodeAdapter } from './parse-opencode.ts';
@@ -23,7 +25,9 @@ export const adapterFor = (id: Chat['agent']) =>
       ? codexAdapter()
       : id === 'opencode'
         ? opencodeAdapter()
-        : null;
+        : isAcpAgent(id)
+          ? acpAdapter(id)
+          : null;
 
 /** Codex splits image values on commas, including commas in a product's folder name. */
 export function turnImages({
@@ -62,7 +66,12 @@ export async function selectTurnAgent(
   const choice = agentFor(chat.work, choices.settings, choices.found);
   if (chat.agent !== choice.agent) delete chat.session;
   chat.agent = choice.agent;
-  if (choice.tookOver) message(chat, 'system', t('chat.takeover', { ...choice }));
+  if (choice.tookOver)
+    message(
+      chat,
+      'system',
+      t('chat.takeover', { agent: agentName(choice.agent), asked: agentName(choice.asked ?? '') }),
+    );
   if (
     !choices.found.some((a) => a.id === chat.agent && a.state === 'ready') ||
     !adapterFor(chat.agent)
@@ -74,7 +83,7 @@ export async function selectTurnAgent(
           ? 'chat.claudeMissing'
           : 'chat.claudeMissingUnix'
         : 'chat.unavailable',
-      { agent: chat.agent },
+      { agent: agentName(chat.agent) },
     );
 }
 
@@ -89,7 +98,11 @@ export function selectTakeover(run: Active): boolean {
   )
     return false;
   run.fallback = true;
-  message(run.chat, 'system', t('chat.takeover', { agent, asked: run.chat.agent }));
+  message(
+    run.chat,
+    'system',
+    t('chat.takeover', { agent: agentName(agent), asked: agentName(run.chat.agent) }),
+  );
   run.chat.agent = agent;
   delete run.chat.session;
   return true;

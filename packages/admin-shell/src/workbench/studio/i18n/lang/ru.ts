@@ -16,6 +16,7 @@ import later from '../later.ru.json' with { type: 'json' };
 import levels from '../levels.ru.json' with { type: 'json' };
 import loop from '../loop.ru.json' with { type: 'json' };
 import marks from '../marks.ru.json' with { type: 'json' };
+import one from '../one.ru.json' with { type: 'json' };
 import prototype from '../prototype.ru.json' with { type: 'json' };
 import questions from '../questions.ru.json' with { type: 'json' };
 import release from '../release.ru.json' with { type: 'json' };
@@ -44,6 +45,7 @@ const messages: Messages = {
   ...levels,
   ...loop,
   ...marks,
+  ...one,
   ...start,
   ...later,
   ...snapshot,

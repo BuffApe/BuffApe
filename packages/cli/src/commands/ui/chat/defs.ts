@@ -1,4 +1,4 @@
-import type { AgentId } from '@buffcore/contracts/workbench';
+import { AGENT_TABLE, type AgentId, type AgentTableRow } from '@buffcore/contracts/workbench';
 
 export interface AgentDef {
   id: AgentId;
@@ -7,6 +7,10 @@ export interface AgentDef {
   status: readonly string[] | null;
   minimum: string | null;
   headless: boolean;
+  /** Run over ACP through the bridge (`acp/bridge.ts`), from its table row. */
+  acp?: boolean;
+  /** The systems it runs on, when not all three. */
+  os?: readonly NodeJS.Platform[];
   turn?: {
     start: readonly string[];
     resume: readonly string[];
@@ -26,7 +30,7 @@ export interface ChatImage {
 // Claude's auth commands arrived in 2.1.41:
 // https://github.com/anthropics/claude-code/releases/tag/v2.1.41
 // Status output is discarded; only its exit code is used.
-export const AGENT_DEFS: readonly AgentDef[] = [
+const DIRECT_DEFS: readonly AgentDef[] = [
   {
     id: 'claude',
     bin: 'claude',
@@ -100,22 +104,28 @@ export const AGENT_DEFS: readonly AgentDef[] = [
       images: '--file',
     },
   },
-  {
-    id: 'antigravity',
-    bin: 'antigravity',
-    version: ['--version'],
-    status: null,
-    minimum: null,
-    headless: false,
-  },
-  {
-    id: 'cursor',
-    bin: 'cursor',
-    version: ['--version'],
-    status: null,
-    minimum: null,
-    headless: false,
-  },
-  { id: 'muse', bin: 'muse', version: ['--version'], status: null, minimum: null, headless: false },
-  { id: 'grok', bin: 'grok', version: ['--version'], status: null, minimum: null, headless: false },
 ];
+
+/** An ACP row's definition: its command and minimum, the `--version` probe, no status probe. */
+const acpDef = (row: AgentTableRow): AgentDef => ({
+  id: row.id as AgentId,
+  bin: row.bin,
+  version: ['--version'],
+  status: null,
+  minimum: row.minimum,
+  headless: true,
+  acp: true,
+  ...(row.os ? { os: row.os } : {}),
+});
+
+/**
+ * All twenty: the three direct agents first, in their own order as before (their tests and the
+ * default's fallback read it), then every ACP row in the table's order.
+ */
+export const AGENT_DEFS: readonly AgentDef[] = [
+  ...DIRECT_DEFS,
+  ...(AGENT_TABLE as readonly AgentTableRow[]).filter((row) => row.path === 'acp').map(acpDef),
+];
+
+export const isAcpAgent = (id: string): boolean =>
+  AGENT_DEFS.some((def) => def.id === id && def.acp === true);

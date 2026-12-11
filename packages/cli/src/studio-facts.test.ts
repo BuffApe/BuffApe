@@ -5,6 +5,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ChatStore } from './commands/ui/chat/store.ts';
 import { ChatSummaries } from './commands/ui/chat/summaries.ts';
 import { FactsCache, FactsCaches, Latest, Shared } from './commands/ui/studio-facts.ts';
+import { type Slow, unknownWhenStale } from './commands/ui/studio-slow.ts';
+
+const never = () => new Promise<never>(() => {});
 
 afterEach(() => {
   vi.useRealTimers();
@@ -311,5 +314,72 @@ describe('ChatSummaries', () => {
     // A record that is not that chat is left out, as the store leaves it out.
     writeFileSync(join(root, '.ape', 'chats', ids[1] as string, 'chat.json'), '{"id":"x"}');
     expect(await summaries.read()).toHaveLength(4);
+  });
+});
+
+describe('FactsCache while a page polls (SFX)', () => {
+  const choice = {
+    step: 'brief' as const,
+    agent: 'claude',
+    by: 'owner@example.test',
+    at: '2026-12-09T12:00:00.000Z',
+    commit: 'a'.repeat(40),
+  };
+  const value: Slow['work'] = {
+    work: {
+      worktrees: [],
+      clashes: [],
+      merging: null,
+      autopilotMergeHeld: false,
+      autopilot: [choice],
+    },
+    plan: { brief: null, milestones: [], changes: [], journeys: [], brand: null } as never,
+  };
+  const cacheOf = (work: () => Promise<Slow['work']>) =>
+    new FactsCache<Pick<Slow, 'work'>>({ work }, { work: (read) => read.work !== undefined });
+  const shown = async (cache: ReturnType<typeof cacheOf>) => {
+    const { facts, stale } = await cache.read();
+    return unknownWhenStale(facts, stale).work?.work;
+  };
+
+  it.each([1900, 2000])(
+    'never drops the Autopilot choices: polls 5 s apart, a %i ms Git read, a page coming back',
+    async (readMs) => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'performance'] });
+      const cache = cacheOf(() => new Promise((done) => setTimeout(() => done(value), readMs)));
+      const seen: (number | undefined)[] = [];
+      const poll = async () => {
+        const answer = shown(cache);
+        await vi.advanceTimersByTimeAsync(2000);
+        seen.push((await answer)?.autopilot?.length);
+        await vi.advanceTimersByTimeAsync(3000);
+      };
+      for (let i = 0; i < 12; i++) await poll();
+      // The page was away a minute (hidden, no polls), then comes back.
+      await vi.advanceTimersByTimeAsync(60_000);
+      for (let i = 0; i < 4; i++) await poll();
+      expect(seen).toEqual(Array.from({ length: 16 }, () => 1));
+    },
+  );
+
+  it('still answers stale work unknown when the refresh outlasts the wait, and waits once', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'performance'] });
+    let reads = 0;
+    const cache = cacheOf(() => (++reads === 1 ? Promise.resolve(value) : never()));
+    expect((await shown(cache))?.autopilot).toHaveLength(1);
+    await vi.advanceTimersByTimeAsync(60_000);
+    const back = cache.read();
+    await vi.advanceTimersByTimeAsync(2000);
+    const { facts, stale } = await back;
+    // Stale work fails what it failed before: no worktrees, merges or merge hold, never the old.
+    expect(stale.map((entry) => entry.fact)).toEqual(['work']);
+    expect(unknownWhenStale(facts, stale).work?.work).toBeUndefined();
+    let answered = false;
+    void cache.read().then(() => {
+      answered = true;
+    });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(answered).toBe(true);
+    expect(reads).toBe(2);
   });
 });

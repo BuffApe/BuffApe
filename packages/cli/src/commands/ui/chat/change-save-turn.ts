@@ -2,6 +2,7 @@ import type { Chat } from '@buffcore/contracts/workbench';
 import { effectiveLevel } from '../../agents-file.ts';
 import { automaticChangeSave } from '../autopilot-loop.ts';
 import { changeSavePaths } from '../save-change.ts';
+import { isAcpAgent } from './defs.ts';
 import type { Active } from './turn-state.ts';
 import { writesInChange } from './worktree.ts';
 
@@ -27,7 +28,8 @@ export async function finishChangeSave(
   if (!writesInChange(run.chat) || !run.launched) return;
   const allowed = () =>
     !run.stopped && !run.install?.signal.aborted && effectiveLevel(root) === 'auto';
-  if (!failed && allowed()) {
+  // Only Claude Code's, Codex's and OpenCode's turns are saved automatically.
+  if (!failed && !isAcpAgent(run.chat.agent) && allowed()) {
     const result = await automaticChangeSave(
       root,
       run.chat.change,

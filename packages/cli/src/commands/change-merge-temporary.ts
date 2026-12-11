@@ -21,11 +21,29 @@ import { MAIN_REF } from './main-ref.ts';
 import { installMerged } from './merge-install.ts';
 import { mergeApprovalAt } from './prototype/merge-approval.ts';
 import { emptyCheckout } from './remove-links.ts';
+import { heldMainMove } from './ui/chat/acp-hold.ts';
 import type { MergeFacts } from './ui/merge-authority.ts';
 import { MergePublicationLockError } from './ui/merge-hold.ts';
 
-/** Promote only a checked commit. CAS refuses concurrent ref moves; read-tree preserves new edits. */
+/**
+ * Promote only a checked commit. CAS refuses concurrent ref moves; read-tree preserves new edits.
+ * While an ACP turn runs on the repository the move waits for it to end (acp-hold.ts).
+ */
 async function moveMain(
+  root: string,
+  refs: MergeRefs,
+  commit: string,
+  tools: MergeTools,
+): Promise<MergeResult> {
+  const common = await tools
+    .git(root, ['rev-parse', '--path-format=absolute', '--git-common-dir'])
+    .then(
+      (out) => out.trim() || undefined,
+      () => undefined,
+    );
+  return heldMainMove(common, () => movedMain(root, refs, commit, tools));
+}
+async function movedMain(
   root: string,
   refs: MergeRefs,
   commit: string,

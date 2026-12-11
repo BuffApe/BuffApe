@@ -140,3 +140,47 @@ it('refreshes the sent chat without waiting for a slow studio-facts refresh', as
   await act(async () => release?.());
   hook.unmount();
 });
+
+it('marks a taken finding’s send `fresh`, and only that send (SFX)', async () => {
+  const current: Chat = {
+    id: 'brief',
+    page: 'brief',
+    title: 'brief',
+    work: 'loop',
+    agent: 'claude',
+    state: 'idle',
+    messages: [],
+  };
+  const state = loopFacts();
+  state.chats = [current];
+  const fetch = vi.fn(async () => Response.json(current));
+  const post = vi.fn(async () => ({ ok: true }));
+  const hook = renderHook(
+    () =>
+      useChat(
+        { token: 'test', fetch, dark: false, onDark() {} },
+        state,
+        'brief',
+        studioActions(post),
+      ),
+    { wrapper: LoopLocale },
+  );
+  await tick();
+  await act(async () => {
+    await hook.result.current.sendTo({ page: 'brief', work: 'loop' }, 'Take it', true);
+    await hook.result.current.sendTo({ page: 'brief', work: 'loop' }, 'Then this');
+  });
+  expect(post).toHaveBeenCalledWith(
+    '/api/chats/brief/send',
+    { text: 'Take it', fresh: true },
+    undefined,
+    false,
+  );
+  expect(post).toHaveBeenCalledWith(
+    '/api/chats/brief/send',
+    { text: 'Then this' },
+    undefined,
+    false,
+  );
+  hook.unmount();
+});

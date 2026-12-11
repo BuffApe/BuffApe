@@ -243,8 +243,12 @@ describe.each(['en', 'es'])('%s: the real studio', (locale) => {
     fireEvent.click(await screen.findByRole('button', { name: barName }));
     return screen.getByRole('dialog');
   };
+  // The selected level is the pressed row; the levels in effect and saved are in Details.
   const row = (dialog: HTMLElement, kind: string) =>
-    dialog.querySelector(`[data-level="${kind}"] strong`)?.textContent;
+    kind === 'proposed'
+      ? (dialog.querySelector('[aria-pressed="true"]')?.getAttribute('aria-label') ??
+        t('studio.level.unknown'))
+      : dialog.querySelector(`[data-level="${kind}"] strong`)?.textContent;
   const bar = () => document.querySelector('button[aria-haspopup="dialog"]')?.textContent ?? '';
   const door = () =>
     screen.queryAllByRole('img', { name: t('studio.level.autoDoor'), hidden: true });
@@ -278,13 +282,13 @@ describe.each(['en', 'es'])('%s: the real studio', (locale) => {
     // The server's facts: main still has You drive, so nothing more is in effect.
     await waitFor(() => expect(row(dialog, 'committed')).toBe(t('studio.level.level.guide')));
     expect(row(dialog, 'effective')).toBe(t('studio.level.level.guide'));
-    expect(within(dialog).getAllByText(t('studio.level.design.guide'))).toHaveLength(2);
+    // The one line says the save failed and which level is still in effect.
+    expect(within(dialog).getByRole('alert').textContent).toBe(
+      `${t('studio.level.status.refused')} ${t('studio.level.still', { level: t('studio.level.level.guide') })}`,
+    );
     fireEvent.click(within(dialog).getByRole('button', { name: t('studio.level.retry') }));
     await within(dialog).findByText(t('studio.level.status.saved'));
-    await waitFor(() =>
-      expect(within(dialog).getAllByText(t('studio.level.design.auto'))).toHaveLength(2),
-    );
-    expect(row(dialog, 'effective')).toBe(t('studio.level.level.auto'));
+    await waitFor(() => expect(row(dialog, 'effective')).toBe(t('studio.level.level.auto')));
   });
 
   // Main's commit can move (git reset --soft or --mixed) while the working copy stays as it was
@@ -313,11 +317,7 @@ describe.each(['en', 'es'])('%s: the real studio', (locale) => {
       expect(row(dialog, 'effective')).toBe(t(`studio.level.level.${effective}`));
       expect(within(dialog).queryByText(t('studio.level.status.saved'))).toBeNull();
       expect(within(dialog).getByText(t('studio.level.status.unsaved'))).toBeTruthy();
-      // In effect is guide in both cases: a person approves, the rail has no Autopilot door.
-      const seals = [...dialog.querySelectorAll('[data-design-seal]')].map((el) => el.textContent);
-      expect(seals).toEqual([t('studio.level.personSeal'), t('studio.level.personSeal')]);
-      expect(within(dialog).getAllByText(t('studio.level.design.guide'))).toHaveLength(2);
-      expect(within(dialog).queryByText(t('studio.level.design.auto'))).toBeNull();
+      // In effect is guide in both cases: the chip says so, the rail has no Autopilot door.
       expect(bar()).toContain(t('studio.frame.level.guide'));
       expect(bar()).not.toContain(t('studio.frame.level.auto'));
       expect(door()).toHaveLength(0);
@@ -344,7 +344,6 @@ describe.each(['en', 'es'])('%s: the real studio', (locale) => {
       expect(row(dialog, kind)).toBe(t('studio.level.unknown'));
     expect(dialog.querySelectorAll('button[aria-pressed="true"]')).toHaveLength(0);
     expect(within(dialog).getByText(t('studio.level.status.unknown'))).toBeTruthy();
-    expect(within(dialog).getAllByText(t('studio.level.sealUnknown'))).toHaveLength(2);
     // A save does not make a guess any better: the next read still reports nothing.
     fireEvent.click(within(dialog).getByRole('button', { name: t('studio.level.level.guide') }));
     await waitFor(() => expect(server.committed).toBe('guide'));

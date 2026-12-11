@@ -91,12 +91,11 @@ describe.each(['en', 'es'] as const)('%s: approval words follow the current leve
         />
       </LoopLocale>,
     );
-    expect(
-      screen.getByText(
-        locale === 'en'
-          ? 'When you choose less autonomy, it takes effect immediately, even if saving fails. The earlier saved level stays in history until the choice is committed.'
-          : 'Cuando eliges menos autonomía, se aplica de inmediato, aunque falle el guardado. El nivel anterior permanece en el historial hasta registrar la elección.',
-      ),
-    ).toBeTruthy();
+    // The one save line says it: saving, and the lower level already holds.
+    expect(screen.getByRole('status').textContent).toBe(
+      locale === 'en'
+        ? 'Saving… Less autonomy takes effect at once, even if saving fails.'
+        : 'Guardando… Menos autonomía se aplica al instante, aunque falle el guardado.',
+    );
   });
 });

@@ -52,14 +52,5 @@
   "studio.start.icon.wrongSize": "Иконка должна быть ровно 1024 на 1024 пикселя; эта — {width, number} на {height, number}.",
   "studio.start.not.title": "Не в этом проекте",
   "studio.start.not.lead": "Чего {name} делать не будет. Агенты цитируют эти строки и спрашивают вас, если идея противоречит одной из них. Менять их можете только вы.",
-  "studio.start.not.empty": "Пока пусто. Добавьте строку о том, чего вы точно не хотите.",
-  "studio.start.not.field": "Добавить строку",
-  "studio.start.not.add": "Добавить",
-  "studio.start.not.request": "Добавьте эту строку в plan/not-this.md: {line}",
-  "studio.start.not.edit": "Изменить",
-  "studio.start.not.editAbout": "Изменить: {line}",
-  "studio.start.not.editField": "Строка в нужном виде",
-  "studio.start.not.editSend": "Попросить изменить",
-  "studio.start.not.editRequest": "В plan/not-this.md замените строку «{line}» на: {to}",
-  "studio.start.not.note": "Агент меняет файл, когда вы просите; «Сохранить» его сохраняет."
+  "studio.start.not.empty": "Пока пусто."
 }

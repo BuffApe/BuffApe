@@ -13,4 +13,5 @@ export const es = {
   'ui.address': 'El estudio está en {url}\nSolo este equipo puede abrirlo. Ctrl+C lo detiene.',
   'ui.studio.noop':
     '--studio ya no es necesario: ape ui abre el estudio. Se acepta durante una versión.',
+  'ui.reaped': 'Se detuvieron {count} agentes de código que un estudio anterior dejó en marcha.',
 };

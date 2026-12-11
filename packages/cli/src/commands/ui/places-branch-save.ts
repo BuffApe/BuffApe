@@ -4,6 +4,7 @@ import type { Viewer } from '@buffcore/contracts/workbench';
 import { ApprovalRefusal } from '../approval-rules.ts';
 import { t } from '../extension/places-messages.ts';
 import { hostGit, localGitEnv } from '../safe-git.ts';
+import { noteStudioWrite } from './chat/acp-hold.ts';
 import { authorizeSave, contentHash, type SaveSource } from './host-save.ts';
 import { placesFile } from './places-change.ts';
 import { operationInProgress } from './save-change-step.ts';
@@ -154,6 +155,7 @@ export async function saveChangePlaces({
         published = true;
         await mkdir(dirname(file), { recursive: true });
         // Rename replaces only this directory entry, including when the old file has a hard link.
+        noteStudioWrite(file, text);
         await rename(prepared, file);
         return { updated: true };
       }),

@@ -11,7 +11,7 @@ export const en = {
   'limits.release':
     '`{part}` is not allowed here: publishing a release stays with a person, from their own terminal.',
   'limits.approval':
-    '`{part}` is not allowed here: approval records are written only by the studio, when a person approves.',
+    '`{part}` is not allowed here: approval records (`prototype/versions/`) are written only by the studio, when a person approves.',
   'limits.commit':
     '`{part}` is not allowed here: on Autopilot the studio saves a design step’s work; the agent makes no commit.',
   'limits.download': '`{part}` downloads from the network: the person must allow it, and did not.',

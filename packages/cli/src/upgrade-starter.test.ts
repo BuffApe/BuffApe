@@ -7,7 +7,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { runUpgrade, shellSteps, type UpgradeSteps, upgrade } from './commands/upgrade.ts';
 import { newScripts, OLD_SCRIPTS, OLD_TURBO } from './commands/upgrade-starter.ts';
 
-vi.mock('node:child_process', () => ({ spawnSync: vi.fn(() => ({ status: 0 })) }));
+vi.mock('node:child_process', async (original) => ({
+  ...(await original<typeof import('node:child_process')>()),
+  spawnSync: vi.fn(() => ({ status: 0 })),
+}));
 
 // A temporary product with the starter's files as an earlier release wrote them; the steps that
 // would install, migrate or test are stubs.

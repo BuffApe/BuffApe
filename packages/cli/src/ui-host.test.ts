@@ -31,6 +31,7 @@ import {
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { readAgentsFile } from './commands/agents-file.ts';
 import { brandFingerprint } from './commands/ui/brand-approval.ts';
+import { localViewer, startLocalViewer } from './commands/ui/local-viewer.ts';
 import { writeBrand } from './test/brand-fixture.ts';
 import { promptText } from './test/prompt-text.ts';
 
@@ -398,12 +399,16 @@ describe('the host signs in every API request', () => {
     );
     expect(user).not.toHaveBeenCalled();
     const local = await fixture(false);
-    for (const path of ['/api/state', '/api/studio']) {
+    // The studio names its local viewer by the repository's Git identity (SFX), read from its start.
+    startLocalViewer(local.root);
+    await localViewer(local.root, { name: 'x', role: 'owner', rights: 'all' }, { waitMs: 60_000 });
+    for (const [path, named] of [
+      ['/api/state', { name: 'This computer' }],
+      ['/api/studio', { name: 'Local Person', email: 'local@example.test' }],
+    ] as const) {
       const response = await local.call(path, undefined, { 'x-ape-token': 'run-token' });
       expect(response.status).toBe(200);
-      expect(await response.json()).toMatchObject({
-        viewer: { name: 'This computer', rights: 'all' },
-      });
+      expect(await response.json()).toMatchObject({ viewer: { ...named, rights: 'all' } });
     }
     expect(user).toHaveBeenCalledTimes(2);
   });

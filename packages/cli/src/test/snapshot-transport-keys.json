@@ -92,6 +92,7 @@
     },
     "versions": [],
     "viewer": {
+      "email": null,
       "name": null,
       "own": null,
       "rights": null,

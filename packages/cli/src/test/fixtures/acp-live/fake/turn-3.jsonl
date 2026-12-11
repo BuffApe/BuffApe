@@ -1,0 +1,14 @@
+{"at":"2026-12-10T13:35:52.856Z","dir":"out","message":{"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":1,"clientCapabilities":{},"clientInfo":{"name":"ape","version":"0.8.51"}}}}
+{"at":"2026-12-10T13:35:53.013Z","dir":"in","message":{"jsonrpc":"2.0","id":0,"result":{"protocolVersion":1,"agentCapabilities":{"loadSession":true,"sessionCapabilities":{"resume":{}}},"authMethods":[]}}}
+{"at":"2026-12-10T13:35:53.014Z","dir":"out","message":{"jsonrpc":"2.0","id":1,"method":"session/resume","params":{"sessionId":"fake-live-session","cwd":"<toy>","mcpServers":[]}}}
+{"at":"2026-12-10T13:35:53.015Z","dir":"in","message":{"jsonrpc":"2.0","id":1,"result":{"modes":{"currentModeId":"default","availableModes":[{"id":"default","name":"Ask first"},{"id":"yolo","name":"Never ask"}]}}}}
+{"at":"2026-12-10T13:35:53.015Z","dir":"out","message":{"jsonrpc":"2.0","id":2,"method":"session/set_mode","params":{"sessionId":"fake-live-session","modeId":"default"}}}
+{"at":"2026-12-10T13:35:53.016Z","dir":"in","message":{"jsonrpc":"2.0","id":2,"result":{}}}
+{"at":"2026-12-10T13:35:53.016Z","config":{"mode":"default","modeAsks":true,"model":null,"effort":null,"warnings":[]}}
+{"at":"2026-12-10T13:35:53.017Z","dir":"out","message":{"jsonrpc":"2.0","id":3,"method":"session/prompt","params":{"sessionId":"fake-live-session","prompt":[{"type":"text","text":"Count slowly from 1 to 200, one number per line."}]}}}
+{"at":"2026-12-10T13:35:53.018Z","dir":"in","message":{"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"fake-live-session","update":{"sessionUpdate":"agent_message_chunk","content":{"type":"text","text":"1\n"}}}}}
+{"at":"2026-12-10T13:35:53.033Z","dir":"out","message":{"jsonrpc":"2.0","method":"session/cancel","params":{"sessionId":"fake-live-session"}}}
+{"at":"2026-12-10T13:35:53.034Z","dir":"in","message":{"jsonrpc":"2.0","id":3,"result":{"stopReason":"cancelled"}}}
+{"at":"2026-12-10T13:35:53.561Z","config":{"mode":"default","modeAsks":true,"model":null,"effort":null,"warnings":[]}}
+{"at":"2026-12-10T13:35:53.561Z","fail":"cancelled"}
+{"at":"2026-12-10T13:35:53.562Z","closed":{"decisions":{"kept":0,"dropped":0},"config":{"kept":1,"dropped":0},"errors":{"kept":0,"dropped":0},"notes":{"kept":0,"dropped":0},"usage":0}}

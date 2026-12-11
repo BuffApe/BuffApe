@@ -2,24 +2,20 @@
 // agents build in development only; the product's own AI runs through the `ai` module. So the
 // Claude Agent SDK, which carries Claude Code's binary as the engine of the `claude-agent` runtime
 // (offering it no built-in tool), is the product's and passes; Claude Code's own package does not.
+import { AGENT_TABLE, type AgentTableRow } from '@buffcore/contracts/workbench';
 
-/** Coding agents' packages, found anywhere in the image (npm's global folder, pnpm's store). */
-export const AGENT_PACKAGES = [
-  '@anthropic-ai/claude-code',
-  '@openai/codex',
-  'opencode-ai',
-  '@google/gemini-cli',
-];
+const ROWS: readonly AgentTableRow[] = AGENT_TABLE;
 
 /**
- * Commands no running product needs, on the image's PATH: the agents', and development tools
- * that fetch or change code (git, package managers) or check it (tests, types, lint).
+ * Coding agents' packages, found anywhere in the image (npm's global folder, pnpm's store): every
+ * agent table row's npm package, so a new row is refused here with no edit.
  */
-export const DEV_COMMANDS = [
-  'claude',
-  'codex',
-  'opencode',
-  'gemini',
+export const AGENT_PACKAGES = [
+  ...new Set(ROWS.flatMap((row) => (row.package ? [row.package] : []))),
+];
+
+/** Development tools that fetch or change code (git, package managers) or check it (tests, types, lint). */
+const TOOL_COMMANDS = [
   'git',
   'npm',
   'npx',
@@ -30,6 +26,17 @@ export const DEV_COMMANDS = [
   'vitest',
   'biome',
   'playwright',
+];
+
+/** Agent commands kept refused that no table row names: Cursor's own CLI (host, 9 Dec). */
+const EXTRA_AGENT_COMMANDS = ['cursor-agent'];
+
+/**
+ * Commands no running product needs, on the image's PATH: every agent table row's command, the
+ * extra agent names, and the development tools.
+ */
+export const DEV_COMMANDS = [
+  ...new Set([...ROWS.map((row) => row.bin), ...EXTRA_AGENT_COMMANDS, ...TOOL_COMMANDS]),
 ];
 
 /**

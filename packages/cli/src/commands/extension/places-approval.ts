@@ -1,4 +1,3 @@
-import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -11,6 +10,8 @@ import {
 } from '@buffcore/contracts/approvals';
 import { z } from 'zod';
 import { ApprovalRefusal, approvalRule, ruleT, signApproval } from '../approval-rules.ts';
+import { hostGitSync } from '../safe-git.ts';
+import { noteStudioWrite } from '../ui/chat/acp-hold.ts';
 import { savePathReason } from '../ui/save-paths.ts';
 import { type Grants, readGrants } from './grants.ts';
 import { t } from './places-messages.ts';
@@ -25,13 +26,7 @@ export interface HeldPlace extends Place {
   commit: string;
 }
 export const fingerprint = (place: Place) => `${place.extension}@${place.host}`;
-export const placesGit = (root: string, args: string[]) =>
-  execFileSync('git', args, {
-    cwd: root,
-    encoding: 'utf8',
-    stdio: 'pipe',
-    windowsHide: true,
-  }).trim();
+export const placesGit = (root: string, args: string[]) => hostGitSync(root, args).trim();
 export function localSigner(root: string): string {
   try {
     return placesGit(root, ['config', '--get', 'user.email']);
@@ -252,7 +247,9 @@ function writePlaces(root: string, record: { approvals: Approval[] }): void {
   mkdirSync(join(root, 'plan'), { recursive: true });
   const temporary = `${file}.${randomUUID()}.tmp`;
   try {
-    writeFileSync(temporary, placesText(record));
+    const text = placesText(record);
+    writeFileSync(temporary, text);
+    noteStudioWrite(file, text);
     renameSync(temporary, file);
   } finally {
     rmSync(temporary, { force: true });

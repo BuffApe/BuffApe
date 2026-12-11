@@ -52,14 +52,5 @@
   "studio.start.icon.wrongSize": "아이콘은 정확히 1024×1024픽셀이어야 해요. 이 파일: {width, number}×{height, number}.",
   "studio.start.not.title": "이 프로젝트가 아닌 것",
   "studio.start.not.lead": "{name}이(가) 하지 않을 것들이에요. 에이전트는 이 줄을 인용하고, 아이디어가 맞지 않으면 물어봐요. 바꿀 수 있는 사람은 나뿐이에요.",
-  "studio.start.not.empty": "아직 없어요. 절대 원하지 않는 것을 한 줄씩 추가하세요.",
-  "studio.start.not.field": "한 줄 추가",
-  "studio.start.not.add": "추가",
-  "studio.start.not.request": "plan/not-this.md에 이 줄을 추가해 주세요: {line}",
-  "studio.start.not.edit": "수정",
-  "studio.start.not.editAbout": "수정: {line}",
-  "studio.start.not.editField": "고친 줄",
-  "studio.start.not.editSend": "변경 요청",
-  "studio.start.not.editRequest": "plan/not-this.md에서 “{line}” 줄을 다음으로 바꿔 주세요: {to}",
-  "studio.start.not.note": "요청하면 에이전트가 파일을 바꾸고, 저장하면 남아요."
+  "studio.start.not.empty": "아직 없어요."
 }

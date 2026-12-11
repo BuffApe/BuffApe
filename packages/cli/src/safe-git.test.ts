@@ -23,7 +23,7 @@ import { catchUpOne } from './commands/ui/catch-up.ts';
 describe('safe-git.ts', () => {
   it('turns off hooks, fsmonitor, signing and the rest before the command', () => {
     const args = hostGitArgs(['status']);
-    expect(args[0]).toBe('--no-optional-locks');
+    expect(args).toContain('--no-optional-locks');
     expect(args.at(-1)).toBe('status');
     for (const setting of [
       `core.hooksPath=${NOWHERE}`,
@@ -58,7 +58,13 @@ describe('safe-git.ts', () => {
         Object.keys(env)
           .filter((key) => /^GIT_/i.test(key))
           .sort(),
-      ).toEqual(['GIT_AUTHOR_NAME', 'GIT_NO_REPLACE_OBJECTS', 'GIT_TERMINAL_PROMPT']);
+      ).toEqual([
+        ...['GIT_ALLOW_PROTOCOL', 'GIT_AUTHOR_NAME', 'GIT_CONFIG_GLOBAL', 'GIT_CONFIG_NOSYSTEM'],
+        ...['GIT_EDITOR', 'GIT_NO_LAZY_FETCH', 'GIT_NO_REPLACE_OBJECTS', 'GIT_PAGER'],
+        ...['GIT_SEQUENCE_EDITOR', 'GIT_TERMINAL_PROMPT'],
+      ]);
+      // git-safety.ts's own global config, never the one inherited.
+      expect(env.GIT_CONFIG_GLOBAL).not.toBe('/elsewhere/config');
       expect(env.PATH ?? env.Path).toBeTruthy();
     } finally {
       for (const key of Object.keys(process.env)) if (!(key in saved)) delete process.env[key];

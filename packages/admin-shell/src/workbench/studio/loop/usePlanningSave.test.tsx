@@ -94,7 +94,9 @@ describe.each(['en', 'es'])('planning save ownership (%s)', (locale) => {
       'disabled',
       false,
     );
-    expect(screen.getByText(t('studio.loop.planning.save.clean'))).toBeTruthy();
+    // Saved: no save on the card, only the quiet mark in the header.
+    expect(screen.queryByText(t('studio.one.save.title'))).toBeNull();
+    expect(screen.getByText(t('studio.loop.brief.saved'))).toBeTruthy();
   });
 
   it('keeps Brief unsaved after a partial save leaves its own file, through polling', async () => {

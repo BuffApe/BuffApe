@@ -6,10 +6,9 @@
  * studio's hook (limits-hook.ts) runs this before each tool call; the permission mode never
  * decides them. Plain Node only: the hook runs it without the CLI.
  */
-import { relative, resolve } from 'node:path';
-import { folderWrite } from './approval-folders.ts';
+import { MOVES_FOLDER } from './approval-folders.ts';
 import { approvalText } from './approval-text.ts';
-import { approvalWrite } from './approval-writes.ts';
+import { programAt } from './approval-writes.ts';
 import {
   commandParts,
   ESCAPE,
@@ -20,23 +19,17 @@ import {
   type Unsure,
 } from './command-parts.ts';
 import { EXPRESSIONS, wrappedScripts } from './command-wrappers.ts';
-import {
-  commitText,
-  commitWords,
-  designAutopilot,
-  designWork,
-  type Turn,
-} from './commit-limits.ts';
+import { commitText, designAutopilot, designWork, type Turn } from './commit-limits.ts';
 import { designDelete } from './design-deletes.ts';
-import { subcommand, subcommandAt } from './git-words.ts';
 import { mentionedLimit } from './limit-mentions.ts';
 import { patternReach } from './limit-patterns.ts';
 import { limitReason, limitText } from './limit-text.ts';
-import { publishLimit } from './publish-limits.ts';
-import { holdsSecrets } from './secret-folders.ts';
+import { PRODUCTION, secretPath, wordsLimit } from './limit-words.ts';
+import { sedPathWords } from './sed-scripts.ts';
 import { readsStdin } from './stdin-shells.ts';
 
 export { limitReason, limitText, refusalLimit } from './limit-text.ts';
+export { secretPath } from './limit-words.ts';
 
 /** The limits a call is refused for at every level; a person can never allow them. */
 export type RefusedKind =
@@ -68,10 +61,6 @@ const SHELLS = new Map<string, Shell>([
   ['Bash', 'bash'],
   ['PowerShell', 'powershell'],
 ]);
-const DOWNLOADS =
-  /(?:^|[\s"'`=\\/])(?:curl|wget2?|aria2c|iwr|irm|invoke-webrequest|invoke-restmethod|start-bitstransfer)(?:\.exe)?(?=$|[\s"'`])/i;
-const PRODUCTION =
-  /(?:^|[\\/\s"'=])\.env\.(?:production|prod|staging)(?:\.[\w.-]*)?(?=$|[\s"'<>])/i;
 /** How deep a shell inside a shell is still read: deeper ones are not ordinary commands. */
 const DEPTH = 4;
 /**
@@ -87,6 +76,8 @@ const WRAPPED_CAP = 32;
 interface Check extends Reading {
   cwd: string;
   turn?: Turn;
+  /** A `cd` (or `pushd`, `Set-Location`) ran in an earlier part: the shell's folder is unknown. */
+  moved?: boolean;
   until: number;
   seen: Set<string>;
 }
@@ -100,69 +91,22 @@ const fileFields = (tool: string) => [
 ];
 
 /**
- * A path that names a folder of sign-ins or keys. Only the part below the folder it shares with
- * the turn's folder counts, so a product kept under such a folder still works.
- */
-export function secretPath(path: string, cwd: string): boolean {
-  const home = process.env.HOME || process.env.USERPROFILE || '';
-  const expanded = path.replace(/^~(?=$|[\\/])/, home);
-  // Below the common folder only: from a sibling, `../../.ssh` still names `.ssh`.
-  return holdsSecrets(relative(cwd, resolve(cwd, expanded)));
-}
-
-/** A word worth reading as a path: it has a separator, or starts like a hidden or home folder. */
-const pathLike = (word: string) => /[\\/]/.test(word) || /^[.~]/.test(word);
-
-/** A commit's or tag's message is words, not a command or a path: `git commit -m "…"`. */
-function withoutMessages(words: string[]): string[] {
-  const git = words.findIndex((word) => programName(word) === 'git');
-  const sub = git < 0 ? undefined : subcommandAt(words, git + 1);
-  if (sub?.name !== 'commit' && sub?.name !== 'tag') return words;
-  const at = sub.at;
-  return words.filter(
-    (_, index) => index <= at || !/^(?:-[A-Za-z]*m|--message)$/.test(words[index - 1] ?? ''),
-  );
-}
-
-function wordsLimit(words: string[], cwd: string, turn?: Turn): Omit<Limit, 'part'> | undefined {
-  const names = words.map(programName);
-  const checked = withoutMessages(words);
-  if (checked.some((word) => pathLike(word) && secretPath(word, cwd)))
-    return { decision: 'deny', kind: 'secrets' };
-  if (checked.some((word) => PRODUCTION.test(word))) return { decision: 'deny', kind: 'settings' };
-  const git = names.indexOf('git');
-  // `git send-pack` is the plumbing under `git push`.
-  const sub = git >= 0 ? subcommand(words, git + 1) : undefined;
-  // `git subtree push` pushes too.
-  const subtreePush =
-    sub === 'subtree' && subcommand(words, words.indexOf('subtree', git) + 1) === 'push';
-  if (sub === 'push' || sub === 'send-pack' || subtreePush)
-    return { decision: 'deny', kind: 'push' };
-  const ape = names.indexOf('ape');
-  if (ape >= 0) {
-    const next = subcommand(words, ape + 1);
-    const server = next === 'server' && subcommand(words, words.indexOf('server', ape) + 1);
-    if (next === 'deploy' || server === 'deploy') return { decision: 'deny', kind: 'deploy' };
-  }
-  const published = publishLimit(checked);
-  if (published) return { decision: 'deny', kind: published };
-  if (approvalWrite(checked, cwd) || (designWork(turn) && folderWrite(checked, cwd)))
-    return { decision: 'deny', kind: 'approval' };
-  if (designAutopilot(turn) && commitWords(words)) return { decision: 'deny', kind: 'commit' };
-  if (checked.some((word) => DOWNLOADS.test(word))) return { decision: 'ask', kind: 'download' };
-  // `certutil -urlcache` fetches a URL; its other uses read local files.
-  if (names.includes('certutil') && words.some((word) => /^[-/]urlcache$/i.test(word)))
-    return { decision: 'ask', kind: 'download' };
-}
-
-/**
  * One part's limits: its words as written (a Windows path keeps its backslashes) and with the
  * shell's escapes read (`git p\ush` is `git push`), and every script it hands to another shell.
  */
 function partLimits(part: string, check: Check, shell: Shell, depth: number): Limit[] {
   const raw = partWords(part);
   const plain = partWords(part, ESCAPE[shell]);
-  const own = wordsLimit(raw, check.cwd, check.turn) ?? wordsLimit(plain, check.cwd, check.turn);
+  // A sed word's quoted glob characters can't stand for a folder (sed-scripts.ts).
+  const paths = (words: string[], escaper?: string) =>
+    shell === 'bash' ? sedPathWords(part, words, programAt(words), escaper) : words;
+  const { cwd, turn, moved } = check;
+  // Both readings, a refusal before a question.
+  const both = [paths(raw), paths(plain, ESCAPE[shell])].map((w) =>
+    wordsLimit(w, cwd, turn, moved),
+  );
+  const own = both.find((limit) => limit?.decision === 'deny') ?? both.find(Boolean);
+  if (MOVES_FOLDER.has(programName(plain[programAt(plain)] ?? ''))) check.moved = true;
   if (readsStdin(plain)) check.unsure ??= 'stdin';
   if (plain.some((word) => EXPRESSIONS.has(programName(word)))) check.unsure ??= 'expression';
   const wrapped = depth < DEPTH ? wrappedScripts(plain, WRAPPED_CAP) : [];
@@ -274,6 +218,7 @@ export function hookAnswer(
   text: string,
   work: string,
   level = '',
+  root = '',
 ): { decision: 'allow' | 'deny' | 'ask'; reason: string } | undefined {
   let call: { tool_name?: unknown; tool_input?: unknown; cwd?: unknown };
   try {
@@ -283,7 +228,11 @@ export function hookAnswer(
   }
   const tool = typeof call.tool_name === 'string' ? call.tool_name : '';
   const cwd = typeof call.cwd === 'string' && call.cwd ? call.cwd : process.cwd();
-  const limit = crossedLimit(tool, call.tool_input, cwd, { work, level });
+  const limit = crossedLimit(tool, call.tool_input, cwd, {
+    work,
+    level,
+    ...(root ? { root } : {}),
+  });
   if (limit) return { decision: limit.decision, reason: limitReason(limit) };
   const command = (call.tool_input as { command?: unknown } | undefined)?.command;
   if (work === 'design' && SHELLS.has(tool) && typeof command === 'string')

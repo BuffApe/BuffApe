@@ -1,6 +1,7 @@
 // Step 4, the journeys per role: each step tied to a screen and to what it does to the data. The
 // prototype plays them, and later they run as end-to-end tests.
 import { useLocale, useT } from '@buffcore/i18n/react';
+import type { ReactNode } from 'react';
 import { Banner } from '../../../components/Banner.tsx';
 import { Page } from '../../../components/Page.tsx';
 import { Panel } from '../../../components/Panel.tsx';
@@ -8,9 +9,10 @@ import { EmptyState } from '../../../components/states.tsx';
 import { Tabs } from '../../../components/Tabs.tsx';
 import { Place } from '../frame/Place.tsx';
 import { Journeys } from './JourneyPanels.tsx';
+import { DocHeading, SavedMark, StepSlot } from './one/StepParts.tsx';
 import { PlanningChoice as ChoiceCard } from './PlanningChoice.tsx';
 import { ReasonButton } from './ReasonButton.tsx';
-import { type StepDraft, StepNotes } from './SaveStep.tsx';
+import type { StepDraft } from './SaveStep.tsx';
 import type { JourneyRole, LoopSample } from './types.ts';
 
 type Role = Omit<JourneyRole, 'where'> & { where: string };
@@ -64,6 +66,8 @@ interface JourneysPageProps {
   onStart?: (label: string) => void;
   /** (BC-D41): the step's save, why its next waits, its turn still writing. */
   draft?: StepDraft;
+  /** The step's "Your turn" card; drawn without one, the page shows only the step's own. */
+  card?: ReactNode;
 }
 
 export function JourneysPage({
@@ -75,9 +79,9 @@ export function JourneysPage({
   onAction,
   onStart,
   draft,
+  card,
 }: JourneysPageProps) {
   const t = useT();
-  const label = t('studio.loop.journeys.next');
   const roles = sample.journeys;
   const count = roles.reduce((n, r) => n + r.journeys.length, 0);
   return (
@@ -89,12 +93,18 @@ export function JourneysPage({
           : t('studio.loop.journeys.title', { count, roles: roles.length })
       }
       sub={t('studio.loop.journeys.lead')}
-      actions={
-        <ReasonButton size="sm" why={draft?.why} disabled={!onNext} onClick={() => onNext?.(label)}>
-          {label}
-        </ReasonButton>
-      }
+      actions={<SavedMark saved={draft?.save?.state === 'saved'} />}
     >
+      <StepSlot
+        card={card}
+        shown={count > 0}
+        step="journeys"
+        agent={sample.product.agent.name}
+        draft={draft}
+        why={draft?.why}
+        onNext={onNext}
+      />
+      {count > 0 && <DocHeading step="journeys" />}
       <JourneysBody
         sample={sample}
         draft={draft}
@@ -108,7 +118,7 @@ export function JourneysPage({
   );
 }
 
-type BodyProps = Omit<Parameters<typeof JourneysPage>[0], 'onNext'>;
+type BodyProps = Omit<Parameters<typeof JourneysPage>[0], 'onNext' | 'card'>;
 function JourneysBody({ sample, draft, role, onRole, onPlay, onAction, onStart }: BodyProps) {
   const t = useT();
   const { locale } = useLocale();
@@ -117,7 +127,6 @@ function JourneysBody({ sample, draft, role, onRole, onPlay, onAction, onStart }
   const first = roles.find((item) => item.role === role) ?? roles[0];
   return (
     <>
-      {draft && <StepNotes draft={draft} agent={sample.product.agent.name} />}
       {sample.choices && (
         <ChoiceCard
           onAction={onAction}

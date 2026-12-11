@@ -23,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 import type { Command } from 'commander';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { isProductSkill } from './bundled.ts';
+import { copyProblems } from './commands/check-skills.ts';
 import { create } from './commands/create.ts';
 import { MCP_TOOLS } from './commands/mcp.ts';
 import { descriptionOf, LIST_END, LIST_START, skillPath } from './commands/skills-list.ts';
@@ -339,6 +340,13 @@ describe('the skills a product gets', () => {
     const given = readdirSync(join(root, '.claude', 'skills')).sort();
     expect(given).toEqual(readdirSync(skillsDir).filter(isProductSkill).sort());
     expect(listProblems(root)).toEqual([]);
+    // A byte-equal copy of each in .agents/skills, for the agents that load that folder.
+    expect(readdirSync(join(root, '.agents', 'skills')).sort()).toEqual(given);
+    for (const name of given)
+      expect(readFileSync(join(root, '.agents', 'skills', name, 'SKILL.md'))).toEqual(
+        readFileSync(join(root, '.claude', 'skills', name, 'SKILL.md')),
+      );
+    expect(copyProblems(root)).toEqual([]);
   }, 30_000);
 
   it('are checked: a skill missing from the list, an entry with no skill and a wrong path are found', async () => {

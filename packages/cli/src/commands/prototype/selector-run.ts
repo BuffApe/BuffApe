@@ -3,6 +3,7 @@
 // full run (`--full` or a shared change) skips it, and records the selector's misses for later turns.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { agentName } from '../agent-names.ts';
 import { parseAgentsFile } from '../agents-file.ts';
 import { hostGitBytes } from '../safe-git.ts';
 import { freshEnvironment } from '../ui/chat/fresh-codex.ts';
@@ -16,7 +17,7 @@ import { findMisses, readMisses, recordMisses } from './selector-misses.ts';
 import type { SelectorInput } from './selector-prompt.ts';
 import type { SnapshotOptions } from './snapshot.ts';
 import { findAncestor } from './snapshot-ancestor.ts';
-import { drawnLooks, lookName } from './snapshot-matrix.ts';
+import { allLooks, drawnLooks, lookName } from './snapshot-matrix.ts';
 
 /** How a snapshot run asks the selector: the CLI's real turns, or a test's fake. */
 export type Selector = (folder: string, input: SelectorInput) => Promise<SelectorRecord>;
@@ -82,7 +83,7 @@ export async function selectForRun(options: SnapshotOptions, run: Run): Promise<
       diff: options.root ? diffSince(options.root, base) : '',
       scenes: options.scenes.scenes.map(({ key, surface, view }) => ({ key, surface, view })),
       floor,
-      looks: drawnLooks({ ...run, matrix: 'full' }).map(lookName),
+      looks: allLooks(run).map(lookName),
       misses: readMisses(options.dir),
     };
     record = await options
@@ -98,7 +99,7 @@ export async function selectForRun(options: SnapshotOptions, run: Run): Promise<
       t('prototype.selectorSkipped', {
         why: t(`prototype.selector.${record.skipped}`, {
           seconds: SELECTOR_SECONDS,
-          agent: record.agent,
+          agent: agentName(record.agent ?? ''),
           file: record.file,
         }),
       }),

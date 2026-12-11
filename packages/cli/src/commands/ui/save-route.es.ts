@@ -40,8 +40,6 @@ export const es = {
   'ui.save.done': 'Guardado: {files}.',
   'ui.save.staged':
     'Siguen preparados (un commit desde una terminal aplicaría estos cambios, incluida cualquier eliminación): {files}{count, plural, =0 {} other { y # más}}.',
-  'ui.save.other':
-    '{count, plural, one {No se guardó otro # archivo modificado} other {No se guardaron otros # archivos modificados}}: {files}.',
   'ui.save.index':
     'El commit {commit} existe, pero no se pudo actualizar el índice. Cierra cualquier otra operación de Git; elimina .git/index.lock solo si quedó abandonado y, en la carpeta del producto, ejecuta git reset HEAD -- con estas rutas: {files}.',
   'ui.save.indexUnread':
@@ -52,6 +50,8 @@ export const es = {
   'ui.save.hooksEdited':
     'El guardado se detuvo antes de ejecutar ningún hook: estos archivos de la carpeta de hooks difieren del último commit: {files}. Confírmalos o descártalos y vuelve a guardar. No se creó ningún commit.',
   'ui.save.hooksMore': '{count, number} más',
+  'ui.save.gitBusy':
+    'Git está ocupado: el turno de un agente cambió los ajustes de git, y la revisión tras el turno los restaurará. No se guardó nada; guarda de nuevo cuando termine el turno.',
   'ui.save.busy': 'Hay otro guardado en curso. Espera a que termine.',
   'ui.save.gitVersion': 'Guardar desde el estudio requiere Git 2.36 o posterior.',
   'ui.save.mainMoved':

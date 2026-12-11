@@ -16,10 +16,15 @@ import { isPlanning } from './permissions.ts';
 import { writtenFiles } from './turn-scenes.ts';
 
 const messages = createI18n({ catalogs: [{ en, es }] });
-const t = (key: string, values?: Record<string, unknown>) =>
+/** The words in the person's language when known (en or es), else the studio's own. */
+export const freshWords = (
+  locale: string | undefined,
+  key: string,
+  values?: Record<string, unknown>,
+) =>
   messages.t(
     matchLocale(
-      (process.env.LC_ALL || process.env.LC_MESSAGES || process.env.LANG || 'en')
+      (locale || process.env.LC_ALL || process.env.LC_MESSAGES || process.env.LANG || 'en')
         .replace('_', '-')
         .split('.')[0],
       messages.locales,
@@ -27,6 +32,7 @@ const t = (key: string, values?: Record<string, unknown>) =>
     key,
     values,
   );
+const t = (key: string, values?: Record<string, unknown>) => freshWords(undefined, key, values);
 
 /** A review step whose turn just wrote one of its own files, by the turn's own edit calls. */
 export function reviewStepOf(chat: Chat, firstMessage: number): ReviewStep | undefined {
@@ -35,6 +41,14 @@ export function reviewStepOf(chat: Chat, firstMessage: number): ReviewStep | und
   const written = [...writtenFiles(chat, firstMessage)];
   return written.some((file) => stepOwnsFile(step, file)) ? step : undefined;
 }
+
+/** A chat whose turns get the review: the step's own planning chat, with Claude Code. */
+export const reviewedChat = (chat: Chat, step: ReviewStep): boolean =>
+  chat.page === step &&
+  chat.title === step &&
+  !chat.change &&
+  isPlanning(chat.work) &&
+  chat.agent === 'claude';
 
 /** The step's last recorded model and effort, as its own turn asked for them. */
 export function stepChoice(chat: Chat) {
@@ -96,6 +110,9 @@ export function critiqueText(text: string): string | undefined {
     return;
   return `${body.slice(0, 200_000)}\n`;
 }
+
+/** The fresh turns' words for the studio's own answers, such as a route's refusal. */
+export const freshText = t;
 
 /** Why a fresh turn's answer was dropped: the secret file it quoted, never the value. */
 export const secretNote = (file: string) => t('fresh.secret', { file });

@@ -14,7 +14,8 @@ import { bodyText, captionText } from '../../../components/styles.ts';
 import { Tabs } from '../../../components/Tabs.tsx';
 import { useMachine } from '../frame/machine.ts';
 import { Place } from '../frame/Place.tsx';
-import { AgentList } from './AgentList.tsx';
+import type { SetupNeed } from './AgentAvailabilityView.tsx';
+import { InstalledAgents } from './AgentList.tsx';
 import { AgentPolicies } from './AgentPolicies.tsx';
 import { Path } from './parts.tsx';
 import { ReviewSetting, type ReviewSettingProps } from './ReviewSetting.tsx';
@@ -43,7 +44,9 @@ function notYet(a: AgentRow, name: string, t: T) {
       ? 'studio.loop.agents.notFoundFirst'
       : a.state === 'soon'
         ? 'studio.loop.agents.soonFirst'
-        : 'studio.loop.agents.setupFirst',
+        : a.state === 'signin'
+          ? 'studio.loop.agents.signFirst'
+          : 'studio.loop.agents.setupFirst',
     { name },
   );
 }
@@ -51,6 +54,7 @@ function notYet(a: AgentRow, name: string, t: T) {
 function roleOptions(role: RoleRow, sample: AgentsSample, t: T) {
   const def = sample.agents.find((a) => a.job === 'default');
   const planning = role.id === 'planning' && !sample.contained;
+  // The three direct agents and the added ones, as listed above.
   const usable = sample.agents.filter((a) => open(a) && (!planning || a.id === 'claude'));
   const inherit = !!def && open(def) && (!planning || usable.some((a) => a.id === def.id));
   const saved = sample.agents.find((a) => a.id === role.who && !open(a));
@@ -96,6 +100,7 @@ function RoleChoice({
       label={t(`studio.loop.role.${role.id}`)}
       labelHidden
       size="sm"
+      style={{ minInlineSize: '14rem' }}
       value={role.who ?? ''}
       help={chosen && !open(chosen) ? t('studio.loop.agents.setupKept') : undefined}
       onChange={(agent) => {
@@ -163,8 +168,6 @@ function RoleLine({
   );
 }
 
-const help = { ...captionText, fontWeight: 'var(--weight-regular)' } as const;
-
 /** Who does what: a job each, validation by a different agent, the default taking over. */
 function Setup({
   sample,
@@ -199,34 +202,6 @@ function Setup({
   );
 }
 
-function InstalledAgents({
-  sample,
-  onSet,
-  onAction,
-  onHelp,
-}: {
-  sample: AgentsSample;
-  onSet?: OnSet;
-  onAction?: (action: string) => void;
-  onHelp?: (agent: string, state: 'signin' | 'missing') => void;
-}) {
-  const t = useT();
-  const machine = useMachine(sample.product);
-  return (
-    <Panel title={t('studio.loop.agents.on', { where: machine.short })}>
-      <AgentList
-        onHelp={onHelp}
-        onAction={onAction}
-        agents={sample.agents}
-        actions
-        onSet={onSet}
-        contained={sample.contained}
-      />
-      <p style={{ ...help, margin: 0 }}>{t('studio.loop.agents.own', { where: machine.short })}</p>
-    </Panel>
-  );
-}
-
 export function AgentsPage({
   sample,
   top,
@@ -234,17 +209,23 @@ export function AgentsPage({
   onTab,
   onAction,
   onHelp,
+  onAdd,
   onChoose,
   review,
+  reset,
 }: {
   sample: AgentsSample;
+  /** The jobs a removed agent held, now back with the default. */
+  reset?: readonly Work[];
   /** The fresh look before Save, with the other agent settings. */
   review?: ReviewSettingProps;
   onTab?: (tab: string) => void;
   top?: ReactNode;
   onSet?: OnSet;
   onChoose?: () => void;
-  onHelp?: (agent: string, state: 'signin' | 'missing') => void;
+  onHelp?: (agent: string, state: SetupNeed) => void;
+  /** Add an agent (one that asks unreliably after its warning), or remove one. */
+  onAdd?: (agent: AgentId, on: boolean) => void;
 } & { onAction?: (action: string) => void }) {
   const t = useT();
   const machine = useMachine(sample.product);
@@ -271,7 +252,14 @@ export function AgentsPage({
       {top}
       {onTab && tabs(undefined)}
       <Place id="tabs:agents" />
-      <InstalledAgents sample={sample} onSet={onSet} onAction={onAction} onHelp={onHelp} />
+      <InstalledAgents
+        sample={sample}
+        onSet={onSet}
+        onAction={onAction}
+        onHelp={onHelp}
+        onAdd={onAdd}
+        reset={reset}
+      />
       <Setup sample={sample} onSet={onSet} onChoose={onChoose} review={review} />
       <Place id="agents.end" />
     </Page>

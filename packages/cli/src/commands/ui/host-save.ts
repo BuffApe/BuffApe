@@ -6,8 +6,10 @@ import { dirname, join } from 'node:path';
 import { type Viewer, viewerSchema } from '@buffcore/contracts/workbench';
 import { createI18n } from '@buffcore/i18n';
 import { z } from 'zod';
+import { checkHeld } from '../git-safety.ts';
 import { VersionRefusal } from '../prototype/versions.ts';
 import { gitBinary, hostGitArgs, hostGitEnv } from '../safe-git.ts';
+import { noteStudioWrite } from './chat/acp-hold.ts';
 import type { UiIdentity } from './host.ts';
 import { hostCall } from './host-call.ts';
 import { en } from './host-save.en.ts';
@@ -101,6 +103,7 @@ async function fileHash(root: string, path: string) {
  */
 const gitBytes = (cwd: string, args: string[], env?: Record<string, string>) =>
   new Promise<Buffer>((resolve, reject) => {
+    checkHeld(cwd); // not while an agent's turn has git's settings changed (git-hold.ts)
     const child = execFile(
       gitBinary(),
       hostGitArgs(args),
@@ -265,6 +268,7 @@ export async function publishSave(
   if (unsafe) throw new VersionRefusal(unsafe);
   beforePublish?.();
   await mkdir(dirname(join(root, path)), { recursive: true });
+  noteStudioWrite(join(root, path), content);
   await writeFile(join(root, path), content);
   return authorized;
 }

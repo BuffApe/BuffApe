@@ -2,7 +2,7 @@ import { useT } from '@buffcore/i18n/react';
 import { Button } from '../../../components/Button.tsx';
 import { captionText } from '../../../components/styles.ts';
 import { ReviewedSaveView } from './ReviewedSave.tsx';
-import { FileNames } from './SaveStep.tsx';
+import { FileNames } from './ReviewedSaveFiles.tsx';
 import type { RecordResult } from './usePrototypeRecord.ts';
 
 export function RecordFeedback({ result }: { result?: RecordResult }) {

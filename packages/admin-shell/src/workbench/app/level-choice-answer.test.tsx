@@ -240,8 +240,8 @@ describe.each(['en', 'es'])('%s: the answer of the last level save', (locale) =>
       expect(reason(dialog)).toBe('index');
       // FU36 fix 12: the cue is about the last save, never "saved" beside a level main does not hold.
       const cue = {
-        en: 'Lead · last save had a warning',
-        es: 'Tú lideras · el último guardado tuvo una advertencia',
+        en: 'Lead · saved with a note',
+        es: 'Tú lideras · guardado con una nota',
       }[locale];
       expect(cue).toBe(t('studio.level.bar.partial', { level: t('studio.frame.level.lead') }));
       expect(screen.getByRole('button', { name: named(cue as string) })).toBeTruthy();

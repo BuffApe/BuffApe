@@ -11,7 +11,6 @@ import { LoopLocale, loopFacts } from '../../app/test/loop-fixture.tsx';
 import { studioCatalog } from '../i18n/index.ts';
 import { AgentsPage } from './AgentsPage.tsx';
 import { CritiqueNote } from './CritiqueNote.tsx';
-import { StepNotes } from './SaveStep.tsx';
 
 const at = '2026-12-01T12:00:00.000Z';
 const words = (locale: string) =>
@@ -24,106 +23,114 @@ const review = (state: FreshReview['state'], texts: string[] = []): FreshReview 
   findings: texts.map((text, i) => ({ id: `finding-${i}`, text })),
 });
 
-describe('A fresh look before you save', () => {
-  it.each(['en', 'es'])('%s: Save stays enabled while the review still runs', (locale) => {
-    const t = words(locale);
-    const onSave = vi.fn();
-    render(
-      <LoopLocale locale={locale}>
-        <StepNotes
-          agent="Claude Code"
-          draft={{
-            save: { state: 'unsaved', files: ['plan/journeys.md'], branch: 'main' },
-            onSave,
-            fresh: { review: review('running'), agent: 'Claude Code' },
-          }}
-        />
-      </LoopLocale>,
-    );
-    expect(screen.getByText(t('studio.fresh.title'))).toBeTruthy();
-    expect(screen.getByText(t('studio.fresh.running'))).toBeTruthy();
-    const save = screen.getByRole('button', { name: t('studio.loop.planning.save.button') });
-    expect(save).toHaveProperty('disabled', false);
-    fireEvent.click(save);
-    expect(onSave).toHaveBeenCalledOnce();
-  });
+function freshFake(current: () => FreshReview) {
+  const answers = vi.fn(
+    async (
+      _step: string,
+      _ids: readonly string[],
+      _answer: 'take' | 'leave',
+    ): Promise<true | string> => true,
+  );
+  const again = vi.fn(async (): Promise<true | string> => true);
+  const actions = studioActions(vi.fn(async () => undefined));
+  actions.fresh = {
+    read: vi.fn(async () => ({ review: current() })),
+    answers,
+    again,
+    setting: vi.fn(),
+  };
+  return { actions, answers, again };
+}
 
-  it('shows nothing for a review that failed', () => {
+describe('the second look, in the step’s card', () => {
+  it('Fix sends the ticked findings as one message whose turn starts no new look, then answers them', async () => {
     const t = words('en');
-    render(
-      <LoopLocale>
-        <StepNotes
-          agent="Claude Code"
-          draft={{ fresh: { review: review('failed'), agent: 'Claude Code' } }}
-        />
-      </LoopLocale>,
+    const fake = freshFake(() =>
+      review('done', ['Add the failure path.', 'Name who pays.', 'Drop the extra role.']),
     );
-    expect(screen.queryByText(t('studio.fresh.title'))).toBeNull();
-  });
-
-  it('Take sends the finding to the step’s chat, then shows it taken; Leave hides one', async () => {
-    const t = words('en');
-    const state = loopFacts();
-    let current = review('done', ['Add the failure path.', 'Name who pays.']);
-    const answer = vi.fn(async (_step: string, id: string, choice: 'take' | 'leave') => {
-      current = {
-        ...current,
-        findings: current.findings.map((f) =>
-          f.id === id ? { ...f, answer: choice === 'take' ? 'taken' : 'left' } : f,
-        ),
-      };
-      return true;
-    });
-    const actions = studioActions(vi.fn(async () => undefined));
-    actions.fresh = {
-      read: vi.fn(async () => ({ review: current })),
-      answer,
-      setting: vi.fn(),
-    };
     const onStep = vi.fn(async () => true);
     render(
       <LoopLocale>
-        <StudioPages state={state} page="journeys" actions={actions} onStep={onStep} />
+        <StudioPages state={loopFacts()} page="journeys" actions={fake.actions} onStep={onStep} />
       </LoopLocale>,
     );
-    expect(await screen.findByText('Add the failure path.')).toBeTruthy();
-    fireEvent.click(screen.getAllByRole('button', { name: t('studio.fresh.take') })[0] as Element);
+    expect(await screen.findByText(t('studio.one.look.title', { count: 3 }))).toBeTruthy();
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Name who pays.' }));
+    fireEvent.click(screen.getByRole('button', { name: t('studio.one.look.fix', { count: 2 }) }));
     await waitFor(() =>
       expect(onStep).toHaveBeenCalledWith(
         { page: 'journeys', work: 'planning' },
-        t('studio.fresh.message', { finding: 'Add the failure path.' }),
+        `${t('studio.one.look.message', { count: 2 })}
+- Add the failure path.
+- Drop the extra role.`,
+        true,
+        true,
       ),
     );
-    expect(await screen.findByText(t('studio.fresh.taken'))).toBeTruthy();
-    expect(answer).toHaveBeenCalledWith('journeys', 'finding-0', 'take');
-    fireEvent.click(screen.getByRole('button', { name: t('studio.fresh.leave') }));
-    await waitFor(() => expect(screen.queryByText('Name who pays.')).toBeNull());
-    expect(answer).toHaveBeenCalledWith('journeys', 'finding-1', 'leave');
+    expect(onStep).toHaveBeenCalledOnce();
+    await waitFor(() =>
+      expect(fake.answers).toHaveBeenCalledWith('journeys', ['finding-0', 'finding-2'], 'take'),
+    );
+    expect(fake.answers).toHaveBeenCalledWith('journeys', ['finding-1'], 'leave');
+    // The card keeps the list it works on while the agent fixes.
+    expect(
+      await screen.findByText(t('studio.one.work.fixing', { agent: 'Claude Code', count: 2 })),
+    ).toBeTruthy();
+    expect(screen.queryByText(t('studio.one.look.title', { count: 3 }))).toBeNull();
   });
 
-  it('keeps a finding when the chat is busy and says so', async () => {
+  it('Not now leaves them all and folds to one line, with Look again', async () => {
     const t = words('en');
-    const actions = studioActions(vi.fn(async () => undefined));
-    const answer = vi.fn(async () => true);
-    actions.fresh = {
-      read: vi.fn(async () => ({ review: review('done', ['Add the failure path.']) })),
-      answer,
-      setting: vi.fn(),
-    };
+    const fake = freshFake(() => review('done', ['Add the failure path.', 'Name who pays.']));
     render(
       <LoopLocale>
-        <StudioPages
-          state={loopFacts()}
-          page="journeys"
-          actions={actions}
-          onStep={vi.fn(async () => false)}
-        />
+        <StudioPages state={loopFacts()} page="journeys" actions={fake.actions} onStep={vi.fn()} />
       </LoopLocale>,
     );
-    fireEvent.click(await screen.findByRole('button', { name: t('studio.fresh.take') }));
-    expect(await screen.findByText(t('studio.fresh.busy'))).toBeTruthy();
-    expect(answer).not.toHaveBeenCalled();
+    fireEvent.click(await screen.findByRole('button', { name: t('studio.one.look.later') }));
+    expect(await screen.findByText(t('studio.one.done.skipped', { count: 2 }))).toBeTruthy();
+    expect(fake.answers).toHaveBeenCalledWith('journeys', ['finding-0', 'finding-1'], 'leave');
+    expect(screen.queryByText('Name who pays.')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: t('studio.one.look.again') }));
+    await waitFor(() => expect(fake.again).toHaveBeenCalledWith('journeys'));
   });
+
+  it.each(['en', 'es'])(
+    '%s: a running look is a quiet line, never a card; a failed one shows nothing',
+    async (locale) => {
+      const t = words(locale);
+      let current = review('running');
+      const fake = freshFake(() => current);
+      const { rerender } = render(
+        <LoopLocale locale={locale}>
+          <StudioPages
+            state={loopFacts()}
+            page="journeys"
+            actions={fake.actions}
+            onStep={vi.fn()}
+          />
+        </LoopLocale>,
+      );
+      expect(await screen.findByText(t('studio.one.look.running'))).toBeTruthy();
+      // The step itself stays the one thing to do.
+      expect(screen.getByText(t('studio.one.read.journeys'))).toBeTruthy();
+      current = review('failed', ['Never shown.']);
+      rerender(
+        <LoopLocale locale={locale}>
+          <StudioPages
+            state={{ ...loopFacts() }}
+            page="journeys"
+            actions={fake.actions}
+            onStep={vi.fn()}
+          />
+        </LoopLocale>,
+      );
+      await waitFor(() => expect(screen.queryByText(t('studio.one.look.running'))).toBeNull(), {
+        timeout: 8000,
+      });
+      expect(screen.queryByText('Never shown.')).toBeNull();
+    },
+  );
 });
 
 describe('the setting and the critique', () => {

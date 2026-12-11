@@ -1,16 +1,10 @@
 import { z } from 'zod';
+import { AGENT_TABLE, type AgentId } from './agent-table.ts';
 
-/** The drawn Agents page's CLIs; those without a headless JSON mode show as "not supported yet". */
-export const AGENT_IDS = [
-  'claude',
-  'codex',
-  'opencode',
-  'antigravity',
-  'cursor',
-  'muse',
-  'grok',
-] as const;
-export type AgentId = (typeof AGENT_IDS)[number];
+export type { AgentId } from './agent-table.ts';
+
+/** Every agent in the agent table, in its order. */
+export const AGENT_IDS = AGENT_TABLE.map((row) => row.id) as [AgentId, ...AgentId[]];
 /** The kinds of work, the drawing's RoleRow ids. */
 export const WORK = ['planning', 'design', 'coding', 'tests', 'validation', 'fixes'] as const;
 export type Work = (typeof WORK)[number];
@@ -40,16 +34,23 @@ export const agentsFileSchema = z.object({
   neverAsk: z.boolean().optional(),
   /** A fresh agent's read before Save on the planning steps: on unless this is `false`. */
   review: z.boolean().optional(),
+  /**
+   * The agents a person added beside the three direct ones; only these run, and one that asks
+   * unreliably (the table's `asks`) is added after the warning.
+   */
+  added: z.array(z.enum(AGENT_IDS)).max(AGENT_IDS.length).optional(),
 });
 export type AgentsFile = z.infer<typeof agentsFileSchema>;
 export const agentAssignmentSchema = z.discriminatedUnion('role', [
   z.strictObject({ role: z.literal('loop'), agent: z.enum(AGENT_IDS) }),
   z.strictObject({ role: z.enum(WORK), agent: z.enum(AGENT_IDS).nullable() }),
+  /** Add, or remove, an agent beside the three direct ones: kept in the file's `added`. */
+  z.strictObject({ role: z.literal('added'), agent: z.enum(AGENT_IDS), on: z.boolean() }),
 ]);
 export type AgentAssignment = z.infer<typeof agentAssignmentSchema>;
 export const foundAgentSchema = z.object({
   id: z.enum(AGENT_IDS),
-  state: z.enum(['ready', 'signin', 'missing', 'soon', 'setup']),
+  state: z.enum(['ready', 'signin', 'missing', 'soon', 'setup', 'old']),
   version: z.string().optional(),
 });
 export type FoundAgent = z.infer<typeof foundAgentSchema>;
