@@ -4,9 +4,9 @@
 
 <sub><b>OPEN SOURCE · FULL STACK · NO LOCK-IN</b></sub>
 
-# How Buff is your stack?
+# The open-source alternative to Lovable, Bolt and Replit.
 
-### The open-source app builder with muscle.
+### Build beautiful production-grade apps in weeks, not months.
 
 Give Claude Code, Codex and OpenCode a full stack to build on: production-grade apps for web, iPhone and Android, with an admin dashboard to run them. One TypeScript codebase. All yours.
 
