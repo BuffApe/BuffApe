@@ -456,10 +456,13 @@ describe.skipIf(!chromiumInstalled)('bundled fonts on actual prototype scenes', 
     }
   }
 
+  // A hosted four-core runner took 236 s of the 300 this test had, then over 300 the next day.
   it('the scaffold draws its scene fonts and exports all three notices next to the fonts', async () => {
     const root = join(dir, 'scaffold');
-    await scaffold(root);
     const out = join(dir, 'template-web');
+    // A retry starts clean: a first try's scaffold, links and export would stay in the way.
+    for (const folder of [root, out]) await rm(folder, { recursive: true, force: true });
+    await scaffold(root);
     const appDir = join(root, 'apps', 'app');
     // Metro caches Expo Router's generated route context, including the generated product's path.
     const app = await startWeb(appDir, dir);
@@ -479,7 +482,7 @@ describe.skipIf(!chromiumInstalled)('bundled fonts on actual prototype scenes', 
         readFileSync(join(repo, 'packages/cli/templates/product/apps/app/public', fonts, notice)),
       );
     }
-  }, 300_000);
+  }, 600_000);
 
   it('the playground draws its scene fonts on the app and admin', async () => {
     const out = join(dir, 'playground-web');

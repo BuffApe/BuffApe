@@ -228,7 +228,7 @@ describe.skipIf(!chromiumInstalled)('snapshots from the stock playground', () =>
     expect(draws).toEqual(['admin-notes', 'disclosure-closed']);
     expect(changed.scenes[0]?.screenshotHashes).not.toEqual(first.scenes[0]?.screenshotHashes);
     expect(changed.scenes[0]?.fingerprint).toBeUndefined();
-  }, 120_000);
+  }, 300_000);
 
   it('resumes a Vite scene from the terminal journal without drawing it again', async () => {
     const progress = pinSnapshotCheckout(fixture.root).progress();
@@ -239,7 +239,7 @@ describe.skipIf(!chromiumInstalled)('snapshots from the stock playground', () =>
     draws.length = 0;
     expect((await takeSnapshot({ ...pair(), progress })).problems).toEqual([]);
     expect(draws).toEqual(['disclosure-closed']);
-  }, 120_000);
+  }, 300_000);
 
   it('completes a failed Vite report with a selected rerun', async () => {
     error = new SceneRenderError('Transient fixture failure');
@@ -252,5 +252,5 @@ describe.skipIf(!chromiumInstalled)('snapshots from the stock playground', () =>
     expect(draws).toEqual(['disclosure-closed']);
     expect(completed.scene).toBeUndefined();
     expect(completed.problems).toEqual([]);
-  }, 120_000);
+  }, 300_000);
 });

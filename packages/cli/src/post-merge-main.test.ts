@@ -45,7 +45,8 @@ describe('snapshots after merging', () => {
       try {
         const route = mergeRoutes(root).find((route) => route.path === '/api/merge');
         const pending = route?.handle({ body: async () => ({ change: 'C-001' }) } as UiRequest);
-        await vi.waitFor(() => expect(starts).toHaveBeenCalledOnce(), { timeout: 25_000 });
+        // A hosted four-core runner's first merge here took over 25 s to start the snapshot.
+        await vi.waitFor(() => expect(starts).toHaveBeenCalledOnce(), { timeout: 60_000 });
         const mergeCommit = git(root, 'rev-parse', 'HEAD');
         expect(git(root, 'rev-parse', 'HEAD^2')).toBe(git(tree, 'rev-parse', 'HEAD'));
         expect(starts.mock.calls[0]).toMatchObject([
@@ -85,7 +86,7 @@ describe('snapshots after merging', () => {
         await new Promise<void>((resolve) => server.close(() => resolve()));
       }
     },
-    40_000,
+    120_000,
   );
 
   it('refuses an absent snapshot runner and a moved main, and preserves pre-merge failures', async () => {
