@@ -2,13 +2,13 @@
 
 <img src=".github/readme/icon.png" width="88" height="88" alt="BuffApe">
 
-<sub><b>OPEN SOURCE · FULL STACK · NO LOCK-IN</b></sub>
+<sub><b>BUFFAPE · FULL STACK · NO LOCK-IN</b></sub>
 
-# How Buff is your stack?
+# The open-source alternative to Lovable, Bolt and Replit.
 
-### The open-source app builder with muscle.
+### Build beautiful production-grade apps in weeks, not months.
 
-Give Claude Code, Codex and OpenCode a full stack to build on: production-grade apps for web, iPhone and Android, with an admin dashboard to run them. One TypeScript codebase. All yours.
+Give Claude Code, Codex and OpenCode a full stack to build on: apps for web, iPhone and Android, with an admin dashboard to run them. One TypeScript codebase. All yours.
 
 <table>
 <tr>
@@ -50,7 +50,7 @@ This repository is the whole app builder: the studio, the `ape` CLI, the admin c
 - **Autopilot, or you drive.** Let your agents work on their own, all the way to a tested, merged change, or approve every step yourself. You approve the plan, and releases and money always wait for you.
 - **An enterprise-ready development lifecycle under the hood.** Every change is planned, tested and checked before it merges, with a prototype first for any new screen, then shipped to staging and production with health checks, backups and rollback.
 
-**The heavyweight open-source alternative to Lovable, Bolt and Replit.** What [none of the ten AI app builders we compared](https://buffape.com/compare), Lovable, Bolt, Replit and v0 among them, gives you:
+What [none of the ten AI app builders we compared](https://buffape.com/compare), Lovable, Bolt, Replit and v0 among them, gives you:
 
 - **Web, iPhone and Android apps with an admin console**, from one codebase: people, roles, two-step sign-in, an audit log, a support inbox, payments and translations.
 - **The whole builder, free on your own computer.** Open source under Apache-2.0, with nothing to rent.

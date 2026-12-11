@@ -2,13 +2,13 @@
 
 <img src=".github/readme/icon.png" width="88" height="88" alt="BuffApe">
 
-<sub><b>开源 · 全栈 · 不被锁定</b></sub>
+<sub><b>BUFFAPE · 全栈 · 不被锁定</b></sub>
 
-# 你的技术栈够 Buff 吗？
+# Lovable、Bolt 和 Replit 的开源替代品。
 
-### 有肌肉的开源应用构建器。
+### 用几周而不是几个月，构建精美的生产级应用。
 
-给 Claude Code、Codex 和 OpenCode 一套完整的全栈底座：构建达到生产级的 Web、iPhone 和 Android 应用，并自带运营它们的管理后台。一套 TypeScript 代码库，全部归你所有。
+给 Claude Code、Codex 和 OpenCode 一套完整的全栈底座：构建 Web、iPhone 和 Android 应用，并自带运营它们的管理后台。一套 TypeScript 代码库，全部归你所有。
 
 <table>
 <tr>
@@ -50,7 +50,7 @@
 - **自动驾驶，或由你掌舵**。让智能体自主工作，一直做到一个经过测试、已合并的改动；或者每一步都由你亲自批准。计划由你批准，发布和花钱永远等你点头。
 - **底层是企业级的开发生命周期**。每个改动在合并前都经过规划、测试和检查，新界面先做原型；之后发布到 staging 和生产环境，自带健康检查、备份和回滚。
 
-**Lovable、Bolt 和 Replit 的重量级开源替代品。** 在[我们对比过的十款 AI 应用构建器](https://buffape.com/compare)中（包括 Lovable、Bolt、Replit 和 v0），没有一款能给你这些：
+在[我们对比过的十款 AI 应用构建器](https://buffape.com/compare)中（包括 Lovable、Bolt、Replit 和 v0），没有一款能给你这些：
 
 - **Web、iPhone 和 Android 应用，外加管理后台**，出自同一套代码：成员、角色、两步验证登录、审计日志、客服收件箱、支付和多语言翻译。
 - **完整的构建器，在你自己的电脑上免费使用**。基于 Apache-2.0 开源，无需租用任何东西。

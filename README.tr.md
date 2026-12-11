@@ -2,13 +2,13 @@
 
 <img src=".github/readme/icon.png" width="88" height="88" alt="BuffApe">
 
-<sub><b>AÇIK KAYNAK · FULL STACK · BAĞIMLILIK YOK</b></sub>
+<sub><b>BUFFAPE · FULL STACK · BAĞIMLILIK YOK</b></sub>
 
-# Stack'iniz ne kadar Buff?
+# Lovable, Bolt ve Replit'e açık kaynak alternatif.
 
-### Kaslı, açık kaynak uygulama oluşturucu.
+### Güzel, production'a hazır uygulamaları aylar değil, haftalar içinde geliştirin.
 
-Claude Code, Codex ve OpenCode'a üzerine inşa edecekleri eksiksiz bir stack verin: web, iPhone ve Android için production'a hazır uygulamalar ve onları yönetecek bir admin paneli. Tek bir TypeScript kod tabanı. Hepsi sizin.
+Claude Code, Codex ve OpenCode'a üzerine inşa edecekleri eksiksiz bir stack verin: web, iPhone ve Android için uygulamalar ve onları yönetecek bir admin paneli. Tek bir TypeScript kod tabanı. Hepsi sizin.
 
 <table>
 <tr>
@@ -50,7 +50,7 @@ Bu repository uygulama oluşturucunun tamamıdır: stüdyo, `ape` CLI, admin kon
 - **Otomatik pilot ya da direksiyon sizde.** Ajanlarınızı test edilmiş ve merge edilmiş bir değişikliğe kadar kendi başlarına çalıştırın ya da her adımı kendiniz onaylayın. Planı siz onaylarsınız; yayınlar ve para her zaman sizi bekler.
 - **Altında kurumsal düzeyde bir geliştirme döngüsü.** Her değişiklik merge edilmeden önce planlanır, test edilir ve kontrol edilir; her yeni ekran için önce bir prototip yapılır. Sonra health check'ler, yedekler ve rollback ile staging'e ve production'a yayınlanır.
 
-**Lovable, Bolt ve Replit'e ağır siklet açık kaynak alternatif.** Aralarında Lovable, Bolt, Replit ve v0'ın da bulunduğu, [karşılaştırdığımız on AI uygulama oluşturucusunun hiçbirinin](https://buffape.com/compare) size vermediği şeyler:
+Aralarında Lovable, Bolt, Replit ve v0'ın da bulunduğu, [karşılaştırdığımız on AI uygulama oluşturucusunun hiçbirinin](https://buffape.com/compare) size vermediği şeyler:
 
 - **Admin konsoluyla birlikte web, iPhone ve Android uygulamaları**, tek bir kod tabanından: kişiler, roller, iki adımlı giriş, bir denetim kaydı, bir destek gelen kutusu, ödemeler ve çeviriler.
 - **Oluşturucunun tamamı, kendi bilgisayarınızda ücretsiz.** Apache-2.0 altında açık kaynak; kiralayacağınız hiçbir şey yok.

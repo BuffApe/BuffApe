@@ -23,7 +23,7 @@ Without these flags and a terminal, the commands exit 2 rather than wait for an 
 
 ## Pages
 
-- [How Buff is your stack?](index.md)
+- [The open-source alternative to Lovable, Bolt and Replit.](index.md)
 - [Admin shell](docs/ADMIN_SHELL.md)
 - [AI gateway](docs/AI_GATEWAY.md)
 - [AI-native tooling](docs/AI_NATIVE.md)

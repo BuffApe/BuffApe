@@ -2,13 +2,13 @@
 
 <img src=".github/readme/icon.png" width="88" height="88" alt="BuffApe">
 
-<sub><b>CÓDIGO ABIERTO · FULL STACK · SIN ATADURAS</b></sub>
+<sub><b>BUFFAPE · FULL STACK · SIN ATADURAS</b></sub>
 
-# ¿Qué tan Buff es tu stack?
+# La alternativa de código abierto a Lovable, Bolt y Replit.
 
-### El constructor de apps de código abierto con músculo.
+### Crea apps hermosas y listas para producción en semanas, no en meses.
 
-Dale a Claude Code, Codex y OpenCode un stack completo sobre el que construir: apps listas para producción para web, iPhone y Android, con un panel de administración para llevarlas. Una sola base de código en TypeScript. Todo tuyo.
+Dale a Claude Code, Codex y OpenCode un stack completo sobre el que construir: apps para web, iPhone y Android, con un panel de administración para llevarlas. Una sola base de código en TypeScript. Todo tuyo.
 
 <table>
 <tr>
@@ -50,7 +50,7 @@ Este repositorio es el constructor de apps completo: el estudio, la CLI `ape`, l
 - **Piloto automático, o tú al mando.** Deja que tus agentes trabajen solos hasta un cambio probado e integrado, o aprueba cada paso tú. Tú apruebas el plan, y los lanzamientos y el dinero siempre te esperan.
 - **Un ciclo de desarrollo listo para empresas por debajo.** Cada cambio se planea, se prueba y se revisa antes de integrarse, con un prototipo primero para cada pantalla nueva, y luego se publica en staging y producción con comprobaciones de salud, copias de seguridad y vuelta atrás.
 
-**La alternativa de código abierto de peso pesado a Lovable, Bolt y Replit.** Lo que [ninguno de los diez constructores de apps con IA que comparamos](https://buffape.com/compare), entre ellos Lovable, Bolt, Replit y v0, te da:
+Lo que [ninguno de los diez constructores de apps con IA que comparamos](https://buffape.com/compare), entre ellos Lovable, Bolt, Replit y v0, te da:
 
 - **Apps para web, iPhone y Android con una consola de administración**, desde un solo código: personas, roles, inicio de sesión en dos pasos, un registro de auditoría, una bandeja de soporte, pagos y traducciones.
 - **El constructor completo, gratis en tu propia computadora.** De código abierto bajo Apache-2.0, sin nada que alquilar.

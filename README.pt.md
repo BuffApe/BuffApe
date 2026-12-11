@@ -2,13 +2,13 @@
 
 <img src=".github/readme/icon.png" width="88" height="88" alt="BuffApe">
 
-<sub><b>OPEN SOURCE · FULL STACK · SEM LOCK-IN</b></sub>
+<sub><b>BUFFAPE · FULL STACK · SEM LOCK-IN</b></sub>
 
-# Quão Buff é a sua stack?
+# A alternativa open source ao Lovable, Bolt e Replit.
 
-### O construtor de apps open source com músculos.
+### Crie apps bonitos e prontos para produção em semanas, não em meses.
 
-Dê ao Claude Code, Codex e OpenCode uma stack completa para construir: apps prontos para produção para web, iPhone e Android, com um painel de administração para operá-los. Uma única base de código TypeScript. Tudo seu.
+Dê ao Claude Code, Codex e OpenCode uma stack completa para construir: apps para web, iPhone e Android, com um painel de administração para operá-los. Uma única base de código TypeScript. Tudo seu.
 
 <table>
 <tr>
@@ -50,7 +50,7 @@ Este repositório é o construtor de apps completo: o estúdio, a CLI `ape`, o c
 - **Piloto automático, ou você no comando.** Deixe seus agentes trabalharem sozinhos até uma mudança testada e mesclada, ou aprove cada passo você mesmo. Você aprova o plano, e lançamentos e dinheiro sempre esperam por você.
 - **Um ciclo de desenvolvimento pronto para empresas por baixo.** Cada mudança é planejada, testada e revisada antes do merge, com um protótipo antes de qualquer tela nova, e depois vai para staging e produção com health checks, backups e rollback.
 
-**A alternativa open source peso-pesado ao Lovable, Bolt e Replit.** O que [nenhum dos dez construtores de apps com IA que comparamos](https://buffape.com/compare), entre eles Lovable, Bolt, Replit e v0, oferece:
+O que [nenhum dos dez construtores de apps com IA que comparamos](https://buffape.com/compare), entre eles Lovable, Bolt, Replit e v0, oferece:
 
 - **Apps para web, iPhone e Android com um console de administração**, a partir de um único código: pessoas, papéis, login em duas etapas, um log de auditoria, uma caixa de suporte, pagamentos e traduções.
 - **O construtor completo, de graça no seu próprio computador.** Open source sob Apache-2.0, sem nada para alugar.

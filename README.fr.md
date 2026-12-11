@@ -2,13 +2,13 @@
 
 <img src=".github/readme/icon.png" width="88" height="88" alt="BuffApe">
 
-<sub><b>OPEN SOURCE · FULL STACK · SANS VERROUILLAGE</b></sub>
+<sub><b>BUFFAPE · FULL STACK · SANS VERROUILLAGE</b></sub>
 
-# Votre stack est-elle assez Buff ?
+# L'alternative open source à Lovable, Bolt et Replit.
 
-### Le générateur d'apps open source qui a du muscle.
+### Créez de belles apps prêtes pour la production en quelques semaines, pas en quelques mois.
 
-Donnez à Claude Code, Codex et OpenCode une stack complète sur laquelle construire : des apps prêtes pour la production sur le web, l'iPhone et Android, avec un tableau de bord d'administration pour les piloter. Une seule base de code TypeScript. Tout est à vous.
+Donnez à Claude Code, Codex et OpenCode une stack complète sur laquelle construire : des apps pour le web, l'iPhone et Android, avec un tableau de bord d'administration pour les piloter. Une seule base de code TypeScript. Tout est à vous.
 
 <table>
 <tr>
@@ -50,7 +50,7 @@ Ce dépôt contient tout le générateur d'apps : le studio, la CLI `ape`, la c
 - **Pilote automatique, ou vous aux commandes.** Laissez vos agents travailler seuls, jusqu'à un changement testé et fusionné, ou validez chaque étape vous-même. Vous validez le plan, et les mises en production et l'argent vous attendent toujours.
 - **Un cycle de développement prêt pour l'entreprise, sous le capot.** Chaque changement est planifié, testé et vérifié avant d'être fusionné, avec d'abord un prototype pour tout nouvel écran, puis livré en staging et en production avec contrôles de santé, sauvegardes et retour arrière.
 
-**L'alternative open source poids lourd à Lovable, Bolt et Replit.** Ce qu'[aucun des dix générateurs d'apps IA que nous avons comparés](https://buffape.com/compare), dont Lovable, Bolt, Replit et v0, ne vous offre :
+Ce qu'[aucun des dix générateurs d'apps IA que nous avons comparés](https://buffape.com/compare), dont Lovable, Bolt, Replit et v0, ne vous offre :
 
 - **Des apps web, iPhone et Android avec une console d'administration**, à partir d'une seule base de code : personnes, rôles, connexion en deux étapes, journal d'audit, boîte de support, paiements et traductions.
 - **Le générateur complet, gratuit sur votre propre ordinateur.** Open source sous Apache-2.0, sans rien à louer.
