@@ -8,14 +8,15 @@
 
 ### Güzel, production'a hazır uygulamaları aylar değil, haftalar içinde geliştirin.
 
-Claude Code, Codex ve OpenCode'a üzerine inşa edecekleri eksiksiz bir stack verin: web, iPhone ve Android için uygulamalar ve onları yönetecek bir admin paneli. Tek bir TypeScript kod tabanı. Hepsi sizin.
+Claude Code'a, Codex'e ya da diğer 18 kodlama ajanından herhangi birine üzerine inşa edecekleri eksiksiz bir stack verin: web, iPhone ve Android için uygulamalar, siteniz, dokümantasyonunuz ve blogunuz, bir de tümünü yönetecek bir admin paneli. Tek bir TypeScript kod tabanı. Hepsi sizin.
 
 <table>
 <tr>
-<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/web-dark.svg"><img src=".github/readme/icons/web-light.svg" width="36" height="36" alt=""></picture><br><b>Web</b></td>
-<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/mobile-dark.svg"><img src=".github/readme/icons/mobile-light.svg" width="36" height="36" alt=""></picture><br><b>iOS ve Android</b></td>
-<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/admin-dark.svg"><img src=".github/readme/icons/admin-light.svg" width="36" height="36" alt=""></picture><br><b>Admin paneli</b></td>
-<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/servers-dark.svg"><img src=".github/readme/icons/servers-light.svg" width="36" height="36" alt=""></picture><br><b>Kendi sunucularınız</b></td>
+<td align="center" width="150"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/web-dark.svg"><img src=".github/readme/icons/web-light.svg" width="36" height="36" alt=""></picture><br><b>Web</b></td>
+<td align="center" width="150"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/mobile-dark.svg"><img src=".github/readme/icons/mobile-light.svg" width="36" height="36" alt=""></picture><br><b>iOS ve Android</b></td>
+<td align="center" width="150"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/content-dark.svg"><img src=".github/readme/icons/content-light.svg" width="36" height="36" alt=""></picture><br><b>Site, doküman ve blog</b></td>
+<td align="center" width="150"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/admin-dark.svg"><img src=".github/readme/icons/admin-light.svg" width="36" height="36" alt=""></picture><br><b>Admin paneli</b></td>
+<td align="center" width="150"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/servers-dark.svg"><img src=".github/readme/icons/servers-light.svg" width="36" height="36" alt=""></picture><br><b>Kendi sunucularınız</b></td>
 </tr>
 </table>
 
@@ -54,7 +55,7 @@ Aralarında Lovable, Bolt, Replit ve v0'ın da bulunduğu, [karşılaştırdığ
 
 - **Admin konsoluyla birlikte web, iPhone ve Android uygulamaları**, tek bir kod tabanından: kişiler, roller, iki adımlı giriş, bir denetim kaydı, bir destek gelen kutusu, ödemeler ve çeviriler.
 - **Oluşturucunun tamamı, kendi bilgisayarınızda ücretsiz.** Apache-2.0 altında açık kaynak; kiralayacağınız hiçbir şey yok.
-- **Kendi AI planınız.** Bir oluşturucunun kredileriyle değil, zaten ödediğiniz abonelikle Claude Code, Codex veya OpenCode. BuffApe AI oturum bilgilerinizi asla istemez.
+- **Kendi AI planınız.** Bir oluşturucunun kredileriyle değil, zaten ödediğiniz planla Claude Code, Codex, GitHub Copilot veya yirmi kodlama ajanından herhangi biri. BuffApe AI oturum bilgilerinizi asla istemez.
 
 ## Hızlı başlangıç
 
@@ -73,9 +74,52 @@ Ardından `pnpm ape ui` stüdyoyu açar. Ajanlar `npm create --yes @buffcore@lat
 
 ## Neler geliyor
 
-- **Her uygulamanın ihtiyaç duyduğu parçalar.** Giriş ve roller, ödemeler, e-posta, dosya depolama, arka plan işleri, bir admin konsolu, İngilizce ve İspanyolca.
+- **Her uygulamanın ihtiyaç duyduğu parçalar.** Giriş ve roller, ödemeler, e-posta, dosya depolama, arka plan işleri ve bir admin konsolu; giriş, hesap ekranları ve e-postalar dokuz dilde.
 - **Yalnızca ihtiyacınız olanı kullanın.** Özellikler planınız onları açana kadar kapalı kalır; kapalı olan build'inize girmez.
 - **Kendi sunucunuza deploy edin.** `ape server setup` temiz bir Ubuntu sunucusunu hazırlar, `ape deploy` da ona yayınlar.
+
+### Zaten sevdiğiniz ajanla geliştirin
+
+Sevdiğiniz ve zaten ücretini ödediğiniz ajanı kullanın; daha iyisi çıktığında kodunuzu taşımadan geçin. Ya da her işe kendi ajanını verin: biri planlar, biri geliştirir, üçüncüsü işi kontrol eder.
+
+<p>
+  <a href="https://code.claude.com/docs"><kbd><img src=".github/readme/agents/claude.png" width="16" height="16" valign="middle" alt=""> Claude Code</kbd></a> &nbsp;
+  <a href="https://developers.openai.com/codex/cli"><kbd><img src=".github/readme/agents/codex.png" width="16" height="16" valign="middle" alt=""> Codex</kbd></a> &nbsp;
+  <a href="https://opencode.ai/docs"><kbd><img src=".github/readme/agents/opencode.png" width="16" height="16" valign="middle" alt=""> OpenCode</kbd></a> &nbsp;
+  <a href="https://docs.github.com/en/copilot/reference/copilot-cli-reference/acp-server"><kbd><img src=".github/readme/agents/copilot.png" width="16" height="16" valign="middle" alt=""> GitHub Copilot CLI</kbd></a> &nbsp;
+  <a href="https://antigravity.google/docs/cli/acp/"><kbd><img src=".github/readme/agents/antigravity.png" width="16" height="16" valign="middle" alt=""> Antigravity</kbd></a> &nbsp;
+  <a href="https://geminicli.com/docs/get-started/authentication/"><kbd><img src=".github/readme/agents/gemini.png" width="16" height="16" valign="middle" alt=""> Gemini CLI</kbd></a> &nbsp;
+  <a href="https://docs.grok.com/build/cli/headless-scripting#acp"><kbd><img src=".github/readme/agents/grok.png" width="16" height="16" valign="middle" alt=""> Grok Build</kbd></a> &nbsp;
+  <a href="https://github.com/tao12345666333/amp-acp"><kbd><img src=".github/readme/agents/amp.png" width="16" height="16" valign="middle" alt=""> Amp</kbd></a> &nbsp;
+  <a href="https://cline.bot/cli"><kbd><img src=".github/readme/agents/cline.png" width="16" height="16" valign="middle" alt=""> Cline</kbd></a> &nbsp;
+  <a href="https://kilo.ai/docs/cli"><kbd><img src=".github/readme/agents/kilo.png" width="16" height="16" valign="middle" alt=""> Kilo Code</kbd></a> &nbsp;
+  <a href="https://block.github.io/goose/"><kbd><img src=".github/readme/agents/goose.png" width="16" height="16" valign="middle" alt=""> Goose</kbd></a> &nbsp;
+  <a href="https://kiro.dev/docs/cli/acp/"><kbd><img src=".github/readme/agents/kiro.png" width="16" height="16" valign="middle" alt=""> Kiro CLI</kbd></a> &nbsp;
+  <a href="https://qwenlm.github.io/qwen-code-docs/en/users/integration-zed/"><kbd><img src=".github/readme/agents/qwen.png" width="16" height="16" valign="middle" alt=""> Qwen Code</kbd></a> &nbsp;
+  <a href="https://moonshotai.github.io/kimi-code/en/reference/kimi-acp.html"><kbd><img src=".github/readme/agents/kimi.png" width="16" height="16" valign="middle" alt=""> Kimi Code</kbd></a> &nbsp;
+  <a href="https://docs.augmentcode.com/cli/acp"><kbd><img src=".github/readme/agents/auggie.png" width="16" height="16" valign="middle" alt=""> Auggie</kbd></a> &nbsp;
+  <a href="https://docs.factory.com/droid-cli/quickstart"><kbd><img src=".github/readme/agents/droid.png" width="16" height="16" valign="middle" alt=""> Factory Droid</kbd></a> &nbsp;
+  <a href="https://docs.qoder.com/cli/acp"><kbd><img src=".github/readme/agents/qoder.png" width="16" height="16" valign="middle" alt=""> Qoder CLI</kbd></a> &nbsp;
+  <a href="https://www.codebuddy.cn/cli/"><kbd><img src=".github/readme/agents/codebuddy.png" width="16" height="16" valign="middle" alt=""> CodeBuddy Code</kbd></a> &nbsp;
+  <a href="https://dev.meta.ai/docs/muse-code"><kbd><img src=".github/readme/agents/muse.png" width="16" height="16" valign="middle" alt=""> Muse Code</kbd></a> &nbsp;
+  <a href="https://docs.mistral.ai/vibe/code/use-vibe-in-other-ides"><kbd><img src=".github/readme/agents/vibe.png" width="16" height="16" valign="middle" alt=""> Mistral Vibe</kbd></a>
+</p>
+
+Claude Code, Codex ve OpenCode doğrudan çalışır; diğer on yedisi ise açık Agent Client Protocol (ACP) üzerinden çalışır. Claude Code, Codex ve Antigravity'yi kendimiz test ettik; stüdyo, diğerlerinden hangilerini test etmediğimizi açıkça söyler. Otomatik pilot şimdilik Claude Code, Codex veya OpenCode ile çalışır. [Ajanınızı kurun →](docs/BUILD_WITH_YOUR_AGENT.md) (İngilizce)
+
+### Siteniz, blogunuz ve dokümantasyonunuz, ajanınızın yönetiminde
+
+Uygulamanızın kendi görünümünde ve onun veritabanında tutulan açılış sayfaları, bir blog ve dokümantasyon ekleyin: `ape add @buffcore/site`, `@buffcore/blog` veya `@buffcore/docs`. Ajanınızla kurun. Sonra ajanınızla yönetin.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/content-dark.webp">
+  <img src=".github/readme/content-light.webp" width="1232" alt="Örnek bir ürün olan Riverbend Dental, kendi görünümünde: bir bahar kampanyasının açılış sayfası, bir blog yazısı ve yardım dokümanları.">
+</picture>
+
+- **Her sayfa markanıza uygun.** Ajanınız blokları ve şablonları bir kez tasarlar. Her sayfa, yazı ve doküman bunlarla oluşturulur.
+- **Deploy etmeden yayınlayın.** Admin panelinizden yazın, zamanlayın ve yayınlayın; dilerseniz bir editörün onayıyla. Her sürüm geçmişte kalır.
+- **Herhangi bir ajandan yönetin.** Ajanınızdan bir yazı taslağı hazırlamasını, bir dokümanı düzeltmesini ya da bir kampanya sayfası açmasını isteyin; uygulamanızın kendi MCP'si üzerinden, yalnızca verdiğiniz yetkilerle.
+- **Kolay bulunur.** Sunucu tarafında oluşturulan hızlı sayfalar, uygulamanızın desteklediği her dilde; site haritaları, paylaşım kartları ve RSS; AI araçlarının Markdown ve `llms.txt` olarak okuduğu dokümanlar.
 
 ## Neyin üzerinde çalışır
 
@@ -105,7 +149,7 @@ Her sağlayıcı bir arayüzün arkasında durur; böylece hiçbir şey sizi ba�
 | `http://127.0.0.1:4402` | Web uygulaması. `member@example.test` / `member-dev-password` ile giriş yapın |
 | `http://127.0.0.1:4410` | Stüdyo, `pnpm ape ui` ile |
 
-Bunlar yalnızca geliştirme için örnek hesaplardır. Bir ajanla inşa etmek için önce bilgisayarınızda onun girişini yapın: `claude auth login` veya `codex login`. Sonra [başlangıç rehberini](docs/GETTING_STARTED.md) izleyin ya da [eğitimle](docs/TUTORIAL.md) ilk özelliğinizi inşa edin (İngilizce).
+Bunlar yalnızca geliştirme için örnek hesaplardır. Bir ajanla inşa etmek için önce bilgisayarınızda onun girişini yapın: `claude auth login`, `codex login` veya [yirmisinden herhangi biri](docs/BUILD_WITH_YOUR_AGENT.md). Sonra [başlangıç rehberini](docs/GETTING_STARTED.md) izleyin ya da [eğitimle](docs/TUTORIAL.md) ilk özelliğinizi inşa edin (İngilizce).
 
 ## BuffApe ile yapıldı
 
@@ -124,36 +168,22 @@ Yok. BuffApe, Apache-2.0 altında ücretsiz ve açık kaynaktır. Daha sonra gel
 
 ## Sırada ne var
 
-Sırada inşa edeceklerimiz, bu sırayla. Üçü de buraya, Apache-2.0 altında ücretsiz olarak geliyor.
-
-<sub><b>ÜZERİNDE ÇALIŞIYORUZ</b></sub>
-
-### Zaten sevdiğiniz ajanla geliştirin
-
-Sevdiğiniz ve zaten ücretini ödediğiniz ajanı kullanın; daha iyisi çıktığında kodunuzu taşımadan geçin. Ya da her işe kendi ajanını verin: biri planlar, biri geliştirir, üçüncüsü işi kontrol eder.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/agents-dark.webp">
-  <img src=".github/readme/agents-light.webp" width="820" alt="Yirmi kodlama ajanı. Claude Code, Codex ve OpenCode bugün çalışıyor; GitHub Copilot CLI, Cursor, Gemini CLI, Antigravity, Amp, Cline, Kilo Code, Goose, Kiro CLI, Qwen Code, Kimi Code, Auggie, Factory Droid, Qoder CLI, CodeBuddy Code, Grok Build ve Muse Code yolda.">
-</picture>
-
-Claude Code, Codex ve OpenCode bugün çalışıyor. Diğerleri açık Agent Client Protocol (ACP) üzerinden geliyor ve her biri bizim tarafımızdan test edilip edilmediğini açıkça söylüyor.
+Sırada inşa edeceklerimiz, bu sırayla. Hepsi buraya, Apache-2.0 altında ücretsiz olarak geliyor.
 
 <sub><b>SIRADAKİ</b></sub>
 
-### Siteniz, blogunuz ve dokümantasyonunuz, ajanınızın yönetiminde
+### Sitenizi, uygulamanızı tasarladığınız gibi tasarlayın
 
-Her kampanya için açılış sayfaları, bir blog ve dokümantasyon; uygulamanızın kendi görünümünde ve onun veritabanında. Ajanınızla kurun. Sonra ajanınızla yönetin.
+Ajanınız müşterilerinizin ziyaret ettiği siteleri inceler, açılış sayfalarınızın, blogunuzun ve dokümantasyonunuzun taslaklarını onların yanında, uygulamanızın kendi görünümünde hazırlar ve hiçbir şey yayına girmeden önce bunları stüdyoda siz onaylarsınız.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/content-dark.webp">
-  <img src=".github/readme/content-light.webp" width="1232" alt="Örnek bir ürün olan Riverbend Dental, kendi görünümünde: bir bahar kampanyasının açılış sayfası, bir blog yazısı ve yardım dokümanları.">
-</picture>
+<sub><b>SONRA</b></sub>
 
-- **Her sayfa markanıza uygun.** Ajanınız blokları ve şablonları bir kez tasarlar. Her sayfa, yazı ve doküman bunlarla oluşturulur.
-- **Deploy etmeden yayınlayın.** Admin panelinizden yazın, zamanlayın ve yayınlayın; her değişiklik geçmişte kalır.
-- **Herhangi bir ajandan yönetin.** Ajanınızdan bir yazı taslağı hazırlamasını, bir dokümanı düzeltmesini ya da bir kampanya sayfası açmasını isteyin; uygulamanızın kendi MCP'si üzerinden, yalnızca verdiğiniz yetkilerle.
-- **Kolay bulunur.** Hızlı sayfalar, site haritaları, paylaşım kartları ve RSS; AI araçlarının Markdown ve `llms.txt` olarak okuduğu dokümanlar.
+### Siteniz ve dokümantasyonunuz için daha fazlası
+
+- **Spam korumalı formlar**, doğrudan e-postanıza gelir.
+- **İçe aktarma:** WordPress, Ghost ve Substack'ten yazılar, Mintlify, Docusaurus ve GitBook'tan dokümanlar.
+- **Etkileşimli bir API referansı,** uygulamanızın kendi route'larından oluşturulur.
+- **Doküman sürümleri,** her sürüm için bir tane.
 
 <sub><b>PLANLANDI</b></sub>
 
@@ -170,11 +200,11 @@ Bir işi tek cümleyle anlatın: rakipleri takip etmek, potansiyel müşterileri
 - **Güvenene kadar elle.** Her adım sizin onayınızı bekleyebilir. Çalışmaları kendini kanıtladığında, kendi başına çalışmasına izin verirsiniz.
 - **Her çalışma göz önünde:** her adımın ne okuduğu ve ne ürettiği, ne kadar sürdüğü ve neye mal olduğu, belirlediğiniz harcama limitleri içinde.
 
-Gelişmeleri takip etmek için depoya yıldız verin ya da bunlarla ne yapacağınızı [Tartışmalar](https://github.com/buffape/buffape/discussions/categories/ideas) bölümünde bize anlatın.
+Gelişmeleri takip etmek için depoya yıldız verin ya da sırada ne inşa etmek isteyeceğinizi [Tartışmalar](https://github.com/buffape/buffape/discussions/categories/ideas) bölümünde bize anlatın.
 
 ## Dokümantasyon
 
-Dokümantasyon İngilizcedir: [süreç](docs/PROCESS.md), [prototip](docs/PROTOTYPE.md), [mimari](docs/ARCHITECTURE.md), [özellikler ve modüller](docs/FEATURES.md), [eklentiler](docs/EXTENSIONS.md), [stüdyo](docs/WORKBENCH.md) ve [sürümler ve yükseltmeler](docs/RELEASES_AND_UPGRADES.md). [Tüm dokümantasyon](docs/README.md) · Ajanlar için: [llms.txt](llms.txt)
+Dokümantasyon İngilizcedir: [süreç](docs/PROCESS.md), [prototip](docs/PROTOTYPE.md), [mimari](docs/ARCHITECTURE.md), [özellikler ve modüller](docs/FEATURES.md), [eklentiler](docs/EXTENSIONS.md), [stüdyo](docs/WORKBENCH.md), [ajanınızla geliştirme](docs/BUILD_WITH_YOUR_AGENT.md) ve [sürümler ve yükseltmeler](docs/RELEASES_AND_UPGRADES.md). [Tüm dokümantasyon](docs/README.md) · Ajanlar için: [llms.txt](llms.txt)
 
 ## Katkıda bulunma
 

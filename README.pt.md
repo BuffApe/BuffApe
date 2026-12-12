@@ -8,14 +8,15 @@
 
 ### Crie apps bonitos e prontos para produção em semanas, não em meses.
 
-Dê ao Claude Code, Codex e OpenCode uma stack completa para construir: apps para web, iPhone e Android, com um painel de administração para operá-los. Uma única base de código TypeScript. Tudo seu.
+Dê ao Claude Code, ao Codex ou a qualquer um dos outros 18 agentes de programação uma stack completa para construir: apps para web, iPhone e Android, seu site, documentação e blog, e um painel de administração para operar tudo. Uma única base de código TypeScript. Tudo seu.
 
 <table>
 <tr>
-<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/web-dark.svg"><img src=".github/readme/icons/web-light.svg" width="36" height="36" alt=""></picture><br><b>Web</b></td>
-<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/mobile-dark.svg"><img src=".github/readme/icons/mobile-light.svg" width="36" height="36" alt=""></picture><br><b>iOS e Android</b></td>
-<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/admin-dark.svg"><img src=".github/readme/icons/admin-light.svg" width="36" height="36" alt=""></picture><br><b>Painel de administração</b></td>
-<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/servers-dark.svg"><img src=".github/readme/icons/servers-light.svg" width="36" height="36" alt=""></picture><br><b>Seus próprios servidores</b></td>
+<td align="center" width="150"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/web-dark.svg"><img src=".github/readme/icons/web-light.svg" width="36" height="36" alt=""></picture><br><b>Web</b></td>
+<td align="center" width="150"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/mobile-dark.svg"><img src=".github/readme/icons/mobile-light.svg" width="36" height="36" alt=""></picture><br><b>iOS e Android</b></td>
+<td align="center" width="150"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/content-dark.svg"><img src=".github/readme/icons/content-light.svg" width="36" height="36" alt=""></picture><br><b>Site, docs e blog</b></td>
+<td align="center" width="150"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/admin-dark.svg"><img src=".github/readme/icons/admin-light.svg" width="36" height="36" alt=""></picture><br><b>Painel de administração</b></td>
+<td align="center" width="150"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/servers-dark.svg"><img src=".github/readme/icons/servers-light.svg" width="36" height="36" alt=""></picture><br><b>Seus próprios servidores</b></td>
 </tr>
 </table>
 
@@ -54,7 +55,7 @@ O que [nenhum dos dez construtores de apps com IA que comparamos](https://buffap
 
 - **Apps para web, iPhone e Android com um console de administração**, a partir de um único código: pessoas, papéis, login em duas etapas, um log de auditoria, uma caixa de suporte, pagamentos e traduções.
 - **O construtor completo, de graça no seu próprio computador.** Open source sob Apache-2.0, sem nada para alugar.
-- **Seu próprio plano de IA.** Claude Code, Codex ou OpenCode na assinatura que você já paga, não nos créditos de um construtor. O BuffApe nunca pede o seu login da IA.
+- **Seu próprio plano de IA.** Claude Code, Codex, GitHub Copilot ou qualquer um dos vinte agentes de programação, no plano que você já paga, não nos créditos de um construtor. O BuffApe nunca pede o seu login da IA.
 
 ## Início rápido
 
@@ -73,9 +74,52 @@ Depois, `pnpm ape ui` abre o estúdio. Agentes usam `npm create --yes @buffcore@
 
 ## O que vem incluído
 
-- **As peças que todo app precisa.** Login e papéis, pagamentos, e-mail, armazenamento de arquivos, jobs em segundo plano, um console de administração, e inglês e espanhol.
+- **As peças que todo app precisa.** Login e papéis, pagamentos, e-mail, armazenamento de arquivos, jobs em segundo plano e um console de administração, com login, telas de conta e e-mails em nove idiomas.
 - **Use só o que você precisa.** Os recursos ficam desligados até que seu plano os ligue, e o que está desligado fica fora do seu build.
 - **Faça deploy no seu próprio servidor.** `ape server setup` prepara um servidor Ubuntu limpo, e `ape deploy` publica nele.
+
+### Construa com o agente que você já adora
+
+Use o agente de que você gosta e que já paga, e troque quando sair um melhor, sem mexer no seu código. Ou dê a cada tarefa o seu próprio agente: um planeja, outro constrói e um terceiro revisa o trabalho.
+
+<p>
+  <a href="https://code.claude.com/docs"><kbd><img src=".github/readme/agents/claude.png" width="16" height="16" valign="middle" alt=""> Claude Code</kbd></a> &nbsp;
+  <a href="https://developers.openai.com/codex/cli"><kbd><img src=".github/readme/agents/codex.png" width="16" height="16" valign="middle" alt=""> Codex</kbd></a> &nbsp;
+  <a href="https://opencode.ai/docs"><kbd><img src=".github/readme/agents/opencode.png" width="16" height="16" valign="middle" alt=""> OpenCode</kbd></a> &nbsp;
+  <a href="https://docs.github.com/en/copilot/reference/copilot-cli-reference/acp-server"><kbd><img src=".github/readme/agents/copilot.png" width="16" height="16" valign="middle" alt=""> GitHub Copilot CLI</kbd></a> &nbsp;
+  <a href="https://antigravity.google/docs/cli/acp/"><kbd><img src=".github/readme/agents/antigravity.png" width="16" height="16" valign="middle" alt=""> Antigravity</kbd></a> &nbsp;
+  <a href="https://geminicli.com/docs/get-started/authentication/"><kbd><img src=".github/readme/agents/gemini.png" width="16" height="16" valign="middle" alt=""> Gemini CLI</kbd></a> &nbsp;
+  <a href="https://docs.grok.com/build/cli/headless-scripting#acp"><kbd><img src=".github/readme/agents/grok.png" width="16" height="16" valign="middle" alt=""> Grok Build</kbd></a> &nbsp;
+  <a href="https://github.com/tao12345666333/amp-acp"><kbd><img src=".github/readme/agents/amp.png" width="16" height="16" valign="middle" alt=""> Amp</kbd></a> &nbsp;
+  <a href="https://cline.bot/cli"><kbd><img src=".github/readme/agents/cline.png" width="16" height="16" valign="middle" alt=""> Cline</kbd></a> &nbsp;
+  <a href="https://kilo.ai/docs/cli"><kbd><img src=".github/readme/agents/kilo.png" width="16" height="16" valign="middle" alt=""> Kilo Code</kbd></a> &nbsp;
+  <a href="https://block.github.io/goose/"><kbd><img src=".github/readme/agents/goose.png" width="16" height="16" valign="middle" alt=""> Goose</kbd></a> &nbsp;
+  <a href="https://kiro.dev/docs/cli/acp/"><kbd><img src=".github/readme/agents/kiro.png" width="16" height="16" valign="middle" alt=""> Kiro CLI</kbd></a> &nbsp;
+  <a href="https://qwenlm.github.io/qwen-code-docs/en/users/integration-zed/"><kbd><img src=".github/readme/agents/qwen.png" width="16" height="16" valign="middle" alt=""> Qwen Code</kbd></a> &nbsp;
+  <a href="https://moonshotai.github.io/kimi-code/en/reference/kimi-acp.html"><kbd><img src=".github/readme/agents/kimi.png" width="16" height="16" valign="middle" alt=""> Kimi Code</kbd></a> &nbsp;
+  <a href="https://docs.augmentcode.com/cli/acp"><kbd><img src=".github/readme/agents/auggie.png" width="16" height="16" valign="middle" alt=""> Auggie</kbd></a> &nbsp;
+  <a href="https://docs.factory.com/droid-cli/quickstart"><kbd><img src=".github/readme/agents/droid.png" width="16" height="16" valign="middle" alt=""> Factory Droid</kbd></a> &nbsp;
+  <a href="https://docs.qoder.com/cli/acp"><kbd><img src=".github/readme/agents/qoder.png" width="16" height="16" valign="middle" alt=""> Qoder CLI</kbd></a> &nbsp;
+  <a href="https://www.codebuddy.cn/cli/"><kbd><img src=".github/readme/agents/codebuddy.png" width="16" height="16" valign="middle" alt=""> CodeBuddy Code</kbd></a> &nbsp;
+  <a href="https://dev.meta.ai/docs/muse-code"><kbd><img src=".github/readme/agents/muse.png" width="16" height="16" valign="middle" alt=""> Muse Code</kbd></a> &nbsp;
+  <a href="https://docs.mistral.ai/vibe/code/use-vibe-in-other-ides"><kbd><img src=".github/readme/agents/vibe.png" width="16" height="16" valign="middle" alt=""> Mistral Vibe</kbd></a>
+</p>
+
+Claude Code, Codex e OpenCode rodam diretamente; os outros dezessete rodam pelo protocolo aberto Agent Client Protocol (ACP). Nós mesmos testamos o Claude Code, o Codex e o Antigravity, e o estúdio diz com clareza quais dos outros ainda não testamos. Por enquanto, o piloto automático roda no Claude Code, no Codex ou no OpenCode. [Configure seu agente →](docs/BUILD_WITH_YOUR_AGENT.md) (em inglês)
+
+### Seu site, blog e documentação, tocados pelo seu agente
+
+Adicione landing pages, um blog e documentação com a cara do seu app, guardados no banco de dados dele: `ape add @buffcore/site`, `@buffcore/blog` ou `@buffcore/docs`. Construa com o seu agente. Depois, toque tudo com o seu agente.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/content-dark.webp">
+  <img src=".github/readme/content-light.webp" width="1232" alt="Riverbend Dental, um produto de exemplo, com o próprio visual: a landing page de uma campanha de primavera, um post do blog e a documentação de ajuda.">
+</picture>
+
+- **Cada página com a sua marca.** Seu agente projeta os blocos e os modelos uma vez. Cada página, post e documento é montado com eles.
+- **Publique sem fazer deploy.** Escreva, agende e publique pelo painel de administração, com a aprovação de um editor quando você quiser e cada versão no histórico.
+- **Toque tudo de qualquer agente.** Peça ao seu para escrever um post, corrigir um documento ou lançar a página de uma campanha, pelo MCP do seu próprio app, só com as permissões que você der.
+- **Fácil de encontrar.** Páginas rápidas renderizadas no servidor, em todos os idiomas que o seu app fala, com sitemaps, cards de compartilhamento e RSS, e documentação que as ferramentas de IA leem em Markdown e `llms.txt`.
 
 ## Sobre o que ele roda
 
@@ -105,7 +149,7 @@ Cada provedor fica atrás de uma interface, então nada prende você, e tudo rod
 | `http://127.0.0.1:4402` | O app web. Entre como `member@example.test` / `member-dev-password` |
 | `http://127.0.0.1:4410` | O estúdio, com `pnpm ape ui` |
 
-São contas de exemplo, só para desenvolvimento. Para construir com um agente, faça login nele no seu computador primeiro: `claude auth login` ou `codex login`. Depois siga o [guia de primeiros passos](docs/GETTING_STARTED.md) ou construa um primeiro recurso com o [tutorial](docs/TUTORIAL.md) (em inglês).
+São contas de exemplo, só para desenvolvimento. Para construir com um agente, faça login nele no seu computador primeiro: `claude auth login`, `codex login` ou [qualquer um dos vinte](docs/BUILD_WITH_YOUR_AGENT.md). Depois siga o [guia de primeiros passos](docs/GETTING_STARTED.md) ou construa um primeiro recurso com o [tutorial](docs/TUTORIAL.md) (em inglês).
 
 ## Feito com BuffApe
 
@@ -124,36 +168,22 @@ Não tem. O BuffApe é gratuito e open source sob Apache-2.0. O BuffApe Cloud, q
 
 ## O que vem por aí
 
-O que vamos construir a seguir, nesta ordem. Os três chegam aqui, gratuitos sob Apache-2.0.
-
-<sub><b>EM ANDAMENTO</b></sub>
-
-### Construa com o agente que você já adora
-
-Use o agente de que você gosta e que já paga, e troque quando sair um melhor, sem mexer no seu código. Ou dê a cada tarefa o seu próprio agente: um planeja, outro constrói e um terceiro revisa o trabalho.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/agents-dark.webp">
-  <img src=".github/readme/agents-light.webp" width="820" alt="Vinte agentes de programação. Claude Code, Codex e OpenCode funcionam hoje; GitHub Copilot CLI, Cursor, Gemini CLI, Antigravity, Amp, Cline, Kilo Code, Goose, Kiro CLI, Qwen Code, Kimi Code, Auggie, Factory Droid, Qoder CLI, CodeBuddy Code, Grok Build e Muse Code estão chegando.">
-</picture>
-
-Claude Code, Codex e OpenCode funcionam hoje. Os outros chegam pelo protocolo aberto Agent Client Protocol (ACP), e cada um diz com clareza se nós mesmos o testamos.
+O que vamos construir a seguir, nesta ordem. Tudo chega aqui, gratuito sob Apache-2.0.
 
 <sub><b>A SEGUIR</b></sub>
 
-### Seu site, blog e documentação, tocados pelo seu agente
+### Projete seu site do jeito que você projeta seu app
 
-Landing pages para cada campanha, um blog e documentação, com a cara do seu app e guardados no banco de dados dele. Construa com o seu agente. Depois, toque tudo com o seu agente.
+Seu agente estuda os sites que seus clientes visitam, prepara suas landing pages, blog e documentação com a cara do seu app ao lado deles, e você aprova tudo no estúdio antes de qualquer coisa ir ao ar.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/content-dark.webp">
-  <img src=".github/readme/content-light.webp" width="1232" alt="Riverbend Dental, um produto de exemplo, com o próprio visual: a landing page de uma campanha de primavera, um post do blog e a documentação de ajuda.">
-</picture>
+<sub><b>DEPOIS</b></sub>
 
-- **Cada página com a sua marca.** Seu agente projeta os blocos e os modelos uma vez. Cada página, post e documento é montado com eles.
-- **Publique sem fazer deploy.** Escreva, agende e publique pelo painel de administração, com cada alteração no histórico.
-- **Toque tudo de qualquer agente.** Peça ao seu para escrever um post, corrigir um documento ou lançar a página de uma campanha, pelo MCP do seu próprio app, só com as permissões que você der.
-- **Fácil de encontrar.** Páginas rápidas, sitemaps, cards de compartilhamento e RSS, e documentação que as ferramentas de IA leem em Markdown e `llms.txt`.
+### Mais para o seu site e a sua documentação
+
+- **Formulários** com proteção contra spam, enviados para o seu e-mail.
+- **Importações:** posts do WordPress, Ghost e Substack, documentação do Mintlify, Docusaurus e GitBook.
+- **Uma referência de API interativa,** gerada a partir das rotas do seu próprio app.
+- **Versões da documentação,** uma para cada versão lançada.
 
 <sub><b>PLANEJADO</b></sub>
 
@@ -170,11 +200,11 @@ Descreva uma tarefa em uma frase: acompanhar concorrentes, pesquisar leads, test
 - **Manual até você confiar.** Qualquer passo pode esperar o seu sim. Quando as execuções provarem, você deixa ele rodar sozinho.
 - **Cada execução à vista:** o que cada passo leu e produziu, quanto tempo levou e quanto custou, dentro dos limites de gasto que você definir.
 
-Dê uma estrela no repositório para acompanhar, ou conte para a gente o que você construiria com isso nas [Discussões](https://github.com/buffape/buffape/discussions/categories/ideas).
+Dê uma estrela no repositório para acompanhar, ou conte para a gente o que você construiria a seguir nas [Discussões](https://github.com/buffape/buffape/discussions/categories/ideas).
 
 ## Documentação
 
-A documentação está em inglês: [o processo](docs/PROCESS.md), [o protótipo](docs/PROTOTYPE.md), [a arquitetura](docs/ARCHITECTURE.md), [recursos e módulos](docs/FEATURES.md), [extensões](docs/EXTENSIONS.md), [o estúdio](docs/WORKBENCH.md) e [versões e atualizações](docs/RELEASES_AND_UPGRADES.md). [Toda a documentação](docs/README.md) · Para agentes: [llms.txt](llms.txt)
+A documentação está em inglês: [o processo](docs/PROCESS.md), [o protótipo](docs/PROTOTYPE.md), [a arquitetura](docs/ARCHITECTURE.md), [recursos e módulos](docs/FEATURES.md), [extensões](docs/EXTENSIONS.md), [o estúdio](docs/WORKBENCH.md), [construir com o seu agente](docs/BUILD_WITH_YOUR_AGENT.md) e [versões e atualizações](docs/RELEASES_AND_UPGRADES.md). [Toda a documentação](docs/README.md) · Para agentes: [llms.txt](llms.txt)
 
 ## Como contribuir
 

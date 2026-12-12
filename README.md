@@ -83,26 +83,26 @@ Then `pnpm ape ui` opens the studio. Agents use `npm create --yes @buffcore@late
 Use the agent you like and already pay for, and switch when a better one ships, without moving your code. Or give each job its own agent: one plans, another builds, a third checks the work.
 
 <p>
-  <a href="https://code.claude.com/docs"><kbd>Claude Code</kbd></a> &nbsp;
-  <a href="https://developers.openai.com/codex/cli"><kbd>Codex</kbd></a> &nbsp;
-  <a href="https://opencode.ai/docs"><kbd>OpenCode</kbd></a> &nbsp;
-  <a href="https://docs.github.com/en/copilot/reference/copilot-cli-reference/acp-server"><kbd>GitHub Copilot CLI</kbd></a> &nbsp;
-  <a href="https://antigravity.google/docs/cli/acp/"><kbd>Antigravity</kbd></a> &nbsp;
-  <a href="https://geminicli.com/docs/get-started/authentication/"><kbd>Gemini CLI</kbd></a> &nbsp;
-  <a href="https://docs.grok.com/build/cli/headless-scripting#acp"><kbd>Grok Build</kbd></a> &nbsp;
-  <a href="https://github.com/tao12345666333/amp-acp"><kbd>Amp</kbd></a> &nbsp;
-  <a href="https://cline.bot/cli"><kbd>Cline</kbd></a> &nbsp;
-  <a href="https://kilo.ai/docs/cli"><kbd>Kilo Code</kbd></a> &nbsp;
-  <a href="https://block.github.io/goose/"><kbd>Goose</kbd></a> &nbsp;
-  <a href="https://kiro.dev/docs/cli/acp/"><kbd>Kiro CLI</kbd></a> &nbsp;
-  <a href="https://qwenlm.github.io/qwen-code-docs/en/users/integration-zed/"><kbd>Qwen Code</kbd></a> &nbsp;
-  <a href="https://moonshotai.github.io/kimi-code/en/reference/kimi-acp.html"><kbd>Kimi Code</kbd></a> &nbsp;
-  <a href="https://docs.augmentcode.com/cli/acp"><kbd>Auggie</kbd></a> &nbsp;
-  <a href="https://docs.factory.com/droid-cli/quickstart"><kbd>Factory Droid</kbd></a> &nbsp;
-  <a href="https://docs.qoder.com/cli/acp"><kbd>Qoder CLI</kbd></a> &nbsp;
-  <a href="https://www.codebuddy.cn/cli/"><kbd>CodeBuddy Code</kbd></a> &nbsp;
-  <a href="https://dev.meta.ai/docs/muse-code"><kbd>Muse Code</kbd></a> &nbsp;
-  <a href="https://docs.mistral.ai/vibe/code/use-vibe-in-other-ides"><kbd>Mistral Vibe</kbd></a>
+  <a href="https://code.claude.com/docs"><kbd><img src=".github/readme/agents/claude.png" width="16" height="16" valign="middle" alt=""> Claude Code</kbd></a> &nbsp;
+  <a href="https://developers.openai.com/codex/cli"><kbd><img src=".github/readme/agents/codex.png" width="16" height="16" valign="middle" alt=""> Codex</kbd></a> &nbsp;
+  <a href="https://opencode.ai/docs"><kbd><img src=".github/readme/agents/opencode.png" width="16" height="16" valign="middle" alt=""> OpenCode</kbd></a> &nbsp;
+  <a href="https://docs.github.com/en/copilot/reference/copilot-cli-reference/acp-server"><kbd><img src=".github/readme/agents/copilot.png" width="16" height="16" valign="middle" alt=""> GitHub Copilot CLI</kbd></a> &nbsp;
+  <a href="https://antigravity.google/docs/cli/acp/"><kbd><img src=".github/readme/agents/antigravity.png" width="16" height="16" valign="middle" alt=""> Antigravity</kbd></a> &nbsp;
+  <a href="https://geminicli.com/docs/get-started/authentication/"><kbd><img src=".github/readme/agents/gemini.png" width="16" height="16" valign="middle" alt=""> Gemini CLI</kbd></a> &nbsp;
+  <a href="https://docs.grok.com/build/cli/headless-scripting#acp"><kbd><img src=".github/readme/agents/grok.png" width="16" height="16" valign="middle" alt=""> Grok Build</kbd></a> &nbsp;
+  <a href="https://github.com/tao12345666333/amp-acp"><kbd><img src=".github/readme/agents/amp.png" width="16" height="16" valign="middle" alt=""> Amp</kbd></a> &nbsp;
+  <a href="https://cline.bot/cli"><kbd><img src=".github/readme/agents/cline.png" width="16" height="16" valign="middle" alt=""> Cline</kbd></a> &nbsp;
+  <a href="https://kilo.ai/docs/cli"><kbd><img src=".github/readme/agents/kilo.png" width="16" height="16" valign="middle" alt=""> Kilo Code</kbd></a> &nbsp;
+  <a href="https://block.github.io/goose/"><kbd><img src=".github/readme/agents/goose.png" width="16" height="16" valign="middle" alt=""> Goose</kbd></a> &nbsp;
+  <a href="https://kiro.dev/docs/cli/acp/"><kbd><img src=".github/readme/agents/kiro.png" width="16" height="16" valign="middle" alt=""> Kiro CLI</kbd></a> &nbsp;
+  <a href="https://qwenlm.github.io/qwen-code-docs/en/users/integration-zed/"><kbd><img src=".github/readme/agents/qwen.png" width="16" height="16" valign="middle" alt=""> Qwen Code</kbd></a> &nbsp;
+  <a href="https://moonshotai.github.io/kimi-code/en/reference/kimi-acp.html"><kbd><img src=".github/readme/agents/kimi.png" width="16" height="16" valign="middle" alt=""> Kimi Code</kbd></a> &nbsp;
+  <a href="https://docs.augmentcode.com/cli/acp"><kbd><img src=".github/readme/agents/auggie.png" width="16" height="16" valign="middle" alt=""> Auggie</kbd></a> &nbsp;
+  <a href="https://docs.factory.com/droid-cli/quickstart"><kbd><img src=".github/readme/agents/droid.png" width="16" height="16" valign="middle" alt=""> Factory Droid</kbd></a> &nbsp;
+  <a href="https://docs.qoder.com/cli/acp"><kbd><img src=".github/readme/agents/qoder.png" width="16" height="16" valign="middle" alt=""> Qoder CLI</kbd></a> &nbsp;
+  <a href="https://www.codebuddy.cn/cli/"><kbd><img src=".github/readme/agents/codebuddy.png" width="16" height="16" valign="middle" alt=""> CodeBuddy Code</kbd></a> &nbsp;
+  <a href="https://dev.meta.ai/docs/muse-code"><kbd><img src=".github/readme/agents/muse.png" width="16" height="16" valign="middle" alt=""> Muse Code</kbd></a> &nbsp;
+  <a href="https://docs.mistral.ai/vibe/code/use-vibe-in-other-ides"><kbd><img src=".github/readme/agents/vibe.png" width="16" height="16" valign="middle" alt=""> Mistral Vibe</kbd></a>
 </p>
 
 Claude Code, Codex and OpenCode run directly; the other seventeen run through the open Agent Client Protocol (ACP). We've tested Claude Code, Codex and Antigravity ourselves, and the studio says plainly which of the others we haven't. Autopilot runs on Claude Code, Codex or OpenCode for now. [Set up your agent →](docs/BUILD_WITH_YOUR_AGENT.md)

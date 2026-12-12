@@ -8,14 +8,15 @@
 
 ### 아름다운 프로덕션 수준의 앱을 몇 달이 아닌 몇 주 만에 만드세요.
 
-Claude Code, Codex, OpenCode에게 기반이 되는 풀스택을 주세요. 웹, iPhone, Android용 앱과 운영을 위한 관리자 대시보드까지. TypeScript 코드베이스 하나. 모두 여러분의 것입니다.
+Claude Code, Codex 또는 그 밖의 코딩 에이전트 18개 중 무엇에게든 기반이 되는 풀스택을 주세요. 웹, iPhone, Android용 앱, 사이트, 문서, 블로그, 그리고 이 모두를 운영할 관리자 대시보드까지. TypeScript 코드베이스 하나. 모두 여러분의 것입니다.
 
 <table>
 <tr>
-<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/web-dark.svg"><img src=".github/readme/icons/web-light.svg" width="36" height="36" alt=""></picture><br><b>웹</b></td>
-<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/mobile-dark.svg"><img src=".github/readme/icons/mobile-light.svg" width="36" height="36" alt=""></picture><br><b>iOS 및 Android</b></td>
-<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/admin-dark.svg"><img src=".github/readme/icons/admin-light.svg" width="36" height="36" alt=""></picture><br><b>관리자 대시보드</b></td>
-<td align="center" width="170"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/servers-dark.svg"><img src=".github/readme/icons/servers-light.svg" width="36" height="36" alt=""></picture><br><b>여러분의 서버</b></td>
+<td align="center" width="150"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/web-dark.svg"><img src=".github/readme/icons/web-light.svg" width="36" height="36" alt=""></picture><br><b>웹</b></td>
+<td align="center" width="150"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/mobile-dark.svg"><img src=".github/readme/icons/mobile-light.svg" width="36" height="36" alt=""></picture><br><b>iOS 및 Android</b></td>
+<td align="center" width="150"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/content-dark.svg"><img src=".github/readme/icons/content-light.svg" width="36" height="36" alt=""></picture><br><b>사이트, 문서 및 블로그</b></td>
+<td align="center" width="150"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/admin-dark.svg"><img src=".github/readme/icons/admin-light.svg" width="36" height="36" alt=""></picture><br><b>관리자 대시보드</b></td>
+<td align="center" width="150"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/icons/servers-dark.svg"><img src=".github/readme/icons/servers-light.svg" width="36" height="36" alt=""></picture><br><b>여러분의 서버</b></td>
 </tr>
 </table>
 
@@ -54,7 +55,7 @@ Lovable, Bolt, Replit, v0를 포함해 [우리가 비교한 AI 앱 빌더 열 �
 
 - **관리 콘솔을 갖춘 웹, iPhone, Android 앱**을 하나의 코드베이스로: 사용자, 역할, 2단계 로그인, 감사 로그, 지원 받은편지함, 결제, 번역.
 - **빌더 전체를 내 컴퓨터에서 무료로.** Apache-2.0 오픈 소스이며, 따로 빌릴 것이 없습니다.
-- **내 AI 요금제 그대로.** 빌더의 크레딧이 아니라, 이미 결제하고 있는 구독으로 Claude Code, Codex, OpenCode를 씁니다. BuffApe는 AI 로그인 정보를 절대 요구하지 않습니다.
+- **내 AI 요금제 그대로.** 빌더의 크레딧이 아니라, 이미 결제하고 있는 요금제로 Claude Code, Codex, GitHub Copilot 등 코딩 에이전트 20개 중 무엇이든 씁니다. BuffApe는 AI 로그인 정보를 절대 요구하지 않습니다.
 
 ## 빠른 시작
 
@@ -73,9 +74,52 @@ pnpm dev
 
 ## 들어 있는 것
 
-- **모든 앱에 필요한 부품.** 로그인과 역할, 결제, 이메일, 파일 저장소, 백그라운드 작업, 관리 콘솔, 영어와 스페인어.
+- **모든 앱에 필요한 부품.** 로그인과 역할, 결제, 이메일, 파일 저장소, 백그라운드 작업, 관리 콘솔. 로그인, 계정 화면, 이메일은 9개 언어로 제공됩니다.
 - **필요한 것만 사용.** 기능은 계획에서 켤 때까지 꺼져 있고, 꺼진 기능은 빌드에 들어가지 않습니다.
 - **내 서버에 배포.** `ape server setup`이 기본 Ubuntu 서버를 준비하고, `ape deploy`가 그 서버에 출시합니다.
+
+### 이미 좋아하는 에이전트로 만드세요
+
+좋아하고 이미 비용을 내고 있는 에이전트를 쓰세요. 더 좋은 에이전트가 나오면 코드를 옮기지 않고 바꿀 수 있습니다. 작업마다 다른 에이전트를 맡길 수도 있습니다. 하나는 계획하고, 다른 하나는 만들고, 세 번째는 결과를 검토합니다.
+
+<p>
+  <a href="https://code.claude.com/docs"><kbd><img src=".github/readme/agents/claude.png" width="16" height="16" valign="middle" alt=""> Claude Code</kbd></a> &nbsp;
+  <a href="https://developers.openai.com/codex/cli"><kbd><img src=".github/readme/agents/codex.png" width="16" height="16" valign="middle" alt=""> Codex</kbd></a> &nbsp;
+  <a href="https://opencode.ai/docs"><kbd><img src=".github/readme/agents/opencode.png" width="16" height="16" valign="middle" alt=""> OpenCode</kbd></a> &nbsp;
+  <a href="https://docs.github.com/en/copilot/reference/copilot-cli-reference/acp-server"><kbd><img src=".github/readme/agents/copilot.png" width="16" height="16" valign="middle" alt=""> GitHub Copilot CLI</kbd></a> &nbsp;
+  <a href="https://antigravity.google/docs/cli/acp/"><kbd><img src=".github/readme/agents/antigravity.png" width="16" height="16" valign="middle" alt=""> Antigravity</kbd></a> &nbsp;
+  <a href="https://geminicli.com/docs/get-started/authentication/"><kbd><img src=".github/readme/agents/gemini.png" width="16" height="16" valign="middle" alt=""> Gemini CLI</kbd></a> &nbsp;
+  <a href="https://docs.grok.com/build/cli/headless-scripting#acp"><kbd><img src=".github/readme/agents/grok.png" width="16" height="16" valign="middle" alt=""> Grok Build</kbd></a> &nbsp;
+  <a href="https://github.com/tao12345666333/amp-acp"><kbd><img src=".github/readme/agents/amp.png" width="16" height="16" valign="middle" alt=""> Amp</kbd></a> &nbsp;
+  <a href="https://cline.bot/cli"><kbd><img src=".github/readme/agents/cline.png" width="16" height="16" valign="middle" alt=""> Cline</kbd></a> &nbsp;
+  <a href="https://kilo.ai/docs/cli"><kbd><img src=".github/readme/agents/kilo.png" width="16" height="16" valign="middle" alt=""> Kilo Code</kbd></a> &nbsp;
+  <a href="https://block.github.io/goose/"><kbd><img src=".github/readme/agents/goose.png" width="16" height="16" valign="middle" alt=""> Goose</kbd></a> &nbsp;
+  <a href="https://kiro.dev/docs/cli/acp/"><kbd><img src=".github/readme/agents/kiro.png" width="16" height="16" valign="middle" alt=""> Kiro CLI</kbd></a> &nbsp;
+  <a href="https://qwenlm.github.io/qwen-code-docs/en/users/integration-zed/"><kbd><img src=".github/readme/agents/qwen.png" width="16" height="16" valign="middle" alt=""> Qwen Code</kbd></a> &nbsp;
+  <a href="https://moonshotai.github.io/kimi-code/en/reference/kimi-acp.html"><kbd><img src=".github/readme/agents/kimi.png" width="16" height="16" valign="middle" alt=""> Kimi Code</kbd></a> &nbsp;
+  <a href="https://docs.augmentcode.com/cli/acp"><kbd><img src=".github/readme/agents/auggie.png" width="16" height="16" valign="middle" alt=""> Auggie</kbd></a> &nbsp;
+  <a href="https://docs.factory.com/droid-cli/quickstart"><kbd><img src=".github/readme/agents/droid.png" width="16" height="16" valign="middle" alt=""> Factory Droid</kbd></a> &nbsp;
+  <a href="https://docs.qoder.com/cli/acp"><kbd><img src=".github/readme/agents/qoder.png" width="16" height="16" valign="middle" alt=""> Qoder CLI</kbd></a> &nbsp;
+  <a href="https://www.codebuddy.cn/cli/"><kbd><img src=".github/readme/agents/codebuddy.png" width="16" height="16" valign="middle" alt=""> CodeBuddy Code</kbd></a> &nbsp;
+  <a href="https://dev.meta.ai/docs/muse-code"><kbd><img src=".github/readme/agents/muse.png" width="16" height="16" valign="middle" alt=""> Muse Code</kbd></a> &nbsp;
+  <a href="https://docs.mistral.ai/vibe/code/use-vibe-in-other-ides"><kbd><img src=".github/readme/agents/vibe.png" width="16" height="16" valign="middle" alt=""> Mistral Vibe</kbd></a>
+</p>
+
+Claude Code, Codex, OpenCode는 직접 실행되고, 나머지 17개는 개방형 Agent Client Protocol(ACP)로 연결됩니다. Claude Code, Codex, Antigravity는 저희가 직접 테스트했으며, 나머지 중 아직 테스트하지 않은 것은 스튜디오가 분명하게 표시합니다. 자동 운전은 지금은 Claude Code, Codex, OpenCode에서 작동합니다. [에이전트 설정하기 →](docs/BUILD_WITH_YOUR_AGENT.md) (영어)
+
+### 사이트, 블로그, 문서를 에이전트가 운영합니다
+
+앱 고유의 디자인으로 랜딩 페이지, 블로그, 문서를 추가하고, 앱의 데이터베이스에 담으세요: `ape add @buffcore/site`, `@buffcore/blog` 또는 `@buffcore/docs`. 에이전트로 만들고, 에이전트로 운영하세요.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/content-dark.webp">
+  <img src=".github/readme/content-light.webp" width="1232" alt="샘플 제품 Riverbend Dental의 고유한 디자인: 봄 캠페인 랜딩 페이지, 블로그 글, 도움말 문서.">
+</picture>
+
+- **모든 페이지가 브랜드 그대로.** 에이전트가 블록과 템플릿을 한 번 디자인하면, 모든 페이지와 글과 문서가 그것으로 만들어집니다.
+- **배포 없이 게시.** 관리자 대시보드에서 쓰고, 예약하고, 게시하세요. 원할 때는 편집자의 승인을 거치고, 모든 버전은 기록에 남습니다.
+- **어떤 에이전트로든 운영.** 글 초안 작성, 문서 수정, 캠페인 페이지 오픈을 앱의 MCP를 통해 에이전트에게 맡기세요. 권한은 여러분이 준 만큼만입니다.
+- **쉽게 찾아지는 콘텐츠.** 서버에서 렌더링하는 빠른 페이지를 앱이 지원하는 모든 언어로, 사이트맵, 공유 카드, RSS와 함께. 그리고 AI 도구가 Markdown과 `llms.txt`로 읽는 문서.
 
 ## 기술 스택
 
@@ -105,7 +149,7 @@ pnpm dev
 | `http://127.0.0.1:4402` | 웹 앱. `member@example.test` / `member-dev-password`로 로그인 |
 | `http://127.0.0.1:4410` | 스튜디오, `pnpm ape ui`로 실행 |
 
-이 계정들은 개발용 샘플 계정입니다. 에이전트로 앱을 만들려면 먼저 내 컴퓨터에서 에이전트에 로그인하세요: `claude auth login` 또는 `codex login`. 그다음 [시작 가이드](docs/GETTING_STARTED.md)를 따르거나, [튜토리얼](docs/TUTORIAL.md)로 첫 기능을 만들어 보세요(영어).
+이 계정들은 개발용 샘플 계정입니다. 에이전트로 앱을 만들려면 먼저 내 컴퓨터에서 에이전트에 로그인하세요: `claude auth login`, `codex login`, 또는 [20개 중 어떤 에이전트든](docs/BUILD_WITH_YOUR_AGENT.md). 그다음 [시작 가이드](docs/GETTING_STARTED.md)를 따르거나, [튜토리얼](docs/TUTORIAL.md)로 첫 기능을 만들어 보세요(영어).
 
 ## BuffApe로 만든 앱
 
@@ -124,36 +168,22 @@ pnpm dev
 
 ## 다음 계획
 
-다음에 만들 것들을 이 순서대로 소개합니다. 세 가지 모두 이 저장소에 Apache-2.0으로 무료로 들어옵니다.
-
-<sub><b>진행 중</b></sub>
-
-### 이미 좋아하는 에이전트로 만드세요
-
-좋아하고 이미 비용을 내고 있는 에이전트를 쓰세요. 더 좋은 에이전트가 나오면 코드를 옮기지 않고 바꿀 수 있습니다. 작업마다 다른 에이전트를 맡길 수도 있습니다. 하나는 계획하고, 다른 하나는 만들고, 세 번째는 결과를 검토합니다.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/agents-dark.webp">
-  <img src=".github/readme/agents-light.webp" width="820" alt="코딩 에이전트 20개. Claude Code, Codex, OpenCode는 지금 바로 쓸 수 있고, GitHub Copilot CLI, Cursor, Gemini CLI, Antigravity, Amp, Cline, Kilo Code, Goose, Kiro CLI, Qwen Code, Kimi Code, Auggie, Factory Droid, Qoder CLI, CodeBuddy Code, Grok Build, Muse Code는 곧 지원됩니다.">
-</picture>
-
-Claude Code, Codex, OpenCode는 지금 바로 쓸 수 있습니다. 나머지는 개방형 Agent Client Protocol(ACP)로 연결되며, 저희가 직접 테스트했는지 각각 분명하게 표시합니다.
+다음에 만들 것들을 이 순서대로 소개합니다. 모두 이 저장소에 Apache-2.0으로 무료로 들어옵니다.
 
 <sub><b>다음 차례</b></sub>
 
-### 사이트, 블로그, 문서를 에이전트가 운영합니다
+### 앱을 디자인하듯 사이트를 디자인하세요
 
-캠페인마다 랜딩 페이지, 블로그, 문서를 앱 고유의 디자인으로, 앱의 데이터베이스에 담습니다. 에이전트로 만들고, 에이전트로 운영하세요.
+에이전트가 고객이 방문하는 사이트를 살펴보고, 그 옆에 앱 고유의 디자인으로 랜딩 페이지, 블로그, 문서의 초안을 만듭니다. 무엇이든 공개되기 전에 스튜디오에서 여러분이 승인합니다.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/content-dark.webp">
-  <img src=".github/readme/content-light.webp" width="1232" alt="샘플 제품 Riverbend Dental의 고유한 디자인: 봄 캠페인 랜딩 페이지, 블로그 글, 도움말 문서.">
-</picture>
+<sub><b>그다음</b></sub>
 
-- **모든 페이지가 브랜드 그대로.** 에이전트가 블록과 템플릿을 한 번 디자인하면, 모든 페이지와 글과 문서가 그것으로 만들어집니다.
-- **배포 없이 게시.** 관리자 대시보드에서 쓰고, 예약하고, 게시하세요. 모든 변경은 기록에 남습니다.
-- **어떤 에이전트로든 운영.** 글 초안 작성, 문서 수정, 캠페인 페이지 오픈을 앱의 MCP를 통해 에이전트에게 맡기세요. 권한은 여러분이 준 만큼만입니다.
-- **쉽게 찾아지는 콘텐츠.** 빠른 페이지, 사이트맵, 공유 카드, RSS, 그리고 AI 도구가 Markdown과 `llms.txt`로 읽는 문서.
+### 사이트와 문서를 위한 더 많은 기능
+
+- **폼:** 스팸 방지 기능을 갖추고, 제출 내용은 여러분의 이메일로 전달됩니다.
+- **가져오기:** WordPress, Ghost, Substack의 글과 Mintlify, Docusaurus, GitBook의 문서.
+- **인터랙티브 API 레퍼런스.** 앱의 라우트로 만들어집니다.
+- **문서 버전.** 릴리스마다 하나씩.
 
 <sub><b>계획됨</b></sub>
 
@@ -170,11 +200,11 @@ Claude Code, Codex, OpenCode는 지금 바로 쓸 수 있습니다. 나머지는
 - **믿을 수 있을 때까지는 수동으로.** 어떤 단계든 여러분의 승인을 기다리게 할 수 있습니다. 실행 기록으로 확인되면 스스로 돌아가게 하세요.
 - **모든 실행을 한눈에:** 각 단계가 무엇을 읽고 만들었는지, 얼마나 걸렸고 얼마가 들었는지, 여러분이 정한 지출 한도 안에서.
 
-저장소에 별표를 눌러 소식을 받아 보거나, 이것으로 무엇을 만들고 싶은지 [토론](https://github.com/buffape/buffape/discussions/categories/ideas)에서 알려 주세요.
+저장소에 별표를 눌러 소식을 받아 보거나, 다음에 무엇을 만들고 싶은지 [토론](https://github.com/buffape/buffape/discussions/categories/ideas)에서 알려 주세요.
 
 ## 문서
 
-문서는 영어로 되어 있습니다: [프로세스](docs/PROCESS.md), [프로토타입](docs/PROTOTYPE.md), [아키텍처](docs/ARCHITECTURE.md), [기능과 모듈](docs/FEATURES.md), [확장](docs/EXTENSIONS.md), [스튜디오](docs/WORKBENCH.md), [릴리스와 업그레이드](docs/RELEASES_AND_UPGRADES.md). [전체 문서](docs/README.md) · 에이전트용: [llms.txt](llms.txt)
+문서는 영어로 되어 있습니다: [프로세스](docs/PROCESS.md), [프로토타입](docs/PROTOTYPE.md), [아키텍처](docs/ARCHITECTURE.md), [기능과 모듈](docs/FEATURES.md), [확장](docs/EXTENSIONS.md), [스튜디오](docs/WORKBENCH.md), [에이전트로 만들기](docs/BUILD_WITH_YOUR_AGENT.md), [릴리스와 업그레이드](docs/RELEASES_AND_UPGRADES.md). [전체 문서](docs/README.md) · 에이전트용: [llms.txt](llms.txt)
 
 ## 기여하기
 

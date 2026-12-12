@@ -56,12 +56,6 @@
   ".github/readme/icons/servers-dark.svg": {
     "source": "the same, dark"
   },
-  ".github/readme/agents-light.webp": {
-    "source": "drawn for the README in Dawn: the twenty coding agents in the studio's agent table, all working, a yellow dot on the three \"Tested by us\" (Claude Code, Codex, Antigravity); made with design/open-source/roadmap/, light"
-  },
-  ".github/readme/agents-dark.webp": {
-    "source": "the same, dark"
-  },
   ".github/readme/content-light.webp": {
     "source": "the content design's sample product, Riverbend Dental, in its own look: a campaign landing page, a journal post and a help page, each at 1280 wide, in three browser frames; made with design/open-source/roadmap/, light (sample data)"
   },
@@ -73,5 +67,65 @@
   },
   ".github/readme/workflows-dark.webp": {
     "source": "the same, dark"
+  },
+  ".github/readme/agents/claude.png": {
+    "source": "Claude Code's site icon (the favicon of claude.com, via Google's favicon service), redrawn at 64 px with rounded corners; its owner's trademark, shown to name the agent"
+  },
+  ".github/readme/agents/codex.png": {
+    "source": "Codex's site icon (the favicon of openai.com, via Google's favicon service), redrawn at 64 px with rounded corners; its owner's trademark, shown to name the agent"
+  },
+  ".github/readme/agents/opencode.png": {
+    "source": "OpenCode's site icon (the favicon of opencode.ai, via Google's favicon service), redrawn at 64 px with rounded corners; its owner's trademark, shown to name the agent"
+  },
+  ".github/readme/agents/copilot.png": {
+    "source": "GitHub Copilot CLI's site icon (the favicon of github.com, via Google's favicon service), redrawn at 64 px with rounded corners; its owner's trademark, shown to name the agent"
+  },
+  ".github/readme/agents/antigravity.png": {
+    "source": "Antigravity's site icon (the favicon of antigravity.google, via Google's favicon service), redrawn at 64 px with rounded corners; its owner's trademark, shown to name the agent"
+  },
+  ".github/readme/agents/gemini.png": {
+    "source": "Gemini CLI's site icon (the favicon of geminicli.com, via Google's favicon service), redrawn at 64 px with rounded corners; its owner's trademark, shown to name the agent"
+  },
+  ".github/readme/agents/grok.png": {
+    "source": "Grok Build's site icon (the favicon of grok.com, via Google's favicon service), redrawn at 64 px with rounded corners; its owner's trademark, shown to name the agent"
+  },
+  ".github/readme/agents/amp.png": {
+    "source": "Amp's site icon (the favicon of ampcode.com, via Google's favicon service), redrawn at 64 px with rounded corners; its owner's trademark, shown to name the agent"
+  },
+  ".github/readme/agents/cline.png": {
+    "source": "Cline's site icon (the favicon of cline.bot, via Google's favicon service), redrawn at 64 px with rounded corners; its owner's trademark, shown to name the agent"
+  },
+  ".github/readme/agents/kilo.png": {
+    "source": "Kilo Code's site icon (the favicon of kilo.ai, via Google's favicon service), redrawn at 64 px with rounded corners, on a white tile; its owner's trademark, shown to name the agent"
+  },
+  ".github/readme/agents/goose.png": {
+    "source": "Goose's site icon (the favicon of block.github.io/goose, via Google's favicon service), redrawn at 64 px with rounded corners; its owner's trademark, shown to name the agent"
+  },
+  ".github/readme/agents/kiro.png": {
+    "source": "Kiro CLI's site icon (the favicon of kiro.dev, via Google's favicon service), redrawn at 64 px with rounded corners; its owner's trademark, shown to name the agent"
+  },
+  ".github/readme/agents/qwen.png": {
+    "source": "Qwen Code's site icon (the favicon of qwen.ai, via Google's favicon service), redrawn at 64 px with rounded corners; its owner's trademark, shown to name the agent"
+  },
+  ".github/readme/agents/kimi.png": {
+    "source": "Kimi Code's site icon (the favicon of kimi.com, via Google's favicon service), redrawn at 64 px with rounded corners; its owner's trademark, shown to name the agent"
+  },
+  ".github/readme/agents/auggie.png": {
+    "source": "Auggie's site icon (the favicon of augmentcode.com, via Google's favicon service), redrawn at 64 px with rounded corners; its owner's trademark, shown to name the agent"
+  },
+  ".github/readme/agents/droid.png": {
+    "source": "Factory Droid's site icon (the favicon of factory.ai, via Google's favicon service), redrawn at 64 px with rounded corners; its owner's trademark, shown to name the agent"
+  },
+  ".github/readme/agents/qoder.png": {
+    "source": "Qoder CLI's site icon (the favicon of qoder.com, via Google's favicon service), redrawn at 64 px with rounded corners; its owner's trademark, shown to name the agent"
+  },
+  ".github/readme/agents/codebuddy.png": {
+    "source": "CodeBuddy Code's site icon (the favicon of codebuddy.cn, via Google's favicon service), redrawn at 64 px with rounded corners; its owner's trademark, shown to name the agent"
+  },
+  ".github/readme/agents/muse.png": {
+    "source": "Muse Code's site icon (the favicon of meta.ai, via Google's favicon service), redrawn at 64 px with rounded corners; its owner's trademark, shown to name the agent"
+  },
+  ".github/readme/agents/vibe.png": {
+    "source": "Mistral Vibe's site icon (the favicon of mistral.ai, via Google's favicon service), redrawn at 64 px with rounded corners; its owner's trademark, shown to name the agent"
   }
 }
