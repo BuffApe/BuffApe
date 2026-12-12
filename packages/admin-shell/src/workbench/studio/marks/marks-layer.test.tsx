@@ -169,5 +169,11 @@ describe('the marks layer over the framed app', () => {
     // To its right would cover mark 2 (at 110, 40 on the layer): it opens under its number.
     const note = screen.getByRole('region', { name: 'Mark 1: Comment on this spot' });
     expect(note.style.transform).toBe('translate(8px, 68px)');
+    // Placed from the layer's left, so a right-to-left note does not start at the right edge.
+    expect([note.style.left, note.style.top, note.style.insetInlineStart]).toEqual([
+      '0px',
+      '0px',
+      '',
+    ]);
   });
 });

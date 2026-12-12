@@ -11,7 +11,14 @@ const playground = readFileSync(
 
 it('reads the playground config and keeps the key written in the grant', () => {
   const first = read(playground);
-  expect(Object.keys(first)).toEqual(['feedback', 'waitlist', 'payments', 'affiliates']);
+  expect(Object.keys(first)).toEqual([
+    'feedback',
+    'waitlist',
+    'payments',
+    'affiliates',
+    'publish',
+    'site',
+  ]);
   expect(first.payments).toEqual({
     package: '@buffcore/payments',
     reads: ['contact'],

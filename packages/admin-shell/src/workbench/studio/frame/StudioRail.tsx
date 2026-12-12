@@ -10,6 +10,7 @@ import { HostRailEntries } from './HostRailEntries.tsx';
 import { LoopSteps } from './LoopSteps.tsx';
 import { Place } from './Place.tsx';
 import { AgentFoot, FOUNDATIONS, PLACES, PlaceList } from './PlaceList.tsx';
+import { Row } from './railParts.tsx';
 
 /** The rail's foot: the default agent, and on the loop one line saying what the shield marks. */
 function RailFoot({
@@ -92,6 +93,8 @@ type RailProps = Pick<StudioFrameProps, 'rail' | 'page' | 'product' | 'places'> 
   collapsed: boolean;
   /** Fills the width it is given (a phone's tab) instead of the rail's own. */
   block?: boolean;
+  /** Folds the rail to its icons, or opens it; a desktop's own control, absent on a phone. */
+  onCollapse?: (collapsed: boolean) => void;
   reviewer?: string;
   onGo: (page: StudioPage) => void;
 };
@@ -137,7 +140,32 @@ export function StudioRail(props: RailProps) {
       <Place id="page" />
       <HostRailEntries collapsed={collapsed} />
       <Place id="rail.end" />
+      {props.onCollapse && <RailFold collapsed={collapsed} onCollapse={props.onCollapse} />}
     </nav>
+  );
+}
+
+/** The rail's own fold: to its icons and back, the person's choice remembered by the frame. */
+function RailFold({
+  collapsed,
+  onCollapse,
+}: {
+  collapsed: boolean;
+  onCollapse: (collapsed: boolean) => void;
+}) {
+  const t = useT();
+  const label = t(collapsed ? 'studio.frame.rail.expand' : 'studio.frame.rail.collapse');
+  return (
+    <Row
+      on={false}
+      collapsed={collapsed}
+      label={label}
+      expanded={!collapsed}
+      onClick={() => onCollapse(!collapsed)}
+    >
+      <Icon name={collapsed ? 'panel-left-open' : 'panel-left-close'} size="var(--icon-md)" />
+      {!collapsed && <span style={{ flex: 1, color: 'var(--text-muted)' }}>{label}</span>}
+    </Row>
   );
 }
 

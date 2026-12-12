@@ -55,7 +55,7 @@ Rules (v0.2):
 
 ## Reading published content
 
-- **`GET /v1/content/:kind/:key`** answers anyone signed in (it is not public) with the published content in their language, or the nearest one along the fallback chain `es-US` → `es` → `en`; the answer says which locale it is and which version (`versionNo`), so a product can record the version a person saw. Nothing published is a 404.
+- **`GET /v1/content/:kind/:key`** answers anyone signed in (it is not public) with the published content in their language, or the nearest one along the fallback chain `es-US` → `es` → `en`; the answer says which locale it is and which version (`versionNo`), so a product can record the version a person saw. Nothing published is a 404. A live version its kind doesn't show now (the kind's `shown`, given the stored content: a publish record kind outside its window, such as a campaign page before its start or after its end) counts as none in its language, so the next language along the chain answers, as the public page falls back; a `shown` that throws fails the read (500).
 - **A device in profile mode** reads it too (`actors: ['device', 'profile']`, [IDENTITY_ACCESS.md](IDENTITY_ACCESS.md#devices-in-profile-mode)): a profile in its own language, a device before a profile is picked in the language it asks for. It never reads drafts: only a preview actor carries a set, and a device's actor never does. The content admin stays operator-only.
 - **A product's own routes** read with `getPublished(ctx, kind, key)` from `@buffcore/modules/content`.
 - **A preview of a set** reads that set's drafts in place of what is live.

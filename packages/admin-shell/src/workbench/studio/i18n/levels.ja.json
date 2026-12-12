@@ -25,7 +25,7 @@
   "studio.level.always": "どのレベルでも、本番公開、お金、指名承認は人が承認します。",
   "studio.level.committed": "保存済みのレベル",
   "studio.level.effective": "現在有効",
-  "studio.level.status.unknown": "未確認：保存済みのレベルを読み取れませんでした。",
+  "studio.level.status.unknown": "保存済みのレベルを読み取れませんでした。ページを再読み込みして、もう一度お試しください。",
   "studio.level.status.unsaved": "まだ保存されていません。",
   "studio.level.unknown": "読み込み中…",
   "studio.level.design.unknown": "開発レベルを読み込んでいます。スタジオはまもなく再確認します。自律度を上げるには、保存の成功が必要です。",
@@ -50,7 +50,7 @@
   "studio.level.agentSeal": "オートパイロットが承認できます",
   "studio.level.youSeal": "あなたが承認します",
   "studio.level.sealUnknown": "承認者を読み込み中…",
-  "studio.level.bar.unconfirmed": "{level} · 未確認",
+  "studio.level.bar.unconfirmed": "{level} · オンかどうか読み込めません",
   "studio.level.bar.saving": "{level} · 保存中…",
   "studio.level.bar.refused": "{level} · 前回の保存は拒否されました",
   "studio.level.bar.partial": "{level} · メモ付きで保存",
@@ -66,5 +66,13 @@
   "studio.level.neverAsk.label": "権限の確認をスキップ",
   "studio.level.neverAsk.help": "エージェントはあなたの許可を待たずにコマンドを実行し、ファイルを編集します。あなたにしか決められないことは、引き続きプロダクトについて質問します。",
   "studio.level.neverAsk.warnTitle": "{agent}はコマンドの実行やファイルの編集の前に許可を待ちません。",
-  "studio.level.neverAsk.warning": "止めるのは厳格な制限だけです：鍵とサインイン情報、本番公開、本番の設定、コードの公開、ダウンロード。リセットしても困らないコンピューターで使ってください。"
+  "studio.level.neverAsk.warning": "止めるのは厳格な制限だけです：鍵とサインイン情報、本番公開、本番の設定、コードの公開、ダウンロード。リセットしても困らないコンピューターで使ってください。",
+  "studio.level.menu.question": "{agent}にどこまで任せますか？",
+  "studio.level.menu.now": "使用中",
+  "studio.level.menu.always": "本番公開とお金は、いつもあなたが承認します。",
+  "studio.level.menu.neverAsk": "権限の確認で止まりません",
+  "studio.level.menu.more": "その他の設定",
+  "studio.level.menu.unloaded": "{level}を選びましたが、オンになっているかをスタジオが読み込めませんでした。",
+  "studio.level.menu.unread": "どのレベルがオンになっているかをスタジオが読み込めませんでした。",
+  "studio.level.menu.reload": "ページを再読み込み"
 }

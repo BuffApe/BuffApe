@@ -1,0 +1,23 @@
+export default {
+  'blog.title': 'Blog',
+  'blog.all': 'Todos',
+  'blog.allPosts': 'Todas as publicações',
+  'blog.topics': 'Tópicos',
+  'blog.pages': 'Mais publicações',
+  'blog.newer': 'Publicações mais recentes',
+  'blog.older': 'Publicações anteriores',
+  'blog.page': 'Página {page} de {pages}',
+  'blog.pageTitle': '{title}, página {page}',
+  'blog.empty': 'Ainda não há publicações.',
+  'blog.minutes': '{minutes, plural, one {# min de leitura} other {# min de leitura}}',
+  'blog.author.posts': '{count, plural, one {# publicação} other {# publicações}}',
+  'blog.newerPost': 'Publicação mais recente',
+  'blog.olderPost': 'Próxima publicação',
+  'blog.morePosts': 'Outras publicações',
+  'blog.rss.link': 'Feed RSS',
+  'blog.rss.title': 'Blog de {name}',
+  'blog.rss.description': 'As publicações mais recentes de {name}.',
+  'blog.templates.post': 'Publicação do blog',
+  'blog.errors.pathTaken':
+    'O blog usa este endereço para as próprias páginas. Escolha outro caminho.',
+};

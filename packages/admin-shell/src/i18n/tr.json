@@ -40,6 +40,8 @@
   "admin.themes.warm": "Sıcak",
   "admin.themes.bold": "Güçlü",
   "admin.roles.owner": "Sahip",
+  "admin.roles.writer": "Yazar",
+  "admin.roles.editor": "Editör",
   "admin.platforms.web": "Web",
   "admin.platforms.ios": "iOS",
   "admin.platforms.android": "Android",

@@ -30,6 +30,7 @@ const signInScenes: Scene[] = [
     ...signIn,
     passkey: offer,
   }),
+  // Waiting looks the same whether passkeys are offered or required: one scene for both.
   ...both('passkey-sign-in-waiting', 'Sign-in · waiting for the browser’s prompt', 'SignInView', {
     ...signIn,
     passkey: { ...offer, state: 'waiting' },
@@ -61,10 +62,6 @@ const signInScenes: Scene[] = [
       passkey: require,
     },
   ),
-  ...both('passkey-require-waiting', 'Sign-in · required, waiting for the prompt', 'SignInView', {
-    ...signIn,
-    passkey: { ...require, state: 'waiting' },
-  }),
   ...both(
     'passkey-require-failed',
     'Sign-in · required, the passkey failed: no password to fall back on',

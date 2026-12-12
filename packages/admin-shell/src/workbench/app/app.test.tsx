@@ -115,7 +115,10 @@ describe('the served studio', () => {
         'true',
       ),
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    // The menu closes once the save is in; Escape closes it either way.
+    const menu = screen.queryByRole('dialog');
+    if (menu) fireEvent.keyDown(menu, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     goComputer('Dev server');
     expect(screen.getByRole('heading', { name: 'Dev server' })).toBeTruthy();
     expect(screen.getByText('Unknown')).toBeTruthy();

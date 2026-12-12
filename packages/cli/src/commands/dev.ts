@@ -7,107 +7,31 @@ import {
   type Hardening,
   isContainer,
   type NodeProcess,
-  type ProductConfig,
   type ProductProcess,
 } from '@buffcore/config';
+import { isRootPage } from '@buffcore/server';
 import { devAddresses, devPorts, findRoot, loadEnv, loadProduct, uiFolder } from '../project.ts';
+import { consoleAddress } from './console-address.ts';
 import { clearExpoCache } from './dev-expo-cache.ts';
 import { watchDevOutput } from './dev-output.ts';
 import { watchDevReady } from './dev-ready.ts';
+import { composeArgs, startDevServices } from './dev-services.ts';
 import { refuseDebugStart } from './hardening.ts';
 import { claimBlock } from './port-claims.ts';
-import { containersOf, devCompose } from './services/compose.ts';
-import { runComposeUp } from './services/compose-up.ts';
-import { serviceEnvWithExample, unavailableService } from './services/reachability.ts';
+import { consoleParts, declaredPages } from './server/pages.ts';
+import { containersOf } from './services/compose.ts';
 import { type DevRecord, devRecordFile, readDevRecord } from './stop.ts';
 import { hiddenSettings } from './ui/command-environment.ts';
 import { defaultStudioPort, localStudioOrigin, studioLaunchOrigin } from './ui/prototype-origin.ts';
 
 export { buffcorePackages, clearExpoCache } from './dev-expo-cache.ts';
-
-/** The Docker services file: the product's, or BuffCore's own when in the BuffCore repository. */
-export function composeFile(root: string): string {
-  const file = [
-    join(root, 'infra', 'docker', 'compose.yml'),
-    join(root, '..', '..', 'infra', 'docker', 'compose.yml'),
-  ].find((f) => existsSync(f));
-  if (!file) throw new Error('No infra/docker/compose.yml');
-  return file;
-}
-
-/** Where `ape dev` writes the product's containers as Compose services (`services/compose.ts`). */
-export const containersFile = (root: string) => join(root, '.ape', 'compose.yml');
-
-/** `docker compose` on the Docker services file and, with containers, the file written for them. */
-export function composeArgs(root: string, containers: boolean): string[] {
-  return ['compose', '-f', composeFile(root), ...(containers ? ['-f', containersFile(root)] : [])];
-}
-
-/**
- * `APE_DEV_SERVICES`: `docker` (the default) has `ape dev` and `ape services up` start Postgres,
- * Redis and storage in Docker; `external` starts no Docker, for stores that run elsewhere at the
- * addresses the environment names (a sandbox without Docker).
- */
-export function externalServices(value = process.env.APE_DEV_SERVICES): boolean {
-  if (!value || value === 'docker') return false;
-  if (value === 'external') return true;
-  throw new Error(
-    `APE_DEV_SERVICES is "${value}": use docker (the default: Postgres, Redis and storage in Docker) or external (no Docker: the ones the environment names).`,
-  );
-}
-
-/**
- * The Docker services, and the containers the product declares in the same Compose project, built
- * when they have a Dockerfile, each waited for until it answers healthy. False when
- * `APE_DEV_SERVICES=external` starts none, saying so; a product with containers is then refused,
- * since only Docker runs them.
- */
-export async function servicesUp(
-  root: string,
-  product: Pick<ProductConfig, 'name' | 'processes'>,
-  quiet = false,
-): Promise<boolean> {
-  if (externalServices()) {
-    const names = containersOf(product.processes).map((c) => c.name);
-    if (names.length) {
-      throw new Error(
-        `APE_DEV_SERVICES=external starts no Docker, but buffcore.config.ts declares containers, which only Docker runs: ${names.join(', ')}. Run this product where Docker runs.`,
-      );
-    }
-    console.log(
-      'APE_DEV_SERVICES=external: Docker not started; Postgres, Redis and storage are the ones the environment names.',
-    );
-    return false;
-  }
-  const text = devCompose(product.name, product.processes, root);
-  if (text) {
-    mkdirSync(join(root, '.ape'), { recursive: true });
-    writeFileSync(containersFile(root), text);
-  } else rmSync(containersFile(root), { force: true });
-  const up = ['up', '-d', '--wait', ...(text ? ['--build'] : [])];
-  const fallback =
-    text && !quiet
-      ? 'Docker services or containers did not start: is Docker running? Above, Docker says which and why.'
-      : 'Docker services did not start. Is Docker running?';
-  await runComposeUp([...composeArgs(root, Boolean(text)), ...up], quiet, fallback);
-  return true;
-}
-
-/** Allow RustFS time to answer after Compose reports the container is running. */
-async function startDevServices(root: string, product: ProductConfig): Promise<void> {
-  const external = externalServices();
-  const settings = external ? process.env : serviceEnvWithExample(root, process.env);
-  let startupError: unknown;
-  try {
-    if (!external) await servicesUp(root, product, true);
-  } catch (error) {
-    startupError = error;
-  }
-  const message = await unavailableService(settings, root, external || startupError ? 0 : 5_000);
-  if (message) throw new Error(message);
-  if (startupError) throw startupError;
-  if (external) await servicesUp(root, product);
-}
+export {
+  composeArgs,
+  composeFile,
+  containersFile,
+  externalServices,
+  servicesUp,
+} from './dev-services.ts';
 
 /** The API's folder from the product's root: `''` in the playground, `apps/api/` in a product. */
 export function apiFolder(root: string): string {
@@ -144,6 +68,9 @@ export function devProcesses(
   clearApp = false,
   /** The product's `hardening`: its debug options refused before anything starts. */
   hardening?: Hardening,
+  pages: readonly string[] = [], // The page door's paths: the admin's server sends them to the API.
+  /** The console's first parts when a package answers the root: the rest goes to the API. */
+  consolePaths?: readonly string[],
 ): DevProcess[] {
   refuseDebugStart(hardening, {
     shell: process.env.NODE_OPTIONS,
@@ -186,9 +113,14 @@ export function devProcesses(
         name === 'app' && env.APE_ENV === 'development'
           ? studioLaunchOrigin(dir, localStudioOrigin(defaultStudioPort(env.APE_API_PORT)))
           : undefined;
+      const own = pages.filter((path) => !isRootPage(path));
+      const door = {
+        ...(own.length ? { APE_PAGE_PATHS: own.join(',') } : {}),
+        ...(consolePaths ? { APE_CONSOLE_PATHS: consolePaths.join(',') } : {}),
+      };
       const address =
         name === 'admin'
-          ? { VITE_API_URL: env.APE_API_URL, VITE_APP_URL: env.APE_APP_URL }
+          ? { VITE_API_URL: env.APE_API_URL, VITE_APP_URL: env.APE_APP_URL, ...door }
           : {
               EXPO_PUBLIC_API_URL: env.APE_API_URL,
               ...(studioOrigin ? { EXPO_PUBLIC_STUDIO_ORIGIN: studioOrigin } : {}),
@@ -245,10 +177,14 @@ export async function dev(): Promise<void> {
     '.env': devSettings(root).NODE_OPTIONS,
   });
   await startDevServices(root, product);
-  const entries = devProcesses(root, product.processes ?? [], env, clear, product.hardening);
+  const pages = await declaredPages(root);
+  const consolePaths = pages.some(isRootPage) ? await consoleParts(root) : undefined;
+  const { processes = [], hardening } = product;
+  const entries = devProcesses(root, processes, env, clear, hardening, pages, consolePaths);
   if (clear) console.log("BuffCore's packages changed: the app starts with Expo's cache cleared.");
   const values = devSettings(root);
-  console.log(`API ${env.APE_API_URL} · admin ${env.APE_ADMIN_URL} · app ${env.APE_APP_URL}`);
+  const admin = consoleAddress(env.APE_ADMIN_URL, product.root);
+  console.log(`API ${env.APE_API_URL} · admin ${admin} · app ${env.APE_APP_URL}`);
   const containerNames = new Set(containersOf(product.processes).map(({ name }) => name));
   // Keep using the process record for this checkout; readers see each complete update.
   const record: DevRecord = { pid: process.pid, children: [] };
@@ -281,7 +217,7 @@ export async function dev(): Promise<void> {
     }
     return child;
   });
-  const stopReady = watchDevReady(entries, children, env);
+  const stopReady = watchDevReady(entries, children, env, admin);
   save();
   /** Stop each process with its children (on Windows a shell's children outlive it otherwise). */
   const stop = () => {

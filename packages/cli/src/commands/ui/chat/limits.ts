@@ -25,6 +25,7 @@ import { mentionedLimit } from './limit-mentions.ts';
 import { patternReach } from './limit-patterns.ts';
 import { limitReason, limitText } from './limit-text.ts';
 import { PRODUCTION, secretPath, wordsLimit } from './limit-words.ts';
+import { neverAskLimit } from './never-ask.ts';
 import { sedPathWords } from './sed-scripts.ts';
 import { readsStdin } from './stdin-shells.ts';
 
@@ -61,7 +62,7 @@ const SHELLS = new Map<string, Shell>([
   ['Bash', 'bash'],
   ['PowerShell', 'powershell'],
 ]);
-/** How deep a shell inside a shell is still read: deeper ones are not ordinary commands. */
+/** How deep a shell inside a shell is still read: deeper ones are not ordinary commands, and ask. */
 const DEPTH = 4;
 /**
  * The reading's work budget, so the hook always answers well inside its 30 second timeout (a hook
@@ -109,9 +110,11 @@ function partLimits(part: string, check: Check, shell: Shell, depth: number): Li
   if (MOVES_FOLDER.has(programName(plain[programAt(plain)] ?? ''))) check.moved = true;
   if (readsStdin(plain)) check.unsure ??= 'stdin';
   if (plain.some((word) => EXPRESSIONS.has(programName(word)))) check.unsure ??= 'expression';
-  const wrapped = depth < DEPTH ? wrappedScripts(plain, WRAPPED_CAP) : [];
-  if (wrapped.length > WRAPPED_CAP) check.unsure = 'budget';
-  const inner = wrapped.slice(0, WRAPPED_CAP).flatMap(({ script, shell: inside }) => {
+  const wrapped = wrappedScripts(plain, WRAPPED_CAP);
+  // A script handed on deeper than the reading goes is one it could not read.
+  if (wrapped.length > WRAPPED_CAP || (wrapped.length && depth >= DEPTH)) check.unsure = 'budget';
+  const read = depth < DEPTH ? wrapped.slice(0, WRAPPED_CAP) : [];
+  const inner = read.flatMap(({ script, shell: inside }) => {
     // The same script handed on twice is read once.
     const key = `${inside}\0${script}`;
     if (check.seen.has(key)) return [];
@@ -167,7 +170,12 @@ function shellLimit(command: string, cwd: string, shell: Shell, turn?: Turn): Li
   else {
     const text = fallback(command, shell, cwd, turn);
     const limits = [...commandLimits(command, check, shell), ...(text ? [text] : [])];
-    const found = limits.find((limit) => limit.decision === 'deny') ?? limits[0];
+    // Under Never ask a shell's download is refused, marked so (never-ask.ts): where it saves a
+    // file can't be read, and no person is asked.
+    const download = turn?.neverAsk && limits.find((limit) => limit.kind === 'download');
+    const found =
+      limits.find((limit) => limit.decision === 'deny') ??
+      (download ? { ...download, mention: 'download' } : limits[0]);
     if (found) return found;
   }
   const named = command.length > TEXT_CAP ? undefined : mentionedLimit(command, cwd);
@@ -212,13 +220,14 @@ export function crossedLimit(
 /**
  * The hook's answer to one call: a crossed limit, a design turn's delete inside `design/` or
  * `prototype/` (allowed), or nothing. A call it cannot read is refused, so a broken call never
- * slips past the limits.
+ * slips past the limits. On Autopilot with Never ask nothing asks (never-ask.ts).
  */
 export function hookAnswer(
   text: string,
   work: string,
   level = '',
   root = '',
+  neverAsk = false,
 ): { decision: 'allow' | 'deny' | 'ask'; reason: string } | undefined {
   let call: { tool_name?: unknown; tool_input?: unknown; cwd?: unknown };
   try {
@@ -228,12 +237,18 @@ export function hookAnswer(
   }
   const tool = typeof call.tool_name === 'string' ? call.tool_name : '';
   const cwd = typeof call.cwd === 'string' && call.cwd ? call.cwd : process.cwd();
+  const never = neverAsk && level === 'auto';
   const limit = crossedLimit(tool, call.tool_input, cwd, {
     work,
     level,
     ...(root ? { root } : {}),
+    ...(never ? { neverAsk: true } : {}),
   });
-  if (limit) return { decision: limit.decision, reason: limitReason(limit) };
+  const skipped = limit?.decision === 'ask' && never;
+  if (limit && skipped) {
+    const refused = neverAskLimit(limit);
+    if (refused) return refused;
+  } else if (limit) return { decision: limit.decision, reason: limitReason(limit) };
   const command = (call.tool_input as { command?: unknown } | undefined)?.command;
   if (work === 'design' && SHELLS.has(tool) && typeof command === 'string')
     if (designDelete(command, cwd)) return { decision: 'allow', reason: '' };

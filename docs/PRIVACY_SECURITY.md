@@ -53,6 +53,12 @@ A granted extension can call `storeUpload(ctx, { accountId, kind, name, type, by
 - **Reading:** `GET /v1/uploads/:uploadId` says how far it is; `GET /v1/uploads/:uploadId/file` streams the processed file through the API, never cached and never run as a page. Only the account's members and a device acting as the profile it is about read them. Anyone else gets 404, an operator who isn't a member of the account too: there is no operator door.
 - **Its day:** an upload goes `keepDays` after it was uploaded, file and all. It reads as gone from that moment, and the daily retention job removes its files and row; one never processed (its job lost) goes the same way.
 - **Privacy:** an account's export holds its uploads (`uploads/uploads.json`) and their processed files (`uploads/files/<id>.<ext>`). Deleting a profile or an account deletes their uploads' rows in the deletion's transaction; the files go once it commits.
+- **Kinds the product owns** (`owner: 'product'`, with `roles`; a published page's images, for example) belong to no account (`account_id` null).
+  - **Who uploads and reads them:** only operators with Owner or one of the kind's `roles`. This is the one operator door, and it is for these kinds only. Members, devices and previews get 403 on upload and 404 on read.
+  - **Through an extension:** a granted extension's `storeUpload` stores them for no account too.
+  - **Privacy:** no account's export or deletion includes them. Their row names who uploaded them (`uploaded_by`), and that ID becomes the request's anonymous ID when the person is deleted.
+  - **When they go:** with `keepDays: null` a file stays until it is deleted. A granted extension deletes one with `deleteUpload(ctx, id)`, within its grant, with an audit line; its files go in a job (`uploads.remove_files`) once the deletion commits.
+  - **Served publicly by an extension:** `productUploadFile(ctx, id)` gives a ready, in-date file of such a kind to the extension `ctx.extension` names, when its grant names the kind; never an account's upload. No actor is checked: whether the file is public is that extension's decision (publish serves a medium only while a live page or the default share image holds it).
 
 ## Retention, export and deletion
 

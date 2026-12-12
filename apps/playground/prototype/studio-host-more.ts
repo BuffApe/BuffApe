@@ -12,7 +12,8 @@ const moments: [HostMoreMoment, string][] = [
 ];
 export const studioHostMoreScenes: SceneInput<{ admin: typeof admin }>[] = moments.flatMap(
   ([moment, title]) =>
-    [false, true].map((phone) => ({
+    // On a phone the studio's own theme is `studio-simple-ready-phone`: no twin of its own.
+    (moment === 'theme-default' ? [false] : [false, true]).map((phone) => ({
       key: `studio-host-${moment}${phone ? '-phone' : ''}`,
       title: `${title}${phone ? ' · phone' : ''}`,
       surface: 'admin' as const,

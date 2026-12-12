@@ -12,19 +12,31 @@ const t = (url: string) =>
     { url },
   );
 
+/**
+ * Only the status counts; the body is cancelled at once. An unread body larger than the stream's
+ * buffer (a site's HTML 404 at `/`, say) pauses Node's HTTP parser, and the server closing that
+ * socket then fails an internal assertion and ends this process.
+ */
 async function answers(url: string): Promise<boolean> {
   try {
-    return (await fetch(url, { signal: AbortSignal.timeout(1500) })).status < 500;
+    const response = await fetch(url, { signal: AbortSignal.timeout(1500) });
+    await response.body?.cancel().catch(() => {});
+    return response.status < 500;
   } catch {
     return false;
   }
 }
 
-/** Compose has waited for its services; wait for the Node children and their served URLs. */
+/**
+ * Compose has waited for its services; wait for the Node children and their served URLs. The
+ * line names `console`, the console's address as people open it (`/app` with a package at the
+ * product's root), when given.
+ */
 export function watchDevReady(
   entries: DevProcess[],
   children: ChildProcess[],
   env: DevEnv,
+  console_ = env.APE_ADMIN_URL,
 ): () => void {
   const started = new Set<ChildProcess>();
   const urls = entries.flatMap(({ name }) => {
@@ -44,9 +56,7 @@ export function watchDevReady(
     polling = false;
     if (!stopped && up.every(Boolean)) {
       stop();
-      console.log(
-        t(entries.some(({ name }) => name === 'admin') ? env.APE_ADMIN_URL : env.APE_API_URL),
-      );
+      console.log(t(entries.some(({ name }) => name === 'admin') ? console_ : env.APE_API_URL));
     }
   };
   const timer = setInterval(() => void check(), 250);

@@ -40,6 +40,8 @@
   "admin.themes.warm": "Acolhedor",
   "admin.themes.bold": "Marcante",
   "admin.roles.owner": "Proprietário",
+  "admin.roles.writer": "Redator",
+  "admin.roles.editor": "Editor",
   "admin.platforms.web": "Web",
   "admin.platforms.ios": "iOS",
   "admin.platforms.android": "Android",

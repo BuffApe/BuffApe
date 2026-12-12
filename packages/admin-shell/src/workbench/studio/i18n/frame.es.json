@@ -129,7 +129,6 @@
   "studio.frame.lines.sameAgent": "El mismo agente programa y valida. Elige otro agente en Agentes para tener una segunda opinión.",
   "studio.frame.turn.stop": "Detener",
   "studio.frame.turn.stopLabel": "Detener este turno",
-  "studio.frame.turn.workingFor": "Trabajando · {time}",
   "studio.frame.turn.sending": "Enviando",
   "studio.frame.turn.queued": "Se envía cuando termine este turno",
   "studio.frame.turn.unqueue": "Volver al cuadro",

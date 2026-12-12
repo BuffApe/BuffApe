@@ -1,7 +1,7 @@
 import { fillPath } from '@buffcore/contracts';
 import { UPLOAD_PATH, UploadTarget } from '@buffcore/contracts/uploads';
 import { type App, AppError, type Ctx, type FastifyInstance } from '@buffcore/server';
-import { type UploadOwner, uploadOwner } from './access.ts';
+import { productUploader, type UploadOwner, uploadOwner } from './access.ts';
 import { acceptedType, fileLimit, type UploadKind, uploadsConfig } from './config.ts';
 import { createUpload } from './create.ts';
 import { tooLarge, typeRefused } from './errors.ts';
@@ -55,7 +55,8 @@ export async function uploadRoutes(fastify: FastifyInstance, app: App): Promise<
 async function admit(ctx: Ctx, query: unknown, contentType: string | undefined, kind: UploadKind) {
   const target = UploadTarget.safeParse(query);
   if (!target.success) throw new AppError('bad_request');
-  const owner = await uploadOwner(ctx, target.data);
+  const owner =
+    kind.owner === 'product' ? productUploader(ctx, kind) : await uploadOwner(ctx, target.data);
   const type = acceptedType(kind, contentType);
   if (!type) throw typeRefused(kind.types);
   return { owner, type };

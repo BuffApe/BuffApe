@@ -8,7 +8,7 @@ import { type Ctx, notFound, pageOf } from '@buffcore/server';
 import { runChecks } from './checks.ts';
 import { ContentItem, ContentSet, ContentVersion } from './entities.ts';
 import { itemExists, requireState } from './errors.ts';
-import { checkContent } from './kinds.ts';
+import { checkContent, readContent } from './kinds.ts';
 import { actorId, lockItem, toItem, toVersion, toVersionRow } from './rows.ts';
 import { liveSourceVersion, outdatedIds } from './variants.ts';
 
@@ -78,7 +78,9 @@ export async function getVersion(
 ): Promise<VersionView> {
   const version = await ctx.em.findOne(ContentVersion, { id: versionId, itemId });
   if (!version) throw notFound();
-  return toVersion(version);
+  const item = await ctx.em.findOneOrFail(ContentItem, { id: itemId }, { fields: ['kind'] });
+  const view = toVersion(version);
+  return { ...view, content: readContent(ctx.app, item.kind, view.content as Content) };
 }
 
 /** A new item and its first draft. Nothing reaches readers until a set publishes the draft. */
@@ -135,7 +137,14 @@ export async function saveDraft(
       const draft = await em.findOneOrFail(ContentVersion, { id: item.draftVersionId });
       const set = draft.setId ? await em.findOne(ContentSet, { id: draft.setId }) : null;
       if (set) requireState(set, 'drafting', ...(source.runId ? (['qa'] as const) : []));
-      em.assign(draft, { content, checks, qa: null, sourceVersionId });
+      em.assign(draft, {
+        content,
+        checks,
+        qa: null,
+        sourceVersionId,
+        updatedBy: actorId(ctx),
+        updatedAt: new Date(),
+      });
       if (source.runId) draft.runId = source.runId;
       if (byHand(ctx, source)) draft.editedByHand = true;
       await em.flush();
@@ -152,6 +161,8 @@ export async function saveDraft(
       sourceVersionId,
       editedByHand: byHand(ctx, source),
       createdBy: actorId(ctx),
+      updatedBy: actorId(ctx),
+      updatedAt: new Date(),
     });
     item.draftVersionId = draft.id;
     await em.flush();

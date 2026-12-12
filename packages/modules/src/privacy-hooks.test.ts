@@ -356,9 +356,21 @@ describe.each([false, true])('deleting an account (legacy test: %s)', (isTest) =
 
   it("content and generation: the content stays; the member's ID becomes anonymous", async () => {
     const after = await snapshot(t.app, f);
-    expect(after.content_versions).toEqual([
-      expect.objectContaining({ created_by: anon(), content: { text: 'Count on.' } }),
-    ]);
+    expect(after.content_versions).toHaveLength(2);
+    expect(after.content_versions).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          created_by: anon(),
+          updated_by: anon(),
+          content: { text: 'Count on.' },
+        }),
+        expect.objectContaining({
+          created_by: f.staffId,
+          updated_by: anon(),
+          content: { text: 'Saved on.' },
+        }),
+      ]),
+    );
     expect(after.content_sets).toEqual([
       expect.objectContaining({ created_by: anon(), approved_by: f.staffId }),
     ]);

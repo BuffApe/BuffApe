@@ -53,6 +53,8 @@ export async function reserveTurn(
     run.accepted = message(run.chat, 'you', text);
     // The person answered: the agent's question no longer waits (Autopilot's fix turn answers none).
     if (!keep) delete run.chat.waiting;
+    // A new turn's plan starts empty: the bar never shows the last turn's steps.
+    delete run.chat.steps;
     run.chat.state = 'running';
     store.saveRetry(run.chat);
     return run;

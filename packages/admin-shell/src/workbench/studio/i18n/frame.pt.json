@@ -130,7 +130,6 @@
   "studio.frame.lines.sameAgent": "O mesmo agente programa e valida. Escolha outro agente em Agentes para ter um segundo par de olhos.",
   "studio.frame.turn.stop": "Parar",
   "studio.frame.turn.stopLabel": "Parar esta rodada",
-  "studio.frame.turn.workingFor": "Trabalhando · {time}",
   "studio.frame.turn.sending": "Enviando",
   "studio.frame.turn.queued": "Envia quando esta rodada terminar",
   "studio.frame.turn.unqueue": "Voltar para a caixa",

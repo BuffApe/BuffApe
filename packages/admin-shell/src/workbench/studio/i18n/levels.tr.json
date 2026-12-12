@@ -25,7 +25,7 @@
   "studio.level.always": "Her seviyede canlıya çıkmayı, parayı ve adı belirtilen kişi onaylarını bir kişi onaylar.",
   "studio.level.committed": "Kaydedilen seviye",
   "studio.level.effective": "Şu an geçerli",
-  "studio.level.status.unknown": "Doğrulanmadı: kaydedilen seviyeniz okunamadı.",
+  "studio.level.status.unknown": "Kaydedilen seviyeniz okunamadı. Yeniden denemek için sayfayı yenileyin.",
   "studio.level.status.unsaved": "Henüz kaydedilmedi.",
   "studio.level.unknown": "Okunuyor…",
   "studio.level.design.unknown": "Geliştirme seviyeniz okunuyor; stüdyo birazdan yeniden kontrol eder. Daha fazla özerklik yine başarılı bir kaydı bekler.",
@@ -50,7 +50,7 @@
   "studio.level.agentSeal": "Otomatik pilot bunu onaylayabilir",
   "studio.level.youSeal": "Siz onaylarsınız",
   "studio.level.sealUnknown": "Kimin onaylayacağı okunuyor…",
-  "studio.level.bar.unconfirmed": "{level} · doğrulanmadı",
+  "studio.level.bar.unconfirmed": "{level} · açık olup olmadığı yüklenemedi",
   "studio.level.bar.saving": "{level} · kaydediliyor…",
   "studio.level.bar.refused": "{level} · son kayıt reddedildi",
   "studio.level.bar.partial": "{level} · notla kaydedildi",
@@ -66,5 +66,13 @@
   "studio.level.neverAsk.label": "İzin istemlerini atla",
   "studio.level.neverAsk.help": "Ajan onayınızı beklemeden komut çalıştırır ve dosya düzenler. Yalnızca sizin karar verebileceğiniz konularda ürününüz hakkında yine size sorar.",
   "studio.level.neverAsk.warnTitle": "{agent}, komut çalıştırmadan veya dosya düzenlemeden önce onayınızı beklemez.",
-  "studio.level.neverAsk.warning": "Onu yalnızca katı sınırlar durdurur: anahtarlar ve girişler, canlıya çıkma, canlı ortam ayarları, kod yayımlama ve indirmeler. Sıfırlamayı göze alabileceğiniz bir bilgisayarda kullanın."
+  "studio.level.neverAsk.warning": "Onu yalnızca katı sınırlar durdurur: anahtarlar ve girişler, canlıya çıkma, canlı ortam ayarları, kod yayımlama ve indirmeler. Sıfırlamayı göze alabileceğiniz bir bilgisayarda kullanın.",
+  "studio.level.menu.question": "{agent} ne kadarını kendi başına yapsın?",
+  "studio.level.menu.now": "Şu an açık",
+  "studio.level.menu.always": "Canlıya çıkmayı ve parayı her zaman siz onaylarsınız.",
+  "studio.level.menu.neverAsk": "İzin istemek için hiç durmaz",
+  "studio.level.menu.more": "Diğer seçenekler",
+  "studio.level.menu.unloaded": "{level} modunu seçtiniz ama stüdyo açık olup olmadığını yükleyemedi.",
+  "studio.level.menu.unread": "Stüdyo hangi seviyenin açık olduğunu yükleyemedi.",
+  "studio.level.menu.reload": "Sayfayı yenileyin"
 }

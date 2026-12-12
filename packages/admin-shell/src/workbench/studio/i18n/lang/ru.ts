@@ -6,8 +6,10 @@
 // reads in English, key by key. BuffCore's own fill `packages/i18n/src/locales/ru.json`.
 import type { Messages } from '@buffcore/i18n';
 import workbench from '../../../i18n/ru.json' with { type: 'json' };
+import activity from '../activity.ru.json' with { type: 'json' };
 import approval from '../approval.ru.json' with { type: 'json' };
 import comp from '../comp.ru.ts';
+import content from '../content.ru.json' with { type: 'json' };
 import drawn from '../drawn.ru.json' with { type: 'json' };
 import files from '../files.ru.json' with { type: 'json' };
 import frame from '../frame.ru.json' with { type: 'json' };
@@ -32,6 +34,7 @@ const messages: Messages = {
   ...approval,
   ...structure,
   ...comp,
+  ...content,
   ...files,
   ...prototype,
   ...simple,
@@ -39,6 +42,7 @@ const messages: Messages = {
   ...save,
   ...drawn,
   ...frame,
+  ...activity,
   ...fresh,
   ...levels,
   ...loop,

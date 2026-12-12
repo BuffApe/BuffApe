@@ -153,7 +153,7 @@ export function ActionBar({ secondary, primary, status, tone, fullWidth }: Actio
   const textDir = useTextDir();
   const fill = fullWidth && Boolean(primary);
   return (
-    <View style={styles.actionBar(tone, fill)}>
+    <View style={styles.actionBar(tone)}>
       {secondary ? <View style={styles.row}>{secondary}</View> : null}
       {(!fill || status != null) && (
         <View style={styles.status}>
@@ -166,7 +166,7 @@ export function ActionBar({ secondary, primary, status, tone, fullWidth }: Actio
           )}
         </View>
       )}
-      {primary ? <View style={fill ? styles.fullPrimary : styles.row}>{primary}</View> : null}
+      {primary ? <View style={fill ? styles.fullPrimary : styles.endRow}>{primary}</View> : null}
     </View>
   );
 }
@@ -215,9 +215,10 @@ const styles = StyleSheet.create((theme, rt) => ({
       ...(max === undefined ? {} : { maxWidth: typeof max === 'number' ? max : theme.size[max] }),
     };
   },
-  actionBar: (tone: Tone | undefined, fill: boolean | undefined) => ({
+  actionBar: (tone: Tone | undefined) => ({
     flexDirection: 'row' as const,
-    ...(fill ? { flexWrap: 'wrap' as const } : {}),
+    // Long words (a translation) wrap the primary onto its own line instead of past the edge.
+    flexWrap: 'wrap' as const,
     alignItems: 'center' as const,
     gap: theme.space['space-3'],
     minHeight: theme.size['height-action-bar'],
@@ -228,6 +229,13 @@ const styles = StyleSheet.create((theme, rt) => ({
     borderTopColor: theme.color[tone ? toneTokens(tone).border : 'border-hairline'],
   }),
   fullPrimary: { width: '100%' as const },
+  /** The primary at the end, also when long words wrap it onto its own line. */
+  endRow: {
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    gap: theme.space['space-2'],
+    marginStart: 'auto' as const,
+  },
   status: { flex: 1, minWidth: 0 },
   statusText: (tone: Tone | undefined) => ({
     color: theme.color[tone ? toneTokens(tone).ink : 'text-muted'],

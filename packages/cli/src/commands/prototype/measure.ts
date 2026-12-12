@@ -32,8 +32,13 @@ export function measure(): Measured {
   for (const el of document.body.querySelectorAll('*')) {
     if (el.closest('svg') || el.matches('input,textarea,select')) continue;
     const style = getComputedStyle(el);
-    const clipsX = style.overflowX === 'hidden' || style.overflowX === 'clip';
-    const clipsY = style.overflowY === 'hidden' || style.overflowY === 'clip';
+    // Text cut off on purpose hides nothing by mistake: an ellipsis on a line, or a line clamp
+    // (React Native Web's `numberOfLines`) on the lines below the last one shown.
+    const clamped = (style.getPropertyValue('-webkit-line-clamp') || 'none') !== 'none';
+    const clipsX =
+      (style.overflowX === 'hidden' || style.overflowX === 'clip') &&
+      style.textOverflow !== 'ellipsis';
+    const clipsY = (style.overflowY === 'hidden' || style.overflowY === 'clip') && !clamped;
     if (!clipsX && !clipsY) continue;
     // An axis that scrolls (`auto`, `scroll`) hides nothing: only the clipping axes count.
     const box = { width: el.clientWidth, height: el.clientHeight };

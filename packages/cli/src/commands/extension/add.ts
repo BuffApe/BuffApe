@@ -3,7 +3,7 @@ import { readFile, rm, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { uploadKindsFit } from '@buffcore/config';
-import { type ModuleManifest, packageEntry } from '@buffcore/server';
+import { isRootPage, type ModuleManifest, packageEntry, pagesOf } from '@buffcore/server';
 import { developmentOnly, findRoot, loadEnv } from '../../project.ts';
 import { repoRoot } from '../link.ts';
 import { fromCatalog, specFor, type Wanted, wanted } from './add-source.ts';
@@ -11,7 +11,7 @@ import { type Catalog, CatalogRefused, installedProblem } from './catalog.ts';
 import { lockedIntegrity } from './catalog-installed.ts';
 import { readEditConfig } from './config-text.ts';
 import { hasExport, withRepairedApi, writeGenerated } from './generate.ts';
-import { type Grants, writeGrants } from './grants.ts';
+import { type Grants, readConfig, rootOf, writeGrants, writeRoot } from './grants.ts';
 import { t as placesT } from './places-messages.ts';
 import { promptAddedPlaces } from './places-terminal.ts';
 import { preflight } from './preflight.ts';
@@ -195,11 +195,17 @@ async function grant(
     ...(placed.length ? { places: placed } : {}),
     ...(uploads.length ? { uploads: [...uploads] } : {}),
   };
+  const setsRoot = await claimsRoot(root, manifest).catch(async (error: unknown) => {
+    await undo();
+    throw error;
+  });
   await writeGrants(root, grants);
+  if (setsRoot) await writeRoot(root, manifest.key, true);
   try {
     await promptAddedPlaces(root, manifest, steps);
   } catch (error) {
     await writeGrants(root, before);
+    if (setsRoot) await writeRoot(root, manifest.key, false);
     await undo();
     throw error;
   }
@@ -215,6 +221,25 @@ async function grant(
   const written = await writeGenerated(root, surfaces, grants);
   steps.log(`Granted "${manifest.key}" in buffcore.config.ts; wrote ${written.join(', ')}.`);
   await finish(root, surfaces, manifest.key, want.name, screens, steps, migrate);
+}
+
+/**
+ * Whether the package answers the product's root and the paths nothing else answers (`site`) and
+ * its `root` setting is still to be written: not when it names the package already (adding it
+ * again), so a failed add leaves it as it was. Refused while the setting names another package.
+ */
+async function claimsRoot(root: string, manifest: ModuleManifest) {
+  const pages =
+    typeof manifest.pages === 'function'
+      ? pagesOf(manifest.pages, { product: await readConfig(root) })
+      : (manifest.pages ?? []);
+  if (!pages.some((page) => isRootPage(page.path))) return false;
+  const holder = rootOf(await readFile(join(root, 'buffcore.config.ts'), 'utf8'));
+  if (holder && holder !== manifest.key)
+    throw new Error(
+      `"${holder}" answers the product's root already (root in buffcore.config.ts): remove it first.`,
+    );
+  return holder !== manifest.key;
 }
 
 /** Migrate once every surface reads its list, and say what is left for the product to do. */

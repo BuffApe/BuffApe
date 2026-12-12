@@ -4,9 +4,11 @@ import { Upload } from './entities.ts';
 import en from './locales/en.ts';
 import es from './locales/es.json' with { type: 'json' };
 import migrations from './migrations/index.ts';
+import { checkKindNeeds } from './needs.ts';
 import { privacyHooks } from './privacy.ts';
 import { PROCESS_JOB, processUpload } from './process.ts';
 import { fileRoute, routes } from './read.ts';
+import { REMOVE_FILES_JOB, removeUploadFiles } from './remove.ts';
 import { uploadRoutes } from './upload.ts';
 
 /**
@@ -23,10 +25,14 @@ export function uploadsModule(config: UploadsConfig): ModuleManifest {
     entities: [Upload],
     migrations,
     routes,
-    jobs: [{ name: PROCESS_JOB, run: processUpload }],
+    jobs: [
+      { name: PROCESS_JOB, run: processUpload },
+      { name: REMOVE_FILES_JOB, run: removeUploadFiles },
+    ],
     contributes: privacyHooks,
     catalog: { en, es },
     plugin: async (fastify, app) => {
+      checkKindNeeds(app);
       await uploadRoutes(fastify, app);
       await fileRoute(fastify);
     },

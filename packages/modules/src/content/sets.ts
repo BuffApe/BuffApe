@@ -149,6 +149,26 @@ export async function removeVersion(ctx: Ctx, setId: string, versionId: string):
   });
 }
 
+/** Move a set being drafted (or held by the run writing it) to review; it must hold a version. */
+async function toReview(em: EntityManager, setId: string, source: DraftSource) {
+  const set = await lockSet(em, setId);
+  requireState(set, ...writable(source));
+  const versions = await em.count(ContentVersion, { setId });
+  if (!versions) throw setEmpty;
+  set.state = 'in_review';
+  await em.flush();
+  return { set, versions };
+}
+
+/**
+ * Move a set to review without a review item, for a caller that approves and publishes it at
+ * once in the same transaction (a package's own one-click publish), so the inbox has nothing to
+ * resolve. Anyone else's set goes through `submitSet`, which opens one.
+ */
+export async function submitUnreviewed(ctx: Ctx, setId: string): Promise<SetView> {
+  return ctx.em.transactional(async (em) => toSet((await toReview(em, setId, {})).set));
+}
+
 /**
  * Send a set for review: its drafts stop changing and a `set_review` item opens in the inbox. The
  * run holding a set submits it from `qa`; a set that went back to a run from review still has
@@ -160,12 +180,7 @@ export async function submitSet(
   source: DraftSource = {},
 ): Promise<SetView> {
   return ctx.em.transactional(async (em) => {
-    const set = await lockSet(em, setId);
-    requireState(set, ...writable(source));
-    const versions = await em.count(ContentVersion, { setId });
-    if (!versions) throw setEmpty;
-    set.state = 'in_review';
-    await em.flush();
+    const { set, versions } = await toReview(em, setId, source);
     if (await openItemAbout({ em }, setRef(set.id))) return toSet(set);
     await openItem(
       { ...ctx, em },

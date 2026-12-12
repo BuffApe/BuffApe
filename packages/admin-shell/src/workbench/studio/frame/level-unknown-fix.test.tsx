@@ -55,8 +55,11 @@ describe.each(['en', 'es'])('%s: FU36 round 3, an unknown level is never an appr
     const bar = (choice: LevelChoice | null) =>
       render(wrap(choice, <TopBar product={product} level="guide" dark={false} compact={false} />));
     const name = (level: string) => t(`studio.frame.level.${level}`);
+    // The pill shows the level; its name and tooltip carry the cue.
     const label = () =>
-      screen.getByRole('button', { name: new RegExp(`^${t('studio.level.choices')}`) }).textContent;
+      screen
+        .getByRole('button', { name: new RegExp(`^${t('studio.level.choices')}`) })
+        .getAttribute('aria-label');
     // A refused downgrade written to the file: the requested lower level is in effect.
     let view = bar({ proposed: 'guide', committed: 'auto', effective: 'guide', status: 'refused' });
     expect(label()).toContain(name('guide'));
@@ -77,8 +80,8 @@ describe.each(['en', 'es'])('%s: FU36 round 3, an unknown level is never an appr
     expect(label()).toContain(t('studio.level.bar.unconfirmed', { level: name('guide') }));
   });
 
-  // FU36 fix 11: the button's accessible name is what it shows, so a screen reader hears the level,
-  // "not confirmed" and the last save's cue, in the wide and the compact bar alike.
+  // FU36 fix 11: a screen reader hears the level, that the level in effect couldn't be read, and the
+  // last save's cue, in the wide and the compact bar alike (the pill itself shows the level alone).
   it.each([false, true])(
     'A11Y: the level button is named by its level and cue (compact: %s)',
     (compact) => {

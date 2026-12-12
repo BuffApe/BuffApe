@@ -18,10 +18,12 @@ async function panel(turn: TurnControls = {}, messages: TurnMessage[] = [], runn
 }
 
 describe('D1 served turn views', () => {
-  it('pins Working with elapsed time and Stop after the lines', async () => {
+  it('pins the progress bar with elapsed time and Stop after the lines', async () => {
     const onStop = vi.fn();
     await panel({ seconds: 46, onStop }, [{ from: 'agent', text: 'Still writing' }], true);
-    expect(screen.getByText(/Working.*46/).closest('li')?.style.position).toBe('sticky');
+    const bar = screen.getByRole('progressbar', { name: 'Progress' });
+    expect(bar.closest('li')?.style.position).toBe('sticky');
+    expect(bar.closest('li')?.textContent).toMatch(/46/);
     fireEvent.click(screen.getByRole('button', { name: 'Stop this turn' }));
     expect(onStop).toHaveBeenCalledExactlyOnceWith();
   });
@@ -56,12 +58,12 @@ describe('D1 served turn views', () => {
       },
       { from: 'system', text: '', end: { seconds: 12, failed: true } },
     ]);
-    const details = screen.getByText('Details').closest('details');
+    const details = screen.getByText('Details', { selector: 'summary' }).closest('details');
     expect(details?.open).toBe(detailsOpen);
     expect(details?.textContent).toContain('Stored failure detail');
     if (!detailsOpen) {
       await act(async () => {
-        fireEvent.click(screen.getByText('Details'));
+        fireEvent.click(screen.getByText('Details', { selector: 'summary' }));
       });
       expect(details?.open).toBe(true);
     }
@@ -85,11 +87,11 @@ describe('D1 served turn views', () => {
     expect(onAgents).toHaveBeenCalledOnce();
   });
 
-  it('replaces Working with the stuck block, and only Clear confirms', async () => {
+  it('replaces the progress bar with the stuck block, and only Clear confirms', async () => {
     const onStop = vi.fn();
     const onWait = vi.fn();
     await panel({ stuck: 'Process identity is unknown.', onStop, onWait }, [], true);
-    expect(screen.queryByText(/Working/)).toBeNull();
+    expect(screen.queryByRole('progressbar')).toBeNull();
     expect(screen.getByText(/It never stops any process/)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Keep waiting' }));
     expect(onWait).toHaveBeenCalledOnce();

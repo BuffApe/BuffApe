@@ -25,7 +25,7 @@
   "studio.level.always": "无论哪个级别，上线、资金和指定人员的批准都由人来批准。",
   "studio.level.committed": "已保存级别",
   "studio.level.effective": "当前生效",
-  "studio.level.status.unknown": "未确认：无法读取你已保存的级别。",
+  "studio.level.status.unknown": "无法读取你已保存的级别。请重新加载页面再试一次。",
   "studio.level.status.unsaved": "尚未保存。",
   "studio.level.unknown": "正在读取…",
   "studio.level.design.unknown": "正在读取你的开发级别；工作台稍后会再检查。更高的自主程度仍要等保存成功。",
@@ -50,7 +50,7 @@
   "studio.level.agentSeal": "全自动模式可以批准这一步",
   "studio.level.youSeal": "由你批准",
   "studio.level.sealUnknown": "正在读取由谁批准…",
-  "studio.level.bar.unconfirmed": "{level} · 未确认",
+  "studio.level.bar.unconfirmed": "{level} · 无法加载是否已开启",
   "studio.level.bar.saving": "{level} · 正在保存…",
   "studio.level.bar.refused": "{level} · 上次保存被拒绝",
   "studio.level.bar.partial": "{level} · 已保存，附说明",
@@ -66,5 +66,13 @@
   "studio.level.neverAsk.label": "跳过权限确认",
   "studio.level.neverAsk.help": "智能体运行命令和编辑文件时不再等你批准。只有你能决定的产品问题，它仍会问你。",
   "studio.level.neverAsk.warnTitle": "{agent}运行命令或编辑文件前不会等你批准。",
-  "studio.level.neverAsk.warning": "只有硬性限制还能拦住它：密钥和登录信息、上线、生产环境设置、发布代码和下载。只在你能承受重置的电脑上使用。"
+  "studio.level.neverAsk.warning": "只有硬性限制还能拦住它：密钥和登录信息、上线、生产环境设置、发布代码和下载。只在你能承受重置的电脑上使用。",
+  "studio.level.menu.question": "{agent}可以自己做多少？",
+  "studio.level.menu.now": "当前使用",
+  "studio.level.menu.always": "上线和资金始终由你批准。",
+  "studio.level.menu.neverAsk": "从不停下来请求权限",
+  "studio.level.menu.more": "更多选项",
+  "studio.level.menu.unloaded": "你选了{level}，但工作台没能加载它是否已开启。",
+  "studio.level.menu.unread": "工作台没能加载当前开启的是哪个级别。",
+  "studio.level.menu.reload": "重新加载页面"
 }

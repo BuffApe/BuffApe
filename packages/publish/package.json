@@ -1,0 +1,105 @@
+{
+  "name": "@buffcore/publish",
+  "version": "0.8.54",
+  "description": "An extension: the shared base for published content: record kinds with public paths, fields and a body, their status and scheduled publishing, on the content module.",
+  "license": "Apache-2.0",
+  "author": "BuffApe",
+  "homepage": "https://buffape.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/buffape/buffape.git",
+    "directory": "packages/publish"
+  },
+  "bugs": {
+    "url": "https://github.com/buffape/buffape/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/server.ts",
+    "./admin": "./src/admin/index.ts"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": "./dist/server.js",
+      "./admin": "./dist/admin/index.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@buffcore/contracts": "workspace:*",
+    "@buffcore/db": "workspace:*",
+    "@buffcore/i18n": "workspace:*",
+    "@buffcore/modules": "workspace:*",
+    "@buffcore/server": "workspace:*",
+    "@floating-ui/dom": "1.8.0",
+    "@tiptap/core": "3.35.2",
+    "@tiptap/extension-drag-handle-react": "3.35.2",
+    "@tiptap/extension-unique-id": "3.35.2",
+    "@tiptap/markdown": "3.35.2",
+    "@tiptap/pm": "3.35.2",
+    "@tiptap/react": "3.35.2",
+    "@tiptap/suggestion": "3.35.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@buffcore/admin-shell": "workspace:*",
+    "@buffcore/config": "workspace:*",
+    "@buffcore/sdk": "workspace:*",
+    "@buffcore/ui": "workspace:*",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "jsdom": "30.1.2",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-svg": "15.15.4",
+    "react-native-unistyles": "3.5.2",
+    "react-native-web": "0.21.4"
+  },
+  "peerDependencies": {
+    "@buffcore/admin-shell": "workspace:*",
+    "@buffcore/sdk": "workspace:*",
+    "@buffcore/ui": "workspace:*",
+    "@tiptap/extension-drag-handle": "3.35.2",
+    "@types/react": ">=19",
+    "@types/react-dom": ">=19",
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "peerDependenciesMeta": {
+    "@buffcore/admin-shell": {
+      "optional": true
+    },
+    "@buffcore/sdk": {
+      "optional": true
+    },
+    "@buffcore/ui": {
+      "optional": true
+    },
+    "@tiptap/extension-drag-handle": {
+      "optional": true
+    },
+    "@types/react": {
+      "optional": true
+    },
+    "@types/react-dom": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  }
+}

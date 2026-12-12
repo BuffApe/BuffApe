@@ -48,7 +48,7 @@ describe('ACP updates as bridge lines', () => {
       ['search', 'search'],
       ['execute', 'ran'],
       ['think', 'other'],
-      ['fetch', 'other'],
+      ['fetch', 'fetch'],
       ['switch_mode', 'other'],
       ['other', 'other'],
       [undefined, 'other'],

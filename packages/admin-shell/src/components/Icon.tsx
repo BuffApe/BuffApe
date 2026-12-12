@@ -3,7 +3,14 @@ import type { CSSProperties } from 'react';
 import { ICON_PATHS, type IconName } from './icons.ts';
 
 /** Icons that point a direction flip right-to-left. */
-const DIRECTIONAL: readonly IconName[] = ['arrow-left', 'chevron-left', 'chevron-right', 'log-out'];
+const DIRECTIONAL: readonly IconName[] = [
+  'arrow-left',
+  'chevron-left',
+  'chevron-right',
+  'log-out',
+  'panel-left-close',
+  'panel-left-open',
+];
 
 export interface IconProps {
   name: IconName;

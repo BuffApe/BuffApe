@@ -1,11 +1,14 @@
 import type { Contribution, Ctx } from '@buffcore/server';
 import { createStorage } from '@buffcore/storage';
 import {
+  type AccountDeletion,
   onDeleteAccount,
   onDeleteSubject,
   onExportAccount,
   onRetention,
+  type SubjectDeletion,
 } from '../privacy/index.ts';
+import { forgetOf } from '../shared/privacy.ts';
 import { toUpload, Upload } from './entities.ts';
 import { processedKey, uploadKeys } from './files.ts';
 import { countOrphanOriginals } from './orphans.ts';
@@ -33,13 +36,16 @@ export const privacyHooks: Contribution[] = [
       ),
     };
   }),
-  // An upload's `profileId` is the subject it is about.
-  onDeleteSubject.add(async (ctx, { id }) => ({
-    storageKeys: await deleteRows(ctx, 'profile_id', id),
-  })),
-  onDeleteAccount.add(async (ctx, { accountId }) => ({
-    storageKeys: await deleteRows(ctx, 'account_id', accountId),
-  })),
+  // An upload's `profileId` is the subject it is about. Files the product owns belong to no
+  // account or profile, so they stay; who uploaded them becomes the request's anonymous ID.
+  onDeleteSubject.add(async (ctx, subject) => {
+    await forgetUploaders(ctx, subject);
+    return { storageKeys: await deleteRows(ctx, 'profile_id', subject.id) };
+  }),
+  onDeleteAccount.add(async (ctx, account) => {
+    await forgetUploaders(ctx, account);
+    return { storageKeys: await deleteRows(ctx, 'account_id', account.accountId) };
+  }),
   onRetention.add(async (ctx) => {
     // First, and whatever it does, the expired uploads below still go: it only counts.
     try {
@@ -60,6 +66,15 @@ export const privacyHooks: Contribution[] = [
     }
   }),
 ];
+
+/** A deleted person who uploaded files the product owns: their ID becomes the anonymous one. */
+async function forgetUploaders(ctx: Ctx, subject: SubjectDeletion | AccountDeletion) {
+  const { ids, anonymousId } = forgetOf(subject);
+  await ctx.em.execute(
+    'update uploads set uploaded_by = ? where uploaded_by = any(array[?]::text[])',
+    [anonymousId, ids],
+  );
+}
 
 /** Delete the rows in one statement, answering both storage keys of each. */
 async function deleteRows(ctx: Ctx, column: 'account_id' | 'profile_id', id: string) {

@@ -4,15 +4,27 @@ import type { UploadFile, UploadsConfig } from '@buffcore/modules/uploads';
  * The playground's uploads: an image on a note (PNG or JPEG, up to 5 MB, kept 30 days). Its
  * processing removes what an image says besides its pixels (text, the camera's EXIF with where
  * it was taken, comments), so only the picture is kept. Products process theirs (a tutoring app:
- * redact a child's schoolwork).
+ * redact a child's schoolwork). Content media (publish's library) are the product's own, kept
+ * until removed, and added by its writers and editors.
  */
+/** Every kind keeps only the picture. */
+const strip = async (file: UploadFile) => stripMetadata(file);
+
 export const uploads: UploadsConfig = {
   kinds: {
     note_image: {
       types: ['image/png', 'image/jpeg'],
       maxMb: 5,
       keepDays: 30,
-      process: async (file) => stripMetadata(file),
+      process: strip,
+    },
+    content_media: {
+      types: ['image/png', 'image/jpeg'],
+      maxMb: 5,
+      keepDays: null,
+      owner: 'product',
+      roles: ['writer', 'editor'],
+      process: strip,
     },
   },
 };

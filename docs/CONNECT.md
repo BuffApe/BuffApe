@@ -194,6 +194,18 @@ BuffCore's own offered routes, none carrying a sensitive kind, so they are open 
 | `profiles_pause_profile`, `profiles_resume_profile` | `POST /v1/admin/profiles/:profileId/pause`, `…/resume` | People: pause a profile (its devices refused, no new live session; nothing deleted) and resume it. Always human; the answer is `{ pausedAt }` only |
 | `devices_remove_device` | `DELETE /v1/admin/devices/:deviceId` | People: remove a device in profile mode. Always human; its draft names the account by display ID, never the device's name |
 
+### What the `publish` extension offers (content, CT5)
+
+With `@buffcore/publish` added, records (docs, posts, pages) are written through these, under the operator roles it adds: `writer` (reads, drafts, asks an editor) and `editor` (also publishes, takes down, schedules, rolls back); the Owner holds both. A key or client carries only the roles it was given, so a writer's key never publishes. Each write's dial follows its risk: Ask first for a low-risk one, Draft for a high-risk one. Publish, schedule, a request and an update name the draft's `revision` the caller read (an update sends the record's `draftVersionId` as `baseVersionId`); once anyone saved since, they are refused with `draft_stale`. Deleting a record is the Owner's, in the console, and never offered.
+
+| Tool | Route | Roles | Gives |
+|---|---|---|---|
+| `publish_list_records`, `publish_get_record` | `GET /v1/admin/ext/publish/records`, `…/:itemId` | writer+ | Records with path, title and status; one with its draft's (or live) content, its draft's `revision` and its open request to publish (`requested`) |
+| `publish_list_requests` | `GET /v1/admin/ext/publish/requests` | editor+ | The open requests to publish: the record, the note, who asked and when |
+| `publish_create_record`, `publish_update_record` | `POST /v1/admin/ext/publish/records`, `PUT …/:itemId` | writer+ | A new draft, or the record's draft replaced (naming the draft it started from; a save cancels a schedule). Low risk: Ask first |
+| `publish_request_publish` | `POST …/:itemId/request-publish` | writer+ | Ask an editor to publish the draft, with an optional note: one inbox item, left open by later saves and resolved when the record publishes. Low risk: Ask first |
+| `publish_publish_record`, `publish_unpublish_record`, `publish_schedule_record`, `publish_roll_back_record` | `POST …/:itemId/publish`, `…/unpublish`, `…/schedule`, `…/roll-back` | editor+ | Go live, take down, set or clear the publish time, put back the version live before. High risk: a Draft a person edits and approves |
+
 - **The display-ID lookup** answers a record's type (its entity's name: `account`, `profile`, `inbox_item`, `content_set`, `generation_run`, or a product's own) and ID, asking every table that has display IDs, as written or in capitals. An assistant told "pause L-2291" finds the profile's ID without reading anything about the person.
 
 ## Product discovery (AO3)

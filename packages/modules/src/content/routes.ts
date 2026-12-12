@@ -20,6 +20,7 @@ import {
 } from '@buffcore/contracts/content';
 import { handle, notFound } from '@buffcore/server';
 import { listFreeDrafts } from './drafts.ts';
+import { guardItem, guardKind, guardSet, guardVersion } from './guard.ts';
 import * as items from './items.ts';
 import * as preview from './preview.ts';
 import { publishSet, rollBackSet } from './publish.ts';
@@ -34,23 +35,31 @@ export const routes = [
     return read;
   }),
   handle(createPreviewToken, ({ body }, ctx) => preview.createPreviewToken(ctx, body)),
-  handle(addContentVariant, ({ params, body }, ctx) => addVariant(ctx, params.itemId, body.locale)),
+  handle(addContentVariant, async ({ params, body }, ctx) => {
+    await guardItem(ctx, params.itemId, 'create');
+    return addVariant(ctx, params.itemId, body.locale);
+  }),
 
   handle(listContentItems, ({ query }, ctx) => items.listItems(ctx, query)),
   handle(getContentItem, ({ params }, ctx) => items.getItem(ctx, params.itemId)),
   handle(getContentVersion, ({ params }, ctx) =>
     items.getVersion(ctx, params.itemId, params.versionId),
   ),
-  handle(createContentItem, ({ body }, ctx) => items.createItem(ctx, body)),
-  handle(saveContentDraft, ({ params, body }, ctx) =>
-    items.saveDraft(ctx, params.itemId, body.content),
-  ),
+  handle(createContentItem, ({ body }, ctx) => {
+    guardKind(ctx, body.kind, 'create');
+    return items.createItem(ctx, body);
+  }),
+  handle(saveContentDraft, async ({ params, body }, ctx) => {
+    await guardItem(ctx, params.itemId, 'update');
+    return items.saveDraft(ctx, params.itemId, body.content);
+  }),
 
   handle(listContentDrafts, ({ query }, ctx) => listFreeDrafts(ctx, query)),
   handle(listContentSets, ({ query }, ctx) => sets.listSets(ctx, query)),
   handle(createContentSet, ({ body }, ctx) => sets.createSet(ctx, body)),
   handle(getContentSet, ({ params }, ctx) => sets.getSet(ctx, params.setId)),
   handle(addToContentSet, async ({ params, body }, ctx) => {
+    await guardVersion(ctx, body.versionId, 'publish');
     await sets.addVersion(ctx, params.setId, body.versionId);
     return { ok: true };
   }),
@@ -62,6 +71,12 @@ export const routes = [
   handle(sendBackContentSet, ({ params, body }, ctx) =>
     sets.sendBack(ctx, params.setId, body.note),
   ),
-  handle(publishContentSet, ({ params }, ctx) => publishSet(ctx, params.setId)),
-  handle(rollBackContentSet, ({ params }, ctx) => rollBackSet(ctx, params.setId)),
+  handle(publishContentSet, async ({ params }, ctx) => {
+    await guardSet(ctx, params.setId, 'publish');
+    return publishSet(ctx, params.setId);
+  }),
+  handle(rollBackContentSet, async ({ params }, ctx) => {
+    await guardSet(ctx, params.setId, 'rollBack');
+    return rollBackSet(ctx, params.setId);
+  }),
 ];

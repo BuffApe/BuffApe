@@ -1,7 +1,7 @@
 import type { AgentId, Chat, ChatEvent, Level } from '@buffcore/contracts/workbench';
 import { createI18n, matchLocale } from '@buffcore/i18n';
 import { agentName } from '../../agent-names.ts';
-import { effectiveLevel } from '../../agents-file.ts';
+import { effectiveLevel, effectiveNeverAsk } from '../../agents-file.ts';
 import { changeWorktreeGit } from '../../worktree-git-trust.ts';
 import { claudePermissions } from './claude-permissions.ts';
 import { codexOverrides } from './codex-overrides.ts';
@@ -214,7 +214,10 @@ export function composePrompt(
     isPlanning(chat.work) && readsSourcesFirst(product) ? `${t('chat.planningSources')}\n` : '';
   // Autopilot has no list to pause on; the limits hold at every level.
   const pauses = current === 'auto' ? '' : `${t('chat.asks')}\n`;
-  const asks = chat.agent === 'claude' && !listed ? `${pauses}${t('chat.limits')}\n` : '';
+  // With Never ask on Autopilot nothing waits for the person (never-ask.ts).
+  const limits =
+    current === 'auto' && effectiveNeverAsk(product) ? 'chat.limitsNeverAsk' : 'chat.limits';
+  const asks = chat.agent === 'claude' && !listed ? `${pauses}${t(limits)}\n` : '';
   const packages =
     chat.agent === 'claude' || chat.agent === 'codex' ? linkedPackages(product) : undefined;
   const linked = packages

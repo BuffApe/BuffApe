@@ -17,13 +17,13 @@ const name: Handlers = {
   }),
 };
 
-function start(handlers: Handlers, query = QUERY, me: Handlers = {}) {
+function start(handlers: Handlers, query = QUERY, me: Handlers = {}, root?: string) {
   window.history.replaceState(null, '', `/oauth/consent?${query}`);
   const api = fakeFetch({ 'GET /v1/me': () => ({ body: owner }), ...name, ...me, ...handlers });
   const go = vi.spyOn(browser, 'go').mockImplementation(() => {});
   const Admin = createAdmin({
     apiUrl: 'http://api.test',
-    product: { ...product, features: ['api-keys', 'mcp-server'] },
+    product: { ...product, features: ['api-keys', 'mcp-server'], ...(root ? { root } : {}) },
     fetch: api.fetch,
   });
   render(<Admin />);
@@ -112,6 +112,13 @@ describe('the OAuth consent page', () => {
     expect(await screen.findByRole('heading', { name: "This link doesn't work" })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Go to the console' }));
     expect(go).toHaveBeenCalledWith('/');
+  });
+
+  it("goes to the console at /app when a package answers the product's root", async () => {
+    const { go } = start({}, `client_id=${CLIENT}&redirect_uri=x`, {}, 'site');
+    expect(await screen.findByRole('heading', { name: "This link doesn't work" })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Go to the console' }));
+    expect(go).toHaveBeenCalledWith('/app');
   });
 
   it('says a client the server doesn’t know doesn’t work', async () => {

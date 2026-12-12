@@ -224,6 +224,12 @@ describe.each(['en', 'es'])('%s: levels the page cannot confirm', (locale) => {
       expect(open.textContent).not.toContain(t('studio.frame.level.guide'));
       expect(open.textContent).not.toContain(t('studio.frame.level.auto'));
       fireEvent.click(open);
+      // The menu says plainly that the level on couldn't be loaded, and marks no level.
+      const menu = screen.getByRole('dialog');
+      expect(within(menu).getByText(t('studio.level.menu.unread'))).toBeTruthy();
+      expect(within(menu).queryByText(t('studio.level.menu.now'))).toBeNull();
+      expect(menu.querySelectorAll('[aria-pressed="true"]')).toHaveLength(0);
+      fireEvent.click(within(menu).getByRole('button', { name: t('studio.level.menu.more') }));
       const dialog = screen.getByRole('dialog');
       for (const kind of ['proposed', 'committed', 'effective'])
         expect(row(dialog, kind)).toBe(t('studio.level.unknown'));

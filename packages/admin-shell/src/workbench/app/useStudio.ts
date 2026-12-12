@@ -8,6 +8,7 @@ import {
 } from '@buffcore/contracts/workbench';
 import { useT } from '@buffcore/i18n/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { contentActions } from '../studio/content/actions.ts';
 import { studioActions } from './actions.ts';
 import { freshActions } from './fresh.ts';
 import { mergePreviewRead } from './merge-preview.ts';
@@ -188,6 +189,8 @@ export function useStudio({ token, fetch = globalThis.fetch, every }: StudioAppP
   );
   actions.fresh = freshActions(fetch, headers, post);
   actions.startSources = startSourcesActions(fetch, headers, post);
+  // One identity across renders: the Content place reads again only when it changes.
+  actions.content = useMemo(() => contentActions(fetch, headers), [fetch, headers]);
   // The comp's reads keep one identity; its approval posts through the latest `send`.
   const latestSend = useRef(send);
   latestSend.current = send;

@@ -110,7 +110,8 @@ describe.each(['en', 'es'])('%s: settings, level chip and why', (locale) => {
       const button = screen.getByRole('button', { name: chip(t('studio.frame.level.review')) });
       expect(button.getAttribute('aria-expanded')).toBe('false');
       fireEvent.click(button);
-      const dialog = screen.getByRole('dialog', { name: t('studio.level.title') });
+      // The pill opens its menu of the four levels; a pick saves from there.
+      const dialog = screen.getByRole('dialog', { name: t('studio.level.choices') });
       expect(button.getAttribute('aria-expanded')).toBe('true');
       fireEvent.click(within(dialog).getByRole('button', { name: t('studio.level.level.lead') }));
       expect(onLevel).toHaveBeenCalledWith('lead');
@@ -119,8 +120,8 @@ describe.each(['en', 'es'])('%s: settings, level chip and why', (locale) => {
     it('says in one sentence what always waits for a person, as Settings promises', () => {
       bar({ agentName: 'Codex' });
       fireEvent.click(screen.getByRole('button', { name: chip(t('studio.frame.level.review')) }));
-      const dialog = screen.getByRole('dialog', { name: t('studio.level.title') });
-      expect(within(dialog).getByText(t('studio.level.always'))).toBeTruthy();
+      const dialog = screen.getByRole('dialog', { name: t('studio.level.choices') });
+      expect(within(dialog).getByText(t('studio.level.menu.always'))).toBeTruthy();
       // The rows name the default agent the frame passes in.
       expect(dialog.textContent).toContain(
         translator.t(locale, 'studio.level.line.review', { agent: 'Codex' }),

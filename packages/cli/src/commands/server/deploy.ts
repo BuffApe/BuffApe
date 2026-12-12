@@ -6,6 +6,7 @@ import type { CatalogDeps } from '../extension/catalog-cache.ts';
 import { refuseUnreviewed } from '../extension/catalog-commands.ts';
 import { printIntakeWarnings } from '../intake-text.ts';
 import { buildImages, type Local, local } from './build.ts';
+import { consolePaths } from './caddyfile.ts';
 import { checkDeploy } from './deploy-chain.ts';
 import { DeployRefused, type DeployResult, outcomeOf, tracking } from './deploy-result.ts';
 import {
@@ -22,6 +23,7 @@ import { intakeWarnings } from './deploy-warnings.ts';
 import { hardeningMark, stackDir } from './files.ts';
 import { dockerfile, type ImagePlan } from './image.ts';
 import { type ImageReader, imageIdOf } from './image-id.ts';
+import { consoleParts } from './pages.ts';
 import { SCRIPT_COMMAND } from './script.ts';
 import { type Output, type RemoteRead, type RemoteRun, ssh, sshRead } from './ssh.ts';
 import { type PackageReader, packageVersions, systemPackagesOf } from './system-packages.ts';
@@ -31,6 +33,8 @@ export interface DeployOptions {
   identity?: string;
   /** One line of JSON on stdout (`deploy-result.ts`); what the steps say goes to stderr. */
   json?: boolean;
+  /** Accept published records a newer release saved (going back): warnings, not refusals. */
+  acceptNewerContent?: boolean;
 }
 
 import { imagePlan, workspaceOf } from './deploy-plan.ts';
@@ -146,7 +150,12 @@ export async function deploy(
     const tag = tags[0] as string;
     // Its ID as the server's Docker names it, which an approval for --local would name.
     result.image = (await ask(SCRIPT_COMMAND, imageIdScript(tag))).trim() || null;
-    const image = { ref: tag, untag: true, ...(built.names.length ? { built } : {}) };
+    const image = {
+      ref: tag,
+      untag: true,
+      ...(built.names.length ? { built } : {}),
+      acceptNewerContent: Boolean(options.acceptNewerContent),
+    };
     result.warnings = intakeWarnings(await run(SCRIPT_COMMAND, deployScript(name, state, image)));
     printIntakeWarnings(result.warnings, log);
     for (const line of doneLines(destination, name, state, identity, Boolean(plan.dirs.app)))
@@ -155,6 +164,26 @@ export async function deploy(
   } catch (error) {
     return end(outcomeOf(error));
   }
+}
+
+/**
+ * When a package answers the root, the server's Caddyfile names the console's paths (setup wrote
+ * them): an admin screen added or removed since, or a root package added or removed, needs setup
+ * again, or Caddy would send the console's paths to the API (or the site's to the console).
+ */
+export async function checkConsole(
+  root: string,
+  product: Pick<ProductConfig, 'root'>,
+  state: Pick<ServerState, 'console'>,
+  destination: string,
+): Promise<void> {
+  const wanted = product.root ? consolePaths(await consoleParts(root)).split(' ') : [];
+  const written = (state.console ?? '').split(/\s+/).filter(Boolean);
+  const same = wanted.length === written.length && wanted.every((path) => written.includes(path));
+  if (!same)
+    throw new DeployRefused(
+      `${destination}'s Caddyfile names other console paths than the admin console has now: run ape server setup there again, then deploy. Nothing was changed.`,
+    );
 }
 
 /** Read-only preparation; keep the result's product and commit even when a later check refuses. */
@@ -180,6 +209,7 @@ async function prepareDeploy(
   const ask = (deps.read ?? sshRead)(destination, identity);
   const state = parseState(await ask(SCRIPT_COMMAND, stateScript(name)), destination, name);
   checkStack(product, state, destination);
+  await checkConsole(root, product, state, destination);
   let systemPackages: string[];
   try {
     systemPackages = systemPackagesOf(product);

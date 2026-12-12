@@ -193,6 +193,16 @@ function seedContent(em: Em, f: Family, row: Row) {
     content: { text: 'Count on.' },
     setId: set,
     createdBy: f.memberId,
+    updatedBy: f.memberId,
+  });
+  // Started by staff, last saved by the member: only `updated_by` names them.
+  em.create(ContentVersion, {
+    id: row('content_versions', 'saved by member'),
+    itemId: contentItem,
+    versionNo: 2,
+    content: { text: 'Saved on.' },
+    createdBy: f.staffId,
+    updatedBy: f.memberId,
   });
   em.create(GenerationRun, {
     id: row('generation_runs', 'member'),

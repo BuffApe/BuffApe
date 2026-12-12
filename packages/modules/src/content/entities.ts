@@ -63,6 +63,9 @@ export const ContentVersion = defineEntity({
     qa: p.json<ContentQa>().nullable(),
     createdBy: p.text(),
     createdAt: p.datetime().onCreate(() => new Date()),
+    /** Who saved the draft last, and when (`saveDraft`); null on a version never saved since. */
+    updatedBy: p.text().nullable(),
+    updatedAt: p.datetime().nullable(),
     publishedAt: p.datetime().nullable(),
   },
 });

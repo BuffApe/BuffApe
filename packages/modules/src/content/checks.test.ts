@@ -1,6 +1,6 @@
 // Content code checks on every draft save, the provenance columns, the set state `qa`, and the
 // migration that adds them.
-import { migrateDown, migrateUp, runSeeds } from '@buffcore/db';
+import { diffSql, migrateDown, migrateUp, runSeeds } from '@buffcore/db';
 import { type Actor, type Ctx, defineModule } from '@buffcore/server';
 import { actAs, createTestApp, type TestApp } from '@buffcore/server/testing';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -182,6 +182,22 @@ describe('content checks and provenance', () => {
     expect(saved.editedByHand).toBe(false);
   });
 
+  it('records who saved a draft last, and when, while its starter stays', async () => {
+    const asOwner = () => ({ ...ctx(), actor: ownerActor });
+    const item = await createItem(asOwner(), {
+      kind: 'tip',
+      key: 'saved-by',
+      locale: 'en',
+      content: { text: 'Made.' },
+    });
+    await saveDraft(asOwner(), item.id, { text: 'First.' });
+    const before = Date.now();
+    await saveDraft(ctx(), item.id, { text: 'Second.' });
+    const row = await t.app.orm.em.fork().findOneOrFail(ContentVersion, { itemId: item.id });
+    expect(row).toMatchObject({ createdBy: MINIMAL.owner.id, updatedBy: 'system' });
+    expect(row.updatedAt?.getTime()).toBeGreaterThanOrEqual(before);
+  });
+
   it('a run holds a set: adds and submits in qa, and a set back from review keeps one review item', async () => {
     const reviews = (setId: string) =>
       t.app.orm.em
@@ -217,7 +233,7 @@ describe('content checks and provenance', () => {
     expect((await releaseSet(ctx(), set.id)).state).toBe('drafting');
   });
 
-  it('round-trips its migration', async () => {
+  it('round-trips its migrations', async () => {
     const em = t.app.orm.em.fork();
     await em.execute(`update content_sets set state = 'qa' where title = 'Held'`);
     const columns = async () =>
@@ -227,13 +243,27 @@ describe('content checks and provenance', () => {
            where table_name = 'content_versions' and column_name in ('checks', 'run_id', 'qa')`,
         )
       )[0]?.n;
+    const savedBy = async () =>
+      (
+        await em.execute<{ n: number }[]>(
+          `select count(*)::int as n from information_schema.columns
+           where table_name = 'content_versions' and column_name in ('updated_by', 'updated_at')`,
+        )
+      )[0]?.n;
+    expect(await migrateDown(em, t.app.migrationSets())).toBe('content/0003-saved-by');
+    expect(await savedBy()).toBe(0);
     expect(await migrateDown(em, t.app.migrationSets())).toBe('content/0002-checks-provenance');
     expect(await columns()).toBe(0);
     const [held] = await em.execute<{ state: string }[]>(
       `select state from content_sets where title = 'Held'`,
     );
     expect(held?.state).toBe('drafting');
-    expect(await migrateUp(em, t.app.migrationSets())).toEqual(['content/0002-checks-provenance']);
+    expect(await migrateUp(em, t.app.migrationSets())).toEqual([
+      'content/0002-checks-provenance',
+      'content/0003-saved-by',
+    ]);
     expect(await columns()).toBe(3);
+    expect(await savedBy()).toBe(2);
+    expect((await diffSql(t.app.orm)).up).not.toMatch(/"content_versions"/);
   });
 });

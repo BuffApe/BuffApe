@@ -1,7 +1,9 @@
 import { workbenchApprovalEnglish as approval } from '@buffcore/contracts/workbench';
 import type { Messages } from '@buffcore/i18n';
 import workbench from '../../i18n/en.ts';
+import activity from './activity.en.ts';
 import comp from './comp.en.ts';
+import content from './content.en.ts';
 import drawn from './drawn.en.ts';
 import files from './files.en.ts';
 import frame from './frame.en.ts';
@@ -32,6 +34,7 @@ export const studioEnglish: Messages = {
   ...approval,
   ...structure,
   ...comp,
+  ...content,
   ...files,
   ...prototype,
   ...simple,
@@ -39,6 +42,7 @@ export const studioEnglish: Messages = {
   ...save,
   ...drawn,
   ...frame,
+  ...activity,
   ...fresh,
   ...levels,
   ...loop,

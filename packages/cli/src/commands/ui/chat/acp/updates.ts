@@ -1,7 +1,8 @@
 /**
  * An agent's `session/update` notifications as bridge lines. The reply's text chunks are joined
  * and written as one `text` line before any other line and at the end; usage becomes a `usage`
- * line of numbers; thoughts, plans, modes, commands and session information are left out. Each
+ * line of numbers and a plan a `steps` line of counts; thoughts, the plan's words, modes, commands
+ * and session information are left out. Each
  * call's kind, locations and diffs are kept, so a bare completed update still names its files.
  * Plain Node only.
  */
@@ -17,6 +18,7 @@ const VERBS: Partial<Record<ToolKind, AcpVerb>> = {
   move: 'write',
   search: 'search',
   execute: 'ran',
+  fetch: 'fetch',
 };
 
 /** The studio's verb for an ACP tool kind. */
@@ -102,6 +104,11 @@ ${path}`);
     if (next.sessionUpdate === 'usage_update') {
       const usage = usageOf(next);
       if (usage) line({ usage });
+      return;
+    }
+    if (next.sessionUpdate === 'plan') {
+      const done = next.entries.filter((entry) => entry.status === 'completed').length;
+      if (next.entries.length) line({ steps: { done, total: next.entries.length } });
       return;
     }
     if (next.sessionUpdate === 'tool_call') {

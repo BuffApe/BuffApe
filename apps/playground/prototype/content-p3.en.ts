@@ -1,0 +1,127 @@
+// Draft P3's words: the studio's Content place and the console's starter notice. What a piece or
+// the product's owner writes (names, lines, titles, sample text) is sample data, never in here.
+export default {
+  'p3.place': 'Content',
+  'p3.lead':
+    'What your product publishes: its pieces, the kinds of record they add, their blocks and templates.',
+  'p3.tab.pieces': 'Pieces',
+  'p3.tab.kinds': 'Kinds',
+  'p3.tab.blocks': 'Blocks',
+  'p3.tab.templates': 'Templates',
+  'p3.add': 'Add a piece',
+  'p3.addNamed': 'Add {name}',
+  'p3.open': 'Open',
+  'p3.version': 'v{v}',
+  'p3.usage.live':
+    '{count, plural, =0 {Not used on any live page} one {Used on # live page} other {Used on # live pages}}',
+  'p3.usage.liveRecords':
+    '{count, plural, =0 {No live records} one {# live record} other {# live records}}',
+  'p3.usage.drafts': '{count, plural, one {and # draft} other {and # drafts}}',
+  'p3.empty.title': 'No content pieces yet',
+  'p3.empty.line':
+    'A piece adds something to write and publish: a kind of record, its blocks, its templates and its public pages.',
+  'p3.empty.base': 'Comes with any of the others. Add it alone only to declare kinds of your own.',
+  'p3.empty.foot':
+    'Adding a piece is a change: the studio runs the command on the change’s own branch, and you review it in Work like any other.',
+  'p3.pieces.in': '{count, plural, one {# piece in this product} other {# pieces in this product}}',
+  'p3.pieces.base': 'The base',
+  'p3.pieces.counts':
+    '{kinds, plural, =0 {No kinds} one {# kind} other {# kinds}} · {blocks, plural, one {# block} other {# blocks}} · {templates, plural, =0 {no templates} one {# template} other {# templates}}',
+  'p3.pieces.more': 'Also available:',
+  'p3.add.notNow': 'Not now',
+  'p3.add.brings': 'What it adds',
+  'p3.add.kind': 'A kind',
+  'p3.add.blocks': 'Blocks',
+  'p3.add.templates': 'Templates',
+  'p3.add.menu': 'A menu',
+  'p3.add.menuLine': 'A “{name}” link in the top bar, which you can rename or remove',
+  'p3.add.starters': 'Starter drafts',
+  'p3.add.startersLine':
+    '{count, plural, one {# draft, made on the first run; nothing is published} other {# drafts, made on the first run; nothing is published}}',
+  'p3.add.how': 'How it is added',
+  'p3.add.runs': 'The studio runs this in your product, the way you would in a terminal:',
+  'p3.add.branch': 'On its own branch, as a change you review in Work:',
+  'p3.add.none':
+    'It holds no one’s data outside your product and calls no outside service, so it asks for no approval beyond the change.',
+  'p3.kind.sub':
+    'A kind from {piece}, drawn in the {layout, select, docs {docs} post {post} other {page}} layout.',
+  'p3.kind.addField': 'Add a field',
+  'p3.kind.fields': '{count, plural, one {# field} other {# fields}}',
+  'p3.kind.rules': 'Where it lives',
+  'p3.kind.path': 'Path',
+  'p3.kind.listed': 'Listed',
+  'p3.kind.listedYes': 'Yes: in the sitemap and search once live',
+  'p3.kind.listedNo': 'No: never in the sitemap or search',
+  'p3.kind.feed': 'Feed',
+  'p3.kind.feedNo': 'None',
+  'p3.kind.records': 'Records',
+  'p3.kind.roles': 'Who may do what',
+  'p3.kind.foot': 'A field of your own is added in your code, never inside the piece:',
+  'p3.role.writer': 'Writer',
+  'p3.role.writerCan': 'Writes drafts and asks an editor to publish.',
+  'p3.role.editor': 'Editor',
+  'p3.role.editorCan': 'Also publishes, schedules, takes down and rolls back.',
+  'p3.role.owner': 'Owner',
+  'p3.role.ownerCan': 'Everything, and alone deletes.',
+  'p3.role.machines': 'Agents and apps',
+  'p3.role.machinesCan': 'Draft through the product’s MCP server; publishing follows your dials.',
+  'p3.field.required': 'Required',
+  'p3.field.optional': 'Optional',
+  'p3.field.default': 'Default {value}',
+  'p3.field.from.core': 'Every record',
+  'p3.field.from.piece': 'From the piece',
+  'p3.field.from.product': 'Yours',
+  'p3.type.text': 'Text',
+  'p3.type.path': 'Path',
+  'p3.type.blocks': 'Blocks',
+  'p3.type.image': 'Image',
+  'p3.type.list': 'List of text',
+  'p3.type.person': 'Person',
+  'p3.type.bool': 'Yes or no',
+  'p3.blocks.piece': 'Piece',
+  'p3.blocks.where': 'Show pages',
+  'p3.blocks.foot':
+    'Counts are live records whose published version uses the block, on this computer’s development data.',
+  'p3.change.sub':
+    'Version {to} replaces version {from}, with an upgrade for every record saved before.',
+  'p3.change.again': 'Check again',
+  'p3.change.branch': 'On the branch',
+  'p3.change.what': 'What changes',
+  'p3.change.before': 'Before',
+  'p3.change.after': 'After',
+  'p3.change.upgrade': 'The upgrade:',
+  'p3.check.clean':
+    '{count, plural, one {# record upgrades cleanly} other {All # records upgrade cleanly}}',
+  'p3.check.cleanLine':
+    '{live, plural, one {# live record} other {# live records}} and {drafts, plural, one {# draft} other {# drafts}} pass the new version. The deploy check will let this release through.',
+  'p3.check.refused':
+    '{count, plural, one {# record would break: the deploy would be refused} other {# records would break: the deploy would be refused}}',
+  'p3.check.refusedLine':
+    '{clean} of {total} upgrade cleanly. Fix the records below, or make the upgrade handle them, then check again.',
+  'p3.check.break': '{count, plural, one {# record would break} other {# records would break}}',
+  'p3.check.open': 'Open in the console',
+  'p3.check.after': 'After the deploy',
+  'p3.check.afterLine':
+    '{count, plural, one {The record keeps its saved version and upgrades when it is next read or saved.} other {The records keep their saved version and upgrade when each is next read or saved.}} Nothing is rewritten at deploy.',
+  'p3.check.where':
+    'Checked {at} on this computer’s development data. The deploy checks production again, read-only, before anything restarts:',
+  'p3.status.live': 'Live',
+  'p3.status.draft': 'Draft',
+  'p3.templates.count': '{count, plural, one {# template} other {# templates}}',
+  'p3.templates.blocks': '{count, plural, one {# block} other {# blocks}}',
+  'p3.templates.start': 'Start a draft from this',
+  'p3.templates.addFirst': 'Add {name} to use this',
+  'p3.templates.foot':
+    'A draft from a template is saved like any other: checked, never published until someone publishes it.',
+  'p3.console.posts': 'Posts',
+  'p3.console.sub': 'Every post on your blog, live or not yet.',
+  'p3.console.new': 'New post',
+  'p3.console.starters':
+    '{count, plural, one {Your blog has # starter draft} other {Your blog has # starter drafts}}',
+  'p3.console.startersLine':
+    'They were made from the post template when the blog was added. Change them, publish them or delete them: nothing is public yet.',
+  'p3.console.open': 'Open the drafts',
+  'p3.console.dismiss': 'Got it',
+  'p3.console.list': '{count, plural, one {# post} other {# posts}}',
+  'p3.console.from': 'From the {template} template',
+};

@@ -130,7 +130,6 @@
   "studio.frame.lines.sameAgent": "写代码和做验证的是同一个智能体。在“智能体”中选另一个智能体，多一双眼睛把关。",
   "studio.frame.turn.stop": "停止",
   "studio.frame.turn.stopLabel": "停止这一轮",
-  "studio.frame.turn.workingFor": "工作中 · {time}",
   "studio.frame.turn.sending": "发送中",
   "studio.frame.turn.queued": "这一轮结束后发送",
   "studio.frame.turn.unqueue": "放回输入框",

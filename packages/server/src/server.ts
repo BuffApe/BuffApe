@@ -25,6 +25,7 @@ import { routeLimit } from './limits.ts';
 import { devEmailRoutes } from './mail.ts';
 import type { Ctx, ModuleManifest } from './module.ts';
 import { openApi, openApiRoute } from './openapi.ts';
+import { pageDoor } from './pages/mount.ts';
 import { redactText } from './redact.ts';
 import { requestLocale } from './request-locale.ts';
 import { inRequest } from './system-context.ts';
@@ -63,6 +64,8 @@ export async function createServer(
       return typeof given === 'string' && /^[\w-]{8,64}$/.test(given) ? given : uuidv7();
     },
   });
+  // Before any route: the page door notes what the server serves, and mounts the pages last.
+  const pages = pageDoor(fastify, options.serves ?? app.modules, app);
   fastify.setValidatorCompiler(routeValidatorCompiler);
   fastify.setSerializerCompiler(serializerCompiler);
 
@@ -83,8 +86,9 @@ export async function createServer(
 
   fastify.addHook('onRequest', async (request, reply) => {
     reply.header('x-request-id', request.id);
+    // Health and the page door's pages are answered signed out: no session is read.
     const actor =
-      request.url === '/health'
+      request.url === '/health' || request.routeOptions.config.page
         ? null
         : checkActor(
             testActor(request.headers, env) ??
@@ -291,5 +295,6 @@ export async function createServer(
   }
 
   openApiRoute(fastify, app);
+  pages.mount();
   return fastify;
 }

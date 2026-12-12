@@ -162,7 +162,7 @@ it('gives the admin its addresses and the app the stand-in as the studio, whatev
   });
   expect(app).toMatchObject({
     EXPO_PUBLIC_API_URL: addresses.api,
-    EXPO_PUBLIC_STUDIO_ORIGIN: addresses.api,
+    EXPO_PUBLIC_STUDIO_ORIGIN: addresses.admin,
   });
   expect(app.VITE_API_URL).toBeUndefined();
   expect(admin.EXPO_PUBLIC_STUDIO_ORIGIN).toBeUndefined();
@@ -215,13 +215,13 @@ describe('the servers a run starts', () => {
     }
   });
 
-  it('give the app the stand-in as its studio and the admin the run addresses', async () => {
+  it('give the app the run admin as its studio and the admin the run addresses', async () => {
     installed(fixture.linked);
     const { urls, admin, app } = await run({
       ...shell,
       EXPO_PUBLIC_STUDIO_ORIGIN: 'http://main.test',
     });
-    expect(app.EXPO_PUBLIC_STUDIO_ORIGIN).toBe(urls.api);
+    expect(app.EXPO_PUBLIC_STUDIO_ORIGIN).toBe(urls.admin);
     expect(app.EXPO_PUBLIC_API_URL).toBe(urls.api);
     expect(admin.VITE_API_URL).toBe(urls.api);
     expect(admin.VITE_APP_URL).toBe(urls.app);

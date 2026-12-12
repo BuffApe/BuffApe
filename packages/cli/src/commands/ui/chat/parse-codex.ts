@@ -2,6 +2,7 @@ import type { ChatEvent } from '@buffcore/contracts/workbench';
 import { choiceReply } from './choice-reply.ts';
 import { permissionRefused, toolEvent } from './parse-claude.ts';
 import { buildArgs, type ChatAdapter, failure, jsonLine, object } from './prompt.ts';
+import { todoSteps } from './turn-steps.ts';
 
 /** Refusal facts belong to the CLI envelope, never to a command's output. */
 function refused(item: Record<string, unknown>): boolean {
@@ -43,6 +44,10 @@ function itemEvents(item: Record<string, unknown>, type: unknown): ChatEvent[] {
       ...(type === 'item.completed' ? paths.map((path) => ({ kind: 'file' as const, path })) : []),
     ];
   }
+  // Codex rewrites its to-do list as one item, started, updated as it goes and completed.
+  if (item.type === 'todo_list' && String(type).startsWith('item.')) return todoSteps(item.items);
+  if (type === 'item.started' && item.type === 'web_search')
+    return [toolEvent('web_search', { query: item.query }, item.id)];
   if (type === 'item.started' && item.type === 'command_execution')
     return [toolEvent('command_execution', { command: item.command }, item.id)];
   if (type === 'item.started' && item.type === 'mcp_tool_call')

@@ -261,7 +261,12 @@ describe('first steps without a terminal', () => {
       Readable.from(['synthetic-password\n']) as typeof process.stdin,
     );
     const close = vi.fn();
-    const app = { ctx: () => ({}), env: { APE_ADMIN_URL: 'https://example.test' }, close };
+    const app = {
+      ctx: () => ({}),
+      env: { APE_ADMIN_URL: 'https://example.test' },
+      product: {},
+      close,
+    };
     const log = vi.fn();
     await ownerAdd(
       'ada@example.test',

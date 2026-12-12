@@ -13,6 +13,7 @@
   "admin.inbox.kind": "Tipo",
   "admin.inbox.kindAll": "Todos os tipos",
   "admin.inbox.kinds.set_review": "Revisão de conjunto",
+  "admin.inbox.kinds.publish_request": "Pedido de publicação",
   "admin.inbox.resolutions.published": "publicado",
   "admin.inbox.resolutions.sent_back": "devolvido",
   "admin.inbox.priority.high": "Alta",

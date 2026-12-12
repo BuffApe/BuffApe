@@ -31,6 +31,10 @@ import { approvalEvidenceScenes, approvalsFlows, approvalsScenes } from './appro
 import { assistantFlows, assistantScenes } from './assistant.ts';
 import { compScenes } from './comp-scenes.ts';
 import { contentFlows, contentScenes } from './content.ts';
+import { contentP1Scenes } from './content-p1.ts';
+import { contentP2Scenes } from './content-p2.ts';
+import { contentP3Scenes } from './content-p3.ts';
+import { contentP4Scenes } from './content-p4.ts';
 import { languages, member } from './data/member.ts';
 import { accountNotes } from './data/notes.ts';
 import { operatorEmail } from './data/pilot-app.ts';
@@ -92,6 +96,8 @@ const signIn = {
 // The 0.8.11 drawings, one array typed as scene input, so their narrow `satisfies` types don't
 // combine into one union too large for TypeScript (TS2590).
 const drawn0811: SceneInput<{ app: typeof app; admin: typeof admin }>[] = [
+  // PR1 and the Autopilot scenes moved in here, same order, when the P1 and P2 drafts tipped TS2590.
+  ...pr1Scenes,
   ...fu32Scenes,
   ...fu33Scenes,
   ...fu34Scenes,
@@ -117,6 +123,15 @@ const drawn0811: SceneInput<{ app: typeof app; admin: typeof admin }>[] = [
   ...studioHostPlacesScenes,
   ...studioHostMoreScenes,
   ...languagePickerScenes,
+  // Content's draft P1 (lane B): its admin screens before they are built.
+  ...contentP1Scenes,
+  // Content's draft P2 (lane C): its public pages before they are built.
+  ...contentP2Scenes,
+  // Content's draft P4 (lane B): its site and blog pages before they are built.
+  ...contentP4Scenes,
+  // Content's draft P3 (lane B): the studio's Content place before it is built.
+  ...contentP3Scenes,
+  ...autoScenes,
 ];
 
 // Each inline scene typed on its own: beside the typed lists, a bare literal makes the scene list one
@@ -129,9 +144,7 @@ const list = (...all: SceneInput<{ app: typeof app; admin: typeof admin }>[]) =>
 export default defineScenes<{ app: typeof app; admin: typeof admin }>({
   theme,
   scenes: list(
-    ...pr1Scenes,
     ...drawn0811,
-    ...autoScenes,
     scene({
       key: 'sign-in',
       title: 'Sign-in',

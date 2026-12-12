@@ -1,0 +1,22 @@
+{
+  "blog.title": "Blog",
+  "blog.all": "Todos",
+  "blog.allPosts": "Todas las entradas",
+  "blog.topics": "Temas",
+  "blog.pages": "Más entradas",
+  "blog.newer": "Entradas más recientes",
+  "blog.older": "Entradas anteriores",
+  "blog.page": "Página {page} de {pages}",
+  "blog.pageTitle": "{title}, página {page}",
+  "blog.empty": "Todavía no hay entradas.",
+  "blog.minutes": "{minutes, plural, one {# min de lectura} other {# min de lectura}}",
+  "blog.author.posts": "{count, plural, one {# entrada} other {# entradas}}",
+  "blog.newerPost": "Entrada más reciente",
+  "blog.olderPost": "Siguiente entrada",
+  "blog.morePosts": "Otras entradas",
+  "blog.rss.link": "Feed RSS",
+  "blog.rss.title": "Blog de {name}",
+  "blog.rss.description": "Las últimas entradas de {name}.",
+  "blog.templates.post": "Entrada de blog",
+  "blog.errors.pathTaken": "El blog usa esta dirección para sus propias páginas. Elige otra ruta."
+}

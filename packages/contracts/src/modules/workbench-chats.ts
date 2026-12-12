@@ -1,52 +1,18 @@
 import { z } from 'zod';
 import { AGENT_IDS, WORK } from './workbench-agents.ts';
+import {
+  chatLimitSchema,
+  refusalReasonSchema,
+  toolVerbSchema,
+  turnStepsSchema,
+} from './workbench-chat-events.ts';
 import { turnChoiceSchema } from './workbench-turn-choice.ts';
 import { turnFactSchema } from './workbench-turn-fact.ts';
 
+export * from './workbench-chat-events.ts';
 export * from './workbench-turn-choice.ts';
 export * from './workbench-turn-fact.ts';
 
-const refusalReasonSchema = z.enum(['redirect', 'monitor', 'taskOutput', 'command', 'permission']);
-export type ChatRefusalReason = z.infer<typeof refusalReasonSchema>;
-/**
- * The limits a person can never allow from the studio (secrets, deploys, production, push,
- * publishing, writing an approval record, and a design turn's commit on Autopilot).
- */
-export const chatLimitSchema = z.enum([
-  'secrets',
-  'deploy',
-  'push',
-  'settings',
-  'publish',
-  'release',
-  'approval',
-  'commit',
-]);
-export type ChatLimit = z.infer<typeof chatLimitSchema>;
-
-export const chatEventSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('text'), text: z.string() }),
-  z.object({
-    kind: z.literal('tool'),
-    name: z.string(),
-    target: z.string().optional(),
-    id: z.string().optional(),
-    verb: z.enum(['read', 'edit', 'write', 'search', 'ran', 'other']).optional(),
-    targets: z.array(z.string()).optional(),
-    refused: z.boolean().optional(),
-  }),
-  z.object({
-    kind: z.literal('refused'),
-    id: z.string(),
-    reason: refusalReasonSchema.optional(),
-    /** The studio's limits refused the call (their own sentence came back as its result). */
-    limit: chatLimitSchema.optional(),
-  }),
-  z.object({ kind: z.literal('file'), path: z.string() }),
-  z.object({ kind: z.literal('error'), message: z.string(), signedOut: z.boolean().optional() }),
-  z.object({ kind: z.literal('done'), session: z.string().optional() }),
-]);
-export type ChatEvent = z.infer<typeof chatEventSchema>;
 /** A turn asks at most this many questions, and lists at most this many choices it made. */
 export const MAX_QUESTIONS = 7;
 export const MAX_CHOICES = 7;
@@ -80,6 +46,8 @@ export const chatSchema = z.object({
   agent: z.enum(AGENT_IDS),
   session: z.string().optional(),
   state: z.enum(['idle', 'running', 'failed']),
+  /** The running turn's plan, when its agent keeps one: the chat's progress bar fills by it. */
+  steps: turnStepsSchema.optional(),
   /** Added on every read from the record; absent on older studios and before any turn. */
   turn: turnFactSchema.optional(),
   /** The agent's last turn ended asking the person this, through its own turn's ask lines. */
@@ -125,7 +93,8 @@ export const chatSchema = z.object({
       /** Only Allow once is offered: a network download, or a call no rule can name exactly. */
       once: z.boolean().optional(),
       /**
-       * Why the limits could not vouch for the command, so it asks even under Never ask: its text
+       * Why the limits could not vouch for the command, so it asks (on Autopilot with Never ask
+       * nothing asks: such a call is refused instead, and a download runs): its text
        * mentions a limit (`mention` names it), a pattern in it could reach one (`pattern`, with
        * `mention` naming what it could reach), or it was too long or nested to read, has a
        * here-document that never ends, feeds a shell its script on standard input, or runs text
@@ -159,7 +128,7 @@ export const chatSchema = z.object({
       /** A tool call in the product's words (UX-012, 013): paths relative to the product, a shell call's command. */
       tool: z
         .object({
-          verb: z.enum(['read', 'edit', 'write', 'search', 'ran', 'other']),
+          verb: toolVerbSchema,
           targets: z.array(z.string().max(2000)).max(50),
           refused: z.boolean().optional(),
           reason: refusalReasonSchema.optional(),

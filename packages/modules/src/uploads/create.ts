@@ -4,7 +4,7 @@ import { type Ctx, enqueue } from '@buffcore/server';
 import { createStorage } from '@buffcore/storage';
 import type { UploadOwner } from './access.ts';
 import { type UploadFile, type UploadKind, uploadsConfig } from './config.ts';
-import { toUpload, Upload, type UploadRow } from './entities.ts';
+import { KEEP_FOREVER, toUpload, Upload, type UploadRow } from './entities.ts';
 import { originalKey } from './files.ts';
 import { PROCESS_JOB } from './process.ts';
 
@@ -44,12 +44,15 @@ export async function createUpload(
   try {
     const row: UploadRow = {
       id,
-      ...owner,
+      accountId: owner.accountId,
+      profileId: owner.profileId,
       kind,
       status: 'waiting',
       type: file.type,
       createdAt: now,
-      deleteAfter: new Date(now.getTime() + keepDays * DAY_MS),
+      deleteAfter: keepDays === null ? KEEP_FOREVER : new Date(now.getTime() + keepDays * DAY_MS),
+      bytes: null,
+      uploadedBy: owner.uploadedBy ?? null,
     };
     await ctx.em.insert(Upload, row);
     await enqueue(ctx, PROCESS_JOB, { uploadId: id }, { key: id });

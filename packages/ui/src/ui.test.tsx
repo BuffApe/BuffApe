@@ -516,6 +516,13 @@ describe('The frame', () => {
     expect(screen.getByRole('status').textContent).toBe('Saved');
   });
 
+  it('an action bar wraps a long primary onto its own line, still at the end', () => {
+    render(<ActionBar secondary={<Button>Resend</Button>} primary={<Button>Continue</Button>} />);
+    const row = screen.getByRole('button', { name: 'Continue' }).parentElement;
+    expect(row?.parentElement?.style.flexWrap).toBe('wrap');
+    expect(row?.style.marginInlineStart || row?.style.marginLeft).toBe('auto');
+  });
+
   it('a full-width action bar keeps the secondary action and status above the primary', () => {
     const onPress = vi.fn();
     render(

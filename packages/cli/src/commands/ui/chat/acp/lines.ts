@@ -29,7 +29,7 @@ export const ACP_CODES: readonly AcpCode[] = [
   'timeout',
 ];
 
-export type AcpVerb = 'read' | 'edit' | 'write' | 'search' | 'ran' | 'other';
+export type AcpVerb = 'read' | 'edit' | 'write' | 'search' | 'ran' | 'fetch' | 'other';
 
 export interface AcpTool {
   id: string;
@@ -65,6 +65,8 @@ export type BridgeLine =
   | { usage: AcpUsage }
   | { text: string }
   | { tool: AcpTool }
+  /** The agent's plan: its entries completed, of all its entries. */
+  | { steps: { done: number; total: number } }
   | { file: string }
   | { refused: string }
   | { notice: AcpCode }

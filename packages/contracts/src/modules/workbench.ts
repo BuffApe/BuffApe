@@ -22,6 +22,8 @@ export const workbenchApi = {
   outside: '/api/outside',
   outsideAnswer: '/api/outside/answer',
   outsideMerge: '/api/outside/merge',
+  /** The mark in the studio's top bar, served by the CLI beside its fonts. */
+  mark: '/brand/mark.png',
 } as const;
 
 /** Only the local token guard offers the old tab a code field. */

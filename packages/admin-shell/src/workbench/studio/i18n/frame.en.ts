@@ -168,7 +168,6 @@ export default {
     'The same agent codes and validates. Choose a different agent in Agents for a second pair of eyes.',
   'studio.frame.turn.stop': 'Stop',
   'studio.frame.turn.stopLabel': 'Stop this turn',
-  'studio.frame.turn.workingFor': 'Working · {time}',
   'studio.frame.turn.sending': 'Sending',
   'studio.frame.turn.queued': 'Sends when this turn ends',
   'studio.frame.turn.unqueue': 'Back to the box',

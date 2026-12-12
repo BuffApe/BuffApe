@@ -13,6 +13,7 @@
   "admin.inbox.kind": "Тип",
   "admin.inbox.kindAll": "Все типы",
   "admin.inbox.kinds.set_review": "Проверка набора",
+  "admin.inbox.kinds.publish_request": "Запрос на публикацию",
   "admin.inbox.resolutions.published": "опубликован",
   "admin.inbox.resolutions.sent_back": "возвращён",
   "admin.inbox.priority.high": "Высокий",

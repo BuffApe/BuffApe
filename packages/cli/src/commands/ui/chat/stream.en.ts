@@ -4,6 +4,7 @@ export const en = {
   'chat.lines.write': 'Wrote {target}',
   'chat.lines.search': 'Searched for {target}',
   'chat.lines.ran': 'Ran {target}',
+  'chat.lines.fetch': 'Looked up {target}',
   'chat.lines.other': 'Tool: {target}',
   'chat.lines.refused': 'Not allowed in this step',
   'chat.lines.refusal.redirect':

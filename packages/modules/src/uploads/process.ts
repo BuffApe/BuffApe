@@ -35,6 +35,7 @@ export async function processUpload(payload: unknown, job: Ctx): Promise<void> {
     const ready = await ctx.em.nativeUpdate(Upload, processing, {
       status: 'ready',
       type: processed.type,
+      bytes: processed.bytes.byteLength,
     });
     if (!ready) await storage.remove(processedKey(row.id));
   } catch (error) {
@@ -52,7 +53,12 @@ async function run(ctx: Ctx, storage: Storage, row: UploadRow): Promise<UploadFi
   if (!original) throw new Error(`Upload ${row.id} has no original to process`);
   const bytes = new Uint8Array(await new Response(original).arrayBuffer());
   const { id, accountId } = row;
-  const upload = { id, kind: row.kind, accountId, profileId: row.profileId ?? null };
+  const upload = {
+    id,
+    kind: row.kind,
+    accountId: accountId ?? null,
+    profileId: row.profileId ?? null,
+  };
   const answer = await runProcessor(kind, { bytes, type: row.type }, ctx, upload);
   if (!(answer?.bytes instanceof Uint8Array) || typeof answer.type !== 'string' || !answer.type) {
     throw new Error(`The "${row.kind}" processor answered no file for upload ${row.id}`);

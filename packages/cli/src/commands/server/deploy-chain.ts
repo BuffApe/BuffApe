@@ -5,6 +5,7 @@ import { en } from './deploy-chain.en.ts';
 import { DeployRefused } from './deploy-result.ts';
 import type { ServerState } from './deploy-script.ts';
 import { pnpmVerify, verifyBeforeShip } from './deploy-verify.ts';
+import { declaredPages } from './pages.ts';
 
 const es: typeof en = {
   'deploy.chain.unknown':
@@ -13,6 +14,7 @@ const es: typeof en = {
   'deploy.chain.lint': 'Despliegue rechazado: pnpm lint falló. No se compiló ni envió nada.',
   'deploy.chain.base':
     'Despliegue rechazado: la imagen en ejecución no tiene un commit desplegado válido desde el que comprobar.',
+  'deploy.chain.pages': 'Despliegue rechazado: {detail} No se compiló ni envió nada.',
 };
 const t = createI18n({ catalogs: [{ en, es }] }).forLocale('en');
 
@@ -37,8 +39,10 @@ function deployedCommit(workspace: string, release: string, log: (line: string) 
 }
 
 /**
- * The build-and-send path checks trailers since this server's release, then runs the product's
- * full check, `pnpm verify` (which lints too), or only its lint when it has no verify script.
+ * The build-and-send path checks trailers since this server's release and the page door's paths
+ * against the product's admin screens (`declaredPages`, as setup checks them before writing the
+ * Caddyfile), then runs the product's full check, `pnpm verify` (which lints too), or only its
+ * lint when it has no verify script.
  */
 export async function checkDeploy(
   root: string,
@@ -49,6 +53,7 @@ export async function checkDeploy(
   runLint = lint,
   log: (line: string) => void = json ? console.error : console.log,
   runVerify = pnpmVerify,
+  pages: (root: string) => Promise<unknown> = declaredPages,
 ): Promise<void> {
   if (
     (state.commit !== undefined && !/^[a-f0-9]{12}$/i.test(state.commit)) ||
@@ -66,6 +71,15 @@ export async function checkDeploy(
   } catch (error) {
     throw new DeployRefused(
       t('deploy.chain.trailers', {
+        detail: error instanceof Error ? error.message : String(error),
+      }),
+    );
+  }
+  try {
+    await pages(root);
+  } catch (error) {
+    throw new DeployRefused(
+      t('deploy.chain.pages', {
         detail: error instanceof Error ? error.message : String(error),
       }),
     );

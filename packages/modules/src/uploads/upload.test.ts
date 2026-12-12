@@ -5,6 +5,7 @@ import { createStorage } from '@buffcore/storage';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { MINIMAL } from '../identity/seeds.ts';
 import type { UploadKind } from './config.ts';
+import { KEEP_FOREVER } from './entities.ts';
 import { originalKey, processedKey } from './files.ts';
 import { uploadsModule } from './manifest.ts';
 import { processUpload } from './process.ts';
@@ -25,6 +26,7 @@ import {
 import { createUpload } from './upload.ts';
 
 const png = { 'content-type': 'image/png' };
+const WRITER = '01928c6e-0000-7000-8000-0000000000e9';
 const forAccount = `?accountId=${ACCOUNT}`;
 const forFirst = `${forAccount}&profileId=${first.id}`;
 
@@ -209,6 +211,38 @@ describe('uploading', () => {
     expect(processed).toHaveLength(1);
   });
 
+  it('keeps a kind with no keepDays until it is deleted, with its size', async () => {
+    const res = await u.upload('kept', 'kept', { ...mia, ...png }, forAccount);
+    const { id, deleteAfter } = res.json() as Upload;
+    expect(deleteAfter).toBe(KEEP_FOREVER.toISOString());
+    await drainJobs(t.app);
+    const [row] = await sql<{ bytes: number }>('select bytes from uploads where id = ?', [id]);
+    expect(Number(row?.bytes)).toBe('redacted:kept'.length);
+    expect(await stored(processedKey(id))).toBe('redacted:kept');
+  });
+
+  it('lets only Owner and the kind’s roles upload and read a kind the product owns', async () => {
+    const writer = actAs({ kind: 'operator', id: WRITER, roles: ['writer'] });
+    const reader = actAs({ kind: 'operator', id: WRITER, roles: ['reader'] });
+    for (const headers of [mia, reader, owner]) {
+      const refused = await u.upload('shared', 'x', { ...headers, ...png }, forAccount);
+      expect(refused.statusCode).toBe(headers === owner ? 200 : 403);
+    }
+    const res = await u.upload('shared', 'x', { ...writer, ...png }, forAccount);
+    const made = res.json() as Upload;
+    expect(made).toMatchObject({ kind: 'shared', accountId: null, profileId: null });
+    const [row] = await sql<{ uploaded_by: string }>(
+      'select uploaded_by from uploads where id = ?',
+      [made.id],
+    );
+    expect(row?.uploaded_by).toBe(WRITER);
+    const read = (headers: Record<string, string>) =>
+      t.server.inject({ method: 'GET', url: `/v1/uploads/${made.id}`, headers });
+    expect((await read(writer)).statusCode).toBe(200);
+    expect((await read(mia)).statusCode).toBe(404);
+    expect((await read(reader)).statusCode).toBe(404);
+  });
+
   it('keeps the type the processor answers', async () => {
     processor.answer = { bytes: new TextEncoder().encode('jpeg'), type: 'Image/JPEG' };
     const { id } = (await u.upload('photo', 'x', { ...mia, ...png }, forAccount)).json() as Upload;
@@ -285,6 +319,10 @@ describe('upload kinds', () => {
     expect(made('photo', { types: ['image/PNG'] })).toThrow('its types must be');
     expect(made('photo', { maxMb: 0 })).toThrow('its maxMb must be more than 0');
     expect(made('photo', { keepDays: Number.NaN })).toThrow('its keepDays must be more than 0');
+    expect(made('photo', { keepDays: null })).not.toThrow();
+    expect(made('photo', { owner: 'product', roles: ['writer'] })).not.toThrow();
+    expect(made('photo', { owner: 'team' as never })).toThrow('its owner must be');
+    expect(made('photo', { roles: ['writer'] })).toThrow('only a kind the product owns');
     expect(made('photo', { process: undefined as never })).toThrow('it needs a process function');
   });
 });

@@ -130,7 +130,6 @@
   "studio.frame.lines.sameAgent": "Le même agent code et valide. Choisissez un autre agent dans Agents pour un second regard.",
   "studio.frame.turn.stop": "Arrêter",
   "studio.frame.turn.stopLabel": "Arrêter ce tour",
-  "studio.frame.turn.workingFor": "Au travail · {time}",
   "studio.frame.turn.sending": "Envoi",
   "studio.frame.turn.queued": "Part à la fin de ce tour",
   "studio.frame.turn.unqueue": "Revenir à la saisie",

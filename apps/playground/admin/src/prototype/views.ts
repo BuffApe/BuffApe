@@ -263,3 +263,22 @@ export const ApprovalEvidenceScene = lazy(() =>
 import { PR1Scene } from '../../../prototype/0815/pr1/Scene.tsx';
 export const PR1Prototype = (props: Parameters<typeof PR1Scene>[0]) =>
   createElement(PR1Scene, { ...props, appUrl: env?.VITE_APP_URL ?? 'http://127.0.0.1:4302' });
+
+// Draft P1: Content's admin screens, drawn before they are built (prototype/content-p1.ts).
+export const ContentP1 = lazy(() =>
+  import('../../../prototype/content-p1-view.tsx').then((m) => ({ default: m.ContentP1 })),
+);
+
+// Draft P2: Content's public pages, drawn before they are built (prototype/content-p2.ts).
+export const ContentP2 = lazy(() =>
+  import('../../../prototype/content-p2-view.tsx').then((m) => ({ default: m.ContentP2 })),
+);
+
+// Draft P4: Content's site and blog, drawn before they are built (prototype/content-p4.ts).
+export const ContentP4 = lazy(() =>
+  import('../../../prototype/content-p4-view.tsx').then((m) => ({ default: m.ContentP4 })),
+);
+// Draft P3: the studio's Content place, drawn before it is built (prototype/content-p3.ts).
+export const ContentP3 = lazy(() =>
+  import('../../../prototype/content-p3-view.tsx').then((m) => ({ default: m.ContentP3 })),
+);

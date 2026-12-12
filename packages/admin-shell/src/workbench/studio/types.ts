@@ -41,6 +41,7 @@ export type StudioPage =
   | 'work'
   | 'issues'
   | 'extensions'
+  | 'content'
   | 'setup'
   | 'agents'
   | 'devices'

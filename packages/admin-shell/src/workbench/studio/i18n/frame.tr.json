@@ -130,7 +130,6 @@
   "studio.frame.lines.sameAgent": "Aynı ajan hem kodluyor hem doğruluyor. İkinci bir göz için Ajanlar bölümünde farklı bir ajan seçin.",
   "studio.frame.turn.stop": "Durdurun",
   "studio.frame.turn.stopLabel": "Bu sırayı durdurun",
-  "studio.frame.turn.workingFor": "Çalışıyor · {time}",
   "studio.frame.turn.sending": "Gönderiliyor",
   "studio.frame.turn.queued": "Bu sıra bitince gönderilir",
   "studio.frame.turn.unqueue": "Kutuya geri alın",

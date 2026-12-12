@@ -1,11 +1,13 @@
-import type { ChatEvent, ChatRefusalReason } from '@buffcore/contracts/workbench';
+import type { ChatEvent, ChatRefusalReason, ToolVerb } from '@buffcore/contracts/workbench';
 import { choiceReply } from './choice-reply.ts';
 import { permissionMode } from './claude-permissions.ts';
 import { isClaudeTaskOutput } from './claude-task-output.ts';
+import { neverRefused } from './limit-text.ts';
 import { refusalLimit } from './limits.ts';
 import { buildArgs, type ChatAdapter, failure, jsonLine, object, t } from './prompt.ts';
+import { TODO_TOOLS, todoSteps } from './turn-steps.ts';
 
-const verbs: Partial<Record<string, 'read' | 'edit' | 'write' | 'search' | 'ran'>> = {
+const verbs: Partial<Record<string, Exclude<ToolVerb, 'other'>>> = {
   read: 'read',
   read_file: 'read',
   read_many_files: 'read',
@@ -26,9 +28,15 @@ const verbs: Partial<Record<string, 'read' | 'edit' | 'write' | 'search' | 'ran'
   exec_command: 'ran',
   run_shell_command: 'ran',
   command_execution: 'ran',
+  webfetch: 'fetch',
+  web_fetch: 'fetch',
+  fetch: 'fetch',
+  websearch: 'fetch',
+  web_search: 'fetch',
+  google_web_search: 'fetch',
 };
 
-/** The five verbs shared by CLI tools; an unfamiliar tool keeps its own name. */
+/** The verbs shared by CLI tools; an unfamiliar tool keeps its own name. */
 export function toolEvent(
   name: string,
   input: Record<string, unknown>,
@@ -40,7 +48,9 @@ export function toolEvent(
       ? (input.command ?? input.cmd)
       : verb === 'search'
         ? (input.pattern ?? input.query ?? input.path)
-        : (input.file_path ?? input.filePath ?? input.path);
+        : verb === 'fetch'
+          ? (input.url ?? input.query)
+          : (input.file_path ?? input.filePath ?? input.path);
   const paths = Array.isArray(input.paths)
     ? input.paths.filter((p): p is string => typeof p === 'string')
     : undefined;
@@ -68,6 +78,7 @@ function contentEvents(value: unknown): ChatEvent[] {
   const input = object(block.input);
   const target = typeof input.file_path === 'string' ? input.file_path : input.path;
   const tool = toolEvent(block.name, input, block.id);
+  if (TODO_TOOLS.has(block.name.toLowerCase())) return [tool, ...todoSteps(input.todos)];
   return typeof target === 'string' && ['Write', 'Edit', 'MultiEdit'].includes(block.name)
     ? [tool, { kind: 'file', path: target }]
     : [tool];
@@ -85,7 +96,9 @@ function refusalEvents(value: unknown): ChatEvent[] {
   // The studio's limits hook refused it: its own sentence is the result.
   const limit = refusalLimit(text);
   if (limit) return [{ kind: 'refused', id: block.tool_use_id, limit }];
-  return permissionRefused(text) ? [{ kind: 'refused', id: block.tool_use_id }] : [];
+  return permissionRefused(text) || neverRefused(text)
+    ? [{ kind: 'refused', id: block.tool_use_id }]
+    : [];
 }
 
 /** Claude's result lists the tool and input, with no structured permission decision. */

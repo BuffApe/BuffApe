@@ -45,6 +45,7 @@ const NAMES_ONLY: Record<string, string> = {
   [`${CLI}/ui/chat/approval-folders.ts`]: 'the limits it recognises in a command',
   [`${CLI}/ui/chat/git-pathspecs.ts`]: 'the limits it recognises in a command',
   [`${CLI}/ui/chat/limit-words.ts`]: 'the limits it recognises in a command',
+  [`${CLI}/ui/chat/never-ask.ts`]: 'the limits it recognises in a command',
   [`${CLI}/ui/chat/planning-limits.ts`]: "a planning turn's denied commands",
   [`${CLI}/ui/chat/prompt.en.ts`]: "a turn's instructions",
   [`${CLI}/ui/chat/prompt.es.ts`]: "a turn's instructions",

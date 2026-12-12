@@ -2,11 +2,22 @@ import { useT } from '@buffcore/i18n/react';
 import { Component, createRef, type ReactNode } from 'react';
 import { Tabs } from '../../../components/Tabs.tsx';
 import type { FrameLayout } from '../types.ts';
+import { PAGE_MIN, PANEL_MIN, PanelResize } from './PanelResize.tsx';
 
 export type Pane = 'page' | 'loop' | 'agent';
 type Content = { page: ReactNode; rail: ReactNode; panel?: (visible: boolean) => ReactNode };
 type Selection = { pane: Pane; onPane: (pane: Pane) => void };
-type Props = Content & Selection & { layout: FrameLayout; panelOpen: boolean; contained: boolean };
+type Props = Content &
+  Selection & {
+    layout: FrameLayout;
+    panelOpen: boolean;
+    contained: boolean;
+    /** The rail shows only its icons (the person's choice, or the width's). */
+    folded: boolean;
+    /** The chat panel's width the person set on a desktop, or undefined for the studio's own. */
+    panelWidth?: number;
+    onPanelWidth?: (width: number | undefined) => void;
+  };
 
 function RegionTabs({ pane, onPane, agent }: Selection & { agent: boolean }) {
   const t = useT();
@@ -49,6 +60,8 @@ function PaneSlot({
         minHeight: 0,
         minInlineSize: 0,
         overflow: narrow ? 'auto' : undefined,
+        // The chat's resize edge sits on its start.
+        position: id === 'agent' && !narrow ? 'relative' : undefined,
       }}
     >
       {children}
@@ -56,9 +69,13 @@ function PaneSlot({
   );
 }
 
-const columns = (folded: boolean, panel: boolean) => {
+const columns = (folded: boolean, panel: boolean, width?: number) => {
   const rail = folded ? 'var(--width-rail-collapsed)' : 'var(--width-rail)';
-  const agent = 'clamp(calc(var(--width-margin) * .8), 30%, var(--width-margin))';
+  // The person's width holds between the floor and what leaves the page its room (the floor wins).
+  const agent =
+    width === undefined
+      ? 'clamp(calc(var(--width-margin) * .8), 30%, var(--width-margin))'
+      : `clamp(${PANEL_MIN}px, ${width}px, calc(100% - ${rail} - ${PAGE_MIN}px))`;
   return `${rail} minmax(0, 1fr)${panel ? ` ${agent}` : ''}`;
 };
 
@@ -101,7 +118,8 @@ export class StudioRegions extends Component<Props> {
   }
 
   override render() {
-    const { layout, pane, onPane, page, rail, panel, panelOpen, contained } = this.props;
+    const { layout, pane, onPane, page, rail, panel, panelOpen, folded } = this.props;
+    const { contained, panelWidth, onPanelWidth } = this.props;
     const narrow = layout === 'narrow';
     const showRail = !narrow || pane === 'loop';
     const showPanel = !!panel && (narrow ? pane === 'agent' : panelOpen);
@@ -114,10 +132,7 @@ export class StudioRegions extends Component<Props> {
           minInlineSize: 0,
           overflow: contained || narrow ? 'hidden' : undefined,
           gridTemplateRows: narrow ? 'auto minmax(0, 1fr)' : 'minmax(0, 1fr)',
-          // The Prototype (a contained page) folds the rail to its icons, to give the device room.
-          gridTemplateColumns: narrow
-            ? undefined
-            : columns(layout === 'mid' || contained, showPanel),
+          gridTemplateColumns: narrow ? undefined : columns(folded, showPanel, panelWidth),
         }}
       >
         {narrow && <RegionTabs pane={pane} onPane={onPane} agent={!!panel} />}
@@ -128,6 +143,9 @@ export class StudioRegions extends Component<Props> {
           {page}
         </PaneSlot>
         <PaneSlot id="agent" narrow={narrow} visible={showPanel}>
+          {showPanel && !narrow && onPanelWidth && (
+            <PanelResize width={panelWidth} onWidth={onPanelWidth} />
+          )}
           {panel?.(showPanel)}
         </PaneSlot>
       </div>

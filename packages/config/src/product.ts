@@ -77,6 +77,12 @@ export interface ProductConfig {
    */
   extensions?: Readonly<Record<string, ExtensionGrant>>;
   /**
+   * The package whose pages answer the product's root (`/`) and every path nothing else answers
+   * (`site`): written by `ape add` for a package that declares them, removed by `ape remove`. The
+   * admin console then opens at `/app` instead of `/`; its other paths stay where they are.
+   */
+  root?: string;
+  /**
    * The signed catalog outside extensions come from (EXTENSIONS.md, "The catalog"): `ape add`
    * installs only from it and `ape deploy` checks every installed one against it. Unset, the
    * distribution's; until that exists, a product names one here. Never an environment variable.
@@ -203,6 +209,8 @@ export function defineProduct(config: ProductConfig): ProductConfig {
   for (const [key, value] of Object.entries(config.hardening ?? {}))
     if (typeof value !== 'boolean') problems.push(`hardening.${key} is true or false`);
   problems.push(...grantProblems(config.extensions ?? {}));
+  if (config.root !== undefined && !/^[a-z][a-z0-9-]*$/.test(String(config.root)))
+    problems.push("root names the package that answers the product's root, e.g. 'site'");
   problems.push(...catalogProblems(config.catalog));
   problems.push(...proxyProblems(config.trustedProxies));
   if (config.agents) problems.push(...agentProblems(config.agents));

@@ -1,0 +1,985 @@
+{
+  "commit": "508c993fe",
+  "createdAt": "2026-12-10T05:47:51.446Z",
+  "scene": "content-p4*",
+  "partialReason": "This report is partial because there is no earlier full report with failed scenes for this commit.",
+  "design": "48a015e4f24d5ac7fe0bddd7dc2af22381b276a3cf73f5cf1f3271e50b737d32",
+  "api": "stand-in",
+  "dirty": true,
+  "themes": [
+    "playground"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "matrix": "full",
+  "matrixReason": "shared",
+  "selector": {
+    "skipped": "full",
+    "turns": [],
+    "picks": [],
+    "dropped": [],
+    "floor": [
+      "playground.light.en",
+      "playground.light.en-XA",
+      "playground.dark.en",
+      "playground.dark.en-XA"
+    ]
+  },
+  "scenes": [
+    {
+      "key": "content-p4-home",
+      "title": "Site: the home template",
+      "surface": "admin",
+      "frame": "desktop",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-home.playground.png",
+        "playground.dark": "508c993fe/content-p4-home.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "38cd47bf2dc1c2bc95ae86a7f9e8abca43d721ba520e5c42824c49bbe3e92b65",
+        "playground.dark": "5727526f0c91659d15e9e44f21a062ad2bee435435611322d78946d01b2b46cb"
+      }
+    },
+    {
+      "key": "content-p4-home-phone",
+      "title": "Site: the home template · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-home-phone.playground.png",
+        "playground.dark": "508c993fe/content-p4-home-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "3eb1cfadb1090a296cc7b0b768d2e21d2bad972e74d9e3efafd42c74d13842d1",
+        "playground.dark": "60ed70f4a96378ce5f00585ab564552df96fcf509b4041d7d63f2207ee45cf13"
+      }
+    },
+    {
+      "key": "content-p4-landing",
+      "title": "Site: a campaign page, one call to action",
+      "surface": "admin",
+      "frame": "desktop",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-landing.playground.png",
+        "playground.dark": "508c993fe/content-p4-landing.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "024f2f0b82e49fec600c0f1561d54c6ba6fd3ae88c6e05e09590465daab854a1",
+        "playground.dark": "593ad7a91cb4d28fcbf52ec5aa91ff8f19328bcabfae66d6e35cef44de4fda96"
+      }
+    },
+    {
+      "key": "content-p4-landing-phone",
+      "title": "Site: a campaign page, one call to action · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-landing-phone.playground.png",
+        "playground.dark": "508c993fe/content-p4-landing-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "00f001159e246c46379a58d3abb7120367c635286af8ee8f21422fc4cf63f2ab",
+        "playground.dark": "66eca5c46a1b1b10a1c801abf6a892f053f1fa9497d5e4772201b7d23a720825"
+      }
+    },
+    {
+      "key": "content-p4-about",
+      "title": "Site: the about template",
+      "surface": "admin",
+      "frame": "desktop",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-about.playground.png",
+        "playground.dark": "508c993fe/content-p4-about.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "089ebf7ac3f8b533e612b898f1d28d69135b4792b72f0b734735579b020599b4",
+        "playground.dark": "b0ea11616bcbd973722ad5071f7adae440774e24a1ea3e7f0ddf6c34ac25cc37"
+      }
+    },
+    {
+      "key": "content-p4-about-phone",
+      "title": "Site: the about template · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-about-phone.playground.png",
+        "playground.dark": "508c993fe/content-p4-about-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "d8efc76c1c3a5b97b11074644694b777d7c4f3af90ebc4269ee0012e8a6fbba3",
+        "playground.dark": "b97c206b9fd75aaaa0d6554501bff7a620cd5be8389358f5e200a5830c74a842"
+      }
+    },
+    {
+      "key": "content-p4-pricing",
+      "title": "Site: the pricing template, plans and comparison",
+      "surface": "admin",
+      "frame": "desktop",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-pricing.playground.png",
+        "playground.dark": "508c993fe/content-p4-pricing.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "746066b1696082585d87f4e36ca4cde5e2b320d432eced5e8af5fdbf31c38624",
+        "playground.dark": "1e7826c010ae0fea3e7e7c5dcba0d2439fcc3894cca44d2291148acccf001688"
+      }
+    },
+    {
+      "key": "content-p4-pricing-phone",
+      "title": "Site: the pricing template, plans and comparison · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-pricing-phone.playground.png",
+        "playground.dark": "508c993fe/content-p4-pricing-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "4b6b3c6b47e341833ae22c1eb413f7bc680f47825ed4750f777c3aae30484bc5",
+        "playground.dark": "66dac3fb179e659141108713eec48a50598212f6462f45207698305bff54e73d"
+      }
+    },
+    {
+      "key": "content-p4-sections",
+      "title": "Site sections: hero, features, steps, plans",
+      "surface": "admin",
+      "frame": "desktop",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-sections.playground.png",
+        "playground.dark": "508c993fe/content-p4-sections.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "c35b0abcfb206dcb7897bbfffa7f26fbe1f83210cc6d0289a54124d9c96cd8d0",
+        "playground.dark": "e32d37b8da6346fbac3c42f22bcb85ae2815dc82ff00266c30ba4f9fbd1ba368"
+      }
+    },
+    {
+      "key": "content-p4-sections-phone",
+      "title": "Site sections: hero, features, steps, plans · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-sections-phone.playground.png",
+        "playground.dark": "508c993fe/content-p4-sections-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "252e9cf3497b18b9c8318d958431cc85fd9f57d87a0c546f9439fec37f4cb023",
+        "playground.dark": "d4bafdcecf6810cf8426158e652fb71892584be08423a84213cf25f49b158d6c"
+      }
+    },
+    {
+      "key": "content-p4-sections-more",
+      "title": "Site sections: quote, FAQ, cards, band",
+      "surface": "admin",
+      "frame": "desktop",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-sections-more.playground.png",
+        "playground.dark": "508c993fe/content-p4-sections-more.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "f0d2d8fd68945d553101c8012335d3b7236acc3367b31434c71aa9dcac812b62",
+        "playground.dark": "c1e96ff441d654eac6254286a78daeae76b6b4fe84d3be444e234caae40d2b71"
+      }
+    },
+    {
+      "key": "content-p4-sections-more-phone",
+      "title": "Site sections: quote, FAQ, cards, band · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-sections-more-phone.playground.png",
+        "playground.dark": "508c993fe/content-p4-sections-more-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "972d60587a928908077f9dd409eabb1e665a92754bec6fa52aef7c4047129d0e",
+        "playground.dark": "c159dbfcb868d5f7335bc10f97c9ab3742b83772d146b5921aaef69a259e89f4"
+      }
+    },
+    {
+      "key": "content-p4-blog",
+      "title": "Blog: the index, page 1 of 3",
+      "surface": "admin",
+      "frame": "desktop",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-blog.playground.png",
+        "playground.dark": "508c993fe/content-p4-blog.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "5c69adbfbef6bea3244d2306ff3f95df978f95032fbc18758e524173618729fb",
+        "playground.dark": "dff96744cb50b94f2daba217895460c222f57dcc9916a209834082fd25ddb526"
+      }
+    },
+    {
+      "key": "content-p4-blog-phone",
+      "title": "Blog: the index, page 1 of 3 · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-blog-phone.playground.png",
+        "playground.dark": "508c993fe/content-p4-blog-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "9ad1b22a9feb4920974b6a6ff95503049d9af620ddbbdc075bb1c43a6c7fb018",
+        "playground.dark": "2ace8e2d76b9194fb48c64345a34bf37ae53bf98879d7a728260d88dd0a0a3dc"
+      }
+    },
+    {
+      "key": "content-p4-author",
+      "title": "Blog: an author’s page",
+      "surface": "admin",
+      "frame": "desktop",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-author.playground.png",
+        "playground.dark": "508c993fe/content-p4-author.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "67d260b54a8e4ca619f8ce8146d9548da4a883cd869b913c1956f8fbc697083c",
+        "playground.dark": "beb639f44c23465d7ebfc339ef6c2ff3783e6ba66cdaa323550416484a0c0e3c"
+      }
+    },
+    {
+      "key": "content-p4-author-phone",
+      "title": "Blog: an author’s page · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-author-phone.playground.png",
+        "playground.dark": "508c993fe/content-p4-author-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "e22af515b0974d80edbb530af1190c1d7abf64b96935ab82e8a5c6ef0ae679f4",
+        "playground.dark": "f93efd6e45226525ee7b79bc8e5d7f0c98335fe09c6c7c4df1f50d123ebc1234"
+      }
+    },
+    {
+      "key": "content-p4-post",
+      "title": "Blog: a post with a cover picture",
+      "surface": "admin",
+      "frame": "desktop",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-post.playground.png",
+        "playground.dark": "508c993fe/content-p4-post.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "69afe809a861fbf420fa2b721b115f92093708f4f58c69b86135b4458b39a767",
+        "playground.dark": "d0a014dfe1fb3873a9d1691bdaaf0d5fe57cd1584d6de4857992eb1f464f66fc"
+      }
+    },
+    {
+      "key": "content-p4-post-phone",
+      "title": "Blog: a post with a cover picture · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-post-phone.playground.png",
+        "playground.dark": "508c993fe/content-p4-post-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "6b91d5e22f4c4130e03ea72bce41bb43352e509ffec431baff148b2730fb61dd",
+        "playground.dark": "f057785513c64a300506a4c0009b9ad633a7c2243fe8e31f4ab9c0145a630ad1"
+      }
+    },
+    {
+      "key": "content-p4-post-plain",
+      "title": "Blog: a post without a picture, the theme draws its cover",
+      "surface": "admin",
+      "frame": "desktop",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-post-plain.playground.png",
+        "playground.dark": "508c993fe/content-p4-post-plain.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "76f5a2fbbb57dd9ac2f24fa80a9da8e7aeb8144f1d6ebec7afbdbc6df6087254",
+        "playground.dark": "889d983d06238aae42045abc438ee39c0e76e45bbc307d15b94335f12765fd03"
+      }
+    },
+    {
+      "key": "content-p4-post-plain-phone",
+      "title": "Blog: a post without a picture, the theme draws its cover · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-post-plain-phone.playground.png",
+        "playground.dark": "508c993fe/content-p4-post-plain-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "0512afb398e999a8df834b22011877c8ad54ba62be59984d8dbbf2f49f322bb6",
+        "playground.dark": "c4936b9ecb4942a13cbb38c3ab3bf545972aad9fe7b1e3e47e011824b4a72dc5"
+      }
+    },
+    {
+      "key": "content-p4-home-ar",
+      "title": "Right to left: the home template in Arabic",
+      "surface": "admin",
+      "frame": "desktop",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-home-ar.playground.png",
+        "playground.dark": "508c993fe/content-p4-home-ar.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "62ac551be5670ea77cc9e8b1c9062e62244034331a587f66291a97ac7c74af7a",
+        "playground.dark": "ed0ce63f9a049d6d6ed359574ed415c0aa18771849e9f1d56cf9e1a8d5614f07"
+      }
+    },
+    {
+      "key": "content-p4-home-ar-phone",
+      "title": "Right to left: the home template in Arabic · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-home-ar-phone.playground.png",
+        "playground.dark": "508c993fe/content-p4-home-ar-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "f4c6fcd872b5c1f7f461eb1cb5bf0d2e4d683fd3a2adc1db3a757883e5c6f40a",
+        "playground.dark": "2f9e39e9df1a52748e22f10106dc8df70223d459f9ae17d4f610a44c265d042c"
+      }
+    },
+    {
+      "key": "content-p4-post-ar",
+      "title": "Right to left: a post in Arabic",
+      "surface": "admin",
+      "frame": "desktop",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-post-ar.playground.png",
+        "playground.dark": "508c993fe/content-p4-post-ar.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "079b932a06cbab6785d30112c8895aad6c5c895a10ef669ad5af3a37d7ed38ce",
+        "playground.dark": "1d7a2052139dc565574978e357867945032471154bfc9e22174926c80df90602"
+      }
+    },
+    {
+      "key": "content-p4-post-ar-phone",
+      "title": "Right to left: a post in Arabic · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "508c993fe/content-p4-post-ar-phone.playground.png",
+        "playground.dark": "508c993fe/content-p4-post-ar-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "acf2cf499f13758f8927f93c1ed6a696992bc65bb5a899d794e8f546789cc3ab",
+        "playground.dark": "ea18e15febce529c80d5677ab282f349637c89b9a0addf7d26463fcfe1cbff78"
+      }
+    }
+  ],
+  "problems": [],
+  "hints": [
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "en",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "en",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "es",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "es",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "en-XA",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "en-XA",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "ar-XB",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "ar-XB",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "en",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "en",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "es",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "es",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "en-XA",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "en-XA",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "ar-XB",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "ar-XB",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "en",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "en",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "es",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "es",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "en-XA",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "en-XA",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "ar-XB",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "ar-XB",
+      "detail": "Hint to review: scene \"content-p4-home-ar\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "en",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "en",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"اقرأ التوثيق\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "es",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "es",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"اقرأ التوثيق\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "en-XA",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "en-XA",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"اقرأ التوثيق\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "ar-XB",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "ar-XB",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"اقرأ التوثيق\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "en",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "en",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"اقرأ التوثيق\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "es",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "es",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"اقرأ التوثيق\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "en-XA",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "en-XA",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"اقرأ التوثيق\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "ar-XB",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "ar-XB",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"اقرأ التوثيق\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "en",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "en",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"اقرأ التوثيق\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "es",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "es",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"اقرأ التوثيق\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "en-XA",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "en-XA",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"اقرأ التوثيق\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "ar-XB",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"يحفظ Mossgate الملفات والملاحظات والقرارات في مس\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-home-ar-phone",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "ar-XB",
+      "detail": "Hint to review: scene \"content-p4-home-ar-phone\" renders \"اقرأ التوثيق\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "en",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "en",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "es",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "es",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "en-XA",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "en-XA",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "ar-XB",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "ar-XB",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "en",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "en",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "es",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "es",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "en-XA",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "en-XA",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "ar-XB",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "ar-XB",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "en",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "en",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "es",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "es",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "en-XA",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "en-XA",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "ar-XB",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"المنتج\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "ar-XB",
+      "detail": "Hint to review: scene \"content-p4-post-ar\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar-phone",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "en",
+      "detail": "Hint to review: scene \"content-p4-post-ar-phone\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar-phone",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "es",
+      "detail": "Hint to review: scene \"content-p4-post-ar-phone\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar-phone",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "en-XA",
+      "detail": "Hint to review: scene \"content-p4-post-ar-phone\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar-phone",
+      "theme": "playground",
+      "mode": "light",
+      "locale": "ar-XB",
+      "detail": "Hint to review: scene \"content-p4-post-ar-phone\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar-phone",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "en",
+      "detail": "Hint to review: scene \"content-p4-post-ar-phone\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar-phone",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "es",
+      "detail": "Hint to review: scene \"content-p4-post-ar-phone\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar-phone",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "en-XA",
+      "detail": "Hint to review: scene \"content-p4-post-ar-phone\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar-phone",
+      "theme": "playground",
+      "mode": "dark",
+      "locale": "ar-XB",
+      "detail": "Hint to review: scene \"content-p4-post-ar-phone\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar-phone",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "en",
+      "detail": "Hint to review: scene \"content-p4-post-ar-phone\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar-phone",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "es",
+      "detail": "Hint to review: scene \"content-p4-post-ar-phone\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar-phone",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "en-XA",
+      "detail": "Hint to review: scene \"content-p4-post-ar-phone\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    },
+    {
+      "scene": "content-p4-post-ar-phone",
+      "theme": "playground",
+      "mode": "contrast",
+      "locale": "ar-XB",
+      "detail": "Hint to review: scene \"content-p4-post-ar-phone\" renders \"تغييرات أصغر، تُرسل أبكر، ورحلة ذهاب وإياب أقل.\" in \"Noto Sans Arabic\" instead of \"Inter\"."
+    }
+  ]
+}

@@ -32,7 +32,7 @@ describe('ape i18n check: the extensions', () => {
   const root = productWithGap();
   afterAll(() => rmSync(root, { recursive: true, force: true }));
 
-  it("passes the playground's feedback, waitlist, payments and affiliates", async () => {
+  it("passes the playground's feedback, waitlist, payments, affiliates, publish and site", async () => {
     const { product } = await loadComposition(findRoot());
     const { lines, blocking } = await extensionReport(
       findRoot(),
@@ -41,7 +41,7 @@ describe('ape i18n check: the extensions', () => {
     );
     expect(blocking).toBe(0);
     expect(lines.at(-1)).toMatch(
-      /^The extensions' \d+ strings \(@buffcore\/feedback, @buffcore\/waitlist, @buffcore\/payments, @buffcore\/affiliates\) are complete in es\.$/,
+      /^The extensions' \d+ strings \(@buffcore\/feedback, @buffcore\/waitlist, @buffcore\/payments, @buffcore\/affiliates, @buffcore\/publish, @buffcore\/site\) are complete in es\.$/,
     );
   }, 60_000);
 

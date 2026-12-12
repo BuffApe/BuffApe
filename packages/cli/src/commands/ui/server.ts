@@ -7,6 +7,7 @@ import { GitBusy } from '../git-safety.ts';
 import { migrationRoute } from '../migrate-create-protocol.ts';
 import { MilestoneVersionsPending } from '../prototype/milestone-key.ts';
 import type { HostApproval } from './approval-authority.ts';
+import { studioMark } from './brand-mark.ts';
 import { registerHostLaunched } from './chat/host-launched.ts';
 import { scrubLaunchIds } from './chat/launch-ids.ts';
 import type { TurnMigrations } from './chat/migration-turn.ts';
@@ -226,6 +227,7 @@ async function handleRequest(
   const chunk = path.startsWith('/chunks/') ? await pageChunk(path.slice(8)) : undefined;
   if (req.method === 'GET' && chunk !== undefined) return send(res, 200, chunk, 'text/javascript');
   if (req.method === 'GET' && (await studioFont(path, res))) return;
+  if (req.method === 'GET' && (await studioMark(path, res))) return;
   if (!path.startsWith('/api/')) return json(res, 404, { error: 'Not found.' });
   if (path === workbenchApi.code) {
     if (options.signIn || !options.code || !options.token)

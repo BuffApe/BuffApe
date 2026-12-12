@@ -26,10 +26,20 @@ const apiPath = (url: URL) => /^\/api(?:\/|$)/i.test(url.pathname);
 /** Every load's coverage check, by the facts it adds to: a scene's facts are a union over its loads. */
 const loads = new WeakMap<SceneRequestFacts, (() => Promise<void>)[]>();
 
-/** Wait for the coverage of every load that added to these facts, failed loads included. */
+/**
+ * Wait for the coverage of every load that added to these facts, failed loads included. A settled
+ * load is forgotten: its checks hold the page's requests, and a run keeps every scene's facts.
+ */
 export async function settleRequests(facts: SceneRequestFacts) {
-  for (const finish of loads.get(facts) ?? []) await finish();
+  const settled = loads.get(facts) ?? [];
+  for (const finish of settled) await finish();
+  const later = (loads.get(facts) ?? []).filter((finish) => !settled.includes(finish));
+  if (later.length) loads.set(facts, later);
+  else loads.delete(facts);
 }
+
+/** How many loads of these facts are still to settle: the test's view of what a run holds. */
+export const unsettledLoads = (facts: SceneRequestFacts) => loads.get(facts)?.length ?? 0;
 
 /**
  * Context requests include iframes, workers and requests that fail before receiving a response.

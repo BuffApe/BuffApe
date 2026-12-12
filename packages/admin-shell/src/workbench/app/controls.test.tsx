@@ -11,6 +11,8 @@ import { StudioApp } from './StudioApp.tsx';
 import { LoopLocale, loopApi, loopFacts } from './test/loop-fixture.tsx';
 
 function draw(page: StudioPage, mode?: string) {
+  // Each draw starts from the browser's defaults: a fold or Details a click remembered is undone.
+  localStorage.clear();
   const state = loopFacts();
   if (mode === 'unapproved' && state.plan) state.plan.brand = null;
   if (mode === 'clash' && state.work)

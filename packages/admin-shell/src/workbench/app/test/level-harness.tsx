@@ -26,10 +26,12 @@ export function levelHarness(locale: string) {
         />
       </I18nProvider>,
     );
-  // The top bar's level button is named by what it shows: "Development level", then the level.
+  // The top bar's level pill is named "Development level", then the level and any cue it carries.
   const barName = new RegExp(`^${t('studio.level.choices')}`);
+  // The pill opens its menu; the menu's More options opens the level's full sheet.
   const openSheet = async () => {
     fireEvent.click(await screen.findByRole('button', { name: barName }));
+    fireEvent.click(screen.getByRole('button', { name: t('studio.level.menu.more') }));
     return screen.getByRole('dialog');
   };
   // The selected level is the pressed row ("Reading…" when none is); the levels in effect and saved
@@ -39,7 +41,9 @@ export function levelHarness(locale: string) {
       ? (dialog.querySelector('[aria-pressed="true"]')?.getAttribute('aria-label') ??
         t('studio.level.unknown'))
       : dialog.querySelector(`[data-level="${kind}"] strong`)?.textContent;
-  const bar = () => document.querySelector('button[aria-haspopup="dialog"]')?.textContent ?? '';
+  // What the pill says: its name for a screen reader and its tooltip carry the level and its cue.
+  const bar = () =>
+    document.querySelector('button[aria-haspopup="dialog"]')?.getAttribute('aria-label') ?? '';
   const door = () =>
     screen.queryAllByRole('img', { name: t('studio.level.autoDoor'), hidden: true });
   return { t, mount, openSheet, row, bar, barName, door };

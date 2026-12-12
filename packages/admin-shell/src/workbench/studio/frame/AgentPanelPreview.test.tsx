@@ -40,7 +40,7 @@ describe('drawn panel candidates', () => {
     expect(screen.getByText('Claude Code could not start.')).toBeTruthy();
     const details = container.querySelector('details');
     expect(details).toHaveProperty('open', false);
-    fireEvent.click(screen.getByText('Details'));
+    fireEvent.click(screen.getByText('Details', { selector: 'summary' }));
     expect(details).toHaveProperty('open', true);
     expect(details?.querySelector('pre')?.textContent).toBe(detail);
     expect(container.querySelector('script')).toBeNull();
@@ -53,7 +53,7 @@ describe('drawn panel candidates', () => {
       </LoopLocale>,
     );
     expect(screen.queryByRole('link', { name: 'process' })).toBeNull();
-    expect(screen.queryByText('Details')).toBeNull();
+    expect(screen.queryByText('Details', { selector: 'summary' })).toBeNull();
     expect(screen.queryByText("Claude Code isn't ready on this computer")).toBeNull();
     original.unmount();
     render(

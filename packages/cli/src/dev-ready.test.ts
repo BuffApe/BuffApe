@@ -6,6 +6,7 @@ import { PassThrough } from 'node:stream';
 import type { CoreEnv } from '@buffcore/config';
 import { afterEach, expect, it, vi } from 'vitest';
 import { dev } from './commands/dev.ts';
+import { watchDevReady } from './commands/dev-ready.ts';
 
 const subprocess = await vi.importActual<typeof import('node:child_process')>('node:child_process');
 
@@ -266,4 +267,41 @@ it('never announces ready after a child spawn error', async () => {
   children[0]?.emit('error', new Error('fixture failed'));
   await vi.advanceTimersByTimeAsync(3000);
   expect(log.mock.calls.some(([line]) => String(line).startsWith('Ready:'))).toBe(false);
+});
+
+it("names the console at /app when a package answers the product's root", async () => {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => ({ status: 200 })),
+  );
+  vi.useFakeTimers();
+  const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+  const child = new EventEmitter() as ChildProcess;
+  const entries = [{ name: 'admin', cwd: '.', command: 'vite' }];
+  const stop = watchDevReady(entries, [child], env, `${env.APE_ADMIN_URL}/app`);
+  child.emit('spawn');
+  await vi.advanceTimersByTimeAsync(500);
+  expect(log).toHaveBeenCalledWith('Ready: http://localhost:9511/app');
+  stop();
+});
+
+it('cancels every probe body, so a large unread page cannot stall the HTTP parser', async () => {
+  const cancel = vi.fn(async () => {});
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => ({ status: 404, body: { cancel } })),
+  );
+  vi.useFakeTimers();
+  const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+  const child = new EventEmitter() as ChildProcess;
+  const entries = [
+    { name: 'api', cwd: '.', command: 'tsx' },
+    { name: 'admin', cwd: '.', command: 'vite' },
+  ];
+  const stop = watchDevReady(entries, [child], env);
+  child.emit('spawn');
+  await vi.advanceTimersByTimeAsync(500);
+  expect(log).toHaveBeenCalledWith('Ready: http://localhost:9511');
+  expect(cancel).toHaveBeenCalledTimes(2);
+  stop();
 });

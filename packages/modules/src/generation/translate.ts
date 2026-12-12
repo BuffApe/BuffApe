@@ -13,6 +13,7 @@ import {
   findItems,
   findSet,
   findVersions,
+  guardKind,
   holdSet,
   requireState,
 } from '../content/index.ts';
@@ -128,6 +129,8 @@ export async function startTranslationRun(
   source: TranslationSource,
   body: { locale: string; title: string },
 ): Promise<RunView> {
+  // A kind another package writes makes its language variants through its own actions.
+  guardKind(ctx, source.kind, 'create');
   if (contentKind(ctx.app, source.kind)?.humanTranslationOnly) throw humanTranslationOnly;
   const to = body.locale;
   if (to === source.from || !ctx.app.product.locales.includes(to)) throw setNotTranslatable;

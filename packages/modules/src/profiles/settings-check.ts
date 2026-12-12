@@ -1,6 +1,9 @@
 import type { ModuleManifest } from '@buffcore/server';
 import { z } from 'zod';
 
+/** A content block (contracts' `SavedBlock`, marked `x-content-block`): its settings are the block's. */
+const isBlock = (schema: object) => (schema as Record<string, unknown>)['x-content-block'] === true;
+
 /** Find declared settings keys through response objects, arrays, unions and wrappers. */
 function hasSettings(schema: unknown): boolean {
   if (!schema || typeof schema !== 'object') return false;
@@ -8,7 +11,8 @@ function hasSettings(schema: unknown): boolean {
     'properties' in schema &&
     schema.properties &&
     typeof schema.properties === 'object' &&
-    Object.hasOwn(schema.properties, 'settings')
+    Object.hasOwn(schema.properties, 'settings') &&
+    !isBlock(schema)
   )
     return true;
   return Object.values(schema).some(hasSettings);

@@ -6,7 +6,14 @@ import type {
 import type { EntityManager, InferEntity } from '@buffcore/db';
 import { validationErrors } from '@buffcore/i18n';
 import { AppError, type Ctx, enqueue, notFound, pageOf } from '@buffcore/server';
-import { CONTENT_SQL, createSet, findSets, holdSet, releaseSet } from '../content/index.ts';
+import {
+  CONTENT_SQL,
+  createSet,
+  findSets,
+  guardKind,
+  holdSet,
+  releaseSet,
+} from '../content/index.ts';
 import { newDisplayId } from '../shared/display-id.ts';
 import { generationConfig } from './config.ts';
 import { GenerationRun } from './entities.ts';
@@ -46,6 +53,7 @@ export async function startRun(
   body: { kind: string; title: string; input: Record<string, unknown> },
 ): Promise<RunView> {
   const estimate = await estimateRun(ctx, body.kind); // refuses a kind runs don't generate
+  guardKind(ctx, body.kind, 'create'); // and one another package writes
   const input = checkInput(ctx, body.kind, body.input);
   const purpose = generationConfig(ctx.app).kinds[body.kind]?.purpose ?? '';
   const runId = await ctx.em.transactional(async (em) => {

@@ -48,7 +48,7 @@ function fixture(current: () => Chat | Error) {
 /** The agent's panel says how its turn is going; the rail's foot reads the studio's own list and may lag it. */
 const panel = async () => within(await screen.findByRole('complementary'));
 
-it('shows how a turn ended from its record, never Working, after a dropped read', async () => {
+it('shows how a turn ended from its record, never still working, after a dropped read', async () => {
   let reads = 0;
   const ended = (): Chat => ({
     ...running(),
@@ -74,10 +74,10 @@ it('shows how a turn ended from its record, never Working, after a dropped read'
       return ended();
     }),
   );
-  await (await panel()).findByText(/Working/);
+  await (await panel()).findByRole('progressbar');
   expect(screen.queryByText(/isn't answering/)).toBeNull();
   await screen.findByText('The brief is written.');
-  await waitFor(async () => expect((await panel()).queryByText(/Working/)).toBeNull());
+  await waitFor(async () => expect((await panel()).queryByRole('progressbar')).toBeNull());
   // The messages are replaced by the record, not appended: no event shows twice.
   expect(screen.getAllByText('The brief is written.')).toHaveLength(1);
   expect(screen.queryByText(/isn't answering/)).toBeNull();
@@ -91,7 +91,7 @@ it("says the studio isn't answering only after several reads in a row fail", asy
       return reads === 1 ? running() : new Error('offline');
     }),
   );
-  await (await panel()).findByText(/Working/);
+  await (await panel()).findByRole('progressbar');
   await waitFor(() => expect(reads).toBe(3));
   expect(screen.queryByText(/isn't answering/)).toBeNull();
   await screen.findByText(/isn't answering/);
@@ -112,7 +112,7 @@ it('reads an older studio without a turn fact as before', async () => {
   // The studio's list still says running until the chat's own read lands: wait for that read, then
   // for the panel to show it, so the check does not depend on which render came first.
   await waitFor(() => expect(read).toBeGreaterThan(0));
-  await waitFor(async () => expect((await panel()).queryByText(/Working/)).toBeNull());
+  await waitFor(async () => expect((await panel()).queryByRole('progressbar')).toBeNull());
 });
 
 it('shows Checking after ten seconds of missed studio reads while the chat still answers', async () => {
@@ -127,7 +127,7 @@ it('shows Checking after ten seconds of missed studio reads while the chat still
     throw new Error('offline');
   });
   await act(async () => vi.advanceTimersByTimeAsync(9999));
-  expect(within(screen.getByRole('complementary')).getByText(/Working/)).toBeTruthy();
+  expect(within(screen.getByRole('complementary')).getByRole('progressbar')).toBeTruthy();
   expect(reads).toBeGreaterThan(3);
   expect(screen.queryByText('Checking…')).toBeNull();
   await act(async () => vi.advanceTimersByTimeAsync(1));

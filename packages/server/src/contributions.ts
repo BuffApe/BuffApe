@@ -1,5 +1,5 @@
 import type { ModuleManifest } from './module.ts';
-import { type Contribution, checkOf, KERNEL, ownerOf } from './registry.ts';
+import { type Contribution, checkOf, composedCheckOf, KERNEL, ownerOf } from './registry.ts';
 
 /** What one package added to one registry or hook point, by key (a hook point's key is the package's). */
 export interface ContributionLine {
@@ -61,10 +61,28 @@ function linesOf(m: ModuleManifest) {
   }));
 }
 
+/** Each merged entry its owner's composed check refuses (one naming an entry no package added). */
+function checkComposed(
+  registries: ReadonlyMap<string, ReadonlyMap<string, unknown>>,
+  from: ReadonlyMap<string, string>,
+) {
+  for (const [to, merged] of registries) {
+    const check = composedCheckOf(to);
+    if (!check) continue;
+    for (const [key, value] of merged) {
+      const refused = check(value, key, registries);
+      if (refused) {
+        const who = from.get(`${to} ${key}`);
+        throw new Error(`"${ownerOf(to)}" refuses "${key}" in "${to}" from "${who}": ${refused}.`);
+      }
+    }
+  }
+}
+
 /**
  * Merge every package's contributions, in composition order. An entry added twice, or one its
- * owner's check refuses, stops the start, naming the packages; a contribution to a package that
- * isn't composed is skipped.
+ * owner's check refuses (alone, or once every entry is merged), stops the start, naming the
+ * packages; a contribution to a package that isn't composed is skipped.
  */
 export function mergeContributions(modules: readonly ModuleManifest[]): MergedContributions {
   const composed = new Set([KERNEL, ...modules.map((m) => m.key)]);
@@ -99,5 +117,6 @@ export function mergeContributions(modules: readonly ModuleManifest[]): MergedCo
       }
     }
   }
+  checkComposed(registries, from);
   return { registries, contributions, skipped };
 }

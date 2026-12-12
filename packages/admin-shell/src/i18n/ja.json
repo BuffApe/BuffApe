@@ -40,6 +40,8 @@
   "admin.themes.warm": "ウォーム",
   "admin.themes.bold": "ボールド",
   "admin.roles.owner": "オーナー",
+  "admin.roles.writer": "ライター",
+  "admin.roles.editor": "編集者",
   "admin.platforms.web": "Web",
   "admin.platforms.ios": "iOS",
   "admin.platforms.android": "Android",

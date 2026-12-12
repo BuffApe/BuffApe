@@ -17,6 +17,7 @@ export const PLACES: readonly { id: StudioPage; icon: IconName }[] = [
   { id: 'release', icon: 'tag' },
   { id: 'live', icon: 'eye' },
   { id: 'extensions', icon: 'layers' },
+  { id: 'content', icon: 'file-text' },
   { id: 'setup', icon: 'settings' },
 ];
 export const FOUNDATIONS: readonly { id: StudioPage; icon: IconName }[] = [

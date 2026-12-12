@@ -7,7 +7,7 @@ import { useT } from '@buffcore/i18n/react';
 import { ApiCallError, type Client } from '@buffcore/sdk';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
-import type { ProductInfo } from '../../admin-context.ts';
+import { consoleHome, type ProductInfo } from '../../admin-context.ts';
 import type { Environment } from '../../components/EnvBadge.tsx';
 import { Loading, useDescribeError } from '../../components/states.tsx';
 import { GateView } from './AuthCard.tsx';
@@ -89,7 +89,7 @@ export function OAuthConsent({ api, product, environment, me, onSignOut }: OAuth
       onAllow={() => void answer(true)}
       onDeny={() => void answer(false)}
       onSignOut={onSignOut}
-      onConsole={() => browser.go('/')}
+      onConsole={() => browser.go(consoleHome(product))}
     />
   );
 }

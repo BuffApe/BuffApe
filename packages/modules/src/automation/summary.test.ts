@@ -8,7 +8,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { InboxItem, ProblemReport } from '../inbox/entities.ts';
 import { setSwitch } from '../ops/switches.ts';
 import { automationModule } from './manifest.ts';
-import { SUMMARY, SUMMARY_EVERY, SUMMARY_JOB, writeSummary } from './summary.ts';
+import { overviewLink, SUMMARY, SUMMARY_EVERY, SUMMARY_JOB, writeSummary } from './summary.ts';
 import { ARI, ari, ariActor, BEA, BO, bea, office, PAGE } from './test/office.ts';
 import { lastWeek, weekNumbers } from './week.ts';
 
@@ -270,5 +270,15 @@ describe('a week without analytics', () => {
     ).toEqual({
       week: null,
     });
+  });
+});
+
+describe("the summary's link", () => {
+  it("opens the console's Overview: at /app when a package answers the product's root", () => {
+    const env = { APE_ADMIN_URL: 'https://console.example.test/' };
+    expect(overviewLink({ env, product: {} } as never)).toBe('https://console.example.test/');
+    expect(overviewLink({ env, product: { root: 'site' } } as never)).toBe(
+      'https://console.example.test/app',
+    );
   });
 });

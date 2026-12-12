@@ -5,6 +5,7 @@
 // stay in the server's .env, and only its addresses and the deploy key (a public key) are read
 // back. As in setup, a command that could read input reads /dev/null: the script itself is the input.
 
+import { blocksCheck } from './blocks-check.ts';
 import { health, migrationCheck, processChecks, SETTLE_SECONDS } from './deploy-checks.ts';
 import { HARDENING_LINE, otherProducts, refuseOtherProduct, stackDir } from './files.ts';
 import { CONSOLE_DIR, WEB_API_URL, WEB_DIR } from './image.ts';
@@ -35,6 +36,8 @@ export const SCRIPT_EXIT = {
    * to go back to, it was stopped and removed, so nothing of the product runs or is served.
    */
   firstFailed: 8,
+  /** A published or draft record would break with the new image: it was put back, nothing restarted. */
+  blocksRefused: 9,
 } as const;
 
 /** What deploy learns from the server before it builds anything. */
@@ -58,6 +61,8 @@ export interface ServerState {
   hardening?: string;
   /** Whether the server's Caddyfile serves the web app (one from an older setup doesn't). */
   web?: boolean;
+  /** The console's paths in the server's Caddyfile (`@console path`), when a package answers the root. */
+  console?: string;
 }
 
 /** Print the server's state as `key=value` lines; only the addresses and the deploy key are read from .env. */
@@ -69,6 +74,7 @@ sed -n -e "s/^APE_API_URL='\\(.*\\)'$/api=\\1/p" -e "s/^APE_APP_URL='\\(.*\\)'$/
 echo "arch=$(dpkg --print-architecture)"
 if grep -q 'tls internal' "$dir/Caddyfile"; then echo internal=yes; fi
 if grep -q '/srv/app' "$dir/Caddyfile"; then echo web=yes; fi
+sed -n 's/^[[:space:]]*@console path /console=/p' "$dir/Caddyfile"
 cd "$dir"
 echo "services=$(docker compose config --services 2>/dev/null | tr '\\n' ' ')"
 sed -n 's/^${HARDENING_LINE}/hardening=/p' compose.yml 2>/dev/null || true
@@ -112,6 +118,7 @@ export function parseState(output: string, destination: string, name: string): S
     deployKey: value('deploy_key'),
     ...(services.length ? { services, hardening: value('hardening') } : {}),
     ...(value('web') === 'yes' ? { web: true } : {}),
+    ...(value('console') ? { console: value('console') } : {}),
   };
 }
 
@@ -142,6 +149,8 @@ export interface DeployImage {
    * (`ape deploy`); with --local they keep the image they run.
    */
   built?: { source: string; names: string[] };
+  /** The owner's `--accept-newer-content`, passed to the check of published content. */
+  acceptNewerContent?: boolean;
 }
 
 /** Shell-quote a value for a script. */
@@ -253,7 +262,8 @@ if ! docker compose run --rm -T ape migrate </dev/null; then
   put_back
   exit ${SCRIPT_EXIT.failed}
 fi
-${each(`docker tag ${loaded} "${name}-$c"`)}files_from "$new"
+# Published content against the new image, before the switch: read only.
+${blocksCheck(SCRIPT_EXIT.blocksRefused, SCRIPT_EXIT.failed, image.acceptNewerContent)}${each(`docker tag ${loaded} "${name}-$c"`)}files_from "$new"
 echo "Restarting what changed..."
 before=$(looks)
 if docker compose up -d --wait --wait-timeout 300 --remove-orphans && healthy && steady "$before"; then

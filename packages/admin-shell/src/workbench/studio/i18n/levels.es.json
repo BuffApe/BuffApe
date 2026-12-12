@@ -25,7 +25,7 @@
   "studio.level.always": "En todos los niveles, una persona aprueba salir a producción, el dinero y las aprobaciones de personas concretas.",
   "studio.level.committed": "Nivel guardado",
   "studio.level.effective": "En vigor ahora",
-  "studio.level.status.unknown": "Sin confirmar: no se pudo leer tu nivel guardado.",
+  "studio.level.status.unknown": "No se pudo leer tu nivel guardado. Recarga la página para volver a intentarlo.",
   "studio.level.status.unsaved": "Aún no se ha guardado.",
   "studio.level.unknown": "Leyendo…",
   "studio.level.design.unknown": "Leyendo tu nivel de desarrollo; el estudio vuelve a mirar en un momento. Una mayor autonomía sigue esperando a que se guarde bien.",
@@ -50,7 +50,7 @@
   "studio.level.agentSeal": "Autopilot puede aprobar esto",
   "studio.level.youSeal": "Tú apruebas",
   "studio.level.sealUnknown": "Leyendo quién aprueba…",
-  "studio.level.bar.unconfirmed": "{level} · sin confirmar",
+  "studio.level.bar.unconfirmed": "{level} · no se pudo cargar si está activo",
   "studio.level.bar.saving": "{level} · guardando…",
   "studio.level.bar.refused": "{level} · último guardado rechazado",
   "studio.level.bar.partial": "{level} · guardado con una nota",
@@ -66,5 +66,13 @@
   "studio.level.neverAsk.label": "Omitir solicitudes de permiso",
   "studio.level.neverAsk.help": "El agente ejecuta comandos y edita archivos sin esperar tu aprobación. Sigue preguntándote sobre tu producto cuando solo tú puedes decidir.",
   "studio.level.neverAsk.warnTitle": "{agent} no esperará tu aprobación antes de ejecutar comandos o editar archivos.",
-  "studio.level.neverAsk.warning": "Solo los límites estrictos lo siguen frenando: claves y accesos, salir a producción, ajustes de producción, subir código y descargas. Úsalo en un ordenador que puedas permitirte reiniciar."
+  "studio.level.neverAsk.warning": "Solo los límites estrictos lo siguen frenando: claves y accesos, salir a producción, ajustes de producción, subir código y descargas. Úsalo en un ordenador que puedas permitirte reiniciar.",
+  "studio.level.menu.question": "¿Cuánto debe hacer {agent} por su cuenta?",
+  "studio.level.menu.now": "Activo ahora",
+  "studio.level.menu.always": "Tú siempre apruebas salir a producción y el dinero.",
+  "studio.level.menu.neverAsk": "Nunca se detiene a pedir permiso",
+  "studio.level.menu.more": "Más opciones",
+  "studio.level.menu.unloaded": "Elegiste {level}, pero el estudio no pudo cargar si ese modo está activo.",
+  "studio.level.menu.unread": "El estudio no pudo cargar qué nivel está activo.",
+  "studio.level.menu.reload": "Recargar la página"
 }

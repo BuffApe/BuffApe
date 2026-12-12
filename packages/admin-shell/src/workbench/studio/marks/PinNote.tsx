@@ -40,8 +40,10 @@ export function PinNote({
       }}
       style={{
         position: 'absolute',
-        insetBlockStart: 0,
-        insetInlineStart: 0,
+        // `at` is in the layer's left-to-right px: a right-to-left note's inline start is its
+        // right edge, so it is placed from the left.
+        top: 0,
+        left: 0,
         transform: `translate(${at.x}px, ${at.y}px)`,
         inlineSize: 'min(20rem, calc(100% - var(--space-4)))',
         boxSizing: 'border-box',

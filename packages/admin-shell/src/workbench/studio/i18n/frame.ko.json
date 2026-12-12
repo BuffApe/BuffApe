@@ -129,7 +129,6 @@
   "studio.frame.lines.sameAgent": "같은 에이전트가 코딩과 검증을 해요. 다른 눈으로 보려면 에이전트에서 다른 에이전트를 고르세요.",
   "studio.frame.turn.stop": "멈추기",
   "studio.frame.turn.stopLabel": "이번 차례 멈추기",
-  "studio.frame.turn.workingFor": "작업 중 · {time}",
   "studio.frame.turn.sending": "보내는 중",
   "studio.frame.turn.queued": "이번 차례가 끝나면 보내요",
   "studio.frame.turn.unqueue": "입력창으로 되돌리기",

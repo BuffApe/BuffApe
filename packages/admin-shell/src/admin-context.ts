@@ -1,5 +1,9 @@
 import type { SignInConfig } from '@buffcore/config';
-import type { ContentItemDetail, ContentVersionState } from '@buffcore/contracts/content';
+import {
+  CONSOLE_HOME_AT_ROOT,
+  type ContentItemDetail,
+  type ContentVersionState,
+} from '@buffcore/contracts/content';
 import type { Me } from '@buffcore/contracts/identity';
 import type { InboxItem } from '@buffcore/contracts/inbox';
 import type { Client } from '@buffcore/sdk';
@@ -19,7 +23,13 @@ export interface ProductInfo {
   features: readonly string[];
   /** How operators sign in: passkeys beside the password, or required (`signIn.operators`). */
   signIn?: SignInConfig | undefined;
+  /** The package answering the product's root (`root`, e.g. `site`): the console opens at `/app`. */
+  root?: string | undefined;
 }
+
+/** Where the console opens: `/`, or `/app` when a package answers the product's root. */
+export const consoleHome = (product: Pick<ProductInfo, 'root'>): `/${string}` =>
+  product.root ? CONSOLE_HOME_AT_ROOT : '/';
 
 export type Mode = 'system' | 'light' | 'dark' | 'contrast';
 

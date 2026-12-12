@@ -3417,6 +3417,10 @@
     {
       "keys": ["path"],
       "children": []
+    },
+    {
+      "keys": ["done", "total"],
+      "children": []
     }
   ],
   "packages/cli/src/commands/ui/chat/recorded-turn.ts": [

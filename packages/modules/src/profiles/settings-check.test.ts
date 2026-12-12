@@ -1,4 +1,5 @@
 import { type RouteDef, route } from '@buffcore/contracts';
+import { Body } from '@buffcore/contracts/content';
 import { defineModule, handle } from '@buffcore/server';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
@@ -51,6 +52,22 @@ describe('MCP settings responses with a profile settings kind', () => {
 
   it('starts when carries includes the configured kind alongside other kinds', () => {
     expect(() => start({ carries: ['contact', kind] })).not.toThrow();
+  });
+
+  it('leaves content blocks alone, and refuses a block-shaped reader of profile settings', () => {
+    const page = z.object({ title: z.string(), content: z.object({ body: Body }) });
+    expect(() => start({ response: page })).not.toThrow();
+    expect(() => start({ response: z.object({ page, profile: settings }) })).toThrow(
+      'add "learning_record" to its carries',
+    );
+    // A product's route shaped like a block, without the marker, still carries profile settings.
+    const probe = z.object({
+      id: z.string(),
+      type: z.enum(['child', 'adult']),
+      version: z.number(),
+      settings: z.record(z.string(), z.unknown()),
+    });
+    expect(() => start({ response: probe })).toThrow('add "learning_record" to its carries');
   });
 
   it('leaves closed routes and responses without a settings key alone', () => {

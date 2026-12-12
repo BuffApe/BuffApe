@@ -3,12 +3,13 @@
 import { useT } from '@buffcore/i18n/react';
 import { Icon } from '../../../components/Icon.tsx';
 import { bodyText, monoText } from '../../../components/styles.ts';
+import { WorkingBar } from './ActivityBar.tsx';
 import { AgentMarkdown } from './AgentMarkdown.tsx';
 import { chatCard } from './AllowFolderCard.tsx';
+import type { Activity } from './activity.ts';
 import { AskTitle, askCommand, askFine, PermissionAskCard } from './PermissionAskCard.tsx';
 import type { AnsweredAsk, TurnControls } from './panelControls.ts';
 import type { PanelMessage } from './panelLines.ts';
-import { WorkingBar } from './TurnControls.tsx';
 
 /**
  * The studio's own line for a folded answer ("Allowed once: …"), which the fold says already: its
@@ -23,7 +24,15 @@ export function answeredLine(messages: readonly PanelMessage[], answered?: Answe
 }
 
 /** The card, or its folded answer, with the working bar below an answer. */
-export function PermissionAsk({ agent, turn }: { agent: string; turn: TurnControls }) {
+export function PermissionAsk({
+  agent,
+  turn,
+  activity,
+}: {
+  agent: string;
+  turn: TurnControls;
+  activity?: Activity;
+}) {
   const ask = turn.ask;
   if (!ask) return null;
   const { asking, answered } = ask;
@@ -33,13 +42,13 @@ export function PermissionAsk({ agent, turn }: { agent: string; turn: TurnContro
         <PermissionAskCard agent={agent} asking={asking} onAnswer={ask.onAnswer} />
       </li>
     );
-  if (!answered) return <WorkingBar turn={turn} />;
+  if (!answered) return <WorkingBar turn={turn} activity={activity} />;
   return (
     <>
       <li data-permission-answer={answered.answer}>
         <Folded agent={agent} answered={answered} />
       </li>
-      <WorkingBar turn={turn} />
+      <WorkingBar turn={turn} activity={activity} />
     </>
   );
 }

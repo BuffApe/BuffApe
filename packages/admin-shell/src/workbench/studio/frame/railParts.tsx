@@ -1,5 +1,11 @@
 // What the rail's rows share: a row, a step's pip and a section's heading.
-import type { CSSProperties, ReactNode } from 'react';
+import {
+  type CSSProperties,
+  type FocusEvent,
+  type MouseEvent,
+  type ReactNode,
+  useState,
+} from 'react';
 import { Button } from '../../../components/Button.tsx';
 import { Icon } from '../../../components/Icon.tsx';
 import { captionText } from '../../../components/styles.ts';
@@ -13,6 +19,46 @@ export const eyebrow: CSSProperties = {
 };
 
 /** A row of the rail, 40 px: the current row on the selected surface in strong words, the rest quiet. */
+const tipStyle: CSSProperties = {
+  ...captionText,
+  position: 'fixed',
+  zIndex: 40,
+  transform: 'translateY(-50%)',
+  padding: 'var(--space-1) var(--space-2)',
+  borderRadius: 'var(--radius-control)',
+  background: 'var(--text-strong)',
+  color: 'var(--text-inverse)',
+  boxShadow: 'var(--shadow-overlay)',
+  whiteSpace: 'nowrap',
+  pointerEvents: 'none',
+};
+
+/** A folded rail's row says its name beside it on hover and on focus; Escape puts it away. */
+function useTip(on: boolean) {
+  const [tip, setTip] = useState<{ top: number; start: number }>();
+  if (!on) return { tip: undefined, events: {} };
+  const show = (event: MouseEvent<HTMLButtonElement> | FocusEvent<HTMLButtonElement>) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    const rtl = getComputedStyle(event.currentTarget).direction === 'rtl';
+    const gap = 8;
+    const start = rtl ? globalThis.innerWidth - box.left + gap : box.right + gap;
+    setTip({ top: box.top + box.height / 2, start });
+  };
+  const hide = () => setTip(undefined);
+  return {
+    tip,
+    events: {
+      onMouseEnter: show,
+      onFocus: show,
+      onMouseLeave: hide,
+      onBlur: hide,
+      onKeyDown: (event: { key: string }) => {
+        if (event.key === 'Escape') hide();
+      },
+    },
+  };
+}
+
 export function Row({
   on,
   collapsed,
@@ -21,6 +67,7 @@ export function Row({
   onClick,
   describedBy,
   current = 'page',
+  expanded,
   children,
 }: {
   on: boolean;
@@ -30,16 +77,71 @@ export function Row({
   onClick?: () => void;
   describedBy?: string;
   current?: 'page' | 'step';
+  /** For a row that opens or closes something: whether it is open. */
+  expanded?: boolean;
   children: ReactNode;
 }) {
+  const { tip, events } = useTip(collapsed);
+  return (
+    <>
+      <RowButton
+        {...events}
+        on={on}
+        collapsed={collapsed}
+        label={label}
+        title={title}
+        onClick={onClick}
+        describedBy={describedBy}
+        current={current}
+        expanded={expanded}
+      >
+        {children}
+      </RowButton>
+      {tip && (
+        <span
+          aria-hidden="true"
+          data-rail-tip=""
+          style={{ ...tipStyle, insetBlockStart: tip.top, insetInlineStart: tip.start }}
+        >
+          {label}
+        </span>
+      )}
+    </>
+  );
+}
+
+function RowButton({
+  on,
+  collapsed,
+  label,
+  title,
+  onClick,
+  describedBy,
+  current,
+  expanded,
+  children,
+  ...events
+}: {
+  on: boolean;
+  collapsed: boolean;
+  label: string;
+  title?: string;
+  onClick?: () => void;
+  describedBy?: string;
+  current: 'page' | 'step';
+  expanded?: boolean;
+  children: ReactNode;
+} & ReturnType<typeof useTip>['events']) {
   return (
     <Button
+      {...events}
       disabled={!onClick}
       variant="ghost"
       aria-current={on ? current : undefined}
       aria-label={label}
       aria-describedby={describedBy}
-      title={title ?? (collapsed ? label : undefined)}
+      aria-expanded={expanded}
+      title={title}
       onClick={onClick}
       style={{
         width: '100%',

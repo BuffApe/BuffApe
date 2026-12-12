@@ -7,7 +7,7 @@ import { authHeaders, getAuth } from './auth.ts';
 import { Account, AccountMember, Operator, User } from './entities.ts';
 import { actorKinds, approves, previewSubject } from './kinds.ts';
 import { actionsHeld } from './me-rights.ts';
-import { identityOptions } from './options.ts';
+import { knownRoles } from './options.ts';
 import { endSessions } from './staff-sign-in.ts';
 
 /** There is always at least one active Owner. */
@@ -212,8 +212,8 @@ export async function updateMe(
   await internalAdapter.updateUser(ctx.actor.id, set);
 }
 
-/** The roles an operator can have here: the core Owner and the product's. */
-export const availableRoles = (ctx: Ctx) => ['owner', ...identityOptions(ctx.app).roles];
+/** The roles an operator can have here: the core Owner, the product's and its packages'. */
+export const availableRoles = (ctx: Ctx) => knownRoles(ctx.app);
 
 export async function listOperators(ctx: Ctx) {
   const operators = await ctx.em.find(Operator, {}, { orderBy: { createdAt: 'asc' } });
@@ -239,9 +239,9 @@ export async function listOperators(ctx: Ctx) {
   return { items, passkeyCounts };
 }
 
-/** Only the core Owner role and the product's roles exist. */
+/** Only the core Owner role, the product's roles and its packages' exist. */
 function checkRoles(ctx: Ctx, roles: readonly string[]): void {
-  const known = new Set(['owner', ...identityOptions(ctx.app).roles]);
+  const known = new Set(knownRoles(ctx.app));
   const unknown = roles.filter((r) => !known.has(r));
   if (unknown.length)
     throw new AppError('validation_failed', { unknownRoles: unknown, roles: [...known] });

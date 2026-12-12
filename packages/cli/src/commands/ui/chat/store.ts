@@ -284,5 +284,8 @@ export function applyEvent(chat: Chat, event: ChatEvent): void {
     case 'done':
       if (event.session) chat.session = event.session;
       break;
+    case 'steps':
+      chat.steps = { done: Math.min(event.done, event.total), total: event.total };
+      break;
   }
 }

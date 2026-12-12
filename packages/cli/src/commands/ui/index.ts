@@ -19,6 +19,7 @@ import { installShutdown } from './chat/shutdown.ts';
 import { ChatEngine } from './chat/turn.ts';
 import { holds } from './chat/turn-owner.ts';
 import { type LocalCode, localCode } from './code.ts';
+import { contentRoutes } from './content-routes.ts';
 import { newToken } from './guard.ts';
 import { en } from './index.en.ts';
 import { es } from './index.es.ts';
@@ -131,7 +132,12 @@ export async function ui(options: UiOptions): Promise<void> {
     runner,
     plan: () => plan,
     refreshPlan,
-    routes: [...routes, ...chatRoutes(chats), ...freshRoutes(fresh, root, chats)],
+    routes: [
+      ...routes,
+      ...chatRoutes(chats),
+      ...freshRoutes(fresh, root, chats),
+      ...contentRoutes(root),
+    ],
     onFullSnapshot: (source, report) => void fresh.afterSnapshot(source, report),
   });
   await openStudio(server, port, token, code, options, locale);

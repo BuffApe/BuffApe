@@ -1,9 +1,10 @@
 import type { Upload } from '@buffcore/contracts/uploads';
-import { migrateDown, migrateUp, uuidv7 } from '@buffcore/db';
+import { diffSql, migrateDown, migrateUp, uuidv7 } from '@buffcore/db';
 import type { PrivacyExport, RetentionDays } from '@buffcore/server';
-import { drainJobs, type TestApp } from '@buffcore/server/testing';
+import { actAs, drainJobs, type TestApp } from '@buffcore/server/testing';
 import { createStorage } from '@buffcore/storage';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { MINIMAL } from '../identity/seeds.ts';
 import { onRetention } from '../privacy/index.ts';
 import { deleteAccount, deleteProfile, exportParts } from '../shared/test/privacy.ts';
 import { originalKey, processedKey } from './files.ts';
@@ -14,6 +15,7 @@ import {
   mia,
   OTHER,
   otherMember,
+  owner,
   second,
   tablet,
   type UploadsTest,
@@ -147,14 +149,62 @@ describe('uploads and privacy', () => {
     expect(await ids()).toEqual([elsewhere.id]);
   });
 
+  it('keeps files the product owns through an account’s deletion, forgetting who uploaded them', async () => {
+    const writer = '01928c6e-0000-7000-8000-0000000000e8';
+    const shared = (
+      await u.upload('shared', 'shared', {
+        ...actAs({ kind: 'operator', id: writer, roles: ['writer'], accountIds: [ACCOUNT] }),
+        ...png,
+      })
+    ).json() as Upload;
+    const byOwner = (await u.upload('shared', 'owner', { ...owner, ...png })).json() as Upload;
+    await drainJobs(t.app);
+    const anonymousId = uuidv7();
+    const answers = await t.app.orm.em.transactional((em) =>
+      deleteAccount({ ...t.app.ctx(), em }, { accountId: ACCOUNT, userIds: [writer], anonymousId }),
+    );
+    expect(answers.flatMap((a) => a?.storageKeys ?? [])).not.toContain(processedKey(shared.id));
+    const rows = await sql<{ id: string; uploaded_by: string }>(
+      'select id, uploaded_by from uploads where account_id is null order by id',
+    );
+    expect(rows).toEqual(
+      [
+        { id: shared.id, uploaded_by: anonymousId },
+        { id: byOwner.id, uploaded_by: MINIMAL.owner.id },
+      ].sort((a, b) => a.id.localeCompare(b.id)),
+    );
+    expect(await stored(processedKey(shared.id))).toBe('redacted:shared');
+  });
+
   it('migrates down and up again', async () => {
     const em = t.app.orm.em.fork();
     const sets = t.app.migrationSets();
     const tables = async () =>
       (await em.execute("select 1 from pg_tables where tablename = 'uploads'")).length;
+    const bytes = async () =>
+      (
+        await em.execute(
+          "select 1 from information_schema.columns where table_name = 'uploads' and column_name = 'bytes'",
+        )
+      ).length;
+    // The product's own uploads keep it from going down until they go.
+    await em.execute(
+      `insert into uploads (id, account_id, kind, status, type, created_at, delete_after)
+       values (?, null, 'shared', 'ready', 'image/png', now(), now())`,
+      [uuidv7()],
+    );
+    await expect(migrateDown(em, sets)).rejects.toThrow(/Delete the uploads the product owns/);
+    await em.execute('delete from uploads where account_id is null');
+    expect(await migrateDown(em, sets)).toBe('uploads/0002-product-uploads');
+    expect(await bytes()).toBe(0);
     expect(await migrateDown(em, sets)).toBe('uploads/0001-init');
     expect(await tables()).toBe(0);
-    expect(await migrateUp(em, sets)).toEqual(['uploads/0001-init']);
+    expect(await migrateUp(em, sets)).toEqual([
+      'uploads/0001-init',
+      'uploads/0002-product-uploads',
+    ]);
     expect(await tables()).toBe(1);
+    expect(await bytes()).toBe(1);
+    expect((await diffSql(t.app.orm)).up).not.toMatch(/"uploads"/);
   });
 });

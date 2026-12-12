@@ -40,6 +40,8 @@
   "admin.themes.warm": "温暖",
   "admin.themes.bold": "醒目",
   "admin.roles.owner": "所有者",
+  "admin.roles.writer": "撰稿人",
+  "admin.roles.editor": "编辑",
   "admin.platforms.web": "Web",
   "admin.platforms.ios": "iOS",
   "admin.platforms.android": "Android",

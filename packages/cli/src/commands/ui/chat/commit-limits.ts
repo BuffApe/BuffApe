@@ -22,6 +22,11 @@ export interface Turn {
   level: string;
   /** The product's root folder, when the hook was told it. */
   root?: string;
+  /**
+   * Autopilot with Never ask: a download is no limit there, so the reading goes on past it and a
+   * download word can never stand in for the rest of the command (never-ask.ts).
+   */
+  neverAsk?: boolean;
 }
 
 const DESIGN = new Set(['design', 'validation']);

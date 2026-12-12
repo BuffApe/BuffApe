@@ -15,6 +15,13 @@ export const itemExists = new AppError({
   messageKey: 'content.errors.itemExists',
 });
 
+/** Deleting an item while one of its versions is in a set still open (drafting, QA or review). */
+export const itemInSet = new AppError({
+  code: 'item_in_set',
+  status: 409,
+  messageKey: 'content.errors.itemInSet',
+});
+
 export const setEmpty = new AppError({
   code: 'set_empty',
   status: 409,
@@ -37,6 +44,13 @@ export const sourceNotLive = new AppError({
   code: 'source_not_live',
   status: 409,
   messageKey: 'content.errors.sourceNotLive',
+});
+
+/** Taking an item down needs a live version. */
+export const itemNotLive = new AppError({
+  code: 'not_live',
+  status: 409,
+  messageKey: 'content.errors.notLive',
 });
 
 /** A preview token that is unknown or past its 15 minutes. */

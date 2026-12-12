@@ -7,6 +7,7 @@ import { afterAll, describe, expect, it, vi } from 'vitest';
 import { intakeWarningText } from './commands/intake-text.ts';
 import { apeJson, COMMAND_TOOLS } from './commands/mcp-commands.ts';
 import { archiveArgs, DOCKERFILE, type Local } from './commands/server/build.ts';
+import { consolePaths } from './commands/server/caddyfile.ts';
 import { deploy, imagePlan, workspaceOf } from './commands/server/deploy.ts';
 import { checkDeploy } from './commands/server/deploy-chain.ts';
 import { progressOutput } from './commands/server/deploy-output.ts';
@@ -25,6 +26,7 @@ import { verifyBeforeShip } from './commands/server/deploy-verify.ts';
 import { intakeWarnings } from './commands/server/deploy-warnings.ts';
 import { composeFile, hardeningMark, otherProducts } from './commands/server/files.ts';
 import { dockerfile } from './commands/server/image.ts';
+import { consoleParts } from './commands/server/pages.ts';
 import { SCRIPT_COMMAND, setupScript } from './commands/server/script.ts';
 import { StepFailed, here as shellHere } from './commands/server/ssh.ts';
 import { findRoot } from './project.ts';
@@ -78,6 +80,8 @@ const state: ServerState = {
   web: true,
 };
 const playground = () => imagePlan(root, workspace, { name: 'playground', commit: SHA });
+/** The playground's site answers its root: its server's Caddyfile names the console's paths. */
+const playgroundConsole = consolePaths(await consoleParts(root));
 
 describe('deploy warning transport', () => {
   it('documents both warning forms and keeps one consistent FU8 release entry', () => {
@@ -264,7 +268,7 @@ function stubbed(
     },
   };
   const said = (running: string) =>
-    `${answer(running)}${server.services ? `services=${server.services}\nhardening=${hardeningMark(undefined)}\n` : ''}${server.commit ? `commit=${server.commit}\n` : ''}`;
+    `${answer(running)}${product === root ? `console=${playgroundConsole}\n` : ''}${server.services ? `services=${server.services}\nhardening=${hardeningMark(undefined)}\n` : ''}${server.commit ? `commit=${server.commit}\n` : ''}`;
   const deps = {
     root: product,
     local: here,
@@ -535,9 +539,9 @@ describe('the server', () => {
       scripts
         .join('\n')
         .match(
-          /^\s*(?:if !? ?(?:check_output=\$\()?)?(?:timeout \S+ \S+ )?docker compose (?:exec|run)[^\n)]*/gm,
+          /^\s*(?:if !? ?(?:(?:check|blocks)_output=\$\()?)?(?:timeout \S+ \S+ )?docker compose (?:exec|run)[^\n)]*/gm,
         ) ?? [];
-    expect(reading).toHaveLength(8);
+    expect(reading).toHaveLength(9);
     // Each reads nothing, or the running release's reads (the migration check).
     for (const command of reading) expect(command).toMatch(/<\/dev\/null|<"\$reads"/);
   });
@@ -855,6 +859,12 @@ describe('ape deploy', () => {
     expect(lint).not.toHaveBeenCalled();
   });
 
+  it("sends the owner's --accept-newer-content to the server's check of published content", async () => {
+    const { sent, deps } = stubbed({ running: '' });
+    await deploy('ape@192.0.2.10', { identity: 'made-up-key', acceptNewerContent: true }, deps);
+    expect(sent[3]?.input).toContain('ape publish check --accept-newer-content </dev/null');
+  });
+
   it('builds from the commit under its own tag, loads it, then runs the steps; the first says how to add an Owner', async () => {
     const { sent, built, log, image, deps } = stubbed({ running: '' });
     const result = await deploy('ape@192.0.2.10', { identity: 'made-up-key' }, deps);
@@ -939,6 +949,10 @@ describe('ape deploy', () => {
     expect(rolledBack.error).toMatch(/previous image runs again/);
     expect((await ended(SCRIPT_EXIT.busy)).result).toBe('refused');
     expect((await ended(SCRIPT_EXIT.notApproved)).result).toBe('refused');
+    expect(await ended(SCRIPT_EXIT.blocksRefused)).toMatchObject({
+      result: 'refused',
+      error: expect.stringMatching(/would break with the new release/),
+    });
     expect(await ended(SCRIPT_EXIT.devTooling)).toMatchObject({
       result: 'refused',
       error: expect.stringMatching(/holds a coding agent or development tooling/),
@@ -1015,7 +1029,7 @@ describe('ape deploy', () => {
       ...deps,
       read: () => async (command: string, input: string) => {
         sent.push({ command, input });
-        return answer().replace('web=yes\n', '');
+        return `${answer().replace('web=yes\n', '')}console=${playgroundConsole}\n`;
       },
     };
     const result = await deploy('ape@192.0.2.10', { identity: 'made-up-key' }, old);

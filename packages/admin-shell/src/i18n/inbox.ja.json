@@ -13,6 +13,7 @@
   "admin.inbox.kind": "種類",
   "admin.inbox.kindAll": "すべての種類",
   "admin.inbox.kinds.set_review": "セットのレビュー",
+  "admin.inbox.kinds.publish_request": "公開リクエスト",
   "admin.inbox.resolutions.published": "公開",
   "admin.inbox.resolutions.sent_back": "差し戻し",
   "admin.inbox.priority.high": "高",

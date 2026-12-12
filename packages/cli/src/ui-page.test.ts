@@ -1,6 +1,7 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { workbenchApi } from '@buffcore/contracts/workbench';
 import type { Browser, Page } from 'playwright-core';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { runningCli } from './bundled.ts';
@@ -30,6 +31,12 @@ async function serveStudio(page: Page, script: string, hostLocale?: string) {
       return route.fulfill({
         contentType: 'font/woff2',
         body: readFileSync(join(runningCli(), 'assets', 'fonts', path.slice('/fonts/'.length))),
+      });
+    // So is the top bar's mark, like the real server's (brand-mark.ts).
+    if (path === workbenchApi.mark)
+      return route.fulfill({
+        contentType: 'image/png',
+        body: readFileSync(join(runningCli(), 'assets', 'brand', 'ape-mark.png')),
       });
     reads.push(path);
     expect(route.request().headers()['x-ape-token']).toBe('test-token');

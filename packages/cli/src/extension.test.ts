@@ -181,6 +181,74 @@ describe('ape add', { timeout: 30_000 }, () => {
     expect(calls.migrations).toBe(2);
   });
 
+  it("writes the product's root for a package that answers it, and removes it with the package", async () => {
+    const root = product();
+    const config = join(root, 'buffcore.config.ts');
+    const pages = [{ path: '/' }, { path: '/*' }];
+    const dir = extension('@acme/box', { pages }, inside(root));
+    const { steps } = fakeSteps();
+    const options = { yes: true, migrate: false };
+    await add(dir, options, steps, root);
+    expect(read(config)).toContain(
+      "  // The package that answers the product's root (/); the admin console opens at /app (ape add).\n  root: 'box',\n});",
+    );
+    await remove('box', options, steps, root);
+    expect(read(config)).toBe(CONFIG);
+  });
+
+  it('leaves the root as it was when adding its package again fails', async () => {
+    const root = product();
+    const config = join(root, 'buffcore.config.ts');
+    const places = [{ host: 'api.box.example', who: 'Box service', fields: ['email'] }];
+    const extension_ = { reads: ['content'], hosts: ['api.box.example'], places };
+    const pages = [{ path: '/' }, { path: '/*' }];
+    const dir = extension('@acme/box', { pages, extension: extension_ }, inside(root));
+    const { steps } = fakeSteps();
+    const options = { yes: true, migrate: false };
+    await add(dir, options, steps, root);
+    const added = read(config);
+    expect(added).toContain("root: 'box',");
+    // The second time, asking about the places fails after the grants are written.
+    const log = steps.log;
+    steps.log = (line) => {
+      if (line.includes('Flags cannot approve them')) throw new Error('made-up failure');
+      log(line);
+    };
+    await expect(add(dir, options, steps, root)).rejects.toThrow('made-up failure');
+    expect(read(config)).toBe(added);
+  });
+
+  it('refuses to remove anything while root is not a plain string', async () => {
+    const root = product();
+    const config = join(root, 'buffcore.config.ts');
+    const dir = extension('@acme/box', {}, inside(root));
+    const { steps } = fakeSteps();
+    const options = { yes: true, migrate: false };
+    await add(dir, options, steps, root);
+    const text = read(config).replace('features: [],', 'features: [],\n  root: chooseRoot(),');
+    write(config, text);
+    const generated = join(root, 'apps', 'api', 'src', 'extensions.gen.ts');
+    const before = read(generated);
+    await expect(remove('box', options, steps, root)).rejects.toThrow(
+      'buffcore.config.ts: root must be a plain string',
+    );
+    expect(read(config)).toBe(text);
+    expect(read(generated)).toBe(before);
+  });
+
+  it('refuses a package at the root while the product names another', async () => {
+    const root = product();
+    const config = join(root, 'buffcore.config.ts');
+    const text = CONFIG.replace('features: [],', "features: [],\n  root: 'shop',");
+    write(config, text);
+    const dir = extension('@acme/box', { pages: [{ path: '/*' }] }, inside(root));
+    const { steps } = fakeSteps();
+    await expect(add(dir, { yes: true, migrate: false }, steps, root)).rejects.toThrow(
+      '"shop" answers the product\'s root already (root in buffcore.config.ts): remove it first.',
+    );
+    expect(read(config)).toBe(text);
+  });
+
   it('skips migration for both commands when given --no-migrate', async () => {
     const root = product();
     const dir = extension('@acme/box', {}, inside(root));

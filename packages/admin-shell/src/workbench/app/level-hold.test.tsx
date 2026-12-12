@@ -1,12 +1,12 @@
-import { act, fireEvent, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { levelHarness } from './test/level-harness.tsx';
 import { levelServer } from './test/level-server.ts';
 
-// The level sheet and its chip hold what the last read said while the page sets a read aside (a
+// The level sheet and its pill hold what the last read said while the page sets a read aside (a
 // save of Never ask, a return to the page); only a read that really failed shows "not confirmed".
 describe('the levels the page holds while it checks', () => {
-  const { t, mount, openSheet, row, bar } = levelHarness('en');
+  const { t, mount, openSheet, row, bar, barName } = levelHarness('en');
   const auto = t('studio.level.level.auto');
   const never = t('studio.level.neverAsk.label');
   afterEach(() => {
@@ -53,10 +53,12 @@ describe('the levels the page holds while it checks', () => {
     );
     await act(async () => answer());
     await waitFor(() => expect(server.neverAsk).toBe(true));
-    await waitFor(() =>
-      expect(bar()).toContain(
-        t('studio.level.neverAsk.chip', { level: t('studio.frame.level.auto') }),
-      ),
+    // Reads that began after the save was answered hold Never ask: the switch is still on once a
+    // second one is answered, so the first is drawn.
+    const before = server.served;
+    await waitFor(() => expect(server.served).toBeGreaterThan(before + 1), { timeout: 3000 });
+    expect(within(dialog).getByRole('switch', { name: never }).getAttribute('aria-checked')).toBe(
+      'true',
     );
     await act(async () => new Promise((resolve) => setTimeout(resolve, 200)));
     watch.stop();
@@ -95,6 +97,14 @@ describe('the levels the page holds while it checks', () => {
     await waitFor(() => expect(row(dialog, 'committed')).toBe(t('studio.level.unknown')));
     expect(row(dialog, 'proposed')).toBe(t('studio.level.unknown'));
     expect(bar()).toContain(t('studio.level.unknown'));
+    // The pill's menu says so in plain words, with a way to read again, and marks nothing on.
+    fireEvent.keyDown(dialog, { key: 'Escape' });
+    fireEvent.click(screen.getByRole('button', { name: barName }));
+    const menu = screen.getByRole('dialog', { name: t('studio.level.choices') });
+    expect(within(menu).getByText(t('studio.level.menu.unread'))).toBeTruthy();
+    expect(within(menu).getByRole('button', { name: t('studio.level.menu.reload') })).toBeTruthy();
+    expect(within(menu).queryByText(t('studio.level.menu.now'))).toBeNull();
+    expect(menu.querySelectorAll('[aria-pressed="true"]')).toHaveLength(0);
   });
 
   it('Never ask saves like a level: Saving… with the switch held, then each press lands in turn', async () => {

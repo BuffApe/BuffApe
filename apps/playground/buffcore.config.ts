@@ -48,7 +48,11 @@ export default defineProduct({
     waitlist: { package: '@buffcore/waitlist', reads: ['contact'], hosts: [] },
     payments: { package: '@buffcore/payments', reads: ['contact'], hosts: ['api.stripe.com'] },
     affiliates: { package: '@buffcore/affiliates', reads: ['contact'], hosts: [] },
+    publish: { package: '@buffcore/publish', reads: [], hosts: [], uploads: ['content_media'] },
+    site: { package: '@buffcore/site', reads: [], hosts: [] },
   },
+  // The package that answers the product's root (/); the admin console opens at /app (ape add).
+  root: 'site',
   // BuffCore's limits for coding agents, for the whole repository: what they may not
   // read, what a person approves at merge (the checks AGENTS.md section 4 names), and who.
   // `pnpm ape agents write` writes their container and settings from it.

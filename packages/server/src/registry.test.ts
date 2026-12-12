@@ -41,6 +41,21 @@ describe('a registry', () => {
     );
   });
 
+  it('stops the start on an entry naming one no package added, once every entry is merged', () => {
+    const shades = registry<{ of: string }>('paint.shades', {
+      checkComposed: (shade, _key, all) =>
+        all.get('paint.colors')?.has(shade.of) ? undefined : `no package adds "${shade.of}"`,
+    });
+    // The shade comes before the color it names: the check waits for every package's entries.
+    const light = m('light', { contributes: [shades.add({ pale: { of: 'blue' } })] });
+    const sky = m('sky', { contributes: [colors.add({ blue: { hex: '#0000ff' } })] });
+    expect(shades.entries(appOf([m('paint'), light, sky])).get('pale')).toEqual({ of: 'blue' });
+    const dark = m('dark', { contributes: [shades.add({ deep: { of: 'red' } })] });
+    expect(() => appOf([m('paint'), sky, dark])).toThrow(
+      '"paint" refuses "deep" in "paint.shades" from "dark": no package adds "red".',
+    );
+  });
+
   it("skips a contribution to a package that isn't composed, and says so", () => {
     const app = appOf([m('sky', { contributes: [colors.add({ blue: { hex: 'no check' } })] })]);
     expect(colors.entries(app).size).toBe(0);

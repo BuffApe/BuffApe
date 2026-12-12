@@ -15,6 +15,7 @@ const icons: Record<NonNullable<PanelMessage['tool']>['verb'], IconName> = {
   edit: 'pencil',
   write: 'pencil',
   search: 'search',
+  fetch: 'globe',
   ran: 'wrench',
   other: 'wrench',
 };

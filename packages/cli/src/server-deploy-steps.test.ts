@@ -55,6 +55,7 @@ case "$1 $2" in
         if [ -f /fake/clash ]; then cat /fake/clash >&2; exit 1; fi
         if [ -f /fake/unsafe ]; then exit ${MIGRATE_REFUSED}; fi; [ ! -f /fake/check-crashes ] ;;
       *migrate*) [ ! -f /fake/migrate-fails ] ;;
+      *"publish check"*) if [ -f /fake/blocks-refused ]; then echo 'Refused: 1 record version(s) would break' >&2; exit 2; fi ;;
     esac ;;
   "compose up") touch /fake/running; echo "up with $(id_of shop)" >> /fake/log ;;
   "compose rm") rm -f /fake/running ;;
@@ -141,6 +142,7 @@ describe('the deploy script, run with Docker faked', { timeout: 120_000 }, () =>
       'docker compose run --rm -T ape migrate check --reads -',
       'reads {"reads":{"notes":["id","body"]}}',
       'docker compose run --rm -T ape migrate',
+      'docker compose run --rm -T ape publish check',
       'docker create shop:new true',
       expect.stringMatching(/^docker cp made-up-container:\/console\/\. /),
       expect.stringMatching(/^docker cp made-up-container:\/web\/\. /),
@@ -380,6 +382,34 @@ bash /fake/state.sh`;
     expect(log.slice(-2)).toEqual(['docker tag shop:previous shop', 'docker image rm shop:new']);
   });
 
+  it('checks published content after migrating and before the switch; a refusal restarts nothing', () => {
+    const at = (text: string) => ssh.indexOf(text);
+    expect(at('ape migrate </dev/null')).toBeLessThan(at('ape publish check'));
+    expect(at('ape publish check')).toBeLessThan(at('files_from "$new"'));
+    expect(at('ape publish check')).toBeLessThan(at('docker compose up -d'));
+    // The owner's --accept-newer-content reaches the check; without it, nothing is accepted.
+    expect(ssh).not.toContain('--accept-newer-content');
+    const accepting = deployScript(
+      'shop',
+      state,
+      { ref: 'shop:new', untag: true, acceptNewerContent: true },
+      0,
+    );
+    expect(accepting).toContain('ape publish check --accept-newer-content </dev/null');
+    // The check only reads: nothing to put back on any later way out.
+    expect(ssh).not.toMatch(/publish restore|blocks_unwind|--write/);
+    // Refused: the image goes back and nothing restarts, so the running release keeps serving.
+    const refused = run(ssh, `${running}; touch /fake/blocks-refused`);
+    expect(refused.code).toBe(SCRIPT_EXIT.blocksRefused);
+    expect(refused.log.some((line) => line.startsWith('docker compose up'))).toBe(false);
+    expect(refused.log.slice(-3)).toEqual([
+      'docker compose run --rm -T ape publish check',
+      'docker tag shop:previous shop',
+      'docker image rm shop:new',
+    ]);
+    expect(refused.out).toContain('Refused: 1 record version(s) would break');
+  });
+
   it("keeps, promotes and untags each built container's image with the product's, and goes back with it", () => {
     const built = deployScript(
       'shop',
@@ -405,6 +435,7 @@ bash /fake/state.sh`;
       'docker compose run --rm -T ape migrate check --reads -',
       'reads {"reads":{"notes":["id","body"]}}',
       'docker compose run --rm -T ape migrate',
+      'docker compose run --rm -T ape publish check',
       'docker tag shop-counter:new shop-counter',
       'docker compose up -d --wait --wait-timeout 300 --remove-orphans',
       'up with sha256:new',

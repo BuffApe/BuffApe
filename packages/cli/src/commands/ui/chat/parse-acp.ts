@@ -43,7 +43,7 @@ function read(line: string): Record<string, unknown> | null {
   }
 }
 
-const VERBS = ['read', 'edit', 'write', 'search', 'ran', 'other'] as const;
+const VERBS = ['read', 'edit', 'write', 'search', 'ran', 'fetch', 'other'] as const;
 type Verb = (typeof VERBS)[number];
 
 function toolEvent(value: unknown): ChatEvent[] {
@@ -65,6 +65,16 @@ function toolEvent(value: unknown): ChatEvent[] {
   ];
 }
 
+/** A plan's counts as the chat's steps, when they are whole numbers that make sense. */
+function stepsEvent(steps: Record<string, unknown>): ChatEvent[] {
+  const { done, total } = steps;
+  if (!Number.isSafeInteger(done) || !Number.isSafeInteger(total)) return [];
+  const [finished, all] = [done as number, total as number];
+  return all > 0 && finished >= 0 && finished <= all
+    ? [{ kind: 'steps', done: finished, total: all }]
+    : [];
+}
+
 /** One bridge line's chat events. */
 export function parseAcpLine(line: string): ChatEvent[] {
   const value = read(line);
@@ -72,6 +82,8 @@ export function parseAcpLine(line: string): ChatEvent[] {
   if (typeof value.text === 'string') return value.text ? [{ kind: 'text', text: value.text }] : [];
   if ('tool' in value) return toolEvent(value.tool);
   if (typeof value.file === 'string') return [{ kind: 'file', path: value.file }];
+  const steps = record(value.steps);
+  if (steps) return stepsEvent(steps);
   if (typeof value.refused === 'string') return [{ kind: 'refused', id: value.refused }];
   if (isAcpCode(value.fail))
     return [

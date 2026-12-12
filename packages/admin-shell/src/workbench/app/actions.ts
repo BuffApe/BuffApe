@@ -21,6 +21,7 @@ import {
   workbenchApi,
 } from '@buffcore/contracts/workbench';
 import { z } from 'zod';
+import type { ContentActions } from '../studio/content/types.ts';
 import { readBytes } from '../studio/loop/icon-check.ts';
 import type { StudioPage } from '../studio/types.ts';
 import type { ServerForm } from '../types.ts';
@@ -112,6 +113,8 @@ export interface StudioActions {
   fresh?: FreshActions;
   /** The start page's files in plan/sources/, before any chat (start-sources.ts). */
   startSources?: StartSourcesApi;
+  /** The Content place's reads and adds (`studio/content/`). */
+  content?: ContentActions;
   /** The agent's first read of brought files, from the brief's chat (first-read.ts). */
   firstRead?: FirstRead;
   save: (

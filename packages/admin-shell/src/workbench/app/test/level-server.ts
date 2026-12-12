@@ -37,6 +37,8 @@ export function levelServer(
     saving: null as Promise<void> | null,
     /** Saves are refused as busy, as when another save holds the lock: nothing changes. */
     busy: false,
+    /** Reads answered so far, to wait for a read that began after a save was answered. */
+    served: 0,
     reset(level: Level) {
       server.committed = level;
     },
@@ -109,6 +111,7 @@ export function levelServer(
     server.stall = null;
     if (hold) await hold;
     if (server.delay) await new Promise((done) => setTimeout(done, server.delay));
+    server.served++;
     return Response.json(state);
   });
   return Object.assign(server, { fetch: fetch as typeof globalThis.fetch, calls: fetch });

@@ -1,0 +1,23 @@
+export default {
+  'blog.title': 'Blog',
+  'blog.all': 'Tous',
+  'blog.allPosts': 'Tous les articles',
+  'blog.topics': 'Sujets',
+  'blog.pages': 'Plus d’articles',
+  'blog.newer': 'Articles plus récents',
+  'blog.older': 'Articles plus anciens',
+  'blog.page': 'Page {page} sur {pages}',
+  'blog.pageTitle': '{title}, page {page}',
+  'blog.empty': 'Aucun article pour le moment.',
+  'blog.minutes': '{minutes, plural, one {# min de lecture} other {# min de lecture}}',
+  'blog.author.posts': '{count, plural, one {# article} other {# articles}}',
+  'blog.newerPost': 'Article plus récent',
+  'blog.olderPost': 'Article suivant',
+  'blog.morePosts': 'Autres articles',
+  'blog.rss.link': 'Flux RSS',
+  'blog.rss.title': 'Le blog de {name}',
+  'blog.rss.description': 'Les derniers articles de {name}.',
+  'blog.templates.post': 'Article de blog',
+  'blog.errors.pathTaken':
+    'Le blog utilise cette adresse pour ses propres pages. Choisissez un autre chemin.',
+};

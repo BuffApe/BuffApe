@@ -23,7 +23,9 @@ export const en = {
   'chat.asks':
     'In this step a command outside the list is not refused outright: the turn pauses and the person answers Allow or not, then you hear the outcome. Run each command alone, without pipes, &&, ; or redirects: their output is short.',
   'chat.limits':
-    'At every level, some calls are always refused: reading folders of sign-ins or keys, deploying, production settings files and git push; a network download waits for the person. A refusal names the part refused.',
+    'At every level, some calls are always refused: reading folders of sign-ins or keys, deploying, production settings files and git push; a network download waits for the person. A refusal names the part refused. To run a script, write it to a file and run the file; never pipe a script into a shell or interpreter.',
+  'chat.limitsNeverAsk':
+    'Some calls are always refused: reading folders of sign-ins or keys, deploying, production settings files and git push. A download from the shell is refused too: read web pages with your web tool, and try the product’s own server through its tests or a script file. A refusal names the part refused. Nothing here waits for the person: a call runs or is refused. To run a script, write it to a file and run the file.',
   'chat.linkedPackages':
     "BuffCore's packages are linked from {folder}; read them there by that path because reads through node_modules/@buffcore/ are refused; you may read them but must not change them.",
   'chat.planningUnavailable': "{agent} can't take planning turns here yet; Claude Code can.",

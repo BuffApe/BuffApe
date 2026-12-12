@@ -1,47 +1,10 @@
-import { useLocale, useT } from '@buffcore/i18n/react';
+import { useT } from '@buffcore/i18n/react';
 import { Banner } from '../../../components/Banner.tsx';
 import { Button } from '../../../components/Button.tsx';
 import { Icon } from '../../../components/Icon.tsx';
 import { bodyText, monoText } from '../../../components/styles.ts';
 import { QueuedChanges } from '../marks/QueuedChanges.tsx';
 import type { TurnControls } from './panelControls.ts';
-import { turnTime } from './panelLines.ts';
-
-export function WorkingBar({ turn }: { turn: TurnControls }) {
-  const t = useT();
-  const { locale } = useLocale();
-  return (
-    <li
-      role="status"
-      style={{
-        position: 'sticky',
-        insetBlockEnd: 0,
-        display: 'flex',
-        alignItems: 'center',
-        gap: 'var(--space-2)',
-        padding: 'var(--space-2) var(--space-3)',
-        background: 'var(--surface-page)',
-        border: 'var(--border-width-hairline) solid var(--border-hairline)',
-        borderRadius: 'var(--radius-panel)',
-      }}
-    >
-      <Icon name="loader-circle" size="var(--icon-sm)" />
-      <span style={{ ...bodyText, flex: 1, minInlineSize: 0, overflowWrap: 'anywhere' }}>
-        {t('studio.frame.turn.workingFor', { time: turnTime(turn.seconds ?? 0, locale) })}
-      </span>
-      <Button
-        size="sm"
-        style={{ flexShrink: 0 }}
-        variant="secondary"
-        aria-label={t('studio.frame.turn.stopLabel')}
-        disabled={turn.stopping || !turn.onStop}
-        onClick={() => turn.onStop?.()}
-      >
-        {t('studio.frame.turn.stop')}
-      </Button>
-    </li>
-  );
-}
 
 export const folderButtonStyle = {
   whiteSpace: 'normal',

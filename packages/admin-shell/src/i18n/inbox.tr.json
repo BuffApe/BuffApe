@@ -13,6 +13,7 @@
   "admin.inbox.kind": "Tür",
   "admin.inbox.kindAll": "Tüm türler",
   "admin.inbox.kinds.set_review": "Küme incelemesi",
+  "admin.inbox.kinds.publish_request": "Yayın isteği",
   "admin.inbox.resolutions.published": "yayımlandı",
   "admin.inbox.resolutions.sent_back": "geri gönderildi",
   "admin.inbox.priority.high": "Yüksek",

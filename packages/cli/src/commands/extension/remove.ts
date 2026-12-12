@@ -6,7 +6,7 @@ import { importsOf } from '../boundaries.ts';
 import { repoRoot } from '../link.ts';
 import { readEditConfig } from './config-text.ts';
 import { writeGenerated } from './generate.ts';
-import { writeGrants } from './grants.ts';
+import { rootOf, writeGrants, writeRoot } from './grants.ts';
 import { migrateAfterEdit, realSteps, type Steps } from './steps.ts';
 import { setDependency, surfacesOf } from './surfaces.ts';
 
@@ -58,6 +58,8 @@ export async function remove(
       `No extension "${which}" is granted in buffcore.config.ts (granted: ${granted}).`,
     );
   }
+  // A `root` that isn't a plain string stops here, before anything is written.
+  rootOf(readFileSync(join(root, 'buffcore.config.ts'), 'utf8'));
   const surfaces = surfacesOf(root);
   await writeGenerated(root, surfaces, grants, true);
   const { held, reverted } = await steps.tables(
@@ -74,6 +76,8 @@ export async function remove(
 
   delete grants[key];
   await writeGrants(root, grants);
+  // The root goes with the package that answered it: the admin console opens at `/` again.
+  await writeRoot(root, key, false);
   const written = await writeGenerated(root, surfaces, grants);
   let changed = false;
   for (const surface of [surfaces.api, surfaces.admin, surfaces.app]) {

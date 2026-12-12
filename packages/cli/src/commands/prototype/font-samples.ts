@@ -6,11 +6,19 @@ export type FontSample = {
   text: string;
   ignored: number;
   loaded: boolean;
+  /** Bundled script fallbacks the element's stack names, for text in their script. */
+  accepts: string[];
 };
-type Options = { families: string[]; limit: number; deadline: number };
+type Options = {
+  families: string[];
+  /** The theme's script fallbacks, `[script, family]`. */
+  fallbacks: [string, string][];
+  limit: number;
+  deadline: number;
+};
 
 /** Runs in Chromium. Keep the first visible element for each stack, weight, style and mono role. */
-export function fontSamples({ families, limit, deadline }: Options) {
+export function fontSamples({ families, fallbacks, limit, deadline }: Options) {
   const end = performance.now() + (deadline - Date.now());
   const withinBudget = () => performance.now() < end;
   if (!withinBudget()) return { samples: [], frames: [] };
@@ -55,6 +63,34 @@ export function fontSamples({ families, limit, deadline }: Options) {
       .filter((face) => face.status === 'loaded')
       .map((face) => face.family.toLowerCase()),
   );
+  const bundled = new Set(
+    [...document.fonts]
+      .filter((face) => face.status === 'loaded')
+      .map((face) => face.family.replace(/^(["'])(.*)\1$/, '$2').toLowerCase()),
+  );
+  const writing: Record<string, RegExp> = {
+    latin: /\p{Script=Latin}/u,
+    ethiopic: /\p{Script=Ethiopic}/u,
+    chinese: /\p{Script=Han}/u,
+    korean: /\p{Script=Hangul}/u,
+    japanese: /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u,
+    arabic: /\p{Script=Arabic}/u,
+  };
+  const stackFamilies = (stack: string) =>
+    [...stack.matchAll(/\s*(?:"((?:\\.|[^"\\])*)"|([^,]+))\s*(?:,|$)/g)].map((m) =>
+      (m[1]?.replace(/\\(["\\])/g, '$1') ?? m[2]?.trim() ?? '').toLowerCase(),
+    );
+  // A fallback face is only right for text in its own script, and only when the product ships it.
+  const acceptedFallbacks = (stack: string, text: string) => {
+    const named = new Set(stackFamilies(stack).slice(1));
+    return fallbacks.flatMap(([script, family]) =>
+      named.has(family.toLowerCase()) &&
+      bundled.has(family.toLowerCase()) &&
+      writing[script]?.test(text)
+        ? [family]
+        : [],
+    );
+  };
   const seen = new Set<string>();
   const declared = new Map(families.map((family) => [family.toLowerCase(), family]));
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT);
@@ -84,6 +120,7 @@ export function fontSamples({ families, limit, deadline }: Options) {
       family: expected,
       text: prefix.trim().replace(/\s+/g, ' ').slice(0, 48),
       loaded: loaded.has(family.toLowerCase()),
+      accepts: acceptedFallbacks(stack, prefix),
       // Count the unsampled tail as fallback. Other children can also contribute unknown glyphs.
       ignored: element.childNodes.length > 1 ? Infinity : node.length - meaningful.length,
     });

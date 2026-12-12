@@ -1,6 +1,6 @@
 import type { Chat, StudioState } from '@buffcore/contracts/workbench';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { builtPanelLines } from '../../../../../../apps/playground/prototype/studio-agent-lines.ts';
 import { StudioDrawn } from '../../../../../../apps/playground/prototype/studio-drawn-view.tsx';
 import { ICON_PATHS } from '../../../components/icons.ts';
@@ -24,6 +24,9 @@ const renderPanel = (messages: readonly PanelMessage[], locale = 'en') =>
   );
 
 describe('the served agent panel lines', () => {
+  // These lines are the agent's calls: they show with Details open.
+  beforeEach(() => localStorage.setItem('ape.admin.studio.details', 'on'));
+  afterEach(() => localStorage.clear());
   it('renders Markdown in the agent bubble while preserving personal line breaks literally', () => {
     const { container } = renderPanel([
       { from: 'you', text: 'First line\n\n**keep my words**' },

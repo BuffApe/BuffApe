@@ -29,6 +29,16 @@ export const es: Record<keyof typeof en, string> = {
     'Este comando pasa a un shell o intérprete su script por la entrada estándar, que el estudio no puede leer: la persona debe permitirlo, y no lo hizo. Ejecuta el comando directamente.',
   'limits.unsure.expression':
     '`Invoke-Expression` (`iex`) ejecuta texto como comando, así que el estudio no pudo saber qué ejecuta: la persona debe permitirlo, y no lo hizo.',
+  'limits.never.mention':
+    'Este comando menciona `{mention}` y el estudio no pudo saber si lo ejecuta, así que no se ejecutó. Escribe el comando de forma que claramente no lo haga, o busca con tus herramientas de archivos.',
+  'limits.never.pattern':
+    'Este comando usa un patrón que podría llegar a `{mention}` y el estudio no pudo saberlo, así que no se ejecutó. Nombra los archivos que necesitas.',
+  'limits.never.unread':
+    'El estudio no pudo leer lo que ejecuta este comando (un script por la entrada estándar, un here-document sin final, `Invoke-Expression` o un comando demasiado largo o anidado para leerlo), así que no se ejecutó. Escribe el script en un archivo y ejecuta el archivo.',
+  'limits.never.download':
+    '`{part}` descarga de la red, y este producto omite las solicitudes de permiso, así que no se ejecutó: no se pregunta a nadie y el estudio no puede saber dónde guarda su archivo una descarga. Sigue de otra forma: lee una página web con tu herramienta web (WebFetch), prueba el servidor del producto con sus pruebas o con un archivo de script que escribas y ejecutes, y busca un archivo que necesites con tus herramientas de archivos.',
+  'limits.never.asked':
+    '`{parts}` espera el visto bueno de una persona, y este producto omite las solicitudes de permiso, así que no se ejecutó. Haz el trabajo de otra forma.',
   'limits.outside': '`{parts}` no está permitido aquí; ejecuta `{allowed}` solo.',
   'limits.refused': 'La persona no permitió `{parts}`. Haz el trabajo de otra forma, o pregúntale.',
   'limits.unreadable': 'El estudio no pudo leer esta llamada, así que no se ejecutó.',

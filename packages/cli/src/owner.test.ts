@@ -10,6 +10,7 @@ vi.mock('@buffcore/modules/identity', () => ({
 
 const { askPassword, ownerAdd } = await import('./commands/owner.ts');
 const { addOwner } = await import('@buffcore/modules/identity');
+const { consoleAddress } = await import('./commands/console-address.ts');
 
 /** A terminal: what is typed comes in; what the command writes is kept. */
 function terminal() {
@@ -57,7 +58,12 @@ describe('ape owner add: the password', () => {
 describe('ape owner add', () => {
   it('adds the Owner through identity, says where to sign in, and closes the app', async () => {
     const close = vi.fn();
-    const app = { ctx: () => ({}), env: { APE_ADMIN_URL: 'https://192.0.2.10' }, close };
+    const app = {
+      ctx: () => ({}),
+      env: { APE_ADMIN_URL: 'https://192.0.2.10' },
+      product: {},
+      close,
+    };
     const log: string[] = [];
     const password = vi.fn(async () => 'made-up-password');
     await ownerAdd(
@@ -76,5 +82,28 @@ describe('ape owner add', () => {
     );
     expect(log.join('\n')).not.toContain('made-up-password');
     expect(close).toHaveBeenCalled();
+  });
+
+  it("says to sign in at /app when a package answers the product's root", async () => {
+    const app = {
+      ctx: () => ({}),
+      env: { APE_ADMIN_URL: 'https://192.0.2.10/' },
+      product: { root: 'site' },
+      close: vi.fn(),
+    };
+    const log: string[] = [];
+    await ownerAdd(
+      'ada@example.test',
+      {},
+      {
+        root: '/product',
+        open: async () => app as never,
+        password: async () => 'made-up-password',
+        log: (l) => log.push(l),
+      },
+    );
+    expect(log.join('\n')).toContain('They sign in at https://192.0.2.10/app with');
+    expect(consoleAddress('http://127.0.0.1:4301', undefined)).toBe('http://127.0.0.1:4301');
+    expect(consoleAddress('http://127.0.0.1:4301', 'site')).toBe('http://127.0.0.1:4301/app');
   });
 });

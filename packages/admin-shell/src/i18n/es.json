@@ -40,6 +40,8 @@
   "admin.themes.warm": "Cálido",
   "admin.themes.bold": "Audaz",
   "admin.roles.owner": "Propietario",
+  "admin.roles.writer": "Redactor",
+  "admin.roles.editor": "Editor",
   "admin.platforms.web": "Web",
   "admin.platforms.ios": "iOS",
   "admin.platforms.android": "Android",

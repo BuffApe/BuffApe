@@ -241,6 +241,8 @@ describe.each(['en', 'es'])('%s: the real studio', (locale) => {
   const barName = new RegExp(`^${t('studio.level.choices')}`);
   const openSheet = async () => {
     fireEvent.click(await screen.findByRole('button', { name: barName }));
+    // The pill opens its menu; More options opens the full sheet.
+    fireEvent.click(screen.getByRole('button', { name: t('studio.level.menu.more') }));
     return screen.getByRole('dialog');
   };
   // The selected level is the pressed row; the levels in effect and saved are in Details.
@@ -338,6 +340,7 @@ describe.each(['en', 'es'])('%s: the real studio', (locale) => {
     expect(open.textContent).not.toContain(t('studio.frame.level.auto'));
     expect(door()).toHaveLength(0);
     fireEvent.click(open);
+    fireEvent.click(screen.getByRole('button', { name: t('studio.level.menu.more') }));
     const dialog = screen.getByRole('dialog');
     // The file says Autopilot, but nothing confirms it: nothing is selected, nothing is pressed.
     for (const kind of ['proposed', 'committed', 'effective'])

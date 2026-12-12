@@ -21,7 +21,7 @@
     "source": "the same, dark"
   },
   ".github/readme/hero-light.gif": {
-    "source": "the studio on a tutoring app from npm create @buffcore@0.8.48 -- --example: brief, plan (C-001), the look on three screens beside three made-up competitor sites (sample products, drawn by make-refs.cjs), prototype (journey Book a lesson, booked and confirmed; the look and v1 approved by a person), build (C-001 ready to code), release (example destination), light, over Dawn's sunrise; made with design/open-source/hero/ (sample data)"
+    "source": "the studio on a tutoring app from npm create @buffcore@0.8.53 -- --example: brief, plan (C-001), the look on three screens beside three made-up competitor sites (sample products, drawn by make-refs.cjs), prototype (journey Tuesday evening: book a lesson, booked and confirmed; the look and v2 approved in the studio), build (C-001 ready to code), release (example destination), light, the studio at 95% of the width over Dawn's faint sunrise; made with design/open-source/hero/ (sample data)"
   },
   ".github/readme/hero-dark.gif": {
     "source": "the same, dark"
@@ -44,6 +44,12 @@
   ".github/readme/icons/admin-dark.svg": {
     "source": "the same, dark"
   },
+  ".github/readme/icons/content-light.svg": {
+    "source": "line icon drawn for the README in the Lucide style (ISC-licensed shapes), light"
+  },
+  ".github/readme/icons/content-dark.svg": {
+    "source": "the same, dark"
+  },
   ".github/readme/icons/servers-light.svg": {
     "source": "line icon drawn for the README in the Lucide style (ISC-licensed shapes), light"
   },
@@ -51,7 +57,7 @@
     "source": "the same, dark"
   },
   ".github/readme/agents-light.webp": {
-    "source": "drawn for the README in Dawn: the twenty coding agents in the studio's agent list, Claude Code, Codex and OpenCode solid (they work today) and the rest dashed (coming); made with design/open-source/roadmap/, light"
+    "source": "drawn for the README in Dawn: the twenty coding agents in the studio's agent table, all working, a yellow dot on the three \"Tested by us\" (Claude Code, Codex, Antigravity); made with design/open-source/roadmap/, light"
   },
   ".github/readme/agents-dark.webp": {
     "source": "the same, dark"

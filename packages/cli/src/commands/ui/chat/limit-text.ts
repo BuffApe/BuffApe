@@ -29,6 +29,32 @@ export function refusalLimit(text: string): RefusedKind | undefined {
     ),
   );
 }
+/** Never ask's own refusals, which name no limit of their own (never-ask.ts, turn-guard.ts). */
+const NEVER = [
+  'limits.never.unread',
+  'limits.never.mention',
+  'limits.never.pattern',
+  'limits.never.download',
+  'limits.never.asked',
+] as const;
+
+/**
+ * A call Never ask refused without naming a limit (a script the studio can't read, a mention of
+ * something it couldn't place): its sentence, in either language, came back as the result, so the
+ * chat shows the call refused, never run. Each fixed part of the sentence must be there.
+ */
+export function neverRefused(text: string): boolean {
+  return NEVER.some((key) =>
+    Object.values(catalogs).some((words) =>
+      words[key]
+        .split(/\{\w+\}/)
+        .map((part) => part.replace(/^`|`$/g, '').trim())
+        .filter((part) => part.length > 12)
+        .every((part) => text.includes(part)),
+    ),
+  );
+}
+
 /** The agent's words in the turn's language (LANG), with `{name}` values filled in. */
 export function limitText(key: keyof typeof en, values: Record<string, string> = {}): string {
   const locale = (process.env.LC_ALL || process.env.LC_MESSAGES || process.env.LANG || 'en')

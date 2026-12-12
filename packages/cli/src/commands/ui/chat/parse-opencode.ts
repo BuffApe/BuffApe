@@ -2,6 +2,7 @@ import type { ChatEvent } from '@buffcore/contracts/workbench';
 import { choiceReply } from './choice-reply.ts';
 import { permissionRefused, toolEvent } from './parse-claude.ts';
 import { buildArgs, type ChatAdapter, failure, jsonLine, object } from './prompt.ts';
+import { TODO_TOOLS, todoSteps } from './turn-steps.ts';
 
 /** OpenCode's own denial sentences (1.19.6); its tool state has no structured refusal marker. */
 const openCodeDenials = [
@@ -22,6 +23,7 @@ function toolEvents(part: Record<string, unknown>): ChatEvent[] {
   const tool = toolEvent(String(part.tool), input, part.callID ?? part.id);
   if (state.status === 'error' && (openCodeRefused(state.error) || permissionRefused(state.error)))
     tool.refused = true;
+  if (TODO_TOOLS.has(String(part.tool).toLowerCase())) return [tool, ...todoSteps(input.todos)];
   return typeof target === 'string' && ['write', 'edit', 'patch'].includes(String(part.tool))
     ? [tool, { kind: 'file', path: target }]
     : [tool];

@@ -6,9 +6,10 @@ export {
   type UploadsConfig,
   uploadsConfig,
 } from './config.ts';
-export { findUpload } from './lookups.ts';
+export { findUpload, lockUpload, UPLOADS_SQL } from './lookups.ts';
 export { default, uploadsModule } from './manifest.ts';
 export { moveUpload } from './move.ts';
+export { type UploadKindNeed, uploadKindNeeds } from './needs.ts';
 export {
   findOrphanOriginals,
   looksWrong,
@@ -17,4 +18,6 @@ export {
   type OrphanReport,
   removeOrphanOriginals,
 } from './orphans.ts';
+export { productUploadFile } from './public-file.ts';
+export { type DeleteUploadResult, deleteUpload } from './remove.ts';
 export { type StoreUploadInput, type StoreUploadResult, storeUpload } from './store.ts';

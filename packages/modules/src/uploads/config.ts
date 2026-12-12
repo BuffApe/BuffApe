@@ -13,7 +13,8 @@ export interface UploadFile {
 export interface UploadRef {
   id: string;
   kind: string;
-  accountId: string;
+  /** Null for a kind the product owns. */
+  accountId: string | null;
   profileId: string | null;
 }
 
@@ -33,8 +34,19 @@ export interface UploadKind {
   types: readonly string[];
   /** The size cap, in megabytes (1,048,576 bytes each). */
   maxMb: number;
-  /** Days after the upload when it is deleted, processed file and all. */
-  keepDays: number;
+  /**
+   * Days after the upload when it is deleted, processed file and all; `null` keeps it until it is
+   * deleted (`deleteUpload`, or with its account or profile).
+   */
+  keepDays: number | null;
+  /**
+   * Who its files belong to: an account (the default), uploaded by its members and devices, or
+   * the product, uploaded by operators with one of `roles` (and Owner) and belonging to no
+   * account, so no account's deletion takes them.
+   */
+  owner?: 'account' | 'product';
+  /** For a kind the product owns: the operator roles that may upload and read it, besides Owner. */
+  roles?: readonly string[];
   process: UploadProcessor;
 }
 
@@ -62,7 +74,12 @@ function kindProblem(key: string, kind: UploadKind): string | null {
     return 'its types must be lowercase media types like "image/jpeg"';
   }
   if (!(kind.maxMb > 0)) return 'its maxMb must be more than 0';
-  if (!(kind.keepDays > 0)) return 'its keepDays must be more than 0';
+  if (kind.keepDays !== null && !(kind.keepDays > 0))
+    return 'its keepDays must be more than 0, or null to keep files until deleted';
+  if (kind.owner !== undefined && kind.owner !== 'account' && kind.owner !== 'product')
+    return 'its owner must be "account" or "product"';
+  if (kind.roles !== undefined && kind.owner !== 'product')
+    return 'only a kind the product owns takes roles';
   if (typeof kind.process !== 'function') return 'it needs a process function';
   return null;
 }

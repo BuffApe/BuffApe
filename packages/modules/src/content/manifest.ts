@@ -1,3 +1,4 @@
+import { CONTENT_EVENTS } from '@buffcore/contracts/content';
 import { defineModule } from '@buffcore/server';
 import { coverageRoutes } from './coverage.ts';
 import { ContentItem, ContentSet, ContentVersion } from './entities.ts';
@@ -16,6 +17,7 @@ export default defineModule({
   entities: [ContentItem, ContentVersion, ContentSet],
   migrations,
   routes: [...routes, ...coverageRoutes],
+  events: CONTENT_EVENTS,
   hooks: { 'server.authenticate': authenticatePreview },
   contributes: contentPrivacy,
   catalog: { en, es },

@@ -25,7 +25,7 @@
   "studio.level.always": "À chaque niveau, une personne approuve la mise en ligne, l’argent et les approbations à personne nommée.",
   "studio.level.committed": "Niveau enregistré",
   "studio.level.effective": "En vigueur",
-  "studio.level.status.unknown": "Non confirmé : votre niveau enregistré n’a pas pu être lu.",
+  "studio.level.status.unknown": "Votre niveau enregistré n’a pas pu être lu. Rechargez la page pour réessayer.",
   "studio.level.status.unsaved": "Pas encore enregistré.",
   "studio.level.unknown": "Lecture…",
   "studio.level.design.unknown": "Lecture de votre niveau de développement ; le studio vérifie de nouveau dans un instant. Plus d’autonomie attend toujours un enregistrement réussi.",
@@ -50,7 +50,7 @@
   "studio.level.agentSeal": "Le pilote automatique peut approuver ceci",
   "studio.level.youSeal": "Vous approuvez",
   "studio.level.sealUnknown": "Lecture de qui approuve…",
-  "studio.level.bar.unconfirmed": "{level} · non confirmé",
+  "studio.level.bar.unconfirmed": "{level} · impossible de charger si ce mode est actif",
   "studio.level.bar.saving": "{level} · enregistrement…",
   "studio.level.bar.refused": "{level} · dernier enregistrement refusé",
   "studio.level.bar.partial": "{level} · enregistré avec une note",
@@ -66,5 +66,13 @@
   "studio.level.neverAsk.label": "Ignorer les demandes d’autorisation",
   "studio.level.neverAsk.help": "L’agent exécute des commandes et modifie des fichiers sans attendre votre accord. Il vous interroge toujours sur votre produit quand vous seul pouvez décider.",
   "studio.level.neverAsk.warnTitle": "{agent} n’attendra pas votre accord avant d’exécuter des commandes ou de modifier des fichiers.",
-  "studio.level.neverAsk.warning": "Seules les limites strictes l’arrêtent encore : clés et connexions, mise en ligne, réglages de production, publication de code et téléchargements. Utilisez-le sur un ordinateur que vous pouvez vous permettre de réinitialiser."
+  "studio.level.neverAsk.warning": "Seules les limites strictes l’arrêtent encore : clés et connexions, mise en ligne, réglages de production, publication de code et téléchargements. Utilisez-le sur un ordinateur que vous pouvez vous permettre de réinitialiser.",
+  "studio.level.menu.question": "Jusqu’où {agent} doit-il agir seul ?",
+  "studio.level.menu.now": "Actif",
+  "studio.level.menu.always": "Vous approuvez toujours la mise en ligne et l’argent.",
+  "studio.level.menu.neverAsk": "Ne s’arrête jamais pour demander une autorisation",
+  "studio.level.menu.more": "Plus d’options",
+  "studio.level.menu.unloaded": "Vous avez choisi {level}, mais le studio n’a pas pu charger si ce mode est actif.",
+  "studio.level.menu.unread": "Le studio n’a pas pu charger le niveau actif.",
+  "studio.level.menu.reload": "Recharger la page"
 }

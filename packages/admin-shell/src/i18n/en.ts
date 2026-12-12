@@ -52,6 +52,8 @@ export default {
   'admin.themes.warm': 'Warm',
   'admin.themes.bold': 'Bold',
   'admin.roles.owner': 'Owner',
+  'admin.roles.writer': 'Writer',
+  'admin.roles.editor': 'Editor',
   'admin.platforms.web': 'Web',
   'admin.platforms.ios': 'iOS',
   'admin.platforms.android': 'Android',

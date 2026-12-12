@@ -3,7 +3,9 @@
 import { workbenchApprovalSpanish } from '@buffcore/contracts/workbench';
 import type { Messages } from '@buffcore/i18n';
 import workbench from '../../../i18n/es.json' with { type: 'json' };
+import activity from '../activity.es.json' with { type: 'json' };
 import comp from '../comp.es.ts';
+import content from '../content.es.json' with { type: 'json' };
 import drawn from '../drawn.es.json' with { type: 'json' };
 import files from '../files.es.json' with { type: 'json' };
 import frame from '../frame.es.json' with { type: 'json' };
@@ -28,6 +30,7 @@ const spanish: Messages = {
   ...workbenchApprovalSpanish,
   ...structure,
   ...comp,
+  ...content,
   ...prototype,
   ...simple,
   ...release,
@@ -35,6 +38,7 @@ const spanish: Messages = {
   ...drawn,
   ...files,
   ...frame,
+  ...activity,
   ...fresh,
   ...levels,
   ...loop,

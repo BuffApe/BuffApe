@@ -63,6 +63,8 @@ it.each(['en', 'es'])(
     try {
       await page.goto('http://studio.test/?token=fixture');
       await page.getByRole('button', { name: t('studio.level.choices') }).click();
+      // The pill opens its menu; More options opens the full sheet.
+      await page.getByRole('button', { name: t('studio.level.menu.more') }).click();
       const dialog = page.getByRole('dialog');
       await dialog.getByRole('button', { name: t('studio.level.level.auto') }).click();
       const retry = dialog.getByRole('button', { name: t('studio.level.retry') });

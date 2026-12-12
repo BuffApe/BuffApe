@@ -124,7 +124,8 @@ export function literals(text: string): { line: number; value: string }[] {
     .map((m) => ({ line: lineAt(text, m.index), value: m[0].slice(1, -1) }));
 }
 
-const SQL = /^\s*(select|insert|update|delete|with)\s/i;
+/** SQL text: a statement, a table lock, or a subquery (`(select …)`) another query joins. */
+const SQL = /^\s*(?:\(\s*)?(select|insert|update|delete|with|lock)\s/i;
 const TABLE = /\b(?:from|join|into|update|table)\s+"?([a-z_][a-z0-9_]*)/gi;
 const BUILDER =
   /\b(?:selectFrom|insertInto|updateTable|deleteFrom|innerJoin|leftJoin|rightJoin|fullJoin)\(\s*['"`]([a-z_]\w*)/g;

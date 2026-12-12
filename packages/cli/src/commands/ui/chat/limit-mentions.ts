@@ -101,6 +101,10 @@ function mentionIn(text: string, cwd: string): string | undefined {
   return first(DOWNLOADS, text)?.toLowerCase();
 }
 
+/** A mention that names a download (`curl`, `certutil`), not a limit refused at every level. */
+export const isDownloadMention = (mention: string) =>
+  mention === 'certutil' || first(DOWNLOADS, mention) === mention;
+
 /**
  * The limit a command's text mentions, as the card names it (`git push`, `ape deploy`,
  * `npm publish`, `gh release`, `.ssh`, `.env.production`, `curl`); nothing when it mentions none.

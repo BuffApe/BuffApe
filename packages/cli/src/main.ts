@@ -36,6 +36,7 @@ import { addPlanCommand } from './commands/plan-sources/index.ts';
 import { type PlatformOptions, platformCommand } from './commands/platforms.ts';
 import { t as platformT } from './commands/platforms-list.ts';
 import { addPrototypeCommand } from './commands/prototype/index.ts';
+import { addPublishCommands } from './commands/publish-check.ts';
 import { reviewDecide, reviewList } from './commands/review.ts';
 import { addServerCommands } from './commands/server/index.ts';
 import { addServicesCommand } from './commands/services/index.ts';
@@ -156,6 +157,7 @@ backups
 
 addServerCommands(program);
 addIntakeCommands(program);
+addPublishCommands(program);
 
 program
   .command('owner')

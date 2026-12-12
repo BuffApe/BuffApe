@@ -10,6 +10,7 @@ import { PreviewChoiceContext, type SavedPreview } from '../studio/loop/Prototyp
 import { useAskCard } from './ask-card.ts';
 import { ConversationPage, turnPanel } from './ConversationPage.tsx';
 import { canReadAgents, useChat } from './chat.ts';
+import { useChime } from './chime.ts';
 import { firstReadOf, withReadPointer } from './first-read.ts';
 import { frameProps, useStudioPage, useStudioTitle } from './frame.ts';
 import { StudioHostParts } from './host-parts.tsx';
@@ -65,6 +66,7 @@ function StudioSession(props: StudioAppProps) {
   };
   const conversation = useChat(props, gate, page, actions, workChange, selectionGeneration);
   const ask = useAskCard(conversation.chat, state ?? undefined, actions);
+  useChime(conversation.chat);
   const levels = useLevelChoice(
     {
       working: state && canReadAgents(state) ? state.agents.file?.level : undefined,

@@ -115,6 +115,8 @@ it.each(cases)(
         expect(box?.width).toBeGreaterThanOrEqual(44);
         expect(box?.height).toBeGreaterThanOrEqual(44);
       }
+      // The panel's Details comes first, then the card.
+      await page.keyboard.press('Tab');
       await page.keyboard.press('Tab');
       expect(await copy.evaluate((el) => el === document.activeElement)).toBe(true);
       await page.keyboard.press('Enter');

@@ -6,9 +6,14 @@ import { t } from './messages.ts';
 
 const MAX_FONT_SAMPLES = 60;
 
-async function collectSamples(page: Page, families: string[], timeLeft: () => number) {
+async function collectSamples(
+  page: Page,
+  families: string[],
+  fallbacks: [string, string][],
+  timeLeft: () => number,
+) {
   const sample = (frame: Frame, limit: number) =>
-    frame.evaluate(fontSamples, { families, limit, deadline: Date.now() + timeLeft() });
+    frame.evaluate(fontSamples, { families, fallbacks, limit, deadline: Date.now() + timeLeft() });
   const { samples: main, frames: visible } = await sample(page.mainFrame(), MAX_FONT_SAMPLES);
   const frames: { frame: Frame; index: number; samples: FontSample[] }[] = [];
   let limit = MAX_FONT_SAMPLES - main.length;
@@ -31,8 +36,9 @@ export function watchFonts(page: Page, scene: string, theme: Theme | undefined) 
   const stacks = [...body, ...display, ...mono].filter(named);
   if (!stacks.length) return;
   const families = [...new Set([...stacks, ...Object.values(fallbacks).filter(named)])];
+  const scripts = Object.entries(fallbacks).filter(([, family]) => named(family));
   return async (timeLeft: () => number) => {
-    const { main, frames } = await collectSamples(page, families, timeLeft);
+    const { main, frames } = await collectSamples(page, families, scripts, timeLeft);
     if (timeLeft() <= 0 || (!main.length && !frames.length)) return [];
     return withDocument(page.mainFrame(), timeLeft, async (doc) => {
       const details = await checkSamples(doc, main, scene, timeLeft);
@@ -96,7 +102,7 @@ async function checkSamples(
   const ids = await select(doc, samples.map(({ path }) => path).join(','));
   if (ids.length !== samples.length || timeLeft() <= 0) return [];
   const results = await Promise.all(
-    samples.map(async ({ family: expected, text, ignored, loaded }, index) => {
+    samples.map(async ({ family: expected, text, ignored, loaded, accepts }, index) => {
       const nodeId = ids[index];
       if (!nodeId) return;
       const family = expected.toLowerCase();
@@ -104,9 +110,16 @@ async function checkSamples(
       // Local faces can load without Chromium reporting their CSS family name.
       if (loaded && !names.length) return;
       const { fonts } = await doc.session.send('CSS.getPlatformFontsForNode', { nodeId });
+      const fallback = accepts.map((name) => name.toLowerCase());
+      const bundled = new Set([
+        ...fallback,
+        ...doc.aliases.filter(([css]) => fallback.includes(css)).map(([, platform]) => platform),
+      ]);
+      // A script fallback counts only as the product's own file, never a platform font.
       const matches = (font: { familyName: string; isCustomFont: boolean }) =>
         font.familyName.toLowerCase() === family ||
-        (font.isCustomFont && names.includes(font.familyName.toLowerCase()));
+        (font.isCustomFont && names.includes(font.familyName.toLowerCase())) ||
+        (font.isCustomFont && bundled.has(font.familyName.toLowerCase()));
       const total = fonts.reduce((sum, font) => sum + font.glyphCount, 0);
       const declared = fonts.filter(matches).reduce((sum, font) => sum + font.glyphCount, 0);
       if (!total || (declared && declared * 2 >= total - ignored)) return;

@@ -2,7 +2,11 @@ import { EventEmitter } from 'node:events';
 import type { Scene } from '@buffcore/config';
 import type { Page } from 'playwright-core';
 import { expect, it } from 'vitest';
-import { sceneRequests, settleRequests } from './commands/prototype/snapshot-requests.ts';
+import {
+  sceneRequests,
+  settleRequests,
+  unsettledLoads,
+} from './commands/prototype/snapshot-requests.ts';
 
 const urls = { app: 'http://localhost:4302', admin: 'http://localhost:4301' };
 const scene = { key: 'one', surface: 'app' } as Scene;
@@ -57,4 +61,21 @@ it('does not track a look that navigates the page twice', async () => {
   twice.get('/_scene', 'document');
   await twice.load.finish();
   expect(twice.found.untrackedRequests).toBe(true);
+});
+
+it('forgets settled loads, so a long run does not keep every page request', async () => {
+  const first = observed();
+  first.get('/_scene', 'document');
+  const check = observed(first.found);
+  check.get('/_scene', 'document');
+  expect(unsettledLoads(first.found)).toBe(2);
+  await settleRequests(first.found);
+  expect(unsettledLoads(first.found)).toBe(0);
+  // A retry's load after a settle still counts, and is forgotten once settled in turn.
+  const retry = observed(first.found);
+  retry.get('/another.svg', 'image');
+  expect(unsettledLoads(first.found)).toBe(1);
+  await settleRequests(first.found);
+  expect(first.found.untrackedRequests).toBe(true);
+  expect(unsettledLoads(first.found)).toBe(0);
 });

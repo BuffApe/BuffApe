@@ -2,7 +2,15 @@
 // page's primary going quiet while a permission card waits, the card's answer folding, the phone's
 // sheet naming the level, and a reply's scene links as buttons.
 import type { Chat } from '@buffcore/contracts/workbench';
-import { act, cleanup, render, renderHook, screen, within } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+  within,
+} from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Button } from '../../../components/Button.tsx';
 import { QuietPrimary } from '../../../components/look.ts';
@@ -10,8 +18,8 @@ import type { StudioActions } from '../../app/actions.ts';
 import { useAskCard } from '../../app/ask-card.ts';
 import { type LevelChoice, LevelChoiceContext } from '../../app/level-choice.tsx';
 import { LoopLocale } from '../../app/test/loop-fixture.tsx';
-import { LevelChip } from './LevelChip.tsx';
 import { LevelChoices } from './LevelChoices.tsx';
+import { ModePill } from './ModePill.tsx';
 import { PanelEnd } from './PanelNotice.tsx';
 import { SettingsSheet } from './SettingsSheet.tsx';
 
@@ -163,9 +171,9 @@ describe('the phone and the reply', () => {
   });
 });
 
-describe('the chip and the sheet with permissions skipped', () => {
-  it('say "Skip permissions", never "Never ask"', () => {
-    const chip = (open: boolean) => (
+describe('the pill, its menu and the sheet with permissions skipped', () => {
+  it('keep the pill to the level, say it in the foot of the menu, and keep the switch in the sheet', () => {
+    const pill = (sheet: boolean) => (
       <LoopLocale>
         <LevelChoiceContext
           value={{
@@ -176,24 +184,39 @@ describe('the chip and the sheet with permissions skipped', () => {
             onNeverAsk: vi.fn(),
           }}
         >
-          <LevelChip
+          <ModePill
             level="auto"
             compact={false}
-            open={open}
-            onOpen={() => {}}
+            sheet={sheet}
+            onSheet={() => {}}
             agent="Claude Code"
           />
         </LevelChoiceContext>
       </LoopLocale>
     );
-    const { rerender } = render(chip(false));
-    const button = screen.getByRole('button', {
-      name: 'Development level: Autopilot · Skip permissions',
-    });
-    expect(button.textContent).toBe('Autopilot · Skip permissions');
-    expect(document.body.textContent).not.toMatch(/never ask/i);
-    rerender(chip(true));
+    const { rerender } = render(pill(false));
+    const button = screen.getByRole('button', { name: 'Development level: Autopilot' });
+    expect(button.textContent).toBe('Autopilot');
+    fireEvent.click(button);
+    const menu = screen.getByRole('dialog', { name: 'Development level' });
+    expect(within(menu).getByText('Never stops to ask for permission')).toBeTruthy();
+    expect(within(menu).getByText('You always approve going live and money.')).toBeTruthy();
+    expect(document.body.textContent).not.toMatch(/never ask|skip permissions/i);
+    fireEvent.keyDown(menu, { key: 'Escape' });
+    rerender(pill(true));
     expect(screen.getByRole('switch', { name: 'Skip permission prompts' })).toBeTruthy();
     expect(document.body.textContent).not.toMatch(/never ask/i);
+  });
+
+  it('say nothing about permissions in the foot while they are asked for', () => {
+    render(
+      <LoopLocale>
+        <LevelChoiceContext value={{ proposed: 'auto', effective: 'auto', status: 'saved' }}>
+          <ModePill level="auto" compact={false} sheet={false} onSheet={() => {}} />
+        </LevelChoiceContext>
+      </LoopLocale>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Development level: Autopilot' }));
+    expect(screen.queryByText('Never stops to ask for permission')).toBeNull();
   });
 });

@@ -7,6 +7,7 @@ import type { ApprovalRun, Describe } from './actions.ts';
 import type { App } from './app.ts';
 import type { ExtensionDeclares } from './extension-manifest.ts';
 import type { Hooks } from './hooks.ts';
+import type { PageDefs } from './pages/types.ts';
 import type { Contribution } from './registry.ts';
 import type { ServiceDef } from './services.ts';
 
@@ -218,6 +219,12 @@ export interface ModuleManifest {
   migrations?: readonly Migration[];
   seeds?: Readonly<Record<string, Seed<App>>>;
   routes?: readonly BoundRoute[];
+  /**
+   * Public paths it answers with HTML, signed out: GET and HEAD only, never a cookie, never under
+   * the API's, the admin's or the app's paths (`pages/`). Caddy and `ape dev` send them to the API.
+   * A function of the app is resolved at start, for paths that follow the product's languages.
+   */
+  pages?: PageDefs;
   jobs?: readonly JobDef[];
   /** A long-lived service started and stopped with the worker. */
   worker?: (app: App) => { stop(): Promise<void> };

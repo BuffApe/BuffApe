@@ -23,7 +23,9 @@ export const es = {
   'chat.asks':
     'En este paso, un comando fuera de la lista no se rechaza sin más: el turno se pausa, la persona responde si lo permite o no, y luego conoces el resultado. Ejecuta cada comando solo, sin tuberías, &&, ; ni redirecciones: su salida es corta.',
   'chat.limits':
-    'En todos los niveles se rechazan siempre algunas llamadas: leer carpetas de accesos o claves, publicar, los archivos de ajustes de producción y git push; una descarga de la red espera a la persona. Un rechazo nombra la parte rechazada.',
+    'En todos los niveles se rechazan siempre algunas llamadas: leer carpetas de accesos o claves, publicar, los archivos de ajustes de producción y git push; una descarga de la red espera a la persona. Un rechazo nombra la parte rechazada. Para ejecutar un script, escríbelo en un archivo y ejecuta el archivo; nunca pases un script a un shell o intérprete por una tubería.',
+  'chat.limitsNeverAsk':
+    'Algunas llamadas se rechazan siempre: leer carpetas de accesos o claves, publicar, los archivos de ajustes de producción y git push. También se rechaza una descarga desde la terminal: lee páginas web con tu herramienta web y prueba el servidor del producto con sus pruebas o con un archivo de script. Un rechazo nombra la parte rechazada. Aquí nada espera a la persona: una llamada se ejecuta o se rechaza. Para ejecutar un script, escríbelo en un archivo y ejecuta el archivo.',
   'chat.linkedPackages':
     'Los paquetes de BuffCore están enlazados desde {folder}; léelos allí por esa ruta porque las lecturas a través de node_modules/@buffcore/ se rechazan; puedes leerlos pero no cambiarlos.',
   'chat.planningUnavailable':

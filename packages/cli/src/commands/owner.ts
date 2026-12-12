@@ -8,6 +8,7 @@ import type { Readable, Writable } from 'node:stream';
 import { createI18n } from '@buffcore/i18n';
 import { addOwner } from '@buffcore/modules/identity';
 import { findRoot, openApp } from '../project.ts';
+import { consoleAddress } from './console-address.ts';
 import { requireTerminal } from './extension/steps.ts';
 import { en } from './owner.en.ts';
 
@@ -104,7 +105,8 @@ export async function ownerAdd(
   const app = await open(root);
   try {
     const added = await addOwner(app.ctx(), { email, ...input }, password);
-    log(t('owner.added', { email: added.email, url: app.env.APE_ADMIN_URL }));
+    const url = consoleAddress(app.env.APE_ADMIN_URL, app.product.root);
+    log(t('owner.added', { email: added.email, url }));
   } finally {
     await app.close();
   }

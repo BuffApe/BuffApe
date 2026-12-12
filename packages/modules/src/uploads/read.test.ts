@@ -4,6 +4,7 @@ import { createStorage } from '@buffcore/storage';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { MINIMAL } from '../identity/seeds.ts';
 import { processedKey } from './files.ts';
+import { lockUpload, UPLOADS_SQL } from './lookups.ts';
 import { moveUpload } from './move.ts';
 import {
   ACCOUNT,
@@ -151,5 +152,21 @@ describe('reading an upload', () => {
     const headers = actAs({ kind: 'member', id: OTHER.member, accountIds: [OTHER.account] });
     expect(await both(upload.id, headers)).toEqual([200, 200]);
     expect((await file(upload.id, headers)).body).toBe('redacted:move me');
+  });
+
+  it("offers its rows to another package's SQL, and locks one in the caller's transaction", async () => {
+    const em = t.app.orm.em.fork();
+    const rows = await em.execute<{ kind: string; type: string; status: string }[]>(
+      `select kind, type, status from ${UPLOADS_SQL} u where u.id = ? and u.delete_after > now()`,
+      [aboutFirst.id],
+    );
+    expect(rows).toEqual([{ kind: 'photo', type: 'image/png', status: 'ready' }]);
+    await em.transactional(async (tx) => {
+      await lockUpload(tx, aboutFirst.id, 'share');
+      await lockUpload(tx, aboutFirst.id);
+    });
+    // The mode goes into the SQL text: anything but the two is refused before any query.
+    const bad = 'share nowait; drop table uploads' as 'share';
+    await expect(lockUpload(em, aboutFirst.id, bad)).rejects.toThrow('no lock mode');
   });
 });

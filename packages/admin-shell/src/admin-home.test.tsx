@@ -228,4 +228,38 @@ describe('createAdmin home', () => {
     expect(location.pathname).toBe('/overview');
     expect(screen.queryByRole('button', { name: 'First' })).toBeNull();
   });
+
+  it("opens at /app when a package answers the product's root, and goes there from /", async () => {
+    start({ product: { ...product, root: 'site' } }, '/app');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Overview' })).toBeTruthy();
+    expect(location.pathname).toBe('/app');
+    const rail = screen.getByRole('navigation', { name: 'Console' });
+    fireEvent.click(within(rail).getAllByRole('button')[1] as HTMLElement);
+    fireEvent.click(within(rail).getByRole('button', { name: 'Overview' }));
+    await waitFor(() => expect(location.pathname).toBe('/app'));
+  });
+
+  it('sends / to the Overview at /app inside the console', async () => {
+    start({ product: { ...product, root: 'site' } }, '/');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Overview' })).toBeTruthy();
+    await waitFor(() => expect(location.pathname).toBe('/app'));
+  });
+
+  it("opens the product's home at /app as at /, with a package at the root", async () => {
+    start({ ...productHome, product: { ...product, root: 'site' } }, '/app');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Home' })).toBeTruthy();
+    await waitFor(() => expect(location.pathname).toBe('/home'));
+  });
+
+  it('sends another operator at /app to their first permitted screen, as at /', async () => {
+    start({ ...productHome, product: { ...product, root: 'site' } }, '/app', operator);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Work' })).toBeTruthy();
+    await waitFor(() => expect(location.pathname).toBe('/work'));
+  });
+
+  it('keeps the Overview at / without one', async () => {
+    start({}, '/');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Overview' })).toBeTruthy();
+    expect(location.pathname).toBe('/');
+  });
 });

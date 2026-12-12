@@ -4,10 +4,12 @@ import {
   type WeeklySummary,
   type WeekNumbers,
 } from '@buffcore/contracts/automation';
+import { CONSOLE_HOME_AT_ROOT } from '@buffcore/contracts/content';
 import type { InferEntity } from '@buffcore/db';
 import { weeklySummary } from '@buffcore/emails';
 import { baseLanguage, matchLocale } from '@buffcore/i18n';
 import {
+  type App,
   type Ctx,
   handle,
   type JobDef,
@@ -22,6 +24,10 @@ import { notify, recipientOf } from '../notifications/index.ts';
 import { AutomationSummary } from './entities.ts';
 import en from './locales/en.ts';
 import { lastWeek, recordsByTitle, type Week, weekNumbers, weekRecords } from './week.ts';
+
+/** The console's Overview: its home, `/app` when a package answers the product's root (`root`). */
+export const overviewLink = (app: Pick<App, 'env' | 'product'>) =>
+  `${app.env.APE_ADMIN_URL.replace(/\/+$/, '')}${app.product.root ? CONSOLE_HOME_AT_ROOT : '/'}`;
 
 /**
  * The weekly summary (AUTOMATION.md): a schedule (Monday 12:00 UTC unless the product sets
@@ -148,7 +154,7 @@ export async function writeSummary(ctx: Ctx, now = new Date()): Promise<void> {
   if (languages.length === 0) languages.push(ctx.app.product.locales[0] ?? 'en');
   const pages = await writePages(ctx, week, numbers, records, languages);
   if (!(await keep(ctx, week, numbers, pages)) || to.length === 0) return;
-  const link = `${ctx.app.env.APE_ADMIN_URL.replace(/\/+$/, '')}/`;
+  const link = overviewLink(ctx.app);
   const data = { from: week.from, to: week.to, numbers, pages, link };
   await notify(
     ctx,

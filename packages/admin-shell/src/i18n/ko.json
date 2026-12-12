@@ -40,6 +40,8 @@
   "admin.themes.warm": "웜",
   "admin.themes.bold": "볼드",
   "admin.roles.owner": "소유자",
+  "admin.roles.writer": "작성자",
+  "admin.roles.editor": "편집자",
   "admin.platforms.web": "웹",
   "admin.platforms.ios": "iOS",
   "admin.platforms.android": "Android",

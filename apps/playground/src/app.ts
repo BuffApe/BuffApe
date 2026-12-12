@@ -15,6 +15,7 @@ import { withIntakeSeeds } from './intake-seeds.ts';
 import intake from './modules/intake/manifest.ts';
 import affiliateLinks from './modules/links/manifest.ts';
 import notes from './modules/notes/manifest.ts';
+import pages from './modules/pages/manifest.ts';
 import { payments, paymentsCatalog } from './payments.ts';
 import { profiles } from './profiles.ts';
 import { realtime } from './realtime.ts';
@@ -55,6 +56,7 @@ export function playgroundModules(config: ProductConfig, privacy: PrivacyConfig 
     // Affiliates' link redirect, which the product registers (modules/links).
     affiliateLinks,
     notes,
+    pages,
     // The founder example needs consent and discovery; older feature combinations keep notes.
     ...(intakeOn ? [intake] : []),
   ];

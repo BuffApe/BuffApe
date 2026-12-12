@@ -96,7 +96,13 @@ describe('ape deploy --local', () => {
   /** A local deploy with the machine's shell stubbed: what it read and ran. */
   async function local(
     text: string | null,
-    opts: { key?: string; fails?: number; output?: string; readPackages?: PackageReader } = {},
+    opts: {
+      key?: string;
+      fails?: number;
+      output?: string;
+      readPackages?: PackageReader;
+      acceptNewerContent?: boolean;
+    } = {},
   ) {
     const path = join(dir, `approval-${Math.random()}.json`);
     if (text !== null) writeFileSync(path, text);
@@ -104,7 +110,7 @@ describe('ape deploy --local', () => {
     const ran: string[] = [];
     const result = await deployLocal(
       'shop:built-here',
-      { approval: path, json: true },
+      { approval: path, json: true, acceptNewerContent: opts.acceptNewerContent },
       {
         now: () => NOW,
         log: () => {},
@@ -123,6 +129,11 @@ describe('ape deploy --local', () => {
     );
     return { result, read, ran };
   }
+
+  it("passes the owner's --accept-newer-content to the check here too", async () => {
+    const { ran } = await local(file(), { acceptNewerContent: true });
+    expect(ran[0]).toContain('ape publish check --accept-newer-content </dev/null');
+  });
 
   it('runs the same steps as ape deploy here, with the approved image only', async () => {
     const { result, read, ran } = await local(file());

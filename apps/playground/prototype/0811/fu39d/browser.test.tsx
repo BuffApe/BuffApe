@@ -4,7 +4,7 @@ import { expect, it } from 'vitest';
 import { launchBrowser } from '../../../../../packages/cli/src/commands/prototype/browser.ts';
 import { unreadableText } from '../../../../../packages/cli/src/commands/prototype/readable.ts';
 import { journeys } from './journeys.ts';
-import { states } from './seeds.ts';
+import { drawnStates } from './scenes.ts';
 import en from './words.en.ts';
 import es from './words.es.ts';
 
@@ -20,19 +20,17 @@ it.skipIf(!base).each(['en', 'es', 'en-XA', 'ar-XB'])(
       for (const width of [390, 1440]) {
         const page = await browser.newPage({ viewport: { width, height: 1100 } });
         for (const mode of ['light', 'dark'] as const) {
-          for (const state of states) {
+          for (const state of drawnStates) {
             await page.goto(
               sceneUrl(base, `0811-fu39d-${state}-admin`, { theme: 'playground', mode, locale }),
             );
             await page.locator('main h1').waitFor();
             const status =
-              state === 'old-version'
-                ? 'unapproved'
-                : state === 'composer-empty'
-                  ? 'no-change'
-                  : state === 'composer-ready'
-                    ? 'ready'
-                    : state;
+              state === 'composer-empty'
+                ? 'no-change'
+                : state === 'composer-ready'
+                  ? 'ready'
+                  : state;
             expect(
               await page.locator('[data-prerequisite]').getAttribute('data-prerequisite'),
             ).toBe(status);

@@ -49,11 +49,23 @@ async function redact(file: UploadFile, ctx: Ctx, upload: UploadRef): Promise<Up
   return { bytes: new TextEncoder().encode(text), type: 'image/png' };
 }
 
-/** A photo kind with a cap of about 1 KB, and a scan kind; each kept for 7 days. */
+/**
+ * A photo kind with a cap of about 1 KB kept for 7 days, a scan kind kept for 3, a kind kept
+ * until it is deleted, and one the product owns, uploaded by writers.
+ */
 export const uploads: UploadsConfig = {
   kinds: {
     photo: { types: ['image/png', 'image/jpeg'], maxMb: 0.001, keepDays: 7, process: redact },
     scan: { types: ['application/pdf'], maxMb: 1, keepDays: 3, process: redact },
+    kept: { types: ['image/png'], maxMb: 1, keepDays: null, process: redact },
+    shared: {
+      types: ['image/png'],
+      maxMb: 1,
+      keepDays: null,
+      owner: 'product',
+      roles: ['writer'],
+      process: redact,
+    },
   },
 };
 

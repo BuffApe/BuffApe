@@ -69,14 +69,6 @@ export const operatorsV073Scenes: SceneInput<{ admin: typeof admin }>[] = [
     props: { product, sections: manyExtensionsRail, current: 'workers' },
   },
   {
-    key: 'rail-phone',
-    title: 'The rail · on a phone, folded: a line between groups',
-    surface: 'admin',
-    view: 'RailScene',
-    props: { product, sections: playgroundRail, current: 'accounts', collapsed: true },
-    frame: 'phone',
-  },
-  {
     key: 'rail-phone-open',
     title: 'The rail · on a phone, open',
     surface: 'admin',
@@ -86,7 +78,8 @@ export const operatorsV073Scenes: SceneInput<{ admin: typeof admin }>[] = [
   },
   {
     key: 'rail-phone-unsaved',
-    title: 'The rail on a phone with no saved choice starts folded',
+    // Also the folded phone rail: with no saved choice it starts folded, the same picture.
+    title: 'The rail · on a phone with no saved choice, folded: a line between groups',
     surface: 'admin',
     view: 'RailScene',
     props: { product, sections: playgroundRail, current: 'accounts' },

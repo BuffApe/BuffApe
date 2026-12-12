@@ -93,7 +93,9 @@ export function snapshotEnvironment(
       APE_APP_URL: app,
       ...(surface === 'admin'
         ? { VITE_API_URL: api, VITE_APP_URL: app }
-        : { EXPO_PUBLIC_API_URL: api, EXPO_PUBLIC_STUDIO_ORIGIN: api }),
+        : // The run's admin draws the scenes, the studio's prototype home among them, which frames
+          // the app: it is the only origin the app lets frame it. Never main's studio.
+          { EXPO_PUBLIC_API_URL: api, EXPO_PUBLIC_STUDIO_ORIGIN: admin }),
     }),
   };
 }

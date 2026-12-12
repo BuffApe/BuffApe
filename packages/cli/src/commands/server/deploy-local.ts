@@ -17,6 +17,8 @@ export interface LocalDeployOptions {
   /** The approval file. */
   approval: string;
   json?: boolean;
+  /** As `ape deploy --accept-newer-content`: accept records a newer release saved. */
+  acceptNewerContent?: boolean;
 }
 
 export interface LocalDeployDeps {
@@ -64,7 +66,11 @@ export async function deployLocal(
     result.warnings = intakeWarnings(
       await run(
         SCRIPT_COMMAND,
-        deployScript(product, state, { ref: image, approved: approval.image }),
+        deployScript(product, state, {
+          ref: image,
+          approved: approval.image,
+          acceptNewerContent: Boolean(options.acceptNewerContent),
+        }),
       ),
     );
     printIntakeWarnings(result.warnings, log);

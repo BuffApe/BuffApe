@@ -6,6 +6,7 @@ import {
   checkContent,
   findItem,
   findVersion,
+  guardKind,
   holdSet,
   lockSet,
   requireState,
@@ -124,6 +125,9 @@ export async function sendBackItem(ctx: Ctx, versionId: string, note: string): P
   const runId = await ctx.em.transactional(async (em) => {
     const version = await findVersion(em, { id: versionId });
     if (!version?.setId) throw notFound();
+    // A kind another package writes has its drafts written only through its own actions.
+    const item = await findItem(em, { id: version.itemId });
+    if (item) guardKind(ctx, item.kind, 'update');
     const source = version.runId ? await em.findOne(GenerationRun, { id: version.runId }) : null;
     if (!source) throw notGenerated;
     // A translated item is translated again; a generated one, generated again by its kind's purpose.

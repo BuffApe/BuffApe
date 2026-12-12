@@ -8,7 +8,6 @@ import {
   loadLanguage,
   matchLocale,
   PSEUDO_LOCALES,
-  type T,
 } from '@buffcore/i18n';
 import { I18nProvider, useLocale } from '@buffcore/i18n/react';
 import { ApiCallError, createClient } from '@buffcore/sdk';
@@ -39,12 +38,12 @@ import {
 import { PageModeContext, resolvePageMode } from './appearance.ts';
 import { BASE_CSS } from './base-css.ts';
 import { builderSwitches, type Environment } from './components/EnvBadge.tsx';
-import { coreSections, overviewSection } from './core-sections.ts';
 import { designFontCss } from './design-fonts.ts';
-import { type AdminExtension, inRailOrder, withExtensions } from './extensions.ts';
+import { type AdminExtension, withExtensions } from './extensions.ts';
+import { homeScreens } from './home-screens.ts';
 import { adminEnglish } from './i18n/english.ts';
 import { adminLanguages } from './i18n/lang/index.ts';
-import { type AdminSection, placeScreens } from './registry.ts';
+import type { AdminSection } from './registry.ts';
 import type { ApprovalEvidenceProps } from './screens/approvals/types.ts';
 import { SessionGate } from './session.tsx';
 import { useMemberLanguage } from './shell/member-language.ts';
@@ -95,27 +94,6 @@ export interface AdminOptions {
 
 /** Base styles every console page needs; colours, type and sizes come from the theme. */
 const MODES: readonly Mode[] = ['system', 'light', 'dark', 'contrast'];
-
-/** The chosen home leads the rail; Overview remains reachable at `/overview`. */
-function homeScreens(options: AdminOptions, t: T) {
-  const section = options.home ? options.sections?.find((s) => s.key === options.home) : undefined;
-  const extension = options.home
-    ? options.extensions?.find((e) => e.key === options.home)
-    : undefined;
-  if (section && extension) throw new Error(t('admin.home.ambiguous', { key: options.home }));
-  const { sections } = withExtensions(options.sections ?? [], options.extensions ?? []);
-  const screens = placeScreens(
-    inRailOrder([overviewSection, ...sections], coreSections(options.product)),
-  );
-  const first = section ?? extension?.sections?.[0];
-  if (!first?.items.length) return screens;
-  return [
-    ...screens.filter((s) => s.section === first),
-    ...screens
-      .filter((s) => s.section !== first)
-      .map((s) => (s.id === 'overview.overview' ? { ...s, path: '/overview' as const } : s)),
-  ];
-}
 
 /**
  * The admin console: `createAdmin({ apiUrl, product, theme, sections, catalogs })` returns the

@@ -18,6 +18,16 @@ export type Contribution =
 /** The owner's check on an entry, run at start: a reason to refuse it, or nothing. */
 export type EntryCheck<T> = (entry: T, key: string) => string | undefined;
 
+/**
+ * The owner's check on an entry once every package's are merged, with every registry's entries by
+ * name: for an entry that names another's (a field added to a kind some package declares).
+ */
+export type ComposedCheck<T> = (
+  entry: T,
+  key: string,
+  registries: ReadonlyMap<string, ReadonlyMap<string, unknown>>,
+) => string | undefined;
+
 export interface Registry<T> {
   readonly name: string;
   /** Entries by key, for a package's `contributes`. */
@@ -55,6 +65,12 @@ const checks = new Map<string, EntryCheck<never>>();
 export const checkOf = (name: string): EntryCheck<unknown> | undefined =>
   checks.get(name) as EntryCheck<unknown> | undefined;
 
+const composedChecks = new Map<string, ComposedCheck<never>>();
+
+/** The check on merged entries the owner of `name` gave its registry, if any. */
+export const composedCheckOf = (name: string): ComposedCheck<unknown> | undefined =>
+  composedChecks.get(name) as ComposedCheck<unknown> | undefined;
+
 function named(name: string): string {
   if (!NAME.test(name)) {
     throw new Error(
@@ -71,10 +87,16 @@ export const entriesOf = (app: App, name: string): ReadonlyMap<string, unknown> 
   app.composition.registries.get(name) ?? NONE;
 
 /** A registry `name` owns, with its check on each entry: `registry<KindDef>('notes.kinds', { check })`. */
-export function registry<T>(name: string, options: { check?: EntryCheck<T> } = {}): Registry<T> {
+export function registry<T>(
+  name: string,
+  options: { check?: EntryCheck<T>; checkComposed?: ComposedCheck<T> } = {},
+): Registry<T> {
   named(name);
   if (options.check) checks.set(name, options.check as EntryCheck<never>);
   else checks.delete(name);
+  if (options.checkComposed)
+    composedChecks.set(name, options.checkComposed as ComposedCheck<never>);
+  else composedChecks.delete(name);
   return {
     name,
     add: (entries) => ({ to: name, entries }),

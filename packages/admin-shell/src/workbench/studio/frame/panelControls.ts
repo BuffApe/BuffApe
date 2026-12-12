@@ -6,6 +6,8 @@ import type { PanelMessage } from './panelLines.ts';
 /** Turn facts and callbacks are supplied by the served container, or by a scene. */
 export interface TurnControls {
   seconds?: number;
+  /** The running turn's plan, from the agent's own to-do list: the bar fills by it. */
+  steps?: Chat['steps'];
   stuck?: string;
   cleared?: boolean;
   stopping?: boolean;

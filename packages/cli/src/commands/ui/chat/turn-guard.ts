@@ -5,8 +5,13 @@ import { fileURLToPath } from 'node:url';
 import type { Level } from '@buffcore/contracts/workbench';
 import { effectiveLevel, effectiveNeverAsk } from '../../agents-file.ts';
 import { hostLaunched } from './host-launched.ts';
+import { limitText } from './limit-text.ts';
 import { type AskTurn, askPerson } from './permission-ask.ts';
-import { openPermissionChannel } from './permission-channel.ts';
+import {
+  openPermissionChannel,
+  type PermissionAnswer,
+  type PermissionCall,
+} from './permission-channel.ts';
 import { isPlanning } from './permissions.ts';
 import { chatError } from './prompt.ts';
 import type { Active } from './turn-state.ts';
@@ -53,6 +58,28 @@ const script = (name: string) => {
   return fileURLToPath(new URL(`./${name}.${suffix}`, import.meta.url)).replaceAll('\\', '/');
 };
 
+/** Autopilot with Never ask (Skip permissions): no call waits for the person. */
+const skipsAsks = (guard: Pick<TurnGuard, 'level' | 'neverAsk'>) =>
+  guard.level === 'auto' && guard.neverAsk;
+
+/**
+ * The studio's answer to a call the launch asks about. On Autopilot with Never ask the limits hook
+ * asks about nothing (never-ask.ts), so a call that still reaches here is one Claude Code itself
+ * holds for a person: it is refused without a card, and the agent hears why.
+ */
+export function guardAnswer(
+  guard: Pick<TurnGuard, 'level' | 'neverAsk'>,
+  turn: AskTurn,
+  call: PermissionCall,
+  closed: AbortSignal,
+): Promise<PermissionAnswer> {
+  if (!skipsAsks(guard)) return askPerson(turn, call, closed);
+  return Promise.resolve({
+    allow: false,
+    message: limitText('limits.never.asked', { parts: call.tool.slice(0, 80) }),
+  });
+}
+
 /**
  * Opens a Claude launch's guard: the level and "Never ask" read now, and the limits hook in a
  * settings file and the permission tool's channel, in a folder of the launch's own that closes
@@ -90,14 +117,15 @@ export function openTurnGuard(run: Active, root: string, save: () => void): Turn
     product: root,
     save,
   };
-  const channel = openPermissionChannel((call) => askPerson(turn, call, closed.signal));
+  const channel = openPermissionChannel((call) => guardAnswer(guard, turn, call, closed.signal));
   guard.settings = join(folder, 'settings.json');
   guard.mcp = join(folder, 'mcp.json');
   // The work and the level are code-owned words: the hook holds some limits only on some turns.
   // The product's root places the approval records; a root a command line can't quote is left out.
   const product = resolve(root).replaceAll('\\', '/');
   const place = /["%!$`\r\n]/.test(product) ? '' : ` "${product}"`;
-  const command = `"${node}" "${hook}" ${run.chat.work} ${guard.level}${place}`;
+  const asking = skipsAsks(guard) ? 'never' : 'asks';
+  const command = `"${node}" "${hook}" ${run.chat.work} ${guard.level} ${asking}${place}`;
   writeFileSync(
     guard.settings,
     JSON.stringify({

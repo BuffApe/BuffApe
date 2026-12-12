@@ -38,6 +38,10 @@ export function addServerCommands(program: Command): void {
     )
     .option('--approval <file>', 'with --local: the signed approval of exactly that image')
     .option(
+      '--accept-newer-content',
+      'go back anyway over published records a newer release saved: their newer blocks show as nothing until it returns',
+    )
+    .option(
       '--json',
       'one line of JSON for tools; exit code 0 deployed, 1 failed, 2 rolled back, 3 refused',
     )
@@ -54,6 +58,7 @@ export function addServerCommands(program: Command): void {
           ? await deployLocal(options.local, {
               approval: options.approval as string,
               json: Boolean(options.json),
+              acceptNewerContent: Boolean(options.acceptNewerContent),
             })
           : await deploy(destination as string, options);
         report(result, Boolean(options.json));

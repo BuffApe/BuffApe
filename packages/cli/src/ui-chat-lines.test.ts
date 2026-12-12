@@ -6,6 +6,7 @@ import { PassThrough } from 'node:stream';
 import type { Chat } from '@buffcore/contracts/workbench';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { pathText } from './commands/ui/chat/detail.ts';
+import { limitText } from './commands/ui/chat/limit-text.ts';
 import { claudeAdapter } from './commands/ui/chat/parse-claude.ts';
 import { codexAdapter } from './commands/ui/chat/parse-codex.ts';
 import { opencodeAdapter } from './commands/ui/chat/parse-opencode.ts';
@@ -663,4 +664,26 @@ it('translates stored tool and end words in Spanish and marks a failed end', () 
   endTurn(chat, 0, 0, true);
   expect(chat.messages.at(-1)?.end).toEqual({ seconds: 20, failed: true });
   expect(chat.messages.at(-1)?.text).toContain('Se detuvo tras');
+});
+
+it('gives an outside Claude read a limit refused no folder notice: no folder lets a limit through', async () => {
+  const chat = await completedReplay(claudeAdapter(), [
+    fixture('claude', 'Read', { path: '../keys/.gnupg/private-keys' }),
+    {
+      type: 'user',
+      message: {
+        content: [
+          {
+            type: 'tool_result',
+            tool_use_id: 'call-1',
+            is_error: true,
+            content: limitText('limits.secrets', { part: '.gnupg' }),
+          },
+        ],
+      },
+    },
+    { type: 'result', is_error: false, permission_denials: [{ tool_use_id: 'call-1' }] },
+  ]);
+  expect(chat.messages[0]?.tool?.refused).toBe(true);
+  expect(chat.messages.some((message) => message.permission)).toBe(false);
 });

@@ -6,7 +6,7 @@ import type { ProtoSample } from '../admin/src/prototype/views.ts';
 export const studioProto: ProtoSample = {
   change: { id: 'C-003', name: 'The notes list', branch: 'c-003-notes-list' },
   scenes: {
-    app: 'notes-many',
+    app: 'notes',
     empty: 'notes-empty',
     loading: 'notes-loading',
     error: 'notes-load-failed',

@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { route } from '@buffcore/contracts';
 import {
+  type Actor,
   type Ctx,
   defineExtension,
   defineModule,
@@ -14,10 +15,17 @@ import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from 'vite
 import { z } from 'zod';
 import { AuditLog } from '../audit/index.ts';
 import { handOverMailbox, onInboundMail } from '../notifications/index.ts';
+import { deleteAccount } from '../shared/test/privacy.ts';
 import { toUpload, Upload } from './entities.ts';
 import { originalKey, processedKey, uploadKeys } from './files.ts';
 import * as uploadApi from './index.ts';
-import { type StoreUploadInput, type StoreUploadResult, storeUpload } from './index.ts';
+import {
+  type DeleteUploadResult,
+  deleteUpload,
+  type StoreUploadInput,
+  type StoreUploadResult,
+  storeUpload,
+} from './index.ts';
 import { ACCOUNT, mia, OTHER, processed, processor, uploadsApp } from './testing.ts';
 
 vi.setConfig({ testTimeout: 120_000, hookTimeout: 120_000 });
@@ -45,6 +53,7 @@ let fixture: Awaited<ReturnType<typeof uploadsApp>>;
 let answer: StoreUploadResult | undefined;
 let active: 'keeper' | 'bare';
 let save: (ctx: Ctx) => Promise<StoreUploadResult>;
+let dropped: DeleteUploadResult | undefined;
 const saved = new Set<string>();
 
 async function store(ctx: Ctx) {
@@ -60,16 +69,24 @@ const handler = (key: typeof active) =>
 beforeAll(async () => {
   fixture = await uploadsApp({
     extensions: {
-      keeper: { package: '@test/keeper', uploads: ['photo', 'missing'] },
+      keeper: { package: '@test/keeper', uploads: ['photo', 'missing', 'shared'] },
       bare: { package: '@test/bare' },
     },
     modules: [
       defineExtension({
         key: 'keeper',
         description: 'Keeps a file.',
-        uploads: ['photo', 'missing'],
+        uploads: ['photo', 'missing', 'shared'],
         contributes: [handler('keeper')],
-        jobs: [{ name: 'keeper.copy', run: async (_payload, ctx) => store(ctx) }],
+        jobs: [
+          { name: 'keeper.copy', run: async (_payload, ctx) => store(ctx) },
+          {
+            name: 'keeper.drop',
+            run: async (payload, ctx) => {
+              dropped = await deleteUpload(ctx, (payload as { id: string }).id);
+            },
+          },
+        ],
         routes: [
           handle(memberDoor, async (_req, ctx) =>
             ctx.em.transactional((em) => storeUpload({ ...ctx, em }, input)),
@@ -103,14 +120,14 @@ afterEach(async () => {
   saved.clear();
   const em = fixture.t.app.orm.em.fork();
   await em.nativeDelete(Upload, {});
-  await em.nativeDelete(AuditLog, { action: 'store_upload' });
+  await em.nativeDelete(AuditLog, { action: { $in: ['store_upload', 'delete_upload'] } });
 });
 afterAll(async () => fixture?.close());
 
 /** An account mailbox hands a proved message to the hook through the real transaction. */
-const deliver = (accountId = ACCOUNT) =>
+const deliver = (accountId = ACCOUNT, actor?: Actor) =>
   handOverMailbox(
-    fixture.t.app.ctx(),
+    fixture.t.app.ctx(actor ? { actor } : {}),
     {
       mailboxId: randomUUID(),
       uidValidity: '1',
@@ -132,13 +149,18 @@ async function refuse(change: Partial<StoreUploadInput>, reason: string) {
 it('exports the upload helpers from the public entry', () => {
   expect(Object.keys(uploadApi).sort()).toEqual([
     'ORPHAN_AGE_MS',
+    'UPLOADS_SQL',
     'default',
+    'deleteUpload',
     'findOrphanOriginals',
     'findUpload',
+    'lockUpload',
     'looksWrong',
     'moveUpload',
+    'productUploadFile',
     'removeOrphanOriginals',
     'storeUpload',
+    'uploadKindNeeds',
     'uploadsConfig',
     'uploadsModule',
   ]);
@@ -307,4 +329,77 @@ it('keeps content out of a processor failure reported by the worker', async () =
   const [failed] = await queuedJobs(app, 'uploads.process');
   expect(failed?.lastError).not.toContain(bytes.toString());
   expect(failed?.lastError).not.toContain(input.name);
+});
+
+it('deletes an upload for an extension within its grant, files in a job after the row', async () => {
+  const { app } = fixture.t;
+  const storage = createStorage(app.env);
+  const row = async (kind: string) => {
+    const id = randomUUID();
+    await app.orm.em.fork().execute(
+      `insert into uploads (id, account_id, kind, status, type, created_at, delete_after)
+       values (?, ?, ?, 'ready', 'image/png', now(), now() + interval '1 day')`,
+      [id, ACCOUNT, kind],
+    );
+    await storage.put(processedKey(id), new Uint8Array([1]));
+    saved.add(id);
+    return id;
+  };
+  const drop = async (id: string) => {
+    dropped = undefined;
+    await enqueue(app.ctx(), 'keeper.drop', { id });
+    await drainJobs(app);
+    return dropped;
+  };
+  const granted = await row('photo');
+  expect(await drop(granted)).toEqual({ deleted: true });
+  expect(await app.orm.em.fork().count(Upload, { id: granted })).toBe(0);
+  expect(await storage.get(processedKey(granted))).toBeNull();
+  const [audit] = await app.orm.em.fork().find(AuditLog, { action: 'delete_upload' });
+  expect(audit).toMatchObject({ objectType: 'account', objectId: ACCOUNT, result: 'ok' });
+
+  // A kind its grant doesn't name, an upload already gone, and a caller that isn't a handler.
+  const other = await row('scan');
+  expect(await drop(other)).toEqual({ refused: 'forbidden' });
+  expect(await drop(granted)).toEqual({ refused: 'gone' });
+  const outside = await app.orm.em
+    .fork()
+    .transactional((em) => deleteUpload({ ...app.ctx(), em }, other));
+  expect(outside).toEqual({ refused: 'forbidden' });
+  expect(await app.orm.em.fork().count(Upload, { id: other })).toBe(1);
+});
+
+it('stores a kind the product owns for no account, which no account reads or deletes', async () => {
+  const { app } = fixture.t;
+  save = (ctx) => storeUpload(ctx, { ...input, kind: 'shared', type: 'image/png' });
+  await deliver();
+  if (!answer || !('id' in answer)) throw new Error('No extension upload');
+  const { id } = answer;
+  expect(answer).toEqual({ id, kind: 'shared', accountId: null, profileId: null });
+  const row = await app.orm.em.fork().findOneOrFail(Upload, { id });
+  expect(row.accountId).toBeNull();
+  // Who stored it: the actor's ID, or `system` for a hook or job with no person acting.
+  expect(row.uploadedBy).toBe('system');
+  const person = {
+    kind: 'operator',
+    id: '01928c6e-0000-7000-8000-0000000000e7',
+    roles: ['owner'],
+  } as Actor;
+  await deliver(ACCOUNT, person);
+  if (!answer || !('id' in answer)) throw new Error('No extension upload');
+  const byPerson = await app.orm.em.fork().findOneOrFail(Upload, { id: answer.id });
+  expect(byPerson.uploadedBy).toBe(person.id);
+  const read = await fixture.t.server.inject({
+    method: 'GET',
+    url: `/v1/uploads/${id}`,
+    headers: mia,
+  });
+  expect(read.statusCode).toBe(404);
+  const [audit] = await app.orm.em.fork().find(AuditLog, { action: 'store_upload' });
+  expect(audit).toMatchObject({ objectType: 'upload', objectId: id });
+  const answers = await app.orm.em.transactional((em) =>
+    deleteAccount({ ...app.ctx(), em }, { accountId: ACCOUNT, anonymousId: randomUUID() }),
+  );
+  expect(answers.flatMap((a) => a?.storageKeys ?? [])).not.toContain(processedKey(id));
+  expect(await app.orm.em.fork().count(Upload, { id })).toBe(1);
 });

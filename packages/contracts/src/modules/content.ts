@@ -293,4 +293,5 @@ export const createPreviewToken = route({
   closedBecause: "An operator's console action",
 });
 
+export * from './content-base.ts';
 export * from './translations.ts';

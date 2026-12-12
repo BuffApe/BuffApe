@@ -21,6 +21,7 @@ export default {
   'admin.inbox.kind': 'Kind',
   'admin.inbox.kindAll': 'All kinds',
   'admin.inbox.kinds.set_review': 'Set review',
+  'admin.inbox.kinds.publish_request': 'Request to publish',
   'admin.inbox.resolutions.published': 'published',
   'admin.inbox.resolutions.sent_back': 'sent back',
   'admin.inbox.priority.high': 'High',

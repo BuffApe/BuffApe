@@ -8,6 +8,7 @@ import { useT } from '@buffcore/i18n/react';
 import { type ComponentProps, useEffect, useRef, useState } from 'react';
 import { Page } from '../../components/Page.tsx';
 import { EmptyState } from '../../components/states.tsx';
+import { ContentPlace } from '../studio/content/ContentPlace.tsx';
 import { Place } from '../studio/frame/Place.tsx';
 import { AutoChoices } from '../studio/loop/AutoChoices.tsx';
 import { ServedBrand } from '../studio/loop/ServedBrand.tsx';
@@ -179,6 +180,14 @@ function PageRoute(props: PageRouteProps) {
       />
     );
   if (page === 'agents') return <ServedAgents state={state} actions={actions} />;
+  if (page === 'content')
+    return actions.content ? (
+      <ContentPlace product={state.product.name} actions={actions.content} />
+    ) : (
+      <Page title={t('studio.frame.page.content')}>
+        <EmptyState title={t('admin.common.notBuilt')} />
+      </Page>
+    );
   if (page === 'work' || page === 'build')
     return (
       <ServedWork

@@ -20,8 +20,11 @@ async function forgetAuthors(
 ): Promise<PrivacyDeletion> {
   const { ids, anonymousId: anon } = forgetOf(subject);
   await ctx.em.execute(
-    'update content_versions set created_by = ? where created_by = any(array[?]::text[])',
-    [anon, ids],
+    `update content_versions set
+       created_by = case when created_by = any(array[?]::text[]) then ? else created_by end,
+       updated_by = case when updated_by = any(array[?]::text[]) then ? else updated_by end
+     where created_by = any(array[?]::text[]) or updated_by = any(array[?]::text[])`,
+    [ids, anon, ids, anon, ids, ids],
   );
   await ctx.em.execute(
     `update content_sets set

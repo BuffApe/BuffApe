@@ -51,13 +51,14 @@ function texts(html: string) {
 }
 
 describe('the new host places, drawn', () => {
-  it('has each moment wide and on a phone', () => {
-    expect(studioHostMoreScenes.map((scene) => scene.key)).toEqual(
-      ['rail', 'side', 'release', 'server', 'theme-host', 'theme-default'].flatMap((moment) => [
+  it('has each moment wide and on a phone, the studio’s own theme wide only', () => {
+    expect(studioHostMoreScenes.map((scene) => scene.key)).toEqual([
+      ...['rail', 'side', 'release', 'server', 'theme-host'].flatMap((moment) => [
         `studio-host-${moment}`,
         `studio-host-${moment}-phone`,
       ]),
-    );
+      'studio-host-theme-default',
+    ]);
     expect(byKey('studio-host-side-phone').frame).toBe('phone');
   });
 

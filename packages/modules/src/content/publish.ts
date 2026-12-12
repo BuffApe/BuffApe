@@ -2,8 +2,8 @@ import type { ContentSet as SetView } from '@buffcore/contracts/content';
 import type { Ctx } from '@buffcore/server';
 import { resolveByRef } from '../inbox/index.ts';
 import { ContentItem, ContentVersion } from './entities.ts';
-import { requireState, rollBackStale, setEmpty } from './errors.ts';
-import { actorId, lockSet, setRef, toSet } from './rows.ts';
+import { itemNotLive, requireState, rollBackStale, setEmpty } from './errors.ts';
+import { actorId, lockItem, lockSet, setRef, toSet } from './rows.ts';
 
 /**
  * Publishing and rolling back a set, each in one transaction that starts by locking the set's
@@ -80,5 +80,19 @@ export async function rollBackSet(ctx: Ctx, setId: string): Promise<SetView> {
     set.state = 'rolled_back';
     await em.flush();
     return toSet(set);
+  });
+}
+
+/**
+ * Take an item down: it has no live version until a set publishes it again, and the version that
+ * was live becomes `previous`. Its draft, if any, stays as it is.
+ */
+export async function unpublishItem(ctx: Ctx, itemId: string): Promise<void> {
+  await ctx.em.transactional(async (em) => {
+    const item = await lockItem(em, itemId);
+    if (!item.liveVersionId) throw itemNotLive;
+    await em.nativeUpdate(ContentVersion, { id: item.liveVersionId }, { state: 'previous' });
+    item.liveVersionId = null;
+    await em.flush();
   });
 }

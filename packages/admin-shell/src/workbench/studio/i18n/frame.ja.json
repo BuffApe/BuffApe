@@ -136,7 +136,6 @@
   "studio.frame.lines.sameAgent": "同じエージェントがコーディングと検証をしています。別の目で確かめるには、「エージェント」で別のエージェントを選んでください。",
   "studio.frame.turn.stop": "停止",
   "studio.frame.turn.stopLabel": "このターンを停止",
-  "studio.frame.turn.workingFor": "作業中 · {time}",
   "studio.frame.turn.sending": "送信中",
   "studio.frame.turn.queued": "このターンが終わったら送信します",
   "studio.frame.turn.unqueue": "入力欄に戻す",

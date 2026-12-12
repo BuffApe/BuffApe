@@ -26,7 +26,8 @@ it.each(listeners)(
       if (!bound || typeof bound === 'string') throw new Error('No Vite listener');
       const response = await fetch(`http://${address}:${bound.port}/manifest.webmanifest`);
       expect(response.status).toBe(200);
-      expect(await response.json()).toMatchObject({ start_url: '/' });
+      // The playground's site answers its root: the console starts at /app.
+      expect(await response.json()).toMatchObject({ start_url: '/app', scope: '/' });
     } finally {
       await server.close();
     }

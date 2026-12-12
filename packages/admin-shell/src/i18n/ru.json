@@ -40,6 +40,8 @@
   "admin.themes.warm": "Тёплая",
   "admin.themes.bold": "Яркая",
   "admin.roles.owner": "Владелец",
+  "admin.roles.writer": "Автор",
+  "admin.roles.editor": "Редактор",
   "admin.platforms.web": "Веб",
   "admin.platforms.ios": "iOS",
   "admin.platforms.android": "Android",

@@ -169,10 +169,6 @@ export const signUpScenes: Scene[] = [
       email: unknownEmail,
     },
   ),
-  inApp('recover-done', 'recover: done, sign in again', 'ForgotPasswordView', {
-    ...recover,
-    step: 'done',
-  }),
   // The Owner's switch
   inAdmin('admin-off', 'Services: Apple and Google set up, neither on', 'ServicesView', {
     ...services,
@@ -216,7 +212,8 @@ export const signUpFlows: Flow[] = [
       { scene: 'signup-recover-email', caption: 'The email first.' },
       { scene: 'signup-recover-no-account', caption: 'No account? The same answer, no email.' },
       { scene: 'signup-recover-code', caption: 'The code and a new password.' },
-      { scene: 'signup-recover-done', caption: 'Every session ended; sign in again.' },
+      // Done is the same screen as Forgot password's: one scene.
+      { scene: 'password-done', caption: 'Every session ended; sign in again.' },
     ],
   },
 ];

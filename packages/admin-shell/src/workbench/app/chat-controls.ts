@@ -37,6 +37,7 @@ export function useChatControls(
   return {
     ...(notice?.id === chat.id ? notice : {}),
     seconds,
+    ...(chat.state === 'running' && chat.steps ? { steps: chat.steps } : {}),
     ...stop,
     ...save,
     onWait: () => setNotice(undefined),

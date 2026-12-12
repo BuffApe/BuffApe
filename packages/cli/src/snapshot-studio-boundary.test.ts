@@ -84,4 +84,5 @@ it('closed recursive key census covers every producer response, state and messag
   );
   // Includes every key, not just a deny-list: rawOutput (or any new name) is a closed-object failure.
   expect(builderKeys(root)).toEqual(allowed);
-});
+  // 0.7 s alone; 5.5 s inside the full suite on a busy four-core machine, past vitest's 5 s default.
+}, 60_000);

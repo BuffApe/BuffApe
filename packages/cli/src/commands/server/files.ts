@@ -44,6 +44,14 @@ export interface ServerPlan {
   appOrigin?: string;
   /** `hardening` from buffcore.config.ts: the debug guard, and core dumps (off unless `coreDumps`). */
   hardening?: Hardening;
+  /** The page door's paths the packages declare (`/docs/*`): Caddy sends them to the API too. */
+  pages?: readonly string[];
+  /**
+   * Set when a package answers the root (`/` and every path nothing else answers): Caddy sends
+   * the admin console's first parts (`/app`, `/people`, the product's own screens) to its files
+   * and everything else to the API.
+   */
+  root?: { console: readonly string[] };
   /** What the console reads when it starts (`/console.json`): its addresses and environment. */
   console?: { apiUrl: string; appUrl: string; environment: string };
 }

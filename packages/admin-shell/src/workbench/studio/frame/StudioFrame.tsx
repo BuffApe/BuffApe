@@ -14,6 +14,7 @@ import { AppUrl } from './RealApp.tsx';
 import { StudioRail } from './StudioRail.tsx';
 import { type Pane, StudioRegions } from './StudioRegions.tsx';
 import { STUDIO_SCROLLBARS } from './scrollbars.ts';
+import { useStoredNumber, useStoredWord } from './stored-choice.ts';
 import { TopBar } from './TopBar.tsx';
 
 const WIDE = { narrow: false };
@@ -122,7 +123,16 @@ function Body({
     props.onGo?.(to);
     setPane('page');
   };
-  const rail = frameRail(props, layout, go);
+  // On a desktop the person may fold the rail to its icons or open it; until they do, a mid width
+  // and the Prototype (which gives the device room) fold it. The chat panel keeps the width they set.
+  const [railChoice, setRailChoice] = useStoredWord('rail', RAIL_CHOICES, 'auto');
+  const [panelWidth, setPanelWidth] = useStoredNumber('panel.width');
+  const fits = layout === 'mid' || (layout === 'wide' && prototype);
+  const folded = !narrow && (railChoice === 'auto' ? fits : railChoice === 'icons');
+  const rail = frameRail(props, layout, go, {
+    folded,
+    onFold: narrow || props.reviewer ? undefined : (fold) => setRailChoice(fold ? 'icons' : 'full'),
+  });
   const panel = props.reviewer
     ? undefined
     : (visible: boolean) =>
@@ -161,6 +171,9 @@ function Body({
       panel={panel}
       panelOpen={open}
       contained={prototype}
+      folded={folded}
+      panelWidth={panelWidth}
+      onPanelWidth={setPanelWidth}
     />
   );
 }
@@ -194,7 +207,14 @@ function TopStrip({ children }: { children: ReactNode }) {
   );
 }
 
-function frameRail(props: StudioFrameProps, layout: FrameLayout, go: (page: StudioPage) => void) {
+const RAIL_CHOICES = ['auto', 'icons', 'full'] as const;
+
+function frameRail(
+  props: StudioFrameProps,
+  layout: FrameLayout,
+  go: (page: StudioPage) => void,
+  fold: { folded: boolean; onFold?: (folded: boolean) => void },
+) {
   return (
     <StudioRail
       level={props.level}
@@ -203,7 +223,8 @@ function frameRail(props: StudioFrameProps, layout: FrameLayout, go: (page: Stud
       reviewer={props.reviewer}
       page={props.page}
       product={props.product}
-      collapsed={layout === 'mid' || (layout === 'wide' && props.page === 'prototype')}
+      collapsed={fold.folded}
+      onCollapse={fold.onFold}
       block={layout === 'narrow'}
       onGo={go}
     />

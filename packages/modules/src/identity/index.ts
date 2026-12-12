@@ -28,7 +28,7 @@ export {
 export { default, identityModule } from './manifest.ts';
 export { leaveAccount, leavePart, removeMember, removePartRights } from './members.ts';
 export { inviteLink, type MembershipChange, onMembershipChanged } from './membership-points.ts';
-export type { IdentityOptions } from './options.ts';
+export { type IdentityOptions, knownRoles, operatorRoles } from './options.ts';
 export { github } from './outside/github.ts';
 export { LINK_FRESH_MINUTES } from './outside/link.ts';
 export { type OutsideProviderDef, outsideProviders } from './outside/provider.ts';

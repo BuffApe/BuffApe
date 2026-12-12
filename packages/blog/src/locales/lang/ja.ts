@@ -1,0 +1,23 @@
+export default {
+  'blog.title': 'ブログ',
+  'blog.all': 'すべて',
+  'blog.allPosts': 'すべての記事',
+  'blog.topics': 'トピック',
+  'blog.pages': 'その他の記事',
+  'blog.newer': '新しい記事',
+  'blog.older': '以前の記事',
+  'blog.page': '{page} / {pages} ページ',
+  'blog.pageTitle': '{title}（{page} ページ）',
+  'blog.empty': 'まだ記事はありません。',
+  'blog.minutes': '{minutes, plural, other {# 分で読めます}}',
+  'blog.author.posts': '{count, plural, other {# 件の記事}}',
+  'blog.newerPost': '新しい記事',
+  'blog.olderPost': '次の記事',
+  'blog.morePosts': 'ほかの記事',
+  'blog.rss.link': 'RSS フィード',
+  'blog.rss.title': '{name} のブログ',
+  'blog.rss.description': '{name} の最新記事。',
+  'blog.templates.post': 'ブログ記事',
+  'blog.errors.pathTaken':
+    'このアドレスはブログのページで使われています。別のパスを選んでください。',
+};

@@ -29,6 +29,9 @@ import { sshArgs } from './commands/server/ssh.ts';
 import { findRoot } from './project.ts';
 
 const images = () => ({ postgres: 'pgvector/pgvector:0.8.7-pg18', redis: 'redis:8.8.3-alpine' });
+/** The playground declares no pages; reading its composition is slow, so tests skip it. */
+const noPages = async () => [];
+
 const plan: ServerPlan = {
   name: 'shop',
   address: 'shop.example.test',
@@ -91,7 +94,7 @@ describe('the address', () => {
 
 describe('the plan', () => {
   it("runs the playground's API and worker from its root, with its development images", async () => {
-    const got = await planFor(findRoot(), siteOf({ networkOnly: '192.0.2.10' }), images);
+    const got = await planFor(findRoot(), siteOf({ networkOnly: '192.0.2.10' }), images, noPages);
     expect(got).toMatchObject({ name: 'playground', images: images() });
     expect(got.services).toEqual([
       { name: 'api', entry: 'src/server.ts' },
@@ -455,6 +458,7 @@ describe('ape server setup', () => {
     const deps = {
       root,
       images,
+      pages: noPages,
       remote: (destination: string, identity?: string) => {
         expect([destination, identity]).toEqual(['ape@192.0.2.10', 'made-up-key']);
         return async (command: string, input: string | Readable) => {
@@ -615,6 +619,7 @@ describe('the bucket', () => {
       {
         root: findRoot(),
         images,
+        pages: noPages,
         remote: () => async (command) => void calls.push(command),
         read: () => async () => '',
         log: () => {},

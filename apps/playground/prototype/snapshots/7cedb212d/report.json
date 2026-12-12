@@ -1,0 +1,350 @@
+{
+  "commit": "7cedb212d",
+  "createdAt": "2026-12-10T15:55:48.128Z",
+  "scene": "content-p3*",
+  "partialReason": "This report is partial because there is no earlier full report with failed scenes for this commit.",
+  "design": "48a015e4f24d5ac7fe0bddd7dc2af22381b276a3cf73f5cf1f3271e50b737d32",
+  "api": "stand-in",
+  "dirty": true,
+  "themes": [
+    "playground"
+  ],
+  "locales": [
+    "en",
+    "es",
+    "en-XA",
+    "ar-XB"
+  ],
+  "matrix": "full",
+  "matrixReason": "shared",
+  "selector": {
+    "skipped": "full",
+    "turns": [],
+    "picks": [],
+    "dropped": [],
+    "floor": [
+      "playground.light.en",
+      "playground.light.en-XA",
+      "playground.dark.en",
+      "playground.dark.en-XA"
+    ]
+  },
+  "scenes": [
+    {
+      "key": "content-p3-empty",
+      "title": "Content: no pieces yet, four to add",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "7cedb212d/content-p3-empty.playground.png",
+        "playground.dark": "7cedb212d/content-p3-empty.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "09591c1b64fcd4e8f3028360278fb2681a6fdc7810d1647a21b0f05fd24693ab",
+        "playground.dark": "88919c383486233a91f318ae5ad72c3d4de330ed7f3d8bab2be7d4231f49532c"
+      }
+    },
+    {
+      "key": "content-p3-empty-phone",
+      "title": "Content: no pieces yet, four to add · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "7cedb212d/content-p3-empty-phone.playground.png",
+        "playground.dark": "7cedb212d/content-p3-empty-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "17751a031efa2ced145f0311e200b9ea8024a98526facf8ddc5b299daff90bf3",
+        "playground.dark": "8951c731250628d439f743bab9e0c2bfcdbdac5df8e2702be7ba1ca3bc274288"
+      }
+    },
+    {
+      "key": "content-p3-add",
+      "title": "Content: adding Blog, what it brings and the command it runs",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "7cedb212d/content-p3-add.playground.png",
+        "playground.dark": "7cedb212d/content-p3-add.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "1823b53b2cb84045ed72de851feb1d4128c0cd421ed1c813f195b2218ed274f6",
+        "playground.dark": "be899e3b210672d7c3aa290772f1fcf1eb0152249463b0d1cc860ebf396103df"
+      }
+    },
+    {
+      "key": "content-p3-add-phone",
+      "title": "Content: adding Blog, what it brings and the command it runs · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "7cedb212d/content-p3-add-phone.playground.png",
+        "playground.dark": "7cedb212d/content-p3-add-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "0141cedac1bef26950820ce968007c2cb94d74ac32c89a67e8c9941fb8e7abba",
+        "playground.dark": "cef0987f63f30be4130f6ddff0518fb023f798530448c58e28342dfa6160266b"
+      }
+    },
+    {
+      "key": "content-p3-pieces",
+      "title": "Content: the pieces, with kinds, blocks and templates",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "7cedb212d/content-p3-pieces.playground.png",
+        "playground.dark": "7cedb212d/content-p3-pieces.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "aff7cb209f32c3b9baa1cf1198ea18d95590a1ac956c48316918c8ca1b42f212",
+        "playground.dark": "0db4c1d9df0a4102937987b3273321e3d206f4084cc9f1db362e7b897bf07a2f"
+      }
+    },
+    {
+      "key": "content-p3-pieces-phone",
+      "title": "Content: the pieces, with kinds, blocks and templates · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "7cedb212d/content-p3-pieces-phone.playground.png",
+        "playground.dark": "7cedb212d/content-p3-pieces-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "b662f4e7561febbc9c4d646327f83b56f436392664019a3227c17a533ed7d047",
+        "playground.dark": "1a867f0ef22613f9096893133e203fcce2a2b0bc2f35da0df272668ce5976988"
+      }
+    },
+    {
+      "key": "content-p3-kind",
+      "title": "Content: the Post kind, its fields, path, listing and roles",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "7cedb212d/content-p3-kind.playground.png",
+        "playground.dark": "7cedb212d/content-p3-kind.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "ee02fc1a33872b5cdf38544a5fa53b36fdcaa782eea523e759f0a1e404191435",
+        "playground.dark": "7ceea2abd5bfbed86cdc101c2ec02d1521bd2742cceb899159f1e22e5420b492"
+      }
+    },
+    {
+      "key": "content-p3-kind-phone",
+      "title": "Content: the Post kind, its fields, path, listing and roles · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "7cedb212d/content-p3-kind-phone.playground.png",
+        "playground.dark": "7cedb212d/content-p3-kind-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "941d63c7b5453f2c2695afc595c5c6793bd77696320a0321f68206ebbaab1035",
+        "playground.dark": "f8da1d09ba781314a2e1b055fa4c26b2850477291fda704e9c79f270702a6a3e"
+      }
+    },
+    {
+      "key": "content-p3-blocks",
+      "title": "Content: Docs’ blocks with sample content and live usage",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "7cedb212d/content-p3-blocks.playground.png",
+        "playground.dark": "7cedb212d/content-p3-blocks.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "e0c8f649d62af154eccb8e5acb3bb8be2b51c368bb91926c8d2c4a35e208d6e3",
+        "playground.dark": "9ef637fb548c96907da186b1d0bbad5aea13aa2737d771b7205018fd78a51e71"
+      }
+    },
+    {
+      "key": "content-p3-blocks-phone",
+      "title": "Content: Docs’ blocks with sample content and live usage · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "7cedb212d/content-p3-blocks-phone.playground.png",
+        "playground.dark": "7cedb212d/content-p3-blocks-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "52e042ecf437d2acb817667f02398966acc703b9bdee72174c6a0291d088c0f0",
+        "playground.dark": "4194feae7b588f89a1d45ff62016d28744b7af0fe65d0253ba01706628dd0bc0"
+      }
+    },
+    {
+      "key": "content-p3-blocks-blog",
+      "title": "Content: Blog’s blocks, none used on a live page yet",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "7cedb212d/content-p3-blocks-blog.playground.png",
+        "playground.dark": "7cedb212d/content-p3-blocks-blog.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "1aaa01c5bb2e37311c2d6b3d4088a7ed70c485be4688fe5e31791e12f5203727",
+        "playground.dark": "fafd3ce8afefcf5d82e4aa6bc8a00fb6ccdd5aaa71c26598be6a8fa2182b254b"
+      }
+    },
+    {
+      "key": "content-p3-blocks-blog-phone",
+      "title": "Content: Blog’s blocks, none used on a live page yet · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "7cedb212d/content-p3-blocks-blog-phone.playground.png",
+        "playground.dark": "7cedb212d/content-p3-blocks-blog-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "66ebb3e87bd9e80d73b6badd48944bbfe8fb3a25f1e04fb7a5ec9ca6658886de",
+        "playground.dark": "ebc6694160a86a280a7720cf511bbfb42d591d6457c3cb64d1af6e7ccfa362cf"
+      }
+    },
+    {
+      "key": "content-p3-change",
+      "title": "Content: Callout version 3, every record upgrades cleanly",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "7cedb212d/content-p3-change.playground.png",
+        "playground.dark": "7cedb212d/content-p3-change.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "9dcd87d67ded8ad4e7c3d238341f91b0a55fba628bbdbc321dc1719cff1c5352",
+        "playground.dark": "69d9b434dca04f08b28a63bea715e8fbd0b8189868c9a8c6d44d2c37dd467a35"
+      }
+    },
+    {
+      "key": "content-p3-change-phone",
+      "title": "Content: Callout version 3, every record upgrades cleanly · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "7cedb212d/content-p3-change-phone.playground.png",
+        "playground.dark": "7cedb212d/content-p3-change-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "dc8e814483c924af6bf211695eef1209759f5116744df58fedc9b4b2031ea40e",
+        "playground.dark": "b59b9aca407cd6ebbad006cec8736654c8a39b317ea4483d58d1ef4e92bb8ee6"
+      }
+    },
+    {
+      "key": "content-p3-change-breaks",
+      "title": "Content: Callout version 3, two records would break",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "7cedb212d/content-p3-change-breaks.playground.png",
+        "playground.dark": "7cedb212d/content-p3-change-breaks.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "df22e61065bc2036b06dfff62b5142a5e59dd43cb0ffc41a3ae9beba9620048f",
+        "playground.dark": "efa256a035d3ca705093fc3fb6e0a90816a6df93ec42e8f087bb9b1db33f077f"
+      }
+    },
+    {
+      "key": "content-p3-change-breaks-phone",
+      "title": "Content: Callout version 3, two records would break · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "7cedb212d/content-p3-change-breaks-phone.playground.png",
+        "playground.dark": "7cedb212d/content-p3-change-breaks-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "99d1e351b104b4088055f7e4bd3a96c1f0408956e261c01f93c5b8e2c0bc5220",
+        "playground.dark": "b5d223841889433877359824e0bfd96f2d928107bf85560ef9e311f00ba623c7"
+      }
+    },
+    {
+      "key": "content-p3-templates",
+      "title": "Content: templates as page previews",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "7cedb212d/content-p3-templates.playground.png",
+        "playground.dark": "7cedb212d/content-p3-templates.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "1e2e2a941866b2e9b20d31c0a5391459a72f9c22cbb14d2eb39c10420a7faa18",
+        "playground.dark": "762c33ac88f76c6fd4a10b9825adcb25b38294866db89a36cff32308fcf9e847"
+      }
+    },
+    {
+      "key": "content-p3-templates-phone",
+      "title": "Content: templates as page previews · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "7cedb212d/content-p3-templates-phone.playground.png",
+        "playground.dark": "7cedb212d/content-p3-templates-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "eccd42466e2c5b555c41acfe6b6ae64d0b04fa2c7a918f987f90db2c516db08a",
+        "playground.dark": "8e92b2bfc8aad4a60a1cde393345dc43c081e5202366fda9fd7e4976c7465796"
+      }
+    },
+    {
+      "key": "content-p3-starters",
+      "title": "Console: the starter drafts, said once after the first run",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "7cedb212d/content-p3-starters.playground.png",
+        "playground.dark": "7cedb212d/content-p3-starters.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "3d034882caaec897056627a2b4838f92826a4e1954f8f0ac5c1aba643fcdf4c3",
+        "playground.dark": "6ba70ca87baa27df01d8315a3ec70b0b295c50569ad460922e3915f45330852a"
+      }
+    },
+    {
+      "key": "content-p3-starters-phone",
+      "title": "Console: the starter drafts, said once after the first run · phone",
+      "surface": "admin",
+      "frame": "phone",
+      "screenshots": {
+        "playground": "7cedb212d/content-p3-starters-phone.playground.png",
+        "playground.dark": "7cedb212d/content-p3-starters-phone.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "fe7f911a6334b503205efa6c6de3868e7155bc8e89088000147f80eda86bbc45",
+        "playground.dark": "d3c2256b937cfbf9d8692b2dd4ac326555b2b4851a3aed03834b3b3403c9d1b7"
+      }
+    },
+    {
+      "key": "content-p3-blocks-rtl",
+      "title": "Content: Docs’ blocks, right to left",
+      "surface": "admin",
+      "frame": "admin",
+      "screenshots": {
+        "playground": "7cedb212d/content-p3-blocks-rtl.playground.png",
+        "playground.dark": "7cedb212d/content-p3-blocks-rtl.playground.dark.png"
+      },
+      "apiCalls": false,
+      "screenshotHashes": {
+        "playground": "760835cf7c824232a555da32d6f8a79c581164465af21e3a68cb9ef101f69ef6",
+        "playground.dark": "056df971de78e9a7708d9485630e927d31e7202058f245cb49a6eb2218f94b12"
+      }
+    }
+  ],
+  "problems": []
+}

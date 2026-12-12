@@ -152,6 +152,38 @@ export {
 } from './module.ts';
 export { outbound } from './outbound.ts';
 export { type Page, pageOf } from './page.ts';
+export {
+  FILE_POLICY,
+  PAGE_FILE_TYPES,
+  PAGE_HEADERS,
+  PAGE_POLICY,
+  PAGE_TYPES,
+  pagePolicy,
+} from './pages/answer.ts';
+export {
+  API_PAGE_PARTS,
+  CONSOLE_PAGE_PARTS,
+  checkServed,
+  FALLBACK_PAGE,
+  isRootPage,
+  normalizePagePath,
+  type PagePattern,
+  pagePatterns,
+  RESERVED_PAGE_PARTS,
+  ROOT_PAGE,
+} from './pages/patterns.ts';
+export {
+  type PageAnswer,
+  type PageApp,
+  type PageDef,
+  type PageDefs,
+  type PageFile,
+  type PageHandler,
+  type PageHtml,
+  type PageRedirect,
+  type PageRequest,
+  pagesOf,
+} from './pages/types.ts';
 export type { PrivacyDeletion, PrivacyExport, RetentionDays } from './privacy.ts';
 export { redact, redactText } from './redact.ts';
 export {

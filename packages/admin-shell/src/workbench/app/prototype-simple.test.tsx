@@ -196,7 +196,7 @@ it('keeps Prototype replies readable and folds only the details they carry', () 
   expect(screen.getByText('Each note now shows two lines.')).toBeTruthy();
   expect(screen.getByText('I also checked the list.')).toBeTruthy();
   expect(container.querySelectorAll('details')).toHaveLength(1);
-  const details = screen.getByText('Details');
+  const details = screen.getByText('Details', { selector: 'summary' });
   expect(details.closest('details')?.open).toBe(false);
   fireEvent.click(details);
   expect(container.querySelector('details pre')?.textContent).toContain('Scenes: notes-many');

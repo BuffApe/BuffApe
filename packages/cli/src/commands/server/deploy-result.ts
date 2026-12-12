@@ -114,6 +114,12 @@ export function outcomeOf(error: unknown): { result: DeployOutcome; error: strin
           error:
             'The image holds a coding agent or development tooling (the output above names it): nothing was changed.',
         };
+      case SCRIPT_EXIT.blocksRefused:
+        return {
+          result: 'refused',
+          error:
+            'A published or draft record would break with the new release (the output above names it): nothing was restarted, and the release that runs keeps serving. Records saved by a newer release can be accepted to go back anyway: deploy with --accept-newer-content.',
+        };
       case SCRIPT_EXIT.unsafeMigration:
         return {
           result: 'refused',

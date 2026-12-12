@@ -3,7 +3,7 @@
 // (PROTOTYPE.md). Composed into `prototype/scenes.ts`.
 import type { SceneInput } from '@buffcore/config';
 import type * as app from '../app/src/prototype/views.ts';
-import { longNotes, manyNotes, notes, oneNote, savedNotes, tip } from './data/notes.ts';
+import { longNotes, notes, oneNote, savedNotes, tip } from './data/notes.ts';
 
 /** Taps do nothing in a scene. */
 const tap = () => {};
@@ -64,7 +64,8 @@ export const notesScenes: SceneInput<{ app: typeof app }>[] = [
     props: { ...notesView, notes },
   },
   // The states a journey can reach, each the app's own screen over its seeded store. `NotesScene`
-  // is the same mapping the home uses; a scene shows one state with no timers.
+  // is the same mapping the home uses; a scene shows one state with no timers. The `many` state is
+  // `notes` above: the same seven notes.
   {
     key: 'notes-one',
     title: 'Notes · one note',
@@ -72,14 +73,6 @@ export const notesScenes: SceneInput<{ app: typeof app }>[] = [
     group: 'Notes',
     view: 'NotesScene',
     props: { state: 'one', notes: oneNote, tip },
-  },
-  {
-    key: 'notes-many',
-    title: 'Notes · seven notes',
-    surface: 'app',
-    group: 'Notes',
-    view: 'NotesScene',
-    props: { state: 'many', notes: manyNotes, tip },
   },
   {
     key: 'notes-long',

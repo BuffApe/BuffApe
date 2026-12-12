@@ -129,7 +129,6 @@
   "studio.frame.lines.sameAgent": "Код пишет и проверяет один и тот же агент. Для второго взгляда выберите другого агента в разделе «Агенты».",
   "studio.frame.turn.stop": "Стоп",
   "studio.frame.turn.stopLabel": "Остановить этот ход",
-  "studio.frame.turn.workingFor": "Работает · {time}",
   "studio.frame.turn.sending": "Отправка",
   "studio.frame.turn.queued": "Уйдёт, когда закончится этот ход",
   "studio.frame.turn.unqueue": "Вернуть в поле ввода",

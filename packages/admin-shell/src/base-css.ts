@@ -20,5 +20,11 @@ a{color:var(--text-link);text-underline-offset:0.18em}
 }
 [dir="rtl"] .ac-mirror{transform:scaleX(-1)}
 @keyframes ac-spin{to{transform:rotate(360deg)}}
+@keyframes ac-slide{from{inset-inline-start:-40%}to{inset-inline-start:100%}}
+.ac-progress-slide{animation:ac-slide 1.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.ac-progress-slide{animation:none;inline-size:100%!important;opacity:.4}}
+.ac-resize-handle{position:absolute;inset-block:0;inset-inline-start:calc(var(--space-2) * -1);inline-size:var(--space-4);cursor:col-resize;touch-action:none;z-index:2}
+.ac-resize-handle::after{content:"";position:absolute;inset-block:0;inset-inline-start:calc(50% - 1px);inline-size:2px;background:transparent;transition:background var(--duration-fast) var(--ease-standard)}
+.ac-resize-handle:hover::after,.ac-resize-handle:focus-visible::after,.ac-resize-handle[data-dragging]::after{background:var(--brand-solid)}
 @keyframes ac-rise{from{opacity:0;transform:translateY(calc(8px * var(--motion-distance)))}to{opacity:1;transform:none}}
 `;

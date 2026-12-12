@@ -8,6 +8,7 @@ export const es = {
   'chat.lines.write': 'Escribió {target}',
   'chat.lines.search': 'Buscó {target}',
   'chat.lines.ran': 'Ejecutó {target}',
+  'chat.lines.fetch': 'Consultó {target}',
   'chat.lines.other': 'Herramienta: {target}',
   'chat.lines.refused': 'No se permite en este paso',
   'chat.lines.refusal.redirect':

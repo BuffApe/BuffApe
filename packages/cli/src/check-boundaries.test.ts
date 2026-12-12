@@ -298,6 +298,13 @@ const later = await import('./lazy.ts');`;
     expect(tablesIn('const s = "with x as (select 1) select * from y";')).toEqual([
       { line: 1, table: 'y' },
     ]);
+    // A table lock, and a subquery another query joins, are SQL too.
+    expect(tablesIn("const s = 'lock table b_things in share mode';")).toEqual([
+      { line: 1, table: 'b_things' },
+    ]);
+    expect(tablesIn("const s = '(select id from b_parts)';")).toEqual([
+      { line: 1, table: 'b_parts' },
+    ]);
   });
 });
 
@@ -369,12 +376,113 @@ describe('ape check boundaries: in a repository', () => {
     expect(findReaches(repo, playground.packages, playground.hosts)).toEqual([]);
   });
 
+  it('finds none in @buffcore/publish: it reaches content, uploads and inbox through their public entries', () => {
+    // Publish isn't in the playground's composition here: hold its folder to the same rules.
+    const dir = `${repo.replaceAll('\\', '/')}/packages/publish/src`;
+    const publish: Owned = {
+      ...{ key: 'publish', dir, entry: '@buffcore/publish', tables: [] },
+      ...{ entities: [], exports: [], extension: true },
+    };
+    const keys = playground.packages.map((p) => p.key);
+    expect(keys).toEqual(expect.arrayContaining(['content', 'uploads', 'inbox']));
+    const found = findReaches(repo, [...playground.packages, publish], playground.hosts);
+    expect(found.filter((r) => r.from === 'publish')).toEqual([]);
+    // A lock on content's table, or a subquery on uploads', planted in publish, is caught.
+    const planted = [
+      "await em.execute('lock table content_versions in share mode');",
+      "const UPLOADS = '(select id from uploads)';",
+    ].join('\n');
+    const caught = reachesIn(
+      `${dir}/media/planted.ts`,
+      planted,
+      [...playground.packages, publish],
+      () => undefined,
+    );
+    expect(caught.map((r) => `${r.line} ${r.kind} ${r.to}`)).toEqual([
+      '1 sql content',
+      '2 sql uploads',
+    ]);
+  });
+
+  it('finds none in @buffcore/docs: it reaches content through its public SQL and publish', () => {
+    // Docs isn't in the playground's composition: hold its folder to the same rules.
+    const dir = `${repo.replaceAll('\\', '/')}/packages/docs/src`;
+    const docs: Owned = {
+      ...{ key: 'docs', dir, entry: '@buffcore/docs', tables: [] },
+      ...{ entities: [], exports: [], extension: true },
+    };
+    const keys = playground.packages.map((p) => p.key);
+    expect(keys).toEqual(expect.arrayContaining(['content', 'publish']));
+    const owners = [...playground.packages, docs];
+    const found = findReaches(repo, owners, playground.hosts);
+    expect(found.filter((r) => r.from === 'docs')).toEqual([]);
+    // Content's tables named in docs' SQL are caught.
+    const planted = 'const LIVE = `select * from content_items i join content_versions v on true`;';
+    const caught = reachesIn(`${dir}/nav/planted.ts`, planted, owners, () => undefined);
+    expect(caught.map((r) => `${r.line} ${r.kind} ${r.to}`)).toEqual([
+      '1 sql content',
+      '1 sql content',
+    ]);
+  });
+
+  it('finds none in @buffcore/blog: it reaches content and identity through their public entries', () => {
+    // The blog isn't in the playground's composition: hold its folder to the same rules.
+    const dir = `${repo.replaceAll('\\', '/')}/packages/blog/src`;
+    const blog: Owned = {
+      ...{ key: 'blog', dir, entry: '@buffcore/blog', tables: [] },
+      ...{ entities: [], exports: [], extension: true },
+    };
+    const keys = playground.packages.map((p) => p.key);
+    expect(keys).toEqual(expect.arrayContaining(['content', 'identity', 'publish']));
+    const owners = [...playground.packages, blog];
+    const found = findReaches(repo, owners, playground.hosts);
+    expect(found.filter((r) => r.from === 'blog')).toEqual([]);
+    // Content's and identity's tables named in the blog's SQL are caught.
+    const planted = [
+      'const LIVE = `select * from content_versions`;',
+      'const STAFF = `select name from users`;',
+    ].join('\n');
+    const caught = reachesIn(`${dir}/planted.ts`, planted, owners, () => undefined);
+    expect(caught.map((r) => `${r.line} ${r.kind} ${r.to}`)).toEqual([
+      '1 sql content',
+      '2 sql identity',
+    ]);
+  });
+
+  it('finds none in @buffcore/site: it reaches content through publish only', () => {
+    // Site is in the playground's composition: its folder is held to the rules there, and a
+    // content table named in its SQL is caught.
+    const site = playground.packages.find((p) => p.key === 'site');
+    expect(site?.dir).toMatch(/packages\/site\/src$/);
+    expect(site?.tables).toEqual([]);
+    const found = findReaches(repo, playground.packages, playground.hosts);
+    expect(found.filter((r) => r.from === 'site')).toEqual([]);
+    const planted = 'const LIVE = `select * from content_items i join publish_paths p on true`;';
+    const caught = reachesIn(
+      `${site?.dir}/kind/planted.ts`,
+      planted,
+      playground.packages,
+      () => undefined,
+    );
+    expect(caught.map((r) => `${r.line} ${r.kind} ${r.to}`)).toEqual([
+      '1 sql content',
+      '1 sql publish',
+    ]);
+  });
+
   it("holds an extension to the rules too: its package's folder is in the map, marked", () => {
     const feedback = playground.packages.find((p) => p.key === 'feedback');
     expect(feedback?.dir).toMatch(/packages\/feedback\/src$/);
     expect(feedback?.tables).toEqual(['feedback_items']);
     const extensions = playground.packages.filter((p) => p.extension).map((p) => p.key);
-    expect(extensions.sort()).toEqual(['affiliates', 'feedback', 'payments', 'waitlist']);
+    expect(extensions.sort()).toEqual([
+      'affiliates',
+      'feedback',
+      'payments',
+      'publish',
+      'site',
+      'waitlist',
+    ]);
   });
 
   it("refuses the product's own imports of a package a cloud added, and none without the list", () => {

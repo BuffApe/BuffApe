@@ -25,7 +25,7 @@ export default {
   'studio.level.always': 'At every level, a person approves going live, money and named approvals.',
   'studio.level.committed': 'Saved level',
   'studio.level.effective': 'In effect now',
-  'studio.level.status.unknown': 'Not confirmed: your saved level couldn’t be read.',
+  'studio.level.status.unknown': 'Couldn’t read your saved level. Reload the page to try again.',
   'studio.level.status.unsaved': 'Not saved yet.',
   'studio.level.unknown': 'Reading…',
   'studio.level.design.unknown':
@@ -54,7 +54,7 @@ export default {
   'studio.level.agentSeal': 'Autopilot can approve this',
   'studio.level.youSeal': 'You approve',
   'studio.level.sealUnknown': 'Reading who approves…',
-  'studio.level.bar.unconfirmed': '{level} · not confirmed',
+  'studio.level.bar.unconfirmed': '{level} · couldn’t load whether it’s on',
   'studio.level.bar.saving': '{level} · saving…',
   'studio.level.bar.refused': '{level} · last save refused',
   'studio.level.bar.partial': '{level} · saved with a note',
@@ -80,4 +80,12 @@ export default {
     '{agent} won’t stop for your OK before it runs commands or edits files.',
   'studio.level.neverAsk.warning':
     'Only the hard limits still stop it: keys and sign-ins, going live, production settings, publishing code and downloads. Use it on a computer you can afford to reset.',
+  'studio.level.menu.question': 'How much should {agent} do on its own?',
+  'studio.level.menu.now': 'On now',
+  'studio.level.menu.always': 'You always approve going live and money.',
+  'studio.level.menu.neverAsk': 'Never stops to ask for permission',
+  'studio.level.menu.more': 'More options',
+  'studio.level.menu.unloaded': 'You picked {level}, but the studio couldn’t load whether it’s on.',
+  'studio.level.menu.unread': 'The studio couldn’t load which level is on.',
+  'studio.level.menu.reload': 'Reload the page',
 } as const;

@@ -1,0 +1,46 @@
+{
+  "name": "@buffcore/docs",
+  "version": "0.8.54",
+  "description": "An extension: documentation pages on publish: the doc kind under /docs and its blocks (callout, steps, tabs, cards, accordion, code group, image).",
+  "license": "Apache-2.0",
+  "author": "BuffApe",
+  "homepage": "https://buffape.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/buffape/buffape.git",
+    "directory": "packages/docs"
+  },
+  "bugs": {
+    "url": "https://github.com/buffape/buffape/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/server.ts"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": "./dist/server.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@buffcore/contracts": "workspace:*",
+    "@buffcore/modules": "workspace:*",
+    "@buffcore/publish": "workspace:*",
+    "@buffcore/server": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@buffcore/config": "workspace:*"
+  }
+}

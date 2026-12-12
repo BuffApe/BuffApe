@@ -17,7 +17,8 @@ export const Upload = z.object({
   id: zId,
   /** The product's kind, e.g. `schoolwork`. */
   kind: z.string(),
-  accountId: zId,
+  /** Null for a kind the product owns (`owner: 'product'`): it belongs to no account. */
+  accountId: zId.nullable(),
   /** The profile it is about; null for the account's own. */
   profileId: zId.nullable(),
   status: z.enum(UPLOAD_STATUSES),
@@ -61,6 +62,6 @@ export const getUpload = route({
   actors: ['device', 'profile'],
   name: 'get_upload',
   description:
-    'One upload and how far it is: for a member of its account, or a device acting as the profile it is about.',
+    'One upload and how far it is: for a member of its account, or a device acting as the profile it is about; for a kind the product owns, for operators with Owner or one of its roles.',
   closedBecause: "A person's app session",
 });

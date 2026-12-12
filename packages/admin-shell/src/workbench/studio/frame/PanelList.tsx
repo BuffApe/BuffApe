@@ -1,6 +1,8 @@
 import { useT } from '@buffcore/i18n/react';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Button } from '../../../components/Button.tsx';
+import { WorkingBar } from './ActivityBar.tsx';
+import { activityOf } from './activity.ts';
 import { PanelMessage } from './PanelMessage.tsx';
 import { PanelRefused } from './PanelRefused.tsx';
 import { answeredLine, PermissionAsk } from './PermissionAskFold.tsx';
@@ -9,7 +11,7 @@ import { isPlatformCommand, PlatformsCard } from './PlatformsCard.tsx';
 import type { ControlledAgent, TurnMessage } from './panelControls.ts';
 import { panelLines, refusedCall } from './panelLines.ts';
 import { ClearedLine, StuckTurn } from './StuckTurn.tsx';
-import { QueuedLine, WorkingBar } from './TurnControls.tsx';
+import { QueuedLine } from './TurnControls.tsx';
 
 const listStyle = {
   listStyle: 'none',
@@ -28,7 +30,17 @@ const listStyle = {
 const pageSize = 200;
 
 /** Follow appended or updated lines until the person scrolls away from the end. */
-export function PanelList({ agent, simple }: { agent: ControlledAgent; simple?: boolean }) {
+export function PanelList({
+  agent,
+  simple,
+  details = true,
+}: {
+  agent: ControlledAgent;
+  simple?: boolean;
+  /** With Details closed, the agent's calls (reads, edits, commands) stay out of the chat; a refused
+   * call and a limit's card still show, since the person may act on them. */
+  details?: boolean;
+}) {
   const t = useT();
   const list = useRef<HTMLOListElement>(null);
   const follow = useRef(true);
@@ -36,10 +48,15 @@ export function PanelList({ agent, simple }: { agent: ControlledAgent; simple?: 
   const first = earliest ?? Math.max(0, agent.messages.length - pageSize);
   // A folded permission answer says what the studio's own line for it says: that line waits.
   const folded = answeredLine(agent.messages, agent.turn?.ask?.answered);
-  const lines = panelLines(agent.messages, first).filter(({ position }) => position !== folded);
+  const lines = panelLines(agent.messages, first).filter(
+    ({ message, position }) =>
+      position !== folded &&
+      (details || !message.tool || !!message.tool.limit || !!message.tool.refused),
+  );
   const latestEnd = lines.findLastIndex(({ message }) => message.end);
   const refused = refusedCall(agent.messages, agent.running);
   const onPlatforms = agent.turn?.onPlatforms;
+  const activity = agent.running ? activityOf(agent.messages) : undefined;
   useLayoutEffect(() => {
     if (follow.current && list.current) list.current.scrollTop = list.current.scrollHeight;
   });
@@ -97,9 +114,9 @@ export function PanelList({ agent, simple }: { agent: ControlledAgent; simple?: 
         (agent.turn?.stuck ? (
           <StuckTurn agent={agent.name} turn={agent.turn} />
         ) : agent.turn?.ask ? (
-          <PermissionAsk agent={agent.name} turn={agent.turn} />
+          <PermissionAsk agent={agent.name} turn={agent.turn} activity={activity} />
         ) : (
-          <WorkingBar turn={agent.turn ?? {}} />
+          <WorkingBar turn={agent.turn ?? {}} activity={activity} />
         ))}
       <Place id="chat.end" />
     </ol>

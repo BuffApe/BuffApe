@@ -18,7 +18,7 @@ function lazyViews(source: string, edges: Imports) {
   if (!tokens || !/^import \{[\w\s,]*\blazy\b[\w\s,]*} from "react";$/m.test(source))
     return { views, imports };
   const declaration =
-    /^export const (\w+) = lazy\(\s*\(\) => import\("(\.\/[^"?\\]+)"\)\.then\(\(m\) => \(\{ default: m\.\1 }\)\)\s*\);$/gm;
+    /^export const (\w+) = lazy\(\s*\(\) => import\("(\.\.?\/[^"?\\]+)"\)\.then\(\(m\) => \(\{ default: m\.\1 }\)\)\s*\);$/gm;
   for (const { 1: name, 2: spec, index } of source.matchAll(declaration)) {
     if (!name || !spec || inProse(tokens.prose, index)) continue;
     const targets = edges.filter((edge) => edge.original === spec);

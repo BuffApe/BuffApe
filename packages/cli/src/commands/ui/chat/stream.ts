@@ -42,6 +42,8 @@ interface Watching {
   freshRetry?: boolean;
 }
 
+type Line = Chat['messages'][number];
+
 class TurnStream {
   private readonly decoder = new StringDecoder('utf8');
   private readonly result: TurnResult = { code: 1, done: false, failed: false, signedOut: false };
@@ -52,8 +54,8 @@ class TurnStream {
   private exited = false;
   private finished = false;
   private drain: ReturnType<typeof setTimeout> | undefined;
-  private readonly calls = new Map<string, Chat['messages'][number]>();
-  private readonly readTargets = new WeakMap<Chat['messages'][number], string[]>();
+  private readonly calls = new Map<string, Line>();
+  private readonly readTargets = new WeakMap<Line, string[]>();
   private readonly written = new Set<string>();
   private readonly permissions: Promise<void>[] = [];
 
@@ -143,7 +145,8 @@ class TurnStream {
       const call = this.calls.get(event.id);
       // The limits refused a command: the chat shows the limit's card in place of its line.
       if (event.limit && call?.tool?.verb === 'ran') call.tool.limit = event.limit;
-      if (call) this.refuse(call, inTree(chat.work) && !event.limit ? event.reason : undefined);
+      const reason = inTree(chat.work) && !event.limit ? event.reason : undefined;
+      if (call) this.refuse(call, reason, !!event.limit);
       return;
     }
     const existing = event.id ? this.calls.get(event.id) : undefined;
@@ -162,7 +165,7 @@ class TurnStream {
       lineText(`chat.lines.${verb}`, { target: targets.join(', ') }),
       chat.agent,
     );
-    const call = chat.messages.at(-1) as Chat['messages'][number];
+    const call = chat.messages.at(-1) as Line;
     call.tool = { verb, targets };
     if (verb === 'read') this.readTargets.set(call, rawTargets);
     if (verb === 'edit' || verb === 'write') for (const target of targets) this.written.add(target);
@@ -170,7 +173,8 @@ class TurnStream {
     if (event.refused) this.refuse(call);
   }
 
-  private refuse(call: Chat['messages'][number], reason?: ChatRefusalReason): void {
+  /** A call a limit refused offers no folder to allow: no folder lets a limit through. */
+  private refuse(call: Line, reason?: ChatRefusalReason, limited = false): void {
     const { folder, adapter } = this.options;
     if (!call.tool || call.tool.refused) return;
     call.tool.refused = true;
@@ -178,7 +182,7 @@ class TurnStream {
       call.tool.reason = reason;
       call.text = refusalText(reason, call.tool.verb, call.tool.targets[0] ?? '');
     } else call.text += ` · ${lineText('chat.lines.refused')}`;
-    if (reason === 'taskOutput') return;
+    if (reason === 'taskOutput' || limited) return;
     const targets = this.readTargets
       .get(call)
       ?.filter((path) => outside(relativeTarget(folder, path)));
@@ -186,7 +190,7 @@ class TurnStream {
     this.permissions.push(this.permission(call, targets));
   }
 
-  private async permission(call: Chat['messages'][number], targets: string[]): Promise<void> {
+  private async permission(call: Line, targets: string[]): Promise<void> {
     const { chat, folder, store } = this.options;
     const reads = await Promise.all(
       targets.map(async (target) => {
@@ -203,7 +207,7 @@ class TurnStream {
     const paths = pathApi(folder);
     const path = sibling ?? pathText(paths.dirname(paths.resolve(folder, target)));
     message(chat, 'system', lineText('chat.lines.permission', { path }), chat.agent);
-    const notice = chat.messages.pop() as Chat['messages'][number];
+    const notice = chat.messages.pop() as Line;
     notice.permission = {
       path,
       setting: 'permissions.additionalDirectories',

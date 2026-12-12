@@ -2,8 +2,10 @@
 // (`lang/index.ts`). This language's own files are listed here; nothing else names them.
 import type { Messages } from '@buffcore/i18n';
 import workbench from '../../../i18n/ko.json' with { type: 'json' };
+import activity from '../activity.ko.json' with { type: 'json' };
 import approval from '../approval.ko.json' with { type: 'json' };
 import comp from '../comp.ko.json' with { type: 'json' };
+import content from '../content.ko.json' with { type: 'json' };
 import drawn from '../drawn.ko.json' with { type: 'json' };
 import files from '../files.ko.json' with { type: 'json' };
 import frame from '../frame.ko.json' with { type: 'json' };
@@ -28,6 +30,7 @@ const messages: Messages = {
   ...approval,
   ...structure,
   ...comp,
+  ...content,
   ...files,
   ...prototype,
   ...simple,
@@ -35,6 +38,7 @@ const messages: Messages = {
   ...save,
   ...drawn,
   ...frame,
+  ...activity,
   ...fresh,
   ...levels,
   ...loop,

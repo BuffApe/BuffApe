@@ -2,6 +2,7 @@
 // open. The conversation is most of the person's work; approvals are the rest.
 import { useT } from '@buffcore/i18n/react';
 import { useEffect } from 'react';
+import { Button } from '../../../components/Button.tsx';
 import { Icon } from '../../../components/Icon.tsx';
 import { captionText } from '../../../components/styles.ts';
 import { ChangeList } from '../marks/ChangeList.tsx';
@@ -9,8 +10,16 @@ import { type MarkSheet, type MarksPage, useActiveMarks, useMarkSheet } from '..
 import { ComposerView, useComposer } from './Composer.tsx';
 import { PanelList } from './PanelList.tsx';
 import type { ControlledAgent } from './panelControls.ts';
+import { useStoredFlag } from './stored-choice.ts';
 
-function PanelHeader({ agent, where }: { agent: ControlledAgent; where: string }) {
+interface HeaderProps {
+  agent: ControlledAgent;
+  where: string;
+  details: boolean;
+  onDetails: (open: boolean) => void;
+}
+
+function PanelHeader({ agent, where, details, onDetails }: HeaderProps) {
   const t = useT();
   return (
     <header
@@ -40,7 +49,7 @@ function PanelHeader({ agent, where }: { agent: ControlledAgent; where: string }
       >
         <Icon name="sparkles" size="var(--icon-sm)" />
       </span>
-      <span style={{ display: 'grid', minWidth: 0 }}>
+      <span style={{ display: 'grid', minWidth: 0, flex: 1 }}>
         <strong
           translate="no"
           style={{ color: 'var(--text-strong)', fontWeight: 'var(--weight-medium)' }}
@@ -51,6 +60,17 @@ function PanelHeader({ agent, where }: { agent: ControlledAgent; where: string }
           {t('studio.frame.panel.where', { where: agent.where ?? where })}
         </span>
       </span>
+      {/* Commands, reads and other calls: closed by default, the person's choice remembered. */}
+      <Button
+        size="sm"
+        variant="ghost"
+        style={{ flexShrink: 0 }}
+        iconEnd={details ? 'chevron-up' : 'chevron-down'}
+        aria-pressed={details}
+        onClick={() => onDetails(!details)}
+      >
+        {t('studio.frame.details')}
+      </Button>
     </header>
   );
 }
@@ -94,6 +114,7 @@ export function AgentPanel({
   onRemoveAttachment,
 }: AgentPanelProps) {
   const t = useT();
+  const [details, setDetails] = useStoredFlag('details', false);
   const composer = { agent, simple, focusComposer, onSend, onAttach, onRemoveAttachment };
   const model = useComposer(composer);
   // While the open Prototype page has marks, the change list rides on the box (a queued message
@@ -119,8 +140,13 @@ export function AgentPanel({
         borderInlineStart: 'var(--border-width-hairline) solid var(--border-hairline)',
       }}
     >
-      <PanelHeader agent={agent} where={where} />
-      <PanelList key={agent.chatId ?? agent.about} agent={agent} simple={simple} />
+      <PanelHeader agent={agent} where={where} details={details} onDetails={setDetails} />
+      <PanelList
+        key={agent.chatId ?? agent.about}
+        agent={agent}
+        simple={simple}
+        details={details}
+      />
       {listed ? (
         <ChangeList agent={agent} page={page} sheet={sheet} />
       ) : (

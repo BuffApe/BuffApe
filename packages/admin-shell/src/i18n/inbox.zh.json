@@ -13,6 +13,7 @@
   "admin.inbox.kind": "类型",
   "admin.inbox.kindAll": "全部类型",
   "admin.inbox.kinds.set_review": "集合审核",
+  "admin.inbox.kinds.publish_request": "发布请求",
   "admin.inbox.resolutions.published": "已发布",
   "admin.inbox.resolutions.sent_back": "已退回",
   "admin.inbox.priority.high": "高",

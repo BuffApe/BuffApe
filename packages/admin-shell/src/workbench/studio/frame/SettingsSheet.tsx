@@ -11,11 +11,13 @@ import {
 } from '../../../components/language-options.ts';
 import { Select } from '../../../components/Select.tsx';
 import { Sheet } from '../../../components/Sheet.tsx';
+import { Switch } from '../../../components/Switch.tsx';
 import { captionText } from '../../../components/styles.ts';
 import { LevelChoiceContext } from '../../app/level-choice.tsx';
 import type { Level, StudioPage, StudioProduct } from '../types.ts';
 import { useMachine } from './machine.ts';
 import { COMPUTER } from './PlaceList.tsx';
+import { useStoredFlag } from './stored-choice.ts';
 
 const heading = {
   ...captionText,
@@ -94,6 +96,7 @@ export function SettingsSheet({
   const name = t(`studio.frame.level.${level}`);
   const never = useContext(LevelChoiceContext)?.neverAsk;
   const computer = places ? COMPUTER.filter(({ id }) => places.includes(id)) : COMPUTER;
+  const [chime, setChime] = useStoredFlag('chime', true);
   return (
     <Sheet title={t('studio.frame.settings')} onClose={onClose}>
       <div style={{ display: 'grid', gap: 'var(--space-4)' }}>
@@ -128,6 +131,15 @@ export function SettingsSheet({
             />
           </Section>
         )}
+        <Section title={t('studio.frame.chime.section')}>
+          <span style={{ paddingInline: 'var(--space-3)' }}>
+            <Switch on={chime} onChange={setChime} label={t('studio.frame.chime.label')} />
+          </span>
+          <p style={note}>
+            <Icon name="bell" size="var(--icon-sm)" />
+            <span>{t('studio.frame.chime.help')}</span>
+          </p>
+        </Section>
         {computer.length > 0 && (
           <Section title={machine.name}>
             {computer.map(({ id, icon }) => (
