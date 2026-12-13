@@ -3,11 +3,14 @@ import { Banner } from '../../../components/Banner.tsx';
 import { Button } from '../../../components/Button.tsx';
 import { Icon } from '../../../components/Icon.tsx';
 import { captionText } from '../../../components/styles.ts';
+import { ReportThis } from '../community/ReportThis.tsx';
+import { useErrorShown } from '../community/usage-api.ts';
 import type { TurnControls } from './panelControls.ts';
 
 /** Clear is the only control allowed to send confirmation. */
 export function StuckTurn({ agent, turn }: { agent: string; turn: TurnControls }) {
   const t = useT();
+  useErrorShown('agent', 'timeout');
   return (
     <li style={{ position: 'sticky', insetBlockEnd: 0 }}>
       <Banner
@@ -31,6 +34,7 @@ export function StuckTurn({ agent, turn }: { agent: string; turn: TurnControls }
           <Button size="sm" variant="ghost" disabled={turn.stopping} onClick={turn.onWait}>
             {t('studio.frame.turn.stuck.wait')}
           </Button>
+          <ReportThis area="agent" code="timeout" message={turn.stuck} />
         </span>
       </Banner>
     </li>

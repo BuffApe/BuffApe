@@ -251,7 +251,13 @@ describe('studio routes', () => {
     execFileSync('git', ['config', 'user.name', 'Person'], { cwd: root });
     execFileSync('git', ['config', 'user.email', 'person@example.test'], { cwd: root });
     expect((await call('/api/level', { level: 'auto' })).status).toBe(202);
-    expect(await readAgentsFile(root)).toEqual({ default: 'claude', work: {}, level: 'auto' });
+    // A level change writes Skip permission prompts out: on, as a file that never named it is.
+    expect(await readAgentsFile(root)).toEqual({
+      default: 'claude',
+      work: {},
+      level: 'auto',
+      neverAsk: true,
+    });
     await writeAgentsFile(root, { default: 'codex', level: 'review', work: { coding: 'codex' } });
     const path = join(root, 'plan', 'agents.md');
     writeFileSync(path, `${readFileSync(path, 'utf8')}Keep this person's notes.\n`);
@@ -260,9 +266,10 @@ describe('studio routes', () => {
       default: 'codex',
       work: { coding: 'codex' },
       level: 'lead',
+      neverAsk: true,
     });
     expect(readFileSync(path, 'utf8')).toContain("Keep this person's notes.");
-  });
+  }, 30_000); // two level saves, each a commit: seconds of git on a loaded Windows host
 
   it('uses the core command and stack routes for the Dev page', async () => {
     const { call, options, run } = await fixture();
@@ -374,6 +381,9 @@ describe('the studio is the only page', () => {
         '/api/outside/merge',
         '/api/studio',
         '/api/level',
+        // C3: the version notice and the person's choices about it.
+        '/api/version',
+        '/api/version',
         // SRC3: the start page's files, before the brief starts.
         '/api/studio/sources',
         '/api/studio/sources',
@@ -381,6 +391,20 @@ describe('the studio is the only page', () => {
         '/api/studio/sources/started',
         '/api/brand/icon',
         '/api/brand/icon',
+        // C4: the heart's state and its answers.
+        '/api/heart',
+        '/api/heart',
+        // C7: usage sharing's state, the person's acts and the install ID's two copies.
+        '/api/usage',
+        '/api/usage',
+        '/api/usage/install',
+        '/api/usage/log',
+        '/api/usage/event',
+        // C9: problem reports from the studio's sheet.
+        '/api/report',
+        '/api/report/draft',
+        '/api/report/send',
+        '/api/report/discard',
         '/api/fresh/:step',
         '/api/fresh/:step/answer',
         '/api/agents/review',

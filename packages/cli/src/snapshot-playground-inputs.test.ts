@@ -8,8 +8,9 @@ import { expect, it, vi } from 'vitest';
 import * as bundle from './commands/prototype/snapshot-bundle.ts';
 import { loadScenes } from './commands/prototype/snapshot-command.ts';
 import * as dependencies from './commands/prototype/snapshot-dependencies.ts';
-import { plainData } from './commands/prototype/snapshot-hashes.ts';
+import { plainData, sha256 } from './commands/prototype/snapshot-hashes.ts';
 import { snapshotInputs } from './commands/prototype/snapshot-inputs.ts';
+import * as registries from './commands/prototype/snapshot-registry.ts';
 import * as snapshots from './commands/prototype/snapshot-scene-inputs.ts';
 import { viteRequests } from './commands/prototype/snapshot-vite-inputs.ts';
 
@@ -182,6 +183,135 @@ it('fingerprints real scenes with one walk per surface, through the shells and R
   expect(await designFont('/_fonts/InterVariable.woff2', 'JetBrainsMono.woff2')).toBe(false);
   expect(await designFont('/_fonts/Missing.woff2')).toBe(false);
   expect(await designFont('/_fonts/..%2Fbuffcore.config.ts')).toBe(false);
+});
+
+/** As if a lazy view's declaration were unreadable: its import is a plain shared input. */
+function hideLazyView(view: string, file: string) {
+  const read = registries.registry;
+  vi.spyOn(registries, 'registry').mockImplementation(async (...args) => {
+    const found = await read(...args);
+    if (!found) return found;
+    const spec = [...found.lazy].find((path) => path.endsWith(file));
+    expect(spec).toBeDefined();
+    found.named.delete(view);
+    found.lazy.delete(spec as string);
+    return {
+      ...found,
+      setup: args[1].filter(({ original }) => !original || !found.lazy.has(original)),
+    };
+  });
+}
+
+it('keeps reusing other scenes when one lazy view is in a form the registry does not read', async () => {
+  const root = resolve(import.meta.dirname, '../../../apps/playground');
+  const { scenes, theme = themes.neutral } = await loadScenes(root);
+  const sample = scenes.filter(
+    (scene) => scene.surface === 'admin' && plainData(scene) && scene.view !== 'StudioCommunity',
+  );
+  hideLazyView('StudioCommunity', '/studio-community-view.tsx');
+  try {
+    const inputs = await snapshotInputs(
+      root,
+      sample.slice(0, 1),
+      {
+        root,
+        looks: [theme],
+        frames: FRAME_SIZES,
+        product: theme.key,
+        locales: ['en'],
+        first: 'en',
+        intl: new Set(),
+        urls: { app: 'http://127.0.0.1:4302', admin: 'http://127.0.0.1:4301' },
+        commit: 'aaaaaaa',
+        out: root,
+      },
+      async () => '140',
+      undefined,
+      {},
+    );
+    expect(inputs.reuse.size).toBe(1);
+  } finally {
+    vi.restoreAllMocks();
+  }
+});
+
+it('binds an unreadable lazy view to the whole graph, and reuses no scene when its files change', async () => {
+  const root = resolve(import.meta.dirname, '../../../apps/playground');
+  const { scenes, theme = themes.neutral } = await loadScenes(root);
+  const admin = scenes.filter((scene) => scene.surface === 'admin' && plainData(scene));
+  // ContentP1's files are its own (StudioCommunity's view initializes on load, so it is shared).
+  const hidden = admin.find((scene) => scene.view === 'ContentP1') as Scene;
+  expect(hidden).toBeDefined();
+  // One scene of every other admin view: some bind their own files, others the whole graph.
+  const others = [
+    ...new Map(
+      admin.filter(({ view }) => view !== 'ContentP1').map((scene) => [scene.view, scene]),
+    ).values(),
+  ];
+  const sample = [hidden, ...others];
+  const run = {
+    root,
+    looks: [theme],
+    frames: FRAME_SIZES,
+    product: theme.key,
+    locales: ['en'],
+    first: 'en',
+    intl: new Set<string>(),
+    urls: { app: 'http://127.0.0.1:4302', admin: 'http://127.0.0.1:4301' },
+    commit: 'aaaaaaa',
+    out: root,
+  };
+  // An edit to a file only ContentP1's view imports, without touching the disk.
+  let edited = false;
+  const readDependencies = dependencies.snapshotDependencies;
+  vi.spyOn(dependencies, 'snapshotDependencies').mockImplementation((...args) => {
+    const reader = readDependencies(...args);
+    return {
+      ...reader,
+      digest: async (file: string) =>
+        edited && file.endsWith('content-p1-history.tsx') ? 'edited' : reader.digest(file),
+    };
+  });
+  const candidates = vi.spyOn(snapshots, 'sceneCandidates');
+  // As in a run with the console's Vite server: lazy views load on demand, outside the shared setup.
+  const graph = snapshots.sceneGraph;
+  vi.spyOn(snapshots, 'sceneGraph').mockImplementation((...args) =>
+    graph(args[0], args[1], args[2], args[3], args[4], args[5], true),
+  );
+  const take = async () => {
+    const inputs = await snapshotInputs(root, sample, run, async () => '140', undefined, {});
+    const whole = candidates.mock.results.at(-1)?.value.signature as string;
+    const coarse = (scene: Scene) =>
+      sha256(JSON.stringify([['coarse', whole], scene, snapshots.scenePage(run, scene)]));
+    return { whole, coarse, reuse: (scene: Scene) => inputs.reuse.get(scene.key) };
+  };
+  try {
+    const readable = await take();
+    const bound = others.filter((scene) => readable.reuse(scene) !== readable.coarse(scene));
+    expect(bound.length).toBeGreaterThan(0);
+    expect(readable.reuse(hidden)).not.toBe(readable.coarse(hidden));
+    // Readable: the edit reaches only ContentP1's own binding; the bound scenes stay reusable.
+    edited = true;
+    const readableEdited = await take();
+    expect(readableEdited.reuse(hidden)).not.toBe(readable.reuse(hidden));
+    for (const scene of bound) expect(readableEdited.reuse(scene)).toBe(readable.reuse(scene));
+    edited = false;
+    hideLazyView('ContentP1', '/content-p1-view.tsx');
+    const unread = await take();
+    // (1) No per-view binding: the unreadable view's scene binds the whole graph; others keep theirs.
+    expect(unread.reuse(hidden)).toBe(unread.coarse(hidden));
+    for (const scene of bound) expect(unread.reuse(scene)).not.toBe(unread.coarse(scene));
+    // (2) Its files are shared inputs now: the same edit changes every scene, none is reused.
+    edited = true;
+    const unreadEdited = await take();
+    expect(unreadEdited.whole).not.toBe(unread.whole);
+    for (const scene of sample) {
+      expect(unreadEdited.reuse(scene)).toBeDefined();
+      expect(unreadEdited.reuse(scene)).not.toBe(unread.reuse(scene));
+    }
+  } finally {
+    vi.restoreAllMocks();
+  }
 });
 
 it('gives main (with a .env and ports) and a worktree (without one, other ports) the same fingerprint', async () => {

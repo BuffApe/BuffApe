@@ -4,6 +4,9 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { runUpgrade, shellSteps, type UpgradeSteps, upgrade } from './commands/upgrade.ts';
+import { resetUsageSender } from './usage.ts';
+import { setUsage } from './usage-actions.ts';
+import { readLog } from './usage-log.ts';
 
 // The real steps spawn pnpm; here they only record what they would run.
 vi.mock('node:child_process', async (original) => ({
@@ -686,5 +689,24 @@ describe('ape upgrade: the real steps', () => {
     ]);
     answer(1, "error: unknown option '--notes-from'");
     expect(shellSteps.notes('/product', '0.4.0', '0.6.0')).toBeNull();
+  });
+});
+
+describe.each(['on', 'off'] as const)('ape upgrade: usage %s', (answer) => {
+  it('records upgrade_finished with from, to and ok only when sharing is on', async () => {
+    const home = mkdtempSync(join(tmpdir(), 'ape-upgrade-usage-'));
+    dirs.push(home);
+    vi.stubEnv('APE_CONFIG_HOME', home);
+    vi.stubEnv('APE_COMMUNITY_URL', 'http://127.0.0.1:9');
+    for (const name of ['CI', 'DO_NOT_TRACK', 'APE_USAGE', 'APE_SURFACE']) vi.stubEnv(name, '');
+    setUsage(answer, home);
+    printed();
+    const ok = await runUpgrade(product(), '0.6.0', stubs().steps);
+    resetUsageSender();
+    expect(readLog(home).map(({ name, props }) => ({ name, ...props }))).toEqual(
+      answer === 'on'
+        ? [{ name: 'upgrade_finished', surface: 'terminal', from: '0.4.0', to: '0.6.0', ok }]
+        : [],
+    );
   });
 });

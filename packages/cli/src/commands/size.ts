@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { track } from '../usage.ts';
 import { docLocale, docSizeWarnings, isProcessDoc } from './size-docs.ts';
 
 /** Source files stay under this many lines (AGENTS.md: small files, one job each). */
@@ -80,4 +81,5 @@ export function size(dir = process.cwd()): void {
     console.error(`Over ${MAX_LINES} lines; split by job (AGENTS.md):\n  ${over.join('\n  ')}`);
     process.exitCode = 1;
   }
+  track('check_finished', { kind: 'sizes', ok: over.length === 0 });
 }

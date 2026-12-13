@@ -4,6 +4,8 @@
  * then the agent's own key variables when set, its fixed variables, and two quiet settings.
  * Nothing else passes: never the studio's whole environment. Plain Node only.
  */
+
+import { AGENT_TURN } from '../../../agent-turn.ts';
 import type { AcpSpec } from './spec.ts';
 
 const NAMES = [
@@ -63,6 +65,8 @@ export function agentEnvironment(
     if (typeof value === 'string' && allowed(name)) set(name, value);
   for (const [name, value] of Object.entries(spec.env)) set(name, value);
   for (const [name, value] of Object.entries(QUIET)) set(name, value);
+  // The studio's agent-turn marker, as every other agent's turn has it (consent-guard.ts).
+  set(AGENT_TURN, '1');
   return env;
 }
 

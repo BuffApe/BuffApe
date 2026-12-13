@@ -2,9 +2,11 @@ import { existsSync } from 'node:fs';
 import { readFile, rm, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { extensionName } from '@buffcore/analytics';
 import { uploadKindsFit } from '@buffcore/config';
 import { isRootPage, type ModuleManifest, packageEntry, pagesOf } from '@buffcore/server';
 import { developmentOnly, findRoot, loadEnv } from '../../project.ts';
+import { track } from '../../usage.ts';
 import { repoRoot } from '../link.ts';
 import { fromCatalog, specFor, type Wanted, wanted } from './add-source.ts';
 import { type Catalog, CatalogRefused, installedProblem } from './catalog.ts';
@@ -220,6 +222,7 @@ async function grant(
   if (changed) steps.install(repoRoot(root));
   const written = await writeGenerated(root, surfaces, grants);
   steps.log(`Granted "${manifest.key}" in buffcore.config.ts; wrote ${written.join(', ')}.`);
+  track('extension_added', { name: extensionName(want.name) });
   await finish(root, surfaces, manifest.key, want.name, screens, steps, migrate);
 }
 

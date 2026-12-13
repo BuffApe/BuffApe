@@ -1,6 +1,9 @@
 import { useT } from '@buffcore/i18n/react';
-import type { RefObject } from 'react';
+import { type RefObject, useEffect } from 'react';
 import { PHONE_BELOW, useNarrow } from '../../../use-narrow.ts';
+import { heartWin } from '../community/heart-api.ts';
+import { ReportThis } from '../community/ReportThis.tsx';
+import { useErrorShown } from '../community/usage-api.ts';
 import { type AppStatus, PrototypeUnavailable } from './PrototypeUnavailable.tsx';
 import type { FrameCause } from './prototype-bridge.ts';
 
@@ -31,6 +34,11 @@ export function PrototypeAppFrame({
 }) {
   const t = useT();
   const narrow = useNarrow(PHONE_BELOW);
+  // The person's app opened in the preview: the heart's one nudge (C4).
+  useEffect(() => {
+    if (ready && !failure) heartWin();
+  }, [ready, failure]);
+  useErrorShown(failure && 'preview', 'failed');
   const unavailable = failure ? (
     <PrototypeUnavailable
       status={failure}
@@ -41,10 +49,18 @@ export function PrototypeAppFrame({
       quiet={fill}
     />
   ) : null;
-  if (failure && !recoverable) return unavailable;
+  const report = failure && <ReportThis area="preview" code="failed" />;
+  if (failure && !recoverable)
+    return (
+      <>
+        {unavailable}
+        {report}
+      </>
+    );
   return (
     <>
       {unavailable}
+      {report}
       {!ready && !failure && (
         <p role="status" style={{ margin: 0, padding: fill ? 'var(--space-4)' : undefined }}>
           {t('studio.prototype.status.loading')}

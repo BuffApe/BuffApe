@@ -1,4 +1,4 @@
-import type { AgentChoice, AgentId, WORK } from '@buffcore/contracts/workbench';
+import type { AgentChoice, AgentId, ChosenItem, WORK } from '@buffcore/contracts/workbench';
 import { askInstructions, askReporter, type Waiting } from './ask-person.ts';
 import {
   autoInstructions,
@@ -70,7 +70,7 @@ export type TurnSelection = {
   /** Taught the for-you lines (Autopilot, planning or design): only then are they recorded. */
   forYou?: boolean;
   /** What this launch's own replies said it chose for the person, if anything. */
-  chosen?: string[];
+  chosen?: ChosenItem[];
 };
 
 export function startSelection(run: Active): ((text: string) => void) | undefined {

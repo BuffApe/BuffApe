@@ -86,10 +86,11 @@ describe('agentLevels, the one read both fields come from', { timeout: 60_000 },
       for (const working of LEVELS) {
         const root = product(committed);
         put(root, 'plan/agents.md', settings(working));
+        // Neither copy names Never ask, so it is on at every level (a file left out counts as on).
         expect(await agentLevels(root)).toEqual({
           committed: committedLevel(root),
           effective: effectiveLevel(root),
-          neverAsk: false,
+          neverAsk: true,
         });
       }
     // The loop keeps turning while the read runs: no synchronous git call holds it. A counter on the

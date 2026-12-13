@@ -1,12 +1,15 @@
 /**
- * Autopilot with "Never ask" (Skip permissions): no call waits for the person. What the limits would
- * ask about either runs or is refused, so the turn goes on:
+ * "Never ask" (Skip permission prompts), at any level and on by default: no call waits for the
+ * person. What the limits would ask about either runs or is refused, so the turn goes on:
  *
  * - a command whose text names a hard limit the reading couldn't follow (`mention`, `pattern`) is
  *   refused as that limit: a shape the parse misses costs the agent a plainer command, not a hole;
  * - what the studio can't read at all (a script on standard input, a here-document with no end, a
  *   command too long or nested to read, `Invoke-Expression`) is refused, and the agent is told to
- *   write the script to a file and run the file: hidden text never gets past the limits unread.
+ *   write the script to a file and run the file: hidden text never gets past the limits unread;
+ * - a design turn's write the studio can't place (after a `cd` it can't follow, such as `cd $DIR`,
+ *   or to a path in a variable) is refused, and the agent is told to write its paths out. A
+ *   plain `cd` is followed (approval-folders.ts).
  *   (The limits read a command's text, never a file it runs, at every level: what stops a script
  *   file is the hosted box's container, not this hook);
  * - a shell's download (`curl`, `wget`, `Invoke-WebRequest`, one only mentioned) is refused: where
@@ -28,6 +31,7 @@ export function mentionKind(mention: string): RefusedKind | 'download' | undefin
   const named = mention.toLowerCase();
   if (named === 'git push') return 'push';
   if (named === 'ape deploy') return 'deploy';
+  if (['ape usage on', 'ape letter', 'ape report send'].includes(named)) return 'consent';
   if (named === 'git commit') return 'commit';
   if (named === 'prototype/versions') return 'approval';
   if (named.endsWith(' publish')) return 'publish';
@@ -48,6 +52,9 @@ export function neverAskLimit(limit: Limit): { decision: 'deny'; reason: string 
     return limit.mention
       ? { decision: 'deny', reason: limitText('limits.never.download', { part: limit.part }) }
       : undefined;
+  // A write the studio can't place names no limit: the agent is told to write its paths out, and
+  // the chat shows a call that didn't run, not an approval record's card.
+  if (limit.unplaced) return { decision: 'deny', reason: limitText('limits.never.unplaced') };
   const mention = limit.mention ?? '';
   const kind = mention ? mentionKind(mention) : undefined;
   const named = limit.unsure === 'mention' || limit.unsure === 'pattern';

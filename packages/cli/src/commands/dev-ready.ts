@@ -1,5 +1,6 @@
 import type { ChildProcess } from 'node:child_process';
 import { createI18n } from '@buffcore/i18n';
+import { appRanCue } from './community-cue.ts';
 import type { DevEnv, DevProcess } from './dev.ts';
 
 const words = createI18n({
@@ -30,7 +31,7 @@ async function answers(url: string): Promise<boolean> {
 /**
  * Compose has waited for its services; wait for the Node children and their served URLs. The
  * line names `console`, the console's address as people open it (`/app` with a package at the
- * product's root), when given.
+ * product's root), when given. Then the community cue, when due (`community-cue.ts`).
  */
 export function watchDevReady(
   entries: DevProcess[],
@@ -57,6 +58,9 @@ export function watchDevReady(
     if (!stopped && up.every(Boolean)) {
       stop();
       console.log(t(entries.some(({ name }) => name === 'admin') ? console_ : env.APE_API_URL));
+      // Once per run, after the app answers: the community cue, until its questions are answered.
+      const cue = appRanCue();
+      if (cue) console.log(cue);
     }
   };
   const timer = setInterval(() => void check(), 250);

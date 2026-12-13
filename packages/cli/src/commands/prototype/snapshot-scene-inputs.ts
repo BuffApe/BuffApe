@@ -212,9 +212,11 @@ async function readGraph(
         .map(({ path }) => path);
       if (external.length && (await runtimeExternal(file, external, deps.read))) return false;
       const deferred = imports.filter(({ kind }) => kind === 'dynamic-import');
+      // A registry's lazy view in a form `lazyViews` does not read stays a shared input: its
+      // files bind every scene, and its own scenes fall back to the whole graph (never everyone's
+      // reuse lost to one declaration).
       const planned =
-        name === registryName &&
-        deferred.every(({ original }) => original && routing?.lazy.has(original));
+        name === registryName && !!routing && deferred.every(({ external }) => !external);
       if (
         local &&
         deferred.length &&

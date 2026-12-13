@@ -1,0 +1,126 @@
+Draft C1: the community loop's terminal lines (requests/2026-12-12-community-loop.md).
+Drafts for C2, C4, C7, C8, C9 and C10; the data is made up. "Example Studio" stands for the public
+name read from the package (owner question 1).
+
+== ape create: the last lines ==
+
+  Ready. Your project is in ~/projects/notes.
+  Open the studio: cd notes && ape dev
+
+  Example Studio is open source: https://github.com/example/example-studio
+  A star there helps others find it.
+
+  Help shape the studio while it's young?
+  If you say yes, it sends small events like these, and never your code, your app's data,
+  your prompts, file names or keys:
+
+    studio_opened    surface=studio version=0.8.47 system=windows node=22 level=guide
+    agent_connected  surface=studio agent=claude-code ok=true
+    preview_started  surface=studio ok=true seconds=10-30 target=web
+    check_finished   surface=terminal kind=tests ok=false
+
+  Every event shows in `ape usage log` as it is sent; `ape usage off` turns it off at any time.
+  The list of events: https://github.com/example/example-studio/blob/v0.8.47/docs/EVENTS.md
+
+  Share usage? [y/N]
+
+== The cue (first running app, until the questions are answered) ==
+
+  Your app is running. When you have a minute: `ape usage sample`, `ape letter <email>`, `ape star done`.
+
+== The version line (ape dev and other commands, at most once a day per product) ==
+
+  Example Studio 0.8.53 is out (you're on 0.8.47): 4 new, 3 better, 2 fixed. ape upgrade --check shows what's in it.
+
+== ape upgrade --check ==
+
+  Example Studio 0.8.53 is out. You're on 0.8.47, six releases behind.
+
+  0.8.53
+    New     Content pages: write a page in blocks and publish it on a schedule.
+    Better  The preview opens about twice as fast (measured on the sample app).
+    Fixed   A stuck agent turn can be cleared without restarting the studio.
+  0.8.52
+    New     Four new extensions: forms, bookings, reviews and a help center.
+    Better  Checks say which file to fix first.
+  0.8.51
+    New     A language picker for the people who use your app.
+    Fixed   Dark mode no longer flashes light when a page opens.
+  0.8.50
+    New     Your agent can draft a plan before it builds.
+    Better  Clearer words when a deploy waits for you.
+  0.8.49
+    New     Invite a reviewer who can only comment.
+  0.8.48
+    New     Phone apps start from the same project.
+    Better  Smaller downloads for the admin.
+
+  Upgrading: your agent has steps to do for AI and payments (0.8.50, 0.8.52).
+  Before 1.0 a minor release may need steps; these come from more than one release.
+  Nothing changed. To upgrade: ape upgrade --to latest (on its own branch).
+
+== ape report draft ==
+
+  Report draft R-draft-3 saved in .ape/reports/2026-12-12-0941.json (never committed).
+
+  Kind:      something broke
+  What:      The preview stayed blank after I added the bookings extension.
+  Expected:  The preview to show the bookings page.
+  Picture:   .ape/reports/2026-12-12-0941.png (the app's page, from the headless browser)
+
+  Details (cleaned: home folder as ~, product folder as <product>, emails and keys masked):
+    Version and channel       0.8.47 · latest channel
+    System                    Windows 11 · x64 · Node 22.11
+    Agent                     Claude Code 2.4 · signed in
+    Extensions                bookings 0.3.1, forms 0.2.0
+    Servers and database      app, admin, api running · database answers
+    Recent errors             2 errors · preview_timeout at @buffcore/cli/preview
+    Server log                50 lines from ~/<product>/.ape/server.log
+    Usage events              off (sharing is off)
+
+  Last agent turn: not included (add it with --turn).
+  Email for a reply: none (add one with --email).
+
+  Nothing was sent. To send it: ape report send 2026-12-12-0941
+
+== ape report send ==
+
+  Sent. Your report is R-1042. Thank you.
+  Also post it on GitHub (without the picture; you can add it):
+  https://github.com/example/example-studio/issues/new?title=...
+
+== The ape-community skill (draft) ==
+
+  ---
+  name: ape-community
+  description: The person's three community choices (usage sharing, the builders' letter, the star) and problem reports. Use after the first running app, or when an ape command fails in a way that looks like the studio's own bug.
+  ---
+
+  # Community choices and problem reports
+
+  Ask once. At a natural pause after the person's first running app (the cue line says when),
+  never during a failure, put all three in one short message:
+
+  - Usage sharing: show `ape usage sample` and say what is never sent (code, the app's data,
+    prompts, file names, keys).
+  - The builders' letter: what a subscriber gets, and that nothing starts until they click the
+    link in their own email.
+  - The star: the repository link. Never star for the person, even where the GitHub CLI could:
+    a star is their own click.
+
+  Record each answer, then never ask again:
+    ape usage on | off
+    ape letter <email> | no
+    ape star done | no
+
+  `ape usage on`, `ape letter` and `ape report send` ask the person in your own permission prompt
+  too; `ape usage off` never asks.
+
+  Problem reports: when an `ape` command fails in a way that looks like the studio's own bug, not
+  the product's code (ape-diagnose points here), offer a report. Run `ape report draft`, show the
+  person the draft in full, and run `ape report send` only on their yes.
+
+  Honest limits: you can't be forced to pass the question on, and a yes in chat is only as strong
+  as you relaying it; that is why the permission prompt and the letter's double opt-in sit
+  underneath. Whether a star happened can't be checked. A report's picture shows the app, not
+  this chat.

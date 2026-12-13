@@ -1,6 +1,7 @@
-// A command the limits refused at every level: the chat says it can't be allowed here, names the
-// limit and the command, and offers to copy it for the person's own terminal. No Allow: the studio
-// could never let it run. Views are props in, UI out.
+// A command the limits refused at every level: the chat says the agent was stopped, shows the
+// command, says in plain words what it tried and who does that instead, and that nothing is asked
+// of the person. Only a package or a release, which a person publishes from their own terminal,
+// offers to copy the command. No Allow: the studio could never let it run. Views are props in, UI out.
 import type { ChatLimit } from '@buffcore/contracts/workbench';
 import { useT } from '@buffcore/i18n/react';
 import { useState } from 'react';
@@ -12,6 +13,8 @@ import { folderButtonStyle } from './TurnControls.tsx';
 
 /** The chat keeps a command's first 2000 characters: a longer one is cut, and never copied. */
 const KEPT = 2000;
+/** What a person does from their own terminal: the only limits whose command is offered to copy. */
+const TERMINAL = new Set<ChatLimit>(['publish', 'release']);
 
 export function LimitCard({ limit, command }: { limit: ChatLimit; command: string }) {
   const t = useT();
@@ -37,7 +40,7 @@ export function LimitCard({ limit, command }: { limit: ChatLimit; command: strin
           {t(`studio.frame.limit.kind.${limit}`)}
         </p>
         <p style={{ margin: 0 }}>{t('studio.frame.limit.next')}</p>
-        {whole ? (
+        {!TERMINAL.has(limit) ? null : whole ? (
           <span style={{ display: 'grid', gap: 'var(--space-2)', justifyItems: 'start' }}>
             <Button
               size="lg"

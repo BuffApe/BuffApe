@@ -109,8 +109,9 @@ it.each(['coding', 'tests', 'fixes'] as const)(
   async (work) => {
     const { root, args, cwd, input, logs, outputFolder } = await launch(work, 'auto');
     expect(cwd).toBe(join(root, '.ape', 'worktrees', 'C-007'));
-    // Autopilot: Claude's auto mode with the limits hook and the card, and no step list.
-    expect(args[args.indexOf('--permission-mode') + 1]).toBe('auto');
+    // Autopilot, with Skip permission prompts on as a file that never names it is: bypass with
+    // the limits hook and the card, and no step list.
+    expect(args[args.indexOf('--permission-mode') + 1]).toBe('bypassPermissions');
     expect(args).not.toContain('--allowedTools');
     expect(args).toContain('--permission-prompt-tool');
     // The step's list is still what the instructions name, and what other levels allow.

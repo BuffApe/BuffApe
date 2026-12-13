@@ -79,7 +79,9 @@ describe('the served studio', () => {
     await act(async () => {
       unmount = mountStudio(el, { token: 'local', fetch: fetch as typeof globalThis.fetch });
     });
-    expect(fetch).toHaveBeenCalledTimes(1);
+    // The version notice reads on its own clock (C3); the studio's facts are counted here.
+    const reads = () => fetch.mock.calls.filter(([url]) => url === '/api/studio').length;
+    expect(reads()).toBe(1);
     expect(fetch).toHaveBeenCalledWith(
       '/api/studio',
       expect.objectContaining({ headers: expect.objectContaining({ 'x-ape-token': 'local' }) }),
@@ -89,10 +91,10 @@ describe('the served studio', () => {
       await vi.advanceTimersByTimeAsync(5000);
     });
     expect(screen.getByText('changed-branch')).toBeTruthy();
-    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(reads()).toBe(2);
     await act(async () => unmount());
     await vi.advanceTimersByTimeAsync(2000);
-    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(reads()).toBe(2);
     el.remove();
   });
 

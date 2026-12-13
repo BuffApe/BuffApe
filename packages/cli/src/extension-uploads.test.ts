@@ -16,6 +16,8 @@ import { addExtensionCommands } from './commands/extension/index.ts';
 import { remove } from './commands/extension/remove.ts';
 import type { Steps } from './commands/extension/steps.ts';
 import { inventory } from './commands/inventory.ts';
+import { usageAnswer } from './commands/usage.ts';
+import { readLog } from './usage-log.ts';
 
 vi.mock('./project.ts', async (original) => ({
   ...(await original<typeof import('./project.ts')>()),
@@ -209,3 +211,30 @@ export default { product, modules: [{ key: 'ordinary', description: 'A module wi
     extensions: [{ key: 'box', package: name, reads: [], hosts: [], uploads, added: false }],
   });
 });
+
+it.each(['on', 'off'] as const)(
+  'records extension_added by name only while sharing is %s',
+  async (answer) => {
+    const home = mkdtempSync(join(tmpdir(), 'ape-extension-usage-'));
+    vi.stubEnv('APE_CONFIG_HOME', home);
+    vi.stubEnv('APE_COMMUNITY_URL', 'http://127.0.0.1:9');
+    for (const key of ['CI', 'DO_NOT_TRACK', 'APE_USAGE', 'APE_SURFACE']) vi.stubEnv(key, '');
+    try {
+      usageAnswer(answer, { home, print: () => {} });
+      const { root, dir } = fixture(`usage-${answer}`, []);
+      await add(
+        dir,
+        { migrate: false },
+        terminal(() => true),
+        root,
+      );
+      // A package outside the public library is told only as `custom`.
+      expect(readLog(home).map((entry) => [entry.name, entry.props])).toEqual(
+        answer === 'on' ? [['extension_added', { surface: 'terminal', name: 'custom' }]] : [],
+      );
+    } finally {
+      vi.unstubAllEnvs();
+      rmSync(home, { recursive: true, force: true });
+    }
+  },
+);

@@ -140,7 +140,7 @@ it("tells the studio's cache the level and the unsaved files changed, from both 
   }
 }, 30_000);
 
-it('keeps Never ask only with Autopilot: on, in effect once saved, and cleared by a lower level', async () => {
+it('keeps Never ask at every level: on by default, set by the press, kept by a level change', async () => {
   const root = product('auto');
   const choose = (body: Record<string, unknown>) =>
     levelRoute(root).handle({
@@ -150,21 +150,32 @@ it('keeps Never ask only with Autopilot: on, in effect once saved, and cleared b
       identity: localIdentity(),
       hosted: false,
     });
-  expect(effectiveNeverAsk(root)).toBe(false);
-  expect((await choose({ level: 'auto', neverAsk: true })).status).toBe(202);
-  expect((await readAgentsFile(root))?.neverAsk).toBe(true);
+  // A file that never named it is on, once main and the working copy both read.
+  expect((await readAgentsFile(root))?.neverAsk).toBeUndefined();
   expect(effectiveNeverAsk(root)).toBe(true);
-  // Choosing Autopilot again without the setting keeps it.
-  expect((await choose({ level: 'auto' })).status).toBe(202);
-  expect(effectiveNeverAsk(root)).toBe(true);
-  // A lower level clears it, so Autopilot comes back with it off.
+  // A level change writes it out as it was, below Autopilot too.
   expect((await choose({ level: 'guide' })).status).toBe(202);
-  expect((await readAgentsFile(root))?.neverAsk).toBeUndefined();
-  expect((await choose({ level: 'auto' })).status).toBe(202);
+  expect(await readAgentsFile(root)).toMatchObject({ level: 'guide', neverAsk: true });
+  expect(effectiveNeverAsk(root)).toBe(true);
+  // The switch's press turns it off with the level shown, and a level change keeps it off.
+  expect((await choose({ level: 'guide', neverAsk: false })).status).toBe(202);
+  expect(await readAgentsFile(root)).toMatchObject({ level: 'guide', neverAsk: false });
   expect(effectiveNeverAsk(root)).toBe(false);
-  // Never ask with another level is never written.
+  // A draft that lost its `false` (a turn rewrote the file) never turns it on: main says off.
+  put(root, 'plan/agents.md', '---\ndefault: claude\nwork: {}\nlevel: guide\n---\n');
+  expect((await choose({ level: 'review' })).status).toBe(202);
+  expect(await readAgentsFile(root)).toMatchObject({ level: 'review', neverAsk: false });
+  expect(effectiveNeverAsk(root)).toBe(false);
+  expect((await choose({ level: 'auto' })).status).toBe(202);
+  expect(await readAgentsFile(root)).toMatchObject({ level: 'auto', neverAsk: false });
+  expect(effectiveNeverAsk(root)).toBe(false);
+  // Pressed again below Autopilot, it is on there and stays on through another level.
   expect((await choose({ level: 'review', neverAsk: true })).status).toBe(202);
-  expect((await readAgentsFile(root))?.neverAsk).toBeUndefined();
+  expect(effectiveNeverAsk(root)).toBe(true);
+  expect((await choose({ level: 'lead' })).status).toBe(202);
+  expect(await readAgentsFile(root)).toMatchObject({ level: 'lead', neverAsk: true });
+  expect(effectiveNeverAsk(root)).toBe(true);
+  expect(git(root, 'show', 'HEAD:plan/agents.md')).toContain('neverAsk: true');
 }, 60_000);
 
 it('a second save while the first commits is refused as busy and leaves the working file alone', async () => {

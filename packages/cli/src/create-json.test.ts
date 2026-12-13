@@ -190,13 +190,24 @@ describe('ape create --json', () => {
     30_000,
   );
 
-  it('ends its text output with the MCP and Claude Code plugin offer', () => {
+  it('ends its text output with the MCP and Claude Code plugin offer, then the repository', () => {
     const made = run(['create', 'my-app']);
     expect(made.status).toBe(0);
     expect(made.stderr).toBe('');
-    expect(made.stdout.trim()).toMatch(
-      /Your product’s \.mcp\.json already runs ape mcp\.\r?\nYour product already has its agent skills in \.claude\/skills\.$/,
-    );
+    // The repository comes from the package, so the test names no product.
+    const cliPackage = JSON.parse(
+      readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
+    ) as {
+      repository: { url: string };
+    };
+    const repository = cliPackage.repository.url.replace(/^git\+/, '').replace(/\.git$/, '');
+    expect(made.stdout.trim().split(/\r?\n/).slice(-5)).toEqual([
+      'Your product’s .mcp.json already runs ape mcp.',
+      'Your product already has its agent skills in .claude/skills.',
+      '',
+      `BuffCore is open source: ${repository}`,
+      'A star there helps others find it.',
+    ]);
     expect(made.stdout).not.toContain('/plugin');
   }, 30_000);
 

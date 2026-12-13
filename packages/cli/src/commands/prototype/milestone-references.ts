@@ -39,7 +39,7 @@ export const TOOLCHAIN =
 const LEAF =
   /\.(?:png|jpe?g|gif|webp|avif|ico|bmp|tiff?|heic|woff2?|ttf|otf|eot|mp3|mp4|m4a|wav|ogg|webm|mov|txt|pdf|ya?ml|toml|lock|csv|tsv|xml|map|wasm|sh|ps1|bat|cmd|example|gitkeep)$/i;
 const NAMED =
-  /(^|\/)(?:Dockerfile|Containerfile|CODEOWNERS|LICENSE|NOTICE|README|CHANGELOG|Makefile|Procfile|gitignore|\.gitignore|\.gitattributes|\.dockerignore|\.npmignore|\.easignore|\.npmrc|\.nvmrc|\.node-version|\.editorconfig|\.browserslistrc|\.watchmanconfig|\.prettierignore|\.env(?:\.[\w.-]+)?)$|(^|\/)\.(?:githooks|husky)\/[^/]+$/i;
+  /(^|\/)(?:Dockerfile|Containerfile|CODEOWNERS|LICENSE|NOTICE|README|CHANGELOG|Makefile|Procfile|gitignore|\.gitignore|\.gitattributes|\.dockerignore|\.npmignore|\.easignore|\.npmrc|\.nvmrc|\.node-version|\.editorconfig|\.browserslistrc|\.watchmanconfig|\.prettierignore|\.env(?:\.[\w.-]+)?)$|(^|\/)\.(?:githooks|husky)\/[^/]+$|(^|\/)\.codex\/rules\/[^/]+\.rules$/i;
 
 /** A file's kind by its name, whatever its letter case (`Metro.config.cjs` is Metro's). */
 export function fileKind(file: string): FileKind {

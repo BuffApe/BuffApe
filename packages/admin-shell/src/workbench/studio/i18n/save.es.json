@@ -35,7 +35,7 @@
   "studio.save.recoveryWhy": "Revisa el commit, vuelve a cargar la lista de archivos y guarda de nuevo",
   "studio.save.reviewWhy": "Guarda primero los archivos de abajo",
   "studio.save.firstTitle": "Elige primero los archivos que guardar",
-  "studio.save.firstNote": "Al guardar se listan los archivos modificados. Tú los revisas y los seleccionas, y solo esos se confirman en {branch}, a tu nombre.",
+  "studio.save.firstNote": "Al guardar se listan los archivos modificados. Tú los revisas y los seleccionas, y solo esos se guardan en el historial de tu proyecto, a tu nombre.",
   "studio.save.add": "Archivo nuevo",
   "studio.save.modify": "Modificado",
   "studio.save.delete": "Eliminación",

@@ -33,6 +33,15 @@ export const askedQuestionSchema = z.object({
   recommend: z.string().min(1).max(RECOMMEND_LENGTH).optional(),
 });
 export type AskedQuestion = z.infer<typeof askedQuestionSchema>;
+/**
+ * One choice the agent made for the person, with a line on why it matters to them and what
+ * changing it would mean (absent when it gave none).
+ */
+export const chosenItemSchema = z.object({
+  choice: z.string().min(1).max(CHOICE_LENGTH),
+  context: z.string().min(1).max(CONTEXT_LENGTH).optional(),
+});
+export type ChosenItem = z.infer<typeof chosenItemSchema>;
 export const chatIdSchema = z.string().regex(/^[a-z0-9-]{1,40}$/);
 export const chatSchema = z.object({
   id: chatIdSchema,
@@ -66,13 +75,14 @@ export const chatSchema = z.object({
     })
     .optional(),
   /**
-   * What the agent chose for the person in its last turn (Autopilot), each in plain words, through
-   * its own turn's choice lines. `kept` once the person keeps them; a later turn replaces them.
-   * `settled` carries the choices of earlier kept lists, so a later turn never asks them again.
+   * What the agent chose for the person in its last turn (Autopilot), each in plain words with why
+   * it matters, through its own turn's choice lines. `kept` once the person keeps them; a later
+   * turn replaces them. `settled` carries the choices of earlier kept lists, so a later turn never
+   * asks them again.
    */
   chosen: z
     .object({
-      items: z.array(z.string().min(1).max(CHOICE_LENGTH)).min(1).max(MAX_CHOICES),
+      items: z.array(chosenItemSchema).min(1).max(MAX_CHOICES),
       at: z.iso.datetime(),
       turn: z.string().min(1).max(128),
       kept: z.boolean().optional(),
@@ -173,6 +183,25 @@ export const chatSchema = z.object({
 export type Chat = z.infer<typeof chatSchema>;
 /** Optional historical facts are tolerant here; chatSchema and turnChoiceSchema stay strict. */
 export const persistedChatSchema = chatSchema.extend({
+  /** An older studio kept each choice as its words alone. */
+  chosen: chatSchema.shape.chosen
+    .unwrap()
+    .extend({
+      items: z
+        .array(
+          z.union([
+            chosenItemSchema,
+            z
+              .string()
+              .min(1)
+              .max(CHOICE_LENGTH)
+              .transform((choice) => ({ choice })),
+          ]),
+        )
+        .min(1)
+        .max(MAX_CHOICES),
+    })
+    .optional(),
   messages: z.array(
     chatSchema.shape.messages.element.extend({
       turn: turnChoiceSchema.optional().catch(undefined),

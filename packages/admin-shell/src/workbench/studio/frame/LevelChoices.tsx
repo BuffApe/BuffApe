@@ -1,6 +1,6 @@
 // The level sheet as one choice: four plain rows, the selected one open to a few short lines, Never
-// ask as its own row while Autopilot is selected, one sentence for what never changes, and one save
-// line with its Details folded (LevelSave).
+// ask (Skip permission prompts) as its own row at every level, one sentence for what never changes,
+// and one save line with its Details folded (LevelSave).
 import { useT } from '@buffcore/i18n/react';
 import { useRef } from 'react';
 import { Button } from '../../../components/Button.tsx';
@@ -65,14 +65,12 @@ export function LevelChoices({ store, onLevel, agent }: Props) {
           />
         ))}
       </fieldset>
-      {(store.proposed ?? store.effective) === 'auto' && (
-        <NeverAskSetting
-          on={!!store.neverAsk}
-          onChange={store.onNeverAsk}
-          busy={store.status === 'pending'}
-          agent={name}
-        />
-      )}
+      <NeverAskSetting
+        on={!!store.neverAsk}
+        onChange={store.onNeverAsk}
+        busy={store.status === 'pending'}
+        agent={name}
+      />
       <p style={{ margin: 0, display: 'flex', gap: 'var(--space-2)', color: 'var(--text-muted)' }}>
         <span style={{ display: 'inline-flex', paddingBlockStart: 'var(--space-1)' }}>
           <Icon name="shield-check" size="var(--icon-sm)" />

@@ -23,8 +23,9 @@ export interface Turn {
   /** The product's root folder, when the hook was told it. */
   root?: string;
   /**
-   * Autopilot with Never ask: a download is no limit there, so the reading goes on past it and a
-   * download word can never stand in for the rest of the command (never-ask.ts).
+   * Never ask, at any level: a download is no limit there, so the reading goes on past it and a
+   * download word can never stand in for the rest of the command (never-ask.ts). No person is
+   * asked, so the turns that make no commit hold as on Autopilot.
    */
   neverAsk?: boolean;
 }
@@ -32,19 +33,26 @@ export interface Turn {
 const DESIGN = new Set(['design', 'validation']);
 const PLANNING = new Set(['planning', 'loop']);
 const BELOW_AUTOPILOT = new Set(['guide', 'review', 'lead']);
-/** On Autopilot, or at a level the hook was not told or does not know. */
-const autopilot = (turn: Turn) => !BELOW_AUTOPILOT.has(turn.level);
+/**
+ * No person is asked: on Autopilot, at a level the hook was not told or does not know, or with
+ * Never ask (Skip permission prompts) at any level.
+ */
+const autopilot = (turn: Turn) => !BELOW_AUTOPILOT.has(turn.level) || turn.neverAsk === true;
 /**
  * A turn that writes the product's own folder, whose files the studio saves: design and
- * validation at any level, planning and loop on Autopilot (below it they write plan/ only).
+ * validation at any level, planning and loop when no person is asked (otherwise they write plan/
+ * only).
  */
 export const designWork = (turn?: Turn) =>
   !!turn && (DESIGN.has(turn.work) || (PLANNING.has(turn.work) && autopilot(turn)));
-/** The turns that make no commit: design, validation, planning and loop on Autopilot. */
+/**
+ * The turns that make no commit: design, validation, planning and loop when no person is asked
+ * (on Autopilot, or with Never ask).
+ */
 export const designAutopilot = (turn?: Turn) =>
   !!turn && (DESIGN.has(turn.work) || PLANNING.has(turn.work)) && autopilot(turn);
 
-const COMMITS = [
+export const COMMITS = [
   'commit',
   'commit-tree',
   'update-ref',

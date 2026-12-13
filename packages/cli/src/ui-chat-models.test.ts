@@ -7,6 +7,7 @@ import type { AgentsFile, Chat, FoundAgent } from '@buffcore/contracts/workbench
 import { afterAll, afterEach, beforeAll, expect, it, vi } from 'vitest';
 import { agentName } from './commands/agent-names.ts';
 import { writeAgentsFile } from './commands/agents-file.ts';
+import { CODEX_TURN_SHELL } from './commands/ui/chat/codex-overrides.ts';
 import { codexFilesystem, codexTrust } from './commands/ui/chat/codex-permissions.ts';
 import { claudeAdapter } from './commands/ui/chat/parse-claude.ts';
 import { codexAdapter } from './commands/ui/chat/parse-codex.ts';
@@ -410,6 +411,8 @@ it.each(['claude', 'codex'] as const)(
                     'allow_login_shell=false',
                   ]
                 : []),
+              '-c',
+              CODEX_TURN_SHELL,
               '-c',
               'approval_policy="never"',
               '-c',

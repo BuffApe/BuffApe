@@ -16,6 +16,22 @@
       "**.dump": "deny",
       "**.db": "deny",
       "**.sqlite": "deny"
+    },
+    "bash": {
+      "*ape*report* send*": "ask",
+      "*ape*report* \"send*": "ask",
+      "*ape*report* 'send*": "ask",
+      "*@buffcore/cli*report* send*": "ask",
+      "*@buffcore/cli*report* \"send*": "ask",
+      "*@buffcore/cli*report* 'send*": "ask",
+      "*ape*usage* on*": "ask",
+      "*ape*usage* \"on*": "ask",
+      "*ape*usage* 'on*": "ask",
+      "*@buffcore/cli*usage* on*": "ask",
+      "*@buffcore/cli*usage* \"on*": "ask",
+      "*@buffcore/cli*usage* 'on*": "ask",
+      "*ape*letter*": "ask",
+      "*@buffcore/cli*letter*": "ask"
     }
   },
   "mcp": {

@@ -13,6 +13,8 @@ export default defineConfig({
     env: {
       // create and `ape dev` keep claimed port blocks in the user's config folder: never the real one.
       APE_CONFIG_HOME: join(tmpdir(), `buffcore-cli-tests-${process.pid}`),
+      // The version check never asks a real registry; its tests pass their own environment.
+      APE_UPDATE_CHECK: '0',
       // Git never climbs out of a fixture under `.ape` into this checkout: a fixture that lost its
       // `.git` fails there instead of committing on the checkout's own branch. safe-git drops every
       // inherited GIT_* setting, so this fences the tests' and the code's plain git calls only.

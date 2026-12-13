@@ -4,7 +4,7 @@ import { join, resolve, sep } from 'node:path';
 import { WORK } from '@buffcore/contracts/workbench';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { openCodeWildcard } from './commands/agents/patterns.ts';
-import { OPENCODE_LIMITS } from './commands/ui/chat/opencode-config.ts';
+import { OPENCODE_LIMITS, OPENCODE_NO_COMMIT } from './commands/ui/chat/opencode-config.ts';
 import { holdFiles } from './commands/ui/chat/permissions.ts';
 import { agentStart, resolveAgent } from './commands/ui/chat/process.ts';
 import { buildArgs, buildEnv } from './commands/ui/chat/prompt.ts';
@@ -162,7 +162,11 @@ describe('OpenCode turn overlays', () => {
     expect(JSON.parse(result.config ?? '{}')).toEqual({
       ...(contained ? { mcp: { ape: { enabled: false } } } : {}),
       permission: {
-        bash: OPENCODE_LIMITS.bash,
+        // No level told counts as Autopilot: a design or planning turn makes no commit.
+        bash: {
+          ...OPENCODE_LIMITS.bash,
+          ...(['coding', 'tests', 'fixes'].includes(work) ? {} : OPENCODE_NO_COMMIT),
+        },
         read: { [openCodeWildcard('.ape/comments/')]: 'deny', ...OPENCODE_LIMITS.files },
         edit: {
           [openCodeWildcard('.ape/comments/')]: 'deny',
@@ -176,6 +180,8 @@ describe('OpenCode turn overlays', () => {
           ...OPENCODE_LIMITS.files,
         },
         webfetch: 'deny',
+        ape_report_draft: 'deny',
+        ape_report_send: 'deny',
       },
     });
     const edits = JSON.parse(result.config).permission.edit;

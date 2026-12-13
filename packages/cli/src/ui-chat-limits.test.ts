@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { SECRET_READS, secretReads } from './commands/ui/chat/claude-permissions.ts';
-import { commandParts, partProgram } from './commands/ui/chat/command-parts.ts';
+import { commandParts, partProgram, withoutBodies } from './commands/ui/chat/command-parts.ts';
 import { designDelete } from './commands/ui/chat/design-deletes.ts';
 import { crossedLimit, hookAnswer, limitReason } from './commands/ui/chat/limits.ts';
 import {
@@ -193,12 +193,19 @@ describe('the limits read commands as shells run them', () => {
   });
 
   it("keeps a commit's message and a here-document's body out of the refusals", () => {
-    // Their text still mentions a limit, so the person allows them once.
+    // A body given to cat or tee is a file's words (or a commit message): it runs.
     for (const command of [
       'git commit -m "$(cat <<\'EOF\'\nfeat: retry ape deploy on timeout\n\nCo-Authored-By: x\nEOF\n)"',
       'git commit -m "$(cat <<\'EOF\'\nfix: handle curl errors, never git push\nEOF\n)"',
       "cat > notes.md <<'EOF'\nRun git push when done, then curl the page\nEOF",
       'cat > notes.md <<-EOF\n\tgit push\n\tEOF',
+      'tee notes.md <<EOF\nBuilt with \\`ape deploy\\` later; never git push\nEOF',
+    ])
+      expect(bash(command), command).toBeUndefined();
+    // A message after -m, and a body given to anything else, still mention a limit: allowed once.
+    for (const command of [
+      ". /dev/stdin <<'EOF'\ngit push\nEOF",
+      "xargs -a /dev/stdin echo <<'EOF'\ngit push\nEOF",
       "git commit -m 'fix: read secrets/ folder config'",
       "git commit -m 'drop .env.production from the repo'",
       'git commit -m curl',
@@ -208,6 +215,19 @@ describe('the limits read commands as shells run them', () => {
     expect(bash("cat > a <<'EOF'\nx\nEOF\ngit push")).toMatchObject({ kind: 'push' });
     expect(bash('cat > a <<EOF\n$(git push)\nEOF')).toMatchObject({ kind: 'push' });
     expect(bash('git commit -m x ~/.gnupg/key')).toMatchObject({ kind: 'secrets' });
+  });
+
+  it("leaves the text fallbacks only a cat or tee body's words out, its end line kept", () => {
+    expect(withoutBodies('cat > x <<EOF\nnever git commit\nEOF\ngit commit -m y', 'bash')).toBe(
+      'cat > x <<EOF\nEOF\ngit commit -m y',
+    );
+    expect(bash('cat > x <<EOF\nhi\nEOF\ngit push')).toMatchObject({ kind: 'push' });
+    for (const command of [
+      'bash <<EOF\ngit push\nEOF',
+      'cat > a <<EOF\n$(git push)\nEOF',
+      'cat > a <<EOF\nnever ends',
+    ])
+      expect(withoutBodies(command, 'bash'), command).toBe(command);
   });
 
   it('keeps a redirection in its part', () => {

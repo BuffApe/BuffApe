@@ -3,12 +3,13 @@ import { accessSync, constants, readdirSync, readFileSync, realpathSync, statSyn
 import { delimiter, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { parseEnv } from 'node:util';
 import { agentName } from '../../agent-names.ts';
+import { AGENT_TURN } from '../../agent-turn.ts';
 import { migrationTurnEnv } from '../../migrate-create-protocol.ts';
 import { worktreeGitTrust } from '../../worktree-git-trust.ts';
 import type { Start } from '../runner.ts';
 import { ACP_BRIDGE, acpBridgeArgs, acpBridgeStdio } from './acp-bridge-path.ts';
 import { CODEX_EXAMPLES_ENV } from './codex-examples.ts';
-import { CODEX_WINDOWS_OVERRIDES, codexGitShell } from './codex-overrides.ts';
+import { CODEX_TURN_SHELL, CODEX_WINDOWS_OVERRIDES, codexGitShell } from './codex-overrides.ts';
 import { codexFilesystem, codexTrust } from './codex-permissions.ts';
 import { AGENT_DEFS } from './defs.ts';
 import { shimPermissionArgs } from './permissions.ts';
@@ -53,6 +54,8 @@ export function turnEnvironment(source: NodeJS.ProcessEnv, root: string): NodeJS
     NoDefaultCurrentDirectoryInExePath: '1',
     FORCE_COLOR: '0',
     NO_COLOR: '1',
+    // `ape usage on`, `ape letter` and `ape report send` refuse in an agent's turn (consent-guard.ts).
+    [AGENT_TURN]: '1',
   };
 }
 
@@ -147,6 +150,7 @@ function shimArguments(args: string[], root: string, cwd: string, examples?: str
           (arg === codexTrust(cwd) ||
             CODEX_WINDOWS_OVERRIDES.includes(arg) ||
             arg === codexGitShell(cwd, root, examples) ||
+            arg === CODEX_TURN_SHELL ||
             arg === codexFilesystem('design', cwd, root)[0] ||
             arg === codexFilesystem('coding', cwd, root, examples)[0]))
       ) {

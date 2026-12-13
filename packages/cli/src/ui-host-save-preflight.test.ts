@@ -63,7 +63,11 @@ it('asks about a changed CRLF level with the bytes Git commits', async () => {
 
 const blob = (root: string, path: string) =>
   execFileSync('git', ['cat-file', 'blob', `HEAD:${path}`], { cwd: root });
-const crlf = (level: string) => `---\r\ndefault: claude\r\nwork: {}\r\nlevel: ${level}\r\n---\r\n`;
+/** A CRLF agents file; a level change writes Skip permission prompts out (`neverAsk`). */
+const crlf = (level: string, neverAsk?: boolean) =>
+  `---\r\ndefault: claude\r\nwork: {}\r\nlevel: ${level}\r\n${
+    neverAsk === undefined ? '' : `neverAsk: ${neverAsk}\r\n`
+  }---\r\n`;
 
 it.each(['core.autocrlf', 'text=auto eol=lf'] as const)(
   'a level change keeps the CRLF that HEAD holds and Git keeps (%s)',
@@ -82,7 +86,8 @@ it.each(['core.autocrlf', 'text=auto eol=lf'] as const)(
     const result = await f.call('/api/level', { level: 'lead' });
     expect(result.body.ok).toBe(true);
     const committed = blob(f.root, 'plan/agents.md');
-    expect(committed.toString()).toBe(crlf('lead'));
+    // On, as a file that never named it is.
+    expect(committed.toString()).toBe(crlf('lead', true));
     expect(save).toHaveBeenCalledExactlyOnceWith(
       expect.objectContaining({
         step: 'level',

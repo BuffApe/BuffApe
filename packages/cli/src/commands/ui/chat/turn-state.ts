@@ -50,6 +50,10 @@ export interface Active {
   fromFresh?: boolean;
   /** Autopilot's fix turn: the person's open questions wait on unless it asks its own. */
   keepQuestions?: boolean;
+  /** The studio's one request to write the last turn's lines again in plain words: never checked. */
+  again?: boolean;
+  /** This turn's questions or choices had words the person may not know: the request to send. */
+  plainAgain?: string;
 }
 export interface ChatEngineOptions extends MergeConfiguration {
   start?: Start;

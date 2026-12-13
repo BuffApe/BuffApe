@@ -1,6 +1,12 @@
 import { openCodeWildcard } from '../../agents/patterns.ts';
+import { COMMITS, designAutopilot } from './commit-limits.ts';
 import { claudeRules, holdFiles, turnWriteDenials } from './permissions.ts';
-import { LIMIT_COMMANDS, PRODUCTION_FILES } from './planning-limits.ts';
+import {
+  LIMIT_COMMANDS,
+  noCommitPatterns,
+  PRODUCTION_FILES,
+  STASH_READS,
+} from './planning-limits.ts';
 import type { TurnOptions } from './prompt.ts';
 import { enclosingSecrets, homeSecret, SECRET_FOLDERS } from './secret-folders.ts';
 import { verificationCommands, verifiesProduct } from './verification.ts';
@@ -20,6 +26,17 @@ const LIMIT_FILES = deny([
 
 /** What every OpenCode turn denies for the limits: commands, and files for read and edit alike. */
 export const OPENCODE_LIMITS = { bash: LIMIT_SHELL, files: LIMIT_FILES };
+
+/**
+ * A design or planning turn that asks nobody (Autopilot, or Skip permission prompts) makes no
+ * commit, as the Claude hook holds it (commit-limits.ts). OpenCode has no hook, so the commit
+ * patterns (planning-limits.ts) are denied by their text; listing and showing the stash only
+ * read, so they run (the last matching rule wins).
+ */
+export const OPENCODE_NO_COMMIT = {
+  ...deny(noCommitPatterns(COMMITS)),
+  ...Object.fromEntries(STASH_READS.map((pattern) => [pattern, 'allow'])),
+};
 
 /**
  * The file limits for one turn's folder. A secret folder's name the folder lies in (a product
@@ -42,8 +59,8 @@ export function openCodeLimitFiles(folder: string): Record<string, string> {
 
 /**
  * OpenCode's runtime overlay (`OPENCODE_CONFIG_CONTENT`): the turn's own permission rules.
- * On Autopilot (with `--auto`) a design turn has no command list, so nothing outside it is
- * refused; the limits and the file denies hold at every level.
+ * On Autopilot or with Never ask (with `--auto`) a design turn has no command list, so nothing
+ * outside it is refused; the limits and the file denies hold at every level.
  */
 export function openCodeConfig(options: TurnOptions): string {
   const { contained = false, work = 'loop', folder = process.cwd(), root = folder } = options;
@@ -57,7 +74,12 @@ export function openCodeConfig(options: TurnOptions): string {
         ? [command.slice(0, -2), command.replace(/:\*$/, ' *')]
         : [command];
     });
-  const listed = verifiesProduct(options) && options.level !== 'auto';
+  const listed = verifiesProduct(options) && options.level !== 'auto' && !options.neverAsk;
+  const noCommit = designAutopilot({
+    work,
+    level: options.level ?? 'auto',
+    ...(options.neverAsk ? { neverAsk: true } : {}),
+  });
   const comments = { [openCodeWildcard('.ape/comments/')]: 'deny' };
   return JSON.stringify({
     ...(contained ? { mcp: { ape: { enabled: false } } } : {}),
@@ -73,6 +95,7 @@ export function openCodeConfig(options: TurnOptions): string {
             }
           : {}),
         ...LIMIT_SHELL,
+        ...(noCommit ? OPENCODE_NO_COMMIT : {}),
       },
       read: { ...comments, ...files },
       edit: {
@@ -86,6 +109,9 @@ export function openCodeConfig(options: TurnOptions): string {
         ...files,
       },
       webfetch: 'deny',
+      // The person sends a report from the studio's sheet, never the agent (C10).
+      ape_report_draft: 'deny',
+      ape_report_send: 'deny',
     },
   });
 }

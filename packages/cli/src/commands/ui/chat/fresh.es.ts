@@ -2,7 +2,7 @@ export const es = {
   'fresh.review':
     'Eres un revisor nuevo, no el agente que escribió este paso. Sigue AGENTS.md. Solo lectura: no cambies ningún archivo ni ejecutes ningún comando. El paso: {step}. Sus archivos: {files}. Los archivos de los pasos anteriores: {earlier}. Lee los archivos del paso; de los archivos de los pasos anteriores, lista primero los encabezados de cada uno (las líneas que empiezan por «## ») y lee solo las secciones de las que depende este paso. Después revisa el paso frente al resumen, los pasos anteriores y las reglas del producto en AGENTS.md: qué falta, qué contradice un paso anterior, qué rompe una regla. Responde solo con un objeto JSON, sin nada antes ni después, con esta forma:',
   'fresh.reviewLimit':
-    'Como mucho siete hallazgos, cada uno una frase sencilla dirigida a la persona: qué está mal y cómo arreglarlo; una lista vacía cuando el paso se sostiene. Deja fuera lo que solo la persona puede hacer (confirmar, aprobar, decidir o responder una pregunta abierta): la persona confirma el paso con el propio botón de la página.',
+    'Como mucho siete hallazgos, cada uno una frase sencilla dirigida a la persona, que no es técnica, con las palabras de su propio producto, sin números del plan (como C-013 o J17), nombres de archivo ni palabras de ingeniería: qué está mal y cómo arreglarlo; una lista vacía cuando el paso se sostiene. Deja fuera lo que solo la persona puede hacer (confirmar, aprobar, decidir o responder una pregunta abierta): la persona confirma el paso con el propio botón de la página.',
   'fresh.example': 'Una frase a la persona: qué está mal y cómo arreglarlo.',
   'fresh.secret':
     'La respuesta del turno nuevo citaba un valor de {file}, así que el estudio la descartó.',

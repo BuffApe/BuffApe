@@ -253,6 +253,9 @@ describe.each(works)('studio permissions for %s', (work) => {
               'allow_login_shell=false',
             ]
           : []),
+        // The studio's agent-turn marker, after Codex filters the shell environment (C10).
+        '-c',
+        expect.stringMatching(/^shell_environment_policy\.set=\{.*APE_AGENT_TURN="1"\}$/),
         ...codex.slice(1),
         ...(session ? ['resume'] : []),
         '--json',
@@ -441,6 +444,8 @@ describe.each(works)('studio permissions for %s', (work) => {
                 ...OPENCODE_LIMITS.files,
               },
               webfetch: 'deny',
+              ape_report_draft: 'deny',
+              ape_report_send: 'deny',
             },
           }),
         );

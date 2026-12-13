@@ -7,7 +7,9 @@ import { es } from './limits.es.ts';
 import type { Limit, RefusedKind } from './limits.ts';
 
 const catalogs = { en, es } as const;
-const REFUSED: RefusedKind[] = [
+/** The limits a refused call's card names; `consent` has no card of its own yet (a plain refusal). */
+type NamedLimit = Exclude<RefusedKind, 'consent'>;
+const REFUSED: NamedLimit[] = [
   'secrets',
   'deploy',
   'push',
@@ -22,20 +24,25 @@ const REFUSED: RefusedKind[] = [
  * The limit a refused call's result names: the hook's own sentence for it, in either language,
  * came back as the result. Nothing when it names none.
  */
-export function refusalLimit(text: string): RefusedKind | undefined {
+export function refusalLimit(text: string): NamedLimit | undefined {
   return REFUSED.find((kind) =>
     Object.values(catalogs).some((words) =>
       text.includes(words[`limits.${kind}`].replace('`{part}`', '')),
     ),
   );
 }
-/** Never ask's own refusals, which name no limit of their own (never-ask.ts, turn-guard.ts). */
+/**
+ * Refusals that name no limit the card knows: Never ask's own (never-ask.ts, turn-guard.ts), and
+ * the consent commands (`consent`).
+ */
 const NEVER = [
+  'limits.consent',
   'limits.never.unread',
   'limits.never.mention',
   'limits.never.pattern',
   'limits.never.download',
   'limits.never.asked',
+  'limits.never.unplaced',
 ] as const;
 
 /**

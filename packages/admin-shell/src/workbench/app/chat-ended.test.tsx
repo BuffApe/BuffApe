@@ -39,6 +39,7 @@ function fixture(current: () => Chat | Error) {
   state.chats = [running()];
   return (path: string) => {
     if (path === '/api/studio') return Response.json(state);
+    if (path === '/api/version') return Response.json({ news: null, now: null, check: 'on' });
     const chat = current();
     if (chat instanceof Error) throw chat;
     return Response.json(chat);

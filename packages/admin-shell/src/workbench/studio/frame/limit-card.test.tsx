@@ -1,5 +1,7 @@
-// A command a limit refused: the chat's card says it can't be allowed here, names the limit and
-// the command, and offers Copy the command, never Allow.
+// A command a limit refused: the chat's card says the agent was stopped, shows the command, says
+// in plain words what it tried and who does that instead, and that nothing is asked of the person.
+// Only a package or a release, published from the person's own terminal, offers Copy the command;
+// never Allow.
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LoopLocale } from '../../app/test/loop-fixture.tsx';
@@ -41,31 +43,79 @@ async function panel(messages: TurnMessage[], locale = 'en', turn: TurnControls 
 
 describe('the limit card', () => {
   it.each([
-    ['en', 'This can’t be allowed here', 'Publishing a package', 'Copy the command'],
-    ['es', 'Esto no se puede permitir aquí', 'Publicar un paquete', 'Copiar el comando'],
-  ])('in %s, names the limit and the command, with Copy and no Allow', async (locale, ...words) => {
-    const [title, name, copy] = words as [string, string, string];
-    await panel([limited()], locale, { onSay: vi.fn() });
-    expect(screen.getByText(title)).toBeTruthy();
-    expect(screen.getByText(name)).toBeTruthy();
-    expect(screen.getByText(COMMAND)).toBeTruthy();
-    expect(screen.getByRole('button', { name: copy })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /allow|permitir/i })).toBeNull();
-    // Nothing to ask again: the refused-call banner stays away from a limit.
-    expect(screen.queryByRole('button', { name: /try again|again/i })).toBeNull();
-    expect(screen.queryByText('Not completed: the agent was refused')).toBeNull();
-  });
+    [
+      'en',
+      'The agent was stopped',
+      'Publishing a package for others to install: only you do that, from your own terminal.',
+      'Copy the command',
+      'Nothing was run. The agent carries on with its work, so you don’t need to do anything.',
+    ],
+    [
+      'es',
+      'Se detuvo al agente',
+      'Publicar un paquete para que otros lo instalen: solo lo haces tú, desde tu propia terminal.',
+      'Copiar el comando',
+      'No se ejecutó nada. El agente sigue con su trabajo, así que no tienes que hacer nada.',
+    ],
+  ])(
+    'in %s, says what was tried and who does it, with Copy and no Allow',
+    async (locale, ...words) => {
+      const [title, name, copy, next] = words as [string, string, string, string];
+      await panel([limited()], locale, { onSay: vi.fn() });
+      expect(screen.getByText(title)).toBeTruthy();
+      expect(screen.getByText(name)).toBeTruthy();
+      expect(screen.getByText(next)).toBeTruthy();
+      expect(screen.getByText(COMMAND)).toBeTruthy();
+      expect(screen.getByRole('button', { name: copy })).toBeTruthy();
+      expect(screen.queryByRole('button', { name: /allow|permitir/i })).toBeNull();
+      // Nothing to ask again: the refused-call banner stays away from a limit.
+      expect(screen.queryByRole('button', { name: /try again|again/i })).toBeNull();
+      expect(screen.queryByText('Not completed: the agent was refused')).toBeNull();
+    },
+  );
 
   it.each([
-    ['release', 'gh release create v1', 'Publishing a release'],
-    ['push', 'git push origin main', 'Pushing with git'],
-    ['deploy', 'pnpm ape deploy', 'Deploying'],
-    ['approval', 'cp x.json prototype/versions/comp.json', 'Writing an approval record'],
-    ['commit', 'git commit -m "x"', 'Committing from a design step on Autopilot'],
-  ] as const)('names the %s limit', async (limit, command, name) => {
+    [
+      'release',
+      'gh release create v1',
+      'Publishing a release: only you do that, from your own terminal.',
+    ],
+    [
+      'push',
+      'git push origin main',
+      'Sending your code somewhere else (git push): the studio does this for you.',
+    ],
+    [
+      'deploy',
+      'pnpm ape deploy',
+      'Putting your app live: only you do that, from the Release step.',
+    ],
+    [
+      'approval',
+      'cp x.json prototype/versions/comp.json',
+      'Approving a design: only you do that, with the Approve button when the studio asks.',
+    ],
+    [
+      'commit',
+      'git commit -m "x"',
+      'Saving a design step by itself: on Autopilot the studio saves it for you.',
+    ],
+    ['secrets', 'cat ~/.gnupg/private-keys', 'Reading your passwords or keys: never allowed.'],
+    ['settings', 'cat .env.production', 'Changing your live app’s settings: only you do that.'],
+  ] as const)('says in plain words what the %s limit stopped', async (limit, command, name) => {
     await panel([limited(limit, command)]);
     expect(screen.getByText(name)).toBeTruthy();
     expect(screen.getByText(command)).toBeTruthy();
+    // Only what a person runs from their own terminal is offered to copy.
+    expect(Boolean(screen.queryByRole('button', { name: 'Copy the command' }))).toBe(
+      limit === 'release',
+    );
+  });
+
+  it('never sends the person to a terminal or names a record or a commit for an approval', async () => {
+    await panel([limited('approval', 'cp x.json prototype/versions/v1.json')]);
+    const card = document.querySelector('[data-limit-card="approval"]');
+    expect(card?.textContent).not.toMatch(/terminal|approval record|commit/i);
   });
 
   it('copies the exact command, and says so', async () => {
@@ -107,7 +157,7 @@ describe('the limit card', () => {
     await panel([call({ verb: 'ran', targets: ['node x.mjs'], refused: true })], 'en', {
       onSay: vi.fn(),
     });
-    expect(screen.queryByText('This can’t be allowed here')).toBeNull();
+    expect(screen.queryByText('The agent was stopped')).toBeNull();
     expect(screen.getByText('Not completed: the agent was refused')).toBeTruthy();
   });
 });

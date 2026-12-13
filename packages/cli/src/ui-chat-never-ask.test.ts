@@ -1,11 +1,12 @@
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { followedFolder, movesFolder } from './commands/ui/chat/approval-folders.ts';
 import { hookAnswer } from './commands/ui/chat/limits.ts';
 import { mentionKind, neverAskLimit } from './commands/ui/chat/never-ask.ts';
 import { claudeAdapter } from './commands/ui/chat/parse-claude.ts';
 import { guardAnswer } from './commands/ui/chat/turn-guard.ts';
 
-// Autopilot with Never ask (Skip permissions): no call waits for the person. What the limits would
+// Never ask (Skip permission prompts), at every level: no call waits for the person. What the limits would
 // ask about runs (a download) or is refused with a reason the agent can act on; the hard refusals
 // (pushing, deploying, production settings, keys) hold as at every level.
 const cwd = resolve('/work/product');
@@ -145,7 +146,8 @@ describe('the limits under Never ask', () => {
     ]) {
       const refused = answer('Bash', { command }, 'auto', true, 'code');
       expect(refused?.decision, command).toBe('deny');
-      expect(refused?.reason, command).toMatch(/download/);
+      // Into the records folder, it is refused as a write there.
+      expect(refused?.reason, command).toMatch(/download|approval records/);
     }
     const why = bash('curl -o $d/C-001.json file:///x')?.reason ?? '';
     expect(why).toContain('downloads from the network');
@@ -234,10 +236,34 @@ describe('the limits under Never ask', () => {
     expect(bash('echo {} > prototype/versions/comp.json')?.decision).toBe('deny');
   });
 
-  it('apply only on Autopilot: a lower level with a stale Never ask still asks', () => {
-    expect(bash('python - < script.py', 'guide', true)?.decision).toBe('ask');
-    expect(bash('python - < script.py', 'review', true)?.decision).toBe('ask');
-    expect(bash('curl https://example.test/x', 'lead', true)?.decision).toBe('ask');
+  it('apply at every level: You drive, Review and Lead ask about nothing either', () => {
+    for (const level of ['guide', 'review', 'lead']) {
+      for (const command of ['python - < script.py', 'curl https://example.test/x']) {
+        // Without Never ask the level still asks, so the change is real.
+        expect(bash(command, level, false)?.decision, `${level} ${command}`).toBe('ask');
+        expect(bash(command, level, true)?.decision, `${level} ${command}`).toBe('deny');
+      }
+      expect(answer('WebFetch', { url: 'https://example.test' }, level)).toBeUndefined();
+    }
+  });
+
+  it('keep the hard refusals below Autopilot too, and a design or planning turn makes no commit', () => {
+    for (const level of ['guide', 'review', 'lead']) {
+      for (const command of ['git push origin main', 'pnpm ape deploy', 'cat ~/.aws/credentials'])
+        expect(bash(command, level)?.decision, `${level} ${command}`).toBe('deny');
+      for (const work of ['design', 'planning', 'loop']) {
+        const commit = { command: 'git commit -m x' };
+        // Below Autopilot without Never ask the person is asked, so the commit is theirs to allow.
+        expect(answer('Bash', commit, level, false, work)?.decision, `${level} ${work}`).not.toBe(
+          'deny',
+        );
+        expect(answer('Bash', commit, level, true, work)?.decision, `${level} ${work}`).toBe(
+          'deny',
+        );
+      }
+      // A coding turn still commits in its own worktree.
+      expect(answer('Bash', { command: 'git commit -m x' }, level, true, 'coding')).toBeUndefined();
+    }
   });
 
   it('read each mention as the limit it names', () => {
@@ -249,6 +275,90 @@ describe('the limits under Never ask', () => {
     expect(mentionKind('curl')).toBe('download');
     expect(neverAskLimit({ decision: 'deny', kind: 'push', part: 'git push' })).toBeUndefined();
     expect(neverAskLimit({ decision: 'ask', kind: 'download', part: 'curl' })).toBeUndefined();
+  });
+});
+
+describe('a cd in a design or planning turn', () => {
+  const turn = (command: string, work: string, never = true, level = 'guide') =>
+    answer('Bash', { command }, level, never, work);
+  const edit = "sed -i 's/J12w/J17/g' plan/journeys.md";
+  // Forward slashes: what an agent's bash command holds on Windows and elsewhere alike.
+  const here = cwd.split('\\').join('/');
+
+  it("moves nothing when it goes into the product's own folder, so the edit after it runs", () => {
+    for (const work of ['design', 'planning'])
+      for (const into of [here, `"${here}"`, `${here}/`, '.'])
+        for (const never of [true, false]) {
+          const command = `cd ${into} && ${edit}; grep -c J17 plan/journeys.md`;
+          expect(turn(command, work, never, work === 'planning' ? 'auto' : 'guide'), command).toBe(
+            undefined,
+          );
+        }
+  });
+
+  it('still refuses an approval-records write after it', () => {
+    for (const never of [true, false])
+      expect(turn(`cd ${here} && rm -rf prototype`, 'design', never)).toMatchObject({
+        decision: 'deny',
+      });
+  });
+
+  it('follows a plain cd, so the edit after it runs, into a subfolder or elsewhere', () => {
+    for (const command of [
+      `cd /tmp && ${edit}`,
+      `cd ${here}; cd ..; ${edit}`,
+      "cd design && awk 'p' DESIGN.md > /tmp/rest.md && cat /tmp/head.md > DESIGN.md",
+      'cd plan/changes && cat > C-001.md <<EOF\nmilestone: $M1\nUses \\`site\\`; never in git.\nEOF',
+    ])
+      for (const work of ['design', 'planning'])
+        expect(turn(command, work, true, 'auto'), command).toBeUndefined();
+  });
+
+  it('refuses a write it cannot place under Never ask, telling the agent to write the paths out', () => {
+    for (const command of [
+      `cd $X && ${edit}`,
+      `cd ~ && ${edit}`,
+      `cd - && ${edit}`,
+      `popd; ${edit}`,
+      // A path in a variable, with a cd into the product's own folder after it.
+      `S=/tmp/s; mv "$S/a.ts" "$S/a.mts"; cd ${here}; npx tsx "$S/a.mts"`,
+    ]) {
+      const refused = turn(command, 'design');
+      expect(refused?.decision, command).toBe('deny');
+      expect(refused?.reason, command).toContain('with each folder and path written out');
+      // It is no approval record's refusal: the agent is not told it reached one.
+      expect(refused?.reason, command).not.toContain('approval records');
+      // Below Never ask the person is still asked, as before.
+      expect(turn(command, 'design', false)?.decision, command).toBe('ask');
+    }
+  });
+
+  it("follows Windows' forms of a folder, and keeps any move it can't follow a move", () => {
+    const win = 'C:\\Users\\me\\humanize';
+    for (const target of [
+      '/c/Users/me/humanize',
+      '/C/Users/me/humanize/',
+      'C:/Users/me/humanize',
+      'C:\\Users\\me\\humanize',
+      '"C:\\Users\\me\\humanize"',
+      '.',
+    ])
+      expect(followedFolder(['cd', target], win)?.toLowerCase(), target).toBe(win.toLowerCase());
+    expect(followedFolder(['Set-Location', '-Path', 'design'], win)).toBe(`${win}\\design`);
+    expect(followedFolder(['cd', '/d/x'], win)).toBe('d:\\x');
+    expect(followedFolder(['cd', '..'], win)).toBe('C:\\Users\\me');
+    expect(followedFolder(['cd', '/work/product/'], '/work/product')).toBe('/work/product');
+    expect(movesFolder(['cd', 'docs'], win)).toBe(false);
+    for (const words of [
+      ['cd', '~'],
+      ['cd', '-'],
+      ['cd', '$PWD'],
+      ['cd'],
+      ['popd'],
+      ['cd', 'a', 'b'],
+      ['export', 'CDPATH=prototype'],
+    ])
+      expect(movesFolder(words, win), words.join(' ')).toBe(true);
   });
 });
 
@@ -271,19 +381,26 @@ describe('a Never ask refusal in the chat', () => {
     ]);
     expect(result('Exit code 1: no such file')).toEqual([]);
   });
+
+  it('shows a write it cannot place as a call that did not run, not as an approval card', () => {
+    const moved = answer('Bash', { command: 'cd $X && sed -i s/a/b/ x.md' }, 'guide')?.reason;
+    expect(result(moved ?? '')).toEqual([{ kind: 'refused', id: 'call-1' }]);
+  });
 });
 
 describe("the launch's permission prompt under Never ask", () => {
   const call = { tool: 'Bash', input: { command: 'make' } };
-  it('refuses at once, with no card, what Claude Code still holds for a person', async () => {
-    const closed = new AbortController();
-    const answer = await guardAnswer(
-      { level: 'auto', neverAsk: true },
-      {} as Parameters<typeof guardAnswer>[1],
-      call,
-      closed.signal,
-    );
-    expect(answer.allow).toBe(false);
-    expect(answer.allow === false && answer.message).toContain('`Bash`');
+  it('refuses at once, with no card, what Claude Code still holds for a person, at every level', async () => {
+    for (const level of ['auto', 'guide', 'review', 'lead'] as const) {
+      const closed = new AbortController();
+      const answer = await guardAnswer(
+        { level, neverAsk: true },
+        {} as Parameters<typeof guardAnswer>[1],
+        call,
+        closed.signal,
+      );
+      expect(answer.allow, level).toBe(false);
+      expect(answer.allow === false && answer.message).toContain('`Bash`');
+    }
   });
 });

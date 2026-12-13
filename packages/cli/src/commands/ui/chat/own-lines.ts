@@ -7,6 +7,16 @@ import { timingSafeEqual } from 'node:crypto';
 
 export const PLACEHOLDER = '<launch-id>';
 export type Marker = 'ape-ask' | 'ape-for-you';
+/** A line's context follows two slashes with a space on each side, which a link never has. */
+export const CONTEXT_SPLIT = ' // ';
+const CONTEXT_AT = /(?:^|\s)\/\/(?:\s|$)/;
+
+/** A line's words before the context, and the context after it (empty without one). */
+export function splitContext(words: string): [before: string, context: string | undefined] {
+  const cut = CONTEXT_AT.exec(words);
+  if (!cut) return [words.trim(), undefined];
+  return [words.slice(0, cut.index).trim(), words.slice(cut.index + cut[0].length).trim()];
+}
 
 /** The words of each valid line of this launch, in order: control characters dropped, trimmed. */
 export function ownLines(

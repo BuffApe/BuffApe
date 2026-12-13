@@ -31,7 +31,7 @@ export function levelServer(
     partial: false,
     /** What a refusing hook says, as the real route's detail carries it. */
     reason: '',
-    /** Never ask, kept only with Autopilot, as the real route keeps it. */
+    /** Never ask, kept across level changes, as the real route keeps it. */
     neverAsk: false,
     /** The next save answers when this settles. */
     saving: null as Promise<void> | null,
@@ -58,8 +58,7 @@ export function levelServer(
         );
       // Like levelRoute: the draft is written first, then committed unless refused.
       server.working = level;
-      if (sent.neverAsk !== undefined || level !== 'auto')
-        server.neverAsk = level === 'auto' && !!sent.neverAsk;
+      if (sent.neverAsk !== undefined) server.neverAsk = sent.neverAsk;
       if (server.refuse && server.reason)
         return Response.json(
           {

@@ -37,7 +37,7 @@ Build a product with the coding agent you already use.
 
 **Direct agents.** Claude Code, Codex and OpenCode run directly, and `ape` fences `.env` files and keys for them from the product's `agents` list ([AI_NATIVE.md](AI_NATIVE.md#limits-for-coding-agents)).
 
-**ACP agents.** The others run over the Agent Client Protocol. They can read the product's development secrets, so keep only sandbox keys in `.env`. The studio answers each request by the same rules as a direct agent's and shows a card when the rules don't settle it; a request for a hidden file is refused before any card.
+**ACP agents.** The others run over the Agent Client Protocol. They can read the product's development secrets, so keep only sandbox keys in `.env`. The studio answers each request by the same rules as a direct agent's. With **Skip permission prompts** on (the default, at every level), a request the rules don't settle runs when it crosses no limit; one that crosses a limit, writes where that kind of work may not write, or that the studio cannot read is refused. With the switch off, such a request shows a card. An agent's question always comes to you as a card, and a request for a hidden file is refused before any card.
 
 **Not on Autopilot yet.** An ACP agent runs at most at **Review**. Autopilot uses Claude Code, Codex or OpenCode.
 

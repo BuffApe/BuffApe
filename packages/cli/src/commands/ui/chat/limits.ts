@@ -6,7 +6,7 @@
  * studio's hook (limits-hook.ts) runs this before each tool call; the permission mode never
  * decides them. Plain Node only: the hook runs it without the CLI.
  */
-import { MOVES_FOLDER } from './approval-folders.ts';
+import { followedFolder, movesFolder } from './approval-folders.ts';
 import { approvalText } from './approval-text.ts';
 import { programAt } from './approval-writes.ts';
 import {
@@ -17,12 +17,13 @@ import {
   type Reading,
   type Shell,
   type Unsure,
+  withoutBodies,
 } from './command-parts.ts';
 import { EXPRESSIONS, wrappedScripts } from './command-wrappers.ts';
 import { commitText, designAutopilot, designWork, type Turn } from './commit-limits.ts';
 import { designDelete } from './design-deletes.ts';
 import { mentionedLimit } from './limit-mentions.ts';
-import { patternReach } from './limit-patterns.ts';
+import { patternReach, sedScriptsPlain } from './limit-patterns.ts';
 import { limitReason, limitText } from './limit-text.ts';
 import { PRODUCTION, secretPath, wordsLimit } from './limit-words.ts';
 import { neverAskLimit } from './never-ask.ts';
@@ -41,7 +42,8 @@ export type RefusedKind =
   | 'publish'
   | 'release'
   | 'approval'
-  | 'commit';
+  | 'commit'
+  | 'consent';
 export type LimitKind = RefusedKind | 'download' | 'unsure';
 export interface Limit {
   /** `ask` sends the call to the person's Allow card; `deny` refuses it at every level. */
@@ -56,6 +58,11 @@ export interface Limit {
   unsure?: Unsure | 'mention' | 'pattern';
   /** The limit an `unsure` call's text mentions or a pattern could reach (`git push`, `.ssh`). */
   mention?: string;
+  /**
+   * Unsure only because where it writes can't be read (after a `cd` it can't follow, or to a
+   * path in a variable): Never ask says so (never-ask.ts).
+   */
+  unplaced?: boolean;
 }
 
 const SHELLS = new Map<string, Shell>([
@@ -74,10 +81,19 @@ const STEP_CAP = 200_000;
 const TIME_CAP = 50;
 const WRAPPED_CAP = 32;
 
+/** The most folders a command's plain `cd`s may lead to before its folder counts as unknown. */
+const FOLDER_CAP = 8;
+
 interface Check extends Reading {
   cwd: string;
+  /**
+   * Every folder the shell may be in by now: where it started, and where each plain `cd` before
+   * this part leads from each of them. A `cd` that failed or ran in a subshell left the shell
+   * where it was, so each part is read from all of them.
+   */
+  folders: string[];
   turn?: Turn;
-  /** A `cd` (or `pushd`, `Set-Location`) ran in an earlier part: the shell's folder is unknown. */
+  /** A `cd` the studio can't follow ran in an earlier part: the shell's folder is unknown. */
   moved?: boolean;
   until: number;
   seen: Set<string>;
@@ -102,12 +118,17 @@ function partLimits(part: string, check: Check, shell: Shell, depth: number): Li
   const paths = (words: string[], escaper?: string) =>
     shell === 'bash' ? sedPathWords(part, words, programAt(words), escaper) : words;
   const { cwd, turn, moved } = check;
-  // Both readings, a refusal before a question.
-  const both = [paths(raw), paths(plain, ESCAPE[shell])].map((w) =>
-    wordsLimit(w, cwd, turn, moved),
+  // Both readings from every folder the shell may be in, a refusal before a question.
+  const both = check.folders.flatMap((folder) =>
+    [paths(raw), paths(plain, ESCAPE[shell])].map((w) => wordsLimit(w, folder, turn, moved)),
   );
   const own = both.find((limit) => limit?.decision === 'deny') ?? both.find(Boolean);
-  if (MOVES_FOLDER.has(programName(plain[programAt(plain)] ?? ''))) check.moved = true;
+  if (movesFolder(plain, cwd) || movesFolder(raw, cwd)) check.moved = true;
+  else if (followedFolder(plain, cwd) !== undefined) {
+    const led = check.folders.flatMap((folder) => followedFolder(plain, folder) ?? []);
+    check.folders = [...new Set([...check.folders, ...led])];
+    if (check.folders.length > FOLDER_CAP) check.moved = true;
+  }
   if (readsStdin(plain)) check.unsure ??= 'stdin';
   if (plain.some((word) => EXPRESSIONS.has(programName(word)))) check.unsure ??= 'expression';
   const wrapped = wrappedScripts(plain, WRAPPED_CAP);
@@ -152,10 +173,13 @@ function fallback(command: string, shell: Shell, cwd: string, turn?: Turn): Limi
     unsure: 'mention',
     mention,
   });
-  const approval = approvalText(command, shell, cwd, designWork(turn));
+  // A here-document body that is only text is a file's words, not commands (command-parts.ts).
+  const text = withoutBodies(command, shell);
+  const approval = approvalText(text, shell, cwd, designWork(turn));
   if (approval === 'deny') return { decision: 'deny', kind: 'approval', part: command };
+  if (approval === 'unplaced') return { ...ask('prototype/versions'), unplaced: true };
   if (approval) return ask('prototype/versions');
-  const commit = designAutopilot(turn) ? commitText(command, shell) : undefined;
+  const commit = designAutopilot(turn) ? commitText(text, shell) : undefined;
   if (commit === 'deny') return { decision: 'deny', kind: 'commit', part: command };
   if (commit) return ask('git commit');
 }
@@ -165,7 +189,14 @@ function fallback(command: string, shell: Shell, cwd: string, turn?: Turn): Limi
  * neither, a reading it could not follow, or a limit the text still mentions, asks the person.
  */
 function shellLimit(command: string, cwd: string, shell: Shell, turn?: Turn): Limit | undefined {
-  const check: Check = { cwd, turn, steps: 0, until: Date.now() + TIME_CAP, seen: new Set() };
+  const check: Check = {
+    cwd,
+    folders: [cwd],
+    turn,
+    steps: 0,
+    until: Date.now() + TIME_CAP,
+    seen: new Set(),
+  };
   if (command.length > TEXT_CAP) check.unsure = 'budget';
   else {
     const text = fallback(command, shell, cwd, turn);
@@ -178,8 +209,11 @@ function shellLimit(command: string, cwd: string, shell: Shell, turn?: Turn): Li
       (download ? { ...download, mention: 'download' } : limits[0]);
     if (found) return found;
   }
-  const named = command.length > TEXT_CAP ? undefined : mentionedLimit(command, cwd);
-  const reach = named || check.unsure ? undefined : patternReach(command, check, STEP_CAP);
+  const text = command.length > TEXT_CAP ? command : withoutBodies(command, shell);
+  const named = command.length > TEXT_CAP ? undefined : mentionedLimit(text, cwd);
+  // A sed script is no path: its quoted pattern can't reach a folder (sed-scripts.ts).
+  const patterns = () => (shell === 'bash' ? sedScriptsPlain(text) : text);
+  const reach = named || check.unsure ? undefined : patternReach(patterns(), check, STEP_CAP);
   const mention = named ?? reach;
   const unsure = check.unsure ?? (named ? 'mention' : reach ? 'pattern' : undefined);
   if (!unsure) return;
@@ -220,7 +254,7 @@ export function crossedLimit(
 /**
  * The hook's answer to one call: a crossed limit, a design turn's delete inside `design/` or
  * `prototype/` (allowed), or nothing. A call it cannot read is refused, so a broken call never
- * slips past the limits. On Autopilot with Never ask nothing asks (never-ask.ts).
+ * slips past the limits. With Never ask, at any level, nothing asks (never-ask.ts).
  */
 export function hookAnswer(
   text: string,
@@ -237,7 +271,7 @@ export function hookAnswer(
   }
   const tool = typeof call.tool_name === 'string' ? call.tool_name : '';
   const cwd = typeof call.cwd === 'string' && call.cwd ? call.cwd : process.cwd();
-  const never = neverAsk && level === 'auto';
+  const never = neverAsk;
   const limit = crossedLimit(tool, call.tool_input, cwd, {
     work,
     level,

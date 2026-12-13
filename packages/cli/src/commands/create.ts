@@ -6,7 +6,10 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Command } from 'commander';
 import { bundledPath, isProductSkill, runningCli } from '../bundled.ts';
+import { communityHome, projectName, repositoryUrl } from '../community-home.ts';
+import { finishedAfter } from '../usage-events.ts';
 import { BUFFCORE_RELEASE } from '../version.ts';
+import { communityT } from './community.ts';
 import {
   CreateRefused,
   type PortCheck,
@@ -28,6 +31,7 @@ import { listedPlatforms, parsePlatforms, setPlatformsText } from './platforms-l
 import { machineClaims, type PortClaims } from './port-claims.ts';
 import { writeSkillsList } from './skills-list.ts';
 import { mirrorSkills } from './upgrade-skills.ts';
+import { askUsageInTerminal } from './usage-terminal-ask.ts';
 
 export { nextSteps } from './create-steps.ts';
 
@@ -208,6 +212,10 @@ function printCreated(made: Awaited<ReturnType<typeof scaffold>>) {
     ),
   );
   console.log(nextSteps(folder, fromCheckout));
+  const repository = communityHome() && repositoryUrl();
+  // The repository's line, beside the heart's star: not shown when the project's home is off.
+  if (repository)
+    console.log(`\n${communityT('create.star', { name: projectName(), url: repository })}`);
 }
 
 /** --json owns stdout: one line, exit 0 made, 1 refused, 2 could not run. */
@@ -218,6 +226,7 @@ export async function create(
   check: PortCheck = portFree,
   claims: PortClaims = machineClaims,
 ): Promise<void> {
+  const finished = finishedAfter(Date.now());
   try {
     const given =
       command?.getOptionValueSource('block') === 'default'
@@ -234,7 +243,11 @@ export async function create(
       console.log(JSON.stringify(result));
       process.exitCode = 0;
     } else printCreated(made);
+    finished(true);
+    // A person at a terminal, never asked before: the one usage question (C8).
+    if (!options.json) await askUsageInTerminal();
   } catch (error) {
+    finished(false);
     const exitCode = error instanceof CreateRefused ? 1 : 2;
     if (!options.json)
       throw Object.assign(error instanceof Error ? error : new Error(String(error)), { exitCode });

@@ -29,7 +29,6 @@
   "studio.frame.dark": "ダークモード",
   "studio.frame.panel": "エージェントパネル",
   "studio.frame.branch": "ブランチ",
-
   "studio.frame.rail.loop": "ループ",
   "studio.frame.rail.places": "あなたのプロダクト",
   "studio.frame.rail.foundations": "土台",
@@ -65,13 +64,11 @@
   "studio.frame.hint.release": "あなたの合図で、あなたのサーバーへ",
   "studio.frame.hint.live": "安定稼働。人がつまずいた点を計画へ",
   "studio.frame.waiting": "{count}件があなたを待っています",
-
   "studio.frame.seal.todo": "このステップは人が承認します",
   "studio.frame.seal.done": "承認済み",
   "studio.frame.seal.unknown": "このステップの承認者を読み込み中です。スタジオはまもなく再確認します",
   "studio.frame.seal.key": "人が承認するステップ",
   "studio.frame.seal.only": "承認が必要",
-
   "studio.frame.agent.default": "{name} · 既定",
   "studio.frame.agent.working": "作業中",
   "studio.frame.agent.defaultLine": "既定のエージェント",
@@ -79,7 +76,6 @@
   "studio.frame.settings.language": "言語",
   "studio.frame.settings.person": "いくつかの判断は常に人を待ちます。レベルにその一覧があります。",
   "studio.frame.settings.host": "ホストがエージェントを起動し、その制限を適用します。",
-
   "studio.frame.panel.title": "あなたのエージェント",
   "studio.frame.panel.where": "既定のエージェント · {where}上",
   "studio.frame.panel.earlier": "以前を表示",
@@ -93,10 +89,8 @@
   "studio.frame.panel.tableRegion": "返信の表 · 横にスクロール",
   "studio.frame.panel.tableHelp": "横にスクロールすると、すべての列を読めます。",
   "studio.frame.panel.system": "スタジオからのお知らせ",
-
   "studio.frame.app.none": "アプリはここに表示されます。",
   "studio.frame.app.start": "ape devの実行中に動きます。",
-
   "studio.frame.narrow": "領域",
   "studio.frame.narrow.page": "ページ",
   "studio.frame.narrow.loop": "ループ",
@@ -210,19 +204,19 @@
   "studio.frame.ask.refusedTold": "{agent}への伝達内容：",
   "studio.frame.ask.refusedWhy": "`{parts}`はここでは許可されていません。",
   "studio.frame.ask.refusedNext": "それなしで続けます。",
-  "studio.frame.limit.title": "これはここでは許可できません",
-  "studio.frame.limit.kind.secrets": "サインイン情報や鍵のフォルダーの読み取り",
-  "studio.frame.limit.kind.settings": "本番の設定",
-  "studio.frame.limit.kind.deploy": "デプロイ",
-  "studio.frame.limit.kind.push": "gitでのプッシュ",
-  "studio.frame.limit.kind.publish": "パッケージの公開",
-  "studio.frame.limit.kind.release": "リリースの公開",
-  "studio.frame.limit.kind.approval": "承認記録の書き込み",
-  "studio.frame.limit.kind.commit": "オートパイロットでのデザインステップからのコミット",
-  "studio.frame.limit.next": "これは人だけが行います。何も実行していません：準備ができたら、コマンドをコピーしてご自身のターミナルで実行してください。",
+  "studio.frame.limit.title": "エージェントを止めました",
+  "studio.frame.limit.kind.secrets": "パスワードやキーの読み取り：許可されることはありません。",
+  "studio.frame.limit.kind.settings": "公開中のアプリの設定変更：あなただけが行います。",
+  "studio.frame.limit.kind.deploy": "アプリの公開：あなただけが、リリースのステップから行います。",
+  "studio.frame.limit.kind.push": "コードを別の場所へ送ること（git push）：スタジオがあなたの代わりに行います。",
+  "studio.frame.limit.kind.publish": "他の人がインストールするパッケージの公開：あなただけが、自分のターミナルから行います。",
+  "studio.frame.limit.kind.release": "リリースの公開：あなただけが、自分のターミナルから行います。",
+  "studio.frame.limit.kind.approval": "デザインの承認：スタジオから求められたときに、あなたが承認ボタンで行います。",
+  "studio.frame.limit.kind.commit": "デザインのステップを単独で保存すること：オートパイロットではスタジオが代わりに保存します。",
+  "studio.frame.limit.next": "何も実行されていません。エージェントは作業を続けるので、あなたは何もする必要はありません。",
   "studio.frame.limit.copy": "コマンドをコピー",
   "studio.frame.limit.copied": "コマンドをコピーしました。",
   "studio.frame.limit.copyFailed": "コピーできませんでした。コマンドを選択してコピーしてください。",
   "studio.frame.limit.long": "このコマンドはチャットで短縮されているため、ここから全体をコピーできません。",
-  "studio.frame.limit.list": "どのレベルでも許可されないもの：サインイン情報や鍵のフォルダー、本番の設定、デプロイ、git push、パッケージやリリースの公開、承認記録の書き込み。オートパイロットでは、デザインステップはコミットしません。"
+  "studio.frame.limit.list": "エージェントは、パスワードやキーの読み取り、公開中のアプリの設定変更、アプリの公開、コードを別の場所へ送ること、パッケージやリリースの公開、あなたに代わってのデザインの承認を一切行えません。オートパイロットでは、デザインのステップを単独で保存することもありません。"
 }

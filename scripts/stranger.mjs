@@ -21,7 +21,7 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { packageManifests, repo, run } from './stranger-helpers.mjs';
+import { packageManifests, repo, run, stamped } from './stranger-helpers.mjs';
 
 const [registryArg, tokenFile] = process.argv.slice(2);
 if (!registryArg) {
@@ -71,14 +71,17 @@ let passed = false;
 try {
   console.log(`Stranger test: BuffCore ${version} through ${registry}`);
   run('pnpm build', repo, process.env);
-  for (const { file, text } of manifests)
-    writeFileSync(file, `${JSON.stringify({ ...JSON.parse(text), version }, null, 2)}\n`);
+  for (const { file, text } of manifests) writeFileSync(file, stamped(text, version));
   run(
     'pnpm -r --filter "./packages/*" publish --no-git-checks --access public --tag stranger',
     repo,
     env,
   );
   restore();
+  // The version check reads `highlights` from the registry's manifest: the publish must keep it.
+  const published = await (await fetch(`${registry}@buffcore%2fcli/${version}`)).json();
+  if (!Array.isArray(published.highlights))
+    throw new Error(`${registry} dropped @buffcore/cli's highlights from ${version}'s manifest`);
   run(`pnpm dlx @buffcore/cli@${version} create ${NAME} --block ${BLOCK}`, work, env);
   run('pnpm install --no-frozen-lockfile --strict-peer-dependencies=true', product, env);
   run('pnpm services:up', product, env);

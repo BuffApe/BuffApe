@@ -116,6 +116,7 @@ export function turnArgs(
   examples?: string,
   guard?: TurnGuard,
   level?: Level,
+  neverAsk?: boolean,
 ): string[] {
   const choice = run.settings && agentFor(run.chat.work, run.settings, run.found ?? [], adapter.id);
   prepareSelection(run, adapter.id, choice);
@@ -134,5 +135,6 @@ export function turnArgs(
     examples,
     guard,
     level,
+    neverAsk,
   });
 }

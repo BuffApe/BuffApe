@@ -21,6 +21,7 @@ import {
   workbenchApi,
 } from '@buffcore/contracts/workbench';
 import { z } from 'zod';
+import type { VersionActions } from '../studio/community/version-actions.ts';
 import type { ContentActions } from '../studio/content/types.ts';
 import { readBytes } from '../studio/loop/icon-check.ts';
 import type { StudioPage } from '../studio/types.ts';
@@ -111,6 +112,8 @@ export interface StudioActions {
   removeWorktree: (change: string) => Promise<unknown>;
   /** A fresh agent's turns: the review before Save and the critique (fresh.ts). */
   fresh?: FreshActions;
+  /** The version notice's read and choices (C3). */
+  version?: VersionActions;
   /** The start page's files in plan/sources/, before any chat (start-sources.ts). */
   startSources?: StartSourcesApi;
   /** The Content place's reads and adds (`studio/content/`). */

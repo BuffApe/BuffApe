@@ -6,6 +6,9 @@ import type { Server } from 'node:http';
 import { CONSOLE_LANGUAGES, type ConsoleLanguage, createI18n, fileCode } from '@buffcore/i18n';
 import { type Command, InvalidArgumentError } from 'commander';
 import { findRoot, loadEnv, loadProduct } from '../../project.ts';
+import { retryWaiting } from '../../report/send.ts';
+import { flushUsage } from '../../usage.ts';
+import { studioOpened } from '../../usage-events.ts';
 import { startSweeps } from '../worktree-sweep.ts';
 import { reapLeftAgents } from './chat/acp/leftovers.ts';
 import { studioRepo } from './chat/acp-launch.ts';
@@ -104,6 +107,9 @@ export async function ui(options: UiOptions): Promise<void> {
   if (reaped > 0) console.log(t('ui.reaped', { count: reaped }, locale));
   // Merged, clean, unused change worktrees go now and after each merge.
   startSweeps(root);
+  void studioOpened(root).catch(() => undefined);
+  // Reports that waited for the home go once now (never a loop).
+  void retryWaiting(root).catch(() => undefined);
   const stack = new Stack(root, {
     app: env.APE_APP_URL,
     admin: env.APE_ADMIN_URL,
@@ -164,7 +170,11 @@ function keepStudio(
     release: () => stack.release(),
     stop: async () => {
       fresh.close();
-      await Promise.all([chats.shutdown(), migrations.idle()]);
+      await Promise.all([
+        chats.shutdown(),
+        migrations.idle(),
+        flushUsage({}, 2000).catch(() => undefined),
+      ]);
     },
     force: () => {
       fresh.close();

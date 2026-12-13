@@ -9,7 +9,7 @@
 
 import { folderUnsure, holdsRecords } from './approval-folders.ts';
 import { names, onlyReads, programAt, TREE_WRITES } from './approval-writes.ts';
-import { commandParts, partWords, programName, type Shell } from './command-parts.ts';
+import { commandParts, ESCAPE, partWords, programName, type Shell } from './command-parts.ts';
 
 /** Programs that take the paths to write from a pipe: item cmdlets, `xargs`. */
 const PIPED = new Set(
@@ -75,17 +75,23 @@ function looksLikeWrite(command: string): boolean {
   );
 }
 
-/** What the approval fallbacks say of a command: refuse, ask the person, or nothing. */
+/**
+ * What the approval fallbacks say of a command: refuse, ask the person, or nothing. `unplaced`
+ * asks too, for a write whose place can't be read (after a `cd` it can't follow, or to a path
+ * in a variable); under Never ask it is refused with words of its own (never-ask.ts).
+ */
 export function approvalText(
   command: string,
   shell: Shell,
   cwd: string,
   folders = false,
-): 'deny' | 'ask' | undefined {
+): 'deny' | 'ask' | 'unplaced' | undefined {
   if (pipedWrite(command, cwd, folders)) return 'deny';
   if (folders && HERE.test(command) && WRITERS.test(command)) return 'deny';
   const parts = commandParts(command, shell).map((part) => partWords(part));
   if (looksLikeWrite(command)) return parts.every((words) => onlyReads(words)) ? 'ask' : 'deny';
   // What a design turn writes where the parse cannot place it: the person's card.
-  if (folders && folderUnsure(parts)) return 'ask';
+  if (!folders) return;
+  const plain = commandParts(command, shell).map((part) => partWords(part, ESCAPE[shell]));
+  if (folderUnsure(parts, cwd, plain)) return 'unplaced';
 }

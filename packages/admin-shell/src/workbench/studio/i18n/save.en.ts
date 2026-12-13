@@ -42,7 +42,7 @@ export default {
   'studio.save.reviewWhy': 'Save the files below first',
   'studio.save.firstTitle': 'Choose the files to save first',
   'studio.save.firstNote':
-    'Saving lists the changed files. You review and select them, and only those are committed on {branch}, in your name.',
+    'Saving lists the changed files. You review and select them, and only those are kept in your project’s history, in your name.',
   'studio.save.add': 'New file',
   'studio.save.modify': 'Modified',
   'studio.save.delete': 'Deletion',

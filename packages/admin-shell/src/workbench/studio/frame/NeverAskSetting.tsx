@@ -1,6 +1,6 @@
-// "Skip permission prompts" (`neverAsk`): its own row under the levels, only while Autopilot is the
-// selected level, off by default, with its plain warning once on. The agent still asks about the
-// product; only the permission prompts go. The server keeps it only with Autopilot, once saved.
+// "Skip permission prompts" (`neverAsk`): its own row under the levels, at every level, on by
+// default, with its plain warning while on. The agent still asks about the product; only the
+// permission prompts go. The server keeps it across level changes, once saved.
 import { useT } from '@buffcore/i18n/react';
 import { Icon } from '../../../components/Icon.tsx';
 import { SettingRow } from '../../../components/SettingRow.tsx';

@@ -43,10 +43,10 @@ export function decisions(chat: Chat | undefined, kept?: true | string): OneDeci
       id: `ask:${asked}:${i}`,
       ...q,
     })),
-    ...(chosen?.items ?? []).map((choice, i) => ({
+    ...(chosen?.items ?? []).map((item, i) => ({
       kind: 'choice' as const,
       id: `chose:${chose}:${i}`,
-      choice,
+      ...item,
     })),
   ];
 }

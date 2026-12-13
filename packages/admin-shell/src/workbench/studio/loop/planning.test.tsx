@@ -246,7 +246,7 @@ it.each(['missing field', 'failed read'] as const)(
     expect(save).toHaveProperty('disabled', false);
     expect(
       screen.getByText(
-        'Saving lists the changed files. You review and select them, and only those are committed on main, in your name.',
+        'Saving lists the changed files. You review and select them, and only those are kept in your project’s history, in your name.',
       ),
     ).toBeTruthy();
     fireEvent.click(save);

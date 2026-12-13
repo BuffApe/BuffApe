@@ -34,16 +34,20 @@ export function secretReads(folder: string): string[] {
 }
 
 /**
- * The level's permission mode. Autopilot runs Claude's `auto` (its classifier decides), or
- * `bypassPermissions` with "Never ask", planning included. Below Autopilot, in a launch without a
- * guard, and at every level of a host-launched turn (0.8.41's modes), planning runs `dontAsk` (it
- * writes plan/ only, with two commands) and every other work accepts edits and asks.
+ * The turn's permission mode. "Never ask" (Skip permission prompts, on by default) runs
+ * `bypassPermissions` at every level, planning included; without it, Autopilot runs Claude's
+ * `auto` (its classifier decides). Below Autopilot without it, in a launch without a guard, and at
+ * every level of a host-launched turn (0.8.41's modes), planning runs `dontAsk` (it writes plan/
+ * only, with two commands) and every other work accepts edits and asks.
  */
 export function permissionMode(
   work: Chat['work'],
   guard?: Pick<TurnGuard, 'level' | 'neverAsk' | 'host'>,
 ) {
-  if (guard?.level === 'auto' && !guard.host) return guard.neverAsk ? 'bypassPermissions' : 'auto';
+  if (guard && !guard.host) {
+    if (guard.neverAsk) return 'bypassPermissions';
+    if (guard.level === 'auto') return 'auto';
+  }
   return isPlanning(work) ? 'dontAsk' : 'acceptEdits';
 }
 
@@ -76,10 +80,11 @@ export function claudePermissions(
     ...(unhooked ? ['--settings', PLANNING_SETTINGS] : []),
     ...(asks.length ? [...asks, PROMPT_TOOL] : []),
   );
-  // Autopilot has no step list, planning included: the classifier decides what it would allow.
-  // Planning's edits outside plan/ are still held by the studio's save.
+  // Autopilot and Never ask have no step list, planning included: the classifier decides, or
+  // everything runs but the limits. Planning's edits outside plan/ are still held by the save.
+  const open = mode === 'auto' || mode === 'bypassPermissions';
   const allowed = [
-    ...(guard?.level === 'auto' ? [] : claudeRules(work, folder)),
+    ...(open ? [] : claudeRules(work, folder)),
     ...verificationRules(verification),
     ...(asks.length ? stepRules(product, work) : []),
     ...linked.allowed,
@@ -87,7 +92,7 @@ export function claudePermissions(
   if (allowed.length) args.push('--allowedTools', ...allowed);
   // The tool answers permission requests only: the model never sees it as a tool of its own.
   const denied = [
-    ...claudeDenied(work, guard?.level === 'auto'),
+    ...claudeDenied(work, open),
     ...linked.denied,
     ...(guard ? secretReads(folder) : []),
     ...(guard && unhooked ? PLANNING_LIMITS : []),

@@ -1,6 +1,7 @@
-// One choice made for the person (Autopilot) in the card's list of decisions: what was chosen and
-// why, in the agent's plain words, with Keep as the primary and a quiet Change that opens a box in
-// the card. The answer is kept, not sent: the whole list goes at once from its review.
+// One choice made for the person (Autopilot) in the card's list of decisions: what was chosen, then
+// why it matters and what changing it would mean, in the agent's plain words (or, without them,
+// what Keep and Change do), with Keep as the primary and a quiet Change that opens a box in the
+// card. The answer is kept, not sent: the whole list goes at once from its review.
 import { useT } from '@buffcore/i18n/react';
 import { useState } from 'react';
 import { Button } from '../../../../components/Button.tsx';
@@ -24,6 +25,7 @@ export interface OneAnswer {
 export function ChoicesTurn({
   agent,
   choice,
+  context,
   n,
   total,
   answer,
@@ -31,8 +33,10 @@ export function ChoicesTurn({
   onBack,
 }: {
   agent: string;
-  /** What the agent chose, and why, in its own words. */
+  /** What the agent chose, in its own words. */
   choice: string;
+  /** Why it matters to the person and what changing it would mean, in one line. */
+  context?: string;
   n: number;
   total: number;
   /** The answer given before, when the person came back to change it. */
@@ -51,7 +55,7 @@ export function ChoicesTurn({
             : t('studio.one.decide.choseOne', { agent })}
         </p>
         <h2 style={cardHeading}>{choice}</h2>
-        <p style={cardLead}>{t('studio.one.decide.choseLead')}</p>
+        <p style={cardLead}>{context ?? t('studio.one.decide.choseLead', { agent })}</p>
         {answer && (
           <p style={cardMeta}>
             {t('studio.one.decide.yours', {

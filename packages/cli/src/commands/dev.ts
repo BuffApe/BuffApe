@@ -23,6 +23,7 @@ import { containersOf } from './services/compose.ts';
 import { type DevRecord, devRecordFile, readDevRecord } from './stop.ts';
 import { hiddenSettings } from './ui/command-environment.ts';
 import { defaultStudioPort, localStudioOrigin, studioLaunchOrigin } from './ui/prototype-origin.ts';
+import { noticeOnceADay } from './update-notice.ts';
 
 export { buffcorePackages, clearExpoCache } from './dev-expo-cache.ts';
 export {
@@ -185,6 +186,11 @@ export async function dev(): Promise<void> {
   const values = devSettings(root);
   const admin = consoleAddress(env.APE_ADMIN_URL, product.root);
   console.log(`API ${env.APE_API_URL} · admin ${admin} · app ${env.APE_APP_URL}`);
+  // A newer BuffCore, at most once a day per product; never waited on, quiet when offline.
+  void noticeOnceADay(root).then(
+    (line) => line && console.log(line),
+    () => {},
+  );
   const containerNames = new Set(containersOf(product.processes).map(({ name }) => name));
   // Keep using the process record for this checkout; readers see each complete update.
   const record: DevRecord = { pid: process.pid, children: [] };

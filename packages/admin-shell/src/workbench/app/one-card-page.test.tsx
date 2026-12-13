@@ -79,11 +79,35 @@ const sendAll = (count: number) => press(t('studio.one.decide.send', { count }))
 const heading = () => within(card()).getByRole('heading', { level: 2 }).textContent;
 
 describe('the step’s decisions, in one card and one batch', () => {
-  const chosen = { items: ['A teal brand', 'Email sign-in'], at, turn: 'turn-1' };
+  const chosen = {
+    items: [{ choice: 'A teal brand' }, { choice: 'Email sign-in' }],
+    at,
+    turn: 'turn-1',
+  };
   const questions = [
     { question: 'Who pays for it?', context: 'It sets who sees the bill.', recommend: 'The team' },
     { question: 'Which phones?', recommend: 'Both' },
   ];
+
+  it('shows why a choice matters and what changing it would mean; without that, what Keep and Change do', () => {
+    const why =
+      'Your first version is ready sooner. Change it if your customers rarely read email.';
+    const items = [
+      { choice: 'Reminders by email first', context: why },
+      { choice: 'A teal brand' },
+    ];
+    show({ chat: stepChat({ chosen: { items, at, turn: 'turn-1' } }) });
+    expect(heading()).toBe('Reminders by email first');
+    expect(within(card()).getByText(why)).toBeTruthy();
+    const lead = t('studio.one.decide.choseLead', { agent: 'Claude Code' });
+    expect(lead).toBe(
+      'Keep it and Claude Code goes ahead with it. Change it to tell Claude Code what you want instead.',
+    );
+    expect(within(card()).queryByText(lead)).toBeNull();
+    press(t('studio.one.decide.keep'));
+    expect(heading()).toBe('A teal brand');
+    expect(within(card()).getByText(lead)).toBeTruthy();
+  });
 
   it('asks the questions and Autopilot’s choices in turn, sends nothing until all are answered, then one message and the keep', async () => {
     const actions = studioActions(vi.fn(async () => undefined));
@@ -217,7 +241,9 @@ describe('the step’s decisions, in one card and one batch', () => {
     const { onStep } = show({ chat });
     expect(within(card()).getByText('Claude Code asks')).toBeTruthy();
     expect(within(card()).queryByText(/asks · /)).toBeNull();
-    press(t('studio.one.ask.other'));
+    // It says what it does: the person writes their answer; there is no other answer to differ from.
+    expect(within(card()).queryByRole('button', { name: t('studio.one.ask.other') })).toBeNull();
+    press('Write your answer');
     write('Jot');
     sendAll(1);
     await waitFor(() =>
@@ -265,7 +291,11 @@ describe('the step’s decisions, in one card and one batch', () => {
     const replaced = {
       ...running,
       state: 'idle' as const,
-      chosen: { items: ['A teal brand', 'Sign-in codes'], at, turn: 'turn-2' },
+      chosen: {
+        items: [{ choice: 'A teal brand' }, { choice: 'Sign-in codes' }],
+        at,
+        turn: 'turn-2',
+      },
       messages: [
         ...running.messages,
         { from: 'agent' as const, text: 'Changed', at, end: { seconds: 8 } },
@@ -297,7 +327,11 @@ describe('the step’s decisions, in one card and one batch', () => {
     const replaced = {
       ...running,
       state: 'idle' as const,
-      chosen: { items: ['A teal brand', 'Sign-in codes'], at, turn: 'turn-2' },
+      chosen: {
+        items: [{ choice: 'A teal brand' }, { choice: 'Sign-in codes' }],
+        at,
+        turn: 'turn-2',
+      },
       messages: [
         ...running.messages,
         { from: 'agent' as const, text: 'Changed', at, end: { seconds: 8 } },
@@ -358,7 +392,11 @@ describe('the step’s decisions, in one card and one batch', () => {
 });
 
 describe('a pressed set that half went', () => {
-  const chosen = { items: ['A teal brand', 'Email sign-in'], at, turn: 'turn-1' };
+  const chosen = {
+    items: [{ choice: 'A teal brand' }, { choice: 'Email sign-in' }],
+    at,
+    turn: 'turn-1',
+  };
   const question = [{ question: 'Who pays for it?', recommend: 'The team' }];
   const change = 'Change “Email sign-in”: Sign-in codes by text';
   const rows = () =>
@@ -601,7 +639,7 @@ describe('one flow on the Brief', () => {
 
 describe('while the agent works', () => {
   it('queues what is pressed as a Next line with Cancel, and sends it when the turn ends', async () => {
-    const chosen = { items: ['A teal brand'], at, turn: 'turn-1' };
+    const chosen = { items: [{ choice: 'A teal brand' }], at, turn: 'turn-1' };
     const running = stepChat({
       state: 'running',
       chosen,
@@ -877,7 +915,7 @@ describe('what came back, and what was replaced', () => {
   });
 
   it('counts only what is left on the step: the decisions are one part', async () => {
-    const chosen = { items: ['A teal brand'], at, turn: 'turn-1' };
+    const chosen = { items: [{ choice: 'A teal brand' }], at, turn: 'turn-1' };
     const chat = stepChat({
       chosen,
       waiting: waiting([{ question: 'Who pays?', recommend: 'Us' }]),

@@ -85,7 +85,8 @@ export default {
   'studio.loop.planning.save.title':
     '{count, plural, one {# file isn’t saved yet} other {# files aren’t saved yet}}',
   'studio.loop.planning.save.files': 'Files this step saves',
-  'studio.loop.planning.save.what': 'The studio saves these files on {branch}, in your name.',
+  'studio.loop.planning.save.what':
+    'The studio keeps these files in your project’s history, saved in your name.',
   'studio.loop.planning.save.button': 'Save this step',
   'studio.loop.planning.save.saved':
     '{count, plural, one {# file saved} other {# files saved}} · commit {commit}',

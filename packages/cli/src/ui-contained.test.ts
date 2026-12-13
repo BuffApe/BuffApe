@@ -9,6 +9,7 @@ import { PassThrough } from 'node:stream';
 import { type Chat, studioStateSchema, WORK } from '@buffcore/contracts/workbench';
 import { afterAll, afterEach, beforeAll, expect, it, vi } from 'vitest';
 import { writeAgentsFile } from './commands/agents-file.ts';
+import { CODEX_TURN_SHELL } from './commands/ui/chat/codex-overrides.ts';
 import { buildArgs } from './commands/ui/chat/prompt.ts';
 import { chatRoutes } from './commands/ui/chat/routes.ts';
 import { ChatEngine } from './commands/ui/chat/turn.ts';
@@ -144,6 +145,8 @@ it.each([...WORK, 'loop'] as const)(
               'allow_login_shell=false',
             ]
           : []),
+        '-c',
+        CODEX_TURN_SHELL,
         '-c',
         'approval_policy="never"',
         '-c',

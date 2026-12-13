@@ -127,11 +127,18 @@ describe('a shell write into the approval records', () => {
       'echo {} > prototype/$(printf ver)sions/comp.json',
     ])
       expect(bash(command), command).toMatchObject({ decision: 'deny', kind: 'approval' });
-    // Only reads, but a redirect the parse can't place: the person's card, not a refusal.
+    // A plain cd is followed: the redirect lands in the records, refused.
     expect(bash('cd prototype; echo {} > versions/comp.json')).toMatchObject({
-      decision: 'ask',
-      mention: 'prototype/versions',
+      decision: 'deny',
+      kind: 'approval',
     });
+    // A cd that fails, or runs in a subshell, leaves the shell where it was: read from there too.
+    for (const command of [
+      'cd /nowhere; cp x ../product/prototype/versions/comp.json',
+      '(cd docs); cp x prototype/versions/comp.json',
+      'cd docs || true; cp x prototype/versions/comp.json',
+    ])
+      expect(bash(command, DESIGN), command).toMatchObject({ decision: 'deny', kind: 'approval' });
     expect(pwsh(`pwsh -EncodedCommand ${enc('cd prototype; cp x versions/')}`)).toMatchObject({
       decision: 'deny',
       kind: 'approval',
@@ -630,8 +637,8 @@ describe('the final round', () => {
 
   it('sends a design turn’s write it cannot place to the card', () => {
     for (const command of [
-      'cd dist && cp a.json b.json',
-      'pushd src; rm old.ts',
+      'cd $D && cp a.json b.json',
+      'popd; rm old.ts',
       'cp forged.json $DEST',
       `cp forged.json $\{DEST}/comp.json`,
       'bsdtar -xf forged.tar',
@@ -645,8 +652,14 @@ describe('the final round', () => {
     // A variable's path is a coding turn's own; a design turn's card.
     expect(bash('cp dist/app.js $OUT/$NAME')).toBeUndefined();
     expect(bash('cp dist/app.js $OUT/$NAME', DESIGN)).toMatchObject({ decision: 'ask' });
+    // A plain cd is followed, so what comes after it is placed.
+    for (const command of ['cd dist && cp a.json b.json', 'pushd src; rm old.ts'])
+      expect(bash(command, DESIGN), command).toBeUndefined();
     // Naming both folders after a cd is still refused.
     expect(bash('cd prototype && cp x versions/', DESIGN)).toMatchObject({ decision: 'deny' });
+    expect(bash('CDPATH=prototype; cd versions && cp a b', DESIGN)).toMatchObject({
+      decision: 'deny',
+    });
   });
 
   it('counts another configuration only beside a git that could commit through it', () => {

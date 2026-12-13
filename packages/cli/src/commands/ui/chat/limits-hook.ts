@@ -1,8 +1,8 @@
 /**
  * The studio's PreToolUse hook, installed for each Claude turn through `--settings`: it reads the
  * call from stdin and answers with Claude Code's hook output. Run by plain Node, as
- * `node limits-hook.ts <work> <level> <asks|never> [<product root>]` (`never`: Autopilot with Never
- * ask); the decision is `hookAnswer` in limits.ts. Anything unexpected refuses the call (exit 2,
+ * `node limits-hook.ts <work> <level> <asks|never> [<product root>]` (`never`: Never ask, Skip
+ * permission prompts, at any level); the decision is `hookAnswer` in limits.ts. Anything unexpected refuses the call (exit 2,
  * the reason on stderr): an exit 1 would let it run.
  */
 import { readFileSync } from 'node:fs';

@@ -14,6 +14,8 @@ export const en = {
     '`{part}` is not allowed here: approval records (`prototype/versions/`) are written only by the studio, when a person approves.',
   'limits.commit':
     '`{part}` is not allowed here: on Autopilot the studio saves a design step’s work; the agent makes no commit.',
+  'limits.consent':
+    '`{part}` is not allowed here: the person answers usage sharing, the letter and problem reports in the studio itself.',
   'limits.download': '`{part}` downloads from the network: the person must allow it, and did not.',
   'limits.unsure.mention':
     'This command mentions `{mention}`, and the studio couldn’t tell if it runs it: the person must allow it, and did not.',
@@ -37,6 +39,8 @@ export const en = {
     '`{part}` downloads from the network, and this product skips permission prompts, so it did not run: no one is asked, and the studio can’t tell where a download saves its file. Carry on another way: read a web page with your web tool (WebFetch), try the product’s own server through its tests or a script file you write and run, and look for a file you need with your file tools.',
   'limits.never.asked':
     '`{parts}` waits for a person’s OK, and this product skips permission prompts, so it did not run. Do the work another way.',
+  'limits.never.unplaced':
+    'The studio couldn’t tell where this command writes (after a `cd` it can’t follow, such as `cd $DIR`, `cd ~` or `popd`, or to a path held in a variable such as `$S`), so it did not run. Run it again with each folder and path written out, or make the edit with your file tools.',
   'limits.outside': '`{parts}` is not allowed here; run `{allowed}` alone.',
   'limits.refused': 'The person did not allow `{parts}`. Do the work another way, or ask them.',
   'limits.unreadable': 'The studio could not read this call, so it was not run.',

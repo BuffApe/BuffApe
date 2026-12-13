@@ -14,7 +14,8 @@ export default {
   'studio.level.line.guide': '{agent} proposes, you OK each choice.',
   'studio.level.line.lead': '{agent} drafts only what you ask for.',
   'studio.level.more.auto.1': 'It answers its own questions and picks the brand and prototype.',
-  'studio.level.more.auto.2': 'Each step is saved, and finished work goes in once checks pass.',
+  'studio.level.more.auto.2':
+    'Each step is saved, and finished work joins your app once its checks pass.',
   'studio.level.more.auto.3': 'You can change anything it chose.',
   'studio.level.more.review.1': 'It works through a whole step on its own.',
   'studio.level.more.review.2': 'Nothing moves on until you approve.',
@@ -45,12 +46,12 @@ export default {
   'studio.level.where': 'Your level is kept in plan/agents.md, with your product’s code.',
   'studio.level.scope': 'Saving it saves that file, with any other change you made in it.',
   'studio.level.needsSettings': 'Changing the development level requires the settings right.',
-  'studio.level.upgrade': 'More autonomy starts only once it’s saved.',
+  'studio.level.upgrade': 'Doing more on its own starts only once this is saved.',
   'studio.level.upgradeStays': 'Until then, your saved level stays in effect.',
-  'studio.level.downgrade': 'Less autonomy takes effect at once, even if saving fails.',
+  'studio.level.downgrade': 'Doing less on its own starts at once, even if saving fails.',
   'studio.level.retry': 'Try again',
   'studio.level.autoDoor':
-    'Agent may approve before production; named-person rules still need people',
+    'Autopilot can approve before your app goes live; steps that need a named person still wait for them',
   'studio.level.agentSeal': 'Autopilot can approve this',
   'studio.level.youSeal': 'You approve',
   'studio.level.sealUnknown': 'Reading who approves…',
@@ -79,7 +80,7 @@ export default {
   'studio.level.neverAsk.warnTitle':
     '{agent} won’t stop for your OK before it runs commands or edits files.',
   'studio.level.neverAsk.warning':
-    'Only the hard limits still stop it: keys and sign-ins, going live, production settings, publishing code and downloads. Use it on a computer you can afford to reset.',
+    'Only the hard limits still stop it: keys and sign-ins, putting your app live, your live app’s settings, publishing your code, and downloads. Use it on a computer you can afford to reset.',
   'studio.level.menu.question': 'How much should {agent} do on its own?',
   'studio.level.menu.now': 'On now',
   'studio.level.menu.always': 'You always approve going live and money.',

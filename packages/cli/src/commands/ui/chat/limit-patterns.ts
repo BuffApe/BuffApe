@@ -7,8 +7,10 @@
  * file and tells nothing, so `dist/*` and `src/**` stay free. Plain Node only: the hook runs it.
  */
 
-import type { Reading } from './command-parts.ts';
+import { programAt } from './approval-writes.ts';
+import { commandParts, partWords, type Reading } from './command-parts.ts';
 import { SECRET_FOLDERS } from './secret-folders.ts';
+import { sedPathWords } from './sed-scripts.ts';
 
 /** The settings files the limits refuse (limits.ts), as names a pattern is tried against. */
 const SETTINGS = ['.env.production', '.env.prod', '.env.staging'].flatMap((name) => [
@@ -181,4 +183,19 @@ export function patternReach(command: string, reading: Reading, cap: number): st
       return;
     }
   }
+}
+
+/**
+ * A Bash command as the pattern reading takes it: in each `sed` part, a script's quoted glob
+ * characters made plain, as the approval limits read them (sed-scripts.ts). A script is no path,
+ * so a quoted `s/^\s*` script that trims spaces reaches no `secrets` folder.
+ */
+export function sedScriptsPlain(command: string): string {
+  let text = command;
+  for (const part of commandParts(command, 'bash')) {
+    const words = partWords(part);
+    const read = sedPathWords(part, words, programAt(words));
+    if (read !== words && text.includes(part)) text = text.replace(part, () => read.join(' '));
+  }
+  return text;
 }

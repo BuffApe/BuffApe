@@ -1,6 +1,7 @@
 // What `ape agents write` writes from the list, each file a pure function of it (and, for the two
 // settings files agents share with people, of the file's other keys, which stay as they are).
 import type { AgentLimits } from '@buffcore/config';
+import { claudeAsk, codexRules, openCodeBash } from './ask.ts';
 import { CONTAINER_DIR, composeFile, dockerfile, proxyFile, writtenBy } from './container.ts';
 import { claudeRule, codexGlob, keeps, openCodeWildcard } from './patterns.ts';
 
@@ -17,6 +18,8 @@ export interface Repository {
 export const CLAUDE_SETTINGS = '.claude/settings.json';
 export const OPENCODE_SETTINGS = 'opencode.json';
 export const CODEX_SETTINGS = '.codex/config.toml';
+/** Codex's execpolicy rules: the commands it asks about (`ask.ts`). */
+export const CODEX_RULES = '.codex/rules/ape.rules';
 export const CODEX_EXAMPLE_RULES = '# Ape test example rules: ';
 export const CODE_OWNERS = '.github/CODEOWNERS';
 /**
@@ -49,6 +52,7 @@ export const WRITTEN = [
   CLAUDE_SETTINGS,
   OPENCODE_SETTINGS,
   CODEX_SETTINGS,
+  CODEX_RULES,
   ...MCP_FILES,
   CODE_OWNERS,
   `${CONTAINER_DIR}/compose.yml`,
@@ -155,14 +159,28 @@ ${protectedPaths(list, config)
 `;
 }
 
+/** Claude Code's settings: the list's deny rules, and the ask rules after the person's own asks. */
+function claudeSettings(text: string | undefined, hidden: readonly string[]): string {
+  const own = text ? JSON.parse(text)?.permissions?.ask : undefined;
+  const asks = claudeAsk();
+  const kept = Array.isArray(own)
+    ? own.filter((r) => typeof r === 'string' && !asks.includes(r))
+    : [];
+  const denied = withKey(text, ['permissions', 'deny'], hidden.map(claudeRule));
+  return withKey(denied, ['permissions', 'ask'], [...kept, ...asks]);
+}
+
 /** Every file ape writes from the list, by its path from the repository's root. */
 export function agentFiles(list: AgentLimits, repo: Repository): Record<string, string> {
   const openCode: Json = { '*': 'allow' };
   for (const p of list.hidden) openCode[openCodeWildcard(p)] = keeps(p) ? 'allow' : 'deny';
   const servers = mcpServers(repo);
-  let openCodeFile = withKey(repo.read(OPENCODE_SETTINGS), ['permission', 'read'], openCode, {
+  const openCodeText = repo.read(OPENCODE_SETTINGS);
+  const bash = openCodeText ? JSON.parse(openCodeText)?.permission?.bash : undefined;
+  let openCodeFile = withKey(openCodeText, ['permission', 'read'], openCode, {
     $schema: 'https://opencode.ai/config.json',
   });
+  openCodeFile = withKey(openCodeFile, ['permission', 'bash'], openCodeBash(bash));
   if (Object.keys(servers).length) {
     const local: Json = {};
     for (const [name, { command, args = [] }] of Object.entries(servers))
@@ -170,13 +188,10 @@ export function agentFiles(list: AgentLimits, repo: Repository): Record<string, 
     openCodeFile = withKey(openCodeFile, ['mcp'], local);
   }
   return {
-    [CLAUDE_SETTINGS]: withKey(
-      repo.read(CLAUDE_SETTINGS),
-      ['permissions', 'deny'],
-      list.hidden.map(claudeRule),
-    ),
+    [CLAUDE_SETTINGS]: claudeSettings(repo.read(CLAUDE_SETTINGS), list.hidden),
     [OPENCODE_SETTINGS]: openCodeFile,
     [CODEX_SETTINGS]: codexSettings(list.hidden, servers),
+    [CODEX_RULES]: codexRules(writtenBy('What Codex asks before running')),
     ...mcpFiles(repo, servers),
     [CODE_OWNERS]: codeOwners(list, repo.config),
     [`${CONTAINER_DIR}/compose.yml`]: composeFile(),

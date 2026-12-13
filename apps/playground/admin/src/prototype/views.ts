@@ -282,3 +282,10 @@ export const ContentP4 = lazy(() =>
 export const ContentP3 = lazy(() =>
   import('../../../prototype/content-p3-view.tsx').then((m) => ({ default: m.ContentP3 })),
 );
+
+// Draft C1: the community loop's studio pieces, drawn before they are built (prototype/studio-community.ts).
+export const StudioCommunity = lazy(() =>
+  import('../../../prototype/studio-community-view.tsx').then((m) => ({
+    default: m.StudioCommunity,
+  })),
+);

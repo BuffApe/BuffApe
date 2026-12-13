@@ -41,7 +41,9 @@ describe('an ACP turn', { timeout: 30_000 }, () => {
   it('passes the ape MCP server as a stdio server', async () => {
     const mcp = { name: 'ape', command: 'node', args: ['mcp.js'] };
     const { log } = await turn({ scenario: 'basic', spec: { mcp } });
-    expect(log[1]?.params.mcpServers).toEqual([{ ...mcp, env: [] }]);
+    expect(log[1]?.params.mcpServers).toEqual([
+      { ...mcp, env: [{ name: 'APE_AGENT_TURN', value: '1' }] },
+    ]);
   });
 
   it('edits only when the studio allows', async () => {

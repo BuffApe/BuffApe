@@ -1,5 +1,6 @@
 // How `ape deploy` ends, for a person and for a tool (`--json`, docs/AI_NATIVE.md): one result
 // with the same keys every time, and an exit code a runner can act on.
+import { track } from '../../usage.ts';
 import { ApprovalRefused } from './approval.ts';
 import { SCRIPT_EXIT } from './deploy-script.ts';
 import type { DeployWarning } from './deploy-warnings.ts';
@@ -68,9 +69,12 @@ export function tracking() {
   const end = (how: { result: DeployOutcome; error?: string }): DeployResult => {
     Object.assign(result, how, { ms: Date.now() - started });
     result.ok = DEPLOY_EXIT[result.result] === 0;
+    track('deploy_finished', { ok: result.ok, first: seen.first });
     return result;
   };
-  return { result, end };
+  /** `first`: the destination ran no image of this product before. */
+  const seen = { first: false };
+  return { result, end, seen };
 }
 
 /** What a failure means: a refusal, a rollback, or a failure. */

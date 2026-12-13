@@ -134,7 +134,7 @@ describe("with the product's root known", () => {
 
   it('lets records sit anywhere below the pattern when the folder is unknown', () => {
     for (const command of [
-      "cd x && git rm 'src/*'",
+      "cd $X && git rm 'src/*'",
       "git -C 'sub*' rm '*'",
       "git --work-tree=w rm '*.json'",
     ])

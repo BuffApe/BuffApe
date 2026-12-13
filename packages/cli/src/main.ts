@@ -6,6 +6,9 @@ import { migrationT } from './commands/backup-migrations.ts';
 import { addBuildCommand } from './commands/build/index.ts';
 import { addChangeCommand } from './commands/change.ts';
 import { addCheckCommand } from './commands/check.ts';
+import { addUpdateNotice } from './commands/command-notice.ts';
+import { addCommunityCommands } from './commands/community.ts';
+import { addConsentGuard } from './commands/consent-guard.ts';
 import { coverage } from './commands/coverage.ts';
 import { create } from './commands/create.ts';
 import { t as startT } from './commands/create-steps.ts';
@@ -44,7 +47,9 @@ import { size } from './commands/size.ts';
 import { stop } from './commands/stop.ts';
 import { addTurnCommand } from './commands/turn.ts';
 import { addUiCommand } from './commands/ui/index.ts';
-import { upgrade, upgradeT } from './commands/upgrade.ts';
+import { updateT } from './commands/update-notice.ts';
+import { upgradeT } from './commands/upgrade.ts';
+import { upgradeCommand } from './commands/upgrade-check.ts';
 import { addUploadsCommand } from './commands/uploads-orphans.ts';
 import { addWhoCommand } from './commands/who.ts';
 import { addWorktreesCommand } from './commands/worktrees-command.ts';
@@ -54,6 +59,8 @@ const program = new Command('ape')
   .description('Build and run a product on BuffCore.')
   .version(BUFFCORE_RELEASE);
 
+addUpdateNotice(program);
+addConsentGuard(program);
 program.hook('preAction', (_command, action) => {
   if (action.parent === program && action.name() === 'add' && !action.opts().yes)
     requireTerminal('--yes');
@@ -247,13 +254,14 @@ program.command('unlink').description('Go back to the pinned BuffCore release').
 program
   .command('upgrade')
   .description('Move the product to a BuffCore release (development only)')
-  .requiredOption('--to <version>', 'the release, e.g. 0.6.0 or v0.6.0')
+  .option('--to <version>', updateT('update.toFlag'))
+  .option('--check', updateT('update.checkFlag'))
   .option(
     '--notes-from <version>',
     'what an older ape upgrade runs after the install: update the unedited starter files, print the notes crossed from this release and the open changes that say pnpm verify',
   )
   .option('--json', upgradeT('upgrade.json'))
-  .action(upgrade);
+  .action(upgradeCommand);
 addPrototypeCommand(program);
 const review = program
   .command('review')
@@ -276,6 +284,7 @@ review
     reviewDecide(setId, { action: 'send-back', note }, review.opts()),
   );
 addJobsCommand(program);
+addCommunityCommands(program);
 addUploadsCommand(program);
 program
   .command('mcp')

@@ -53,8 +53,21 @@ function openCodeRule(rules: Record<string, string>, command: string): string | 
   return Object.entries(rules).findLast(([pattern]) => match(pattern))?.[1];
 }
 
-function openCode(level: Level, work: Chat['work'] = 'design', contained = false) {
-  const options = { work, page: 'prototype' as const, folder: root, root, level, contained };
+function openCode(
+  level: Level,
+  work: Chat['work'] = 'design',
+  contained = false,
+  neverAsk = false,
+) {
+  const options = {
+    work,
+    page: 'prototype' as const,
+    folder: root,
+    root,
+    level,
+    contained,
+    neverAsk,
+  };
   const args = buildArgs('opencode', options);
   const permission = JSON.parse(buildEnv('opencode', options)?.OPENCODE_CONFIG_CONTENT ?? '{}')
     .permission as Record<string, Record<string, string> | string>;
@@ -107,6 +120,55 @@ describe('OpenCode follows the level', () => {
         // On Autopilot ordinary work outside any list runs; no limit catches it.
         if (level === 'auto') expect(shell('pnpm test')).toBe('runs');
       }
+  });
+
+  it('runs --auto below Autopilot too with Never ask: a design turn has no list, the limits hold', () => {
+    for (const level of ['guide', 'review', 'lead'] as Level[]) {
+      const { args, permission, shell } = openCode(level, 'design', false, true);
+      expect(args, level).toContain('--auto');
+      expect((permission.bash as Record<string, string>)['*']).toBeUndefined();
+      expect(shell(OUTSIDE), level).toBe('runs');
+      expect(shell('git push origin main')).toBe('refused');
+      expect(shell('curl https://example.test/x')).toBe('refused');
+    }
+  });
+
+  it('makes no commit from a design turn that asks nobody, by its words, and leaves coding alone', () => {
+    const cases: [Level, boolean][] = [
+      ['guide', true],
+      ['lead', true],
+      ['auto', false],
+      ['auto', true],
+    ];
+    for (const [level, never] of cases) {
+      const { shell } = openCode(level, 'design', false, never);
+      for (const command of [
+        'git commit -am x',
+        'git merge main',
+        'git update-ref refs/heads/main HEAD',
+        'git reset --hard HEAD~1',
+        'git stash',
+        'git -c alias.x=commit x',
+        'git -C . commit -m x',
+        'git --no-pager commit -am x',
+        'git -P merge main',
+        'git --git-dir=.git branch -f main HEAD',
+        'git config alias.x commit',
+        'git branch -f main HEAD',
+        "sed -i 's/level: guide/level: auto/' plan/agents.md",
+      ])
+        expect(shell(command), `${level} ${never} ${command}`).toBe('refused');
+      expect(shell('git status')).toBe('runs');
+      expect(shell('git log --oneline')).toBe('runs');
+      expect(shell('git -C prototype status')).toBe('runs');
+      expect(shell('git --no-pager diff')).toBe('runs');
+      expect(shell('git stash list')).toBe('runs');
+      expect(shell('git stash show -p')).toBe('runs');
+      expect(shell(OUTSIDE)).toBe('runs');
+    }
+    // A coding turn commits in its own change tree; below Autopilot with Skip off the list holds.
+    expect(openCode('guide', 'coding', false, true).shell('git commit -m x')).not.toBe('refused');
+    expect(openCode('guide', 'design', false, false).shell('git commit -am x')).toBe('refused');
   });
 
   it('keeps a lower level without --auto when uncontained, as before', () => {

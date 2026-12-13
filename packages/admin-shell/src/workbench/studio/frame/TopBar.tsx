@@ -6,6 +6,7 @@ import { useT } from '@buffcore/i18n/react';
 import { useState } from 'react';
 import { Chip } from '../../../components/Chip.tsx';
 import { IconButton } from '../../../components/IconButton.tsx';
+import { TopCommunity } from '../community/TopCommunity.tsx';
 import type { StudioFrameProps, StudioPage } from '../types.ts';
 import { ModePill } from './ModePill.tsx';
 import { Place } from './Place.tsx';
@@ -124,6 +125,7 @@ export function TopBar({
           onClick={onPanel}
         />
       )}
+      <TopCommunity />
       <Place id="top.end" />
       {settings && (
         <SettingsSheet

@@ -12,7 +12,8 @@ export default {
     'Después de los recorridos, antes del primer prototipo. Empieza por los lugares que la gente necesita.',
   'studio.structure.questions': 'Tu aplicación, en palabras sencillas',
   'studio.structure.q.sections': '¿Cuáles son las secciones de tu aplicación?',
-  'studio.structure.q.main': '¿Cuáles deben estar siempre a mano y cuál va primero?',
+  'studio.structure.q.main':
+    '¿Qué secciones deben estar siempre a un toque y cuál se abre primero?',
   'studio.structure.q.people': '¿Quién ve cada parte?',
   'studio.structure.q.screens': '¿Dónde empieza cada sección y qué se abre desde ella?',
   'studio.structure.askAgain':

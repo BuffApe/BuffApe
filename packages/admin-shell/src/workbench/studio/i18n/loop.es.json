@@ -67,7 +67,7 @@
   "studio.loop.planning.why.read": "Este estudio no ha proporcionado los detalles de este cambio",
   "studio.loop.planning.save.title": "{count, plural, one {# archivo sin guardar} other {# archivos sin guardar}}",
   "studio.loop.planning.save.files": "Archivos que guarda este paso",
-  "studio.loop.planning.save.what": "El estudio guarda estos archivos en {branch}, a tu nombre.",
+  "studio.loop.planning.save.what": "El estudio guarda estos archivos en el historial de tu proyecto, a tu nombre.",
   "studio.loop.planning.save.button": "Guardar este paso",
   "studio.loop.planning.save.saved": "{count, plural, one {# archivo guardado} other {# archivos guardados}} · commit {commit}",
   "studio.loop.planning.save.writing": "Espera a que {agent} termine de escribir",

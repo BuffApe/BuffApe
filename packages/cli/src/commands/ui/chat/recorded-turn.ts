@@ -1,12 +1,14 @@
 import type { ChildProcess } from 'node:child_process';
 import type { Chat } from '@buffcore/contracts/workbench';
+import { turnFinished } from '../../../usage-events.ts';
 import { factsChanged } from '../merge-events.ts';
 import { stopTree } from '../runner.ts';
-import { endWaiting } from './ask-person.ts';
+import { askText, endWaiting } from './ask-person.ts';
 import type { UnsavedTurn } from './change-save-turn.ts';
 import { watchCodexIdle } from './codex-idle.ts';
 import { endChosen } from './for-you-lines.ts';
 import { recordTurn } from './orphans.ts';
+import { plainAgain } from './plain-words.ts';
 import type { ChatAdapter } from './prompt.ts';
 import { type ChatStore, message } from './store.ts';
 import { type TurnResult, watchTurn } from './stream.ts';
@@ -30,18 +32,23 @@ function recordEnd(run: Active, failed: boolean, unsaved?: UnsavedTurn): void {
   if (!run.launched || run.startedAt === undefined) return;
   const startedAt = run.startedAt;
   endTurn(run.chat, run.startedAt, run.firstMessage ?? 0, failed, unsaved, run.stopped === true);
+  turnFinished(run.chat.agent, startedAt, failed, run.stopped === true);
   const end = run.chat.messages.at(-1)?.end;
   if (end && !failed && !run.stopped && run.scenes?.length) end.scenes = run.scenes;
   // Autopilot's fix turn replaces the person's open questions only with questions of its own.
   const asked = run.selection?.asked;
   if (!run.keepQuestions || (asked && !failed && !run.stopped))
     endWaiting(run.chat, asked, failed || run.stopped === true);
-  endChosen(
+  const chosen = endChosen(
     run.chat,
     run.selection?.chosen,
     run.selection?.record.id,
     failed || run.stopped === true,
   );
+  // Words the person may not know send one more turn asking again, once it ends (`askPlainAgain`).
+  if (!failed && !run.stopped && !run.again)
+    run.plainAgain = plainAgain(asked?.questions ?? [], chosen ?? []);
+  if (run.plainAgain) message(run.chat, 'system', askText('ask.againNote'));
   // The turn may have edited files: the unsaved list the studio holds is from before it.
   factsChanged('unsaved');
   delete run.startedAt;

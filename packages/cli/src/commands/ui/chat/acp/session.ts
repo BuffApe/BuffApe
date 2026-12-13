@@ -17,6 +17,7 @@ import {
   type SessionConfigOption,
   type SessionModeState,
 } from '@agentclientprotocol/sdk';
+import { AGENT_TURN } from '../../../agent-turn.ts';
 import type { AcpCode } from './lines.ts';
 import type { AcpSpec } from './spec.ts';
 
@@ -71,7 +72,15 @@ export const authRequired = (error: unknown) =>
 /** The `ape` MCP server, as a stdio server, when the studio passed one. */
 const mcpServers = (spec: AcpSpec): McpServer[] =>
   spec.mcp
-    ? [{ name: spec.mcp.name, command: spec.mcp.command, args: spec.mcp.args, env: [] }]
+    ? [
+        {
+          name: spec.mcp.name,
+          command: spec.mcp.command,
+          args: spec.mcp.args,
+          // The studio's agent-turn marker, so the report tools refuse (mcp-report.ts).
+          env: [{ name: AGENT_TURN, value: '1' }],
+        },
+      ]
     : [];
 
 /**

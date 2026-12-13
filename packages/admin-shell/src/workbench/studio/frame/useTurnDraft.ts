@@ -113,9 +113,24 @@ export function useTurnDraft(
       context,
       focus: (current().focus ?? 0) + 1,
     });
+  /** A page's button asks the agent: sent now, or, while a turn runs, queued with what was typed. */
+  const ask = (text: string) => {
+    // Sent beside the box, which keeps what was typed; words that did not go wait in it.
+    if (status !== 'running')
+      return void send(text).then(
+        (ok) => ok || update({ ...current(), value: withTyped(text, current().value) }),
+      );
+    const draft = unqueued(current());
+    update({
+      ...draft,
+      value: withTyped(text, draft.value),
+      queued: true,
+      queueTurn: options.turn,
+    });
+  };
   /** Put the cursor in the box as it is, with no question context (the agent's own question). */
   const focus = () => update({ ...current(), focus: (current().focus ?? 0) + 1 });
-  return { composer, send: submit, answer, focus };
+  return { composer, send: submit, answer, focus, ask };
 }
 
 /** The words of a failed send, then a blank line and what the person typed while it was sending. */

@@ -1,6 +1,7 @@
 import { realpath } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import type { SafeDiagnostics } from '@buffcore/contracts/workbench';
+import { changeMerged } from '../usage-events.ts';
 import { ApprovalRefusal, approvalRule } from './approval-rules.ts';
 import { readChanges } from './change-file.ts';
 import { t } from './change-merge.en.ts';
@@ -276,9 +277,11 @@ export async function mergeOne(
   if (approval) tools = { ...tools, approval };
   if (level) tools = { ...tools, level };
   try {
-    return await withMigrationCheck(root, change, tools, (refs) =>
+    const result = await withMigrationCheck(root, change, tools, (refs) =>
       mergeChecked(root, change, tools, refs),
     );
+    void changeMerged(root, result).catch(() => undefined);
+    return result;
   } catch (error) {
     if (error instanceof ApprovalRefusal)
       return { ok: false, reason: 'held', detail: error.message };

@@ -18,7 +18,7 @@ export interface LevelChoice {
   /** Host-owned settings place and the commit supplying the saved level. */
   where?: string;
   commit?: string;
-  /** "Never ask" is in effect (Autopilot only); `onNeverAsk` turns it on or off, with the right. */
+  /** "Never ask" is in effect (any level); `onNeverAsk` turns it on or off, with the right. */
   neverAsk?: boolean;
   onNeverAsk?: (on: boolean) => void;
 }
@@ -173,7 +173,7 @@ export function useLevelChoice(
     ...(told?.unconfirmed && { unconfirmed: true }),
   };
 
-  /** A level, or Never ask (`neverAsk`, with Autopilot): one save at a time, the rest wait. */
+  /** A level, or Never ask (`neverAsk`, with that level): one save at a time, the rest wait. */
   const choose = async (level: Level, neverAsk?: boolean) => {
     if (active.current.busy) return;
     active.current.busy = true;

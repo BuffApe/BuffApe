@@ -1,14 +1,14 @@
 // The comp: which surface comes first (Structure) and the look on three screens (Prototype).
 export default {
-  'studio.structure.surface.question': 'Which surface comes first?',
+  'studio.structure.surface.question': 'Which screen size comes first: a computer or a phone?',
   'studio.structure.surface.help':
-    'The first screens are drawn for it; the other follows from them.',
+    'The first screens are drawn for that size; the other size is fitted from them later.',
   'studio.structure.surface.desktop': 'Desktop',
   'studio.structure.surface.desktopHelp': 'People mostly use it at a desk, on a wide screen.',
   'studio.structure.surface.phone': 'Phone',
   'studio.structure.surface.phoneHelp': 'People mostly use it on the go, one hand.',
   'studio.structure.surface.first':
-    'Draft the structure first; then choose which surface comes first.',
+    'Draft the structure first; then choose which screen size comes first: a computer or a phone.',
   'studio.comp.title': 'The look, on three screens',
   'studio.comp.intro':
     'The three screens that decide the look, at full width, beside the references the brand chose. Approve the look and the agent draws every scene from it.',

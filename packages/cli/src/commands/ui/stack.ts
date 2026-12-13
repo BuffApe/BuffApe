@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { promisify } from 'node:util';
 import type { StudioState } from '@buffcore/contracts/workbench';
 import { createI18n } from '@buffcore/i18n';
+import { previewWatch } from '../../usage-events.ts';
 import { type Probe, probeUrl } from './app-probe.ts';
 import { studioDevStart } from './prototype-origin.ts';
 import { type Start, startChild, stopTree, Tail } from './runner.ts';
@@ -72,6 +73,8 @@ export class Stack {
   private readonly probe: Probe;
   private readonly exec: DockerExec;
   private readonly now: () => number;
+  /** Tells `preview_started` once for this start (usage). */
+  private previewed: ((ok: boolean) => void) | undefined;
 
   constructor(
     cwd: string,
@@ -109,6 +112,7 @@ export class Stack {
     this.answers = { api: !!api, admin: !!admin, app: app.answers };
     this.appFrame = app.frame;
     if (app.answers) this.appGoodAt = this.now();
+    if (app.answers) this.previewed?.(true);
     else if (fresh) this.appGoodAt = -Infinity;
   }
 
@@ -228,10 +232,13 @@ export class Stack {
     };
     child.stdout?.on('data', output);
     child.stderr?.on('data', output);
+    const previewed = previewWatch(this.now(), this.now);
     child.once('close', () => {
+      previewed(false);
       if (this.child === child) this.child = null;
     });
     this.child = child;
+    this.previewed = previewed;
   }
 
   /** Closing this studio releases only its own child. */

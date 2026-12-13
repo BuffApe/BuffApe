@@ -9,6 +9,7 @@
  * `patch`, `Expand-Archive`) is refused there outright. Plain Node only: the hook runs it.
  */
 
+import { posix, win32 } from 'node:path';
 import {
   FIND_WRITES,
   GIT_TREE_WRITES,
@@ -119,17 +120,51 @@ export const MOVES_FOLDER = new Set([
 ]);
 
 /**
- * What a design turn's command could write that the parse cannot place, for the person's card:
- * a write after a `cd` in the same command, a write to a `$variable` path, `bsdtar -x`, and
- * `7z x … -o…` (its folder is fused to the option).
+ * A target that is plainly the shell's own folder: one word, no variable, pattern, `~` or `-`.
+ * On a Windows folder, Git Bash's drive form (`/c/Users/…`) reads as `C:/Users/…`, and case
+ * doesn't matter.
  */
-export function folderUnsure(parts: string[][]): boolean {
+/**
+ * Where a plain `cd` (`pushd`, `Set-Location`, …) takes the shell: its one written-out target
+ * read against `cwd` (Git Bash's `/c/…` as `C:/…` on Windows). Nothing for one the studio can't
+ * follow: a variable, `~`, `-`, a pattern, no target or several, and `popd`.
+ */
+export function followedFolder(words: string[], cwd: string): string | undefined {
+  const at = programAt(words);
+  const name = programName(words[at] ?? '');
+  if (!MOVES_FOLDER.has(name) || name === 'popd') return;
+  const targets = words.slice(at + 1).filter((word) => !/^-(?:path|literalpath)$/i.test(word));
+  const word = targets.length === 1 ? (targets[0] as string).replace(/^(['"])(.*)\1$/, '$2') : '';
+  if (!word || word.startsWith('-') || /[$`*?[\]{}~%!]/.test(word)) return;
+  if (!/^[a-zA-Z]:[\\/]/.test(cwd)) return posix.resolve(cwd, word);
+  const drive = /^\/([a-zA-Z])(?=\/|$)/.exec(word);
+  return win32.resolve(cwd, drive ? `${drive[1]}:${word.slice(2) || '/'}` : word);
+}
+
+/**
+ * A part that moves the shell where the studio can't follow (followedFolder), or names `CDPATH`,
+ * which could send a later `cd` anywhere. A plain `cd` is followed: the limits read what comes
+ * after it from the folder it names as well as from where the shell was (limits.ts).
+ */
+export function movesFolder(words: string[], cwd: string): boolean {
+  if (words.some((word) => word.includes('CDPATH'))) return true;
+  const name = programName(words[programAt(words)] ?? '');
+  return MOVES_FOLDER.has(name) && followedFolder(words, cwd) === undefined;
+}
+
+/**
+ * What a design turn's command could write that the parse cannot place, for the person's card:
+ * a write after a `cd` the studio can't follow (movesFolder), a write to a `$variable` path,
+ * `bsdtar -x`, and `7z x … -o…` (its folder is fused to the option). `plain` is the same parts
+ * read with the shell's escapes: a move in either reading counts.
+ */
+export function folderUnsure(parts: string[][], cwd: string, plain: string[][] = parts): boolean {
   let moved = false;
-  return parts.some((words) => {
+  return parts.some((words, index) => {
     const at = programAt(words);
     const name = programName(words[at] ?? '');
     const rest = words.slice(at + 1);
-    if (MOVES_FOLDER.has(name)) moved = true;
+    if (movesFolder(words, cwd) || movesFolder(plain[index] ?? words, cwd)) moved = true;
     if (name === 'bsdtar') return tarExtracts(rest);
     if (name === '7z') return /^[ex]$/i.test(rest[0] ?? '');
     if (!writesPaths(name, words, at) && !writesAnywhere(name, words, at)) return false;

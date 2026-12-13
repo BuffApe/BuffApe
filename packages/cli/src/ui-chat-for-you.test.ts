@@ -1,4 +1,10 @@
-import { type Chat, chatSchema, MAX_CHOICES, MAX_SETTLED } from '@buffcore/contracts/workbench';
+import {
+  type Chat,
+  type ChosenItem,
+  chatSchema,
+  MAX_CHOICES,
+  MAX_SETTLED,
+} from '@buffcore/contracts/workbench';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import {
   forYouItems,
@@ -29,7 +35,38 @@ describe('the for-you lines', () => {
         ].join('\n'),
         id,
       ),
-    ).toEqual(['English and Spanish from day one', 'Volunteers book up to two weeks ahead']);
+    ).toEqual([
+      { choice: 'English and Spanish from day one' },
+      { choice: 'Volunteers book up to two weeks ahead' },
+    ]);
+  });
+
+  it('reads why a choice matters after " // ", and drops a context it cannot use', () => {
+    const chose = (text: string) => forYouItems(text, id);
+    expect(
+      chose(
+        `ape-for-you: turn=${id} Reminders by email first // Ready sooner, and free. Change it for texts, at a cost per message.`,
+      ),
+    ).toEqual([
+      {
+        choice: 'Reminders by email first',
+        context: 'Ready sooner, and free. Change it for texts, at a cost per message.',
+      },
+    ]);
+    // A link's slashes are no context.
+    expect(chose(`ape-for-you: turn=${id} Docs at https://example.com/help`)).toEqual([
+      { choice: 'Docs at https://example.com/help' },
+    ]);
+    // The instructions' own words, an empty or too long context: the choice stays, alone.
+    for (const context of ['<why it matters and what changing it would mean>', '', 'x'.repeat(301)])
+      expect(chose(`ape-for-you: turn=${id} English only // ${context}`)).toEqual([
+        { choice: 'English only' },
+      ]);
+    expect(chose(`ape-for-you: turn=${id} English only // ${'x'.repeat(300)}`)).toEqual([
+      { choice: 'English only', context: 'x'.repeat(300) },
+    ]);
+    // No choice before the context: nothing.
+    expect(chose(`ape-for-you: turn=${id} // Why it matters`)).toEqual([]);
   });
 
   it('keeps every protection: this launch id, the length, control characters and placeholders', () => {
@@ -40,18 +77,22 @@ describe('the for-you lines', () => {
     expect(chose(`ape-for-you: turn=${id} <your choice>`)).toEqual([]);
     expect(chose(`ape-for-you: turn=${id} Keep <launch-id>`)).toEqual([]);
     expect(chose(`ape-for-you: turn=${id} ${'x'.repeat(301)}`)).toEqual([]);
-    expect(chose(`ape-for-you: turn=${id} ${'x'.repeat(300)}`)).toEqual(['x'.repeat(300)]);
+    expect(chose(`ape-for-you: turn=${id} ${'x'.repeat(300)}`)).toEqual([
+      { choice: 'x'.repeat(300) },
+    ]);
     expect(chose(`I ape-for-you: turn=${id} inline`)).toEqual([]);
-    expect(chose(`ape-for-you: turn=${id} English\u0007 only\u200b`)).toEqual(['English only']);
+    expect(chose(`ape-for-you: turn=${id} English\u0007 only\u200b`)).toEqual([
+      { choice: 'English only' },
+    ]);
     // The Auto choice's own line is another marker.
     expect(chose(`ape-choice: turn=${id} model=opus`)).toEqual([]);
   });
 
   it('collects a taught turn’s choices across its replies: each once, within a bound', () => {
-    const untaught: { launchId: string; chosen?: string[] } = { launchId: id };
+    const untaught: { launchId: string; chosen?: ChosenItem[] } = { launchId: id };
     forYouReporter(untaught)(`ape-for-you: turn=${id} Choice 0`);
     expect(untaught.chosen).toBeUndefined();
-    const selection: { launchId: string; forYou?: boolean; chosen?: string[] } = {
+    const selection: { launchId: string; forYou?: boolean; chosen?: ChosenItem[] } = {
       launchId: id,
       forYou: true,
     };
@@ -64,7 +105,9 @@ describe('the for-you lines', () => {
     report(
       Array.from({ length: bound + 5 }, (_, i) => `ape-for-you: turn=${id} Choice ${i}`).join('\n'),
     );
-    expect(selection.chosen).toEqual(Array.from({ length: bound }, (_, i) => `Choice ${i}`));
+    expect(selection.chosen).toEqual(
+      Array.from({ length: bound }, (_, i) => ({ choice: `Choice ${i}` })),
+    );
   });
 
   it('is taught only on Autopilot’s planning and design turns', () => {
@@ -84,7 +127,12 @@ describe('the for-you lines', () => {
     for (const work of ['planning', 'loop', 'design'] as const) {
       const selection: { launchId: string; forYou?: boolean } = { launchId: id };
       const taught = teachForYou(selection, 'auto', work);
-      expect(taught).toContain('ape-for-you: turn=<launch-id> <your choice>');
+      expect(taught).toContain(
+        'ape-for-you: turn=<launch-id> <your choice> // <why it matters and what changing it would mean>',
+      );
+      // Each choice says why it matters and what changing it would mean, in the person's terms.
+      expect(taught).toContain('why it matters to them and what changing it would mean');
+      expect(taught).toContain('List only what the person would care about');
       expect(taught).toContain('English and Spanish from day one');
       // A kept or changed choice is settled: the agent never lists it back.
       expect(taught).toContain('List only the choices you made in this reply.');
@@ -112,9 +160,15 @@ describe('the for-you lines', () => {
     expect(plainForYou('Done.\nape-for-you: launchid English and Spanish')).toBe(
       'Done.\nChosen for you: English and Spanish',
     );
+    expect(plainForYou('ape-for-you: launchid Email first // Ready sooner.')).toBe(
+      'Chosen for you: Email first — Ready sooner.',
+    );
     expect(plainForYou('Nothing chosen.')).toBe('Nothing chosen.');
     vi.stubEnv('LC_ALL', 'es');
     expect(plainForYou('ape-for-you: launchid Inglés')).toBe('Elegido para ti: Inglés');
+    expect(plainForYou('ape-for-you: launchid Inglés // Lanzas antes.')).toBe(
+      'Elegido para ti: Inglés — Lanzas antes.',
+    );
     vi.unstubAllEnvs();
   });
 });
@@ -151,7 +205,7 @@ describe('a chat’s choices made for the person', () => {
       expect(inputs[0]).toContain('Aim to ask no questions at all.');
       const first = engine.get(chat.id) as Chat;
       expect(first.chosen).toMatchObject({
-        items: ['English and Spanish from day one', 'Two weeks ahead'],
+        items: [{ choice: 'English and Spanish from day one' }, { choice: 'Two weeks ahead' }],
         turn: first.messages.find((m) => m.from === 'you')?.turn?.id,
       });
       expect(first.messages.findLast((m) => m.from === 'agent')?.text).toBe(
@@ -169,7 +223,7 @@ describe('a chat’s choices made for the person', () => {
 
       await engine.send(chat.id, 'Only English.');
       await ended(chat.id);
-      expect(engine.get(chat.id)?.chosen?.items).toEqual(['English only']);
+      expect(engine.get(chat.id)?.chosen?.items).toEqual([{ choice: 'English only' }]);
     } finally {
       await engine.shutdown();
     }
@@ -194,7 +248,7 @@ describe('a chat’s choices made for the person', () => {
         } as unknown as UiRequest),
       ).toEqual({ status: 200, body: { ok: true } });
       const kept = engine.store.get(chat.id)?.chosen;
-      expect(kept).toMatchObject({ items: ['English only'], turn, kept: true });
+      expect(kept).toMatchObject({ items: [{ choice: 'English only' }], turn, kept: true });
 
       await engine.send(chat.id, 'Go on.');
       await ended(chat.id);
@@ -258,7 +312,7 @@ describe('Keep them', () => {
     messages: [],
     ...extra,
   });
-  const chosen = { items: ['English only'], at, turn: 't1' };
+  const chosen = { items: [{ choice: 'English only' }], at, turn: 't1' };
 
   it('marks the choices the page showed kept, as a builder from the studio page', async () => {
     const current = chat({ chosen: { ...chosen } });

@@ -25,3 +25,18 @@ it('reads a lazy view from the prototype folder or a parent folder, never anothe
   });
   expect([...(found?.lazy ?? [])].sort()).toEqual(['../../prototype/far.tsx', './near.tsx']);
 });
+
+it('reads a lazy view whose default esbuild prints on its own line', async () => {
+  const wrapped = `import { lazy } from "react";
+export const LongViewName = lazy(
+  () => import("../../../prototype/long-view-name.tsx").then((m) => ({
+    default: m.LongViewName
+  }))
+);
+`;
+  const edges = [edge('../../../prototype/long-view-name.tsx', 'prototype/long-view-name.tsx')];
+  const found = await registry('views.ts', edges, { read: async () => Buffer.from(wrapped) }, true);
+  expect(Object.fromEntries(found?.named ?? [])).toEqual({
+    LongViewName: 'prototype/long-view-name.tsx',
+  });
+});

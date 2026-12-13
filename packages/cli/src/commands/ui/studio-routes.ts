@@ -8,6 +8,7 @@ import { authorityFor } from './approval-authority.ts';
 import { brandApprovalRoute } from './approve.ts';
 import { recordKnown } from './autopilot-records.ts';
 import { commentRoutes } from './comments.ts';
+import { heartRoutes } from './heart-route.ts';
 import type { UiIdentity } from './host.ts';
 import { levelRoute } from './level-route.ts';
 import { localViewer } from './local-viewer.ts';
@@ -20,11 +21,14 @@ import { prototypeCompRoutes } from './prototype-comp-route.ts';
 import { planPrototypeOnMain } from './prototype-main.ts';
 import { prototypeScenesRoute } from './prototype-scenes-route.ts';
 import { reopenRoute } from './reopen-route.ts';
+import { reportRoutes } from './report-route.ts';
 import type { UiRequest, UiRoute } from './routes.ts';
 import { saveRoute } from './save-route.ts';
 import { startSourcesRoutes } from './start-sources-route.ts';
 import { structureSurfaceRoute } from './structure-surface.ts';
 import { Latest } from './studio-facts.ts';
+import { usageRoutes } from './usage-route.ts';
+import { versionRoutes } from './version-route.ts';
 
 type StudioBody = StudioState & Pick<UiIdentity, 'viewer' | 'machine'> & { contained: boolean };
 export const studioAccess = {
@@ -147,7 +151,11 @@ export function studioRoutes(
       },
     },
     levelRoute(root),
+    ...versionRoutes(root),
     ...startSourcesRoutes(root),
     ...appIconRoutes(root),
+    ...heartRoutes(root),
+    ...usageRoutes({ root }),
+    ...reportRoutes(root),
   ];
 }

@@ -6,6 +6,7 @@ import {
   agentRow,
   WORK,
 } from '@buffcore/contracts/workbench';
+import { agentConnected } from '../../usage-events.ts';
 import { mainAgentsRoot, readAgentsFile, writeAgentsFile } from '../agents-file.ts';
 import { supportedChoices } from './chat/supported-choices.ts';
 import { modelForAgent } from './chat/turn-overrides.ts';
@@ -144,6 +145,7 @@ export function agentsRoute(root: string): UiRoute {
         }),
       );
       if (!saved.ok) return { status: 409, body: { ok: false, error: saved.detail } };
+      agentConnected(assignment, refused);
       if (refused) return { status: 400, body: { error: refused } };
       return { status: 202, body: { ok: true } };
     },

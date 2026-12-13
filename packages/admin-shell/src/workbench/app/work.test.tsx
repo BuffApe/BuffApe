@@ -341,6 +341,9 @@ describe('Work from studio facts', () => {
     expect(screen.getByRole('heading', { name: 'Plan' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /^Work/ }));
     expect(screen.getByText('/work/first')).toBeTruthy();
-    expect(fetch.mock.calls.every(([url]) => url === '/api/studio')).toBe(true);
+    // Besides the version notice's own read (C3), only the studio's facts.
+    expect(fetch.mock.calls.every(([url]) => url === '/api/studio' || url === '/api/version')).toBe(
+      true,
+    );
   });
 });

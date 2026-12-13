@@ -2,7 +2,7 @@ export const en = {
   'fresh.review':
     'You are a fresh reviewer, not the agent that wrote this step. Follow AGENTS.md. Read only: change no file and run no command. The step: {step}. Its files: {files}. The earlier steps’ files: {earlier}. Read the step’s files; of the earlier steps’ files, list each one’s headings first (lines starting “## ”) and read only the sections this step depends on. Then check the step against the brief, the earlier steps and the product’s rules in AGENTS.md: what is missing, what contradicts an earlier step, what breaks a rule. Reply with only one JSON object, nothing before or after it, in this shape:',
   'fresh.reviewLimit':
-    'At most seven findings, each one plain sentence written to the person: what is wrong and the fix; an empty list when the step holds up. Leave out anything only the person can do (confirm, approve, decide, or answer an open question): they confirm the step with the page’s own button.',
+    'At most seven findings, each one plain sentence written to the person, who is not technical, in their product’s own words, with no plan number (such as C-013 or J17), file name or engineering word: what is wrong and the fix; an empty list when the step holds up. Leave out anything only the person can do (confirm, approve, decide, or answer an open question): they confirm the step with the page’s own button.',
   'fresh.example': 'One sentence to the person: what is wrong, and the fix.',
   'fresh.none': 'none yet',
   'fresh.againRunning': 'The agent is still working on this step. Look again once it’s done.',

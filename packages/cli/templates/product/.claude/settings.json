@@ -28,6 +28,37 @@
       "Read(*.dump)",
       "Read(*.db)",
       "Read(*.sqlite)"
+    ],
+    "ask": [
+      "Bash(*ape*report* send*)",
+      "PowerShell(*ape*report* send*)",
+      "Bash(*ape*report* \"send*)",
+      "PowerShell(*ape*report* \"send*)",
+      "Bash(*ape*report* 'send*)",
+      "PowerShell(*ape*report* 'send*)",
+      "Bash(*@buffcore/cli*report* send*)",
+      "PowerShell(*@buffcore/cli*report* send*)",
+      "Bash(*@buffcore/cli*report* \"send*)",
+      "PowerShell(*@buffcore/cli*report* \"send*)",
+      "Bash(*@buffcore/cli*report* 'send*)",
+      "PowerShell(*@buffcore/cli*report* 'send*)",
+      "Bash(*ape*usage* on*)",
+      "PowerShell(*ape*usage* on*)",
+      "Bash(*ape*usage* \"on*)",
+      "PowerShell(*ape*usage* \"on*)",
+      "Bash(*ape*usage* 'on*)",
+      "PowerShell(*ape*usage* 'on*)",
+      "Bash(*@buffcore/cli*usage* on*)",
+      "PowerShell(*@buffcore/cli*usage* on*)",
+      "Bash(*@buffcore/cli*usage* \"on*)",
+      "PowerShell(*@buffcore/cli*usage* \"on*)",
+      "Bash(*@buffcore/cli*usage* 'on*)",
+      "PowerShell(*@buffcore/cli*usage* 'on*)",
+      "Bash(*ape*letter*)",
+      "PowerShell(*ape*letter*)",
+      "Bash(*@buffcore/cli*letter*)",
+      "PowerShell(*@buffcore/cli*letter*)",
+      "mcp__ape__report_send"
     ]
   }
 }

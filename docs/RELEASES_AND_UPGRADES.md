@@ -20,6 +20,7 @@ A breaking change needs **upgrade notes** in the changelog. A big one also needs
 - **The packages' version is the release.** `BUFFCORE_VERSION` (`@buffcore/server`) reads that package's own `package.json`, so it moves when a release bumps every package, never by hand (a prerelease, `0.7.3-stranger.…`, counts as its release). The extensions BuffCore ships declare their minor line (`>=0.7.0 <0.8.0`); `version.test.ts` fails when a release leaves one, so a new minor moves them. A feature's release is a minimum against the product's pin (`defineProduct`, `ape enable`); a module's `requires.buffcore` against `BUFFCORE_VERSION` is a range (`>=0.7.0 <0.8.0`) or, bare, a minimum. A product pinned to an earlier release runs unchanged on newer code, and turns on a newer release's features after pinning it.
 - **`CHANGELOG.md`:** one section per release, with **Upgrade notes** for anything breaking, each group naming its feature ([below](#upgrade-notes-name-their-feature)). `@buffcore/cli` ships a copy (its build copies it into the package), which is how `ape upgrade` reads the notes of the release a product has just installed.
 - **Before 1.0,** a minor release may break things (with upgrade notes); a patch never does. From 1.0, standard semver.
+- **Highlights.** Each release section opens with a `**Highlights**` line and one to five lines, `- New: …`, `- Better: …`, `- Fixed: …` or `- Security: …`: a benefit for the person building, in plain words, a number only when it was measured. A test refuses a release after 0.8.54 without one (and `## Unreleased` once it has entries). On the cut, `pnpm --filter @buffcore/cli highlights` copies the last ten into `@buffcore/cli`'s `package.json` as `highlights` (a test fails when they drift), each with `notesFor`: `every` when its upgrade notes have a group for every product, and each feature a group names.
 
 ## Developing both at once
 
@@ -42,6 +43,12 @@ A breaking change needs **upgrade notes** in the changelog. A big one also needs
 After `@buffcore/*` packages change (an upgrade, `ape link` or `ape unlink`), the next `ape dev` starts Expo with `--clear` once, so Metro doesn't keep bundling the old release; it records what it started with in `.ape/expo-buffcore.json`.
 
 The `ape-upgrade` skill guides an agent through the notes and summarizes the result in the pull request.
+
+### Knowing a new release is out
+
+At most once a day per computer, `ape` asks the registry the product installs from (as npm picks it: a `@buffcore:registry` line in the product's `.npmrc`, then the user's; else `npm_config_registry`; else a plain `registry=` line; else npm's own) for `@buffcore/cli`'s `latest` manifest, and keeps the answer in `community.json` in `ape`'s config folder (`APE_CONFIG_HOME`, else `%APPDATA%\buffcore` or `~/.config/buffcore`). Only `latest` counts, so a prerelease is never offered. Each product compares it with its own pin. `ape dev` then prints one line, at most once a day per product; every other command run in a product prints the same line after its output, on stderr, from the cache alone (no command waits on the registry), or adds it as `updateNotice` to its `--json` object; `ape mcp`'s `app_inventory` carries it as `updateNotice`. `ape upgrade --check` (`--json` too) asks now and lists the highlights since the product's release, newest first, and the releases whose upgrade notes are for its features; it changes nothing. `ape upgrade --to latest` takes the newest release. Where a registry drops `highlights`, the line gives the version and the changelog on GitHub at that version.
+
+`APE_UPDATE_CHECK=0`, a CI run and a product linked to BuffCore's source never check; offline, the check is skipped quietly. **Honest limits:** the check tells the registry that a computer at this address runs `ape`, as every install does. Before 1.0 a minor release may break things, so a product several releases behind may need the steps of more than one; `--check` says so instead of promising one step.
 
 **When:** at least at every milestone boundary, and whenever a feature the product requested is tagged.
 

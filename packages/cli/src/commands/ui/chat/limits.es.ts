@@ -16,6 +16,8 @@ export const es: Record<keyof typeof en, string> = {
     '`{part}` no está permitido aquí: los registros de aprobación (`prototype/versions/`) solo los escribe el estudio, cuando una persona aprueba.',
   'limits.commit':
     '`{part}` no está permitido aquí: en Piloto automático el estudio guarda el trabajo de un paso de diseño; el agente no hace commits.',
+  'limits.consent':
+    '`{part}` no está permitido aquí: la persona responde a compartir el uso, la carta y los informes de problemas en el propio estudio.',
   'limits.download': '`{part}` descarga de la red: la persona debe permitirlo, y no lo hizo.',
   'limits.unsure.mention':
     'Este comando menciona `{mention}` y el estudio no pudo saber si lo ejecuta: la persona debe permitirlo, y no lo hizo.',
@@ -39,6 +41,8 @@ export const es: Record<keyof typeof en, string> = {
     '`{part}` descarga de la red, y este producto omite las solicitudes de permiso, así que no se ejecutó: no se pregunta a nadie y el estudio no puede saber dónde guarda su archivo una descarga. Sigue de otra forma: lee una página web con tu herramienta web (WebFetch), prueba el servidor del producto con sus pruebas o con un archivo de script que escribas y ejecutes, y busca un archivo que necesites con tus herramientas de archivos.',
   'limits.never.asked':
     '`{parts}` espera el visto bueno de una persona, y este producto omite las solicitudes de permiso, así que no se ejecutó. Haz el trabajo de otra forma.',
+  'limits.never.unplaced':
+    'El estudio no pudo saber dónde escribe este comando (después de un `cd` que no puede seguir, como `cd $DIR`, `cd ~` o `popd`, o en una ruta guardada en una variable como `$S`), así que no se ejecutó. Vuelve a ejecutarlo con cada carpeta y ruta escritas completas, o haz el cambio con tus herramientas de archivos.',
   'limits.outside': '`{parts}` no está permitido aquí; ejecuta `{allowed}` solo.',
   'limits.refused': 'La persona no permitió `{parts}`. Haz el trabajo de otra forma, o pregúntale.',
   'limits.unreadable': 'El estudio no pudo leer esta llamada, así que no se ejecutó.',

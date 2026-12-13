@@ -1,7 +1,7 @@
 import type { ChildProcess } from 'node:child_process';
 import { EventEmitter } from 'node:events';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PassThrough } from 'node:stream';
 import { agentRow, type Chat } from '@buffcore/contracts/workbench';
@@ -167,7 +167,7 @@ describe('the studio decides each ACP call', () => {
     expect(answer.allow).toBe(false);
   });
 
-  it('shows the card on Autopilot once the turn is capped at Guide', async () => {
+  it('puts a question on the card on Autopilot once the turn is capped at Guide', async () => {
     let shown = false;
     const d = decider({
       level: 'auto',
@@ -175,8 +175,153 @@ describe('the studio decides each ACP call', () => {
       capped: () => true,
       ask: { chat, folder: temp, allowed: [], save: () => (shown ||= !!chat.asking) },
     });
-    await decideAcpCall({ tool: 'unknown', input: { kind: 'other' } }, d);
+    await decideAcpCall({ tool: 'question', input: {}, excerpt: 'Which?' }, d);
     expect(shown).toBe(true);
+    expect(d.fail).not.toHaveBeenCalled();
+  });
+});
+
+describe('Never ask (Skip permission prompts) below Autopilot, for an ACP agent', () => {
+  const chat = { id: 'c2', work: 'design', messages: [] } as unknown as Chat;
+  const outside = join(tmpdir(), 'acp-skip-notes.txt');
+  const decider = (over: Partial<AcpDecider> = {}): AcpDecider => ({
+    work: 'design',
+    root: temp,
+    folder: temp,
+    level: 'guide',
+    neverAsk: true,
+    capped: () => false,
+    ask: { chat, folder: temp, allowed: [], save: () => {} },
+    closed: new AbortController().signal,
+    fail: vi.fn(),
+    wait: 50,
+    ...over,
+  });
+  const levels = ['guide', 'review', 'lead'] as const;
+
+  it('runs a call that crosses no limit, with no card, at every level below Autopilot', async () => {
+    const calls = [
+      { tool: 'Bash', input: { command: 'node scripts/tidy.mjs' } },
+      { tool: 'PowerShell', input: { command: 'Get-ChildItem design' } },
+      { tool: 'Read', input: { file_path: outside, paths: [outside] } },
+      { tool: 'Edit', input: { file_path: outside, paths: [outside] } },
+      { tool: 'WebFetch', input: { url: 'https://example.test' } },
+    ];
+    for (const level of levels)
+      for (const call of calls) {
+        const answer = await decideAcpCall(call, decider({ level }));
+        expect(answer, `${level} ${call.tool}`).toEqual({ allow: true });
+        expect(chat.asking).toBeUndefined();
+      }
+  });
+
+  it('puts the same call on the card with the switch off', async () => {
+    let shown = false;
+    const d = decider({
+      neverAsk: false,
+      ask: { chat, folder: temp, allowed: [], save: () => (shown ||= !!chat.asking) },
+    });
+    const answer = await decideAcpCall(
+      { tool: 'Bash', input: { command: 'node scripts/tidy.mjs' } },
+      d,
+    );
+    expect(shown).toBe(true);
+    expect(answer.allow).toBe(false);
+  });
+
+  it('keeps every limit, and refuses a download from the shell as the Claude hook does', async () => {
+    for (const level of levels) {
+      const d = decider({ level });
+      for (const command of [
+        'git push origin main',
+        'pnpm ape deploy',
+        'curl -o x https://example.test',
+      ]) {
+        const answer = await decideAcpCall({ tool: 'Bash', input: { command } }, d);
+        expect(answer.allow, `${level} ${command}`).toBe(false);
+      }
+      const keys = join(homedir(), '.ssh', 'id_rsa');
+      const read = await decideAcpCall(
+        { tool: 'Read', input: { file_path: keys, paths: [keys] } },
+        d,
+      );
+      expect(read.allow).toBe(false);
+      const settings = join(temp, '.claude', 'settings.json');
+      const edit = await decideAcpCall({ tool: 'Edit', input: { file_path: settings } }, d);
+      expect(edit.allow).toBe(false);
+      expect(chat.asking).toBeUndefined();
+    }
+  });
+
+  it('refuses a write in the product beyond what the work may write, which the after-turn check would undo', async () => {
+    const d = decider({ work: 'planning' });
+    const beyond = join(temp, 'src', 'a.ts');
+    expect((await decideAcpCall({ tool: 'Edit', input: { file_path: beyond } }, d)).allow).toBe(
+      false,
+    );
+    const plan = join(temp, 'plan', 'notes.md');
+    expect(await decideAcpCall({ tool: 'Edit', input: { file_path: plan } }, d)).toEqual({
+      allow: true,
+    });
+    expect(chat.asking).toBeUndefined();
+  });
+
+  it('reads the limits on every path a call names, a secret in second place included', async () => {
+    const keys = join(homedir(), '.ssh', 'id_rsa');
+    const first = join(temp, 'a.ts');
+    for (const neverAsk of [true, false]) {
+      let shown = false;
+      const d = decider({
+        neverAsk,
+        ask: { chat, folder: temp, allowed: [], save: () => (shown ||= !!chat.asking) },
+      });
+      for (const tool of ['Read', 'Edit']) {
+        const answer = await decideAcpCall(
+          { tool, input: { file_path: first, paths: [first, keys] } },
+          d,
+        );
+        expect(answer.allow, `${tool}, Skip ${neverAsk}`).toBe(false);
+      }
+      expect(shown).toBe(false);
+    }
+  });
+
+  it('refuses a write in main’s checkout from a change’s tree, and lets one outside the product run', async () => {
+    const tree = join(temp, '.ape', 'worktrees', 'x');
+    const d = decider({ work: 'coding', folder: tree });
+    for (const path of [join(temp, 'src', 'x.ts'), join(temp, '.githooks', 'pre-commit')]) {
+      const answer = await decideAcpCall({ tool: 'Edit', input: { file_path: path } }, d);
+      expect(answer.allow, path).toBe(false);
+    }
+    expect(await decideAcpCall({ tool: 'Edit', input: { file_path: outside } }, d)).toEqual({
+      allow: true,
+    });
+    expect(
+      await decideAcpCall({ tool: 'Edit', input: { file_path: join(tree, 'src', 'x.ts') } }, d),
+    ).toEqual({ allow: true });
+    expect(chat.asking).toBeUndefined();
+  });
+
+  it('refuses a kind the studio cannot read, naming it, with no card', async () => {
+    const answer = await decideAcpCall({ tool: 'unknown', input: { kind: 'think' } }, decider());
+    expect(answer.allow).toBe(false);
+    expect(answer.allow === false && answer.message).toContain('think');
+    expect(chat.asking).toBeUndefined();
+  });
+
+  it('still puts questions and mode changes on the card, and fails no turn', async () => {
+    for (const call of [
+      { tool: 'question', input: {}, excerpt: 'Which look?' },
+      { tool: 'mode', input: { mode: 'yolo' } },
+    ]) {
+      let shown = false;
+      const d = decider({
+        ask: { chat, folder: temp, allowed: [], save: () => (shown ||= !!chat.asking) },
+      });
+      await decideAcpCall(call, d);
+      expect(shown, call.tool).toBe(true);
+      expect(d.fail).not.toHaveBeenCalled();
+    }
   });
 });
 

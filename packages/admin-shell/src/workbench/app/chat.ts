@@ -193,6 +193,7 @@ export function useChat(
     sendTo,
     newChat,
     answer: draft.answer,
+    ask: draft.ask,
     focus: draft.focus,
     retry: () => retryLast(echo.chat, echo.send),
     skip: echo.send,

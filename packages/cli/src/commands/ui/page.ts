@@ -23,14 +23,21 @@ const ENTRY = `
 import { mountStudio } from '@buffcore/admin-shell/workbench';
 import { localTabToken } from './src/commands/ui/page-session.ts';
 const root = document.getElementById('root');
-const token = root.hasAttribute('data-local-studio')
+const local = root.hasAttribute('data-local-studio');
+const token = local
   ? await localTabToken()
   : new URLSearchParams(location.search).get('token') ?? '';
 const data = document.getElementById('studio-host-parts');
 const hostParts = data ? JSON.parse(data.textContent) : undefined;
 const look = document.getElementById('studio-theme');
 const theme = look ? JSON.parse(look.textContent) : undefined;
-mountStudio(root, { token, hostParts, theme, locale: document.documentElement.lang || undefined });
+mountStudio(root, {
+  token,
+  hostParts,
+  theme,
+  locale: document.documentElement.lang || undefined,
+  heart: local,
+});
 `;
 
 /** Chunk files beside the page's script: each language the studio loads on demand is its own. */

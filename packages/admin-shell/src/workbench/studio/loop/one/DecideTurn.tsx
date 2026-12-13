@@ -9,7 +9,7 @@ import { ReviewTurn } from './ReviewTurn.tsx';
 /** One decision: a question the agent asked, or a choice it made; `id` names it in its set. */
 export type OneDecision =
   | ({ kind: 'question'; id: string } & OneQuestion)
-  | { kind: 'choice'; id: string; choice: string };
+  | { kind: 'choice'; id: string; choice: string; context?: string };
 
 type Answers = Readonly<Record<string, OneAnswer>>;
 
@@ -82,6 +82,7 @@ export function DecideTurn({
       key={item.id}
       {...place}
       choice={item.choice}
+      context={item.context}
       answer={given}
       onAnswer={answer}
       onBack={onBack}

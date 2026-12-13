@@ -1,0 +1,21 @@
+{
+  "studio.heart": "Apoya el estudio",
+  "studio.heart.dot": "Apoya el estudio (hay algo nuevo)",
+  "studio.heart.title": "Ayuda a que el estudio crezca",
+  "studio.heart.star": "Si el estudio te ayuda, una estrella en GitHub ayuda a otros a encontrarlo.",
+  "studio.heart.star.go": "Dar una estrella en GitHub",
+  "studio.heart.star.done": "Ya lo hice",
+  "studio.heart.letter": "La carta de los constructores",
+  "studio.heart.letter.gets": "Qué recibes:",
+  "studio.heart.letter.news": "Las novedades, antes que nadie",
+  "studio.heart.letter.recipes": "Recetas cortas, con el prompt que funcionó",
+  "studio.heart.letter.featured": "La oportunidad de que destaquemos tu app",
+  "studio.heart.letter.early": "Acceso anticipado al canal de prelanzamiento",
+  "studio.heart.letter.poll": "Una encuesta de una pregunta sobre lo que viene",
+  "studio.heart.email": "Correo",
+  "studio.heart.email.help": "De tu configuración de git. Cámbialo si quieres.",
+  "studio.heart.subscribe": "Suscribirme",
+  "studio.heart.failed": "No se pudo enviar. No te suscribimos; inténtalo de nuevo en un momento.",
+  "studio.heart.check": "Revisa tu correo",
+  "studio.heart.check.note": "Enviamos un enlace a {email}. No empieza nada hasta que lo abras desde tu propio correo."
+}

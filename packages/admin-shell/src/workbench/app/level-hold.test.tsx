@@ -141,6 +141,51 @@ describe('the levels the page holds while it checks', () => {
     expect(server.calls.mock.calls.filter(([path]) => path === '/api/level')).toHaveLength(2);
   });
 
+  it('a press saves the level in effect, never an unsaved Autopilot in the working copy', async () => {
+    const server = levelServer();
+    // A turn wrote Autopilot into the working copy; main still says You drive.
+    server.working = 'auto';
+    server.committed = 'guide';
+    server.neverAsk = true;
+    mount(server, 40);
+    const dialog = await openSheet();
+    await waitFor(() => expect(row(dialog, 'proposed')).toBe(auto));
+    const toggle = () => within(dialog).getByRole('switch', { name: never });
+    await waitFor(() => expect(toggle().getAttribute('aria-checked')).toBe('true'));
+    fireEvent.click(toggle());
+    await waitFor(() => expect(server.neverAsk).toBe(false));
+    const sent = server.calls.mock.calls
+      .filter(([path]) => path === '/api/level')
+      .map(([, init]) => JSON.parse(String(init?.body)));
+    expect(sent).toEqual([{ level: 'guide', neverAsk: false }]);
+    expect(server.committed).toBe('guide');
+  });
+
+  it('below Autopilot the switch is there, and its press saves the level shown, not Autopilot', async () => {
+    const guide = t('studio.level.level.guide');
+    const server = levelServer();
+    server.working = 'guide';
+    server.committed = 'guide';
+    server.neverAsk = true;
+    mount(server, 40);
+    const dialog = await openSheet();
+    await waitFor(() => expect(row(dialog, 'proposed')).toBe(guide));
+    const toggle = () => within(dialog).getByRole('switch', { name: never });
+    await waitFor(() => expect(toggle().getAttribute('aria-checked')).toBe('true'));
+    fireEvent.click(toggle());
+    await waitFor(() => expect(server.neverAsk).toBe(false));
+    await waitFor(() =>
+      expect(within(dialog).getByText(t('studio.level.status.saved'))).toBeTruthy(),
+    );
+    const sent = server.calls.mock.calls
+      .filter(([path]) => path === '/api/level')
+      .map(([, init]) => JSON.parse(String(init?.body)));
+    expect(sent).toEqual([{ level: 'guide', neverAsk: false }]);
+    expect(server.committed).toBe('guide');
+    expect(row(dialog, 'proposed')).toBe(guide);
+    expect(toggle().getAttribute('aria-checked')).toBe('false');
+  });
+
   it('a save refused as busy says so and keeps the switch where main holds it, never “Saved”', async () => {
     const server = levelServer();
     server.working = 'auto';

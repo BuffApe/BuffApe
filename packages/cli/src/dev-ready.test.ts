@@ -1,12 +1,14 @@
 import { type ChildProcess, type SpawnOptions, spawn, spawnSync } from 'node:child_process';
 import { EventEmitter } from 'node:events';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { PassThrough } from 'node:stream';
 import type { CoreEnv } from '@buffcore/config';
 import { afterEach, expect, it, vi } from 'vitest';
 import { dev } from './commands/dev.ts';
 import { watchDevReady } from './commands/dev-ready.ts';
+import { readState, updateState } from './community-state.ts';
 
 const subprocess = await vi.importActual<typeof import('node:child_process')>('node:child_process');
 
@@ -72,6 +74,8 @@ async function start(
   // The machine's own settings (a dev store's example S3 keys, say) never reach the env check.
   for (const key of Object.keys(process.env))
     if (/^(APE_|TURNSTILE_|DATABASE_URL$|REDIS_URL$)/.test(key)) vi.stubEnv(key, undefined);
+  // The community cue writes `appRan`: into a folder of the test's own, never the real one.
+  vi.stubEnv('APE_CONFIG_HOME', await mkdtemp(join(tmpdir(), 'ape-dev-ready-home-')));
   vi.stubEnv('APE_ENV', environment);
   vi.stubEnv('APE_API_PORT', addresses.APE_API_PORT?.toString());
   vi.stubEnv('APE_API_URL', addresses.APE_API_URL);
@@ -304,4 +308,32 @@ it('cancels every probe body, so a large unread page cannot stall the HTTP parse
   expect(log).toHaveBeenCalledWith('Ready: http://localhost:9511');
   expect(cancel).toHaveBeenCalledTimes(2);
   stop();
+});
+
+it('prints the community cue once after the ready line, and records that an app ran', async () => {
+  const home = await mkdtemp(join(tmpdir(), 'ape-dev-ready-cue-'));
+  vi.stubEnv('APE_CONFIG_HOME', home);
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => ({ status: 200 })),
+  );
+  vi.useFakeTimers();
+  const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+  const run = async () => {
+    log.mockClear();
+    const child = new EventEmitter() as ChildProcess;
+    const stop = watchDevReady([{ name: 'api', cwd: '.', command: 'tsx' }], [child], env);
+    child.emit('spawn');
+    await vi.advanceTimersByTimeAsync(1000);
+    stop();
+    return log.mock.calls.map(([line]) => String(line));
+  };
+  const lines = await run();
+  expect(lines[0]).toBe('Ready: http://localhost:9510');
+  expect(lines.slice(1)).toHaveLength(1);
+  expect(lines[1]).toContain('ape usage sample');
+  expect(readState(home).appRan).not.toBeNull();
+  updateState((s) => Object.assign(s, { usage: 'off', letter: 'declined', star: 'done' }), home);
+  expect(await run()).toEqual(['Ready: http://localhost:9510']);
+  await rm(home, { recursive: true, force: true });
 });

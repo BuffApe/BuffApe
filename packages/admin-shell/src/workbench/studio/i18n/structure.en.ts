@@ -11,7 +11,7 @@ export default {
     'After the journeys, before the first prototype. Start with the places people need.',
   'studio.structure.questions': 'Your app, in plain words',
   'studio.structure.q.sections': 'What are the sections of your app?',
-  'studio.structure.q.main': 'Which should always be close at hand, and which comes first?',
+  'studio.structure.q.main': 'Which sections should always be one tap away, and which opens first?',
   'studio.structure.q.people': 'Who sees each part?',
   'studio.structure.q.screens': 'Where does each section start, and what opens from it?',
   'studio.structure.askAgain':

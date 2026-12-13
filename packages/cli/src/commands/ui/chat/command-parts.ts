@@ -21,6 +21,8 @@ export type Unsure = 'budget' | 'heredoc' | 'stdin' | 'expression';
 export interface Reading {
   steps: number;
   unsure?: Unsure;
+  /** Each ended here-document body that is only text: the text read, where it starts and ends. */
+  bodies?: [string, number, number][];
 }
 
 interface Frame {
@@ -37,7 +39,12 @@ interface Heredoc {
   word: string;
   strip: boolean;
   expand: boolean;
+  /** Its part's program only prints or writes it (`cat`, `tee`): the body is a file's words. */
+  text?: boolean;
 }
+
+/** The programs whose here-document is only text they print or write. */
+const TEXT_PROGRAMS = new Set(['cat', 'tee']);
 
 /**
  * A here-document's operator at `index` (just past `<<`): its word as Bash reads it, quotes and
@@ -83,9 +90,12 @@ function skipBodies(
   let at = from;
   for (const doc of docs) {
     const body: string[] = [];
+    const start = at;
     let ended = false;
+    let close = at;
     while (at < command.length) {
       const end = command.indexOf('\n', at + 1);
+      close = at + 1;
       const line = command.slice(at + 1, end < 0 ? command.length : end).replace(/\r$/, '');
       at = end < 0 ? command.length : end;
       ended = (doc.strip ? line.replace(/^\t+/, '') : line) === doc.word;
@@ -94,10 +104,29 @@ function skipBodies(
     }
     if (!ended && reading) reading.unsure ??= 'heredoc';
     // An unquoted word lets the body run `$(…)` and backticks: check the body as commands then.
+    // An escaped one (`\``, `\$(`) is plain text there, as Bash reads it.
     const text = body.join('\n');
-    if (doc.expand && /`|\$\(/.test(text)) parts.push(...commandParts(text, 'bash', reading));
+    const live = text.replace(/\\[\\`$]/g, '');
+    if (doc.expand && /`|\$\(/.test(live)) parts.push(...commandParts(text, 'bash', reading));
+    else if (ended && doc.text) reading?.bodies?.push([command, start + 1, close]);
   }
   return at;
+}
+
+/**
+ * A Bash command without the here-document bodies that are only text: given to `cat` or `tee`,
+ * which print or write them, with no `$(…)` or backtick that runs. They are a file's words (or a
+ * commit message), which the text fallbacks never read as commands. A body that never ends, runs
+ * something, or goes to any other program (`. /dev/stdin`, `xargs`, a shell) stays.
+ */
+export function withoutBodies(command: string, shell: Shell): string {
+  if (shell !== 'bash' || !command.includes('<<')) return command;
+  const reading: Reading = { steps: 0, bodies: [] };
+  commandParts(command, shell, reading);
+  let text = command;
+  for (const [of, from, to] of (reading.bodies ?? []).reverse())
+    if (of === command) text = text.slice(0, from) + text.slice(to);
+  return text;
 }
 
 export function commandParts(command: string, shell: Shell = 'bash', reading?: Reading): string[] {
@@ -160,7 +189,8 @@ export function commandParts(command: string, shell: Shell = 'bash', reading?: R
     if (shell === 'bash' && char === '<' && next === '<' && !shift) {
       const found = heredocWord(command, index + 2);
       if (found) {
-        docs.push(found.doc);
+        const program = programName(/^\s*(\S+)/.exec(frame.text)?.[1] ?? '');
+        docs.push({ ...found.doc, text: TEXT_PROGRAMS.has(program) });
         frame.text += command.slice(index, found.end);
         index = found.end - 1;
         continue;

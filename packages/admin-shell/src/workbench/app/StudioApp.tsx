@@ -1,8 +1,11 @@
 import type { HostPartSources } from '@buffcore/contracts/workbench';
 import { useT } from '@buffcore/i18n/react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { EmptyState, Loading } from '../../components/states.tsx';
 import { captionText } from '../../components/styles.ts';
+import { HeartLink, useHeartLink } from '../studio/community/heart-api.ts';
+import { UsageProvider } from '../studio/community/UsageProvider.tsx';
+import { VersionProvider } from '../studio/community/VersionProvider.tsx';
 import { CodeDoor, useCodeDoor } from '../studio/frame/CodeDoor.tsx';
 import type { ControlledAgent } from '../studio/frame/panelControls.ts';
 import { StudioFrame } from '../studio/frame/StudioFrame.tsx';
@@ -30,11 +33,19 @@ export interface StudioAppProps {
   onDark: () => void;
   /** The signed-in member's stored locale, from the host's viewer, when the studio learns it. */
   onMemberLocale?: (locale: string | undefined) => void;
+  /** The local studio: the heart reads and records the person's community answers. */
+  heart?: boolean;
 }
 
 /** The container owns polling and local choices; drawn views still take props only. */
 export function StudioApp(props: StudioAppProps) {
-  return <StudioSession key={props.token} {...props} />;
+  const { token, fetch = globalThis.fetch, heart } = props;
+  const link = useMemo(() => (heart ? { token, fetch } : undefined), [heart, token, fetch]);
+  return (
+    <HeartLink.Provider value={link}>
+      <StudioSession key={token} {...props} />
+    </HeartLink.Provider>
+  );
 }
 
 function StudioSession(props: StudioAppProps) {
@@ -51,6 +62,7 @@ function StudioSession(props: StudioAppProps) {
     actions,
   } = useStudio(props);
   useStudioTitle(state?.product.name);
+  const link = useHeartLink();
   const memberLocale = state?.viewer?.locale;
   useEffect(() => props.onMemberLocale?.(memberLocale), [memberLocale, props.onMemberLocale]);
   const door = useCodeDoor(props.fetch);
@@ -136,6 +148,15 @@ function StudioSession(props: StudioAppProps) {
     !state.level && (!rights || rights === 'all' || rights.includes('settings'))
       ? levels.choose
       : undefined;
+  // The version notice is this computer's person's: a reviewer never reads it (C3).
+  const owner = !rights || rights === 'all';
+  const onUpgrade = (text: string) => {
+    setPanel(true);
+    conversation.ask(text);
+  };
+  // The level in effect, never the working copy's unsaved one: a turn can write that file, and the
+  // switch's press must not commit a level the person never chose.
+  const inEffect = levels.choice.effective;
   const choice = {
     ...(state.level
       ? {
@@ -143,47 +164,54 @@ function StudioSession(props: StudioAppProps) {
           ...(shown?.neverAsk && { neverAsk: true }),
         }
       : levels.choice),
-    // The switch saves like a level: "Saving…" until the answer, and a refusal says so.
-    ...(frame.onLevel ? { onNeverAsk: (on: boolean) => void levels.choose('auto', on) } : {}),
+    // The switch saves like a level, with the level in effect: "Saving…" until the answer, and a
+    // refusal says so. With no level known there is nothing to save it with.
+    ...(frame.onLevel && inEffect
+      ? { onNeverAsk: (on: boolean) => void levels.choose(inEffect, on) }
+      : {}),
   };
   return (
     <LevelChoiceContext value={choice}>
-      <StudioHostParts
-        {...{ state, page }}
-        parts={props.parts}
-        sources={readFailed ? undefined : props.hostParts}
-      >
-        <StudioFrame {...frame}>
-          {age === 'checking' && (
-            <p role="status" style={{ ...captionText, margin: 0 }}>
-              {t('workbench.trouble.checking')}
-            </p>
-          )}
-          <PreviewChoiceContext value={previewChoice}>
-            <ConversationPage
-              every={props.every}
-              onLevel={frame.onLevel}
-              {...{
-                state: page === 'work' || page === 'build' ? (gate ?? state) : state,
-                page,
-                actions,
-                conversation,
-                notice: pageNotice,
-                trouble,
-                agentName: frame.agent.name,
-                onAnswer: () => {
-                  setPanel(true);
-                  conversation.focus();
-                },
-                onGo,
-                workChange,
-                setWorkChange: chooseWorkChange,
-                selectionGeneration,
-              }}
-            />
-          </PreviewChoiceContext>
-        </StudioFrame>
-      </StudioHostParts>
+      <VersionProvider actions={owner ? actions.version : undefined} onUpgrade={onUpgrade}>
+        <UsageProvider link={owner ? link : undefined} page={page}>
+          <StudioHostParts
+            {...{ state, page }}
+            parts={props.parts}
+            sources={readFailed ? undefined : props.hostParts}
+          >
+            <StudioFrame {...frame}>
+              {age === 'checking' && (
+                <p role="status" style={{ ...captionText, margin: 0 }}>
+                  {t('workbench.trouble.checking')}
+                </p>
+              )}
+              <PreviewChoiceContext value={previewChoice}>
+                <ConversationPage
+                  every={props.every}
+                  onLevel={frame.onLevel}
+                  {...{
+                    state: page === 'work' || page === 'build' ? (gate ?? state) : state,
+                    page,
+                    actions,
+                    conversation,
+                    notice: pageNotice,
+                    trouble,
+                    agentName: frame.agent.name,
+                    onAnswer: () => {
+                      setPanel(true);
+                      conversation.focus();
+                    },
+                    onGo,
+                    workChange,
+                    setWorkChange: chooseWorkChange,
+                    selectionGeneration,
+                  }}
+                />
+              </PreviewChoiceContext>
+            </StudioFrame>
+          </StudioHostParts>
+        </UsageProvider>
+      </VersionProvider>
     </LevelChoiceContext>
   );
 }

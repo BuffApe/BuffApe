@@ -30,7 +30,10 @@ export const agentsFileSchema = z.object({
   model: z.partialRecord(z.enum(WORK), agentModelSchema).optional(),
   effort: z.partialRecord(z.enum(WORK), agentEffortSchema).optional(),
   level: z.enum(LEVELS).default('guide'),
-  /** "Never ask": on Autopilot only, the agent runs with no permission checks but the limits. */
+  /**
+   * "Never ask" (Skip permission prompts), at every level: the agent runs with no permission checks
+   * but the limits. On unless this is `false`.
+   */
   neverAsk: z.boolean().optional(),
   /** A fresh agent's read before Save on the planning steps: on unless this is `false`. */
   review: z.boolean().optional(),

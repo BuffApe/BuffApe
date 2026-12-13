@@ -183,7 +183,7 @@ describe('the level pill', () => {
     expect(document.activeElement).toBe(pill());
   });
 
-  it('opens the full sheet from More options, and says Never ask only while it is on Autopilot', () => {
+  it('opens the full sheet from More options, and says Never ask at any level while it is on', () => {
     const view = render(<Pill choice={{ ...saved, neverAsk: true }} onLevel={vi.fn()} />);
     fireEvent.click(pill());
     expect(within(menu()).getByText('Never stops to ask for permission')).toBeTruthy();
@@ -191,12 +191,16 @@ describe('the level pill', () => {
     expect(screen.queryByRole('dialog', { name: 'Development level' })).toBeNull();
     expect(screen.getByRole('dialog', { name: 'How involved do you want to be?' })).toBeTruthy();
     view.unmount();
-    render(
+    const view2 = render(
       <Pill
         choice={{ ...saved, proposed: 'guide', effective: 'guide', neverAsk: true }}
         onLevel={vi.fn()}
       />,
     );
+    fireEvent.click(pill());
+    expect(within(menu()).getByText('Never stops to ask for permission')).toBeTruthy();
+    view2.unmount();
+    render(<Pill choice={{ ...saved, proposed: 'guide', effective: 'guide' }} onLevel={vi.fn()} />);
     fireEvent.click(pill());
     expect(within(menu()).queryByText('Never stops to ask for permission')).toBeNull();
   });

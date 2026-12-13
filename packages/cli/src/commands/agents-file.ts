@@ -137,12 +137,28 @@ export function effectiveLevel(root: string): AgentsFile['level'] {
   return limitedLevel(committed, working);
 }
 
-/** "Never ask" holds only on Autopilot, on in main's commit and in the working copy alike. */
+/**
+ * "Never ask" (Skip permission prompts) holds at every level and is on unless the person turned it
+ * off (`neverAsk: false`): main's commit and the working copy must both be readable, and neither
+ * may say false. A missing or damaged file grants nothing, so the agent asks.
+ */
 export const neverAsk = (committed?: AgentsFile, working?: AgentsFile): boolean =>
-  committed?.level === 'auto' &&
-  committed.neverAsk === true &&
-  working?.level === 'auto' &&
-  working.neverAsk === true;
+  !!committed && !!working && committed.neverAsk !== false && working.neverAsk !== false;
+
+/**
+ * Whether a level change keeps "Never ask" on: off when main's commit or the working copy says
+ * false, or when main's file can't be read; on otherwise, a product whose main has no file yet
+ * included. A working copy that lost its `false` never turns it back on.
+ */
+export function keptNeverAsk(root: string, working: AgentsFile | null): boolean {
+  if (working?.neverAsk === false) return false;
+  try {
+    const { bytes } = readAuthoritySync(root, 'plan/agents.md');
+    return !bytes || parseCommittedAgents(bytes.toString('utf8')).neverAsk !== false;
+  } catch {
+    return false;
+  }
+}
 
 /** Whether "Never ask" is in effect for a launch now; anything unreadable leaves it off. */
 export function effectiveNeverAsk(root: string): boolean {

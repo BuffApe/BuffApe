@@ -16,6 +16,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import { agentName } from './commands/agent-names.ts';
 import { writeAgentsFile } from './commands/agents-file.ts';
 import { readSendBody } from './commands/ui/chat/attachments.ts';
+import { CODEX_TURN_SHELL } from './commands/ui/chat/codex-overrides.ts';
 import { codexFilesystem } from './commands/ui/chat/codex-permissions.ts';
 import { AGENT_DEFS } from './commands/ui/chat/defs.ts';
 import { type Install, WorktreeInstallError } from './commands/ui/chat/install.ts';
@@ -1228,7 +1229,7 @@ describe('adapter boundaries and child launch', () => {
     const external = await mkdtemp(join(sandbox, 'image-cli-'));
     await writeFile(
       join(external, 'codex.cmd'),
-      [...Array(7).fill('@shift'), '@echo %9', ''].join('\r\n'),
+      [...Array(9).fill('@shift'), '@echo %9', ''].join('\r\n'),
     );
     const store = new ChatStore(root);
     const chat = store.create({ work: 'design', page: 'plan' }, 'codex');
@@ -1281,6 +1282,8 @@ describe('adapter boundaries and child launch', () => {
               'allow_login_shell=false',
             ]
           : []),
+        '-c',
+        CODEX_TURN_SHELL,
         '-c',
         'approval_policy="never"',
         '-c',

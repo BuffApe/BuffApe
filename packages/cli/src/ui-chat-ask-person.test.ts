@@ -162,13 +162,28 @@ describe('the ask lines', () => {
       'at most seven questions',
       'Every open question for the person goes out as such a line',
       'Never ask a note to yourself, something for a later step, or something already resolved',
-      'why it matters or what the answer changes',
+      'why it matters to them or their customers and what each answer leads to',
       'Never put two questions on one line',
       'never write " // " or "=>" inside a question',
       'never ask for a password',
     ])
       expect(english).toContain(rule);
+    // Every question and choice in plain words, from the person's side, with a worked example.
+    for (const rule of [
+      'for a founder who is not technical and has never run a project',
+      'in their product’s own terms',
+      'for a question, what each answer leads to; for a choice, what keeping it gives them and what changing it would mean',
+      'Never show the plan’s own labels (a change, journey or task number such as C-013 or J17, or a file name)',
+      'never use engineering words (branch, commit, merge, schema, endpoint, migration, repository) unless you explain them',
+      'How the work is split into changes, steps or files is yours to decide',
+      'Bad: “Reminders go into C-014;',
+      'Good: “Reminders go out by email in the first version;',
+    ])
+      expect(english).toContain(rule);
     vi.stubEnv('LC_ALL', 'es');
+    expect(askInstructions(id)).toMatch(/que no es técnico y nunca ha llevado un proyecto/);
+    expect(askInstructions(id)).toMatch(/Nunca muestres las etiquetas del plan/);
+    expect(askInstructions(id)).toMatch(/Mal: «Los recordatorios van en C-014;/);
     expect(askInstructions(id)).toMatch(/como máximo siete preguntas/);
     expect(askInstructions(id)).toMatch(/Nunca pongas dos preguntas/);
     expect(askInstructions(id)).toContain('ni escribas " // " o "=>" dentro de una pregunta');

@@ -13,6 +13,7 @@ import { HeldMerges } from './held-merges.ts';
 import { launchInput, startCodingTurn } from './launch-input.ts';
 import * as orphans from './orphans.ts';
 import { type personForTurn, turnOptions, turnPerson } from './person.ts';
+import { askPlainAgain } from './plain-words.ts';
 import { agentStart } from './process.ts';
 import { chatError, chatErrorMessage, t } from './prompt.ts';
 import { recordTurnEnd, watchRecordedTurn } from './recorded-turn.ts';
@@ -101,9 +102,13 @@ export class ChatEngine {
     text: string,
     attachments: Attachment[] = [],
     contained = false,
-    person?: Parameters<typeof personForTurn>[0] & { locale?: string; fromFresh?: boolean },
+    person?: Parameters<typeof personForTurn>[0] & {
+      locale?: string;
+      fromFresh?: boolean;
+      again?: boolean;
+    },
   ): Promise<boolean | null> {
-    const { locale, fromFresh } = person ?? {};
+    const { locale, fromFresh, again } = person ?? {};
     const startedAt = Date.now();
     const actor = turnPerson(this.options, person);
     const run = await reserveTurn(
@@ -119,7 +124,7 @@ export class ChatEngine {
     if (!run) return run;
     this.heldMerges.supersede(run);
     if (actor) run.person = actor;
-    Object.assign(run, { fresh: this.options.fresh, startedAt, locale, fromFresh });
+    Object.assign(run, { fresh: this.options.fresh, startedAt, locale, fromFresh, again });
     run.firstMessage = run.chat.messages.length;
     if (run.stopped) {
       this.finish(run, false);
@@ -242,6 +247,7 @@ export class ChatEngine {
     } finally {
       this.active.delete(run.tree);
       this.heldMerges.wake(run);
+      askPlainAgain(run, this);
     }
   }
 

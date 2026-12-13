@@ -1,6 +1,6 @@
 import type { Chat } from '@buffcore/contracts/workbench';
 import { agentName } from '../../agent-names.ts';
-import { effectiveLevel } from '../../agents-file.ts';
+import { effectiveLevel, effectiveNeverAsk } from '../../agents-file.ts';
 import { migrationTurnEnv } from '../../migrate-create-protocol.ts';
 import type { AgentTurn, Start } from '../runner.ts';
 import { acpLaunchInput } from './acp-input.ts';
@@ -74,7 +74,8 @@ export function launchInput(run: Active, root: string, context: string, save: ()
     guard = adapter.id === 'claude' ? openTurnGuard(run, root, save) : undefined;
     // One read of the level serves the arguments and the settings alike.
     const level = guard?.level ?? effectiveLevel(root);
-    const args = turnArgs(run, root, adapter, examples?.folder, guard, level);
+    const neverAsk = guard?.neverAsk ?? effectiveNeverAsk(root);
+    const args = turnArgs(run, root, adapter, examples?.folder, guard, level, neverAsk);
     const input = stdinInput(
       adapter.id,
       scrubLaunchIds(context) +
@@ -92,6 +93,7 @@ export function launchInput(run: Active, root: string, context: string, save: ()
       folder: run.tree,
       contained: run.contained,
       level,
+      neverAsk,
     });
     if (examples) env = { ...env, ...codexExampleEnv(run.tree, examples.folder) };
     return {

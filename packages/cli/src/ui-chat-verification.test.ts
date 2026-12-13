@@ -363,11 +363,13 @@ it.each(
         'pnpm ape size': 'allow',
       });
       expect(config.permission.bash['pnpm test *']).toBeUndefined();
+      // A level that asks the person: on Autopilot or with Skip planning makes no commit, denied too.
       const other = buildEnv('opencode', {
         folder: root,
         page: 'plan',
         work: 'planning',
         contained: true,
+        level: 'guide',
       });
       expect(JSON.parse(other?.OPENCODE_CONFIG_CONTENT ?? '{}').permission.bash).toEqual(
         OPENCODE_LIMITS.bash,

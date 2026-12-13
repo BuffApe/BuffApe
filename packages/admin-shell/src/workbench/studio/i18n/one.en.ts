@@ -11,6 +11,7 @@ export default {
 
   'studio.one.ask.fromOne': '{agent} asks',
   'studio.one.ask.other': 'Answer differently',
+  'studio.one.ask.own': 'Write your answer',
   'studio.one.ask.line': '{question} — {answer}',
   'studio.one.reply.label': 'Your answer',
   'studio.one.reply.change': 'What to change',
@@ -46,7 +47,8 @@ export default {
   'studio.one.decide.ask': '{agent} asks · {n} of {total}',
   'studio.one.decide.chose': '{agent} chose this for you · {n} of {total}',
   'studio.one.decide.choseOne': '{agent} chose this for you',
-  'studio.one.decide.choseLead': 'Keep it, or change it.',
+  'studio.one.decide.choseLead':
+    'Keep it and {agent} goes ahead with it. Change it to tell {agent} what you want instead.',
   'studio.one.decide.keep': 'Keep',
   'studio.one.decide.kept': 'Keep as chosen',
   'studio.one.decide.use': 'Use this answer',

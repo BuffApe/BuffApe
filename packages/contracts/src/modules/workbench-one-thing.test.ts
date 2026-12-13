@@ -1,5 +1,12 @@
 import { expect, test } from 'vitest';
-import { chatSchema, chosenKeepBody, MAX_CHOICES, MAX_QUESTIONS } from './workbench-chats.ts';
+import {
+  CONTEXT_LENGTH,
+  chatSchema,
+  chosenKeepBody,
+  MAX_CHOICES,
+  MAX_QUESTIONS,
+  persistedChatSchema,
+} from './workbench-chats.ts';
 import { freshAnswersBody, freshReviewSchema, MAX_FINDINGS } from './workbench-fresh.ts';
 import { studioStateSchema } from './workbench-studio.ts';
 
@@ -57,15 +64,49 @@ test('a waiting turn carries up to seven questions, each with an optional contex
 });
 
 test('a turn lists at most seven choices it made for the person, and records when they are kept', () => {
-  const chosen = { items: ['English and Spanish from day one'], at, turn: 't1', kept: true };
+  const chosen = {
+    items: [
+      {
+        choice: 'English and Spanish from day one',
+        context: 'Your first buyers are in Mexico. Change it and they can’t read your app.',
+      },
+      { choice: 'Email sign-in' },
+    ],
+    at,
+    turn: 't1',
+    kept: true,
+  };
   expect(chatSchema.parse({ ...chat, chosen }).chosen).toEqual(chosen);
-  const many = Array.from({ length: MAX_CHOICES + 1 }, (_, i) => `Choice ${i}`);
+  // A choice's line on why it matters is bounded like a question's, and never empty.
+  for (const context of ['', 'x'.repeat(CONTEXT_LENGTH + 1)])
+    expect(
+      chatSchema.safeParse({
+        ...chat,
+        chosen: { items: [{ choice: 'A', context }], at, turn: 't1' },
+      }).success,
+    ).toBe(false);
+  const many = Array.from({ length: MAX_CHOICES + 1 }, (_, i) => ({ choice: `Choice ${i}` }));
   expect(chatSchema.safeParse({ ...chat, chosen: { items: many, at, turn: 't1' } }).success).toBe(
     false,
   );
   expect(chatSchema.safeParse({ ...chat, chosen: { items: [], at, turn: 't1' } }).success).toBe(
     false,
   );
+});
+
+test('a chat saved when a choice was its words alone still loads, as a choice with no context', () => {
+  const old = {
+    ...chat,
+    chosen: { items: ['Email sign-in', { choice: 'Dark first' }], at, turn: 't1' },
+  };
+  expect(chatSchema.safeParse(old).success).toBe(false);
+  expect(persistedChatSchema.parse(old).chosen?.items).toEqual([
+    { choice: 'Email sign-in' },
+    { choice: 'Dark first' },
+  ]);
+  expect(
+    persistedChatSchema.safeParse({ ...chat, chosen: { items: [''], at, turn: 't1' } }).success,
+  ).toBe(false);
 });
 
 test('Keep names the list the person saw by its turn, and nothing else', () => {

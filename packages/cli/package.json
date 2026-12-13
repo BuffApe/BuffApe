@@ -1,6 +1,7 @@
 {
   "name": "@buffcore/cli",
-  "version": "0.8.54",
+  "displayName": "BuffCore",
+  "version": "0.8.55",
   "description": "The `ape` command: create, dev, migrate, seed, prototype, deploy and a local MCP server for coding agents.",
   "license": "Apache-2.0",
   "author": "BuffApe",
@@ -45,12 +46,14 @@
     "build": "node ../../scripts/build-package.mjs && node scripts/bundle.mjs",
     "docs:agents": "node scripts/agent-table.mjs --write",
     "docs:site": "node scripts/docs-site.mjs",
+    "highlights": "node --import tsx scripts/highlights.mjs",
     "plugin:skills": "node scripts/plugin-skills.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run --coverage"
   },
   "dependencies": {
     "@agentclientprotocol/sdk": "2.13.2",
+    "@buffcore/analytics": "workspace:*",
     "@buffcore/build-agent": "workspace:*",
     "@buffcore/config": "workspace:*",
     "@buffcore/contracts": "workspace:*",
@@ -73,5 +76,36 @@
     "@buffcore/admin-shell": "workspace:*",
     "marked": "18.1.3",
     "tsx": "4.23.15"
-  }
+  },
+  "highlights": [
+    {
+      "version": "0.8.55",
+      "date": "2026-12-13",
+      "lines": [
+        {
+          "kind": "new",
+          "text": "`ape upgrade --check` shows what is new since your product's release, newest first, and whether your agent will have steps to do."
+        },
+        {
+          "kind": "new",
+          "text": "`ape dev` says in one line, at most once a day, when a newer release is out; `ape mcp` passes the same line to your agent."
+        },
+        {
+          "kind": "new",
+          "text": "the studio shows a New version chip when a newer release is out, with what is new in it and an Upgrade button that asks your agent."
+        },
+        {
+          "kind": "new",
+          "text": "a heart in the studio's top bar asks once for a star on GitHub and offers the builders' letter; nothing is sent until you press Subscribe."
+        },
+        {
+          "kind": "better",
+          "text": "the agent no longer stops for your OK at every command. Skip permission prompts is on by default at every level, and the limits still refuse pushes, deploys, downloads and secret reads."
+        }
+      ],
+      "notesFor": [
+        "every"
+      ]
+    }
+  ]
 }

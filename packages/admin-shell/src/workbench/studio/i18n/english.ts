@@ -2,6 +2,10 @@ import { workbenchApprovalEnglish as approval } from '@buffcore/contracts/workbe
 import type { Messages } from '@buffcore/i18n';
 import workbench from '../../i18n/en.ts';
 import activity from './activity.en.ts';
+import heart from './community-heart.en.ts';
+import communityReport from './community-report.en.ts';
+import communityUsage from './community-usage.en.ts';
+import communityVersion from './community-version.en.ts';
 import comp from './comp.en.ts';
 import content from './content.en.ts';
 import drawn from './drawn.en.ts';
@@ -34,6 +38,7 @@ export const studioEnglish: Messages = {
   ...approval,
   ...structure,
   ...comp,
+  ...communityVersion,
   ...content,
   ...files,
   ...prototype,
@@ -53,4 +58,7 @@ export const studioEnglish: Messages = {
   ...snapshot,
   ...work,
   ...workspace,
+  ...heart,
+  ...communityUsage,
+  ...communityReport,
 };

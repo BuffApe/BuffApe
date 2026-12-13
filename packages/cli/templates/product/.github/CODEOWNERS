@@ -17,6 +17,7 @@
 /.claude/settings.json
 /opencode.json
 /.codex/config.toml
+/.codex/rules/ape.rules
 /.gemini/settings.json
 /.agents/mcp_config.json
 /.cursor/mcp.json

@@ -50,10 +50,14 @@ describe('the chime when the agent needs the person', () => {
     next({
       ...base,
       state: 'idle',
-      chosen: { items: ['Blue'], at, turn: 't2', kept: true },
+      chosen: { items: [{ choice: 'Blue' }], at, turn: 't2', kept: true },
     } as Chat);
     expect(play).toHaveBeenCalledTimes(1);
-    next({ ...base, state: 'idle', chosen: { items: ['Blue'], at, turn: 't3' } } as Chat);
+    next({
+      ...base,
+      state: 'idle',
+      chosen: { items: [{ choice: 'Blue' }], at, turn: 't3' },
+    } as Chat);
     expect(play).toHaveBeenCalledTimes(2);
   });
 

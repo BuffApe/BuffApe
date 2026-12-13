@@ -242,9 +242,7 @@ export function ModeMenu({
             style={{ display: 'grid', gap: 'var(--space-1)', flex: '1 1 auto', minInlineSize: 0 }}
           >
             <Said icon="shield-check">{t('studio.level.menu.always')}</Said>
-            {now === 'auto' && store.neverAsk && (
-              <Said icon="info">{t('studio.level.menu.neverAsk')}</Said>
-            )}
+            {store.neverAsk && <Said icon="info">{t('studio.level.menu.neverAsk')}</Said>}
           </span>
           <span style={{ color: 'var(--text-strong)' }}>
             <Action onClick={onMore}>{t('studio.level.menu.more')}</Action>

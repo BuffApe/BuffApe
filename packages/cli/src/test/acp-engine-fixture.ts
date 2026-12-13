@@ -58,7 +58,11 @@ export async function tearDown(): Promise<void> {
   rmSync(sandbox, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
 }
 
-/** A product whose main commits its agents file (`copilot` added for design unless told). */
+/**
+ * A product whose main commits its agents file (`copilot` added for design unless told). Skip
+ * permission prompts is off unless told: a file that never names it is on, and these tests drive
+ * the card a person answers.
+ */
 export async function product(settings: Partial<AgentsFile> = {}): Promise<string> {
   const root = realpathSync(mkdtempSync(join(sandbox, 'product-')));
   initFixtureGit(root);
@@ -68,6 +72,7 @@ export async function product(settings: Partial<AgentsFile> = {}): Promise<strin
     work: { design: 'copilot' },
     level: 'guide',
     added: ['copilot'],
+    neverAsk: false,
     ...settings,
   } as AgentsFile);
   commit(root, 'agents');

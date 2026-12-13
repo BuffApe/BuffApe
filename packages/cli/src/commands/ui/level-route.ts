@@ -1,5 +1,11 @@
 import { levelBody } from '@buffcore/contracts/workbench';
-import { agentsFileText, mainAgentsRoot, readAgentsFile, writeAgentsFile } from '../agents-file.ts';
+import {
+  agentsFileText,
+  keptNeverAsk,
+  mainAgentsRoot,
+  readAgentsFile,
+  writeAgentsFile,
+} from '../agents-file.ts';
 import { personForTurn } from './chat/person.ts';
 import { hostT, levelElsewhere } from './host.ts';
 import { publishSave } from './host-save.ts';
@@ -25,17 +31,13 @@ export function levelRoute(root: string): UiRoute {
       // Read and written inside the save lock: a save refused as busy never changes the working
       // file, and so never lands under another save's commit; the next starts from this one.
       const write = async () => {
-        const file = (await readAgentsFile(target)) ?? {
-          default: 'claude',
-          work: {},
-          level: 'guide',
-        };
-        // Never ask lives only with Autopilot: another level clears it, so coming back starts off.
-        const { neverAsk: saved, ...rest } = file;
-        const next =
-          level === 'auto' && (neverAsk ?? saved)
-            ? { ...rest, level, neverAsk: true }
-            : { ...rest, level };
+        const read = await readAgentsFile(target);
+        const file = read ?? { default: 'claude', work: {}, level: 'guide' };
+        // Never ask holds at every level: the switch's press sets it, and a level change keeps it,
+        // off when main's commit or the working copy says off, so a draft that lost its `false`
+        // never turns it on (agents-file.ts). Written out, so the file says which.
+        const { neverAsk: _saved, ...rest } = file;
+        const next = { ...rest, level, neverAsk: neverAsk ?? keptNeverAsk(root, read) };
         content = await agentsFileText(target, next);
         if (request.save) return;
         await writeAgentsFile(target, next);

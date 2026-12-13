@@ -408,6 +408,8 @@ importers:
         specifier: workspace:*
         version: link:../config
 
+  packages/analytics: {}
+
   packages/app-shell:
     dependencies:
       '@buffcore/config':
@@ -540,6 +542,9 @@ importers:
       '@agentclientprotocol/sdk':
         specifier: 2.13.2
         version: 2.13.2(zod@4.6.7)
+      '@buffcore/analytics':
+        specifier: workspace:*
+        version: link:../analytics
       '@buffcore/build-agent':
         specifier: workspace:*
         version: link:../build-agent

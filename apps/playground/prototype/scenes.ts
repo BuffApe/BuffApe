@@ -58,6 +58,7 @@ import { servicesFlows, servicesScenes } from './services.ts';
 import { sheetScrollScenes } from './sheet-scroll.ts';
 import { signUpFlows, signUpScenes } from './sign-up.ts';
 import { studioAcpAgentsScenes } from './studio-acp-agents.ts';
+import { studioCommunityScenes } from './studio-community.ts';
 import { studioCompScenes } from './studio-comp.tsx';
 import { studioDesignScenes } from './studio-design.ts';
 import { studioDrawnScenes } from './studio-drawn.ts';
@@ -123,6 +124,8 @@ const drawn0811: SceneInput<{ app: typeof app; admin: typeof admin }>[] = [
   ...studioHostPlacesScenes,
   ...studioHostMoreScenes,
   ...languagePickerScenes,
+  // The community loop's draft C1: every studio piece before it is built.
+  ...studioCommunityScenes,
   // Content's draft P1 (lane B): its admin screens before they are built.
   ...contentP1Scenes,
   // Content's draft P2 (lane C): its public pages before they are built.

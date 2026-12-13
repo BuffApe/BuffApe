@@ -58,14 +58,13 @@ const script = (name: string) => {
   return fileURLToPath(new URL(`./${name}.${suffix}`, import.meta.url)).replaceAll('\\', '/');
 };
 
-/** Autopilot with Never ask (Skip permissions): no call waits for the person. */
-const skipsAsks = (guard: Pick<TurnGuard, 'level' | 'neverAsk'>) =>
-  guard.level === 'auto' && guard.neverAsk;
+/** Never ask (Skip permission prompts), at any level: no call waits for the person. */
+const skipsAsks = (guard: Pick<TurnGuard, 'level' | 'neverAsk'>) => guard.neverAsk;
 
 /**
- * The studio's answer to a call the launch asks about. On Autopilot with Never ask the limits hook
- * asks about nothing (never-ask.ts), so a call that still reaches here is one Claude Code itself
- * holds for a person: it is refused without a card, and the agent hears why.
+ * The studio's answer to a call the launch asks about. With Never ask the limits hook asks about
+ * nothing (never-ask.ts), so a call that still reaches here is one Claude Code itself holds for a
+ * person: it is refused without a card, and the agent hears why.
  */
 export function guardAnswer(
   guard: Pick<TurnGuard, 'level' | 'neverAsk'>,
@@ -84,8 +83,9 @@ export function guardAnswer(
  * Opens a Claude launch's guard: the level and "Never ask" read now, and the limits hook in a
  * settings file and the permission tool's channel, in a folder of the launch's own that closes
  * with it. The hook runs before every call at every level, Never ask included; only planning below
- * Autopilot, which runs `dontAsk` with every hook off, gets neither (deny rules hold its limits),
- * and no turn of a product whose host launches its turns, as in 0.8.41 (the host applies them).
+ * Autopilot without Never ask, which runs `dontAsk` with every hook off, gets neither (deny rules
+ * hold its limits), and no turn of a product whose host launches its turns, as in 0.8.41 (the host
+ * applies them).
  */
 export function openTurnGuard(run: Active, root: string, save: () => void): TurnGuard {
   const guard: TurnGuard = {
@@ -97,7 +97,7 @@ export function openTurnGuard(run: Active, root: string, save: () => void): Turn
   };
   live.add(guard);
   if (hostLaunched(root)) guard.host = true;
-  if (guard.host || (isPlanning(run.chat.work) && guard.level !== 'auto')) {
+  if (guard.host || (isPlanning(run.chat.work) && guard.level !== 'auto' && !guard.neverAsk)) {
     guard.close = () => live.delete(guard);
     return guard;
   }

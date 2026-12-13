@@ -1,0 +1,39 @@
+{
+  "name": "@buffcore/analytics",
+  "version": "0.8.55",
+  "description": "Usage events with no dependencies: the one list of events, the batch check, the install ID's rule, the public list, the sample, a collector with SQLite and Postgres stores, metrics and SVG charts.",
+  "license": "Apache-2.0",
+  "author": "BuffApe",
+  "homepage": "https://buffape.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/buffape/buffape.git",
+    "directory": "packages/analytics"
+  },
+  "bugs": {
+    "url": "https://github.com/buffape/buffape/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./sqlite": "./src/sqlite.ts"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": "./dist/index.js",
+      "./sqlite": "./dist/sqlite.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --coverage",
+    "events-list": "node scripts/events-list.ts"
+  }
+}

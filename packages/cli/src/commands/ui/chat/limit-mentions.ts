@@ -17,6 +17,20 @@ const GIT = /(?<![\w.])git(?!\w)/i;
 const PUSH = /(?<![\w.])(?:push|send-pack)(?!\w)/i;
 const APE = word('ape');
 const DEPLOY = word('deploy');
+const CLI = /@buffcore\/cli/i;
+/** `ape` (or its package) and a consent command whose next word is a shell expansion. */
+const EXPANDED = new RegExp(
+  [
+    String.raw`(?<![\w.-])(?:ape(?:\.mjs|\.cmd)?|@buffcore/cli\S*)\s+(?:-\S+\s+)*`,
+    String.raw`(usage|report|letter)\s+(?:-\S+\s+)*["']?(?:\$\{|\$\(|${'`'})`,
+  ].join(''),
+  'i',
+);
+const USAGE = word('usage');
+const ON = word('on');
+const LETTER = word('letter');
+const REPORT = word('report');
+const SEND = word('send');
 const PRODUCTION = /(?<![\w-])\.env\.(?:production|prod|staging)(?![\w-])[\w.-]*/i;
 const SECRETS = word([...SECRET_FOLDERS].map(escaped).join('|'), '(?![\\w.-])');
 const DOWNLOAD_NAMES = [
@@ -82,10 +96,29 @@ function withoutFolder(text: string, cwd: string): string {
   return text.replace(new RegExp(parts.join('[\\\\/]+'), 'gi'), '.');
 }
 
+/**
+ * `ape usage on`, `ape letter` or `ape report send`, by `ape` or its package's name, or with a
+ * shell expansion where the command's own word stands (`ape usage ${X:-on}`,
+ * `ape report $(echo send)`); an expansion anywhere else counts for nothing.
+ */
+function consentMention(text: string): string | undefined {
+  const built = EXPANDED.exec(text)?.[1]?.toLowerCase();
+  if (built)
+    return built === 'usage'
+      ? 'ape usage on'
+      : `ape ${built === 'report' ? 'report send' : 'letter'}`;
+  if (!first(APE, text) && !CLI.test(text)) return undefined;
+  if (first(USAGE, text) && first(ON, text)) return 'ape usage on';
+  if (first(LETTER, text)) return 'ape letter';
+  if (first(REPORT, text) && first(SEND, text)) return 'ape report send';
+}
+
 function mentionIn(text: string, cwd: string): string | undefined {
   // `git stash push` keeps work locally; any other `push` in the text still counts.
   if (GIT.test(text) && PUSH.test(text.replace(/\bstash\s+push\b/gi, ''))) return 'git push';
   if (first(APE, text) && first(DEPLOY, text)) return 'ape deploy';
+  const consent = consentMention(text);
+  if (consent) return consent;
   const asked = text.replace(HELP, '').replace(VALUES, ' ');
   const manager = MANAGER.exec(asked)?.[1];
   if (manager && PUBLISH.test(asked)) return `${manager.toLowerCase()} publish`;

@@ -255,5 +255,8 @@ describe('file kinds ignore letter case', () => {
     ['prototype/Home.TSX', 'code'],
     ['Dockerfile', 'leaf'],
     ['PACKAGE.JSON', 'manifest'],
+    ['.codex/rules/ape.rules', 'leaf'],
+    ['.CODEX/Rules/Other.rules', 'leaf'],
+    ['rules/ape.rules', 'blocked'],
   ])('%s is %s', (path, kind) => expect(fileKind(path)).toBe(kind));
 });

@@ -37,7 +37,13 @@ const decide: readonly OneDecision[] = [
   },
   { kind: 'question', id: 'q-1', question: 'Phones, or the web first?', recommend: 'Both' },
   { kind: 'choice', id: 'c-0', choice: 'A teal brand, since your buyers asked for a calm look' },
-  { kind: 'choice', id: 'c-1', choice: 'Email sign-in codes, so nobody keeps a password' },
+  {
+    kind: 'choice',
+    id: 'c-1',
+    choice: 'Email sign-in codes, so nobody keeps a password',
+    context:
+      'Nobody has a password to forget or leak. Change it if your buyers share one inbox: each person would then need a password.',
+  },
 ];
 const answered = {
   'q-0': { text: 'The team owner' },
@@ -75,6 +81,19 @@ const states: Record<string, (t: (key: string) => string) => ReactNode> = {
         items={decide}
         answers={answered}
         start={3}
+        onAnswer={() => {}}
+        onSend={() => {}}
+      />
+    </TurnCard>
+  ),
+  // A choice with no line on why: the card says what Keep and Change do.
+  choiceBare: () => (
+    <TurnCard n={1} total={3}>
+      <DecideTurn
+        agent={agent}
+        items={decide}
+        answers={{}}
+        start={2}
         onAnswer={() => {}}
         onSend={() => {}}
       />

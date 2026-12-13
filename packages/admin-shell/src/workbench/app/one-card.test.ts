@@ -51,7 +51,17 @@ const review = (answers: (undefined | 'taken' | 'left')[]): FreshReview => ({
 });
 
 const key = 'turn-1@2026-12-01T12:00:00.000Z';
-const chosen = { items: ['Teal, for a calm look', 'Email sign-in'], at, turn: 'turn-1' };
+const chosen = {
+  items: [
+    {
+      choice: 'Teal, for a calm look',
+      context: 'Your buyers asked for calm. Change it for a bolder look.',
+    },
+    { choice: 'Email sign-in' },
+  ],
+  at,
+  turn: 'turn-1',
+};
 
 describe('what the step’s card asks, in order', () => {
   it('asks the questions and the choices as one list, then the second look, then the step', () => {
@@ -66,11 +76,20 @@ describe('what the step’s card asks, in order', () => {
       items: [
         { kind: 'question', id: `ask:${key}:0`, question: 'Who pays?', recommend: 'The team' },
         { kind: 'question', id: `ask:${key}:1`, question: 'Which phone?' },
-        { kind: 'choice', id: `chose:${key}:0`, choice: 'Teal, for a calm look' },
+        {
+          kind: 'choice',
+          id: `chose:${key}:0`,
+          choice: 'Teal, for a calm look',
+          context: 'Your buyers asked for calm. Change it for a bolder look.',
+        },
         { kind: 'choice', id: `chose:${key}:1`, choice: 'Email sign-in' },
       ],
       answers: {},
     });
+    // A choice without a line on why carries none.
+    const [decide] = items;
+    if (decide?.kind !== 'decide') throw new Error('The card asks no decisions.');
+    expect(decide.items[3]).not.toHaveProperty('context');
     // A finding already answered on the server is not asked again.
     expect(items[1]).toMatchObject({ findings: [{ id: 'f-0', text: 'Finding 0' }] });
   });

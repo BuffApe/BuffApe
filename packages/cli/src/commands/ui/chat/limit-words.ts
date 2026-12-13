@@ -60,11 +60,19 @@ export function wordsLimit(
     sub === 'subtree' && subcommand(words, words.indexOf('subtree', git) + 1) === 'push';
   if (sub === 'push' || sub === 'send-pack' || subtreePush)
     return { decision: 'deny', kind: 'push' };
-  const ape = names.indexOf('ape');
+  const ape = names.findIndex(
+    (name, i) => name === 'ape' || /^@buffcore\/cli(?:@|$)/i.test(words[i] ?? ''),
+  );
   if (ape >= 0) {
     const next = subcommand(words, ape + 1);
-    const server = next === 'server' && subcommand(words, words.indexOf('server', ape) + 1);
+    const after = (word: string) => subcommand(words, words.indexOf(word, ape) + 1);
+    const server = next === 'server' && after('server');
     if (next === 'deploy' || server === 'deploy') return { decision: 'deny', kind: 'deploy' };
+    // The person's own yes, given in the studio: `ape usage off` stays the agent's to run.
+    if (next === 'letter' || (next === 'usage' && after('usage') === 'on'))
+      return { decision: 'deny', kind: 'consent' };
+    if (next === 'report' && after('report') === 'send')
+      return { decision: 'deny', kind: 'consent' };
   }
   const published = publishLimit(checked);
   if (published) return { decision: 'deny', kind: published };

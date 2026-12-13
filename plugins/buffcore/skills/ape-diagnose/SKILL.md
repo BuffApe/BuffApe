@@ -11,6 +11,7 @@ A gated loop: each gate ends with something you can check, and the next starts o
 
 - From the running product: the `ape mcp` tool `recent_errors` lists the recent error groups (scrubbed), each with its id, where it happened, how often, since when and its latest stack. Pick the group the report points at.
 - Once you know which group it is, `change_from_error` with that `group` (or `pnpm ape change new --from-error <group>`) writes the `fix` change file in `plan/changes/`; build the fix on that change's branch (`ape-plan-change`). A second ask for the same group returns the same file.
+- When the cause is in BuffCore itself (an `ape` command or an `@buffcore` package), not the product's code: offer a problem report as `ape-community` says.
 
 ## The gates
 

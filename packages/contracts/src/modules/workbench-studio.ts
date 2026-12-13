@@ -147,5 +147,5 @@ export const studioStateSchema = z.object({
 });
 export type ReleaseFact = z.infer<typeof releaseFactSchema>;
 export type StudioState = z.infer<typeof studioStateSchema>;
-/** `neverAsk` is kept only with `auto`; absent keeps the saved choice, any other level clears it. */
+/** `neverAsk` holds at every level; absent keeps the saved choice (on unless saved as `false`). */
 export const levelBody = z.object({ level: z.enum(LEVELS), neverAsk: z.boolean().optional() });

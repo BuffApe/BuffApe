@@ -5,6 +5,7 @@ import { availableParallelism } from 'node:os';
 import { join, relative } from 'node:path';
 import { createI18n, matchLocale } from '@buffcore/i18n';
 import { developmentOnly, loadEnv } from '../project.ts';
+import { track } from '../usage.ts';
 import { readGrants } from './extension/grants.ts';
 import { declaredPlaces, placesMissing } from './extension/places-approval.ts';
 import { isLinked, repoRoot } from './link.ts';
@@ -73,11 +74,8 @@ function turboConcurrency(value: string | undefined): number {
   return Number.isFinite(count) && count > 0 ? Math.max(1, Math.floor(count)) : Infinity;
 }
 
-/**
- * Each step runs as the product's own commands, so the migrations and tests are the new release's
- * (this process still holds the old one). The lockfile changes with the versions, so the install
- * may not be frozen, as CI's would be.
- */
+/** Each step runs the product's own commands, so migrations and tests are the new release's (this
+ * process holds the old one); the lockfile changes with the versions, so the install isn't frozen. */
 function upgradeShellSteps(json = false): UpgradeSteps {
   const run = (root: string, command: string, env?: NodeJS.ProcessEnv) =>
     spawnSync(command, {
@@ -264,6 +262,7 @@ export async function runUpgrade(root: string, target: string, steps: UpgradeSte
     log(upgradeT(places.waiting ? 'upgrade.placesWaiting' : 'upgrade.placesChecked', places));
   if (message) log(message);
   const ok = places?.waiting === 0 && (await migrateAndTest(root, steps));
+  track('upgrade_finished', { from, to, ok });
   if (json) console.log(JSON.stringify({ ok, from, to, places, message }));
   else if (ok)
     log(

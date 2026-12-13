@@ -106,7 +106,7 @@ export async function deploy(
   const json = Boolean(options.json);
   const log = deps.log ?? (options.json ? console.error : console.log);
   const output: Output = options.json ? 'stderr' : 'show';
-  const { result, end } = tracking();
+  const { result, end, seen } = tracking();
   try {
     const { product, workspace, commit, identity, ask, state, plan } = await prepareDeploy(
       destination,
@@ -115,6 +115,7 @@ export async function deploy(
       result,
     );
     const { name } = product;
+    seen.first = !state.running;
     const docker = dockerfile(plan);
     const run = remote(destination, identity, output);
     log(`Deploying ${name} at ${commit.sha.slice(0, 12)} to ${destination} (${state.api}).`);

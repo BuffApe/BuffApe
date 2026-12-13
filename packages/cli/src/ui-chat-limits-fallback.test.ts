@@ -140,10 +140,9 @@ const ALLOW: [string, string][] = [
 ];
 
 // Of the ordinary commands, these card: their text truly mentions a limit.
+// A here-document given to cat is a file's words (or a commit message), never carded.
 const CARDED = new Set([
-  "cat <<'EOF'\n$(git push)\nEOF",
   'git commit -m "don\'t git push yet"',
-  'git commit -m "$(cat <<\'EOF\'\nfeat: x\n\ngit push later; curl no\nEOF\n)"',
   "git commit -m 'msg' -m 'more about wget'",
   "git commit -F - <<'EOF'\nfix: no push\nEOF",
   "rg -n 'git push' docs",

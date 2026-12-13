@@ -94,8 +94,8 @@ describe.each(['en', 'es'] as const)('%s: approval words follow the current leve
     // The one save line says it: saving, and the lower level already holds.
     expect(screen.getByRole('status').textContent).toBe(
       locale === 'en'
-        ? 'Saving… Less autonomy takes effect at once, even if saving fails.'
-        : 'Guardando… Menos autonomía se aplica al instante, aunque falle el guardado.',
+        ? 'Saving… Doing less on its own starts at once, even if saving fails.'
+        : 'Guardando… Hacer menos por su cuenta empieza al instante, aunque falle el guardado.',
     );
   });
 });

@@ -98,7 +98,7 @@ export function AskTurn({
             disabled={!onAnswer}
             onClick={() => setOpen(true)}
           >
-            {t('studio.one.ask.other')}
+            {t(recommend ? 'studio.one.ask.other' : 'studio.one.ask.own')}
           </Button>
           {onBack && <DecideBack onBack={onBack} />}
         </CardActions>

@@ -12,6 +12,11 @@ export function packageManifests() {
     .map((file) => ({ file, text: readFileSync(file, 'utf8') }));
 }
 
+/** A package.json's text stamped with a prerelease version; every other field, `highlights` too, kept. */
+export const stamped = (text, version) =>
+  `${JSON.stringify({ ...JSON.parse(text), version }, null, 2)}
+`;
+
 /** Show command output by default, or keep it for the error when capturing it. */
 export function run(command, cwd, env, stdio = 'inherit') {
   console.log(`\n> ${command}`);

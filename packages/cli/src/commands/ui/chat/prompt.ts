@@ -46,6 +46,8 @@ export interface TurnOptions extends AgentOverrides {
   guard?: TurnGuard;
   /** The level in effect, read once per launch: OpenCode's Autopilot approves its own asks. */
   level?: Level;
+  /** Never ask (Skip permission prompts), read with the level: OpenCode approves its own asks. */
+  neverAsk?: boolean;
 }
 
 export interface ChatAdapter {
@@ -96,7 +98,8 @@ export function buildArgs(id: AgentId, options: TurnOptions): string[] {
       ? []
       : images.flatMap(({ path }) => [turn.images as string, path]);
   const args = [...(session ? [...turn.resume, safeSession(session)] : turn.start)];
-  if (id === 'opencode' && (contained || options.level === 'auto')) args.push('--auto');
+  if (id === 'opencode' && (contained || options.level === 'auto' || options.neverAsk))
+    args.push('--auto');
   if (id === 'codex' && options.root && codexSettingsChanged(options.root, folder))
     throw chatError('chat.codexSettings');
   if (id === 'codex')
@@ -205,18 +208,19 @@ export function composePrompt(
   const skill =
     chat.page === 'prototype' && chat.work === 'design' ? 'ape-prototype' : skills[chat.work];
   const current = effectiveLevel(product);
-  // Autopilot's planning has no command list: its edits stay in plan/ by the studio's save.
-  const listed = isPlanning(chat.work) && current !== 'auto';
+  const never = effectiveNeverAsk(product);
+  // Planning on Autopilot or with Never ask has no command list: its edits stay in plan/ by the
+  // studio's save.
+  const listed = isPlanning(chat.work) && current !== 'auto' && !never;
   const planning = isPlanning(chat.work)
     ? `${t(listed ? 'chat.planningCommands' : 'chat.planningAutopilot')}\n${t('chat.planningQuestions')}\n`
     : '';
   const sources =
     isPlanning(chat.work) && readsSourcesFirst(product) ? `${t('chat.planningSources')}\n` : '';
-  // Autopilot has no list to pause on; the limits hold at every level.
-  const pauses = current === 'auto' ? '' : `${t('chat.asks')}\n`;
-  // With Never ask on Autopilot nothing waits for the person (never-ask.ts).
-  const limits =
-    current === 'auto' && effectiveNeverAsk(product) ? 'chat.limitsNeverAsk' : 'chat.limits';
+  // Autopilot and Never ask have no list to pause on; the limits hold at every level.
+  const pauses = current === 'auto' || never ? '' : `${t('chat.asks')}\n`;
+  // With Never ask nothing waits for the person (never-ask.ts).
+  const limits = never ? 'chat.limitsNeverAsk' : 'chat.limits';
   const asks = chat.agent === 'claude' && !listed ? `${pauses}${t(limits)}\n` : '';
   const packages =
     chat.agent === 'claude' || chat.agent === 'codex' ? linkedPackages(product) : undefined;

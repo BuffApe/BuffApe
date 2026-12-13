@@ -14,6 +14,9 @@ import { Sheet } from '../../../components/Sheet.tsx';
 import { Switch } from '../../../components/Switch.tsx';
 import { captionText } from '../../../components/styles.ts';
 import { LevelChoiceContext } from '../../app/level-choice.tsx';
+import { UsageRow } from '../community/UsageRow.tsx';
+import { VersionCheckRow } from '../community/VersionCheckRow.tsx';
+import { useVersion } from '../community/VersionProvider.tsx';
 import type { Level, StudioPage, StudioProduct } from '../types.ts';
 import { useMachine } from './machine.ts';
 import { COMPUTER } from './PlaceList.tsx';
@@ -97,6 +100,7 @@ export function SettingsSheet({
   const never = useContext(LevelChoiceContext)?.neverAsk;
   const computer = places ? COMPUTER.filter(({ id }) => places.includes(id)) : COMPUTER;
   const [chime, setChime] = useStoredFlag('chime', true);
+  const versions = useVersion()?.answer;
   return (
     <Sheet title={t('studio.frame.settings')} onClose={onClose}>
       <div style={{ display: 'grid', gap: 'var(--space-4)' }}>
@@ -140,6 +144,12 @@ export function SettingsSheet({
             <span>{t('studio.frame.chime.help')}</span>
           </p>
         </Section>
+        {versions && (
+          <Section title={t('studio.version.section')}>
+            <VersionCheckRow note={note} />
+          </Section>
+        )}
+        <UsageRow />
         {computer.length > 0 && (
           <Section title={machine.name}>
             {computer.map(({ id, icon }) => (

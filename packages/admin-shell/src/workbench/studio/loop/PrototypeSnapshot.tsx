@@ -10,6 +10,8 @@ import {
   snapshotMatches,
   snapshotReadFailure,
 } from '../../app/prototype-snapshot.ts';
+import { ReportThis } from '../community/ReportThis.tsx';
+import { useErrorShown } from '../community/usage-api.ts';
 import { CritiqueNote } from './CritiqueNote.tsx';
 import { RecordFeedback } from './RecordFeedback.tsx';
 import { SnapshotProblems } from './SnapshotProblems.tsx';
@@ -48,6 +50,7 @@ export interface PrototypeSnapshotProps {
 export function PrototypeSnapshot(props: PrototypeSnapshotProps) {
   const { reply, pending, record, onSave, onStart, onStop, onRecord } = props;
   const t = useT();
+  useErrorShown(reply?.status === 'failed' && 'prototype', 'check_failed');
   const running = pending || reply?.status === 'running';
   const sourceMissing = !reply;
   const ready = snapshotMatches(reply);
@@ -153,6 +156,7 @@ export function PrototypeSnapshot(props: PrototypeSnapshotProps) {
           </section>
         )}
         {reply?.status === 'failed' && <SnapshotProblems reply={reply} />}
+        {reply?.status === 'failed' && <ReportThis area="prototype" code="check_failed" />}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-3)' }}>
           <Button
             size="lg"

@@ -141,7 +141,9 @@ it('asks which surface comes first on Structure and sends the answer', async () 
       <StudioPages state={state} page="structure" actions={studioActions(post)} />
     </LoopLocale>,
   );
-  const group = screen.getByRole('group', { name: 'Which surface comes first?' });
+  const group = screen.getByRole('group', {
+    name: 'Which screen size comes first: a computer or a phone?',
+  });
   expect(within(group).getByRole('radio', { name: /Desktop/ })).toHaveProperty('checked', true);
   fireEvent.click(within(group).getByRole('radio', { name: /Phone/ }));
   await waitFor(() =>

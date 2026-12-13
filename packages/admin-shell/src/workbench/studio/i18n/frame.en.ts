@@ -266,22 +266,28 @@ export default {
   'studio.frame.ask.refusedTold': '{agent} was told:',
   'studio.frame.ask.refusedWhy': '`{parts}` isn’t allowed here.',
   'studio.frame.ask.refusedNext': 'It goes on without it.',
-  'studio.frame.limit.title': 'This can’t be allowed here',
-  'studio.frame.limit.kind.secrets': 'Reading a folder of sign-ins or keys',
-  'studio.frame.limit.kind.settings': 'Production settings',
-  'studio.frame.limit.kind.deploy': 'Deploying',
-  'studio.frame.limit.kind.push': 'Pushing with git',
-  'studio.frame.limit.kind.publish': 'Publishing a package',
-  'studio.frame.limit.kind.release': 'Publishing a release',
-  'studio.frame.limit.kind.approval': 'Writing an approval record',
-  'studio.frame.limit.kind.commit': 'Committing from a design step on Autopilot',
+  'studio.frame.limit.title': 'The agent was stopped',
+  'studio.frame.limit.kind.secrets': 'Reading your passwords or keys: never allowed.',
+  'studio.frame.limit.kind.settings': 'Changing your live app’s settings: only you do that.',
+  'studio.frame.limit.kind.deploy':
+    'Putting your app live: only you do that, from the Release step.',
+  'studio.frame.limit.kind.push':
+    'Sending your code somewhere else (git push): the studio does this for you.',
+  'studio.frame.limit.kind.publish':
+    'Publishing a package for others to install: only you do that, from your own terminal.',
+  'studio.frame.limit.kind.release':
+    'Publishing a release: only you do that, from your own terminal.',
+  'studio.frame.limit.kind.approval':
+    'Approving a design: only you do that, with the Approve button when the studio asks.',
+  'studio.frame.limit.kind.commit':
+    'Saving a design step by itself: on Autopilot the studio saves it for you.',
   'studio.frame.limit.next':
-    'Only a person does this. Nothing was run: copy the command and run it in your own terminal when you’re ready.',
+    'Nothing was run. The agent carries on with its work, so you don’t need to do anything.',
   'studio.frame.limit.copy': 'Copy the command',
   'studio.frame.limit.copied': 'Command copied.',
   'studio.frame.limit.copyFailed': 'Couldn’t copy. Select the command and copy it.',
   'studio.frame.limit.long':
     'This command was shortened in the chat, so it can’t be copied whole from here.',
   'studio.frame.limit.list':
-    'Never allowed at any level: folders of sign-ins or keys, production settings, deploys, git push, publishing a package or a release, writing an approval record. On Autopilot, a design step makes no commit.',
+    'Your agent may never read your passwords or keys, change your live app’s settings, put your app live, send your code somewhere else, publish a package or a release, or approve a design for you. On Autopilot it also never saves a design step by itself.',
 };

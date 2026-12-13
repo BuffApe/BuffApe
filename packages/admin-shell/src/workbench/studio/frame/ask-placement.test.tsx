@@ -41,7 +41,7 @@ describe('Skip permission prompts in the level choices', () => {
       </LoopLocale>,
     );
 
-  it('is its own row under the four levels while Autopilot is chosen, its warning only once on', () => {
+  it('is its own row under the four levels on Autopilot, its warning only once on', () => {
     choices({ proposed: 'auto', status: 'saved', onNeverAsk: vi.fn() });
     const levels = screen.getByRole('group', { name: 'Development level' });
     const row = document.querySelector('[data-never-ask]') as HTMLElement;
@@ -57,14 +57,24 @@ describe('Skip permission prompts in the level choices', () => {
     ).toBeTruthy();
   });
 
-  it('is not there under any other level', () => {
+  it('is its own row under every other level too, on or off, and its press reaches the store', () => {
     for (const proposed of ['guide', 'review', 'lead'] as const) {
-      choices({ proposed, status: 'saved', onNeverAsk: vi.fn() });
-      expect(screen.queryByRole('switch')).toBeNull();
-      expect(document.querySelector('[data-never-ask]')).toBeNull();
+      const onNeverAsk = vi.fn();
+      choices({ proposed, status: 'saved', neverAsk: true, onNeverAsk });
+      const row = document.querySelector('[data-never-ask]') as HTMLElement;
+      expect(row.getAttribute('data-never-ask')).toBe('on');
+      const toggle = within(row).getByRole('switch', { name: 'Skip permission prompts' });
+      expect(toggle.getAttribute('aria-checked')).toBe('true');
+      expect(screen.getByText(/won’t stop for your OK/)).toBeTruthy();
       expect(
         within(screen.getByRole('group', { name: 'Development level' })).getAllByRole('button'),
       ).toHaveLength(4);
+      fireEvent.click(toggle);
+      expect(onNeverAsk).toHaveBeenCalledWith(false);
+      cleanup();
+      choices({ proposed, status: 'saved', onNeverAsk: vi.fn() });
+      expect(document.querySelector('[data-never-ask="off"]')).toBeTruthy();
+      expect(screen.queryByText(/won’t stop for your OK/)).toBeNull();
       cleanup();
     }
   });

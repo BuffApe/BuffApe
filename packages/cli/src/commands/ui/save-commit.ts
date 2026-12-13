@@ -68,7 +68,7 @@ async function workingChanged(git: Git, index: string, files: readonly string[])
 async function levelAt(git: Git, ref: string, path: string) {
   try {
     const file = parseCommittedAgents(await git(['show', `${ref}:./${path}`]));
-    return file.neverAsk ? `${file.level}+neverAsk` : file.level;
+    return file.neverAsk === false ? file.level : `${file.level}+neverAsk`;
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ETIMEDOUT') throw error;
     return undefined;
@@ -96,6 +96,8 @@ export async function commitFiles(
     if (control && files.includes(levelFile)) {
       const proposed = await levelAt(git, staged.tree, levelFile);
       const main = await mainCommit(root, (_cwd, args) => git(args)).catch(absentRef);
+      // An absent, unreadable or damaged main grants what it does in effect: You drive, with Skip
+      // permission prompts off (it needs main's file, agents-file.ts).
       const committed = (main && (await levelAt(git, main, levelFile))) || 'guide';
       if (!proposed || proposed !== committed) {
         const refusal = levelElsewhere(control);

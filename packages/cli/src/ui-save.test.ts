@@ -169,10 +169,15 @@ describe('saving a studio step', () => {
     git(f.root, 'update-ref', '-d', 'refs/heads/main');
     expect(git(f.root, 'show', 'refs/heads/main:./plan/agents.md')).toContain('level: auto');
     git(f.root, 'read-tree', '--empty');
+    // Without main's file Skip permission prompts is off in effect: a save that turns it on (a file
+    // that never names it) is refused, and an unchanged one says so.
+    const control = { control: { source: 'host' as const, where: 'Fixture host' } };
     f.write('plan/agents.md', policy.replace('level: auto', 'level: guide'));
-    const result = await studioSave(f.root, { step: 'level' }, undefined, undefined, {
-      control: { source: 'host', where: 'Fixture host' },
-    });
+    expect(
+      await studioSave(f.root, { step: 'level' }, undefined, undefined, control),
+    ).toMatchObject({ ok: false });
+    f.write('plan/agents.md', policy.replace('level: auto', 'level: guide\nneverAsk: false'));
+    const result = await studioSave(f.root, { step: 'level' }, undefined, undefined, control);
     expect(result).toMatchObject({ ok: true, commit: expect.any(String) });
     expect(git(f.root, 'show', 'HEAD:plan/agents.md')).toContain('level: guide');
   });

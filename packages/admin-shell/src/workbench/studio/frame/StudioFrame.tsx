@@ -4,6 +4,7 @@
 import { type ReactNode, useEffect, useState } from 'react';
 import { StudioLook } from '../../../components/look.ts';
 import { usePlaces } from '../../app/places.ts';
+import { VersionBanner } from '../community/VersionBanner.tsx';
 import type { FrameLayout, StudioFrameProps, StudioPage } from '../types.ts';
 import { AgentPanel } from './AgentPanel.tsx';
 import { PrototypeFrameNarrow, StudioPaneContext, useLayout } from './layout.ts';
@@ -198,10 +199,18 @@ function PageColumn({ children, contained }: { children: ReactNode; contained?: 
 /** The optional strip shares the top row, keeping the page's remaining height. */
 function TopStrip({ children }: { children: ReactNode }) {
   const host = usePlaces();
-  if (!host?.parts?.['top.below']?.length) return children;
+  if (!host?.parts?.['top.below']?.length) {
+    return (
+      <>
+        {children}
+        <VersionBanner />
+      </>
+    );
+  }
   return (
     <div>
       {children}
+      <VersionBanner />
       <Place id="top.below" />
     </div>
   );

@@ -114,7 +114,8 @@ it('a planning step asks in its own card instead of the banner', async () => {
   try {
     const card = await screen.findByRole('region', { name: 'Your turn' });
     expect(within(card).getByRole('heading', { name: question })).toBeTruthy();
-    expect(within(card).getByRole('button', { name: 'Answer differently' })).toBeTruthy();
+    // With no recommendation, the person writes their own answer.
+    expect(within(card).getByRole('button', { name: 'Write your answer' })).toBeTruthy();
     expect(banner()).toBeNull();
   } finally {
     ui.unmount();

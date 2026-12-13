@@ -17,7 +17,7 @@ import {
 import { createI18n, matchLocale } from '@buffcore/i18n';
 import { en } from './ask-person.en.ts';
 import { es } from './ask-person.es.ts';
-import { ownLines, PLACEHOLDER, plainLines } from './own-lines.ts';
+import { CONTEXT_SPLIT, ownLines, PLACEHOLDER, plainLines, splitContext } from './own-lines.ts';
 
 const words = createI18n({ catalogs: [{ en, es }] });
 export const askText = (key: string, values?: Record<string, unknown>) =>
@@ -39,18 +39,16 @@ const CONTEXT = '<why it matters>';
 const RECOMMEND = '<recommended answer>';
 /** A question, ` // ` and why it matters, then ` => ` and a recommendation, each within its bound. */
 const LONGEST = 1000;
-/** The context's separator: two slashes with a space on each side, which a link never has. */
-const CONTEXT_SPLIT = ' // ';
-const CONTEXT_AT = /(?:^|\s)\/\/(?:\s|$)/;
 const RECOMMENDED = /^(.*\S)\s+=>(?:\s+(.*))?$/;
 
 export function askInstructions(launchId: string): string {
   const line = `ape-ask: turn=${PLACEHOLDER} ${QUESTION}${CONTEXT_SPLIT}${CONTEXT} => ${RECOMMEND}`;
-  return `${askText('ask.instructions', { line })}\n${askText('ask.launchId', { id: launchId, placeholder: PLACEHOLDER })}\n`;
+  // Every question and choice is written for a person who is not technical (`ask.plain`).
+  return `${askText('ask.instructions', { line })}\n${askText('ask.plain')}\n${askText('ask.launchId', { id: launchId, placeholder: PLACEHOLDER })}\n`;
 }
 
 /** A part of the line, unless it is empty, too long or the instructions' own words. */
-function part(words: string | undefined, longest: number, own: string) {
+export function part(words: string | undefined, longest: number, own: string) {
   const trimmed = words?.trim();
   return trimmed && trimmed.length <= longest && trimmed !== own ? trimmed : undefined;
 }
@@ -61,11 +59,9 @@ function part(words: string | undefined, longest: number, own: string) {
  */
 function question(words: string): AskedQuestion | undefined {
   const split = RECOMMENDED.exec(words);
-  const before = split?.[1] ?? words;
-  const cut = CONTEXT_AT.exec(before);
-  const asked = (cut ? before.slice(0, cut.index) : before).trim();
+  const [asked, after] = splitContext(split?.[1] ?? words);
   if (!asked || asked.length > QUESTION_LENGTH || asked === QUESTION) return;
-  const context = cut && part(before.slice(cut.index + cut[0].length), CONTEXT_LENGTH, CONTEXT);
+  const context = part(after, CONTEXT_LENGTH, CONTEXT);
   const recommend = part(split?.[2], RECOMMEND_LENGTH, RECOMMEND);
   return {
     question: asked,

@@ -4,6 +4,10 @@ import { workbenchApprovalSpanish } from '@buffcore/contracts/workbench';
 import type { Messages } from '@buffcore/i18n';
 import workbench from '../../../i18n/es.json' with { type: 'json' };
 import activity from '../activity.es.json' with { type: 'json' };
+import heart from '../community-heart.es.json' with { type: 'json' };
+import communityReport from '../community-report.es.json' with { type: 'json' };
+import communityUsage from '../community-usage.es.json' with { type: 'json' };
+import communityVersion from '../community-version.es.json' with { type: 'json' };
 import comp from '../comp.es.ts';
 import content from '../content.es.json' with { type: 'json' };
 import drawn from '../drawn.es.json' with { type: 'json' };
@@ -30,6 +34,7 @@ const spanish: Messages = {
   ...workbenchApprovalSpanish,
   ...structure,
   ...comp,
+  ...communityVersion,
   ...content,
   ...prototype,
   ...simple,
@@ -49,5 +54,8 @@ const spanish: Messages = {
   ...snapshot,
   ...work,
   ...workspace,
+  ...heart,
+  ...communityUsage,
+  ...communityReport,
 };
 export default spanish;

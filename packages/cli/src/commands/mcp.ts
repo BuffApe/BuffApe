@@ -3,8 +3,10 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 import { developmentOnly, findRoot, loadProject } from '../project.ts';
+import { reportApi } from '../report/index.ts';
 import { BUFFCORE_RELEASE } from '../version.ts';
 import { changeFromError } from './change-from-error.ts';
+import { inventoryCue } from './community-cue.ts';
 import { inventory, locate } from './inventory.ts';
 import { repoRootOf } from './inventory-files.ts';
 import { en } from './mcp.en.ts';
@@ -12,7 +14,10 @@ import { es } from './mcp.es.ts';
 import { apeJson, COMMAND_TOOLS } from './mcp-commands.ts';
 import { lazyDatabase } from './mcp-database.ts';
 import { searchDocs } from './mcp-docs.ts';
+import { reportTools } from './mcp-report.ts';
 import { runTests } from './mcp-tests.ts';
+import { trackTools } from './mcp-usage.ts';
+import { updateNotice, withUpdateNotice } from './update-notice.ts';
 
 const messages = createI18n({ catalogs: [{ en, es }] });
 
@@ -34,6 +39,8 @@ export const MCP_TOOLS = [
   'change_from_error',
   'run_tests',
   'search_docs',
+  'report_draft',
+  'report_send',
   ...Object.keys(COMMAND_TOOLS),
 ];
 
@@ -49,10 +56,15 @@ export async function mcp(): Promise<void> {
   const { env, composition } = await loadProject(root);
   developmentOnly(env, 'mcp');
   const db = lazyDatabase(env.DATABASE_URL);
+  // A newer BuffCore: the inventory carries the line as `updateNotice`, for the agent to pass on.
+  const notice = updateNotice(root).catch(() => null);
   const server = new McpServer({
     name: `ape-${composition.product.name}`,
     version: BUFFCORE_RELEASE,
   });
+  trackTools(server);
+  // The community cue, once per run, only when the app starts.
+  const cue = inventoryCue();
 
   server.registerTool(
     'app_inventory',
@@ -61,7 +73,8 @@ export async function mcp(): Promise<void> {
         'The app inventory (`ape manifest --json`): product, features on, modules with their routes, events, AI purposes, tables, jobs, hooks, contributions, kinds, switches, settings, roles, seeds and manifest file; the roles; the app and admin screens with their files; what the start check skipped, and why the app would not start when it would not.',
       annotations: { readOnlyHint: true },
     },
-    async () => text(inventory(composition, await locate(root))),
+    async () =>
+      text(cue(withUpdateNotice(inventory(composition, await locate(root)), await notice))),
   );
 
   server.registerTool(
@@ -161,6 +174,8 @@ export async function mcp(): Promise<void> {
     },
     async ({ query }) => text(await searchDocs(root, query)),
   );
+
+  reportTools(server, root, reportApi);
 
   for (const [name, tool] of Object.entries(COMMAND_TOOLS)) {
     server.registerTool(
