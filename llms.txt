@@ -35,6 +35,7 @@ Without these flags and a terminal, the commands exit 2 rather than wait for an 
 - [Data model](docs/DATA_MODEL.md)
 - [Dependencies](docs/DEPENDENCIES.md)
 - [Events and analytics](docs/EVENTS_ANALYTICS.md)
+- [The usage events](docs/EVENTS_LIST.md)
 - [Extensions](docs/EXTENSIONS.md)
 - [Features: turn on what you use](docs/FEATURES.md)
 - [Bien démarrer](docs/GETTING_STARTED.fr.md)
