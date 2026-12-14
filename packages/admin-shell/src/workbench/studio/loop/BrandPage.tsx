@@ -3,12 +3,13 @@
 import { useT } from '@buffcore/i18n/react';
 import type { ReactNode } from 'react';
 import { Banner } from '../../../components/Banner.tsx';
+import { Disclosure } from '../../../components/Disclosure.tsx';
 import { Page } from '../../../components/Page.tsx';
 import { Panel } from '../../../components/Panel.tsx';
 import { Place } from '../frame/Place.tsx';
 import { AppScene } from '../frame/RealApp.tsx';
 import type { Level } from '../types.ts';
-import { AppIconCard, type AppIconCardProps } from './AppIconCard.tsx';
+import type { AppIconCardProps } from './AppIconCard.tsx';
 import { hasRuleSigners, type RuleSignatures } from './ApprovalSignatures.tsx';
 import { BrandActions } from './BrandActions.tsx';
 import { type BrandApproval, BrandApprovalCard } from './BrandApproval.tsx';
@@ -16,7 +17,7 @@ import { ColorPanel, ShapeAndVoice, Three } from './BrandDirections.tsx';
 import { ControlReason } from './ControlReason.tsx';
 import { DesignLevel } from './DesignLevel.tsx';
 import { ChoiceCard, Peek, TwoColumns } from './parts.tsx';
-import { type StepDraft, StepNotes } from './SaveStep.tsx';
+import { type StepDraft, StepNotes, WritingNote } from './SaveStep.tsx';
 import type { Direction, LoopSample } from './types.ts';
 import type { DesignResult } from './useDesignApproval.ts';
 
@@ -107,6 +108,8 @@ export interface BrandPageProps {
   level: Level | null;
   /** The direction the person picked, and refined; none shows the three. */
   picked?: string;
+  /** With the three showing: the look the product already uses, marked on its card. */
+  inUse?: string;
   onPick?: (id?: string) => void;
   onChoose?: (label: string) => void;
   onApprove?: (direction: string) => void;
@@ -121,8 +124,6 @@ export interface BrandPageProps {
   approvalResult?: DesignResult;
   onJourneys?: (label: string) => void;
   draft?: StepDraft;
-  /** The app icon card; unset draws none. */
-  icon?: AppIconCardProps;
   /** The looks of the product's own: their heading, what shows above them, and whether they show yet. */
   looks?: { title: string; sub: ReactNode; above?: ReactNode; hidden?: boolean };
 }
@@ -147,12 +148,22 @@ export function BrandPage(props: BrandPageProps) {
       actions={<BrandActions {...props} d={d} />}
     >
       <Place id="tabs:brand" />
-      <DesignLevel
-        level={level ?? undefined}
-        needsRight={!!props.needsRight}
-        named={hasRuleSigners(props.signatures)}
-      />
-      {props.draft && <StepNotes draft={props.draft} agent={sample.product.agent.name} />}
+      {props.draft?.writing && <WritingNote agent={sample.product.agent.name} />}
+      {props.draft?.error && <Banner tone="error">{props.draft.error}</Banner>}
+      {/* Who approves and the files Approve saves: there for anyone who looks, closed by default. */}
+      <Disclosure summary={t('studio.frame.details')}>
+        <DesignLevel
+          level={level ?? undefined}
+          needsRight={!!props.needsRight}
+          named={hasRuleSigners(props.signatures)}
+        />
+        {props.draft && (
+          <StepNotes
+            draft={{ ...props.draft, writing: false, error: undefined }}
+            agent={sample.product.agent.name}
+          />
+        )}
+      </Disclosure>
       {props.approval && (
         <BrandApprovalCard approval={props.approval} onChange={props.onChangeChoice} />
       )}
@@ -173,10 +184,9 @@ export function BrandPage(props: BrandPageProps) {
       ) : (
         <>
           {props.looks?.above}
-          {!props.looks?.hidden && <Three sample={sample} onPick={onPick} />}
+          {!props.looks?.hidden && <Three sample={sample} onPick={onPick} inUse={props.inUse} />}
         </>
       )}
-      {props.icon && <AppIconCard {...props.icon} />}
       <Place id="approve:brand" />
     </Page>
   );

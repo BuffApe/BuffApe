@@ -8,7 +8,7 @@ vi.setConfig({ testTimeout: 30_000 });
 afterEach(clearHostSaves);
 
 it.each(['brief', 'plan', 'journeys'] as const)(
-  '%s previews all 47 paths, defaults to its artifacts and commits only the reviewed selection',
+  '%s previews all 49 paths, defaults to every planning file and commits only the reviewed selection',
   async (step) => {
     const f = await hostSaveFixture();
     const changes = Array.from({ length: 43 }, (_, i) => `plan/changes/C-${i + 1}.md`);
@@ -18,17 +18,16 @@ it.each(['brief', 'plan', 'journeys'] as const)(
       'plan/journeys.md',
       ...changes,
       'friction.md',
+      // Planning files no single step owns: one chat writes across steps, so none is left behind.
+      'plan/friction.md',
+      'plan/requests/sign-in.md',
     ].sort();
     for (const file of files) f.put(file, `Person edited ${file}`);
     const head = f.head();
     const first = await f.call('/api/save', { step });
     expect(first.body.candidates).toEqual(files);
-    const own =
-      step === 'brief'
-        ? ['plan/brief.md']
-        : step === 'journeys'
-          ? ['plan/journeys.md']
-          : [...changes, 'plan/roadmap.md'].sort();
+    // Every changed planning file, whichever planning step saves; never one outside plan/.
+    const own = files.filter((file) => file.startsWith('plan/'));
     expect(first.body).toMatchObject({ ok: false, preview: own, fingerprint: expect.any(String) });
     expect(f.head()).toBe(head);
     const selected = own.slice(0, 1);
@@ -84,7 +83,7 @@ it('lists an old untracked snapshot unticked, includes current snapshots, and le
   expect(git(f.root, 'show', `HEAD:${old}`)).toBe('{}');
 });
 
-it('Brief owns plan/not-this.md: ticked by default in Brief, only offered in other steps', async () => {
+it('plan/not-this.md is ticked by default in every planning step, not only Brief', async () => {
   const f = await hostSaveFixture();
   f.put('plan/brief.md', 'Person edited the brief');
   f.put('plan/not-this.md', '- No advertising');
@@ -92,7 +91,7 @@ it('Brief owns plan/not-this.md: ticked by default in Brief, only offered in oth
   expect(brief.body).toMatchObject({ ok: false, preview: ['plan/brief.md', 'plan/not-this.md'] });
   const roadmap = await f.call('/api/save', { step: 'plan' });
   expect(roadmap.body.candidates).toContain('plan/not-this.md');
-  expect(roadmap.body.preview).not.toContain('plan/not-this.md');
+  expect(roadmap.body.preview).toContain('plan/not-this.md');
 });
 
 it.each(['brief', 'plan', 'journeys', 'structure', 'brand', 'prototype', 'build', 'release'])(

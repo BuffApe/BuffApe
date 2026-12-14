@@ -1,3 +1,4 @@
+import { approvalHolds, approvalSchema } from '@buffcore/contracts/approvals';
 import type { NewChat, StudioState } from '@buffcore/contracts/workbench';
 import type { T } from '@buffcore/i18n';
 import { useT } from '@buffcore/i18n/react';
@@ -7,11 +8,10 @@ import { looksProgress } from '../../app/brand-looks.ts';
 import { newChatFor } from '../../app/chat.ts';
 import { choiceForViewer, missingApproval } from '../../app/choice-person.ts';
 import { brandProps } from '../../app/loop.ts';
-import { useIconUpload } from '../../app/useIcon.ts';
-import type { AppIconCardProps } from './AppIconCard.tsx';
-import { type BrandApproval, BrandChangedCard, brandFrom } from './BrandApproval.tsx';
+import { type BrandApproval, BrandChangedCard, baseName, brandFrom } from './BrandApproval.tsx';
 import { BrandPage, type BrandPageProps, type BrandSample } from './BrandPage.tsx';
 import { looksPage } from './ServedLooks.tsx';
+import { saveDefaults } from './saveDefaults.ts';
 import { useDesignApproval } from './useDesignApproval.ts';
 import { useListOnOpen, usePlanningSave, viewerCanBuild } from './usePlanningSave.ts';
 
@@ -19,29 +19,30 @@ interface Props {
   state: StudioState;
   actions: StudioActions;
   onStep?: (body: NewChat, text: string) => void;
-  iconSrc?: string;
 }
 
 export function ServedBrand(props: Props) {
-  const { state, onStep, actions, iconSrc } = props;
+  const { state, onStep } = props;
   const t = useT();
   const [direction, pickDirection] = useState<string>();
+  // "See all three": the three looks again, with the one in use marked, until one is picked.
+  const [showAll, setShowAll] = useState(false);
   const picked = direction ?? (state.plan?.brandChanged ? state.plan.theme : undefined);
   // The looks of the product's own, when the Brand step made them (or is making them).
   const progress = looksProgress(state);
   const looks = progress && looksPage(state, progress, direction, t, onStep);
   const brand = looks?.brand ?? productBrand(brandProps(state, t, picked), state, t);
   const writing = state.chats?.some((chat) => !chat.change && chat.state === 'running') ?? false;
-  const upload = useIconUpload(viewerCanBuild(state) ? actions.uploadIcon : undefined);
-  const icon: AppIconCardProps | undefined = brand.icon && {
-    ...brand.icon,
-    src: iconSrc,
-    pending: !!state.appIcon && !iconSrc,
-    ...upload,
-    onAskIcon: onStep && (() => onStep(newChatFor('brand'), t('studio.start.icon.request'))),
-  };
+  const inUse = looks ? state.plan?.themeKey : state.plan?.theme;
   const onPick = (id?: string) => {
+    if (!id) {
+      setShowAll(true);
+      return undefined;
+    }
+    setShowAll(false);
     pickDirection(id);
+    // Back to the look already in use: nothing to ask the agent.
+    if (id === inUse && id === brand.brandPick.id) return undefined;
     const name = brand.directions.find((item) => item.id === id)?.name;
     const words = looks ? 'studio.looks.use' : 'studio.loop.brand.apply';
     // The send's promise keeps the pressed button busy until the brand's chat answers.
@@ -52,10 +53,11 @@ export function ServedBrand(props: Props) {
       key={`${brand.brandPick.id}:${writing}:${state.plan?.theme}:${state.plan?.brandChanged ?? false}:${state.plan?.themeFingerprint}`}
       {...props}
       brand={brand}
-      icon={icon}
       writing={writing}
       onPick={onPick}
       looks={looks}
+      showAll={showAll}
+      inUse={inUse}
     />
   );
 }
@@ -87,12 +89,13 @@ function productBrand(brand: BrandSample, state: StudioState, t: T): BrandSample
           : {
               ...direction,
               name: applied ?? state.product.name,
-              description: applied
-                ? t('studio.loop.brand.chosenFrom', {
-                    base: t(`studio.loop.brand.base.${direction.id}`),
-                    direction: applied,
-                  })
-                : brandFrom(direction.id, t),
+              description:
+                applied && baseName(direction.id, t)
+                  ? t('studio.loop.brand.chosenFrom', {
+                      base: baseName(direction.id, t),
+                      direction: applied,
+                    })
+                  : brandFrom(direction.id, t),
               line: '',
               voice: state.plan?.themeVoice ?? '',
               // Preset descriptions do not describe a customized product.
@@ -117,13 +120,15 @@ interface BrandStepProps extends Props {
     page?: BrandPageProps['looks'];
     base: (id: string) => string;
   };
-  icon?: AppIconCardProps;
   writing: boolean;
   onPick: (id?: string) => void;
+  /** Draw the three looks instead of the picked one, marking `inUse`. */
+  showAll?: boolean;
+  inUse?: string;
 }
 
 function BrandStep(props: BrandStepProps) {
-  const { state, actions, brand, icon, writing, onPick, looks } = props;
+  const { state, actions, brand, writing, onPick, looks, showAll, inUse } = props;
   const t = useT();
   // Brand reviews its own explicit set; planning's unsaved list is a different boundary.
   const draft = usePlanningSave(
@@ -142,10 +147,10 @@ function BrandStep(props: BrandStepProps) {
       <BrandChangedCard changed={state.plan?.brandChanged} />
       <BrandPage
         sample={brand}
-        icon={icon}
         looks={looks?.page}
         level={level ?? null}
-        picked={brand.brandPick.id}
+        picked={showAll ? undefined : brand.brandPick.id}
+        inUse={showAll ? inUse : undefined}
         onPick={onPick}
         sub={
           applied
@@ -159,7 +164,7 @@ function BrandStep(props: BrandStepProps) {
         approval={approval}
         approvedBy={approval?.name}
         approvalResult={signing.result}
-        {...brandHandlers(props, signing, applied && draft.save?.state === 'saved', t)}
+        {...brandHandlers(props, signing, applied, draft.save?.state === 'saved', t)}
       />
     </>
   );
@@ -183,6 +188,7 @@ function brandApproval(state: StudioState, brand: BrandSample): BrandApproval | 
 function brandHandlers(
   { state, onStep, actions, writing, looks }: BrandStepProps,
   signing: ReturnType<typeof useDesignApproval>,
+  applied: boolean,
   saved: boolean,
   t: ReturnType<typeof useT>,
 ) {
@@ -197,10 +203,21 @@ function brandHandlers(
           t('studio.auto.changeRequest', { step: t('studio.frame.page.brand') }),
         )),
     onJourneys: onStep && ((label: string) => onStep(newChatFor('journeys'), label)),
+    // One press (Approve): save the step's files, sign the brand, then open the journeys.
     onApprove:
-      actions.approve && !writing && saved && fingerprint
+      actions.approve && !writing && applied && fingerprint
         ? (id: string) =>
-            void signing.approve(() => actions.approve?.(looks ? looks.base(id) : id, fingerprint))
+            void signing.approve(async () => {
+              if (!saved) {
+                const save = await saveDefaults(actions, 'brand');
+                if (!save.ok) return { error: save.detail ?? t('studio.save.failed') };
+              }
+              const answer = await actions.approve?.(looks ? looks.base(id) : id, fingerprint);
+              const signed = approvalSchema.safeParse(answer);
+              if (signed.success && approvalHolds(signed.data, new Date()))
+                onStep?.(newChatFor('journeys'), t('studio.loop.planning.journeys.write'));
+              return answer;
+            })
         : undefined,
   };
 }

@@ -23,7 +23,8 @@ it('omits committed protected step artifacts even when working policy removes th
   f.put('plan/roadmap.md', 'Unprotected plan');
   const result = await f.call('/api/save', { step: 'brief' });
   expect(result.body.candidates).toEqual(['plan/roadmap.md']);
-  expect(result.body.files ?? result.body.preview).toEqual([]);
+  // The protected brief stays out; the brief's save takes the other changed planning file.
+  expect(result.body.files ?? result.body.preview).toEqual(['plan/roadmap.md']);
 });
 
 it('refuses a crafted protected-file preview/confirm and leaves main and staging unchanged', async () => {

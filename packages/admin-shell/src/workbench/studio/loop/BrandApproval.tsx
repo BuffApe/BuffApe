@@ -4,8 +4,18 @@ import { Banner } from '../../../components/Banner.tsx';
 import { Button } from '../../../components/Button.tsx';
 import { agentLabel } from '../../app/agents.ts';
 
-export const brandFrom = (base: string, t: T): string =>
-  t('studio.loop.brand.from', { base: t(`studio.loop.brand.base.${base}`) });
+/** A starter's name; nothing for a look of the product's own, which has no catalog name. */
+export function baseName(base: string, t: T): string | undefined {
+  const key = `studio.loop.brand.base.${base}`;
+  const name = t(key);
+  return name === key ? undefined : name;
+}
+
+/** "Starts from <starter>", or nothing when the starter has no name to show. */
+export function brandFrom(base: string, t: T): string {
+  const name = baseName(base, t);
+  return name ? t('studio.loop.brand.from', { base: name }) : '';
+}
 
 export function BrandChangedCard({ changed }: { changed?: boolean }) {
   const t = useT();

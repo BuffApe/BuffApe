@@ -70,7 +70,7 @@ describe('Brand saves before the person signs a commit', () => {
     const post = vi.fn(async () => ({ ok: true, files: [] }));
     render(
       <LoopLocale>
-        <ServedBrand state={brandFacts()} actions={studioActions(post)} />
+        <ServedBrand state={brandFacts()} actions={studioActions(post as never)} />
       </LoopLocale>,
     );
     await pickBrand();
@@ -82,48 +82,77 @@ describe('Brand saves before the person signs a commit', () => {
       expect(body).toEqual({ step: 'brand' });
   });
 
-  it('shows changed design files ticked with one Save before Approve', async () => {
+  it('one Approve press saves the listed design files, then signs that commit', async () => {
     const file = 'design/theme.ts';
-    const post = vi
-      .fn()
-      .mockResolvedValue({ ok: false, preview: [file], candidates: [file], fingerprint: 'f1' });
+    const post = vi.fn(async (url: string, body?: { fingerprint?: string }) =>
+      url === '/api/save'
+        ? body?.fingerprint
+          ? { ok: true, files: [file], commit: 'abc' }
+          : { ok: false, preview: [file], candidates: [file], fingerprint: 'f1' }
+        : { error: 'Stop here.' },
+    );
     render(
       <LoopLocale>
-        <ServedBrand state={brandFacts()} actions={studioActions(post)} />
+        <ServedBrand state={brandFacts()} actions={studioActions(post as never)} />
       </LoopLocale>,
     );
     await pickBrand();
-    const save = await screen.findByRole('button', { name: 'Save' });
-    expect(approveButton().disabled).toBe(true);
-    expect(screen.getByText('Save this step first')).toBeTruthy();
-    post.mockResolvedValueOnce({ ok: true, files: [file], commit: 'abc' });
-    await waitFor(() => expect(save).toHaveProperty('disabled', false));
-    fireEvent.click(save);
+    // No separate Save: Approve is ready while the files are still unsaved.
     await waitFor(() => expect(approveButton().disabled).toBe(false));
-    expect(post).toHaveBeenLastCalledWith('/api/save', {
-      step: 'brand',
-      fingerprint: 'f1',
-      files: [file],
-    });
+    expect(screen.queryByText('Save this step first')).toBeNull();
+    fireEvent.click(approveButton());
+    await waitFor(() =>
+      expect(post).toHaveBeenCalledWith('/api/approve', expect.objectContaining({ kind: 'brand' })),
+    );
+    const calls = post.mock.calls as unknown as [string, { fingerprint?: string }?][];
+    const committed = calls.findIndex(([url, body]) => url === '/api/save' && body?.fingerprint);
+    const signed = calls.findIndex(([url]) => url === '/api/approve');
+    expect(calls[committed]).toEqual([
+      '/api/save',
+      { step: 'brand', fingerprint: 'f1', files: [file] },
+    ]);
+    expect(signed).toBeGreaterThan(committed);
   });
 
-  it('keeps approval locked while listing, after a refusal and after a rejected reload', async () => {
-    const pending = deferred<unknown>();
-    const post = vi.fn(() => pending.promise);
+  it('signs nothing when the save in Approve is refused, and says why', async () => {
+    const file = 'design/theme.ts';
+    const post = vi.fn(async (url: string, body?: { fingerprint?: string }) =>
+      url === '/api/save'
+        ? body?.fingerprint
+          ? { ok: false, detail: 'The files changed. Look again.' }
+          : { ok: false, preview: [file], candidates: [file], fingerprint: 'f1' }
+        : { error: 'Must not sign.' },
+    );
     render(
       <LoopLocale>
-        <ServedBrand state={brandFacts()} actions={studioActions(post)} />
+        <ServedBrand state={brandFacts()} actions={studioActions(post as never)} />
       </LoopLocale>,
     );
     await pickBrand();
-    expect(post).toHaveBeenCalled();
-    expect(approveButton().disabled).toBe(true);
-    post.mockRejectedValueOnce(new Error('Offline'));
-    await act(async () => pending.finish({ ok: false, detail: 'Wait for the design turn.' }));
-    expect(screen.getByText('Wait for the design turn.')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Reload file list' }));
-    await screen.findByText('The file list could not be loaded. Try again.');
-    expect(approveButton().disabled).toBe(true);
+    await waitFor(() => expect(approveButton().disabled).toBe(false));
+    fireEvent.click(approveButton());
+    await screen.findByText('The files changed. Look again.');
+    expect(post.mock.calls.some(([url]) => url === '/api/approve')).toBe(false);
+  });
+
+  it('See all three goes back to the three, with the look in use marked', async () => {
+    const post = vi.fn(async () => ({ ok: true, files: [] }));
+    const onStep = vi.fn();
+    render(
+      <LoopLocale>
+        <ServedBrand state={brandFacts()} actions={studioActions(post)} onStep={onStep} />
+      </LoopLocale>,
+    );
+    await pickBrand();
+    expect(approveButton()).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /^(See all three|Brand)$/ }));
+    expect(screen.queryByRole('button', { name: 'Approve the brand' })).toBeNull();
+    expect(screen.getByText('In use')).toBeTruthy();
+    const asked = onStep.mock.calls.length;
+    // Back to the look in use: the page returns to it, and the agent is not asked again.
+    fireEvent.click(screen.getByRole('button', { name: 'Keep this one' }));
+    expect(approveButton()).toBeTruthy();
+    expect(onStep).toHaveBeenCalledTimes(asked);
   });
 
   it('shows Approve busy and its actual refusal through studioPost', async () => {

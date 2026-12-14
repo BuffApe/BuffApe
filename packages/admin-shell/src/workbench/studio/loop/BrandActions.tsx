@@ -13,6 +13,7 @@ export function BrandActions(props: Props) {
   const t = useT();
   const label = t('studio.loop.choice.forMe');
   if (props.approval || props.approvedBy) return <BrandNext {...props} />;
+  if (!d && props.inUse) return null;
   if (!d)
     return (
       <ReasonButton
@@ -64,9 +65,12 @@ function BrandNext({ approval, approvedBy, onJourneys, level, signatures, needsR
 
 function BrandApprove(props: Props & { d: Direction }) {
   const t = useT();
+  // Approve saves the step itself, so only a turn still writing (or the look not applied) holds it.
   const why =
     props.approvalWhy ??
-    (props.approvalPending ? t('studio.loop.design.why.applying') : nextReason(props.draft, t));
+    (props.approvalPending
+      ? t('studio.loop.design.why.applying')
+      : nextReason(props.draft && { ...props.draft, save: undefined }, t));
   return (
     <div style={{ display: 'grid', gap: 'var(--space-1)' }}>
       <DesignApprove

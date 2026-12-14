@@ -132,28 +132,7 @@ describe.each(['en', 'es'])('planning save ownership (%s)', (locale) => {
       hook.rerender({ step: 'brief', state: facts(['plan/brief.md']), writing: false });
       expect(hook.result.current.save?.state, `poll ${poll}`).toBe('unknown');
     }
-    const next = vi.fn();
-    render(<BriefPage sample={studioSample} draft={hook.result.current} onNext={next} />, {
-      wrapper: Wrapper,
-    });
-    const button = screen.getByRole('button', { name: t('studio.loop.brief.next') });
-    expect(button).toHaveProperty('disabled', true);
-    expect(
-      document.getElementById(button.getAttribute('aria-describedby') ?? '')?.textContent,
-    ).toBe(t('studio.loop.planning.why.save'));
-    button.click();
-    expect(next).not.toHaveBeenCalled();
   });
-
-  function nextOpen(draft: ReturnType<typeof usePlanningSave>) {
-    const ui = render(<BriefPage sample={studioSample} draft={draft} onNext={vi.fn()} />, {
-      wrapper: Wrapper,
-    });
-    const button = screen.getByRole('button', { name: t('studio.loop.brief.next') });
-    const open = !(button as HTMLButtonElement).disabled;
-    ui.unmount();
-    return open;
-  }
 
   it.each([
     { saved: ['plan/notes.md'], left: ['plan/brief.md'], state: 'unknown' },
@@ -170,12 +149,10 @@ describe.each(['en', 'es'])('planning save ownership (%s)', (locale) => {
     // No poll yet: the reply alone decides.
     expect(hook.result.current.review?.phase).toBe(row.left.length ? undefined : 'saved');
     expect(hook.result.current.save?.state).toBe(row.state);
-    expect(nextOpen(hook.result.current)).toBe(row.state === 'saved');
     if (!row.left.length) return;
     // The person set the left-out Brief aside: the next poll lists none of the step's files.
     hook.rerender({ step: 'brief', state: facts(['plan/roadmap.md']), writing: false });
     expect(hook.result.current.save?.state).toBe('saved');
-    expect(nextOpen(hook.result.current)).toBe(true);
   });
 
   it('settles Brief after a recovered save once its own file is clean beside a personal file', async () => {
@@ -208,14 +185,12 @@ describe.each(['en', 'es'])('planning save ownership (%s)', (locale) => {
     await act(async () => hook.result.current.review?.confirm());
     expect(hook.result.current.review?.phase).toBe('recovery');
     expect(hook.result.current.save?.state).toBe('unknown');
-    expect(nextOpen(hook.result.current)).toBe(false);
     hook.rerender({ step: 'brief', state: facts([]), writing: false });
     for (let reload = 1; reload <= 3 && hook.result.current.review; reload++)
       await act(async () => hook.result.current.review?.reload());
     expect(hook.save.mock.calls.length).toBeGreaterThan(2);
     expect(hook.result.current.save?.state).toBe('saved');
     expect(hook.result.current.review).toBeUndefined();
-    expect(nextOpen(hook.result.current)).toBe(true);
   });
 
   it('offers Reload when a review is left listing only protected files', async () => {

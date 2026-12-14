@@ -82,13 +82,17 @@ const scenes: readonly [string, string, Omit<StudioStartProps, 'sample'>, boolea
       },
     },
   ],
-  ['icon-placeholder', 'Brand: the placeholder icon', { page: 'brand', icon }],
-  ['icon-uploaded', 'Brand: an uploaded icon', { page: 'brand', icon: { ...icon, src: uploaded } }],
+  ['icon-placeholder', 'Release: the placeholder icon', { page: 'release', icon }],
+  [
+    'icon-uploaded',
+    'Release: an uploaded icon',
+    { page: 'release', icon: { ...icon, src: uploaded } },
+  ],
   [
     'icon-refused',
-    'Brand: an upload refused',
+    'Release: an upload refused',
     {
-      page: 'brand',
+      page: 'release',
       icon: {
         ...icon,
         refused: 'The icon must be exactly 1024 by 1024 pixels; this one is 512 by 512.',

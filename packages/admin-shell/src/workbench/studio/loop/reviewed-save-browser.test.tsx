@@ -93,6 +93,11 @@ it.each(['en', 'es'])(
           await page.setContent(
             `<!doctype html><html lang="${locale}"><style>${toCss(theme)}</style><body>${markup}</body></html>`,
           );
+          // Brand keeps its file list in a closed Details section: open it, as a person would.
+          await page.evaluate(() => {
+            for (const region of document.querySelectorAll('section[hidden]'))
+              region.removeAttribute('hidden');
+          });
           const disclosure = page
             .locator('details')
             .filter({ has: page.locator('input[type=checkbox]') });

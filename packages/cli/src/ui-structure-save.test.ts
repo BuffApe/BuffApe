@@ -20,12 +20,13 @@ it('reads the plan file, offers it in Structure review, commits it and reports c
   ]);
   expect(await planningSaveFiles(f.root)).toContain('plan/structure.md');
   const review = await f.call('/api/save', { step: 'structure' });
-  expect(review.body.preview).toEqual(['plan/structure.md']);
-  expect(review.body.other).toContain('plan/journeys.md');
+  // Every changed planning file starts ticked; this person saves only the structure.
+  expect(review.body.preview).toEqual(['plan/journeys.md', 'plan/structure.md']);
+  const chosen = await f.call('/api/save', { step: 'structure', files: ['plan/structure.md'] });
   const result = await f.call('/api/save', {
     step: 'structure',
-    files: review.body.preview,
-    fingerprint: review.body.fingerprint,
+    files: ['plan/structure.md'],
+    fingerprint: chosen.body.fingerprint,
   });
   expect(result.body).toMatchObject({ ok: true, files: ['plan/structure.md'] });
   expect(result.body.commit).toMatch(/^[a-f0-9]{40}$/);

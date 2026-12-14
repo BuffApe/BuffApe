@@ -35,7 +35,9 @@ it.each(['en', 'es'])(
     expect(onStep).toHaveBeenCalledOnce();
     expect(post).not.toHaveBeenCalled();
     ui.rerender(view('plan'));
-    // The step's own unsaved files list themselves, ticked: no click before the one Save.
+    // The step's own unsaved files list themselves, ticked, in Details.
+    for (const b of await screen.findAllByRole('button', { name: /^(Details|Detalles)$/ }))
+      fireEvent.click(b);
     expect(await screen.findByRole('checkbox', { name: 'plan/Roadmap.md' })).toHaveProperty(
       'checked',
       true,
@@ -72,10 +74,6 @@ it.each(['en', 'es'])(
     );
     expect(screen.queryByRole('region', { name: t('studio.save.title') })).toBeNull();
     ui.rerender(view({ ...state, plan: { ...state.plan, unsaved: ['plan/brief.md'] } }));
-    expect(screen.getByRole('button', { name: t('studio.loop.brief.next') })).toHaveProperty(
-      'disabled',
-      true,
-    );
     // A fresh poll listing the Brief lists its files again by itself.
     expect(post).toHaveBeenCalledTimes(2);
     await waitFor(() =>

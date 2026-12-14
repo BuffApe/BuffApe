@@ -457,7 +457,10 @@ describe('saving a studio step', () => {
     expect((await call()).status).toBe(403);
     expect((await call('wrong-token')).status).toBe(403);
     expect(git(f.root, 'rev-parse', 'HEAD')).toBe(f.head);
-    expect(await (await call('studio-token')).json()).toMatchObject({ ok: false, preview: [] });
+    expect(await (await call('studio-token')).json()).toMatchObject({
+      ok: false,
+      preview: ['plan/new.md'],
+    });
   });
 
   it.each(['en', 'es'])(

@@ -43,8 +43,9 @@ it.each(['en', 'es'])(
       screen.getByRole('button', {
         name: locale === 'es' ? 'Está bien. Haz el prototipo' : 'Looks right. Make the prototype',
       });
-    expect(next()).toHaveProperty('disabled', true);
-    // The step's own unsaved files list themselves, ticked: no click before the one Save.
+    // Next saves the step itself; the files list themselves, ticked, in Details.
+    for (const b of await screen.findAllByRole('button', { name: /^(Details|Detalles)$/ }))
+      fireEvent.click(b);
     const card = await screen.findByRole('region', {
       name: locale === 'es' ? 'Archivos para este guardado' : 'Files for this save',
     });

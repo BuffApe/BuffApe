@@ -193,10 +193,9 @@ function SavedStep({ save }: { save: StepSave }) {
   );
 }
 
-/** Views enforce the save gate even when a caller supplies Next too soon. */
+/** Why Next waits. Not for the save: Next (and Approve) saves the step's files in the same press. */
 export function nextReason(draft: StepDraft | undefined, t: T): string | undefined {
   if (draft?.why) return draft.why;
   if (draft?.writing) return t('studio.loop.planning.why.wait');
-  if (draft?.save && draft.save.state !== 'saved') return t('studio.loop.planning.why.save');
   return undefined;
 }

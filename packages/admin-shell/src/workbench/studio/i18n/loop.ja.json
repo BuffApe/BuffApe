@@ -243,6 +243,8 @@
   "studio.loop.brand.three": "3つの方向性",
   "studio.loop.brand.lead": "それぞれが声、配色、書体、形の組み合わせで、アプリの画面に表示されます：自分の画面を作るまでは、スターターのサンプル画面です。いちばん近いものを選び、話しながら変えていきます。",
   "studio.loop.brand.start": "これから始める",
+  "studio.loop.brand.inUse": "使用中",
+  "studio.loop.brand.backTo": "これのままにする",
   "studio.loop.brand.typeCorners": "{type} · {shape, select, square {角は四角} slight {角はわずかに丸く} rounded {角は丸く} very {角はとても丸く} other {丸いボタン}}",
   "studio.loop.brand.voiceMore": "この声について詳しく",
   "studio.loop.brand.apply": "{name}から始めて、このプロダクトならではのものにしてください：独自のブランドカラー、背景、角をdesign/theme.tsに、独自の言葉をDESIGN.mdに。",

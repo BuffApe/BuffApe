@@ -5,7 +5,7 @@ import {
   type StudioState,
 } from '@buffcore/contracts/workbench';
 import { useT } from '@buffcore/i18n/react';
-import { type ComponentProps, useEffect, useRef, useState } from 'react';
+import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from 'react';
 import { Page } from '../../components/Page.tsx';
 import { EmptyState } from '../../components/states.tsx';
 import { ContentPlace } from '../studio/content/ContentPlace.tsx';
@@ -15,6 +15,7 @@ import { ServedBrand } from '../studio/loop/ServedBrand.tsx';
 import { ServedPlanning } from '../studio/loop/ServedPlanning.tsx';
 import { DevicesPage } from '../studio/run/DevicesPage.tsx';
 import { DevServerPage } from '../studio/run/DevServerPage.tsx';
+import { ReleaseIcon } from '../studio/run/ReleaseIcon.tsx';
 import { ReleasePage } from '../studio/run/ReleasePage.tsx';
 import { ReleasesPage } from '../studio/run/ReleasesPage.tsx';
 import type { StudioPage } from '../studio/types.ts';
@@ -201,7 +202,16 @@ function PageRoute(props: PageRouteProps) {
     );
   if (['dev', 'devices', 'release', 'setup'].includes(page))
     return (
-      <ServedRun state={state} page={page} actions={actions} server={server} onServer={onServer} />
+      <ServedRun
+        state={state}
+        page={page}
+        actions={actions}
+        server={server}
+        onServer={onServer}
+        icon={
+          <ReleaseIcon state={state} actions={actions} iconSrc={props.iconSrc} onStep={onStep} />
+        }
+      />
     );
   return (
     <Page title={t(`studio.frame.page.${page}`)}>
@@ -237,9 +247,11 @@ function ServedRun({
   actions,
   server,
   onServer,
+  icon,
 }: PageProps & {
   server: ServerForm;
   onServer: (server: ServerForm) => void;
+  icon?: ReactNode;
 }) {
   const [history, showHistory] = useState(false);
   if (page === 'dev')
@@ -275,6 +287,7 @@ function ServedRun({
           : undefined
       }
       onReleases={() => showHistory(true)}
+      icon={icon}
     />
   );
 }

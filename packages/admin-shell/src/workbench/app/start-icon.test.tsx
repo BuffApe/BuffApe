@@ -13,7 +13,7 @@ const endpoint = '/api/brand/icon';
 afterEach(() => vi.unstubAllGlobals());
 
 it('uses the approved custom colour and sends the icon request to the Brand chat', async () => {
-  window.history.replaceState(null, '', '#/brand');
+  window.history.replaceState(null, '', '#/release');
   const state = loopFacts();
   if (!state.plan?.brand?.signatures[0]) throw new Error('Missing brand signature');
   state.plan.brand.signatures[0].fingerprint = `soft:${'1'.repeat(64)}`;
@@ -29,26 +29,19 @@ it('uses the approved custom colour and sends the icon request to the Brand chat
   expect(api.fetch.mock.calls.some(([path]) => path === endpoint)).toBe(false);
 });
 
-it('uses the picked direction before approval, with the first direction as the fallback', async () => {
-  window.history.replaceState(null, '', '#/brand');
+it('colours the placeholder with the look in use, before any approval', async () => {
+  window.history.replaceState(null, '', '#/release');
   const state = loopFacts();
   if (!state.plan) throw new Error('Missing fixture plan');
   state.plan.brand = null;
+  state.plan.theme = 'warm';
+  delete state.plan.themeColors;
   const api = loopApi(state);
   render(<StudioRoot token="local" fetch={api.fetch as typeof globalThis.fetch} locale="en" />);
-  const expected = (color: string) => {
-    const sample = document.createElement('span');
-    sample.style.background = color;
-    return sample.style.background;
-  };
-  const icon = () => screen.getByRole('img', { name: placeholder });
-  await screen.findByRole('img', { name: placeholder });
-  expect(icon().style.background).toBe(expected(themes.clear.color.light['brand-solid']));
-  const warm = screen.getByRole('heading', { name: 'Warm' }).closest('section');
-  const pick = warm?.querySelector('button');
-  if (!pick) throw new Error('Missing direction button');
-  fireEvent.click(pick);
-  expect(icon().style.background).toBe(expected(themes.warm.color.light['brand-solid']));
+  const sample = document.createElement('span');
+  sample.style.background = themes.warm.color.light['brand-solid'];
+  const icon = await screen.findByRole('img', { name: placeholder });
+  expect(icon.style.background).toBe(sample.style.background);
 });
 
 function pngHeader() {
@@ -82,7 +75,7 @@ function pngHeader() {
 }
 
 it('uploads base64, shows a refusal, and only reads authenticated icon bytes on a fingerprint change', async () => {
-  window.history.replaceState(null, '', '#/brand');
+  window.history.replaceState(null, '', '#/release');
   const first = 'a'.repeat(64);
   const second = 'b'.repeat(64);
   const state = loopFacts();
@@ -136,7 +129,7 @@ it('uploads base64, shows a refusal, and only reads authenticated icon bytes on 
   expect(reads()).toHaveLength(1);
   window.location.hash = '/setup';
   await screen.findByText('Where it runs');
-  window.location.hash = '/brand';
+  window.location.hash = '/release';
   expect((await screen.findByRole('img', { name: image })).getAttribute('src')).toBe('blob:first');
   expect(reads()).toHaveLength(1);
   state.appIcon = { fingerprint: second, bytes: 24 };
@@ -153,7 +146,7 @@ it('uploads base64, shows a refusal, and only reads authenticated icon bytes on 
 });
 
 it('shows neither the picture nor the placeholder sentence while an existing icon is not read', async () => {
-  window.history.replaceState(null, '', '#/brand');
+  window.history.replaceState(null, '', '#/release');
   const state = loopFacts();
   state.appIcon = { fingerprint: 'a'.repeat(64), bytes: 24 };
   const api = loopApi(state);
@@ -172,7 +165,7 @@ it.each([
   ['a body without an error sentence', () => Response.json({ message: 'boom' }, { status: 500 })],
   ['a body that is not JSON', () => new Response('<html>', { status: 502 })],
 ])('words an icon upload failed with %s as a failure, never as success', async (_name, answer) => {
-  window.history.replaceState(null, '', '#/brand');
+  window.history.replaceState(null, '', '#/release');
   const state = loopFacts();
   state.appIcon = null;
   const api = loopApi(state);

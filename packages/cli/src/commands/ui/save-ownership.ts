@@ -4,10 +4,14 @@ import type { SaveBody } from './save-body.ts';
 
 export { stepSaveFiles as stepFiles } from '@buffcore/contracts/workbench';
 
-/** The step's artifacts; planning's existing edit boundary still excludes denied paths. */
+/**
+ * What a step's save takes by default. A planning step (brief, plan, journeys, structure) takes every
+ * changed planning file: one chat writes across steps, and files no single step owns (a friction
+ * log, drafted requests, brought sources, an earlier step's later edit) must not be left behind.
+ * Planning's edit boundary still excludes denied paths. Other steps take their own artifacts.
+ */
 export function stepOwns(step: SaveBody['step'], file: string): boolean {
-  if (['brief', 'plan', 'journeys', 'structure'].includes(step) && !planningOwns(file))
-    return false;
+  if (['brief', 'plan', 'journeys', 'structure'].includes(step)) return planningOwns(file);
   return stepOwnsFile(step, file);
 }
 

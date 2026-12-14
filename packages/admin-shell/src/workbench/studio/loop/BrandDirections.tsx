@@ -1,4 +1,5 @@
 import { useT } from '@buffcore/i18n/react';
+import { Badge } from '../../../components/Badge.tsx';
 import { Panel } from '../../../components/Panel.tsx';
 import { bodyText, captionText, monoText } from '../../../components/styles.ts';
 import { AppScene } from '../frame/RealApp.tsx';
@@ -116,10 +117,12 @@ function DirectionCard({
   d,
   scene,
   onPick,
+  inUse,
 }: {
   d: Direction;
   scene: string;
   onPick?: (id: string) => void;
+  inUse?: boolean;
 }) {
   const t = useT();
   return (
@@ -140,7 +143,12 @@ function DirectionCard({
         >
           {d.name}
         </h2>
-        {d.theme === '' && (
+        {inUse && (
+          <Badge tone="success" icon="check">
+            {t('studio.loop.brand.inUse')}
+          </Badge>
+        )}
+        {d.theme === '' && (d.description ?? brandFrom(d.id, t)) && (
           <p style={{ ...captionText, ...quiet }}>{d.description ?? brandFrom(d.id, t)}</p>
         )}
         <Swatches d={d} />
@@ -153,13 +161,21 @@ function DirectionCard({
         </p>
       )}
       <ReasonButton disabled={!onPick} size="sm" variant="secondary" onClick={() => onPick?.(d.id)}>
-        {t('studio.loop.brand.start')}
+        {t(inUse ? 'studio.loop.brand.backTo' : 'studio.loop.brand.start')}
       </ReasonButton>
     </Panel>
   );
 }
 
-export function Three({ sample, onPick }: { sample: BrandSample; onPick?: (id: string) => void }) {
+export function Three({
+  sample,
+  onPick,
+  inUse,
+}: {
+  sample: BrandSample;
+  onPick?: (id: string) => void;
+  inUse?: string;
+}) {
   return (
     <div
       style={{
@@ -170,7 +186,13 @@ export function Three({ sample, onPick }: { sample: BrandSample; onPick?: (id: s
       }}
     >
       {sample.directions.map((d) => (
-        <DirectionCard key={d.id} d={d} scene={sample.proto.scenes.app} onPick={onPick} />
+        <DirectionCard
+          key={d.id}
+          d={d}
+          scene={sample.proto.scenes.app}
+          onPick={onPick}
+          inUse={!!inUse && d.id === inUse}
+        />
       ))}
     </div>
   );

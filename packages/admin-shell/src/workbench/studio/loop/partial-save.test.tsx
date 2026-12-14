@@ -49,8 +49,8 @@ it.each(['en', 'es'])(
       await waitFor(() => expect(button).toHaveProperty('disabled', false));
       fireEvent.click(button);
     };
-    expect(approve()).toHaveProperty('disabled', true);
-    // The list asks for itself on opening: no first click.
+    // The file list sits in Details, closed by default; the list asks for itself on opening.
+    fireEvent.click(screen.getByRole('button', { name: t('studio.frame.details') }));
     fireEvent.click(await screen.findByRole('checkbox', { name: left }));
     await saveShown();
     await waitFor(() =>
@@ -65,9 +65,6 @@ it.each(['en', 'es'])(
       screen.getByRole('button', { name: t('studio.loop.planning.save.button') }),
     ).toHaveProperty('disabled', false);
     expect(screen.queryByText(t('studio.save.state.saved'))).toBeNull();
-    expect(approve()).toHaveProperty('disabled', true);
-    fireEvent.click(approve());
-    expect(post).toHaveBeenCalledTimes(3);
     fireEvent.click(screen.getByRole('button', { name: t('studio.loop.planning.save.button') }));
     expect(await screen.findByRole('checkbox', { name: left })).toHaveProperty('checked', true);
     await saveShown();

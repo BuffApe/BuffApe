@@ -4,6 +4,22 @@ One section per release (a git tag). **Upgrade notes** list anything that breaks
 
 ## Unreleased
 
+## v0.8.56 (2026-12-14)
+
+**Highlights**
+
+- Better: one press per step in the studio. Approve on Brand, and Looks right on Brief, Plan, Journeys and Structure, save the step's files and go on; the file list waits in Details.
+- Fixed: See all three on Brand shows the three looks again, with the one in use marked and Keep this one.
+- Better: the app icon card moves from Brand to Release, where the store and the phone need it.
+
+- **One press per step, in the studio:** Brand's Approve saves the look's files, then signs them and opens Journeys; Brief's, Plan's, Journeys' and Structure's Looks right saves the step's files, then opens the next step. A refused save stays on the step and says why. The file list, for choosing by hand, sits in a closed Details, as do Brand's who-approves line and notes. A planning step's save now starts with every changed `plan/` file ticked, not only the files that step owns, so a file the agent wrote outside the step's list is no longer left behind.
+
+  **Upgrade:** nothing to do.
+
+- **Brand's looks:** See all three shows the three looks again (it stayed on the look in use), marks the look in use, and its Keep this one returns to it without asking the agent; Choose for me hides while comparing. A look of the product's own no longer shows a raw catalog key in its "made from" line. The app icon card is on Release, coloured with the look in use; Ask the agent still goes to Brand's chat. "1 were closed to automated visits" reads in the singular in English, Spanish, French, Portuguese and Russian.
+
+  **Upgrade:** nothing to do.
+
 ## v0.8.55 (2026-12-13)
 
 **Highlights**

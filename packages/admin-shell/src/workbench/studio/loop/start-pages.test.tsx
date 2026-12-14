@@ -33,17 +33,9 @@ describe('the cards on the pages', () => {
     expect(screen.queryByRole('button', { name: 'Add a line' })).toBeNull();
   });
 
-  it('Brand draws the app icon card only when given', () => {
-    const props = { sample: studioSample, level: 'guide' as const, picked: 'calm' };
-    const { rerender } = renderIn(<BrandPage {...props} />);
+  it('Brand draws no app icon card: it waits on Release', () => {
+    renderIn(<BrandPage sample={studioSample} level="guide" picked="calm" />);
     expect(screen.queryByText('App icon')).toBeNull();
-    const translator = createI18n({ catalogs: [adminCatalog, studioCatalog], locale: 'en' });
-    rerender(
-      <I18nProvider translator={translator}>
-        <BrandPage {...props} icon={{ name: 'Notes' }} />
-      </I18nProvider>,
-    );
-    expect(screen.getByText('App icon')).toBeTruthy();
   });
 
   it('Setup draws Where it runs above the checks only when given, in both of its forms', () => {

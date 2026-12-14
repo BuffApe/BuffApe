@@ -32,7 +32,9 @@ it.each(['en', 'es'])(
         <StudioPages state={state} page="brief" actions={studioActions(post)} />
       </LoopLocale>,
     );
-    // The step's own unsaved files list themselves, ticked: no click before the one Save.
+    // The step's own unsaved files list themselves, ticked, in Details.
+    for (const b of await screen.findAllByRole('button', { name: /^(Details|Detalles)$/ }))
+      fireEvent.click(b);
     const card = await screen.findByRole('region', {
       name: locale === 'es' ? 'Archivos para este guardado' : 'Files for this save',
     });

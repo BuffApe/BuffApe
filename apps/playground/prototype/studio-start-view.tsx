@@ -1,9 +1,13 @@
 // The studio's start page, Where it runs, the app icon and Not this project, each inside the studio
 // frame: the real pure views with sample data (nothing wired).
 import { useT } from '@buffcore/i18n/react';
+import { Page as StudioPageFrame } from '../../../packages/admin-shell/src/components/Page.tsx';
 import { useDarkMode } from '../../../packages/admin-shell/src/workbench/studio/frame/layout.ts';
 import { StudioFrame } from '../../../packages/admin-shell/src/workbench/studio/frame/StudioFrame.tsx';
-import type { AppIconCardProps } from '../../../packages/admin-shell/src/workbench/studio/loop/AppIconCard.tsx';
+import {
+  AppIconCard,
+  type AppIconCardProps,
+} from '../../../packages/admin-shell/src/workbench/studio/loop/AppIconCard.tsx';
 import { BrandPage } from '../../../packages/admin-shell/src/workbench/studio/loop/BrandPage.tsx';
 import { BriefPage } from '../../../packages/admin-shell/src/workbench/studio/loop/BriefPage.tsx';
 import {
@@ -21,7 +25,7 @@ const tap = () => {};
 export interface StudioStartProps {
   /** The loop's sample, as the scene's data (so its words are not flagged as plain English). */
   sample: typeof studioSample;
-  page: 'start' | 'setup' | 'brand' | 'brief';
+  page: 'start' | 'setup' | 'brand' | 'brief' | 'release';
   start?: Partial<StartPageProps>;
   where?: WhereItRunsProps;
   icon?: AppIconCardProps;
@@ -30,7 +34,14 @@ export interface StudioStartProps {
 
 function Page(props: StudioStartProps) {
   const { sample } = props;
+  const t = useT();
   switch (props.page) {
+    case 'release':
+      return (
+        <StudioPageFrame title={t('studio.frame.page.release')}>
+          {props.icon && <AppIconCard {...props.icon} />}
+        </StudioPageFrame>
+      );
     case 'setup':
       return (
         <SetupPage
@@ -40,15 +51,7 @@ function Page(props: StudioStartProps) {
         />
       );
     case 'brand':
-      return (
-        <BrandPage
-          sample={sample}
-          level="guide"
-          picked={sample.brandPick.id}
-          icon={props.icon}
-          onPick={tap}
-        />
-      );
+      return <BrandPage sample={sample} level="guide" picked={sample.brandPick.id} onPick={tap} />;
     case 'brief':
       return <BriefPage sample={sample} notThis={props.notThis?.lines} />;
     default:
@@ -69,6 +72,7 @@ const FRAME: Record<StudioStartProps['page'], { page: StudioPage; loop: boolean 
   brief: { page: 'brief', loop: true },
   brand: { page: 'brand', loop: true },
   setup: { page: 'setup', loop: false },
+  release: { page: 'release', loop: false },
 };
 
 /** One page of the start slice inside the studio frame. */

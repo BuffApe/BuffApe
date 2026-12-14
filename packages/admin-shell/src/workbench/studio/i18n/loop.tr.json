@@ -243,6 +243,8 @@
   "studio.loop.brand.three": "Üç yön",
   "studio.loop.brand.lead": "Her biri bir ses, bir palet, yazı tipi ve biçimdir; uygulamanızdan bir ekranda gösterilir: kendi ekranınızı yapana kadar başlangıç örnek ekranı. En yakını seçin; sonra konuşarak değiştirin.",
   "studio.loop.brand.start": "Bununla başlayın",
+  "studio.loop.brand.inUse": "Kullanımda",
+  "studio.loop.brand.backTo": "Bunu koru",
   "studio.loop.brand.typeCorners": "{type} · {shape, select, square {köşeli kenarlar} slight {hafif yuvarlak köşeler} rounded {yuvarlak köşeler} very {çok yuvarlak köşeler} other {yuvarlak düğmeler}}",
   "studio.loop.brand.voiceMore": "Bu ses hakkında daha fazlası",
   "studio.loop.brand.apply": "{name} ile başlayın, sonra onu bu ürüne özgü hale getirin: kendi marka rengini, zeminlerini ve köşelerini design/theme.ts dosyasında, kendi sözlerini DESIGN.md dosyasında.",

@@ -37,6 +37,11 @@ it.each(['en', 'es'])(
       await page.setContent(
         `<!doctype html><html lang="${locale}"><style>${toCss(theme)} body { background: var(--surface-page); color: var(--text-body); } * {box-sizing: border-box}</style><body>${markup}</body></html>`,
       );
+      // Details is closed by default: open it, as a person would.
+      await page.evaluate(() => {
+        for (const region of document.querySelectorAll('section[hidden]'))
+          region.removeAttribute('hidden');
+      });
       const details = page.locator('details').filter({ has: page.locator('input[type=checkbox]') });
       const summary = details.locator('summary');
       expect(await details.getAttribute('open')).toBeNull();
@@ -91,6 +96,11 @@ it('shows that the long list scrolls and keeps the short side panel short in Chr
     await page.setContent(
       `<!doctype html><html lang="en"><style>${toCss(theme)} body { background: var(--surface-page); } * {box-sizing: border-box}</style><body>${markup}</body></html>`,
     );
+    // Details is closed by default: open it, as a person would.
+    await page.evaluate(() => {
+      for (const region of document.querySelectorAll('section[hidden]'))
+        region.removeAttribute('hidden');
+    });
     // The save's file list: the first fold, above the brief's own folded sections.
     const list = page.locator('details ul').first();
     // Shades at the list's edges travel with the rows (`local`) over fixed ones (`scroll`).

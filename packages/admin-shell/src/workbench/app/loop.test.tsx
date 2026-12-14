@@ -606,9 +606,7 @@ describe('the served loop pages', () => {
           'Reading your development level; the studio checks again in a moment. More autonomy still waits for a successful save.',
         ),
       ).toBeTruthy();
-      expect(
-        (screen.getByRole('button', { name: 'Approve the brand' }) as HTMLButtonElement).disabled,
-      ).toBe(true);
+      // Approve saves the step itself, so the file list loading no longer holds it.
       await waitFor(() =>
         expect(
           (screen.getByRole('button', { name: 'Approve the brand' }) as HTMLButtonElement).disabled,

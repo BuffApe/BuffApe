@@ -1,9 +1,11 @@
-// The step itself, last: read it, then go on or change something. When the step's files wait to be
-// saved by hand, Save is the card's primary, with its files; Next stays below, saying why it waits.
+// The step itself, last: read it, then go on or change something. Going on saves the step's files
+// in the same press; the files themselves wait in a closed Details for anyone who wants to choose.
 import type { ReviewStep } from '@buffcore/contracts/workbench';
 import { useT } from '@buffcore/i18n/react';
 import { useState } from 'react';
+import { Banner } from '../../../../components/Banner.tsx';
 import { Button } from '../../../../components/Button.tsx';
+import { Disclosure } from '../../../../components/Disclosure.tsx';
 import { ReasonButton } from '../ReasonButton.tsx';
 import { ReviewedSaveView } from '../ReviewedSave.tsx';
 import { nextReason, SaveStep, type StepDraft } from '../SaveStep.tsx';
@@ -57,18 +59,17 @@ export function StepTurn({
       {label}
     </ReasonButton>
   );
-  if (draft && saveNext(draft))
-    return (
-      <>
-        <h2 style={cardHeading}>{t('studio.one.save.title')}</h2>
+  // Next saves the step's files itself; the list waits in Details for anyone who wants to choose.
+  const files =
+    draft && saveNext(draft) ? (
+      <Disclosure summary={t('studio.frame.details')}>
         {draft.review ? (
           <ReviewedSaveView save={draft.review} />
         ) : (
           draft.save && <SaveStep save={draft.save} agent={agent} onSave={draft.onSave} />
         )}
-        <CardActions>{next(false)}</CardActions>
-      </>
-    );
+      </Disclosure>
+    ) : null;
   return (
     <>
       <div style={cardStack}>
@@ -105,6 +106,8 @@ export function StepTurn({
           )}
         </CardActions>
       )}
+      {draft?.error && <Banner tone="error">{draft.error}</Banner>}
+      {files}
     </>
   );
 }

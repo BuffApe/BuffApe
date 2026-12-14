@@ -243,6 +243,8 @@
   "studio.loop.brand.three": "三个方向",
   "studio.loop.brand.lead": "每个方向包括语气、配色、字体和形状，展示在你应用的一个屏幕上：在你做出自己的屏幕之前，用的是起始模板的示例屏幕。选最接近的一个，然后通过对话来调整。",
   "studio.loop.brand.start": "从这个开始",
+  "studio.loop.brand.inUse": "使用中",
+  "studio.loop.brand.backTo": "保留这个",
   "studio.loop.brand.typeCorners": "{type} · {shape, select, square {直角} slight {微圆角} rounded {圆角} very {大圆角} other {圆形按钮}}",
   "studio.loop.brand.voiceMore": "进一步了解这种语气",
   "studio.loop.brand.apply": "从 {name} 开始，再把它变成这个产品自己的：在 design/theme.ts 中设定它自己的品牌色、底色和圆角，在 DESIGN.md 中写下它自己的话。",

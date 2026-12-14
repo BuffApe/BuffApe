@@ -243,6 +243,8 @@
   "studio.loop.brand.three": "세 가지 방향",
   "studio.loop.brand.lead": "각 방향은 말투, 색 팔레트, 글꼴, 모양이에요. 내 앱의 화면으로 보여 줘요: 직접 만들기 전까지는 스타터의 샘플 화면이에요. 가장 가까운 것을 고른 뒤 말로 바꿔 가세요.",
   "studio.loop.brand.start": "이것으로 시작",
+  "studio.loop.brand.inUse": "사용 중",
+  "studio.loop.brand.backTo": "이대로 유지",
   "studio.loop.brand.typeCorners": "{type} · {shape, select, square {각진 모서리} slight {살짝 둥근 모서리} rounded {둥근 모서리} very {아주 둥근 모서리} other {둥근 버튼}}",
   "studio.loop.brand.voiceMore": "이 말투 더 보기",
   "studio.loop.brand.apply": "{name}(으)로 시작해 이 제품만의 것으로 만들어 주세요: 고유한 브랜드 색상, 배경, 모서리는 design/theme.ts에, 고유한 문구는 DESIGN.md에.",

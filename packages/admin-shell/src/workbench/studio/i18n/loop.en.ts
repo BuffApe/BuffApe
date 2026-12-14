@@ -351,6 +351,8 @@ export default {
   'studio.loop.brand.lead':
     'Each is a voice, a palette, type and shape, shown on a screen from your app: the starter’s sample screen until you make your own. Pick the closest; then change it by talking.',
   'studio.loop.brand.start': 'Start from this one',
+  'studio.loop.brand.inUse': 'In use',
+  'studio.loop.brand.backTo': 'Keep this one',
   'studio.loop.brand.typeCorners':
     '{type} · {shape, select, square {square corners} slight {slightly rounded corners} rounded {rounded corners} very {very rounded corners} other {round buttons}}',
   'studio.loop.brand.voiceMore': 'More about this voice',
@@ -380,7 +382,7 @@ export default {
   'studio.looks.pictures.more': '{count} more',
   'studio.looks.pictures.private': 'These pictures stay on this computer, outside your project.',
   'studio.looks.partial':
-    '{agent} reached {studied} of {total} products. {skipped} were closed to automated visits or behind a sign-in, so it skipped them. The looks lean more on your brief.',
+    '{agent} reached {studied} of {total} products. {skipped, plural, one {One was closed to automated visits or behind a sign-in, so it skipped it.} other {# were closed to automated visits or behind a sign-in, so it skipped them.}} The looks lean more on your brief.',
   'studio.looks.offline':
     '{agent} could not reach any products from here, so the looks come from your brief alone. Add pictures of products you like to plan/sources/ and ask for new looks.',
   'studio.looks.again': 'Ask for new looks',

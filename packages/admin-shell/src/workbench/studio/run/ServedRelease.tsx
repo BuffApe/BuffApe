@@ -1,4 +1,5 @@
 import { useT } from '@buffcore/i18n/react';
+import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { Button } from '../../../components/Button.tsx';
 import { Choice } from '../../../components/Choice.tsx';
@@ -26,6 +27,8 @@ export interface ServedReleaseProps {
   onServer?: (server: ServerForm) => void;
   onRun?: (id: string, server: ServerForm) => unknown;
   onReleases?: () => void;
+  /** The app icon card, drawn under where the release goes; unset draws none. */
+  icon?: ReactNode;
 }
 
 const actionStyle = {
@@ -197,6 +200,7 @@ export function ServedRelease({
   onRun,
   onReleases,
   needsRight,
+  icon,
 }: ServedReleaseProps) {
   const t = useT();
   const d = useDecision(server);
@@ -223,6 +227,7 @@ export function ServedRelease({
       <WithHostSide id="side:release">
         <Stack>
           <DestinationPanel server={server} onServer={onServer} busy={busy} onReview={d.review} />
+          {icon}
           <ReleasePrerequisites rows={rows} main={release.main} />
           <Decision
             statusKey={status}

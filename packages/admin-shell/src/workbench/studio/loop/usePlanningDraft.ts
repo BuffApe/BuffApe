@@ -1,5 +1,6 @@
 import type { NewChat, ReviewStep, StudioState } from '@buffcore/contracts/workbench';
 import { useT } from '@buffcore/i18n/react';
+import { useState } from 'react';
 import type { StudioActions } from '../../app/actions.ts';
 import { agentName, workingAgent } from '../../app/agents.ts';
 import { newChatFor } from '../../app/chat.ts';
@@ -7,6 +8,7 @@ import { briefHasContent } from '../../app/loop.ts';
 import { stepWaiting } from '../../app/loop-stage.ts';
 import type { StudioPage } from '../types.ts';
 import { nextReason } from './SaveStep.tsx';
+import { saveDefaults } from './saveDefaults.ts';
 import { useListOnArrival, usePlanningSave, viewerCanBuild } from './usePlanningSave.ts';
 
 interface Props {
@@ -43,6 +45,8 @@ export function usePlanningDraft({ state, page, actions, onStep }: Props) {
   const own = state.chats?.filter((chat) => chat.title === step && !chat.change) ?? [];
   const writing = own.some((chat) => chat.state === 'running');
   const draft = usePlanningSave(state, step, actions, writing);
+  // Next saves the step itself (one press); a refused save stays on the step and says why.
+  const [saveError, setSaveError] = useState<string>();
   // The agent that works this step: its own chat's, or the one planning runs on (as the card says).
   const agent = agentName(own.at(-1)?.agent ?? workingAgent(state, 'planning'));
   useListOnArrival(draft, step, state.plan?.unsaved, viewerCanBuild(state));
@@ -53,7 +57,8 @@ export function usePlanningDraft({ state, page, actions, onStep }: Props) {
       ? t('studio.loop.planning.why.failed')
       : !hasContent
         ? t('studio.loop.planning.why.empty')
-        : nextReason(draft, t);
+        : nextReason({ ...draft, save: undefined }, t);
+  if (saveError) draft.error = saveError;
   if (!hasContent && draft.save?.state === 'saved' && !draft.save.commit) draft.save = undefined;
   const next =
     page === 'brief'
@@ -65,7 +70,19 @@ export function usePlanningDraft({ state, page, actions, onStep }: Props) {
           : 'prototype';
   // Both return the send's promise: the pressed button stays busy until the step's chat answers.
   const onNext =
-    !draft.why && onStep ? (label: string) => onStep(newChatFor(next), label) : undefined;
+    !draft.why && onStep
+      ? async (label: string) => {
+          if (draft.save?.state !== 'saved') {
+            setSaveError(undefined);
+            const saved = await saveDefaults(actions, step);
+            if (!saved.ok) {
+              setSaveError(saved.detail ?? t('studio.save.failed'));
+              return;
+            }
+          }
+          return onStep(newChatFor(next), label);
+        }
+      : undefined;
   const send = onStep && ((label: string) => onStep(newChatFor(step), label));
   /** The card's messages to the step's chat; a fix's turn starts no new second look. */
   const say =

@@ -312,7 +312,6 @@ it.each([
     );
     expect(screen.getAllByText(reason)).toHaveLength(1);
     expect(screen.getByText(reason).closest('[role="alert"]')).toBeTruthy();
-    expect(screen.getByRole('button', { name: approve })).toHaveProperty('disabled', true);
     expect(screen.queryByText(/Approved by|Aprobado por/)).toBeNull();
     // The file list asks for itself on opening; a clean one needs no Save.
     await waitFor(() => expect(screen.queryByRole('button', { name: save })).toBeNull());

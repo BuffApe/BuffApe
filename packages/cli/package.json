@@ -1,7 +1,7 @@
 {
   "name": "@buffcore/cli",
   "displayName": "BuffCore",
-  "version": "0.8.55",
+  "version": "0.8.56",
   "description": "The `ape` command: create, dev, migrate, seed, prototype, deploy and a local MCP server for coding agents.",
   "license": "Apache-2.0",
   "author": "BuffApe",
@@ -78,6 +78,25 @@
     "tsx": "4.23.15"
   },
   "highlights": [
+    {
+      "version": "0.8.56",
+      "date": "2026-12-14",
+      "lines": [
+        {
+          "kind": "better",
+          "text": "one press per step in the studio. Approve on Brand, and Looks right on Brief, Plan, Journeys and Structure, save the step's files and go on; the file list waits in Details."
+        },
+        {
+          "kind": "fixed",
+          "text": "See all three on Brand shows the three looks again, with the one in use marked and Keep this one."
+        },
+        {
+          "kind": "better",
+          "text": "the app icon card moves from Brand to Release, where the store and the phone need it."
+        }
+      ],
+      "notesFor": []
+    },
     {
       "version": "0.8.55",
       "date": "2026-12-13",

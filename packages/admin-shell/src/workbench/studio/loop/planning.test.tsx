@@ -101,25 +101,14 @@ it.each(['en', 'es'])(
   },
 );
 it.each([BriefPage, PlanPage])(
-  'holds Next until a save even if a callback is supplied: %s',
+  'Next works before a save: the press itself saves the step: %s',
   (View) => {
     const next = vi.fn();
-    const r = render(wrap(<View sample={sample} draft={draft} onNext={next} />));
+    render(wrap(<View sample={sample} draft={draft} onNext={next} />));
     const button = screen.getByRole('button', { name: /Looks right/ });
-    expect(button).toHaveProperty('disabled', true);
-    expect(screen.getByText('Save this step first')).toBeTruthy();
+    expect(button).toHaveProperty('disabled', false);
+    expect(screen.queryByText('Save this step first')).toBeNull();
     fireEvent.click(button);
-    expect(next).not.toHaveBeenCalled();
-    r.rerender(
-      wrap(
-        <View
-          sample={sample}
-          draft={{ save: { ...unsaved, state: 'saved', commit: 'abc1234' } }}
-          onNext={next}
-        />,
-      ),
-    );
-    fireEvent.click(screen.getByRole('button', { name: /Looks right/ }));
     expect(next).toHaveBeenCalledOnce();
   },
 );
@@ -217,8 +206,9 @@ it.each(['brief', 'plan', 'journeys'] as const)(
     if (page !== 'journeys') {
       fireEvent.click(screen.getByRole('button', { name: /Looks right/ }));
       expect(r.onStep).toHaveBeenCalledOnce();
+      // Unsaved files again: Next still works, and saves them in the same press.
       r.rerender(r.view({ ...r.state, plan: { ...r.state.plan, unsaved: [file] } }));
-      expect(screen.getByRole('button', { name: /Looks right/ })).toHaveProperty('disabled', true);
+      expect(screen.getByRole('button', { name: /Looks right/ })).toHaveProperty('disabled', false);
     }
   },
 );
@@ -241,7 +231,9 @@ it.each(['missing field', 'failed read'] as const)(
     }
     expect(screen.queryByText('Saved')).toBeNull();
     expect(screen.queryByText('No files in this step need saving')).toBeNull();
-    expect(screen.getByRole('button', { name: /Looks right/ })).toHaveProperty('disabled', true);
+    // Next saves the step itself; choosing files by hand is in Details.
+    for (const b of await screen.findAllByRole('button', { name: /^(Details|Detalles)$/ }))
+      fireEvent.click(b);
     const save = screen.getByRole('button', { name: 'Save this step' });
     expect(save).toHaveProperty('disabled', false);
     expect(
@@ -251,7 +243,6 @@ it.each(['missing field', 'failed read'] as const)(
     ).toBeTruthy();
     fireEvent.click(save);
     await screen.findByText('Git did not save this step.');
-    expect(screen.getByRole('button', { name: /Looks right/ })).toHaveProperty('disabled', true);
     expect(r.onStep).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'Reload file list' }));
     await screen.findByText('abc1234');
@@ -270,6 +261,8 @@ it('served save failure retains the files and keeps Next waiting', async () => {
     .mockResolvedValueOnce({ ...preview, preview: files })
     .mockResolvedValueOnce({ ok: false, detail: 'Git could not save these files.' });
   const r = served('brief', facts(), post);
+  for (const b of await screen.findAllByRole('button', { name: /^(Details|Detalles)$/ }))
+    fireEvent.click(b);
   fireEvent.click(await screen.findByRole('checkbox', { name: 'plan/notes.md' }));
   const save = screen.getByRole('button', { name: 'Save' });
   await waitFor(() => expect(save).toHaveProperty('disabled', false));
@@ -280,7 +273,6 @@ it('served save failure retains the files and keeps Next waiting', async () => {
   for (const file of files)
     expect(screen.getByRole('checkbox', { name: file })).toHaveProperty('checked', true);
   expect(screen.getByRole('button', { name: 'Save' })).toHaveProperty('disabled', false);
-  expect(screen.getByRole('button', { name: /Looks right/ })).toHaveProperty('disabled', true);
   expect(r.onStep).not.toHaveBeenCalled();
 });
 it('served Read C-002 opens its row read only and closes it without a mutation', () => {
@@ -316,7 +308,7 @@ it('a disabled journey player explains that it waits for a playable prototype', 
   reasons(r.container);
 });
 
-it('a writing step with an unreadable preview never invents a zero file count', () => {
+it('a writing step with an unreadable preview never invents a zero file count', async () => {
   const state = facts();
   delete state.plan.unsaved;
   state.chats = [{ id: 'writing', title: 'brief', state: 'running', agent: 'claude' }];
@@ -326,7 +318,39 @@ it('a writing step with an unreadable preview never invents a zero file count', 
   expect(screen.queryByRole('button', { name: 'Save this step' })).toBeNull();
   expect(r.container.textContent).not.toContain('0 files');
   r.rerender(r.view({ ...state, chats: [] }));
+  for (const b of await screen.findAllByRole('button', { name: /^(Details|Detalles)$/ }))
+    fireEvent.click(b);
   expect(screen.getByRole('button', { name: 'Save this step' })).toHaveProperty('disabled', false);
   expect(r.container.textContent).toContain('review and select');
   expect(r.container.textContent).not.toContain('0 files');
+});
+
+it('one press of Looks right saves the step’s files, then opens the next step', async () => {
+  const files = ['plan/brief.md', 'plan/friction.md'];
+  const post = vi.fn<Parameters<typeof studioActions>[0]>(async (_path, body) =>
+    (body as { fingerprint?: string }).fingerprint
+      ? { ok: true, commit: 'abc1234', files }
+      : { ok: false, preview: files, candidates: files, fingerprint: 'listed' },
+  );
+  const r = served('brief', facts(), post);
+  const next = screen.getByRole('button', { name: /Looks right/ });
+  await waitFor(() => expect(next).toHaveProperty('disabled', false));
+  fireEvent.click(next);
+  await waitFor(() => expect(r.onStep).toHaveBeenCalledOnce());
+  expect(post).toHaveBeenCalledWith('/api/save', { step: 'brief', fingerprint: 'listed', files });
+});
+
+it('a refused save in Looks right stays on the step and says why', async () => {
+  const files = ['plan/brief.md'];
+  const post = vi.fn<Parameters<typeof studioActions>[0]>(async (_path, body) =>
+    (body as { fingerprint?: string }).fingerprint
+      ? { ok: false, detail: 'The files changed. Look again.' }
+      : { ok: false, preview: files, candidates: files, fingerprint: 'listed' },
+  );
+  const r = served('brief', facts(), post);
+  const next = screen.getByRole('button', { name: /Looks right/ });
+  await waitFor(() => expect(next).toHaveProperty('disabled', false));
+  fireEvent.click(next);
+  expect((await screen.findAllByText('The files changed. Look again.')).length).toBeGreaterThan(0);
+  expect(r.onStep).not.toHaveBeenCalled();
 });
