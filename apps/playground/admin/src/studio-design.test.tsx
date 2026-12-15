@@ -66,8 +66,11 @@ describe('the built D2 Brand and Prototype scenes', () => {
     expect(texts(html)).toContain('Write the journeys');
   });
 
-  it('explains Save and version gates and names the files Record version saves', () => {
-    expect(texts(draw(designData('brand-waits')))).toContain('Save this step first');
+  it('explains the version gate and names the files Record version saves', () => {
+    // Brand has no Save gate: its Approve saves the files, which wait in Details.
+    const brand = texts(draw(designData('brand-waits')));
+    expect(brand).not.toContain('Save this step first');
+    expect(brand).toContain('Details');
     const props = designData('proto-record');
     const visible = texts(draw(props));
     expect(visible).toContain('Record a version first');

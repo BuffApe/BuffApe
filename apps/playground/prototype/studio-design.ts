@@ -4,7 +4,7 @@ import { type DesignState, designData } from './studio-design-data.ts';
 
 const states: readonly [DesignState, string][] = [
   ['brand-approved', 'Brand: approved direction and commit'],
-  ['brand-waits', 'Brand: Save before approval'],
+  ['brand-waits', 'Brand: unsaved files, Approve saves them'],
   ['proto-record', 'Prototype: files Record version saves'],
   ['proto-toolbar', 'Prototype: canvas toolbar across the page'],
 ];

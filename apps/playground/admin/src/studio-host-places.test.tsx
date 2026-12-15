@@ -1,7 +1,7 @@
 import { createI18n } from '@buffcore/i18n';
 import { I18nProvider } from '@buffcore/i18n/react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { adminCatalog } from '../../../../packages/admin-shell/src/i18n/index.ts';
 import { studioCatalog } from '../../../../packages/admin-shell/src/workbench/studio/i18n/index.ts';
 import {
@@ -12,6 +12,9 @@ import {
 import { studioHostPlacesScenes } from '../../prototype/studio-host-places.ts';
 import type { StudioHostPlacesProps } from '../../prototype/studio-host-places-data.ts';
 import { StudioHostPlaces } from '../../prototype/studio-host-places-view.tsx';
+
+// Each test draws whole studio pages: well under a second here, over 5 s on a busy CI runner.
+vi.setConfig({ testTimeout: 30_000 });
 
 type Scene = (typeof studioHostPlacesScenes)[number];
 const propsOf = (scene: Scene) => JSON.parse(JSON.stringify(scene.props)) as StudioHostPlacesProps;
