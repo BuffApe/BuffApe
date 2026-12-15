@@ -4,6 +4,21 @@ One section per release (a git tag). **Upgrade notes** list anything that breaks
 
 ## Unreleased
 
+## v0.8.57 (2026-12-15)
+
+**Highlights**
+
+- New: a product can open in light or dark by default: `createAppShell({ mode: 'light' })`, as the console's `createAdmin` already could. A person's own choice in Settings still wins.
+- Fixed: two playground tests that failed on GitHub CI after 0.8.56.
+
+- **The app's starting mode:** `createAppShell` takes `mode` (`light`, `dark`, `contrast` or one the product adds): the mode the app opens in until the person picks one in Settings, instead of the device's. A saved choice always wins, and `system` in Settings still follows the device. The console's `createAdmin` has taken the same `mode` since earlier releases.
+
+  **Upgrade:** nothing to do. A product that wants a starting mode adds `mode` to `apps/app/src/shell.ts` and `apps/admin/src/main.tsx`.
+
+- **Playground tests on CI:** the Brand scene's test follows one press per step (no Save gate; the files wait in Details), and the host-places drawings, which draw whole studio pages, get 30 s on a busy CI runner.
+
+  **Upgrade:** nothing to do.
+
 ## v0.8.56 (2026-12-14)
 
 **Highlights**

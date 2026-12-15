@@ -92,7 +92,7 @@ A product keeps its design system in one folder at its root, so a change of look
 | Who | Changes | How |
 |---|---|---|
 | **The builder** (product owner, BuffApe customer) | The product's theme | In the prototype's theme panel: start from a starter theme, adjust it and watch every screen change; the theme is approved with a prototype version ([PROTOTYPE.md](PROTOTYPE.md)) |
-| **End users** | Their mode | Light, dark, high contrast and the product's extras (labeled `shell.settings.mode.<mode>` in the product's catalog), in Settings; saved on the device (v0.1), defaulting to the device setting |
+| **End users** | Their mode | Light, dark, high contrast and the product's extras (labeled `shell.settings.mode.<mode>` in the product's catalog), in Settings; saved on the device (v0.1), defaulting to the device setting, or to the product's `mode` (`createAppShell` and `createAdmin`, 0.8.57) |
 | **Organizations** (Scale) | Their brand | Logo, names, brand color within the checks below, on top of the product's theme |
 
 A product's theme is a file in its repository (`design/theme.ts`; BuffCore's starter themes are in `@buffcore/tokens`), so every change has a version, a review and a rollback. Themes switch at runtime without a reload.

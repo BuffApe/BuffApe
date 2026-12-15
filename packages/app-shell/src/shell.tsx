@@ -32,6 +32,7 @@ import { takePreviewToken } from './preview.tsx';
 import { ReportProblemProvider } from './reports/report-problem.tsx';
 import { Gate } from './shell-gate.tsx';
 import { createDeviceStore, createPrefsStore, createTokenStore } from './storage.ts';
+import type { Mode } from './themes.ts';
 
 export interface AppShellConfig {
   /**
@@ -56,6 +57,11 @@ export interface AppShellConfig {
   fonts?: Fonts;
   /** The release on events and error reports. */
   release?: string;
+  /**
+   * The display mode the app opens in, until the person picks one in Settings; the device's when
+   * absent. A saved choice always wins.
+   */
+  mode?: Mode;
   /** Pseudo-locales and the theme switch. Defaults to development builds. */
   dev?: boolean;
   /**
@@ -196,7 +202,7 @@ export function createAppShell(config: AppShellConfig) {
         <I18nProvider translator={translator} languages={languages}>
           <DeviceModeContext.Provider value={devices}>
             <ShellProvider shell={shell} devices={devices}>
-              <Look prefs={prefs}>
+              <Look prefs={prefs} start={config.mode}>
                 <MaintenanceGate store={maintenance}>
                   <ReportProblemProvider>
                     <Gate

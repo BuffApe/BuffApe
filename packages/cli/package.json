@@ -1,7 +1,7 @@
 {
   "name": "@buffcore/cli",
   "displayName": "BuffCore",
-  "version": "0.8.56",
+  "version": "0.8.57",
   "description": "The `ape` command: create, dev, migrate, seed, prototype, deploy and a local MCP server for coding agents.",
   "license": "Apache-2.0",
   "author": "BuffApe",
@@ -78,6 +78,21 @@
     "tsx": "4.23.15"
   },
   "highlights": [
+    {
+      "version": "0.8.57",
+      "date": "2026-12-15",
+      "lines": [
+        {
+          "kind": "new",
+          "text": "a product can open in light or dark by default: `createAppShell({ mode: 'light' })`, as the console's `createAdmin` already could. A person's own choice in Settings still wins."
+        },
+        {
+          "kind": "fixed",
+          "text": "two playground tests that failed on GitHub CI after 0.8.56."
+        }
+      ],
+      "notesFor": []
+    },
     {
       "version": "0.8.56",
       "date": "2026-12-14",

@@ -11,9 +11,13 @@ vi.mock('./context.ts', async (original) => ({
 beforeEach(() => vi.resetModules());
 afterEach(() => vi.restoreAllMocks());
 
-it.each(['dark', 'light'] as const)('commits %s tokens when content first mounts', async (mode) => {
+/** Mounts Look on a device in `device` mode; returns the text colours each commit drew. */
+async function mount(
+  device: 'dark' | 'light',
+  props: { start?: 'light' | 'dark'; saved?: 'light' | 'dark' } = {},
+) {
   const { Appearance } = await import('react-native');
-  vi.spyOn(Appearance, 'getColorScheme').mockReturnValue(mode);
+  vi.spyOn(Appearance, 'getColorScheme').mockReturnValue(device);
   const { UnistylesRuntime } = await import('react-native-unistyles');
   vi.mocked(UnistylesRuntime.setTheme).mockImplementation((name) => {
     Reflect.set(UnistylesRuntime, 'themeName', name);
@@ -35,11 +39,30 @@ it.each(['dark', 'light'] as const)('commits %s tokens when content first mounts
 
   render(
     <I18nProvider translator={createI18n({ catalogs: [], locale: 'en' })}>
-      <Look prefs={{ load: async () => ({}), save: async () => {} }}>
+      <Look
+        prefs={{
+          load: async () => (props.saved ? { mode: props.saved } : {}),
+          save: async () => {},
+        }}
+        start={props.start}
+      >
         <Probe />
       </Look>
     </I18nProvider>,
   );
   await waitFor(() => expect(commits).not.toHaveLength(0));
-  expect(commits).toEqual([themes.neutral.color[mode]['text-strong']]);
+  return commits;
+}
+
+it.each(['dark', 'light'] as const)('commits %s tokens when content first mounts', async (mode) => {
+  expect(await mount(mode)).toEqual([themes.neutral.color[mode]['text-strong']]);
+});
+
+it('opens in the product’s start mode on a dark device, and a saved choice still wins', async () => {
+  expect(await mount('dark', { start: 'light' })).toEqual([
+    themes.neutral.color.light['text-strong'],
+  ]);
+  vi.resetModules();
+  const saved = await mount('dark', { start: 'light', saved: 'dark' });
+  expect(saved.at(-1)).toBe(themes.neutral.color.dark['text-strong']);
 });

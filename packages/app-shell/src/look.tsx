@@ -17,16 +17,19 @@ export interface Prefs {
 /** Theme, mode and reading direction. Modes switch at runtime through Unistyles. */
 export function Look({
   prefs,
+  start = 'system',
   children,
 }: {
   prefs: ReturnType<typeof createPrefsStore<Prefs>>;
+  /** The mode before the person picks one: the product's choice, else the device's. */
+  start?: Mode;
   children: ReactNode;
 }) {
   const { platform } = useShell();
   const { product, choices } = configuredThemes();
   const [saved, setSaved] = useState<Prefs>();
   const [themeReady, setThemeReady] = useState(false);
-  const state = saved ?? { mode: 'system', theme: product.key };
+  const state = saved ?? { mode: start, theme: product.key };
   const { locale, dir } = useLocale();
 
   useEffect(() => {
@@ -34,14 +37,14 @@ export function Look({
     void prefs.load().then(({ mode, theme }) => {
       if (!current) return;
       setSaved({
-        mode: mode ?? 'system',
+        mode: mode ?? start,
         theme: choices.find((choice) => choice.key === theme)?.key ?? product.key,
       });
     });
     return () => {
       current = false;
     };
-  }, [prefs, choices, product.key]);
+  }, [prefs, choices, product.key, start]);
 
   const available = choices.find((c) => c.key === state.theme)?.modes ?? [
     'light',
