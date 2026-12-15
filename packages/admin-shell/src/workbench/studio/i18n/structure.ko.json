@@ -1,5 +1,7 @@
 {
   "studio.structure.sampleDuplicate": "앱에서 두 섹션의 이름이 모두 '회원용 노트'예요. 섹션마다 다른 이름을 붙인 뒤 다시 시도하세요.",
+  "studio.structure.fix": "{agent}에게 고쳐 달라고 하기",
+  "studio.structure.fixAsk": "구조 파일에 문제가 있어요: {problem} plan/structure.md를 고쳐 주세요. 같은 화면을 같은 이름으로 적은 변경이 있으면 그것도 고쳐서 구조가 오류 없이 읽히게 해 주세요.",
   "studio.structure.invalid": "행을 보여 주려면 먼저 구조 파일을 고쳐야 해요.",
   "studio.structure.sampleMissing": "보관함에 첫 화면이 필요해요. 보관함이 어디서 열릴지 고른 뒤 다시 시도하세요.",
   "studio.frame.page.structure": "구조",

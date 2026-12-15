@@ -1,6 +1,9 @@
 export default {
   'studio.structure.sampleDuplicate':
     'Dos secciones se llaman Notas para los miembros en la aplicación. Dale un nombre propio a cada una y vuelve a intentarlo.',
+  'studio.structure.fix': 'Pedir a {agent} que lo arregle',
+  'studio.structure.fixAsk':
+    'El archivo de estructura tiene un problema: {problem} Corrige plan/structure.md, y el cambio que lista la misma pantalla si la nombra igual, para que la estructura se lea sin errores.',
   'studio.structure.invalid':
     'El archivo de estructura necesita una corrección antes de mostrar sus filas.',
   'studio.structure.sampleMissing':

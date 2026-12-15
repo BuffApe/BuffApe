@@ -4,6 +4,16 @@ One section per release (a git tag). **Upgrade notes** list anything that breaks
 
 ## Unreleased
 
+## v0.8.58 (2026-12-15)
+
+**Highlights**
+
+- Better: when the structure file has a problem, Structure's error has a button that asks the agent to fix it, with the problem in its words.
+
+- **Structure's problem, back to the agent:** a structure file the studio can't read (a console screen named by its label, say) shows its error with "Ask {agent} to fix it", which sends the error to the Structure step's chat. Before, the only way was a button at the bottom of the page that didn't say what was wrong.
+
+  **Upgrade:** nothing to do.
+
 ## v0.8.57 (2026-12-15)
 
 **Highlights**

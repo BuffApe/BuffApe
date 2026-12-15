@@ -1,7 +1,7 @@
 {
   "name": "@buffcore/cli",
   "displayName": "BuffCore",
-  "version": "0.8.57",
+  "version": "0.8.58",
   "description": "The `ape` command: create, dev, migrate, seed, prototype, deploy and a local MCP server for coding agents.",
   "license": "Apache-2.0",
   "author": "BuffApe",
@@ -78,6 +78,17 @@
     "tsx": "4.23.15"
   },
   "highlights": [
+    {
+      "version": "0.8.58",
+      "date": "2026-12-15",
+      "lines": [
+        {
+          "kind": "better",
+          "text": "when the structure file has a problem, Structure's error has a button that asks the agent to fix it, with the problem in its words."
+        }
+      ],
+      "notesFor": []
+    },
     {
       "version": "0.8.57",
       "date": "2026-12-15",

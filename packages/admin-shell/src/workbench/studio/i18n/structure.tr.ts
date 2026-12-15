@@ -1,6 +1,9 @@
 export default {
   'studio.structure.sampleDuplicate':
     'Uygulamada iki bölümün adı Üyeler için notlar. Her bölüme kendi adını verin, sonra yeniden deneyin.',
+  'studio.structure.fix': '{agent} düzeltsin',
+  'studio.structure.fixAsk':
+    'Yapı dosyasında bir sorun var: {problem} plan/structure.md dosyasını ve aynı ekranı aynı adla listeleyen değişikliği düzelt; yapı hatasız okunsun.',
   'studio.structure.invalid':
     'Satırlarının gösterilebilmesi için yapı dosyasının düzeltilmesi gerekiyor.',
   'studio.structure.sampleMissing':

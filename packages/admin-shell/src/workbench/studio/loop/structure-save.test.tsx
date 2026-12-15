@@ -111,15 +111,26 @@ it('uses the same step decision for missing, clean, unsaved and invalid files', 
   state.plan.unsaved = [];
   state.plan.structure = { rows: [], notes: [], problem: 'Archive needs a first screen.' };
   expect(loopStage(state)).toBe('structure');
+  const onStep = vi.fn();
   render(
     <LoopLocale>
       <StudioPages
         state={state}
         page="structure"
         actions={studioActions(vi.fn())}
-        onStep={vi.fn()}
+        onStep={onStep}
       />
     </LoopLocale>,
+  );
+  // The problem goes back to the agent in one press, beside the problem, with its words.
+  fireEvent.click(
+    within(screen.getByRole('alert')).getByRole('button', { name: /^Ask .+ to fix it$/ }),
+  );
+  expect(onStep).toHaveBeenCalledWith(
+    newChatFor('structure'),
+    expect.stringContaining('Archive needs a first screen.'),
+    undefined,
+    true,
   );
   expect(screen.getByRole('alert').textContent).toContain('Archive');
   expect(screen.queryByText('Saved')).toBeNull();

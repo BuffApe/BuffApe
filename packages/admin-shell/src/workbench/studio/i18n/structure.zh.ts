@@ -2,6 +2,9 @@
 export default {
   'studio.structure.sampleDuplicate':
     '应用里有两个版块都叫“会员笔记”。给每个版块起一个自己的名字，然后重试。',
+  'studio.structure.fix': '让 {agent} 修复',
+  'studio.structure.fixAsk':
+    '结构文件有问题：{problem} 请修改 plan/structure.md，如果某个变更用同样的名字列出了这个屏幕，也一并修改，让结构能无误读取。',
   'studio.structure.invalid': '结构文件需要先修正，才能显示其中的行。',
   'studio.structure.sampleMissing': '“归档”需要一个首屏。选择“归档”从哪里打开，然后重试。',
   'studio.frame.page.structure': '结构',

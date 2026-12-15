@@ -3,6 +3,7 @@ import { useT } from '@buffcore/i18n/react';
 import type { ReactNode } from 'react';
 import { Badge } from '../../../components/Badge.tsx';
 import { Banner } from '../../../components/Banner.tsx';
+import { Button } from '../../../components/Button.tsx';
 import { Page } from '../../../components/Page.tsx';
 import { DocHeading, SavedMark, StepSlot } from './one/StepParts.tsx';
 import { TwoColumns } from './parts.tsx';
@@ -38,6 +39,8 @@ export interface StructurePageProps {
   onSurface?: (surface: FirstSurface) => void;
   /** The step's "Your turn" card; drawn without one, the page shows only the step's own. */
   card?: ReactNode;
+  /** Sends the file's problem to the step's agent; unset while it works or when no chat can start. */
+  onFix?: () => unknown;
 }
 
 /** Structure describes navigation intent; planning chat writes the file, the shared save commits it. */
@@ -69,7 +72,20 @@ export function StructurePage(props: StructurePageProps) {
         why={why}
         onNext={onNext}
       />
-      {problem && <Banner tone="error">{problem}</Banner>}
+      {problem && (
+        <Banner
+          tone="error"
+          action={
+            props.onFix && (
+              <Button variant="secondary" size="sm" onClick={() => void props.onFix?.()}>
+                {t('studio.structure.fix', { agent })}
+              </Button>
+            )
+          }
+        >
+          {problem}
+        </Banner>
+      )}
       {progress !== 'not-started' && <DocHeading step="structure" />}
       <TwoColumns
         main={

@@ -1,6 +1,9 @@
 export default {
   'studio.structure.sampleDuplicate':
     'アプリ内の2つのセクションが「メンバー向けメモ」という名前です。それぞれに別の名前を付けて、もう一度お試しください。',
+  'studio.structure.fix': '{agent} に直してもらう',
+  'studio.structure.fixAsk':
+    '構成ファイルに問題があります: {problem} plan/structure.md を直してください。同じ画面を同じ名前で挙げている変更があれば、それも直して、構成がエラーなく読めるようにしてください。',
   'studio.structure.invalid': '構成ファイルの行を表示する前に、修正が必要です。',
   'studio.structure.sampleMissing':
     'アーカイブには最初の画面が必要です。アーカイブがどこで開くかを選んで、もう一度お試しください。',

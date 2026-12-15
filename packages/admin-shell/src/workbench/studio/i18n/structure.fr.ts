@@ -1,6 +1,9 @@
 export default {
   'studio.structure.sampleDuplicate':
     'Deux sections s’appellent Notes pour les membres dans l’app. Donnez à chaque section son propre nom, puis réessayez.',
+  'studio.structure.fix': 'Demander à {agent} de corriger',
+  'studio.structure.fixAsk':
+    'Le fichier de structure a un problème : {problem} Corrige plan/structure.md, et le changement qui liste le même écran s’il le nomme de la même façon, pour que la structure se lise sans erreur.',
   'studio.structure.invalid':
     'Le fichier de structure doit être corrigé avant que ses lignes puissent s’afficher.',
   'studio.structure.sampleMissing':

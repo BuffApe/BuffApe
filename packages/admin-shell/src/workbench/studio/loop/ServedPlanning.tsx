@@ -1,4 +1,5 @@
 import type { Chat, NewChat, StudioState } from '@buffcore/contracts/workbench';
+import { useT } from '@buffcore/i18n/react';
 import { type ReactNode, useState } from 'react';
 import type { StudioActions } from '../../app/actions.ts';
 import { agentName } from '../../app/agents.ts';
@@ -28,6 +29,7 @@ interface Props {
 
 export function ServedPlanning(props: Props) {
   const { state } = props;
+  const t = useT();
   const planning = usePlanningDraft(props);
   const { step, draft, onNext, send } = planning;
   const own = props.chat?.page === step && !props.chat.change ? props.chat : undefined;
@@ -48,6 +50,12 @@ export function ServedPlanning(props: Props) {
     send: planning.say,
   });
   const card: ReactNode = <OneCard {...one} />;
+  // The structure file's problem goes back to the agent that wrote it, in one press.
+  const problem = state.plan?.structure?.problem;
+  const fixStructure =
+    problem && planning.say && !planning.writing
+      ? () => planning.say?.(t('studio.structure.fixAsk', { problem }))
+      : undefined;
   if (step === 'structure')
     return (
       <StructurePage
@@ -59,6 +67,7 @@ export function ServedPlanning(props: Props) {
         draft={draft}
         onStart={send}
         onNext={onNext}
+        onFix={fixStructure}
         onSurface={props.actions.chooseSurface}
         card={card}
       />

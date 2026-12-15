@@ -1,6 +1,9 @@
 export default {
   'studio.structure.sampleDuplicate':
     'Two sections are called Notes for members in the app. Give each section its own name, then try again.',
+  'studio.structure.fix': 'Ask {agent} to fix it',
+  'studio.structure.fixAsk':
+    'The structure file has a problem: {problem} Fix plan/structure.md, and the change that lists the same screen if it names it the same way, so the structure reads cleanly.',
   'studio.structure.invalid': 'The structure file needs a correction before its rows can be shown.',
   'studio.structure.sampleMissing':
     'Archive needs a first screen. Choose where Archive opens, then try again.',

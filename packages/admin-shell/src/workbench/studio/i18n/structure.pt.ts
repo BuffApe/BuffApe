@@ -3,6 +3,9 @@ import type { Messages } from '@buffcore/i18n';
 const messages: Messages = {
   'studio.structure.sampleDuplicate':
     'Duas seções se chamam Notas para membros no app. Dê a cada seção um nome próprio e tente de novo.',
+  'studio.structure.fix': 'Pedir a {agent} para corrigir',
+  'studio.structure.fixAsk':
+    'O arquivo de estrutura tem um problema: {problem} Corrija plan/structure.md, e a mudança que lista a mesma tela se ela a nomeia do mesmo jeito, para que a estrutura seja lida sem erros.',
   'studio.structure.invalid':
     'O arquivo de estrutura precisa de uma correção antes que suas linhas possam ser mostradas.',
   'studio.structure.sampleMissing':
