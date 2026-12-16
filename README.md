@@ -255,6 +255,7 @@ They are published on npm under `@buffcore`.
 | `@buffcore/i18n` | `t()` with ICU messages, catalogs, `Intl` formats and locale fallback |
 | `@buffcore/emails` | The email layout and core templates (React Email) |
 | `@buffcore/storage` | Private object storage over the S3 API |
+| `@buffcore/analytics` | Usage events: one checked list of events, a collector on SQLite or Postgres, metrics and SVG charts |
 | `@buffcore/config` | TypeScript, Biome and Vitest presets, and `defineProduct` |
 | `@buffcore/build-agent` | Builds an iOS app on your own Mac, one job at a time |
 | `@buffcore/payments` | Extension: plans and one-off payments through Stripe Checkout |
