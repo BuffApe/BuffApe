@@ -84,6 +84,19 @@ describe('one press of Approve: the next step', () => {
     expect(approveStep(passed, new Set(['check:c1']))).toEqual({ do: 'record', key: 'record:c1' });
   });
 
+  it('approves the version its snapshot proved after the version file is saved, never records again', () => {
+    const proof = { change: 'C-001', checkout: '/app', commit: 'c1' };
+    const saved = facts({
+      reply: reply({ status: 'passed', recordable: false, proof }, { commit: 'c2' }),
+      versions: [version(1, 'c1')],
+    });
+    expect(approveStep(saved, new Set(['record:c1']))).toEqual({
+      do: 'approve',
+      key: 'approve:1',
+      version: 1,
+    });
+  });
+
   it('a new commit after a save starts its own steps', () => {
     const saved = facts({ reply: reply({}, { commit: 'c2' }) });
     expect(approveStep(saved, new Set(['save:c1']))).toEqual({ do: 'check', key: 'check:c2' });

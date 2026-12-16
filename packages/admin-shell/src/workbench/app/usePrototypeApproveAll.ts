@@ -52,7 +52,11 @@ export function approveStep(facts: ApproveFacts, tried: ReadonlySet<string>): Ap
     return { stop: name };
   };
   if (reply.source.dirty) return step('save');
-  const version = facts.versions.findLast((entry) => entry.commit === commit)?.version;
+  // A version records the commit its snapshot proved; saving the version file moves the source on.
+  const proven = reply.proof?.commit;
+  const version = facts.versions.findLast(
+    (entry) => entry.commit === commit || (!!proven && entry.commit === proven),
+  )?.version;
   if (version) {
     if (facts.approved.includes(version)) return { done: true };
     // Approving is the last step: its own answer says approved, signed and waiting, or refused.

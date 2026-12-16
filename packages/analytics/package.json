@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/analytics",
-  "version": "0.8.60",
+  "version": "0.8.61",
   "description": "Usage events with no dependencies: the one list of events, the batch check, the install ID's rule, the public list, the sample, a collector with SQLite and Postgres stores, metrics and SVG charts.",
   "license": "Apache-2.0",
   "author": "BuffApe",

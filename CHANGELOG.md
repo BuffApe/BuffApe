@@ -4,6 +4,16 @@ One section per release (a git tag). **Upgrade notes** list anything that breaks
 
 ## Unreleased
 
+## v0.8.61 (2026-12-16)
+
+**Highlights**
+
+- Fixed: one press of Approve on the Prototype step could record version after version without approving one, when the new version file was saved before the approval. It now approves the version its check proved.
+
+- **Prototype's one Approve finds the version it recorded:** a version keeps the commit its snapshot proved, and saving the version file moves the checkout on; one press now matches that proved commit too, so it approves instead of recording again. A journey test now runs the real studio page against the real studio server over a real Git product and presses only Approve.
+
+  **Upgrade:** nothing to do.
+
 ## v0.8.60 (2026-12-16)
 
 **Highlights**
