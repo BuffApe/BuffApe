@@ -4,7 +4,21 @@ One section per release (a git tag). **Upgrade notes** list anything that breaks
 
 ## Unreleased
 
+## v0.8.63 (2026-12-16)
+
+**Highlights**
+
+- Fixed: 0.8.62's release notes now open with their highlights, as every release's do.
+
+- **0.8.62's changelog:** its section gained the Highlights block every release opens with, and the CLI's package.json carries it. No product change.
+
+  **Upgrade:** nothing to do.
+
 ## v0.8.62 (2026-12-16)
+
+**Highlights**
+
+- Better: tests that only failed on slower machines now pass there too. No change to products.
 
 - **Tests that timed out on two-core CI runners:** a studio card test now polls slower than a redraw, so it settles on a busy machine, and the playground's studio scene tests get 30 seconds. No product change.
 

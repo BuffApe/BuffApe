@@ -1,7 +1,7 @@
 {
   "name": "@buffcore/cli",
   "displayName": "BuffCore",
-  "version": "0.8.62",
+  "version": "0.8.63",
   "description": "The `ape` command: create, dev, migrate, seed, prototype, deploy and a local MCP server for coding agents.",
   "license": "Apache-2.0",
   "author": "BuffApe",
@@ -78,6 +78,28 @@
     "tsx": "4.23.15"
   },
   "highlights": [
+    {
+      "version": "0.8.63",
+      "date": "2026-12-16",
+      "lines": [
+        {
+          "kind": "fixed",
+          "text": "0.8.62's release notes now open with their highlights, as every release's do."
+        }
+      ],
+      "notesFor": []
+    },
+    {
+      "version": "0.8.62",
+      "date": "2026-12-16",
+      "lines": [
+        {
+          "kind": "better",
+          "text": "tests that only failed on slower machines now pass there too. No change to products."
+        }
+      ],
+      "notesFor": []
+    },
     {
       "version": "0.8.61",
       "date": "2026-12-16",
