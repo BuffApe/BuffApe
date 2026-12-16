@@ -1,0 +1,22 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Something broken? Use **Report a problem** in the studio, or open a [bug report](https://github.com/buffape/buffape/issues/new?template=bug.yml).
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What you're trying to do, and where you're stuck.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: From `pnpm ape --version`, if it's about a product.
+  - type: input
+    id: agent
+    attributes:
+      label: Coding agent
+      description: Claude Code, Codex, OpenCode or another, if one is involved.
