@@ -7,6 +7,7 @@ import { StudioPages } from './pages.tsx';
 import type { SnapshotReply } from './prototype-snapshot.ts';
 import { ServedPrototype } from './ServedPrototype.tsx';
 import { LoopLocale, loopFacts } from './test/loop-fixture.tsx';
+import { openPrototypeDetails } from './test/prototype-details.ts';
 import { FIRST_READ_MS } from './usePrototypeSnapshot.ts';
 
 const app = 'https://app.example.test';
@@ -290,6 +291,7 @@ it('keeps the preview while the home read is slow and when saved source cannot b
   render(draw());
   await act(async () => {});
   const playing = playStepTwo();
+  openPrototypeDetails();
   const take = screen.getByRole('button', { name: 'Take snapshot' });
   const record = screen.getByRole('button', { name: 'Record version' });
   const approve = () =>
@@ -334,6 +336,7 @@ it('does not restart a pending source recheck when only the stack output changes
   actions.save = vi.fn(async () => ({ ok: false }));
   const { rerender } = render(draw());
   await act(async () => {});
+  openPrototypeDetails();
   await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Record version' })));
   expect(snapshot).toHaveBeenCalledTimes(2);
   rerender(draw({ ...state, stack: { ...state.stack, output: 'GET /' } }));

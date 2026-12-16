@@ -38,5 +38,14 @@
   "simple.bar.first": "{ready}準備完了",
   "simple.bar.empty": "記録されたバージョンはまだありません。",
   "simple.try.other": "ほかのジャーニー",
-  "simple.data.unavailable": "このサンプルは利用できません。"
+  "simple.data.unavailable": "このサンプルは利用できません。",
+  "simple.one.save": "エージェントのファイルを保存しています…",
+  "simple.one.check": "すべての画面を確認しています…",
+  "simple.one.record": "このバージョンを記録しています…",
+  "simple.one.approve": "承認しています…",
+  "simple.one.stop.servers": "アプリが起動していないため、画面を確認できません。起動してから、もう一度「承認」を押してください。",
+  "simple.one.stop.linked": "この変更は専用のチェックアウトにあります。そこにあるターミナルから保存して記録してください。",
+  "simple.one.stop.save": "ファイルを保存できませんでした。「承認」を押してもう一度試すか、チャットで聞いてください。",
+  "simple.one.stop.check": "画面を確認できませんでした。「承認」を押してもう一度試してください。",
+  "simple.one.stop.record": "このバージョンを記録できませんでした。「承認」を押してもう一度試してください。"
 }

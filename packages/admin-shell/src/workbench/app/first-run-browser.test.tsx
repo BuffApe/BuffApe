@@ -109,6 +109,16 @@ async function mount(width: number, locale: string, options: MountOptions = {}) 
       exact: true,
     })
     .waitFor();
+  if ((options.route ?? 'prototype') === 'prototype') {
+    // The saved source and check panels sit in the step's closed Details fold.
+    const fold = page.getByRole('button', {
+      name: locale === 'es' ? 'Detalles' : 'Details',
+      exact: true,
+      expanded: false,
+    });
+    await fold.first().waitFor();
+    for (const button of await fold.all()) await button.click();
+  }
   return {
     page,
     state,
@@ -341,6 +351,14 @@ it.each(['en', 'es'])(
         await f.page.evaluate(() => {
           location.hash = '/prototype';
         });
+        // The saved source's loading line sits in the step's closed Details fold.
+        const fold = f.page.getByRole('button', {
+          name: locale === 'es' ? 'Detalles' : 'Details',
+          exact: true,
+          expanded: false,
+        });
+        await fold.first().waitFor();
+        for (const button of await fold.all()) await button.click();
         const loading = f.page
           .locator('#studio-page')
           .getByRole('status')

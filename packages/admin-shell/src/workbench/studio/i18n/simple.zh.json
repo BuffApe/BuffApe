@@ -38,5 +38,14 @@
   "simple.bar.first": "{ready} 已就绪",
   "simple.bar.empty": "还没有记录任何版本。",
   "simple.try.other": "其他旅程",
-  "simple.data.unavailable": "这个示例不可用。"
+  "simple.data.unavailable": "这个示例不可用。",
+  "simple.one.save": "正在保存代理的文件…",
+  "simple.one.check": "正在检查每个页面…",
+  "simple.one.record": "正在记录这个版本…",
+  "simple.one.approve": "正在批准…",
+  "simple.one.stop.servers": "应用没有运行，所以无法检查它的页面。请先启动，再点一次“批准”。",
+  "simple.one.stop.linked": "这个更改在它自己的检出目录里。请在那里的终端中保存并记录。",
+  "simple.one.stop.save": "文件没能保存。点“批准”再试一次，或在聊天里询问。",
+  "simple.one.stop.check": "页面没能检查。点“批准”再试一次。",
+  "simple.one.stop.record": "这个版本没能记录。点“批准”再试一次。"
 }

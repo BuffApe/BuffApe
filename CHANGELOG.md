@@ -4,6 +4,16 @@ One section per release (a git tag). **Upgrade notes** list anything that breaks
 
 ## Unreleased
 
+## v0.8.59 (2026-12-16)
+
+**Highlights**
+
+- Better: the Prototype step is one press. Approve saves the agent's files, checks every screen, records the version and approves it, and says which step it's on. Saved source, Take snapshot and Record version are folded away under Details.
+
+- **Prototype: one Approve** (`@buffcore/admin-shell`): on the Prototype step, Approve is open while files are unsaved or no version is recorded. A press saves the files, takes the snapshot, records the version and approves it, each step once the one before has settled, with the step named in the version bar ("Checking every screen…"). It stops with a sentence when the checks fail (the problems show below), the app isn't running, the change lives in its own checkout, or a step changed nothing; pressing again starts over. A version picked by hand is approved as it is, and a version waiting for more signatures takes the next one. The save, snapshot and record panels, and the "approval below" note, are gone from the page; the panels wait under a closed Details fold for a fix by hand. Who approves (you, or Autopilot) still shows.
+
+  **Upgrade:** nothing to do.
+
 ## v0.8.58 (2026-12-15)
 
 **Highlights**

@@ -2,7 +2,6 @@ import type { Chat, NewChat } from '@buffcore/contracts/workbench';
 import { useLocale, useT } from '@buffcore/i18n/react';
 import { type ComponentProps, useEffect, useMemo, useRef, useState } from 'react';
 import { PrototypePage } from '../studio/loop/PrototypePage.tsx';
-import type { PrototypeChecks } from '../studio/loop/PrototypeVersionBar.tsx';
 import { useDesignApproval } from '../studio/loop/useDesignApproval.ts';
 import { viewerCanBuild } from '../studio/loop/usePlanningSave.ts';
 import { usePrototypeRecord } from '../studio/loop/usePrototypeRecord.ts';
@@ -13,6 +12,8 @@ import { useFresh } from './fresh.ts';
 import { commentMessage, openPrototype, protoSample, protoView } from './prototype.ts';
 import { usePrototypeHome } from './prototype-home.ts';
 import { useServedComp } from './ServedComp.tsx';
+import { feedbackView, prototypeChecks } from './served-prototype-parts.ts';
+import { usePrototypeApproveAll } from './usePrototypeApproveAll.ts';
 import { usePrototypeScenes } from './usePrototypeScenes.ts';
 import { usePrototypeSnapshot } from './usePrototypeSnapshot.ts';
 import { usePrototypeUi } from './usePrototypeUi.ts';
@@ -62,7 +63,9 @@ function usePrototypePage(props: ServedPrototypeProps): { page: Page } {
     page: {
       comp,
       appUrl: stack.state === 'running' ? appUrl : undefined,
-      simple: props.actions.prototypeHome ? { checks: prototypeChecks(model) } : undefined,
+      simple: props.actions.prototypeHome
+        ? { checks: prototypeChecks(model), one: model.one }
+        : undefined,
       home: props.actions.prototypeHome
         ? {
             url: previewUrl,
@@ -82,6 +85,7 @@ function usePrototypePage(props: ServedPrototypeProps): { page: Page } {
       view: feedbackView(model.view, model.recording, model.signing, model.t),
       ...prototypeHandlers(model),
       ...versionHandlers(model),
+      ...(model.one ? { onApprove: model.one.start } : {}),
       snapshot: props.actions.snapshot
         ? {
             reply: model.snapshot.reply,
@@ -175,8 +179,33 @@ function usePrototypeModel(props: ServedPrototypeProps) {
   useEffect(() => {
     if (listFiles) void recording.save();
   }, [listFiles]);
+  // One press of Approve saves the files, checks the screens, records and approves, in turn.
+  const kept = state.versions?.find((entry) => entry.change === change);
+  const one = usePrototypeApproveAll(
+    {
+      busy: !!(recording.result.busy || signing.result.busy || snapshot.pending),
+      reply: snapshot.reply,
+      versions: kept?.versions ?? [],
+      approved: kept?.approved ? [kept.approved.version] : [],
+    },
+    {
+      save: () => recording.record(),
+      check: takeSnapshot,
+      record: () => recording.record(),
+      approve: (n) => signing.approve(() => actions.approvePrototype?.(change, n)),
+    },
+    change,
+  );
+  const onePress =
+    !!actions.prototypeHome &&
+    !!actions.snapshot &&
+    !!actions.approvePrototype &&
+    own &&
+    viewerCanBuild(state);
   return {
     ...props,
+    // A version the person picked under Details is approved as it is; one press is for the draft.
+    one: onePress && ui.version === undefined ? one : undefined,
     t,
     locale,
     change,
@@ -249,46 +278,7 @@ function versionHandlers(model: PrototypeModel): Partial<Page> {
   };
 }
 
-function prototypeChecks({
-  actions,
-  snapshot,
-  prototypeTurn,
-  change,
-}: PrototypeModel): PrototypeChecks | undefined {
-  if (!actions.prototypeHome) return;
-  if (snapshot.pending || snapshot.reply?.status === 'running') return { phase: 'running' };
-  if (actions.snapshot && snapshot.own) {
-    if (snapshot.loading) return { phase: 'reading' };
-    if (!snapshot.reply && !snapshot.empty) return { phase: 'unavailable' };
-  }
-  if (snapshot.reply?.status !== 'failed') return;
-  return {
-    phase: 'failed',
-    count: snapshot.reply.problemCount ?? snapshot.reply.problems?.length,
-    fixing:
-      prototypeTurn?.state === 'running' &&
-      prototypeTurn.work === 'design' &&
-      prototypeTurn.change === change,
-  };
-}
-
 export function ServedPrototype(props: ServedPrototypeProps) {
   const { page } = usePrototypePage(props);
   return <PrototypePage {...page} />;
-}
-
-function feedbackView(
-  view: ReturnType<typeof protoView>,
-  recording: ReturnType<typeof usePrototypeRecord>,
-  signing: ReturnType<typeof useDesignApproval>,
-  t: ReturnType<typeof useT>,
-): ReturnType<typeof protoView> {
-  return {
-    ...view,
-    record: {
-      ...recording.result,
-      why: signing.result.busy ? t('studio.loop.design.approving') : recording.result.why,
-    },
-    approvalResult: signing.result,
-  };
 }

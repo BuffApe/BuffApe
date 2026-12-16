@@ -38,5 +38,14 @@
   "simple.bar.first": "{ready} prête",
   "simple.bar.empty": "Aucune version consignée pour l’instant.",
   "simple.try.other": "Autres parcours",
-  "simple.data.unavailable": "Cet exemple est indisponible."
+  "simple.data.unavailable": "Cet exemple est indisponible.",
+  "simple.one.save": "Enregistrement des fichiers de l’agent…",
+  "simple.one.check": "Vérification de chaque écran…",
+  "simple.one.record": "Enregistrement de cette version…",
+  "simple.one.approve": "Approbation…",
+  "simple.one.stop.servers": "L’app ne tourne pas, ses écrans ne peuvent donc pas être vérifiés. Lance-la, puis appuie de nouveau sur Approuver.",
+  "simple.one.stop.linked": "Ce changement vit dans sa propre copie. Enregistre-le depuis un terminal là-bas.",
+  "simple.one.stop.save": "Les fichiers n’ont pas pu être enregistrés. Appuie sur Approuver pour réessayer, ou demande dans le chat.",
+  "simple.one.stop.check": "Les écrans n’ont pas pu être vérifiés. Appuie sur Approuver pour réessayer.",
+  "simple.one.stop.record": "Cette version n’a pas pu être enregistrée. Appuie sur Approuver pour réessayer."
 }

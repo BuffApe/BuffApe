@@ -6,6 +6,7 @@ import { Page } from '../../../components/Page.tsx';
 import { Loading } from '../../../components/states.tsx';
 import { captionText } from '../../../components/styles.ts';
 import type { PrototypeComment } from '../../app/prototype.ts';
+import type { OnePress } from '../../app/usePrototypeApproveAll.ts';
 import { HostSide } from '../frame/HostSide.tsx';
 import { Place } from '../frame/Place.tsx';
 import type { Level } from '../types.ts';
@@ -34,7 +35,7 @@ export interface CompSlot {
 export interface PrototypePageProps {
   appUrl?: string;
   home?: PrototypeAppProps;
-  simple?: { checks?: PrototypeChecks };
+  simple?: { checks?: PrototypeChecks; one?: OnePress };
   title?: ReactNode;
   reviewPanel?: ReactNode;
   comp?: CompSlot;

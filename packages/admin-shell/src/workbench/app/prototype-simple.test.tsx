@@ -7,6 +7,7 @@ import type { StudioActions } from './actions.ts';
 import type { SnapshotReply } from './prototype-snapshot.ts';
 import { ServedPrototype } from './ServedPrototype.tsx';
 import { LoopLocale, loopFacts } from './test/loop-fixture.tsx';
+import { openPrototypeDetails } from './test/prototype-details.ts';
 
 function fixture(status?: SnapshotReply['status'], count?: number, fixing = false) {
   const state = loopFacts();
@@ -34,6 +35,33 @@ function fixture(status?: SnapshotReply['status'], count?: number, fixing = fals
 const versionBar = () => screen.getByRole('region', { name: 'Versions and approval' });
 
 describe('the served Prototype step', () => {
+  it('shows Approve and the agent, never the save, snapshot and record panels, which wait in Details', async () => {
+    const f = fixture();
+    f.actions.snapshot = async () => ({
+      status: 'idle',
+      source: { change: 'C-001', checkout: 'sample', commit: 'b'.repeat(40), dirty: true },
+    });
+    render(<ServedPrototype {...f} />, { wrapper: LoopLocale });
+    const approve = await waitFor(() => {
+      const button = within(versionBar()).getByRole('button', { name: 'Approve' });
+      expect(button).toHaveProperty('disabled', false);
+      return button;
+    });
+    // What a person sees: no panel title or button of the manual path (the fold hides them).
+    for (const words of ['Saved source', 'Take snapshot', 'Record version'])
+      expect(screen.queryByRole('heading', { name: words }), words).toBeNull();
+    for (const words of ['Take snapshot', 'Record version', 'Save this step'])
+      expect(screen.queryByRole('button', { name: words }), words).toBeNull();
+    expect(screen.queryByText(/Approval below is for the selected saved version/)).toBeNull();
+    // Unsaved files hold nothing: Approve starts the save itself.
+    fireEvent.click(approve);
+    await waitFor(() =>
+      expect(within(versionBar()).getByText("Saving the agent's files…")).toBeTruthy(),
+    );
+    openPrototypeDetails();
+    expect(screen.getByRole('heading', { name: 'Saved source' })).toBeTruthy();
+  });
+
   it('uses the app probe even while the stack is starting or another port is answering', async () => {
     const f = fixture();
     const app = 'http://127.0.0.1:4302';
@@ -102,6 +130,7 @@ describe('the served Prototype step', () => {
     });
     // What is shown is the probe's own answer; Take follows the kept one.
     expect(await screen.findByText('Your app is not running')).toBeTruthy();
+    openPrototypeDetails();
     const take = () => screen.getByRole('button', { name: 'Take snapshot' });
     await waitFor(() => expect(take()).toHaveProperty('disabled', false));
     rerender(<ServedPrototype {...f} state={state(false)} />);

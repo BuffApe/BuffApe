@@ -8,7 +8,7 @@ The guidelines: few services, little code, nothing we would rewrite. Products in
 |---|---|---|
 | Language and runtime | TypeScript (strict) everywhere; Node.js 24 LTS | One language across apps, server and tests |
 | Monorepo | pnpm workspaces + Turborepo; Biome for lint and format | Fast installs, strict boundaries, cached tasks |
-| Distribution | `@buffcore/*` at one shared version, published by CI from a git tag to GitHub Packages (private) | A tag is the whole release process ([RELEASES_AND_UPGRADES.md](RELEASES_AND_UPGRADES.md)) |
+| Distribution | `@buffcore/*` at one shared version, public on npmjs.com, one release per git tag | Each release has its notes in `CHANGELOG.md` and a GitHub Release ([RELEASES_AND_UPGRADES.md](RELEASES_AND_UPGRADES.md)) |
 | HTTP API | Fastify 5 with `@fastify/websocket` | Fast, schema-first, mature |
 | Validation | Zod 4 at the network edge (routes, WebSocket messages) via `fastify-type-provider-zod`; OpenAPI generated from the same schemas | One schema validates and types both sides |
 | Database | PostgreSQL 18 with `pgvector`, `pg_trgm`, `citext` | One system of record: relational data, JSONB, graphs, search (full-text and trigram, with the right language configuration per locale, behind `matchText` in `@buffcore/db`), embeddings, events |

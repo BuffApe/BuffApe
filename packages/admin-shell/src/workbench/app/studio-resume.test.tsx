@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { StudioApp } from './StudioApp.tsx';
 import { LoopLocale, loopFacts } from './test/loop-fixture.tsx';
+import { openPrototypeDetails } from './test/prototype-details.ts';
 
 const sentence = /has not answered/;
 let visibility: ReturnType<typeof vi.spyOn>;
@@ -76,6 +77,7 @@ it('records valid snapshot proof after returning to the same confirmed Studio fa
     </LoopLocale>,
   );
   await tick();
+  openPrototypeDetails();
   fireEvent.click(screen.getByRole('button', { name: 'Record version' }));
   await tick();
   expect(reads).toBe(2);

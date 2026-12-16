@@ -450,6 +450,13 @@ const waitForLayout = (page: StudioBrowserPage, width: number) =>
     .locator(`[data-prototype-layout][data-layout="${width === 390 ? 'narrow' : 'wide'}"]`)
     .waitFor();
 
+/** The save, check and record tools sit in the Prototype step's closed Details fold: open it. */
+async function manualTool(page: StudioBrowserPage, name: string) {
+  const fold = page.getByRole('button', { name: 'Details', exact: true, expanded: false });
+  for (const button of await fold.all()) await button.click();
+  return page.getByRole('button', { name, exact: true });
+}
+
 async function clickWithoutFocus(button: ReturnType<StudioBrowserPage['locator']>, touch: boolean) {
   // Match browsers that don't give a button native focus on a pointer click.
   await button.evaluate((node) => {
@@ -795,7 +802,7 @@ describe('the product home inside the actual studio frame, across two real origi
         await f.page.clock.install();
         await f.open();
         await readyPicker(f.page).first().waitFor();
-        const snapshot = f.page.getByRole('button', { name: 'Take snapshot', exact: true });
+        const snapshot = await manualTool(f.page, 'Take snapshot');
         expect(await snapshot.isEnabled()).toBe(true);
         const frame = await (
           await f.page.locator('[data-prototype-home]').elementHandle()
@@ -858,9 +865,7 @@ describe('the product home inside the actual studio frame, across two real origi
           counter,
         );
         expect(await readyPicker(f.page).count()).toBe(1);
-        expect(
-          await f.page.getByRole('button', { name: 'Take snapshot', exact: true }).isEnabled(),
-        ).toBe(true);
+        expect(await (await manualTool(f.page, 'Take snapshot')).isEnabled()).toBe(true);
       }
       expect(await f.page.getByText('The app did not load here', { exact: true }).count()).toBe(0);
     } finally {
@@ -903,9 +908,7 @@ describe('the product home inside the actual studio frame, across two real origi
         const second = await challenge(frame);
         expect(second.navigation).toBe(first.navigation);
         await expect.poll(() => readyPicker(f.page).count()).toBe(0);
-        expect(
-          await f.page.getByRole('button', { name: 'Take snapshot', exact: true }).isEnabled(),
-        ).toBe(true);
+        expect(await (await manualTool(f.page, 'Take snapshot')).isEnabled()).toBe(true);
         await reply(old);
         expect(await readyPicker(f.page).count()).toBe(0);
         expect(second.document).not.toBe(first.document);
@@ -1039,9 +1042,7 @@ describe('the product home inside the actual studio frame, across two real origi
         );
       }
       expect(await frame.evaluate(() => document.readyState)).toBe('interactive');
-      expect(
-        await f.page.getByRole('button', { name: 'Take snapshot', exact: true }).isEnabled(),
-      ).toBe(true);
+      expect(await (await manualTool(f.page, 'Take snapshot')).isEnabled()).toBe(true);
       const address = await f.page.locator('[data-prototype-home]').getAttribute('src');
       await f.page.getByRole('button', { name: 'Only executable journey' }).click();
       // The same document is told the journey on its private port: no reload, hello or nonce.
@@ -1236,12 +1237,8 @@ describe('the product home inside the actual studio frame, across two real origi
           window.dispatchEvent(new MessageEvent('message', { data, origin, source: window }));
       }, valid);
       expect(await readyPicker(f.page).count()).toBe(0);
-      expect(
-        await f.page.getByRole('button', { name: 'Take snapshot', exact: true }).isEnabled(),
-      ).toBe(true);
-      expect(
-        await f.page.getByRole('button', { name: 'Record version', exact: true }).isDisabled(),
-      ).toBe(true);
+      expect(await (await manualTool(f.page, 'Take snapshot')).isEnabled()).toBe(true);
+      expect(await (await manualTool(f.page, 'Record version')).isDisabled()).toBe(true);
       expect(
         await frame.evaluate(() => {
           try {
@@ -1254,9 +1251,7 @@ describe('the product home inside the actual studio frame, across two real origi
       await channelReply(frame, valid);
       await showJourneys(f.page);
       await f.page.getByRole('button', { name: 'Only executable journey' }).waitFor();
-      expect(
-        await f.page.getByRole('button', { name: 'Record version', exact: true }).isDisabled(),
-      ).toBe(true);
+      expect(await (await manualTool(f.page, 'Record version')).isDisabled()).toBe(true);
       await frame.evaluate(({ data, origin }) => parent.postMessage(data, origin), {
         data: JSON.stringify({
           type: 'ape:prototype:reply',
@@ -1981,6 +1976,10 @@ describe('the product home inside the actual studio frame, across two real origi
           await compare.focus();
           await page.evaluate(() => window.pr1Update({ versions: [] }));
           await expect.poll(() => compare.isDisabled()).toBe(true);
+          // Approve stays open with no version (one press records one), so focus goes on to it.
+          destination = page
+            .getByRole('region', { name: 'Versions and approval' })
+            .getByRole('button', { name: 'Approve', exact: true });
         } else if (control === 'ready version' || control === 'Approve') {
           const ready = page.getByRole('button', {
             name: control === 'ready version' ? 'Compare v1 with v3' : 'Approve',
@@ -1994,7 +1993,7 @@ describe('the product home inside the actual studio frame, across two real origi
           await ready.waitFor({ state: 'hidden' });
           destination = compare;
         } else if (control === 'snapshot') {
-          const snapshot = page.getByRole('button', { name: 'Take snapshot', exact: true });
+          const snapshot = await manualTool(page, 'Take snapshot');
           expect(await snapshot.isEnabled()).toBe(true);
           await snapshot.focus();
           await page.evaluate(
@@ -2465,7 +2464,8 @@ describe('the product home inside the actual studio frame, across two real origi
             } else {
               await buttons.last().focus();
               await page.keyboard.press('Tab');
-              destination = page.getByRole('button', { name: 'Take snapshot', exact: true });
+              // Next after the panel: the step's Details fold, which holds the manual tools.
+              destination = page.locator('[data-prototype-details] button').first();
             }
             const outcome = `${width} px / ${name} / ${action}`;
             await expect.poll(() => panel.count(), { message: outcome, timeout: 800 }).toBe(0);

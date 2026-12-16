@@ -38,5 +38,14 @@
   "simple.bar.first": "{ready} hazır",
   "simple.bar.empty": "Henüz kayda geçirilmiş sürüm yok.",
   "simple.try.other": "Diğer yolculuklar",
-  "simple.data.unavailable": "Bu örnek kullanılamıyor."
+  "simple.data.unavailable": "Bu örnek kullanılamıyor.",
+  "simple.one.save": "Ajanın dosyaları kaydediliyor…",
+  "simple.one.check": "Her ekran kontrol ediliyor…",
+  "simple.one.record": "Bu sürüm kaydediliyor…",
+  "simple.one.approve": "Onaylanıyor…",
+  "simple.one.stop.servers": "Uygulama çalışmıyor, bu yüzden ekranları kontrol edilemiyor. Başlatın, sonra yeniden Onayla'ya basın.",
+  "simple.one.stop.linked": "Bu değişiklik kendi kopyasında duruyor. Oradaki bir terminalden kaydedin.",
+  "simple.one.stop.save": "Dosyalar kaydedilemedi. Yeniden denemek için Onayla'ya basın ya da sohbette sorun.",
+  "simple.one.stop.check": "Ekranlar kontrol edilemedi. Yeniden denemek için Onayla'ya basın.",
+  "simple.one.stop.record": "Bu sürüm kaydedilemedi. Yeniden denemek için Onayla'ya basın."
 }

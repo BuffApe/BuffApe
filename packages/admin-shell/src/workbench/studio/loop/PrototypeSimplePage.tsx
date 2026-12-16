@@ -59,6 +59,7 @@ export function PrototypeSimplePage(
               <PrototypeVersionBar
                 {...props}
                 checks={props.simple?.checks}
+                one={props.simple?.one}
                 onProblems={showProblems}
               />
               {comp && props.comp?.view}

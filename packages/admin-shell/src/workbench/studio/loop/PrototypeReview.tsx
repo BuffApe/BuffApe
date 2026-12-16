@@ -1,7 +1,9 @@
 import { useT } from '@buffcore/i18n/react';
+import { Disclosure } from '../../../components/Disclosure.tsx';
 import { Place } from '../frame/Place.tsx';
 import { ApprovalSignatures, hasRuleSigners } from './ApprovalSignatures.tsx';
 import { ControlReason } from './ControlReason.tsx';
+import { CritiqueNote } from './CritiqueNote.tsx';
 import { DesignApprove } from './DesignApprove.tsx';
 import { DesignLevel } from './DesignLevel.tsx';
 import { LaneInfo } from './LaneInfo.tsx';
@@ -12,6 +14,7 @@ import { PrototypeSceneTools } from './PrototypeScenes.tsx';
 import { PrototypeSnapshot } from './PrototypeSnapshot.tsx';
 import { ChoiceCard } from './parts.tsx';
 import { canApprove, type ProtoView } from './protoView.ts';
+import { SnapshotProblems } from './SnapshotProblems.tsx';
 /** The existing approval action, with the effective level and named-person limits explained. */
 export function ApproveBlock({
   view,
@@ -127,7 +130,17 @@ export function PrototypeReview(
   const lane = view.lane;
   return (
     <>
-      {props.home && (
+      {props.home && props.simple && (
+        <>
+          {props.reviewPanel}
+          <DesignLevel
+            level={props.level === null ? undefined : (props.level ?? 'guide')}
+            needsRight={!!view.needsRight}
+            named={hasRuleSigners(view.signatures)}
+          />
+        </>
+      )}
+      {props.home && !props.simple && (
         <section
           style={{ display: 'grid', gap: 'var(--space-3)' }}
           aria-label={props.simple ? undefined : t('studio.prototype.review')}
@@ -161,10 +174,30 @@ export function PrototypeReview(
           )}
         </section>
       )}
-      {props.snapshot && !view.reviewOnly && (
+      {props.snapshot && !view.reviewOnly && props.simple && (
+        // Approve does the save, the check and the version: only what the person reads shows; the
+        // save, check and record tools wait, folded, for the rare fix by hand.
+        <>
+          {props.snapshot.reply?.status === 'failed' && (
+            <SnapshotProblems reply={props.snapshot.reply} />
+          )}
+          {props.snapshot.critique && <CritiqueNote critique={props.snapshot.critique} />}
+          <div data-prototype-details style={{ display: 'contents' }}>
+            <Disclosure summary={t('studio.frame.details')}>
+              <PrototypeSnapshot
+                {...props.snapshot}
+                quiet
+                problems={false}
+                critique={undefined}
+                available={props.home ? props.snapshotOk === true : undefined}
+              />
+            </Disclosure>
+          </div>
+        </>
+      )}
+      {props.snapshot && !view.reviewOnly && !props.simple && (
         <PrototypeSnapshot
           {...props.snapshot}
-          quiet={!!props.simple}
           available={props.home ? props.snapshotOk === true : undefined}
         />
       )}

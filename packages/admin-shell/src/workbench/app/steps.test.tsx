@@ -111,7 +111,7 @@ describe('the loop uses the destination page chat', () => {
     const play = screen.getAllByRole('button', { name: 'Play it' })[1];
     if (!play) throw new Error('Missing alternate journey');
     fireEvent.click(play);
-    expect(await screen.findByRole('button', { name: 'Record version' })).toBeTruthy();
+    expect(await screen.findByRole('region', { name: 'Versions and approval' })).toBeTruthy();
     expect(screen.queryByRole('combobox', { name: 'Journey' })).toBeNull();
     expect(f.chats.size).toBe(0);
     expect(screen.queryByRole('button', { name: 'Play' })).toBeNull();

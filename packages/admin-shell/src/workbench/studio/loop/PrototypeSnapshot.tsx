@@ -44,6 +44,8 @@ export interface PrototypeSnapshotProps {
   onRecord: () => void;
   /** The critique a fresh agent writes after a passing full snapshot. */
   critique?: FreshCritique;
+  /** Draw the failed check's problems here; false when the page shows them already. */
+  problems?: boolean;
 }
 
 /** The approved manual path, with source and execution supplied by the container. */
@@ -155,7 +157,9 @@ export function PrototypeSnapshot(props: PrototypeSnapshotProps) {
             <Identity source={reply.proof} />
           </section>
         )}
-        {reply?.status === 'failed' && <SnapshotProblems reply={reply} />}
+        {reply?.status === 'failed' && props.problems !== false && (
+          <SnapshotProblems reply={reply} />
+        )}
         {reply?.status === 'failed' && <ReportThis area="prototype" code="check_failed" />}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-3)' }}>
           <Button

@@ -2,6 +2,7 @@ import { useT } from '@buffcore/i18n/react';
 import { useId } from 'react';
 import { Button } from '../../../components/Button.tsx';
 import { captionText } from '../../../components/styles.ts';
+import type { OnePress } from '../../app/usePrototypeApproveAll.ts';
 import { usePrototypeNarrow } from '../frame/layout.ts';
 import { ApprovalSignatures } from './ApprovalSignatures.tsx';
 import type { PrototypePageProps } from './PrototypePage.tsx';
@@ -15,6 +16,8 @@ export type PrototypeChecks =
 type Props = Pick<PrototypePageProps, 'sample' | 'onApprove' | 'onCompare'> & {
   view: ProtoView;
   checks?: PrototypeChecks;
+  /** One press saves, checks, records and approves; absent, Approve waits for those by hand. */
+  one?: OnePress;
   onProblems?: () => void;
 };
 
@@ -22,6 +25,7 @@ export function PrototypeVersionBar({
   sample,
   view,
   checks,
+  one,
   onApprove,
   onCompare,
   onProblems,
@@ -35,19 +39,23 @@ export function PrototypeVersionBar({
     (approved !== target ? approved : undefined) ??
     sample.proto.versions.find((entry) => entry.v !== target)?.v;
   const compare = onCompare && prior && target && (() => onCompare(prior, target));
-  const line = versionLine(view, checks, t);
+  const line = one?.stage ? t(`simple.one.${one.stage}`) : versionLine(view, checks, t);
   const readyLink = !checks && target === latest && latest !== approved && !!compare;
   const buttonStyle = narrow ? { flex: 1 } : undefined;
   const label = t('simple.bar.approve');
   const showApprove = !view.reviewOnly && !view.approved;
   const failed = checks?.phase === 'failed';
-  const why = view.needsRight
-    ? t('studio.prototype.why.right')
-    : view.approvalResult?.busy
-      ? t('studio.loop.design.approving')
-      : (approvalReason(view, checks, t) ??
-        (!onApprove ? t('studio.loop.planning.why.unavailable') : undefined));
-  const caption = showApprove && (narrow || failed) ? why : undefined;
+  const why = one?.running
+    ? undefined
+    : view.needsRight
+      ? t('studio.prototype.why.right')
+      : view.approvalResult?.busy
+        ? t('studio.loop.design.approving')
+        : (approvalReason(view, checks, t, !!one) ??
+          (!onApprove ? t('studio.loop.planning.why.unavailable') : undefined));
+  // A stopped press says why in words; Approve stays open to try again.
+  const stopped = one?.stop && one.stop !== 'failed' ? t(`simple.one.stop.${one.stop}`) : undefined;
+  const caption = showApprove && (narrow || failed) ? why : stopped;
   const problemAction = failed && onProblems;
   return (
     <section
@@ -103,7 +111,7 @@ export function PrototypeVersionBar({
           style={{ whiteSpace: 'normal', overflowWrap: 'anywhere', ...buttonStyle }}
           aria-describedby={caption ? reasonId : undefined}
           disabled={!!why || !onApprove}
-          loading={view.approvalResult?.busy}
+          loading={view.approvalResult?.busy || one?.running}
           onClick={onApprove}
         >
           {why && !caption ? t('simple.bar.disabled', { label, reason: why }) : label}
@@ -182,6 +190,7 @@ function approvalReason(
   view: ProtoView,
   checks: PrototypeChecks | undefined,
   t: ReturnType<typeof useT>,
+  onePress = false,
 ) {
   const { approvedVersion: approved, latest, waiting } = view;
   if (view.approvalWhy) return view.approvalWhy;
@@ -194,6 +203,8 @@ function approvalReason(
       return t('studio.prototype.closed', { version: waiting.version, approved });
     if (latest) return t('studio.prototype.why.older', { latest, approved });
   }
+  // One press does the save, the check and the version itself: none of them holds Approve.
+  if (onePress) return;
   if (view.record?.saved === false) return view.record.why ?? t('studio.loop.planning.why.save');
   if (view.record?.busy) return t('studio.loop.design.recording');
   if (!view.version) return t('studio.prototype.why.approve');

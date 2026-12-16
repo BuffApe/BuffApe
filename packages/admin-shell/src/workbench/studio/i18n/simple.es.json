@@ -38,5 +38,14 @@
   "simple.bar.first": "{ready} lista",
   "simple.bar.empty": "Aún no hay una versión registrada.",
   "simple.try.other": "Otros recorridos",
-  "simple.data.unavailable": "Esta muestra no está disponible."
+  "simple.data.unavailable": "Esta muestra no está disponible.",
+  "simple.one.save": "Guardando los archivos del agente…",
+  "simple.one.check": "Revisando cada pantalla…",
+  "simple.one.record": "Registrando esta versión…",
+  "simple.one.approve": "Aprobando…",
+  "simple.one.stop.servers": "La app no está en marcha, así que no se pueden revisar sus pantallas. Iníciala y vuelve a pulsar Aprobar.",
+  "simple.one.stop.linked": "Este cambio está en su propia copia. Guárdalo y regístralo desde una terminal allí.",
+  "simple.one.stop.save": "No se pudieron guardar los archivos. Pulsa Aprobar para intentarlo de nuevo, o pregunta en el chat.",
+  "simple.one.stop.check": "No se pudieron revisar las pantallas. Pulsa Aprobar para intentarlo de nuevo.",
+  "simple.one.stop.record": "No se pudo registrar esta versión. Pulsa Aprobar para intentarlo de nuevo."
 }

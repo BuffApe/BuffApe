@@ -5,6 +5,7 @@ import { canApprove } from '../studio/loop/protoView.ts';
 import type { SaveResult } from './actions.ts';
 import { StudioRoot } from './mount.tsx';
 import { commentMessage, openPrototype, protoSample, protoView } from './prototype.ts';
+import { openPrototypeDetails } from './test/prototype-details.ts';
 import { settle } from './test/settle.ts';
 
 const at = '2026-11-03T12:34:00.000Z';
@@ -130,12 +131,13 @@ async function mount(f = fixture()) {
   );
   await screen.findByText('Local product');
   fireEvent.click(screen.getByRole('button', { name: /Prototype/ }));
-  await waitFor(() =>
+  await waitFor(() => {
+    openPrototypeDetails();
     expect(screen.getByRole('button', { name: 'Record version' })).toHaveProperty(
       'disabled',
       false,
-    ),
-  );
+    );
+  });
   return { ...f, ...rendered };
 }
 
@@ -584,14 +586,20 @@ describe('versions, approval and comments in the served studio', () => {
     f.unmount();
   });
 
-  it('keeps approval disabled when there is no recorded version', async () => {
+  it('with no recorded version, one press of Approve records one first', async () => {
     const data = structuredClone(state);
     data.versions = [];
     const f = await mount(fixture(data));
-    expect(
-      screen.getByRole('button', { name: /Approve.*Record a version before approving it/ }),
-    ).toHaveProperty('disabled', true);
-    expect(screen.getByRole('button', { name: 'Record version' })).toBeTruthy();
+    const approve = screen.getByRole('button', { name: 'Approve' });
+    expect(approve).toHaveProperty('disabled', false);
+    fireEvent.click(approve);
+    await waitFor(() =>
+      expect(f.fetch).toHaveBeenCalledWith(
+        '/api/run',
+        expect.objectContaining({ body: '{"id":"version:C-012"}' }),
+      ),
+    );
+    expect(f.fetch).not.toHaveBeenCalledWith('/api/approve', expect.anything());
     f.unmount();
   });
 });

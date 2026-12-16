@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/site",
-  "version": "0.8.58",
+  "version": "0.8.59",
   "description": "An extension: a product's own pages on publish: the page kind at / and any free path, site sections (hero, features, steps, quote, FAQ, cards, band, plans) and the home, landing, about and pricing templates.",
   "license": "Apache-2.0",
   "author": "BuffApe",

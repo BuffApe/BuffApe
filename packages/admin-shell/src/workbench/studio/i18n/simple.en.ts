@@ -41,4 +41,16 @@ export default {
   'simple.bar.empty': 'No version recorded yet.',
   'simple.try.other': 'Other journeys',
   'simple.data.unavailable': 'This sample is unavailable.',
+  'simple.one.save': "Saving the agent's files…",
+  'simple.one.check': 'Checking every screen…',
+  'simple.one.record': 'Recording this version…',
+  'simple.one.approve': 'Approving…',
+  'simple.one.stop.servers':
+    "The app isn't running, so its screens can't be checked. Start it, then press Approve again.",
+  'simple.one.stop.linked':
+    'This change lives in its own checkout. Save and record it from a terminal there.',
+  'simple.one.stop.save':
+    "The files couldn't be saved. Press Approve to try again, or ask in the chat.",
+  'simple.one.stop.check': "The screens couldn't be checked. Press Approve to try again.",
+  'simple.one.stop.record': "This version couldn't be recorded. Press Approve to try again.",
 };
