@@ -47,8 +47,8 @@ export function approveStep(facts: ApproveFacts, tried: ReadonlySet<string>): Ap
   const step = (name: 'save' | 'check' | 'record'): ApproveStep => {
     const key = `${name}:${commit}`;
     if (!tried.has(key)) return { do: name, key };
-    // The first save may only list the agent's files; the second saves that list.
-    if (name === 'save' && !tried.has(`${key}:again`)) return { do: name, key: `${key}:again` };
+    // The first save may only list the files; the second saves that list (Record saves first).
+    if (name !== 'check' && !tried.has(`${key}:again`)) return { do: name, key: `${key}:again` };
     return { stop: name };
   };
   if (reply.source.dirty) return step('save');
@@ -59,7 +59,8 @@ export function approveStep(facts: ApproveFacts, tried: ReadonlySet<string>): Ap
     const key = `approve:${version}`;
     return tried.has(key) ? { done: true } : { do: 'approve', key, version };
   }
-  if (reply.recordable) return step('record');
+  // A passing check waits for its own files (the screens) to be saved: Record saves them first.
+  if (reply.recordable || reply.status === 'passed') return step('record');
   if (reply.status === 'serversNeeded') return { stop: 'servers' };
   return step('check');
 }

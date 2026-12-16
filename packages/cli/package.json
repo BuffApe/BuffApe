@@ -1,7 +1,7 @@
 {
   "name": "@buffcore/cli",
   "displayName": "BuffCore",
-  "version": "0.8.59",
+  "version": "0.8.60",
   "description": "The `ape` command: create, dev, migrate, seed, prototype, deploy and a local MCP server for coding agents.",
   "license": "Apache-2.0",
   "author": "BuffApe",
@@ -78,6 +78,17 @@
     "tsx": "4.23.15"
   },
   "highlights": [
+    {
+      "version": "0.8.60",
+      "date": "2026-12-16",
+      "lines": [
+        {
+          "kind": "fixed",
+          "text": "one press of Approve on the Prototype step stopped after a passing check, saying the screens couldn't be checked. It now saves the check's screens and records the version, as the manual Save then Record did."
+        }
+      ],
+      "notesFor": []
+    },
     {
       "version": "0.8.59",
       "date": "2026-12-16",

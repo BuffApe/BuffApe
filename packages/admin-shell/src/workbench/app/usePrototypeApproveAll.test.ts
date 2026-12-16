@@ -68,9 +68,20 @@ describe('one press of Approve: the next step', () => {
     expect(approveStep(dirty, new Set(['save:c1', 'save:c1:again']))).toEqual({ stop: 'save' });
     expect(approveStep(facts(), new Set(['check:c1']))).toEqual({ stop: 'check' });
     const ready = facts({ reply: reply({ status: 'passed', recordable: true }) });
-    expect(approveStep(ready, new Set(['record:c1']))).toEqual({ stop: 'record' });
+    expect(approveStep(ready, new Set(['record:c1']))).toEqual({
+      do: 'record',
+      key: 'record:c1:again',
+    });
+    expect(approveStep(ready, new Set(['record:c1', 'record:c1:again']))).toEqual({
+      stop: 'record',
+    });
     const recorded = facts({ versions: [version(1, 'c1')] });
     expect(approveStep(recorded, new Set(['approve:1']))).toEqual({ done: true });
+  });
+
+  it('a passing check whose screens are not saved yet records (saving them), never checks again', () => {
+    const passed = facts({ reply: reply({ status: 'passed', recordable: false }) });
+    expect(approveStep(passed, new Set(['check:c1']))).toEqual({ do: 'record', key: 'record:c1' });
   });
 
   it('a new commit after a save starts its own steps', () => {
@@ -128,12 +139,16 @@ describe('usePrototypeApproveAll', () => {
     expect(d.record).toHaveBeenCalledTimes(1);
     await act(async () => rerender({ f: { ...f } }));
     expect(result.current.running).toBe(true);
+    // Nothing moved: a second go (the first may only have listed the files), then a stop.
     await act(async () => vi.advanceTimersByTimeAsync(21_000));
     await act(async () => rerender({ f: { ...f } }));
-    expect(d.record).toHaveBeenCalledTimes(1);
+    expect(d.record).toHaveBeenCalledTimes(2);
+    await act(async () => vi.advanceTimersByTimeAsync(21_000));
+    await act(async () => rerender({ f: { ...f } }));
+    expect(d.record).toHaveBeenCalledTimes(2);
     expect(result.current).toMatchObject({ running: false, stop: 'record' });
     // Pressing again tries again.
     await act(async () => result.current.start());
-    expect(d.record).toHaveBeenCalledTimes(2);
+    expect(d.record).toHaveBeenCalledTimes(3);
   });
 });

@@ -4,6 +4,16 @@ One section per release (a git tag). **Upgrade notes** list anything that breaks
 
 ## Unreleased
 
+## v0.8.60 (2026-12-16)
+
+**Highlights**
+
+- Fixed: one press of Approve on the Prototype step stopped after a passing check, saying the screens couldn't be checked. It now saves the check's screens and records the version, as the manual Save then Record did.
+
+- **Prototype's one Approve after a passing check:** a check that passed waits for its own files (the screens) to be saved before a version can be recorded. One press now records at that point (Record saves them first) instead of checking again, and a record that only listed its files gets a second go.
+
+  **Upgrade:** nothing to do.
+
 ## v0.8.59 (2026-12-16)
 
 **Highlights**
