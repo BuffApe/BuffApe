@@ -4,6 +4,12 @@ One section per release (a git tag). **Upgrade notes** list anything that breaks
 
 ## Unreleased
 
+## v0.8.62 (2026-12-16)
+
+- **Tests that timed out on two-core CI runners:** a studio card test now polls slower than a redraw, so it settles on a busy machine, and the playground's studio scene tests get 30 seconds. No product change.
+
+  **Upgrade:** nothing to do.
+
 ## v0.8.61 (2026-12-16)
 
 **Highlights**

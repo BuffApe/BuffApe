@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/blog",
-  "version": "0.8.61",
+  "version": "0.8.62",
   "description": "An extension: a blog on publish: the post kind under /blog with its cover, topics and author, the index, topic and author pages, and an RSS feed.",
   "license": "Apache-2.0",
   "author": "BuffApe",

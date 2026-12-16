@@ -48,7 +48,8 @@ function studio(hash: string) {
       <StudioApp
         token="test"
         fetch={fetch as typeof globalThis.fetch}
-        every={25}
+        // Slower than a redraw on a busy two-core CI runner, so act() can settle between polls.
+        every={250}
         dark={false}
         onDark={() => {}}
       />
@@ -62,14 +63,22 @@ it('waits for the step’s chat: the card never shows the step, then the questio
   expect(await screen.findByRole('heading', { name: t('studio.one.doc.brief') })).toBeTruthy();
   expect(screen.queryByText(t('studio.one.read.brief'))).toBeNull();
   await read();
-  const card = await screen.findByRole('region', { name: t('studio.one.turn') });
+  const card = await screen.findByRole(
+    'region',
+    { name: t('studio.one.turn') },
+    { timeout: 5_000 },
+  );
   expect(within(card).getByRole('heading', { name: question })).toBeTruthy();
 });
 
 it('an answer that lands after the person moved on leaves them on the page they chose', async () => {
   const { fetch, read, sent } = studio('#/brief');
   await read();
-  const card = await screen.findByRole('region', { name: t('studio.one.turn') });
+  const card = await screen.findByRole(
+    'region',
+    { name: t('studio.one.turn') },
+    { timeout: 5_000 },
+  );
   fireEvent.click(within(card).getByRole('button', { name: 'Warm' }));
   fireEvent.click(
     within(card).getByRole('button', { name: t('studio.one.decide.send', { count: 1 }) }),

@@ -1,6 +1,6 @@
 {
   "name": "@buffcore/publish",
-  "version": "0.8.61",
+  "version": "0.8.62",
   "description": "An extension: the shared base for published content: record kinds with public paths, fields and a body, their status and scheduled publishing, on the content module.",
   "license": "Apache-2.0",
   "author": "BuffApe",
